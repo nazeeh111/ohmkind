@@ -1,0 +1,30 @@
+{
+  "breakout": {
+    "holes": 8,
+    "vias": 0,
+    "nets": 4,
+    "segments": 188,
+    "min_clearance_mm": 0.345
+  },
+  "scan": {
+    "holes": 167,
+    "vias": 53,
+    "nets": 41,
+    "segments": 4970,
+    "min_clearance_mm": 0.345
+  },
+  "cutoff": {
+    "holes": 115,
+    "vias": 8,
+    "nets": 36,
+    "segments": 2629,
+    "min_clearance_mm": 0.345
+  },
+  "kelvin": {
+    "holes": 58,
+    "vias": 3,
+    "nets": 20,
+    "segments": 1130,
+    "min_clearance_mm": 0.345
+  }
+}

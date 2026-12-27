@@ -1,0 +1,30 @@
+test_logic (test_revb.Interfaces.test_logic) ... ok
+test_observed_miswire (test_revb.Interfaces.test_observed_miswire) ... ok
+test_pin_observations (test_revb.Interfaces.test_pin_observations) ... ok
+test_gerbers (test_revb.RevB.test_gerbers) ... ok
+test_protocol (test_revb.RevB.test_protocol) ... ok
+test_sensors (test_revb.RevB.test_sensors) ... ok
+test_session (test_revb.RevB.test_session) ... ok
+test_timer (test_revb.RevB.test_timer) ... ok
+test_asc (test_system.Circuit.test_asc) ... ok
+test_edit (test_system.Circuit.test_edit) ... ok
+test_fixtures (test_system.Circuit.test_fixtures) ... ok
+test_http (test_system.Circuit.test_http) ... 127.0.0.1 - - [19/Dec/2026 22:46:19] "GET / HTTP/1.0" 200 -
+127.0.0.1 - - [19/Dec/2026 22:46:19] "POST /run HTTP/1.0" 200 -
+ok
+test_physics (test_system.Circuit.test_physics) ... ok
+test_plan (test_system.Circuit.test_plan) ... ok
+test_real_partition (test_system.Circuit.test_real_partition) ... ok
+test_verify (test_system.Circuit.test_verify) ... ok
+test_sparse (test_system.IndependentEvidence.test_sparse) ... ok
+test_cal (test_system.Limits.test_cal) ... ok
+test_controller (test_system.Limits.test_controller) ... ok
+test_interlock (test_system.Limits.test_interlock) ... ok
+test_reduction (test_system.Limits.test_reduction) ... ok
+test_scan (test_system.Limits.test_scan) ... ok
+test_sdk (test_system.Limits.test_sdk) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 29.656s
+
+OK

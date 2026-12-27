@@ -1,0 +1,58 @@
+{
+  "0": {
+    "trials": 400,
+    "correct": 400,
+    "rejected": 0,
+    "wrong": 0,
+    "wrong_with_label_match": 0,
+    "correct_with_label_match": 400
+  },
+  "50": {
+    "trials": 400,
+    "correct": 400,
+    "rejected": 0,
+    "wrong": 0,
+    "wrong_with_label_match": 0,
+    "correct_with_label_match": 400
+  },
+  "150": {
+    "trials": 400,
+    "correct": 358,
+    "rejected": 42,
+    "wrong": 0,
+    "wrong_with_label_match": 0,
+    "correct_with_label_match": 358
+  },
+  "330": {
+    "trials": 400,
+    "correct": 218,
+    "rejected": 182,
+    "wrong": 0,
+    "wrong_with_label_match": 0,
+    "correct_with_label_match": 218
+  },
+  "510": {
+    "trials": 400,
+    "correct": 160,
+    "rejected": 180,
+    "wrong": 60,
+    "wrong_with_label_match": 0,
+    "correct_with_label_match": 160
+  },
+  "1000": {
+    "trials": 400,
+    "correct": 100,
+    "rejected": 180,
+    "wrong": 120,
+    "wrong_with_label_match": 0,
+    "correct_with_label_match": 100
+  },
+  "2200": {
+    "trials": 400,
+    "correct": 40,
+    "rejected": 220,
+    "wrong": 140,
+    "wrong_with_label_match": 0,
+    "correct_with_label_match": 40
+  }
+}

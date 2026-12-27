@@ -1,0 +1,34 @@
+{
+  "column": {
+    "edge_mm": 1.505,
+    "holes": 120,
+    "vias": 17,
+    "nets": 49,
+    "segments": 3271,
+    "min_clearance_mm": 0.345
+  },
+  "lead": {
+    "edge_mm": 1.74,
+    "holes": 9,
+    "vias": 0,
+    "nets": 4,
+    "segments": 26,
+    "min_clearance_mm": 0.94
+  },
+  "hub": {
+    "edge_mm": 2.14,
+    "holes": 54,
+    "vias": 6,
+    "nets": 17,
+    "segments": 1586,
+    "min_clearance_mm": 0.345
+  },
+  "selector": {
+    "edge_mm": 4.32,
+    "holes": 336,
+    "vias": 67,
+    "nets": 136,
+    "segments": 11472,
+    "min_clearance_mm": 0.345
+  }
+}

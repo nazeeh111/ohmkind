@@ -1,0 +1,243 @@
+Earlier checks completed. Isolated A, B and C control logs stored.
+guide parts 97 pads 268 nets 64 vias 93 steps 4553
+scope parts 72 pads 247 nets 83 vias 63 steps 5349
+cold parts 24 pads 97 nets 41 vias 48 steps 5014
+cutoff parts 26 pads 115 nets 36 vias 39 steps 3373
+kelvin parts 20 pads 58 nets 20 vias 9 steps 1639
+{'currency': 'USD', 'per_stage': {'guide': 39.66, 'scope': 32.14, 'cold': 39.62, 'cutoff': 21.01, 'kelvin': 24.52, 'safety': 160.0, 'existing': 0.0, 'optional': 35.0, 'basic': 3.5}, 'tiers': {'software': 0, 'stock': 3.5, 'guide': 39.66, 'with_receiver': 71.8, 'engineering_set': 316.95, 'with_camera': 351.95}, 'previous_set': 735.76}
+{'enclosure': 'draft', 'origin_mm': [2.85, 7.9, 0], 'outline_mm': [70.45, 15.95, 4.28], 'triangles': 4124, 'signed_mm3': 2069.737879436235, 'through_slots': 12, 'light_pipes': 60, 'vents': 120, 'faceplate_thickness_mm': 0.2, 'plate_z_mm': 4.44, 'openings_checked': 120, 'sockets_matched': 60, 'shroud_wall_min_mm': 0.42, 'top_wall_mm': 0.42, 'lamp_body_assumed_mm': [1.6, 0.8, 0.7], 'body_clearance_side_mm': 0.47, 'slot_body_clearance_mm': 0.15, 'interference_checks': 'nominal only, before shrinkage, bond, tolerance and alignment', 'pitch_mm': [5.08, 2.54], 'physical_fit': False}
+BenchGuide D 590304 bytes, 11 projects
+{'guide': {'marks': ['U1'], 'strokes': 81, 'sampled_mask_gap_mm': 0.305}, 'scope': {'marks': ['U1', 'U2', 'U3', 'U4', 'U5'], 'strokes': 88, 'sampled_mask_gap_mm': 0.305}, 'cold': {'marks': ['U1', 'U2'], 'strokes': 77, 'sampled_mask_gap_mm': 0.305}, 'kelvin': {'marks': ['U1', 'U2'], 'strokes': 72, 'sampled_mask_gap_mm': 0.4775}, 'cutoff': {'marks': ['U1', 'U2', 'U3', 'U4', 'K1', 'K2'], 'strokes': 97, 'sampled_mask_gap_mm': 0.4525}}
+528 routes, 2153 mutations and 4224 cutoff logic cases
+....
+----------------------------------------------------------------------
+Ran 4 tests in 64.629s
+
+OK
+{'total': 168, 'accepted': 168, 'worst_raw_db': 0.04951452862066326, 'worst_raw_deg': 4.658695958895408, 'worst_dc_mv': 11.408129804840703, 'nominal_10k': [-0.027464896357003936, -4.049946540512755], 'corrected_db': 0.0003324750024295625, 'corrected_deg': 0.0021746526349011195} {'total': 168, 'accepted': 0, 'worst_raw_db': 1.6666581896866957, 'worst_raw_deg': 34.637513399413145, 'worst_dc_mv': 23.541500128326938, 'nominal_10k': [-1.4189956690089938, -32.09379918157005], 'corrected_db': None, 'corrected_deg': None} [-0.14832849645678445, -10.24657944911523]
+Calibration replay 504 eligible and 168 refused. {'r': 99753.97196191247, 'dc_mv': 9.740804108582058, 'gain_db': 0.04196320474420155, 'phase_deg': 4.224279026337797, 'equation_error': 4.551914619177417e-15}
+test_admission (__main__.TestD.test_admission) ... ok
+test_all_lamps (__main__.TestD.test_all_lamps) ... ok
+test_front (__main__.TestD.test_front) ... ok
+test_prices (__main__.TestD.test_prices) ... ok
+test_retained_guard (__main__.TestD.test_retained_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.495s
+
+OK
+test_correlated (__main__.Review.test_correlated) ... ok
+test_framing (__main__.Review.test_framing) ... ok
+test_metadata (__main__.Review.test_metadata) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.045s
+
+OK
+BenchGuide D 590304 bytes, 11 projects
+Contact surveys and wrong-then-correct capacitor recipe saved.
+BenchGuide D 590304 bytes, 11 projects
+5 routes matched app bytes. Human protocol has all six counterbalanced orders and zero observations.
+Extra tap pF crossing at 100 kΩ and 10 kHz 0.953061
+30,401 grid points and 341 independent nodal checks passed. A 1 pF extra tap misses the phase target.
+Probe budgets matched the independent model across 101 source resistances, 9 input loads and 72 UI combinations. Cursor, CSV and refusal tests passed.
+144 ordinary-lead surveys 126 post-repair 112 sweeps
+Frozen 144 decisions and 112 impedance estimates.
+{
+  "all": {
+    "n": 144,
+    "correct": 144,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 18,
+    "missed_shorts": 0,
+    "p50_ms": 4.7842,
+    "p95_ms": 516.5101,
+    "max_ms": 798.1873,
+    "counts": {
+      "short → short": 18,
+      "capacitance → capacitance": 18,
+      "wiring → wiring": 18,
+      "healthy → healthy": 18,
+      "performance → performance": 18,
+      "occupancy → occupancy": 18,
+      "polarity → polarity": 18,
+      "contact → contact": 18
+    }
+  },
+  "passive": {
+    "n": 48,
+    "correct": 48,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 6,
+    "missed_shorts": 0,
+    "p50_ms": 3.7817,
+    "p95_ms": 369.1374,
+    "max_ms": 620.603,
+    "counts": {
+      "performance → performance": 6,
+      "occupancy → occupancy": 6,
+      "wiring → wiring": 6,
+      "healthy → healthy": 6,
+      "polarity → polarity": 6,
+      "capacitance → capacitance": 6,
+      "contact → contact": 6,
+      "short → short": 6
+    }
+  },
+  "active": {
+    "n": 48,
+    "correct": 48,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 6,
+    "missed_shorts": 0,
+    "p50_ms": 6.0512,
+    "p95_ms": 516.5101,
+    "max_ms": 650.8637,
+    "counts": {
+      "short → short": 6,
+      "capacitance → capacitance": 6,
+      "wiring → wiring": 6,
+      "healthy → healthy": 6,
+      "polarity → polarity": 6,
+      "performance → performance": 6,
+      "contact → contact": 6,
+      "occupancy → occupancy": 6
+    }
+  },
+  "multistage": {
+    "n": 48,
+    "correct": 48,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 6,
+    "missed_shorts": 0,
+    "p50_ms": 6.1138,
+    "p95_ms": 554.468,
+    "max_ms": 798.1873,
+    "counts": {
+      "capacitance → capacitance": 6,
+      "performance → performance": 6,
+      "wiring → wiring": 6,
+      "contact → contact": 6,
+      "short → short": 6,
+      "healthy → healthy": 6,
+      "polarity → polarity": 6,
+      "occupancy → occupancy": 6
+    }
+  },
+  "interventions": 126,
+  "verified": 126,
+  "dc_blind": 18,
+  "rlc": {
+    "R": {
+      "n": 28,
+      "correct": 28,
+      "max_relative_error": 0.00024477931702771016
+    },
+    "C": {
+      "n": 28,
+      "correct": 28,
+      "max_relative_error": 0.00029089465411513693
+    },
+    "L": {
+      "n": 28,
+      "correct": 28,
+      "max_relative_error": 0.00004460756995050552
+    },
+    "ambiguous": {
+      "n": 28,
+      "correct": 28,
+      "max_relative_error": null
+    }
+  }
+}
+7 file inputs passed
+11 project layouts, simulations and saves passed
+Seven guided repairs, wrong replacement, stale records, rechecks and session resumption passed
+3D picking, alternatives, drawn designs, goal synthesis, tolerance tuning, controller, lessons, imports and refusals passed.
+85 guided action layouts, slider shortcut, placement, incorrect repair, full repeat and notebook handoff passed.
+41 review cases checked including chronology on both entry paths, incomplete sweeps, pickup identity, excess loading and ambiguous bridges.
+Unlabelled bodies 30 resolved, 0 unresolved in 30 variants. Equivalent parallel bodies refused. Raw-net export checked.
+Atomic station handoff, revisions, pending edit, verified retest, replacement, stall, expiry and conflicting stream tests passed.
+Notebook saved, reopened and branched with fresh evidence required. 10 full notebook widths, 11 report models, marked-up text, both repairs and CLI export passed.
+Equal system traces. Step samples at 1 ms [ 0.6320560827027717, 0.09515757817727502 ]
+144 fan simulations verified against sample statistics. Healthy actuator and sensor, grouped by demand. {
+  '1': {
+    n: 5,
+    original: {
+      under_limit: 0,
+      peak_max_c: 44.36285874388329,
+      duty_max: 0.21805555555555556
+    },
+    proposal: {
+      under_limit: 5,
+      peak_max_c: 38.84624910687666,
+      duty_max: 0.35138888888888886
+    }
+  },
+  '0.75': {
+    n: 5,
+    original: {
+      under_limit: 0,
+      peak_max_c: 44.1175320247353,
+      duty_max: 0.10694444444444444
+    },
+    proposal: {
+      under_limit: 5,
+      peak_max_c: 38.607104348613554,
+      duty_max: 0.19583333333333333
+    }
+  },
+  '1.25': {
+    n: 5,
+    original: {
+      under_limit: 0,
+      peak_max_c: 44.519663626433804,
+      duty_max: 0.35833333333333334
+    },
+    proposal: {
+      under_limit: 5,
+      peak_max_c: 39.0408814517731,
+      duty_max: 0.49027777777777776
+    }
+  }
+}
+360 synthetic optical changes across three projections. Labels, glare, occlusion, stale frames and position-only snapshot passed.
+Serial isolation, lamp and probe cues, missing ACK, stale sequence, dark timeout and camera presentation stall passed, 16 redraws.
+Main firmware loop confirmed all 60 cues, probe, tick wrap, heartbeat, watchdog feeds, timeout and output refusal on simulated pins.
+Actual application mount, pointer drag, keyboard, focus, resizing, files, diagnosis and controller passed. 4 downloads tested.
+Nine feedback conditions, 27 injected faults, rechecks, virtual ADC, tuned control replay passed.
+Four synthesized goals, edits, DC intervals, crossing ambiguity and a nominal-only 2% check passed.
+5973 time samples checked. Node values, R power, C/L energy, probe readout, marker and units passed.
+Fixed-time component drag, saved span and refit passed.
+Digital traces, unknown and floating intervals, vector ordering, UART text, VCD errors and three controller round-trips passed.
+11880 resistor encodings, color order, tolerance, marking comparison and 1.6 V gain passed.
+CLI, stdin, error exits, recipe, mini layout, SVG, CSV, project re-open, tuning, SDK record and impedance passed.
+11 mini projects, 360 equivalent RC starts and all 60 shroud registrations passed.
+99 sketch builds compared over 23760 gate states in a host C++17 translation unit.
+[
+  [ 'passive', '0.00901', '0.00000842' ],
+  [ 'divider', '0.00138', '1.78e-15' ],
+  [ 'sensor', '0.0161', '0.0000152' ],
+  [ 'highpass', '0.00872', '0.00000814' ],
+  [ 'multistage', '0.00645', '0.00000599' ],
+  [ 'bandpass', '0.138', '0.000177' ],
+  [ 'inductor', '0.0665', '0.0000715' ],
+  [ 'active', '0.0108', '0.0000101' ],
+  [ 'bridge', '0.000229', '5.50e-15' ],
+  [ 'highz', '0.0199', '6.77e-15' ],
+  [ 'fanout', '0.00224', '4.44e-16' ]
+]
+{"total":1186,"states":139,"widgets":45960,"issues":0,"targets":["answer","apply-editor","assemble","back","band-color","band-index","bank","baud","bit-cursor","book","book-chart","brief","camera-demo","camera-start","camera-twin","clue","compile","confirm-lead","connect","cursor","decode","dismiss","disturbance","draw-apply","draw-clear","draw-example","draw-new","draw-tool","drawing-grid","edge","extra-pf","fault","field-brief","field-deck","field-drawName","field-drawVal","field-editOut","field-editTitle","field-frequency","field-goal","field-markCode","field-out","field-rule","field-runName","field-runNote","field-search","field-source","field-specTarget","field-target","field-value","file","file-open","first","first-end","first-start","fit-time","follow","go","goal-type","guess","hole","hz","import","inspect","kit","lane","layer","layout","lesson","level","load-hz","load-mode","logic-demo","logic-program","logic-zoom","mark","mark-mode","mark-try","match-demo","measure","mode","mystery","next-node","next-part","orbit","overlay-node","part","pin","pin-design","place","plant","play","prev-part","probe-node","probes","program","read-code","reader","rec-open","rec-step","rec-trace","recent","recording","remove","repair","repair-do","replace","reset-loading","restart","run","sample","sample-sweep","save","schema","see-pin","set-hz","source-ohms","spec-band","spec-mode","spec-part","spec-run","station-open","station-step","stim","stress","surface","sweep-part","sweep-set","sym-page","synthesize","sys-apply","sys-search","sys-trace","sys-undo","taps","tick","tour-next","tour-play","tour-prev","trace","try-sweep","tune","tune-apply","tune-next","undo-design","use-proposal","value","values","view","window","yaw","zoom"]}
+BenchGuide D offline checks complete. Physical outputs inhibited.

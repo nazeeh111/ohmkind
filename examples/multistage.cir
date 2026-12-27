@@ -1,0 +1,7 @@
+* Cascaded passive ladder
+V1 in 0 1
+R1 in mid 10k
+C1 mid 0 100n
+R2 mid out 4.7k
+C2 out 0 47n
+.end

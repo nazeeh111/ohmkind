@@ -1,0 +1,274 @@
+{
+  "hardware": false,
+  "modelOnly": true,
+  "grid": {
+    "points": 896,
+    "worst": 1.1298253999036945e-13,
+    "decisions": {
+      "within": 253,
+      "shared": 448,
+      "relative": 2,
+      "loading": 1,
+      "small": 192
+    }
+  },
+  "legacyRefused": "outside loading window",
+  "series": 672,
+  "decisions": {
+    "admitted": 648,
+    "refused": 24
+  },
+  "maximum": {
+    "absolute_deg": 5.374579304460939,
+    "relative_deg": 4.538721032632132,
+    "relative_db": 0.042299461759454225,
+    "residual_deg": 0.10828210143513473,
+    "residual_db": 0.017287681593252127
+  },
+  "edgeCase": {
+    "records": [
+      {
+        "device": "SIMULATOR",
+        "mode": "model-F",
+        "route": 12,
+        "referenceRoute": 1,
+        "channel": 1,
+        "range": 5,
+        "hz": 10000,
+        "source": 0,
+        "verifiedSource": true,
+        "paired": true,
+        "time": 100,
+        "contact": true,
+        "stable": true,
+        "strips": 1,
+        "revision": 1,
+        "fixture": "known single source",
+        "extraPF": 1,
+        "signal": [
+          0.9915010262062486,
+          0.08959807722627708
+        ],
+        "reference": [
+          0.9922933601411856,
+          0.09221382422944542
+        ]
+      },
+      {
+        "device": "SIMULATOR",
+        "mode": "model-F",
+        "route": 12,
+        "referenceRoute": 1,
+        "channel": 1,
+        "range": 5,
+        "hz": 10000,
+        "source": 68000,
+        "verifiedSource": true,
+        "paired": true,
+        "time": 1600,
+        "contact": true,
+        "stable": true,
+        "strips": 1,
+        "revision": 1,
+        "fixture": "known single source",
+        "extraPF": 1,
+        "signal": [
+          0.9696374674673839,
+          0.22896495071325787
+        ],
+        "reference": [
+          0.9579042417346335,
+          0.2817701404996415
+        ]
+      },
+      {
+        "device": "SIMULATOR",
+        "mode": "model-F",
+        "route": 12,
+        "referenceRoute": 1,
+        "channel": 1,
+        "range": 5,
+        "hz": 10000,
+        "source": 100000,
+        "verifiedSource": true,
+        "paired": true,
+        "time": 3100,
+        "contact": true,
+        "stable": true,
+        "strips": 1,
+        "revision": 1,
+        "fixture": "known single source",
+        "extraPF": 1,
+        "signal": [
+          0.9238113365525772,
+          0.36393546574043834
+        ],
+        "reference": [
+          0.8982671389721624,
+          0.43513350869961753
+        ]
+      }
+    ],
+    "p": {
+      "tap_pf": 2.2,
+      "input_pf": 8.5,
+      "rin": 500000000.0,
+      "guard": 4747.0,
+      "gbw": 7000000.0,
+      "isol": 333.3,
+      "switch": 240.0,
+      "branch_pf": 25.0,
+      "common_pf": 85.0,
+      "series": 474.7,
+      "cable_pf": 35.0,
+      "ad2_pf": 28.0,
+      "ad2_ohm": 975000.0,
+      "skew_ns": 40.0,
+      "gain": 0.998,
+      "offset": 0.002,
+      "leakage_na": 10.0,
+      "mux_na": 2500.0
+    },
+    "q": {
+      "tap_pf": 1.9899331195973722,
+      "input_pf": 8.207237956550564,
+      "rin": 615981990.484792,
+      "guard": 4726.794529363863,
+      "gbw": 7717318.013438486,
+      "isol": 330.7839071199765,
+      "switch": 178.83489570821453,
+      "branch_pf": 19.59853826665831,
+      "common_pf": 78.94374652703098,
+      "series": 473.48194760198874,
+      "cable_pf": 25.21176032233474,
+      "ad2_pf": 27.597423662164562,
+      "ad2_ohm": 987440.2234727116,
+      "skew_ns": 17.670479728495778,
+      "gain": 0.9993513773879037,
+      "offset": 0.001851218265973726,
+      "leakage_na": 6.49077348920394,
+      "mux_na": 1999.9739982418732
+    },
+    "absolute_deg": 5.016801958414308,
+    "relative_deg": 4.198577384048017,
+    "relative_db": 0.036387391731536094,
+    "residual_deg": 0.004377688020921008,
+    "residual_db": 0.010084253917659096
+  },
+  "refusedControls": [
+    {
+      "block": 1,
+      "field": "revision",
+      "value": 2,
+      "reason": "Different profile"
+    },
+    {
+      "block": 2,
+      "field": "device",
+      "value": "other",
+      "reason": "Different profile"
+    },
+    {
+      "block": 2,
+      "field": "strips",
+      "value": 2,
+      "reason": "No valid connection"
+    },
+    {
+      "block": 1,
+      "field": "channel",
+      "value": 3,
+      "reason": "Different profile"
+    },
+    {
+      "block": 2,
+      "field": "route",
+      "value": 4,
+      "reason": "Different profile"
+    },
+    {
+      "block": 1,
+      "field": "time",
+      "value": 100,
+      "reason": "Sequential blocks with simultaneous samples required"
+    },
+    {
+      "block": 2,
+      "field": "time",
+      "value": 5010,
+      "reason": "Sequential blocks with simultaneous samples required"
+    },
+    {
+      "block": 0,
+      "field": "paired",
+      "value": false,
+      "reason": "Sequential blocks with simultaneous samples required"
+    },
+    {
+      "block": 1,
+      "field": "source",
+      "value": 0,
+      "reason": "Unknown or incorrect standard"
+    },
+    {
+      "block": 2,
+      "field": "verifiedSource",
+      "value": false,
+      "reason": "Unknown or incorrect standard"
+    },
+    {
+      "block": 2,
+      "field": "stable",
+      "value": false,
+      "reason": "No valid connection"
+    },
+    {
+      "block": 1,
+      "field": "contact",
+      "value": false,
+      "reason": "No valid connection"
+    },
+    {
+      "block": 1,
+      "field": "reference",
+      "value": [
+        0,
+        0
+      ],
+      "reason": "Signal level"
+    },
+    {
+      "block": 1,
+      "field": "signal",
+      "value": [
+        0.88,
+        0
+      ],
+      "reason": "Witness mismatch"
+    },
+    {
+      "block": 0,
+      "field": "signal",
+      "value": [
+        0.5,
+        0
+      ],
+      "reason": "Through disagreement"
+    },
+    {
+      "block": 2,
+      "field": "signal",
+      "value": [
+        0.2,
+        0
+      ],
+      "reason": "Estimate outside target"
+    },
+    {
+      "block": 0,
+      "field": "mode",
+      "value": "cold",
+      "reason": "Simulated example only"
+    }
+  ]
+}

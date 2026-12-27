@@ -1,0 +1,31 @@
+{
+  "format": "Ohmkind-project-1",
+  "revision": 1,
+  "device": {
+    "name": "Quiet corner",
+    "lanes": [
+      {
+        "id": "sound",
+        "side": "high",
+        "trip": 60,
+        "r": 10000,
+        "c": 2200,
+        "polar": true
+      }
+    ],
+    "logic": "single",
+    "output": "lamp",
+    "wait": 150,
+    "noise": 100,
+    "deadline": 450,
+    "release": 500,
+    "size": "small",
+    "moves": {},
+    "locked": []
+  },
+  "pattern": [
+    "0011100011111100"
+  ],
+  "history": [],
+  "note": ""
+}

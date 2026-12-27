@@ -1,0 +1,36 @@
+{
+  "planned_slots": 18,
+  "planned_sessions": 54,
+  "participants": 0,
+  "sessions": 0,
+  "systems": {
+    "A": {
+      "name": "Standard solderless board + AD2",
+      "summary": null,
+      "families": {}
+    },
+    "B": {
+      "name": "Toastboard",
+      "summary": null,
+      "families": {}
+    },
+    "C": {
+      "name": "BenchGuide",
+      "summary": null,
+      "families": {}
+    }
+  },
+  "paired_time_seconds": {
+    "C minus A": {
+      "matched": 0,
+      "both_completed": null,
+      "including_timeouts": null
+    },
+    "C minus B": {
+      "matched": 0,
+      "both_completed": null,
+      "including_timeouts": null
+    }
+  },
+  "physical_effect": "UNVERIFIED"
+}

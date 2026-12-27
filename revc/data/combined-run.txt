@@ -1,0 +1,129 @@
+column 120 pads 17 vias 49 nets
+lead 9 pads 0 vias 4 nets
+hub 54 pads 6 vias 17 nets
+selector 336 pads 67 vias 136 nets
+Counter({'total': 735.76, 'system': 326.0, 'column': 219.24, 'selector': 64.88, 'lead': 43.0, 'B kelvin': 29.66, 'B cutoff': 26.579999999999995, 'B scan': 20.299999999999997, 'hub': 6.1})
+20 printed adapter codes, 60 sites, 160 orientations, minimum distance 4 and four optical refusals passed.
+Built BenchGuide-C.html 198162 characters
+18 participant slots, 54 sessions, six balanced orders. Empty study, paired arithmetic, timeouts and accounting checks passed.
+120 observations 105 post-repair 80 sweeps
+{
+  "all": {
+    "n": 120,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 15,
+    "missed_shorts": 0,
+    "p95_ms": 199.78070799999978,
+    "counts": {
+      "contact → contact": 15,
+      "capacitance → capacitance": 15,
+      "occupancy → occupancy": 15,
+      "performance → performance": 15,
+      "polarity → polarity": 15,
+      "short → short": 15,
+      "healthy → healthy": 15,
+      "wiring → wiring": 15
+    }
+  },
+  "passive": {
+    "n": 40,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 5,
+    "missed_shorts": 0,
+    "p95_ms": 39.52229099999977,
+    "counts": {
+      "polarity → polarity": 5,
+      "short → short": 5,
+      "healthy → healthy": 5,
+      "wiring → wiring": 5,
+      "performance → performance": 5,
+      "contact → contact": 5,
+      "capacitance → capacitance": 5,
+      "occupancy → occupancy": 5
+    }
+  },
+  "active": {
+    "n": 40,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 5,
+    "missed_shorts": 0,
+    "p95_ms": 340.2782080000002,
+    "counts": {
+      "capacitance → capacitance": 5,
+      "occupancy → occupancy": 5,
+      "performance → performance": 5,
+      "healthy → healthy": 5,
+      "wiring → wiring": 5,
+      "short → short": 5,
+      "polarity → polarity": 5,
+      "contact → contact": 5
+    }
+  },
+  "multistage": {
+    "n": 40,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 5,
+    "missed_shorts": 0,
+    "p95_ms": 189.1092920000001,
+    "counts": {
+      "contact → contact": 5,
+      "occupancy → occupancy": 5,
+      "short → short": 5,
+      "healthy → healthy": 5,
+      "polarity → polarity": 5,
+      "performance → performance": 5,
+      "wiring → wiring": 5,
+      "capacitance → capacitance": 5
+    }
+  },
+  "interventions": 105,
+  "verified": 105,
+  "dc_blind": 15,
+  "rlc": {
+    "R": {
+      "n": 20,
+      "correct": 20,
+      "max_relative_error": 0.00014809296600049038
+    },
+    "C": {
+      "n": 20,
+      "correct": 20,
+      "max_relative_error": 0.0003863372268364529
+    },
+    "L": {
+      "n": 20,
+      "correct": 20,
+      "max_relative_error": 0.00003448316683840602
+    },
+    "ambiguous": {
+      "n": 20,
+      "correct": 20,
+      "max_relative_error": null
+    }
+  }
+}
+40 withheld verdicts, 2800 resistor tag trials. Nominal mislabels 0 and refusals 0
+Revision regression 1-3-2-4, edited fixtures, unconfirmed supply path, stale calibration, mixed and matching station revisions passed.
+Serial beacon, guide, frame stability, stale disconnect, dark command, contact gating, expiry and reinsertion OK. 3 UI notifications.
+298 Python snapshots, all ten sensor stages, four fractional clocks, stalled reader, reconnect and conflicting data passed. 184 updates.
+Offline app mount, native controls, assembly, graph tabs, save/reopen, repair, part tryout, tune, file import, unsupported serial and replay passed.
+In-place graph, four-wire qualification, revision refresh, value substitution, uncertainty and active-stage refusal passed. 57 control actions.
+AC-only RC import verified. 6800 ohms, 100 nF. Source and nonpolar placement retained. Loaded DC, step, magnitude and phase practice checks passed.
+Verified 292 reachable actions, 360 alternative starts, 21 repairs, invalidation, ambiguous measurements, tag aliases and 20 codes.
+Scene count 900 actions 47 layout findings 0
+[]
+Rev C offline checks complete
+
+Integration note. The AC reader update was rebuilt before C classification, after the first HTML build line in this log. The scored file has 200688 characters. Verify the exact release bytes against build.json.

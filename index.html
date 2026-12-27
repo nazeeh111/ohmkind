@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BenchGuide · Assembly and verification</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#181818;background:#f6f7f9;font:14px/1.5 Geist,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.row,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:white;border-bottom:1px solid #ddd;padding:14px 4%}header b{font-size:19px;letter-spacing:-.6px}.fill{flex:1}small,.muted,label{color:#636363;font-size:13px}
+main{max-width:1320px;margin:auto;padding:24px 4%}button,select,input,.file{font:inherit;background:white;color:#191919;border-radius:6px;border:1px solid #d6d6d6;padding:7px 11px;cursor:pointer}button:hover,.file:hover{background:#eee}.dark,.dark:hover{background:#161616;color:white;border-color:#161616}.grid{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(300px,1fr);gap:18px;margin-top:18px}
+section,details{border:1px solid #ddd;border-radius:8px;background:#fff;padding:19px;min-width:0}h1,h2,p{margin:0}h1{font-size:24px;letter-spacing:-.7px;font-weight:600}h2,summary{font-size:16px;font-weight:600;letter-spacing:-.25px}summary{cursor:pointer}p{margin:10px 0}.bar{margin-top:14px}svg{display:block;width:100%;height:auto}header svg{width:32px}
+#board{background:#f7f7f7;margin:16px 0;border-radius:6px}#board text{font:14px system-ui;fill:#454545;text-anchor:middle}
+table{width:100%;border-collapse:collapse;margin:10px 0}td,th{text-align:left;border-bottom:1px solid #eee;padding:9px 5px}th{font-size:12px;color:#666;font-weight:500}td:last-child,th:last-child{text-align:right}td button{font-size:13px;padding:4px 9px}
+#verdict{font-size:24px;letter-spacing:-.6px;font-weight:550;margin-top:14px}.bad,#err{color:#b32125}.good{color:#256734}#err{white-space:pre-wrap}#err:not(:empty){margin-top:14px;background:#fff;padding:12px}
+#cue{border-left:3px solid #1d5fbf;padding-left:12px}textarea,pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,monospace;width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;background:#fafafa}textarea{height:230px}
+details{margin-top:18px}#plot text{font:12px system-ui;fill:#606060}.legend{font-size:12px;color:#666;margin:10px 0}.legend b{color:#1d5fbf}#chart:empty:after{display:block;padding:32px 0;content:'No valid response for this revision.';color:#666}
+@media(max-width:850px){.grid{grid-template-columns:1fr}main{padding:15px}section{padding:14px}header small{width:100%}.row{gap:8px}select{max-width:100%}}
+</style>
+<header><svg viewBox="0 0 32 32" fill="none" stroke="#191919" stroke-width="2.8"><path d="M5 25V7h12a5 5 0 0 1 0 10H9m8 0h4a5 5 0 0 1 0 10H12"/><circle cx="5" cy="26" r="2"/><circle cx="26" cy="7" r="2"/></svg><b>BenchGuide</b><span class="fill"></span><small>Local workspace　/　Hardware locked</small><label class="file">Import circuit<input hidden id="file" type="file" accept=".asc,.net,.cir,.sp,.txt"></label></header>
+<main>
+<div class="row"><h1>Assembly bench</h1><span class="fill"></span><select id="deck" aria-label="Design"><option value="passive">RC low-pass</option><option value="active">Buffered filter</option><option value="multistage">Two-stage filter</option><option value="custom">Custom circuit</option></select><select id="fault" aria-label="Synthetic fixture"></select><button id="run" class="dark">Run replay</button></div>
+<div id="err" role="alert"></div>
+<div class="grid" id="workspace">
+<section><div class="row"><h2>Socket map</h2><span class="fill"></span><small id="where"></small><label><input type="checkbox" id="alt"> Alternate layout</label></div>
+<div id="board"></div><div id="cue"></div></section>
+<section><div class="row"><h2>Diagnosis</h2><span class="fill"></span><small id="origin"></small></div><div id="verdict"></div><p id="next"></p><div id="checks"></div><div class="bar"><button id="fix">Replay repair</button><button id="export">Save record</button></div><p id="trace" role="status"></p></section>
+<section><div class="row"><h2>Response</h2><span class="fill"></span><select id="mode" aria-label="Response"><option value="step">Step · V</option><option value="db">Magnitude · dBV</option><option value="phase">Phase · °</option></select></div>
+<div class="legend"><b>━━ Recorded</b>　　 ┄┄ Simulation　　 ▨ Tolerance band</div><div id="chart"></div></section>
+<section><h2>Pin guide</h2><div id="pins"></div><small>Each numbered strip connects A through E. Select a pin for its lamp command.</small></section>
+</div>
+<details id="design"><summary>Design and output node</summary><p>Edit a linear deck or supported LTspice schematic. Editing invalidates prior results.</p><textarea id="src" spellcheck="false" aria-label="Circuit text"></textarea><div class="row"><label>Output <input id="out" value="out" size="9"></label><button id="plan">Check plan</button></div></details>
+<details id="records"><summary>Observations and repair history</summary><p>Load or edit a case record. Any observation or design change invalidates its capture. Use a fresh, higher revision for a repair.</p>
+<label class="file">Load JSON<input hidden type="file" id="jsonfile" accept=".json"></label><p></p><textarea id="raw" aria-label="Case JSON" spellcheck="false"></textarea><div class="row"><button id="check">Check record</button><button id="keep">Mark as before repair</button><button id="compare">Verify new record</button></div><pre id="log">No manual comparison yet.</pre></details>
+<p class="muted">Research prototype · No live power or test commands · No mains</p>
+</main>
+<script>
+const $=id=>document.getElementById(id), txt=(id,s)=>$(id).textContent=s
+let state,examples,selected,manual=false,previous,version=0
+const names={healthy:'Within limits',capacitance:'Capacitance mismatch',occupancy:'Empty socket',contact:'Poor contact',wiring:'Wiring mismatch',polarity:'Reversed polarity',short:'Supply short',performance:'Response outside limits',unknown:'Insufficient evidence',unobserved:'Plan checked'}
+const escapeText=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+async function api(data){
+ const r=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ const v=await r.json(); if(!r.ok)throw Error(v.error);return v
+}
+function clear(){version++;state=null;$('workspace').style.display='none';txt('err','Results invalidated. Check the new revision.')}
+function draw(ref,index){
+ selected=[ref,index]
+ const plan=state.plan, obs=state.case?.obs.parts, hole=plan[ref][index], actual=obs?.[ref]?.pins[index]?.hole
+ let svg='<svg viewBox="0 0 620 264" role="img" aria-label="12 socket strips with five holes each">'
+ for(let j=1;j<=12;j++){
+ const x=27+45*j-20, on=+hole.slice(1)==j
+ svg+='<rect x="'+(x-17)+'" y="45" width="34" height="172" rx="8" fill="'+(on?'#dae8fa':'#e4e4e4')+'"/><text x="'+x+'" y="246">'+j+'</text><circle cx="'+x+'" cy="19" r="5" fill="'+(on?'#1d5fbf':'#ccc')+'"/>'
+ for(let k=0;k<5;k++){
+ let y=64+k*33,h='ABCDE'[k]+j, used=Object.values(plan).flat().includes(h)
+ if(j==1)svg+='<text x="16" y="'+(y+5)+'">'+'ABCDE'[k]+'</text>'
+ svg+='<circle cx="'+x+'" cy="'+y+'" r="10" fill="white"/><circle cx="'+x+'" cy="'+y+'" r="'+(h==hole?9:6)+'" fill="'+(h==hole?'#1d5fbf':used?'#222':'#bababa')+'"/>'
+ if(actual==h&&h!=hole)svg+='<circle cx="'+x+'" cy="'+y+'" r="12" stroke="#b32125" stroke-width="2" fill="none"/>'
+ }}
+ $('board').innerHTML=svg+'</svg>'
+ let n=state.parts[ref].nets[index],pol='CV'.includes(ref[0])?(index?'−':'+'):ref[0]=='E'?['output +','output −','sense +','sense −'][index]:''
+ txt('cue',ref+' · pin '+(index+1)+' '+pol+' → '+hole+'　/　'+n+'　·　CUE <seq> '+hole.slice(1)+' '+('ABCDE'.indexOf(hole[0])+1))
+ let pin=obs?.[ref]?.pins[index]
+ const loc=n=>Object.keys(state.parts).flatMap(r=>state.parts[r].nets.map((m,i)=>m==n?plan[r][i]:null)).filter(Boolean)
+ const probes=document.createElement('div')
+ probes.className='muted'
+ probes.textContent='Same net: '+loc(n).join(' · ')+'　/　Probe OUT: '+(loc(state.case?.out||$('out').value)[0]||'unassigned')+'　/　REF: '+loc('0')[0]
+ $('cue').append(probes)
+ if(pin)$('cue').append(document.createElement('br'),document.createTextNode('Observed '+pin.hole+' · '+(pin.occupied===true?'occupied':pin.occupied===false?'empty':'unknown')+' · contact '+pin.contact))
+}
+function plot(){
+ const mode=$('mode').value
+ $('chart').replaceChildren()
+ if(!state?.nominal)return
+ let a=state.case.capture.samples[mode],b=state.nominal[mode],bounds=state.bounds[mode],v=[...a,...bounds.flat()],hi=Math.max(...v),lo=Math.min(...v),step=mode=='step'
+ const x=i=>56+514*(step?i/(a.length-1):Math.log10(state.frequencies[i]/10)/3), y=t=>14+142*(hi-t)/(hi-lo||1), pts=row=>row.map((v,i)=>x(i)+','+y(v))
+ let s='<svg id="plot" viewBox="0 0 610 202">'
+ for(let i=0;i<=4;i++){let cy=14+i*35.5;s+='<path d="M56 '+cy+'H570" stroke="#eee"/><text x="47" y="'+(cy+4)+'" text-anchor="end">'+(hi-(hi-lo)*i/4).toFixed(2)+'</text>'}
+ for(let i of (step?[0,19,39,59]:[0,2,4,6]))s+='<text x="'+x(i)+'" y="185" text-anchor="middle">'+(step?((i+1)*.05).toFixed(2)+' ms':state.frequencies[i]+' Hz')+'</text>'
+ $('chart').innerHTML=s+'<polygon fill="#e9e9e9" points="'+pts(bounds.map(q=>q[0])).concat(pts(bounds.map(q=>q[1])).reverse()).join(' ')+'"/><polyline fill="none" stroke="#555" stroke-width="2" stroke-dasharray="5 4" points="'+pts(b).join(' ')+'"/><polyline fill="none" stroke="#1d5fbf" stroke-width="2.5" points="'+pts(a).join(' ')+'"/></svg>'
+}
+function render(v,isManual){
+ state=v;manual=isManual;$('workspace').style.display='';txt('err','');txt('trace','')
+ txt('verdict',names[v.diagnosis]||v.diagnosis);txt('next',v.next+(v.follow_up?' Suggested check · '+v.follow_up.check+'.':''))
+ txt('origin',isManual?'User record':v.case?'Synthetic replay':'Plan only')
+ txt('where','Equivalent plan')
+ $('fix').hidden=!v.case||isManual||['unknown','healthy'].includes(v.diagnosis)
+ $('export').hidden=!v.case
+ $('raw').value=v.case?JSON.stringify(v.case,null,2):''
+ let s='<table><tr><th>Check</th><th>Result</th></tr>'
+ for(let [k,r] of Object.entries(v.checks))s+='<tr><td>'+({dc:'DC · '+v.case.capture.samples.dc[0].toFixed(3)+' V',step:'Step response',db:'Magnitude',phase:'Phase'})[k]+'</td><td class="'+(r.pass?'good':'bad')+'">'+(r.pass?'Pass':'Fail')+'</td></tr>'
+ $('checks').innerHTML=Object.keys(v.checks).length?s+'</table>':''
+ let t='<table><tr><th>Part</th><th>Value</th><th>Pin order</th></tr>'
+ for(let [r,hs] of Object.entries(v.plan))t+='<tr><td>'+escapeText(r)+'</td><td>'+escapeText(v.parts[r].label)+'</td><td>'+hs.map((h,i)=>'<button data-ref="'+r+'" data-i="'+i+'">'+h+'</button>').join(' ')+'</td></tr>'
+ $('pins').innerHTML=t+'</table>';document.querySelectorAll('[data-ref]').forEach(b=>b.onclick=()=>draw(b.dataset.ref,+b.dataset.i))
+ let ref=Object.keys(v.parts).find(r=>v.case?.obs.parts[r]?.pins.some(p=>p.contact!='good'||p.occupied!==true))||Object.keys(v.parts).find(r=>r.startsWith('C'))||Object.keys(v.parts)[0]
+ draw(ref,0);plot()
+ if(v.case){
+ const net=document.createElement('pre')
+ net.textContent=Object.entries(v.as_built).map(([k,p])=>k+'  '+p.nets.join(' → ')+'  '+(p.value==null?'':Number(p.value).toPrecision(4))).join('\n')
+ $('pins').append('Reconstructed nodes · SI units',net)
+ }
+}
+async function run(action='fixture',repair=false){
+ let token=++version
+ try{
+ const before=state?.case
+ const data=action=='check'?{action,case:JSON.parse($('raw').value)}:{action,src:$('src').value,out:$('out').value,fault:repair?'healthy':$('fault').value,alternate:$('alt').checked,rev:repair?before.obs.revision+1:1}
+ let v=await api(data),trace=repair?await api({action:'verify',before,after:v.case}):null
+ if(token!==version)return
+ render(v,action=='check')
+ if(trace){txt('trace',trace.verified_replay?'Repair replay passed · 6 checks repeated':'Repair unconfirmed');txt('log',JSON.stringify(trace,null,2));$('fault').value='healthy'}
+ }catch(e){if(token==version){clear();txt('err',e.message)}}
+}
+function load(){if($('deck').value=='custom'){$('design').open=true;clear();return}
+ $('src').value=examples[$('deck').value];$('out').value='out';run()}
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;let bytes=await f.arrayBuffer();$('src').value=new TextDecoder(new Uint8Array(bytes)[0]==255?'utf-16le':'utf-8').decode(bytes);$('deck').value='custom';$('design').open=true;run('plan')}
+$('jsonfile').onchange=async e=>{if(e.target.files[0]){$('raw').value=await e.target.files[0].text();run('check')}}
+$('deck').onchange=load;$('mode').onchange=plot;$('plan').onclick=()=>run('plan');$('run').onclick=()=>run();$('check').onclick=()=>run('check')
+$('fault').onchange=clear;$('alt').onchange=()=>run();$('fix').onclick=()=>run('fixture',true);$('raw').oninput=clear
+$('src').oninput=$('out').oninput=()=>{$('deck').value='custom';clear()}
+$('keep').onclick=()=>{if(state?.case){previous=state.case;txt('log','Before record saved for this session.')}else txt('log','Check a record first.')}
+$('compare').onclick=async()=>{try{if(!previous||!state?.case)throw Error('Mark the old record and check a new one first.');txt('log',JSON.stringify(await api({action:'verify',before:previous,after:state.case}),null,2))}catch(e){txt('log',e.message)}}
+$('export').onclick=()=>{const a=document.createElement('a');a.download='benchguide.json';a.href=URL.createObjectURL(new Blob([$('raw').value],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+fetch('/examples').then(r=>r.json()).then(d=>{examples=d.examples;for(let k of d.faults)$('fault').add(new Option('Replay · '+k,k));$('fault').value='capacitance';load()})
+</script></html>

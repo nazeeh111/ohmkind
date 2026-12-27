@@ -1,0 +1,176 @@
+[
+  {
+    "plant": "heat",
+    "stress": 0.75,
+    "nominal": {
+      "peak": 44.1175320247353,
+      "duty": 0.10694444444444444,
+      "flips": 4
+    },
+    "faults": {
+      "stuck": 48.550301281653304,
+      "open": 48.550301281653304,
+      "drift": 48.550301281653304
+    },
+    "proposed": {
+      "rule": "average 3\nabove 0.71\nbelow 0.63\nhold 2\noutput led",
+      "peak": 38.607104348613554,
+      "duty": 0.19583333333333333,
+      "changes": 12
+    }
+  },
+  {
+    "plant": "heat",
+    "stress": 1,
+    "nominal": {
+      "peak": 44.36285874388329,
+      "duty": 0.21805555555555556,
+      "flips": 7
+    },
+    "faults": {
+      "stuck": 57.40040170887107,
+      "open": 57.40040170887107,
+      "drift": 50.22378184748701
+    },
+    "proposed": {
+      "rule": "average 3\nabove 0.71\nbelow 0.63\nhold 2\noutput led",
+      "peak": 38.84624910687666,
+      "duty": 0.35138888888888886,
+      "changes": 16
+    }
+  },
+  {
+    "plant": "heat",
+    "stress": 1.25,
+    "nominal": {
+      "peak": 44.519663626433804,
+      "duty": 0.35833333333333334,
+      "flips": 8
+    },
+    "faults": {
+      "stuck": 66.25050213608885,
+      "open": 66.25050213608885,
+      "drift": 50.4278603665074
+    },
+    "proposed": {
+      "rule": "average 3\nabove 0.71\nbelow 0.63\nhold 2\noutput led",
+      "peak": 39.0408814517731,
+      "duty": 0.49027777777777776,
+      "changes": 15
+    }
+  },
+  {
+    "plant": "tank",
+    "stress": 0.75,
+    "nominal": {
+      "peak": 68.44919914946348,
+      "duty": 0.13333333333333333,
+      "flips": 4
+    },
+    "faults": {
+      "stuck": 90.29542549544638,
+      "open": 90.29542549544638,
+      "drift": 80.13685685888534
+    },
+    "proposed": {
+      "rule": "average 3\nabove 0.66\nbelow 0.4\nhold 2\noutput led",
+      "peak": 53.269287362249756,
+      "duty": 0.175,
+      "changes": 4
+    }
+  },
+  {
+    "plant": "tank",
+    "stress": 1,
+    "nominal": {
+      "peak": 69.03913913916365,
+      "duty": 0.2652777777777778,
+      "flips": 6
+    },
+    "faults": {
+      "stuck": 100,
+      "open": 100,
+      "drift": 80.82068483411503
+    },
+    "proposed": {
+      "rule": "average 3\nabove 0.66\nbelow 0.58\nhold 2\noutput led",
+      "peak": 53.70806225347771,
+      "duty": 0.31527777777777777,
+      "changes": 14
+    }
+  },
+  {
+    "plant": "tank",
+    "stress": 1.25,
+    "nominal": {
+      "peak": 69.37122590297184,
+      "duty": 0.39166666666666666,
+      "flips": 6
+    },
+    "faults": {
+      "stuck": 100,
+      "open": 100,
+      "drift": 81.47481189551272
+    },
+    "proposed": {
+      "rule": "average 3\nabove 0.66\nbelow 0.58\nhold 2\noutput led",
+      "peak": 54.48133422403237,
+      "duty": 0.4666666666666667,
+      "changes": 14
+    }
+  },
+  {
+    "plant": "sun",
+    "stress": 0.75,
+    "nominal": {
+      "peak": 81.43499999999987,
+      "duty": 0,
+      "flips": 0
+    },
+    "faults": {
+      "stuck": 81.43499999999987,
+      "open": 81.43499999999987,
+      "drift": 81.43499999999987
+    }
+  },
+  {
+    "plant": "sun",
+    "stress": 1,
+    "nominal": {
+      "peak": 90.39711929788169,
+      "duty": 0.2152777777777778,
+      "flips": 12
+    },
+    "faults": {
+      "stuck": 99.99999999999987,
+      "open": 99.99999999999987,
+      "drift": 99.99983402497264
+    },
+    "proposed": {
+      "rule": "average 3\nabove 0.6\nbelow 0.52\nhold 2\noutput led",
+      "peak": 70.3390069760327,
+      "duty": 0.5944444444444444,
+      "changes": 30
+    }
+  },
+  {
+    "plant": "sun",
+    "stress": 1.25,
+    "nominal": {
+      "peak": 91.08720105819495,
+      "duty": 0.38055555555555554,
+      "flips": 21
+    },
+    "faults": {
+      "stuck": 99.99999999999994,
+      "open": 99.99999999999994,
+      "drift": 99.99933424358912
+    },
+    "proposed": {
+      "rule": "average 3\nabove 0.73\nbelow 0.55\nhold 2\noutput led",
+      "peak": 78.78154943877156,
+      "duty": 0.5930555555555556,
+      "changes": 25
+    }
+  }
+]

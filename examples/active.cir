@@ -1,0 +1,6 @@
+* Buffered filter with ideal VCVS
+V1 in 0 1
+R1 in mid 10k
+C1 mid 0 100n
+E1 out 0 mid 0 1.2
+.end

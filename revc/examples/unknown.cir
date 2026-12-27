@@ -1,0 +1,4 @@
+* Stop rather than treating a subcircuit as a passive part.
+V1 in 0 1
+X1 in out 0 LM358
+.end

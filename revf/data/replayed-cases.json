@@ -1,0 +1,75 @@
+{
+  "fixture": "Local simulation. Run from the same sample inputs and tolerance settings as the checked revision.",
+  "examples": [
+    {
+      "id": "fern",
+      "cases": 102,
+      "failed": 0,
+      "samples": 11475
+    },
+    {
+      "id": "path",
+      "cases": 102,
+      "failed": 0,
+      "samples": 11475
+    },
+    {
+      "id": "door",
+      "cases": 10,
+      "failed": 0,
+      "samples": 1350
+    },
+    {
+      "id": "desk",
+      "cases": 102,
+      "failed": 0,
+      "samples": 11475
+    },
+    {
+      "id": "pool",
+      "cases": 10,
+      "failed": 0,
+      "samples": 1125
+    },
+    {
+      "id": "hush",
+      "cases": 10,
+      "failed": 0,
+      "samples": 1125
+    },
+    {
+      "id": "box",
+      "cases": 102,
+      "failed": 0,
+      "samples": 11475
+    },
+    {
+      "id": "dusk",
+      "cases": 10,
+      "failed": 0,
+      "samples": 1125
+    },
+    {
+      "id": "zero",
+      "cases": 102,
+      "failed": 17,
+      "samples": 11475
+    },
+    {
+      "id": "slow",
+      "cases": 102,
+      "failed": 17,
+      "samples": 11475
+    },
+    {
+      "id": "small",
+      "cases": 102,
+      "failed": 0,
+      "samples": 11475
+    }
+  ],
+  "samples": 85050,
+  "starterCases": 448,
+  "failures": 34,
+  "exportRows": 85050
+}

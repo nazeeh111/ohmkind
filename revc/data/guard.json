@@ -1,0 +1,11 @@
+{
+  "triangles": 3032,
+  "vertices": 1468,
+  "components": 1,
+  "passages": 25,
+  "volume_mm3": 3452.116,
+  "nominal_depth_mm": 4.642,
+  "aligned_checks": 20,
+  "blocked_pose_checks": 420,
+  "scope": "Nominal rigid geometry only. No retention, optical, tolerance or safety qualification."
+}

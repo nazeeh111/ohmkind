@@ -1,0 +1,55 @@
+ref,part,pin,net,x_mm,y_from_bottom_mm
+J1,2.54 mm header,1,DV,5.08,56.515
+J1,2.54 mm header,2,DG,5.08,53.975
+J1,2.54 mm header,3,SDI,5.08,51.435
+J1,2.54 mm header,4,CLK,5.08,48.895
+J1,2.54 mm header,5,LATCH,5.08,46.355
+J1,2.54 mm header,6,BLANK,5.08,43.815
+J1,2.54 mm header,7,A0,5.08,41.275
+J1,2.54 mm header,8,A1,5.08,38.735
+J1,2.54 mm header,9,A2,5.08,36.195
+J1,2.54 mm header,10,ADC,5.08,33.655
+J1,2.54 mm header,11,LAST,5.08,31.115
+J2,Captive logic trunk. Solder only,1,DV,65.405,56.515
+J2,Captive logic trunk. Solder only,2,DG,65.405,53.975
+J2,Captive logic trunk. Solder only,3,DI,65.405,51.435
+J2,Captive logic trunk. Solder only,4,DO,65.405,48.895
+J2,Captive logic trunk. Solder only,5,SCK,65.405,46.355
+J2,Captive logic trunk. Solder only,6,LAT,65.405,43.815
+J2,Captive logic trunk. Solder only,7,OE,65.405,41.275
+J2,Captive logic trunk. Solder only,8,A0,65.405,38.735
+J2,Captive logic trunk. Solder only,9,A1,65.405,36.195
+J2,Captive logic trunk. Solder only,10,A2,65.405,33.655
+J2,Captive logic trunk. Solder only,11,BUS,65.405,31.115
+R1,10k,1,DV,16.51,59.055
+R1,10k,2,OE,26.67,59.055
+R2,100R,1,SDI,16.51,53.34
+R2,100R,2,DI,26.67,53.34
+R3,100R,1,CLK,16.51,48.26
+R3,100R,2,SCK,26.67,48.26
+R4,100R,1,LATCH,16.51,43.18
+R4,100R,2,LAT,26.67,43.18
+R5,100R,1,BLANK,16.51,38.1
+R5,100R,2,OE,26.67,38.1
+R6,100R,1,DO,16.51,33.02
+R6,100R,2,LAST,26.67,33.02
+R7,10k 0.1%,1,DV,41.275,32.385
+R7,10k 0.1%,2,BUS,51.435,32.385
+R8,470R,1,BUS,41.275,26.035
+R8,470R,2,ADC,51.435,26.035
+C1,1u,1,DV,28.575,15.875
+C1,1u,2,DG,33.655,15.875
+C2,1n,1,ADC,28.575,9.525
+C2,1n,2,DG,31.115,9.525
+R9,47k,1,SCK,44.45,60.325
+R9,47k,2,DG,54.61,60.325
+R10,47k,1,LAT,44.45,55.88
+R10,47k,2,DG,54.61,55.88
+R11,47k,1,DI,44.45,51.435
+R11,47k,2,DG,54.61,51.435
+R12,47k,1,A0,44.45,46.99
+R12,47k,2,DG,54.61,46.99
+R13,47k,1,A1,44.45,42.545
+R13,47k,2,DG,54.61,42.545
+R14,47k,1,A2,44.45,38.1
+R14,47k,2,DG,54.61,38.1

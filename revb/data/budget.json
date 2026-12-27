@@ -1,0 +1,49 @@
+{
+  "logic_cases": 480,
+  "loading": [
+    {
+      "source_ohms": 1000,
+      "loss_dc_pct": 0.01109876803674792,
+      "additional_loss_db": 0.019019080082604806,
+      "phase_deg": -3.790240138091355,
+      "settle_0p1pct_us": 7.283419482124147,
+      "leakage_10nA_mv": 0.11100000000000002
+    },
+    {
+      "source_ohms": 10000,
+      "loss_dc_pct": 0.02009596071189691,
+      "additional_loss_db": 0.06204444287596729,
+      "phase_deg": -6.840136392842842,
+      "settle_0p1pct_us": 13.187707975913233,
+      "leakage_10nA_mv": 0.201
+    },
+    {
+      "source_ohms": 100000,
+      "loss_dc_pct": 0.10997891321654858,
+      "additional_loss_db": 1.556241306582748,
+      "phase_deg": -33.28357750000867,
+      "settle_0p1pct_us": 72.17220474309151,
+      "leakage_10nA_mv": 1.1010000000000002
+    },
+    {
+      "source_ohms": 1000000,
+      "loss_dc_pct": 0.9999990099999901,
+      "additional_loss_db": 15.63827449471534,
+      "phase_deg": -80.48946218336624,
+      "settle_0p1pct_us": 656.2361018289125,
+      "leakage_10nA_mv": 10.101
+    }
+  ],
+  "phase_skew_1us_10khz_deg": 3.6,
+  "step_1pC_95pF_mv": 10.526315789473685,
+  "max_assumed_short_mA": 4.298302170642596,
+  "timer_typical_4p5V_only_ms": 272.99999999999994,
+  "timer_external_RC_only_ms": [
+    256.75649999999996,
+    289.5165
+  ],
+  "contact_Voc_mV": 8.92325996430696,
+  "contact_Ishort_uA": 35.78884580972264,
+  "first_to_last_request_min_ms": 4050,
+  "step_timing_half_sample_us": 5
+}

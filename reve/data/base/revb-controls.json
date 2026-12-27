@@ -1,0 +1,33 @@
+{
+  "abstentions": 2,
+  "conservative_accuracy": 0.967741935483871,
+  "correct": 60,
+  "coverage": 0.967741935483871,
+  "false_alarms": 0,
+  "interventions": 48,
+  "matrix": {
+    "capacitance": {
+      "capacitance": 12
+    },
+    "contact": {
+      "contact": 12
+    },
+    "dropout": {
+      "unknown": 2
+    },
+    "healthy": {
+      "healthy": 12
+    },
+    "occupancy": {
+      "occupancy": 12
+    },
+    "performance": {
+      "performance": 12
+    }
+  },
+  "misses": 0,
+  "p95_ms": 916.992668453895,
+  "passed": 48,
+  "scorable": 60,
+  "total": 62
+}

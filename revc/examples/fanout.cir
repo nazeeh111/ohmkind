@@ -1,0 +1,9 @@
+* Equal parallel loads. The return and output each need jumper extensions.
+V1 in 0 1
+R1 in out 10k
+R2 out 0 100k
+R3 out 0 100k
+R4 out 0 100k
+R5 out 0 100k
+R6 out 0 100k
+.end

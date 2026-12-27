@@ -1,0 +1,119 @@
+{
+  "all": {
+    "n": 144,
+    "correct": 144,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 18,
+    "missed_shorts": 0,
+    "p50_ms": 4.7842,
+    "p95_ms": 516.5101,
+    "max_ms": 798.1873,
+    "counts": {
+      "short → short": 18,
+      "capacitance → capacitance": 18,
+      "wiring → wiring": 18,
+      "healthy → healthy": 18,
+      "performance → performance": 18,
+      "occupancy → occupancy": 18,
+      "polarity → polarity": 18,
+      "contact → contact": 18
+    }
+  },
+  "passive": {
+    "n": 48,
+    "correct": 48,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 6,
+    "missed_shorts": 0,
+    "p50_ms": 3.7817,
+    "p95_ms": 369.1374,
+    "max_ms": 620.603,
+    "counts": {
+      "performance → performance": 6,
+      "occupancy → occupancy": 6,
+      "wiring → wiring": 6,
+      "healthy → healthy": 6,
+      "polarity → polarity": 6,
+      "capacitance → capacitance": 6,
+      "contact → contact": 6,
+      "short → short": 6
+    }
+  },
+  "active": {
+    "n": 48,
+    "correct": 48,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 6,
+    "missed_shorts": 0,
+    "p50_ms": 6.0512,
+    "p95_ms": 516.5101,
+    "max_ms": 650.8637,
+    "counts": {
+      "short → short": 6,
+      "capacitance → capacitance": 6,
+      "wiring → wiring": 6,
+      "healthy → healthy": 6,
+      "polarity → polarity": 6,
+      "performance → performance": 6,
+      "contact → contact": 6,
+      "occupancy → occupancy": 6
+    }
+  },
+  "multistage": {
+    "n": 48,
+    "correct": 48,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 6,
+    "missed_shorts": 0,
+    "p50_ms": 6.1138,
+    "p95_ms": 554.468,
+    "max_ms": 798.1873,
+    "counts": {
+      "capacitance → capacitance": 6,
+      "performance → performance": 6,
+      "wiring → wiring": 6,
+      "contact → contact": 6,
+      "short → short": 6,
+      "healthy → healthy": 6,
+      "polarity → polarity": 6,
+      "occupancy → occupancy": 6
+    }
+  },
+  "interventions": 126,
+  "verified": 126,
+  "dc_blind": 18,
+  "rlc": {
+    "R": {
+      "n": 28,
+      "correct": 28,
+      "max_relative_error": 0.00024477931702771016
+    },
+    "C": {
+      "n": 28,
+      "correct": 28,
+      "max_relative_error": 0.00029089465411513693
+    },
+    "L": {
+      "n": 28,
+      "correct": 28,
+      "max_relative_error": 0.00004460756995050552
+    },
+    "ambiguous": {
+      "n": 28,
+      "correct": 28,
+      "max_relative_error": null
+    }
+  }
+}

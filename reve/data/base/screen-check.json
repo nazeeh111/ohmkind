@@ -1,0 +1,856 @@
+{
+  "total": 1186,
+  "widgets": 45960,
+  "smallTargets": 0,
+  "targets": [
+    "answer",
+    "apply-editor",
+    "assemble",
+    "back",
+    "band-color",
+    "band-index",
+    "bank",
+    "baud",
+    "bit-cursor",
+    "book",
+    "book-chart",
+    "brief",
+    "camera-demo",
+    "camera-start",
+    "camera-twin",
+    "clue",
+    "compile",
+    "confirm-lead",
+    "connect",
+    "cursor",
+    "decode",
+    "dismiss",
+    "disturbance",
+    "draw-apply",
+    "draw-clear",
+    "draw-example",
+    "draw-new",
+    "draw-tool",
+    "drawing-grid",
+    "edge",
+    "extra-pf",
+    "fault",
+    "field-brief",
+    "field-deck",
+    "field-drawName",
+    "field-drawVal",
+    "field-editOut",
+    "field-editTitle",
+    "field-frequency",
+    "field-goal",
+    "field-markCode",
+    "field-out",
+    "field-rule",
+    "field-runName",
+    "field-runNote",
+    "field-search",
+    "field-source",
+    "field-specTarget",
+    "field-target",
+    "field-value",
+    "file",
+    "file-open",
+    "first",
+    "first-end",
+    "first-start",
+    "fit-time",
+    "follow",
+    "go",
+    "goal-type",
+    "guess",
+    "hole",
+    "hz",
+    "import",
+    "inspect",
+    "kit",
+    "lane",
+    "layer",
+    "layout",
+    "lesson",
+    "level",
+    "load-hz",
+    "load-mode",
+    "logic-demo",
+    "logic-program",
+    "logic-zoom",
+    "mark",
+    "mark-mode",
+    "mark-try",
+    "match-demo",
+    "measure",
+    "mode",
+    "mystery",
+    "next-node",
+    "next-part",
+    "orbit",
+    "overlay-node",
+    "part",
+    "pin",
+    "pin-design",
+    "place",
+    "plant",
+    "play",
+    "prev-part",
+    "probe-node",
+    "probes",
+    "program",
+    "read-code",
+    "reader",
+    "rec-open",
+    "rec-step",
+    "rec-trace",
+    "recent",
+    "recording",
+    "remove",
+    "repair",
+    "repair-do",
+    "replace",
+    "reset-loading",
+    "restart",
+    "run",
+    "sample",
+    "sample-sweep",
+    "save",
+    "schema",
+    "see-pin",
+    "set-hz",
+    "source-ohms",
+    "spec-band",
+    "spec-mode",
+    "spec-part",
+    "spec-run",
+    "station-open",
+    "station-step",
+    "stim",
+    "stress",
+    "surface",
+    "sweep-part",
+    "sweep-set",
+    "sym-page",
+    "synthesize",
+    "sys-apply",
+    "sys-search",
+    "sys-trace",
+    "sys-undo",
+    "taps",
+    "tick",
+    "tour-next",
+    "tour-play",
+    "tour-prev",
+    "trace",
+    "try-sweep",
+    "tune",
+    "tune-apply",
+    "tune-next",
+    "undo-design",
+    "use-proposal",
+    "value",
+    "values",
+    "view",
+    "window",
+    "yaw",
+    "zoom"
+  ],
+  "scenes": [
+    {
+      "key": "studio",
+      "n": 17,
+      "ms": 6899.11
+    },
+    {
+      "key": "notebook",
+      "n": 17,
+      "ms": 2326.79
+    },
+    {
+      "key": "station",
+      "n": 17,
+      "ms": 15.52
+    },
+    {
+      "key": "markings",
+      "n": 17,
+      "ms": 812.47
+    },
+    {
+      "key": "logic",
+      "n": 17,
+      "ms": 2047.52
+    },
+    {
+      "key": "probes",
+      "n": 17,
+      "ms": 1401.93
+    },
+    {
+      "key": "recordings",
+      "n": 17,
+      "ms": 1324.04
+    },
+    {
+      "key": "spec",
+      "n": 17,
+      "ms": 782.16
+    },
+    {
+      "key": "systems",
+      "n": 17,
+      "ms": 2719.96
+    },
+    {
+      "key": "build",
+      "n": 17,
+      "ms": 6902.98
+    },
+    {
+      "key": "test",
+      "n": 17,
+      "ms": 2590.92
+    },
+    {
+      "key": "program",
+      "n": 17,
+      "ms": 1240.28
+    },
+    {
+      "key": "learn",
+      "n": 17,
+      "ms": 98.07
+    },
+    {
+      "key": "parts",
+      "n": 17,
+      "ms": 285.72
+    },
+    {
+      "key": "evidence",
+      "n": 17,
+      "ms": 17.64
+    },
+    {
+      "key": "sweep",
+      "n": 17,
+      "ms": 2557.59
+    },
+    {
+      "key": "history",
+      "n": 17,
+      "ms": 18.19
+    },
+    {
+      "key": "import",
+      "n": 17,
+      "ms": 1282.07
+    },
+    {
+      "key": "projects",
+      "n": 17,
+      "ms": 5834.99
+    },
+    {
+      "key": "hardware",
+      "n": 17,
+      "ms": 5892.17
+    },
+    {
+      "key": "loading",
+      "n": 17,
+      "ms": 1547.04
+    },
+    {
+      "key": "tour",
+      "n": 17,
+      "ms": 5509.46
+    },
+    {
+      "key": "lab",
+      "n": 17,
+      "ms": 2875.36
+    },
+    {
+      "key": "optimize",
+      "n": 17,
+      "ms": 1817.34
+    },
+    {
+      "key": "goals",
+      "n": 17,
+      "ms": 1079.46
+    },
+    {
+      "key": "challenge",
+      "n": 17,
+      "ms": 573.57
+    },
+    {
+      "key": "draw",
+      "n": 17,
+      "ms": 41
+    },
+    {
+      "key": "editor",
+      "n": 17,
+      "ms": 1158.05
+    },
+    {
+      "key": "commands",
+      "n": 17,
+      "ms": 53.49
+    },
+    {
+      "key": "camera",
+      "n": 17,
+      "ms": 6885.75
+    },
+    {
+      "key": "access",
+      "n": 17,
+      "ms": 30.55
+    },
+    {
+      "key": "cases",
+      "n": 17,
+      "ms": 247.11
+    },
+    {
+      "key": "finding-contact",
+      "n": 6,
+      "ms": 344.45
+    },
+    {
+      "key": "finding-wiring",
+      "n": 6,
+      "ms": 20.32
+    },
+    {
+      "key": "finding-capacitance",
+      "n": 6,
+      "ms": 1076.52
+    },
+    {
+      "key": "finding-occupancy",
+      "n": 6,
+      "ms": 854.92
+    },
+    {
+      "key": "finding-performance",
+      "n": 6,
+      "ms": 1380.41
+    },
+    {
+      "key": "finding-polarity",
+      "n": 6,
+      "ms": 678.48
+    },
+    {
+      "key": "finding-short",
+      "n": 6,
+      "ms": 87.93
+    },
+    {
+      "key": "finding-healthy",
+      "n": 6,
+      "ms": 242.73
+    },
+    {
+      "key": "repair",
+      "n": 6,
+      "ms": 468.47
+    },
+    {
+      "key": "history2",
+      "n": 6,
+      "ms": 7.8
+    },
+    {
+      "key": "camera-demo",
+      "n": 6,
+      "ms": 603.82
+    },
+    {
+      "key": "scene-tall",
+      "n": 6,
+      "ms": 1831.13
+    },
+    {
+      "key": "scene-flat",
+      "n": 6,
+      "ms": 2032.03
+    },
+    {
+      "key": "scene-zoom",
+      "n": 6,
+      "ms": 1820.73
+    },
+    {
+      "key": "scene-probes",
+      "n": 6,
+      "ms": 1208.54
+    },
+    {
+      "key": "case-study",
+      "n": 6,
+      "ms": 31.73
+    },
+    {
+      "key": "occluded",
+      "n": 6,
+      "ms": 6.69
+    },
+    {
+      "key": "installed",
+      "n": 6,
+      "ms": 29.16
+    },
+    {
+      "key": "seen",
+      "n": 6,
+      "ms": 15.72
+    },
+    {
+      "key": "smaller",
+      "n": 6,
+      "ms": 13.81
+    },
+    {
+      "key": "weather",
+      "n": 6,
+      "ms": 839.73
+    },
+    {
+      "key": "servo",
+      "n": 6,
+      "ms": 524.29
+    },
+    {
+      "key": "loading-stress",
+      "n": 6,
+      "ms": 704.83
+    },
+    {
+      "key": "loading-bad",
+      "n": 6,
+      "ms": 661.93
+    },
+    {
+      "key": "book-feedback",
+      "n": 6,
+      "ms": 1175.07
+    },
+    {
+      "key": "book-remove",
+      "n": 6,
+      "ms": 541.56
+    },
+    {
+      "key": "book-disabled",
+      "n": 6,
+      "ms": 495.18
+    },
+    {
+      "key": "book-step",
+      "n": 6,
+      "ms": 16.43
+    },
+    {
+      "key": "saved",
+      "n": 6,
+      "ms": 4951.77
+    },
+    {
+      "key": "lesson-0",
+      "n": 6,
+      "ms": 17.93
+    },
+    {
+      "key": "lesson-1",
+      "n": 6,
+      "ms": 14.04
+    },
+    {
+      "key": "lesson-2",
+      "n": 6,
+      "ms": 11.73
+    },
+    {
+      "key": "lesson-3",
+      "n": 6,
+      "ms": 921.97
+    },
+    {
+      "key": "lesson-4",
+      "n": 6,
+      "ms": 8.39
+    },
+    {
+      "key": "lesson-5",
+      "n": 6,
+      "ms": 11.68
+    },
+    {
+      "key": "tour-1",
+      "n": 6,
+      "ms": 1543.87
+    },
+    {
+      "key": "tour-4",
+      "n": 6,
+      "ms": 3301.85
+    },
+    {
+      "key": "tour-6",
+      "n": 6,
+      "ms": 2255.53
+    },
+    {
+      "key": "tour-7",
+      "n": 6,
+      "ms": 1754.04
+    },
+    {
+      "key": "tour-8",
+      "n": 6,
+      "ms": 1505.68
+    },
+    {
+      "key": "tour-9",
+      "n": 6,
+      "ms": 4186
+    },
+    {
+      "key": "systems-heat",
+      "n": 6,
+      "ms": 742.65
+    },
+    {
+      "key": "fault-heat",
+      "n": 6,
+      "ms": 38.77
+    },
+    {
+      "key": "systems-sun",
+      "n": 6,
+      "ms": 1071.62
+    },
+    {
+      "key": "fault-sun",
+      "n": 6,
+      "ms": 1236.13
+    },
+    {
+      "key": "systems-tank",
+      "n": 6,
+      "ms": 38.39
+    },
+    {
+      "key": "fault-tank",
+      "n": 6,
+      "ms": 978.86
+    },
+    {
+      "key": "record-sdk",
+      "n": 6,
+      "ms": 653.38
+    },
+    {
+      "key": "record-contact",
+      "n": 6,
+      "ms": 416.44
+    },
+    {
+      "key": "record-repair",
+      "n": 6,
+      "ms": 573.15
+    },
+    {
+      "key": "record-survey",
+      "n": 6,
+      "ms": 369.02
+    },
+    {
+      "key": "station-failed",
+      "n": 6,
+      "ms": 643.55
+    },
+    {
+      "key": "station-edit",
+      "n": 6,
+      "ms": 8.19
+    },
+    {
+      "key": "station-fixed",
+      "n": 6,
+      "ms": 546.49
+    },
+    {
+      "key": "mark-four",
+      "n": 6,
+      "ms": 59.67
+    },
+    {
+      "key": "mark-five",
+      "n": 6,
+      "ms": 656.73
+    },
+    {
+      "key": "mark-chip",
+      "n": 6,
+      "ms": 26.46
+    },
+    {
+      "key": "first",
+      "n": 6,
+      "ms": 2571.91
+    },
+    {
+      "key": "firstA",
+      "n": 6,
+      "ms": 2287.69
+    },
+    {
+      "key": "firstB",
+      "n": 6,
+      "ms": 2104.61
+    },
+    {
+      "key": "firstC",
+      "n": 6,
+      "ms": 1607.66
+    },
+    {
+      "key": "firstD",
+      "n": 6,
+      "ms": 24.87
+    },
+    {
+      "key": "serial",
+      "n": 6,
+      "ms": 983.17
+    },
+    {
+      "key": "logic-lane",
+      "n": 6,
+      "ms": 116
+    },
+    {
+      "key": "unlabelled",
+      "n": 6,
+      "ms": 971.61
+    },
+    {
+      "key": "mini",
+      "n": 6,
+      "ms": 55.72
+    },
+    {
+      "key": "mini-front",
+      "n": 6,
+      "ms": 932.64
+    },
+    {
+      "key": "position-twin",
+      "n": 6,
+      "ms": 22.8
+    },
+    {
+      "key": "tighter",
+      "n": 6,
+      "ms": 24.32
+    },
+    {
+      "key": "goal-adopted",
+      "n": 6,
+      "ms": 3514.46
+    },
+    {
+      "key": "control-on",
+      "n": 6,
+      "ms": 62.79
+    },
+    {
+      "key": "controller-source",
+      "n": 6,
+      "ms": 27.3
+    },
+    {
+      "key": "mini-hardware",
+      "n": 6,
+      "ms": 1746.74
+    },
+    {
+      "key": "trace-lesson",
+      "n": 6,
+      "ms": 30.53
+    },
+    {
+      "key": "studio-passive",
+      "n": 6,
+      "ms": 1910.15
+    },
+    {
+      "key": "built-passive",
+      "n": 6,
+      "ms": 1593.48
+    },
+    {
+      "key": "checked-passive",
+      "n": 6,
+      "ms": 163.43
+    },
+    {
+      "key": "studio-divider",
+      "n": 6,
+      "ms": 3286.75
+    },
+    {
+      "key": "built-divider",
+      "n": 6,
+      "ms": 1944.66
+    },
+    {
+      "key": "checked-divider",
+      "n": 6,
+      "ms": 155.95
+    },
+    {
+      "key": "studio-sensor",
+      "n": 6,
+      "ms": 1658.15
+    },
+    {
+      "key": "built-sensor",
+      "n": 6,
+      "ms": 2105.49
+    },
+    {
+      "key": "checked-sensor",
+      "n": 6,
+      "ms": 23.14
+    },
+    {
+      "key": "studio-highpass",
+      "n": 6,
+      "ms": 2082.32
+    },
+    {
+      "key": "built-highpass",
+      "n": 6,
+      "ms": 2651.93
+    },
+    {
+      "key": "checked-highpass",
+      "n": 6,
+      "ms": 878.03
+    },
+    {
+      "key": "studio-multistage",
+      "n": 6,
+      "ms": 1283.2
+    },
+    {
+      "key": "built-multistage",
+      "n": 6,
+      "ms": 2587.67
+    },
+    {
+      "key": "checked-multistage",
+      "n": 6,
+      "ms": 25.47
+    },
+    {
+      "key": "studio-bandpass",
+      "n": 6,
+      "ms": 1755.56
+    },
+    {
+      "key": "built-bandpass",
+      "n": 6,
+      "ms": 986.12
+    },
+    {
+      "key": "checked-bandpass",
+      "n": 6,
+      "ms": 949.79
+    },
+    {
+      "key": "studio-inductor",
+      "n": 6,
+      "ms": 1627.38
+    },
+    {
+      "key": "built-inductor",
+      "n": 6,
+      "ms": 2412.91
+    },
+    {
+      "key": "checked-inductor",
+      "n": 6,
+      "ms": 756.62
+    },
+    {
+      "key": "studio-active",
+      "n": 6,
+      "ms": 714.55
+    },
+    {
+      "key": "built-active",
+      "n": 6,
+      "ms": 2136.57
+    },
+    {
+      "key": "checked-active",
+      "n": 6,
+      "ms": 1294.19
+    },
+    {
+      "key": "studio-bridge",
+      "n": 6,
+      "ms": 2417.95
+    },
+    {
+      "key": "built-bridge",
+      "n": 6,
+      "ms": 1907.11
+    },
+    {
+      "key": "checked-bridge",
+      "n": 6,
+      "ms": 1365.72
+    },
+    {
+      "key": "studio-highz",
+      "n": 6,
+      "ms": 1212.94
+    },
+    {
+      "key": "built-highz",
+      "n": 6,
+      "ms": 3365.93
+    },
+    {
+      "key": "checked-highz",
+      "n": 6,
+      "ms": 14.63
+    },
+    {
+      "key": "studio-fanout",
+      "n": 6,
+      "ms": 546.12
+    },
+    {
+      "key": "built-fanout",
+      "n": 6,
+      "ms": 2221.94
+    },
+    {
+      "key": "checked-fanout",
+      "n": 6,
+      "ms": 28.96
+    }
+  ]
+}

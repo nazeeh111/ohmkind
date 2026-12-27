@@ -1,0 +1,43 @@
+{
+  "format": "Ohmkind-change-1",
+  "base": {
+    "revision": 1,
+    "device": {
+      "name": "Fern friend",
+      "lanes": [
+        {
+          "id": "soil",
+          "side": "low",
+          "trip": 30,
+          "r": 10000,
+          "c": 2200,
+          "polar": true
+        },
+        {
+          "id": "light",
+          "side": "high",
+          "trip": 35,
+          "r": 10000,
+          "c": 2200,
+          "polar": true
+        }
+      ],
+      "logic": "all",
+      "output": "flag",
+      "wait": 150,
+      "noise": 100,
+      "deadline": 450,
+      "release": 500,
+      "size": "small",
+      "moves": {},
+      "locked": []
+    }
+  },
+  "reason": "Try 190 ms to follow the example timing file more closely. Verify with new inputs.",
+  "edits": [
+    {
+      "control": "hold",
+      "value": "190"
+    }
+  ]
+}

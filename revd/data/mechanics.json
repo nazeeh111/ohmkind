@@ -1,0 +1,37 @@
+{
+  "enclosure": "draft",
+  "origin_mm": [
+    2.85,
+    7.9,
+    0
+  ],
+  "outline_mm": [
+    70.45,
+    15.95,
+    4.28
+  ],
+  "triangles": 4124,
+  "signed_mm3": 2069.737879436235,
+  "through_slots": 12,
+  "light_pipes": 60,
+  "vents": 120,
+  "faceplate_thickness_mm": 0.2,
+  "plate_z_mm": 4.44,
+  "openings_checked": 120,
+  "sockets_matched": 60,
+  "shroud_wall_min_mm": 0.42,
+  "top_wall_mm": 0.42,
+  "lamp_body_assumed_mm": [
+    1.6,
+    0.8,
+    0.7
+  ],
+  "body_clearance_side_mm": 0.47,
+  "slot_body_clearance_mm": 0.15,
+  "interference_checks": "nominal only, before shrinkage, bond, tolerance and alignment",
+  "pitch_mm": [
+    5.08,
+    2.54
+  ],
+  "physical_fit": false
+}

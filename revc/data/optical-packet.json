@@ -1,0 +1,1 @@
+{"format": "BenchGuide-C-optical", "fixture": "generated 3840 x 520 rectified crop", "boardSeq": 21, "boardRevision": 7, "samples": 3, "codes": {"A5": 38737, "B5": 19377, "B7": 44227, "D7": 29130, "A9": 37771, "D9": 44806}, "uncertain": []}

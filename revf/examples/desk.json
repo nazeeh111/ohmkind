@@ -1,0 +1,40 @@
+{
+  "format": "Ohmkind-project-1",
+  "revision": 1,
+  "device": {
+    "name": "Desk breeze",
+    "lanes": [
+      {
+        "id": "heat",
+        "side": "high",
+        "trip": 30,
+        "r": 10000,
+        "c": 2200,
+        "polar": true
+      },
+      {
+        "id": "push",
+        "side": "high",
+        "trip": 50,
+        "r": 10000,
+        "c": 2200,
+        "polar": true
+      }
+    ],
+    "logic": "any",
+    "output": "fan",
+    "wait": 150,
+    "noise": 100,
+    "deadline": 450,
+    "release": 500,
+    "size": "small",
+    "moves": {},
+    "locked": []
+  },
+  "pattern": [
+    "0011100011111100",
+    "0000111111110000"
+  ],
+  "history": [],
+  "note": ""
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "name": "passive",
+    "coarse_v": 0.009008900219926619,
+    "error_64_equivalent_v": 6.17284001691587e-14,
+    "refine_v": 0.000008419360203570925
+  },
+  {
+    "name": "divider",
+    "coarse_v": 0.0013832860658027357,
+    "error_64_equivalent_v": 0,
+    "refine_v": 1.7763568394002505e-15
+  },
+  {
+    "name": "sensor",
+    "coarse_v": 0.016071183673870393,
+    "error_64_equivalent_v": 1.3522516439934407e-13,
+    "refine_v": 0.000015152516630423385
+  },
+  {
+    "name": "highpass",
+    "coarse_v": 0.00871913752672937,
+    "error_64_equivalent_v": 2.1038726316646716e-14,
+    "refine_v": 0.00000814162483975256
+  },
+  {
+    "name": "multistage",
+    "coarse_v": 0.006448392326980246,
+    "error_64_equivalent_v": 4.440892098500626e-15,
+    "refine_v": 0.000005986433071814012
+  },
+  {
+    "name": "bandpass",
+    "coarse_v": 0.1375607331039519,
+    "error_64_equivalent_v": 6.677991493120317e-14,
+    "refine_v": 0.0001767261688162547
+  },
+  {
+    "name": "inductor",
+    "coarse_v": 0.06649384471634445,
+    "error_64_equivalent_v": 1.0658141036401503e-14,
+    "refine_v": 0.00007151066992827637
+  },
+  {
+    "name": "active",
+    "coarse_v": 0.010810680263910188,
+    "error_64_equivalent_v": 7.038813976123492e-14,
+    "refine_v": 0.000010103232242153481
+  },
+  {
+    "name": "bridge",
+    "coarse_v": 0.00022943621666249303,
+    "error_64_equivalent_v": 4.996003610813204e-16,
+    "refine_v": 5.495603971894525e-15
+  },
+  {
+    "name": "highz",
+    "coarse_v": 0.019944539412759754,
+    "error_64_equivalent_v": 1.1102230246251565e-16,
+    "refine_v": 6.772360450213455e-15
+  },
+  {
+    "name": "fanout",
+    "coarse_v": 0.0022361905722705355,
+    "error_64_equivalent_v": 1.1102230246251565e-16,
+    "refine_v": 4.440892098500626e-16
+  }
+]

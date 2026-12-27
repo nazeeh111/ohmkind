@@ -1,0 +1,80 @@
+{
+ "active": {
+  "accuracy": 1.0,
+  "confusion": {
+   "capacitance -> capacitance": 4,
+   "contact -> contact": 4,
+   "healthy -> healthy": 4,
+   "occupancy -> occupancy": 4,
+   "performance -> performance": 4,
+   "polarity -> polarity": 4,
+   "short -> short": 4,
+   "wiring -> wiring": 4
+  },
+  "coverage": 1.0,
+  "false_alarms": 0,
+  "healthy": 4,
+  "misses": 0,
+  "n": 32,
+  "p95_ms": 20.3289605989994
+ },
+ "all": {
+  "accuracy": 1.0,
+  "confusion": {
+   "capacitance -> capacitance": 12,
+   "contact -> contact": 12,
+   "healthy -> healthy": 12,
+   "occupancy -> occupancy": 12,
+   "performance -> performance": 12,
+   "polarity -> polarity": 12,
+   "short -> short": 12,
+   "wiring -> wiring": 12
+  },
+  "coverage": 1.0,
+  "false_alarms": 0,
+  "healthy": 12,
+  "misses": 0,
+  "n": 96,
+  "p95_ms": 96.60898924994399
+ },
+ "multistage": {
+  "accuracy": 1.0,
+  "confusion": {
+   "capacitance -> capacitance": 4,
+   "contact -> contact": 4,
+   "healthy -> healthy": 4,
+   "occupancy -> occupancy": 4,
+   "performance -> performance": 4,
+   "polarity -> polarity": 4,
+   "short -> short": 4,
+   "wiring -> wiring": 4
+  },
+  "coverage": 1.0,
+  "false_alarms": 0,
+  "healthy": 4,
+  "misses": 0,
+  "n": 32,
+  "p95_ms": 157.0052206487162
+ },
+ "oracle_interventions": 84,
+ "passive": {
+  "accuracy": 1.0,
+  "confusion": {
+   "capacitance -> capacitance": 4,
+   "contact -> contact": 4,
+   "healthy -> healthy": 4,
+   "occupancy -> occupancy": 4,
+   "performance -> performance": 4,
+   "polarity -> polarity": 4,
+   "short -> short": 4,
+   "wiring -> wiring": 4
+  },
+  "coverage": 1.0,
+  "false_alarms": 0,
+  "healthy": 4,
+  "misses": 0,
+  "n": 32,
+  "p95_ms": 100.24031424909481
+ },
+ "repaired": 84
+}

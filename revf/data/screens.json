@@ -1,0 +1,1706 @@
+{
+  "total": 5208,
+  "items": 160001,
+  "labels": 347361,
+  "transformed": 45956,
+  "count": 121,
+  "states": [
+    {
+      "name": "fern",
+      "views": {
+        "390": {
+          "h": 1598,
+          "controls": 48
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 51
+        }
+      }
+    },
+    {
+      "name": "fern-pulse",
+      "views": {
+        "390": {
+          "h": 1598,
+          "controls": 48
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 51
+        }
+      }
+    },
+    {
+      "name": "path",
+      "views": {
+        "390": {
+          "h": 1556,
+          "controls": 47
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 50
+        }
+      }
+    },
+    {
+      "name": "path-pulse",
+      "views": {
+        "390": {
+          "h": 1556,
+          "controls": 47
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 50
+        }
+      }
+    },
+    {
+      "name": "door",
+      "views": {
+        "390": {
+          "h": 1407,
+          "controls": 42
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 46
+        }
+      }
+    },
+    {
+      "name": "door-pulse",
+      "views": {
+        "390": {
+          "h": 1407,
+          "controls": 42
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 46
+        }
+      }
+    },
+    {
+      "name": "desk",
+      "views": {
+        "390": {
+          "h": 1556,
+          "controls": 47
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 50
+        }
+      }
+    },
+    {
+      "name": "desk-pulse",
+      "views": {
+        "390": {
+          "h": 1556,
+          "controls": 47
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 50
+        }
+      }
+    },
+    {
+      "name": "pool",
+      "views": {
+        "390": {
+          "h": 1449,
+          "controls": 43
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 47
+        }
+      }
+    },
+    {
+      "name": "pool-pulse",
+      "views": {
+        "390": {
+          "h": 1449,
+          "controls": 43
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 47
+        }
+      }
+    },
+    {
+      "name": "hush",
+      "views": {
+        "390": {
+          "h": 1449,
+          "controls": 43
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 47
+        }
+      }
+    },
+    {
+      "name": "hush-pulse",
+      "views": {
+        "390": {
+          "h": 1449,
+          "controls": 43
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 47
+        }
+      }
+    },
+    {
+      "name": "box",
+      "views": {
+        "390": {
+          "h": 1556,
+          "controls": 47
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 50
+        }
+      }
+    },
+    {
+      "name": "box-pulse",
+      "views": {
+        "390": {
+          "h": 1556,
+          "controls": 47
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 50
+        }
+      }
+    },
+    {
+      "name": "dusk",
+      "views": {
+        "390": {
+          "h": 1449,
+          "controls": 43
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 47
+        }
+      }
+    },
+    {
+      "name": "dusk-pulse",
+      "views": {
+        "390": {
+          "h": 1449,
+          "controls": 43
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 47
+        }
+      }
+    },
+    {
+      "name": "rule",
+      "views": {
+        "390": {
+          "h": 1803,
+          "controls": 41
+        },
+        "1440": {
+          "h": 1090,
+          "controls": 44
+        }
+      }
+    },
+    {
+      "name": "circuit",
+      "views": {
+        "390": {
+          "h": 1988,
+          "controls": 34
+        },
+        "1440": {
+          "h": 1121,
+          "controls": 37
+        }
+      }
+    },
+    {
+      "name": "card",
+      "views": {
+        "390": {
+          "h": 1697,
+          "controls": 41
+        },
+        "1440": {
+          "h": 1125,
+          "controls": 44
+        }
+      }
+    },
+    {
+      "name": "code",
+      "views": {
+        "390": {
+          "h": 1550,
+          "controls": 22
+        },
+        "1440": {
+          "h": 959,
+          "controls": 25
+        }
+      }
+    },
+    {
+      "name": "check",
+      "views": {
+        "390": {
+          "h": 965,
+          "controls": 19
+        },
+        "1440": {
+          "h": 768,
+          "controls": 22
+        }
+      }
+    },
+    {
+      "name": "new",
+      "views": {
+        "390": {
+          "h": 2838,
+          "controls": 26
+        },
+        "1440": {
+          "h": 1214,
+          "controls": 30
+        }
+      }
+    },
+    {
+      "name": "shelf",
+      "views": {
+        "390": {
+          "h": 1286,
+          "controls": 20
+        },
+        "1440": {
+          "h": 768,
+          "controls": 24
+        }
+      }
+    },
+    {
+      "name": "open",
+      "views": {
+        "390": {
+          "h": 1581,
+          "controls": 24
+        },
+        "1440": {
+          "h": 1034,
+          "controls": 28
+        }
+      }
+    },
+    {
+      "name": "files",
+      "views": {
+        "390": {
+          "h": 1814,
+          "controls": 25
+        },
+        "1440": {
+          "h": 1055,
+          "controls": 29
+        }
+      }
+    },
+    {
+      "name": "more",
+      "views": {
+        "390": {
+          "h": 1920,
+          "controls": 43
+        },
+        "1440": {
+          "h": 1011,
+          "controls": 47
+        }
+      }
+    },
+    {
+      "name": "timeline",
+      "views": {
+        "390": {
+          "h": 1239,
+          "controls": 53
+        },
+        "1440": {
+          "h": 768,
+          "controls": 57
+        }
+      }
+    },
+    {
+      "name": "insight",
+      "views": {
+        "390": {
+          "h": 1546,
+          "controls": 26
+        },
+        "1440": {
+          "h": 1175,
+          "controls": 31
+        }
+      }
+    },
+    {
+      "name": "agent",
+      "views": {
+        "390": {
+          "h": 1216,
+          "controls": 18
+        },
+        "1440": {
+          "h": 775,
+          "controls": 22
+        }
+      }
+    },
+    {
+      "name": "help",
+      "views": {
+        "390": {
+          "h": 1405,
+          "controls": 19
+        },
+        "1440": {
+          "h": 837,
+          "controls": 23
+        }
+      }
+    },
+    {
+      "name": "lab",
+      "views": {
+        "390": {
+          "h": 1732,
+          "controls": 29
+        },
+        "1440": {
+          "h": 1105,
+          "controls": 33
+        }
+      }
+    },
+    {
+      "name": "tune",
+      "views": {
+        "390": {
+          "h": 1068,
+          "controls": 20
+        },
+        "1440": {
+          "h": 768,
+          "controls": 24
+        }
+      }
+    },
+    {
+      "name": "sensors",
+      "views": {
+        "390": {
+          "h": 1122,
+          "controls": 23
+        },
+        "1440": {
+          "h": 768,
+          "controls": 27
+        }
+      }
+    },
+    {
+      "name": "not-yet",
+      "views": {
+        "390": {
+          "h": 2802,
+          "controls": 26
+        },
+        "1440": {
+          "h": 1194,
+          "controls": 30
+        }
+      }
+    },
+    {
+      "name": "draft",
+      "views": {
+        "390": {
+          "h": 2838,
+          "controls": 26
+        },
+        "1440": {
+          "h": 1214,
+          "controls": 30
+        }
+      }
+    },
+    {
+      "name": "lookup",
+      "views": {
+        "390": {
+          "h": 600,
+          "controls": 19
+        },
+        "1440": {
+          "h": 768,
+          "controls": 23
+        }
+      }
+    },
+    {
+      "name": "empty-search",
+      "views": {
+        "390": {
+          "h": 550,
+          "controls": 17
+        },
+        "1440": {
+          "h": 768,
+          "controls": 21
+        }
+      }
+    },
+    {
+      "name": "practice",
+      "views": {
+        "390": {
+          "h": 1692,
+          "controls": 38
+        },
+        "1440": {
+          "h": 1323,
+          "controls": 42
+        }
+      }
+    },
+    {
+      "name": "practice-holes",
+      "views": {
+        "390": {
+          "h": 1732,
+          "controls": 65
+        },
+        "1440": {
+          "h": 1099,
+          "controls": 97
+        }
+      }
+    },
+    {
+      "name": "practice-checked",
+      "views": {
+        "390": {
+          "h": 1669,
+          "controls": 38
+        },
+        "1440": {
+          "h": 1279,
+          "controls": 42
+        }
+      }
+    },
+    {
+      "name": "practice-probes",
+      "views": {
+        "390": {
+          "h": 1430,
+          "controls": 30
+        },
+        "1440": {
+          "h": 1279,
+          "controls": 34
+        }
+      }
+    },
+    {
+      "name": "practice-b",
+      "views": {
+        "390": {
+          "h": 1760,
+          "controls": 39
+        },
+        "1440": {
+          "h": 1371,
+          "controls": 43
+        }
+      }
+    },
+    {
+      "name": "stage-ready",
+      "views": {
+        "390": {
+          "h": 1598,
+          "controls": 48
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 51
+        }
+      }
+    },
+    {
+      "name": "shelf-preview",
+      "views": {
+        "390": {
+          "h": 1179,
+          "controls": 18
+        },
+        "1440": {
+          "h": 768,
+          "controls": 22
+        }
+      }
+    },
+    {
+      "name": "shelf-reopened",
+      "views": {
+        "390": {
+          "h": 2048,
+          "controls": 23
+        },
+        "1440": {
+          "h": 1070,
+          "controls": 27
+        }
+      }
+    },
+    {
+      "name": "from-asc",
+      "views": {
+        "390": {
+          "h": 1203,
+          "controls": 19
+        },
+        "1440": {
+          "h": 1021,
+          "controls": 23
+        }
+      }
+    },
+    {
+      "name": "from-spice",
+      "views": {
+        "390": {
+          "h": 1101,
+          "controls": 16
+        },
+        "1440": {
+          "h": 1089,
+          "controls": 20
+        }
+      }
+    },
+    {
+      "name": "from-sdk",
+      "views": {
+        "390": {
+          "h": 1090,
+          "controls": 17
+        },
+        "1440": {
+          "h": 1021,
+          "controls": 21
+        }
+      }
+    },
+    {
+      "name": "recent",
+      "views": {
+        "390": {
+          "h": 1785,
+          "controls": 22
+        },
+        "1440": {
+          "h": 927,
+          "controls": 26
+        }
+      }
+    },
+    {
+      "name": "teach",
+      "views": {
+        "390": {
+          "h": 1296,
+          "controls": 23
+        },
+        "1440": {
+          "h": 1103,
+          "controls": 27
+        }
+      }
+    },
+    {
+      "name": "teach-chosen",
+      "views": {
+        "390": {
+          "h": 1296,
+          "controls": 23
+        },
+        "1440": {
+          "h": 1103,
+          "controls": 27
+        }
+      }
+    },
+    {
+      "name": "teach-same",
+      "views": {
+        "390": {
+          "h": 1346,
+          "controls": 25
+        },
+        "1440": {
+          "h": 1103,
+          "controls": 29
+        }
+      }
+    },
+    {
+      "name": "teach-conflict",
+      "views": {
+        "390": {
+          "h": 1316,
+          "controls": 24
+        },
+        "1440": {
+          "h": 1103,
+          "controls": 28
+        }
+      }
+    },
+    {
+      "name": "teach-offer",
+      "views": {
+        "390": {
+          "h": 1326,
+          "controls": 25
+        },
+        "1440": {
+          "h": 1103,
+          "controls": 29
+        }
+      }
+    },
+    {
+      "name": "teach-diff",
+      "views": {
+        "390": {
+          "h": 1125,
+          "controls": 17
+        },
+        "1440": {
+          "h": 999,
+          "controls": 21
+        }
+      }
+    },
+    {
+      "name": "inside",
+      "views": {
+        "390": {
+          "h": 1716,
+          "controls": 50
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 53
+        }
+      }
+    },
+    {
+      "name": "inside-b",
+      "views": {
+        "390": {
+          "h": 1716,
+          "controls": 50
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 53
+        }
+      }
+    },
+    {
+      "name": "probe",
+      "views": {
+        "390": {
+          "h": 2006,
+          "controls": 30
+        },
+        "1440": {
+          "h": 1187,
+          "controls": 34
+        }
+      }
+    },
+    {
+      "name": "probe-filter",
+      "views": {
+        "390": {
+          "h": 2134,
+          "controls": 33
+        },
+        "1440": {
+          "h": 1237,
+          "controls": 37
+        }
+      }
+    },
+    {
+      "name": "probe-unknown",
+      "views": {
+        "390": {
+          "h": 1614,
+          "controls": 27
+        },
+        "1440": {
+          "h": 1025,
+          "controls": 31
+        }
+      }
+    },
+    {
+      "name": "probe-tied",
+      "views": {
+        "390": {
+          "h": 1966,
+          "controls": 30
+        },
+        "1440": {
+          "h": 1167,
+          "controls": 34
+        }
+      }
+    },
+    {
+      "name": "probe-margin",
+      "views": {
+        "390": {
+          "h": 2036,
+          "controls": 31
+        },
+        "1440": {
+          "h": 1217,
+          "controls": 35
+        }
+      }
+    },
+    {
+      "name": "probe-okay",
+      "views": {
+        "390": {
+          "h": 1986,
+          "controls": 30
+        },
+        "1440": {
+          "h": 1167,
+          "controls": 34
+        }
+      }
+    },
+    {
+      "name": "stock",
+      "views": {
+        "390": {
+          "h": 2047,
+          "controls": 32
+        },
+        "1440": {
+          "h": 1361,
+          "controls": 36
+        }
+      }
+    },
+    {
+      "name": "stock-end",
+      "views": {
+        "390": {
+          "h": 2047,
+          "controls": 32
+        },
+        "1440": {
+          "h": 1361,
+          "controls": 36
+        }
+      }
+    },
+    {
+      "name": "stock-compare",
+      "views": {
+        "390": {
+          "h": 1165,
+          "controls": 17
+        },
+        "1440": {
+          "h": 768,
+          "controls": 21
+        }
+      }
+    },
+    {
+      "name": "stock-edited",
+      "views": {
+        "390": {
+          "h": 1263,
+          "controls": 26
+        },
+        "1440": {
+          "h": 1079,
+          "controls": 30
+        }
+      }
+    },
+    {
+      "name": "stock-personal",
+      "views": {
+        "390": {
+          "h": 2116,
+          "controls": 32
+        },
+        "1440": {
+          "h": 1410,
+          "controls": 36
+        }
+      }
+    },
+    {
+      "name": "ad2-view",
+      "views": {
+        "390": {
+          "h": 2228,
+          "controls": 31
+        },
+        "1440": {
+          "h": 1337,
+          "controls": 35
+        }
+      }
+    },
+    {
+      "name": "ad2-fit",
+      "views": {
+        "390": {
+          "h": 2359,
+          "controls": 31
+        },
+        "1440": {
+          "h": 1428,
+          "controls": 35
+        }
+      }
+    },
+    {
+      "name": "ad2-pending",
+      "views": {
+        "390": {
+          "h": 1146,
+          "controls": 20
+        },
+        "1440": {
+          "h": 843,
+          "controls": 24
+        }
+      }
+    },
+    {
+      "name": "ad2-repaired",
+      "views": {
+        "390": {
+          "h": 2146,
+          "controls": 30
+        },
+        "1440": {
+          "h": 1326,
+          "controls": 34
+        }
+      }
+    },
+    {
+      "name": "ad2-nets",
+      "views": {
+        "390": {
+          "h": 1824,
+          "controls": 25
+        },
+        "1440": {
+          "h": 1242,
+          "controls": 29
+        }
+      }
+    },
+    {
+      "name": "contact-view",
+      "views": {
+        "390": {
+          "h": 1618,
+          "controls": 29
+        },
+        "1440": {
+          "h": 1253,
+          "controls": 33
+        }
+      }
+    },
+    {
+      "name": "contact-fixed",
+      "views": {
+        "390": {
+          "h": 2091,
+          "controls": 30
+        },
+        "1440": {
+          "h": 1431,
+          "controls": 34
+        }
+      }
+    },
+    {
+      "name": "contact-nets",
+      "views": {
+        "390": {
+          "h": 1459,
+          "controls": 23
+        },
+        "1440": {
+          "h": 976,
+          "controls": 27
+        }
+      }
+    },
+    {
+      "name": "repair-choose",
+      "views": {
+        "390": {
+          "h": 1473,
+          "controls": 26
+        },
+        "1440": {
+          "h": 863,
+          "controls": 30
+        }
+      }
+    },
+    {
+      "name": "repair-before",
+      "views": {
+        "390": {
+          "h": 1349,
+          "controls": 22
+        },
+        "1440": {
+          "h": 927,
+          "controls": 26
+        }
+      }
+    },
+    {
+      "name": "repair-contact",
+      "views": {
+        "390": {
+          "h": 1331,
+          "controls": 18
+        },
+        "1440": {
+          "h": 1157,
+          "controls": 22
+        }
+      }
+    },
+    {
+      "name": "repair-gain",
+      "views": {
+        "390": {
+          "h": 1945,
+          "controls": 25
+        },
+        "1440": {
+          "h": 1706,
+          "controls": 29
+        }
+      }
+    },
+    {
+      "name": "repair-invalid",
+      "views": {
+        "390": {
+          "h": 1066,
+          "controls": 18
+        },
+        "1440": {
+          "h": 967,
+          "controls": 22
+        }
+      }
+    },
+    {
+      "name": "repair-retry",
+      "views": {
+        "390": {
+          "h": 2012,
+          "controls": 25
+        },
+        "1440": {
+          "h": 1706,
+          "controls": 29
+        }
+      }
+    },
+    {
+      "name": "repair-success",
+      "views": {
+        "390": {
+          "h": 1973,
+          "controls": 25
+        },
+        "1440": {
+          "h": 1737,
+          "controls": 29
+        }
+      }
+    },
+    {
+      "name": "repair-b",
+      "views": {
+        "390": {
+          "h": 1351,
+          "controls": 18
+        },
+        "1440": {
+          "h": 1157,
+          "controls": 22
+        }
+      }
+    },
+    {
+      "name": "hold",
+      "views": {
+        "390": {
+          "h": 1598,
+          "controls": 48
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 51
+        }
+      }
+    },
+    {
+      "name": "command",
+      "views": {
+        "390": {
+          "h": 1598,
+          "controls": 48
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 51
+        }
+      }
+    },
+    {
+      "name": "finish",
+      "views": {
+        "390": {
+          "h": 1598,
+          "controls": 48
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 51
+        }
+      }
+    },
+    {
+      "name": "gap",
+      "views": {
+        "390": {
+          "h": 1598,
+          "controls": 48
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 51
+        }
+      }
+    },
+    {
+      "name": "hello-on",
+      "views": {
+        "390": {
+          "h": 1872,
+          "controls": 11
+        },
+        "1440": {
+          "h": 1490,
+          "controls": 13
+        }
+      }
+    },
+    {
+      "name": "hello",
+      "views": {
+        "390": {
+          "h": 1872,
+          "controls": 11
+        },
+        "1440": {
+          "h": 1490,
+          "controls": 13
+        }
+      }
+    },
+    {
+      "name": "hello-desk",
+      "views": {
+        "390": {
+          "h": 1872,
+          "controls": 11
+        },
+        "1440": {
+          "h": 1469,
+          "controls": 13
+        }
+      }
+    },
+    {
+      "name": "hello-dark",
+      "views": {
+        "390": {
+          "h": 1872,
+          "controls": 11
+        },
+        "1440": {
+          "h": 1490,
+          "controls": 13
+        }
+      }
+    },
+    {
+      "name": "hello-path",
+      "views": {
+        "390": {
+          "h": 1872,
+          "controls": 11
+        },
+        "1440": {
+          "h": 1469,
+          "controls": 13
+        }
+      }
+    },
+    {
+      "name": "replay-empty",
+      "views": {
+        "390": {
+          "h": 976,
+          "controls": 18
+        },
+        "1440": {
+          "h": 768,
+          "controls": 22
+        }
+      }
+    },
+    {
+      "name": "replay",
+      "views": {
+        "390": {
+          "h": 1412,
+          "controls": 23
+        },
+        "1440": {
+          "h": 1014,
+          "controls": 27
+        }
+      }
+    },
+    {
+      "name": "replay-compare",
+      "views": {
+        "390": {
+          "h": 1111,
+          "controls": 17
+        },
+        "1440": {
+          "h": 768,
+          "controls": 21
+        }
+      }
+    },
+    {
+      "name": "replay-home",
+      "views": {
+        "390": {
+          "h": 1598,
+          "controls": 48
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 51
+        }
+      }
+    },
+    {
+      "name": "custom",
+      "views": {
+        "390": {
+          "h": 1411,
+          "controls": 54
+        },
+        "1440": {
+          "h": 807,
+          "controls": 58
+        }
+      }
+    },
+    {
+      "name": "handmade",
+      "views": {
+        "390": {
+          "h": 1598,
+          "controls": 48
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 51
+        }
+      }
+    },
+    {
+      "name": "angle",
+      "views": {
+        "390": {
+          "h": 1697,
+          "controls": 41
+        },
+        "1440": {
+          "h": 1125,
+          "controls": 44
+        }
+      }
+    },
+    {
+      "name": "traces",
+      "views": {
+        "390": {
+          "h": 1649,
+          "controls": 39
+        },
+        "1440": {
+          "h": 1077,
+          "controls": 42
+        }
+      }
+    },
+    {
+      "name": "resize",
+      "views": {
+        "390": {
+          "h": 1343,
+          "controls": 17
+        },
+        "1440": {
+          "h": 944,
+          "controls": 21
+        }
+      }
+    },
+    {
+      "name": "locked",
+      "views": {
+        "390": {
+          "h": 1650,
+          "controls": 37
+        },
+        "1440": {
+          "h": 1125,
+          "controls": 41
+        }
+      }
+    },
+    {
+      "name": "circuit-math",
+      "views": {
+        "390": {
+          "h": 2148,
+          "controls": 34
+        },
+        "1440": {
+          "h": 1221,
+          "controls": 37
+        }
+      }
+    },
+    {
+      "name": "intro",
+      "views": {
+        "390": {
+          "h": 1174,
+          "controls": 17
+        },
+        "1440": {
+          "h": 956,
+          "controls": 21
+        }
+      }
+    },
+    {
+      "name": "limits",
+      "views": {
+        "390": {
+          "h": 1803,
+          "controls": 41
+        },
+        "1440": {
+          "h": 1090,
+          "controls": 45
+        }
+      }
+    },
+    {
+      "name": "passed",
+      "views": {
+        "390": {
+          "h": 1630,
+          "controls": 23
+        },
+        "1440": {
+          "h": 965,
+          "controls": 26
+        }
+      }
+    },
+    {
+      "name": "slowest",
+      "views": {
+        "390": {
+          "h": 1769,
+          "controls": 31
+        },
+        "1440": {
+          "h": 1279,
+          "controls": 35
+        }
+      }
+    },
+    {
+      "name": "transient-test",
+      "views": {
+        "390": {
+          "h": 1701,
+          "controls": 29
+        },
+        "1440": {
+          "h": 1279,
+          "controls": 33
+        }
+      }
+    },
+    {
+      "name": "checked-export",
+      "views": {
+        "390": {
+          "h": 1834,
+          "controls": 25
+        },
+        "1440": {
+          "h": 1075,
+          "controls": 29
+        }
+      }
+    },
+    {
+      "name": "failed",
+      "views": {
+        "390": {
+          "h": 1879,
+          "controls": 23
+        },
+        "1440": {
+          "h": 1194,
+          "controls": 27
+        }
+      }
+    },
+    {
+      "name": "pulse-test",
+      "views": {
+        "390": {
+          "h": 1789,
+          "controls": 31
+        },
+        "1440": {
+          "h": 1279,
+          "controls": 36
+        }
+      }
+    },
+    {
+      "name": "comparison",
+      "views": {
+        "390": {
+          "h": 1381,
+          "controls": 17
+        },
+        "1440": {
+          "h": 962,
+          "controls": 22
+        }
+      }
+    },
+    {
+      "name": "stale",
+      "views": {
+        "390": {
+          "h": 1042,
+          "controls": 20
+        },
+        "1440": {
+          "h": 830,
+          "controls": 24
+        }
+      }
+    },
+    {
+      "name": "history",
+      "views": {
+        "390": {
+          "h": 1366,
+          "controls": 22
+        },
+        "1440": {
+          "h": 795,
+          "controls": 27
+        }
+      }
+    },
+    {
+      "name": "projects",
+      "views": {
+        "390": {
+          "h": 1482,
+          "controls": 21
+        },
+        "1440": {
+          "h": 784,
+          "controls": 25
+        }
+      }
+    },
+    {
+      "name": "one-input",
+      "views": {
+        "390": {
+          "h": 1599,
+          "controls": 35
+        },
+        "1440": {
+          "h": 1070,
+          "controls": 38
+        }
+      }
+    },
+    {
+      "name": "ltspice",
+      "views": {
+        "390": {
+          "h": 1183,
+          "controls": 17
+        },
+        "1440": {
+          "h": 1021,
+          "controls": 21
+        }
+      }
+    },
+    {
+      "name": "error",
+      "views": {
+        "390": {
+          "h": 1475,
+          "controls": 22
+        },
+        "1440": {
+          "h": 953,
+          "controls": 26
+        }
+      }
+    },
+    {
+      "name": "project",
+      "views": {
+        "390": {
+          "h": 1088,
+          "controls": 17
+        },
+        "1440": {
+          "h": 956,
+          "controls": 21
+        }
+      }
+    },
+    {
+      "name": "long-name",
+      "views": {
+        "390": {
+          "h": 1612,
+          "controls": 48
+        },
+        "1440": {
+          "h": 1045,
+          "controls": 52
+        }
+      }
+    }
+  ],
+  "actions": [
+    "bank",
+    "cursor",
+    "cutoffF",
+    "dismiss",
+    "e-bench",
+    "e-bmode",
+    "e-board",
+    "e-bpin",
+    "e-bpoint",
+    "e-bsave",
+    "e-fix",
+    "e-recheck",
+    "e-reveal",
+    "f-adapt",
+    "f-apply",
+    "f-back",
+    "f-bit",
+    "f-cap",
+    "f-case",
+    "f-case-save",
+    "f-cases",
+    "f-channel",
+    "f-confirm",
+    "f-create",
+    "f-demo-pick",
+    "f-demo-resume",
+    "f-demo-start",
+    "f-demo-toggle",
+    "f-difference",
+    "f-download",
+    "f-event",
+    "f-explode",
+    "f-face",
+    "f-fault",
+    "f-file",
+    "f-find",
+    "f-fit",
+    "f-fit-evidence",
+    "f-hot",
+    "f-input",
+    "f-inspect-file",
+    "f-layer",
+    "f-lock",
+    "f-logic",
+    "f-look",
+    "f-mark",
+    "f-meter",
+    "f-more",
+    "f-move",
+    "f-name",
+    "f-near",
+    "f-next",
+    "f-ohms",
+    "f-open",
+    "f-other",
+    "f-output",
+    "f-page",
+    "f-pair",
+    "f-part",
+    "f-pattern",
+    "f-plan",
+    "f-play",
+    "f-polar",
+    "f-preview-pair",
+    "f-probe",
+    "f-rank",
+    "f-record",
+    "f-record-view",
+    "f-remove",
+    "f-reset-query",
+    "f-reset-series",
+    "f-resume",
+    "f-revert",
+    "f-route",
+    "f-sample",
+    "f-save-shelf",
+    "f-seed",
+    "f-sensor",
+    "f-series",
+    "f-show",
+    "f-side",
+    "f-size",
+    "f-standard",
+    "f-suggest",
+    "f-survey",
+    "f-swap",
+    "f-switch",
+    "f-target",
+    "f-template",
+    "f-test",
+    "f-threshold",
+    "f-trail",
+    "f-turn",
+    "f-undo",
+    "f-use",
+    "f-wait",
+    "f-walk",
+    "f-world",
+    "f-zoom",
+    "file-open",
+    "hole",
+    "ideaF",
+    "nameF",
+    "nodeF",
+    "noteF",
+    "orbit",
+    "pin",
+    "reader",
+    "searchF",
+    "sensor",
+    "shelfCF",
+    "shelfRF",
+    "textF",
+    "view",
+    "xdeadline",
+    "xnoise",
+    "xrelease",
+    "xwait",
+    "yaw",
+    "zoom"
+  ],
+  "issues": [],
+  "ellipses": []
+}

@@ -1,0 +1,17 @@
+{
+  "before": "capacitance",
+  "after": "healthy",
+  "repeat": [
+    "structure",
+    "identity",
+    "dc",
+    "step",
+    "db",
+    "phase"
+  ],
+  "verified_replay": true,
+  "revisions": [
+    "4f872019790a8d13a8b40db911fcb97a85eb7f3ff300f72bbfbedd32706dc029",
+    "e9bd5a214beacf30a717a33af63c5350739b8c536da1bc79e356f21420e705a2"
+  ]
+}

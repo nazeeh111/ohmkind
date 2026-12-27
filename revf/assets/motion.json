@@ -1,0 +1,979 @@
+{
+  "geometry": {
+    "studio.hpp": "d0a88372cc10638b9d559c4bc4d8dc4f1db36d6b8e02bf066479d33549d20f2e",
+    "modules.hpp": "754733fe534ffcc533c74927a9056370e09a53e122b962f5a16d8b93009afa24",
+    "model.cpp": "6c47bc51e03b8bf00e561c6622f582eb32ffaa944fb086e841bdcac3b4d69686",
+    "variants/produce.py": "01a9f76656db4bda665e80a6d61c0f57ea7e6598861afba5783e51ddf51fc4c4",
+    "variants/inbetween.py": "8dfd369549c4f24a1f1c5267f6f0289abad9649389d51d6df172989aa0812280"
+  },
+  "images": [
+    {
+      "file": "flag-smooth-96306.jpg",
+      "sha256": "65c431742a67730dcd0b265da2b27dbb7f591ca10392376c658495d6b8cad3b0",
+      "png": "bddb1c2b72a4c2707ecf100635d795dc6f98b8ea23a523f72fef258668123f84",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        96306,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-3694.jpg",
+      "sha256": "ddf364595dc35d3d8d60d09045b84b6437957330f92c2f9d6b8ca81f46d39076",
+      "png": "a3115b39e55dab753143bc5bcb310a6f1caed41e8caeacfd8e4248885b9c4c55",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        3694,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-77248.jpg",
+      "sha256": "ea6130a41563c1a02a5f6b9a2afa966413e7d555f03a3bcea00c3b2889c31f5a",
+      "png": "15faba8764c220033e170d40797d74322de8c6d4f38a53ea3332555478bd0c44",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        77248,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-22752.jpg",
+      "sha256": "1742e970790a97c69bab5a6778105124487c308601c705607e117751bc0a0650",
+      "png": "f4a13c1660163bf361d17b7f1f6ed347a8082b48d21bfd68742cabf02d9a8c88",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        22752,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-66263.jpg",
+      "sha256": "e4e8b2e628689ad08f2b8e00a498e4810f9ab42fbae4ea7bfe87fc53ce229582",
+      "png": "617c4869c01d929c508690989e21ce4e2b3e0017937deced2db98b78e1f1eeb2",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        66263,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-33737.jpg",
+      "sha256": "cec4ae40ac4f0677204449e6c7682aace592a6e7f56ebb40724af538350be2c2",
+      "png": "168fe0b99f49132d770e74242ee08659e49aa98800bcafcc83b20fee63c76ef0",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        33737,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-55783.jpg",
+      "sha256": "a1a03b556e98f41762828c926252484899352b0fa0976c13a220e97152f44d7e",
+      "png": "7936324f13b13d42f292f4454b8b6a177bd784f830392435fe9ee2b24ae06477",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        55783,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-44217.jpg",
+      "sha256": "89c364cb8448ed2786131b75dc85c4c90de652d87bf4d0eb5ec30cdfaf4ec018",
+      "png": "200ef4ca06abfb7d6e7050335c89c4cd17ad728466acdaaea94638193c096cb4",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        44217,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-46284.jpg",
+      "sha256": "b939d6ac38b9dc9166cb40c421931f863fbbd8d4111119a9ad99ca7fcc7ff2ca",
+      "png": "84855ddc2406f27d59663f53ac3ffcc7a2ed5d4f63e146ebc4d7192ba36bfa90",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        46284,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-53716.jpg",
+      "sha256": "c605a08a3d49149aa1a11519caeecd77b6d5e38cca626c3be94f3d116b4e43fa",
+      "png": "6fe23e9fbe7ef3384c02de714d013b5343daae0936867aa4a1c2dc2e1162a9aa",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        53716,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-37961.jpg",
+      "sha256": "cb4ffc0ce35748e118c90e4c378143339bf921c23beb50962c9b02e7ba9d3584",
+      "png": "2e00cad08727c29156e55b6e2211fcb40fc9822df8f041a3f75f33149f14e1a0",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        37961,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-62039.jpg",
+      "sha256": "f3e2507c4d2706c817ce7eac8b2b733345197c23150f2846cb92deb0c259a806",
+      "png": "76432b86bed34674d8804d0d58fb008af8902ddc53445af0daf6d98cbabf71f8",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        62039,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-30844.jpg",
+      "sha256": "cc7642ba48079cb0ebd697b46f2989bb18529e796cafbf2b950f502324330df6",
+      "png": "3431673cc8f4836a4c1a0550c395c9f1cbfb2ce112fd0387d5d8582d457a3f51",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        30844,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-69156.jpg",
+      "sha256": "f546b3ef13e47511eaa74c32a5ddf6b5543adedf8c65897912ea07d54317aa4b",
+      "png": "b869e29dbe4392d3cb3cdc6416538425c67187e994ef33a5c137638e19a93993",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        69156,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-19915.jpg",
+      "sha256": "c3635b466235a15ffc033e879c437789641a44aa4faf4f8183373404bf7e0929",
+      "png": "bc77b38b1c6dc5d0fceef8f29f5a9cca922f000758af5acbfc48ce1a328a84d4",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        19915,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-80085.jpg",
+      "sha256": "f7397a60a998a9d94751fe597dae1158382973fca8289b1cda9c97a3b161e1e2",
+      "png": "64a98e6de2ca8d1e90eb726fce7762ada42e76e01a964fc5bfb1423415aff53f",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        80085,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-15860.jpg",
+      "sha256": "5509c7bef586b50be68e057198c5023348c270ae25ff22f0ffbcabdb9e8c939b",
+      "png": "44a886fc8444bac6f4fd592c00e9ee3a6a069a3b436cbed99c3e071227949ae6",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        15860,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-84140.jpg",
+      "sha256": "1a5467c155c852f4d4e7d40d5d28b5c31738b6e2479fd56faede9aafe1e0b1f1",
+      "png": "6848982e52eeab09e101f0e9b29ebc99d52a7c4d33ce3724f4ea74f9493fd835",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        84140,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-9919.jpg",
+      "sha256": "8d2553cc1c84726327063b488e234528a7128b0a27f82aa404973d53d09328cb",
+      "png": "7419194c27aa7fd4daf6ba3754b1b496785257c6b99b92be6e99e5cbc06e01a2",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        9919,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-90081.jpg",
+      "sha256": "4e1df35bc5e461c4e6fb3a8f4dbd825293a02ca2f479ea0ebd07daf7dbf85423",
+      "png": "6f22b116ae3ea8d5f6183af3418fe300156b3592c411c0b17382f5d1d63e90db",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        90081,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-7798.jpg",
+      "sha256": "10a30977884b49f5ca6a653974ee17bfe2c31b4d0663ac5cf90a46b3d0b8751c",
+      "png": "064d0271a534aae7c9cf46b2f6daf37ed699c792b28e3674c1826555e8e6801d",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        7798,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-92202.jpg",
+      "sha256": "6174e0e78dfc958e1f43c90c40f7286f0fc6f181c17f104c992a7b85fad0be1d",
+      "png": "b2760a223c537ae8208315861fba328c9475c5fe865c72318553c25dd62b7fd4",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        92202,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-6110.jpg",
+      "sha256": "4fe318858fdd071e976d843aeb830367e38ecdc5b924cc60f7b6adb01716f894",
+      "png": "1a817bdc6708bee59629466a24e1ed1f0971cabf1701090a7d4d47a98fe660eb",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        6110,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-93890.jpg",
+      "sha256": "d41abf22cd378e66eadbb3342340dc3ac1b959d65ec16a06017d8e0bd4a9ece2",
+      "png": "f800897aed2e63e8d9168cde1b8e49c04fc27410faffb446b7e10667e2b2aec0",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        93890,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-4773.jpg",
+      "sha256": "4c4af1280c355907034eae2bc8060be10552dc083546365ed9665ee69d86764c",
+      "png": "3da1fcc88d4422d692c322f9739c1514947142387956d1e92b2993ca1ad0426a",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        4773,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-95227.jpg",
+      "sha256": "e5c7104378fe1e6d253ab7391dee2a5102e44ffc507a7cf55b568a4cfa8a63f1",
+      "png": "5d19e0bd683ffdc9f2796e42b2969e1afa16765c3df5c72314ac279328a84793",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        95227,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-2891.jpg",
+      "sha256": "f195ca2dcbae1d6a008107c2e7540794a4ef6bc464d0d39f8bde892d4a3c63e0",
+      "png": "017991f96d7371a679dce62d98ee918315ca6c211aaf06a4149303f084cfc028",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        2891,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-97109.jpg",
+      "sha256": "7e0717a091b7fa0d19a5b3b4f2a793ae629e564f8f1a80b179004fef1831ef6c",
+      "png": "07b5e7927a07eb8b51586b5f9ccb657822e2d712d770bc2f1a9572cba99ded4c",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        97109,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-2242.jpg",
+      "sha256": "e57bb5cb07bf48711354c5e2453601e085ff96ea454f0385ff7e4eb6fe754c3f",
+      "png": "d65c665e95cb0fe6b310b4e09fe909e291b82559e6c833140595bcd6c464f05b",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        2242,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-97758.jpg",
+      "sha256": "dddd3ab7c7f1119c564e0612b562b4687ab20cbcf8852c94d55383f94c0ebd64",
+      "png": "e3893c001daba333973c427efaf24692b186bb0bfd38e7d671918803779c3dbc",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        97758,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-1735.jpg",
+      "sha256": "b5869d644b4dcc0c9e8989440c32d62528261383ead24eacd81ba0b287a4df4b",
+      "png": "ca8d1d098f1d615e6867653093c9336eec9f2460200dc0d794d333cd91334ee2",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        1735,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-98265.jpg",
+      "sha256": "5239c74bb9a70e7edea4c9fec9b48476444209a251d466ce479234fa2a333032",
+      "png": "0cdb408922896272bd6d9d29b2f5e9d83a84cf519f3262019b28415ac1f06237",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        98265,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-1034.jpg",
+      "sha256": "9e7acc902d941e4e2a15d9fcb6ef7c939ac5bd95217d1543b57f15df7e5ec395",
+      "png": "24210cac09690db29e3469b8a6ff4075947f71486647f18a851d35bcb8c6d5d2",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        1034,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-98966.jpg",
+      "sha256": "0ce3ac2eddd85282c5e00f4de4d8d81db04528522aabc9b3f4dc7cbd87049c92",
+      "png": "353b43f593a44737422fadde40cce468f66829731f8c29596aed45666f3c85e7",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        98966,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-612.jpg",
+      "sha256": "ec3e2d5901292da0e56a1f4213377d1ad9e4de030234298acd013bb55ba968ca",
+      "png": "1bcf0cd746495c995e3352f06427f0de65fee84b493b208bd904df285da0cb02",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        612,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-smooth-99388.jpg",
+      "sha256": "33a94054d71bcd70c25fb091af4b3db845d3da6d3772ebd31752bf52c05b03ef",
+      "png": "4911ec4cbcd382b09f94dc2d853f05f9a354bc5def9e31302f34fb28776a518d",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        99388,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-1.jpg",
+      "sha256": "599f0b83a644755030f608eefbc2da49ec9b26ee2645cd2867614334d591048d",
+      "png": "f8516a3ed4061c3a6f7c14362f1236c960d0b3391ef84ca5b0e69a35da985c05",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        1,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-2.jpg",
+      "sha256": "f2c8141fe21464b524954b133ccab66e84d09584545c61d8a0ccda42d2deb0d5",
+      "png": "9f83e7b845a40af29b1a1c624a3011ff6a92138c5318bb83bd8a1520faf7112a",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        2,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-3.jpg",
+      "sha256": "31d393f477c8d7602fcb17f9bbf1d436b9556fa24a31cb1b8bfb001c029c43f5",
+      "png": "b7d779bc2732415a1711650583b25109ea0cc887771fe8147062baeb90c8aa87",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        3,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-5.jpg",
+      "sha256": "0236183c5e362bd3a461f3a856c021a167d73b71c819eafe5c961c61b7a224ca",
+      "png": "3390bdb92f584956ab0b29af713cd65f2b1f7a9d4fa649c82d2db8fb26060916",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        5,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-6.jpg",
+      "sha256": "c11a76f8c85e178d87f0634a019ddb18254c0ac2e82ee796776292115693f06e",
+      "png": "88f07148111fa0b0cc07bcc7718acb1bbc1d183c8be12d89d1bf50a74304f6d6",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        6,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-7.jpg",
+      "sha256": "f85ce935cce4d0aa7ef37c43ac2a7e09afbf62035de225aaaf4620ba7e46514d",
+      "png": "6fc4528b2f59adbfb501a89caa93ba2887bf83e113161e2bd86786b4ad3f8a55",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        7,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-9.jpg",
+      "sha256": "81f848cbbaa4b4e28d8a242092178fd9eb846710ce94a07c446d4e9b9496e93d",
+      "png": "63c0aa686f8551fa1c88f6e8c03afb05a8c959f6109fe796045648b3878dd38c",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        9,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-10.jpg",
+      "sha256": "a29e3c33d7c05b33e7a7dda11fc5f4747db487b9cea7728c3ea265cec7577c4b",
+      "png": "749a4f0541c75a67284457ea779263ce060bb01d47dc53f5cdd80b436930895a",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        10,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-11.jpg",
+      "sha256": "159b21d6b14312c228140cf6fdf4f972930d3924e981ac6c1f66091a2dc3dc2b",
+      "png": "1ee2a235ebb29b694a392c404c98b930edcf5d82c7a37b8ebf83185a8c5d8326",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        11,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-13.jpg",
+      "sha256": "d27cc3d4922faca7f8aa256c834cced1eb5fd26cfc101c66ec8a216ef3f3c0fc",
+      "png": "fcfcd5ce2a9c121e5eb8be0e5f728ac707eae2860018c52737bc9865c947ed4b",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        13,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-14.jpg",
+      "sha256": "a26ec68f6834ab4eaddf26f068f2d13d4eb1109d36810387c863999302eb9122",
+      "png": "68e9d0e25377fcca2d100c221b8d27312fdb94b33969fc42bc20eaecdaad2f6d",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        14,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-15.jpg",
+      "sha256": "3c28bbd6ccae468df154434eeef62958d768b399a86c0af812e1b14376d7697d",
+      "png": "212c62dd1e132115871337a1f65d1a4c0ce6983dc4cd26ea6f5be336210344b6",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        15,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-17.jpg",
+      "sha256": "b4d9898b5354505ea6cdd78dce485710ea5e7938bd872bfd4b0be75a33a399cd",
+      "png": "13e39db19181cf8a75ab57b5fea9b79b851e015971942afbb83751a142cbad8b",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        17,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-18.jpg",
+      "sha256": "8b47a19c808c967f7be768bf7e44931ec38d0e2a3e1c902471d4d6102b977f96",
+      "png": "a9a1f4759b1a0975760e259aea85221b7407e53cc0e1a9c0d37a304f754a65ac",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        18,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-19.jpg",
+      "sha256": "b75b918ebf4cc12c780c4eaf4fb45893645f0b67fb0071f06c045ff7aabf6726",
+      "png": "17f9449c1b8ec58f57e6bae52a711d9c8ad79708f5b9c98dd6158b85ffc2da47",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        19,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-21.jpg",
+      "sha256": "6ff00e9fcdcf658378a79afdae2a6a85bca2630398522aae4e12c3067f2951ed",
+      "png": "f7a158ed24412638091ee053187abd00db5fdf4b6a9181ad1c635988570515f3",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        21,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-22.jpg",
+      "sha256": "ce02cf6d47b33ccc223050b03050390db036dfc594ce064219bdd3451b101ba1",
+      "png": "94669e013d5eda73ede05d81809fc3a364878c28efd9d524580306d5636fb933",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        22,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-23.jpg",
+      "sha256": "9f1e49eb8bf75d7ed8091d8d0f8e81d240d8692fc863322aebfe0a36ef138281",
+      "png": "579854c7ee926fcde112f0f4c2b09f61605affaf14d472e09951fb9542cbfe96",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        23,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-25.jpg",
+      "sha256": "acbd9de9175824968f124297bddcddcca1c894c5da89b940af012065f13e10ee",
+      "png": "40409a34cbce5b4ada4d36a1bc2937a395b9bc8120f45eaae9295f647cdb2673",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        25,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-26.jpg",
+      "sha256": "18abf0fac50e68df1e72085df058621ce857d22775f8842382d5ba4a4de1412d",
+      "png": "1c9df1517753e9ae74b75524c3e2231ea181614067ffeb6034d1328325b67129",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        26,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-27.jpg",
+      "sha256": "c2b7924836b31d1e39ace561fc13363e59771664633849418a7e34e8a929cc21",
+      "png": "ab0d255cf491856c97395ca71784d3968cd9e33174e36dd928c88759464a5a56",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        27,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-29.jpg",
+      "sha256": "3c9b95aec4b90fa15917b76f004d228a4b43c1c08d7c3fd9e318de003e05b9b9",
+      "png": "a6167e4ec7599b4d01f0d06586698d0aced62048f4e6d427ffb91bb0f7ed3e59",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        29,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-30.jpg",
+      "sha256": "04410994a3b76af408f2b5aebc699ab61151ab90aa57d1c1bbd872e8b40ad21b",
+      "png": "5062dd5feda03b4b1d0e3d30fbcc1f2159d4d3d7185f15f8a0844cc38a61268a",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        30,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-smooth-31.jpg",
+      "sha256": "9a80b90cae5f247c65d252bf0e204f3be6cf27376c9450eb3f0be823e41eda90",
+      "png": "84f13990152f1b789a3d9bcdde61787bcd0530a4a936bb5bef5f7c653aad9556",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        31,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    }
+  ],
+  "crop": [
+    1024,
+    0,
+    576,
+    352
+  ],
+  "rotorSteps": 32,
+  "flagSteps": 100000
+}

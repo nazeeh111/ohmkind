@@ -1,0 +1,38 @@
+const a=require('../index.cjs'),A=require('node:assert/strict')
+const s=a.initial()
+const old=a.exportD(s)
+let states=0
+function step(k){
+  const q=a.coachingD(s)
+  if(k.startsWith('first:'))A.equal(q?.[4],k.slice(6))
+  for(let w of [320,390,768,1024,1360]){
+    let view=a.renderScreen(s,w,true)
+    A(view.buttons.some(z=>z.id===k),'Missing '+k+' at '+w)
+    states++
+  }
+  a.action(s,k)
+}
+step('first-start')
+step('first:slower')
+A.equal(s.w.d.parts.find(p=>p.ref==='C1').value,1e-6)
+step('first:restore')
+step('place')
+step('first:place')
+step('first:inspect')
+step('first:inject')
+step('first:measure')
+A.equal(a.identifyD(a.resolveSweep(s)).kind,'C')
+step('first:replace')
+step('replace:0.1')
+step('first:fit')
+step('first:inspect')
+A(!s.w.trace.accepted)
+step('first:replace')
+step('replace:1')
+step('first:fit')
+step('first:inspect')
+A(s.w.trace.accepted)
+step('first:finish')
+A(!s.tutorial&&s.finishedLab)
+A(s.recent.some(q=>q.data.source===old.source))
+console.log(states,'guided action layouts, slider shortcut, placement, incorrect repair, full repeat and notebook handoff passed.')

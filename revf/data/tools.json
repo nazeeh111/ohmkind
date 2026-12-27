@@ -1,0 +1,211 @@
+{
+  "hardware": false,
+  "modelCalls": 0,
+  "stdio": [
+    {
+      "id": null,
+      "protocolError": -32700,
+      "refused": false
+    },
+    {
+      "id": null,
+      "protocolError": -32700,
+      "refused": false
+    },
+    {
+      "id": 1,
+      "protocolError": -32002,
+      "refused": false
+    },
+    {
+      "id": 2,
+      "protocolError": null,
+      "refused": false
+    },
+    {
+      "id": 3,
+      "protocolError": null,
+      "refused": false
+    },
+    {
+      "id": 4,
+      "protocolError": null,
+      "refused": false
+    },
+    {
+      "id": 5,
+      "protocolError": null,
+      "refused": false
+    },
+    {
+      "id": 6,
+      "protocolError": null,
+      "refused": false
+    },
+    {
+      "id": 7,
+      "protocolError": null,
+      "refused": false
+    },
+    {
+      "id": 8,
+      "protocolError": null,
+      "refused": false
+    },
+    {
+      "id": 9,
+      "protocolError": null,
+      "refused": false
+    },
+    {
+      "id": 10,
+      "protocolError": null,
+      "refused": true
+    },
+    {
+      "id": 11,
+      "protocolError": null,
+      "refused": true
+    },
+    {
+      "id": 12,
+      "protocolError": null,
+      "refused": true
+    },
+    {
+      "id": 13,
+      "protocolError": -32601,
+      "refused": false
+    },
+    {
+      "id": 14,
+      "protocolError": -32602,
+      "refused": false
+    },
+    {
+      "id": 15,
+      "protocolError": null,
+      "refused": true
+    },
+    {
+      "id": 16,
+      "protocolError": null,
+      "refused": false
+    },
+    {
+      "id": 17,
+      "protocolError": null,
+      "refused": true
+    },
+    {
+      "id": 18,
+      "protocolError": -32602,
+      "refused": false
+    },
+    {
+      "id": 19,
+      "protocolError": null,
+      "refused": false
+    }
+  ],
+  "cli": [
+    {
+      "name": "list",
+      "exit": 0
+    },
+    {
+      "name": "tools",
+      "exit": 0
+    },
+    {
+      "name": "new",
+      "exit": 0
+    },
+    {
+      "name": "check",
+      "exit": 0
+    },
+    {
+      "name": "check",
+      "exit": 1
+    },
+    {
+      "name": "fit",
+      "exit": 0
+    },
+    {
+      "name": "compare",
+      "exit": 0
+    },
+    {
+      "name": "circuit",
+      "exit": 0
+    },
+    {
+      "name": "simulate",
+      "exit": 0
+    },
+    {
+      "name": "svg",
+      "exit": 0
+    },
+    {
+      "name": "code",
+      "exit": 0
+    },
+    {
+      "name": "paper",
+      "exit": 0
+    },
+    {
+      "name": "parts",
+      "exit": 0
+    },
+    {
+      "name": "brief",
+      "exit": 0
+    },
+    {
+      "name": "export",
+      "exit": 0
+    },
+    {
+      "name": "export",
+      "exit": 2
+    },
+    {
+      "name": "new",
+      "exit": 2
+    },
+    {
+      "name": "export",
+      "exit": 2
+    },
+    {
+      "name": "launch",
+      "exit": 2
+    },
+    {
+      "name": "simulate",
+      "exit": 2
+    },
+    {
+      "name": "fit",
+      "exit": 2
+    }
+  ],
+  "denied": [
+    "power",
+    "hold",
+    "B.threshold",
+    "A.side",
+    "A.polar",
+    "A.nanofarads",
+    "output",
+    "logic",
+    "A.ohms",
+    "goal change",
+    "duplicate",
+    "stale"
+  ]
+}

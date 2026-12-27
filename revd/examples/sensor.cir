@@ -1,0 +1,6 @@
+* Light-level input and noise filter
+V1 in 0 1.8
+R1 in out 10k
+R2 out 0 22k
+C1 out 0 100n ; nonpolar
+.end

@@ -1,0 +1,8 @@
+* Wheatstone bridge with ideal differential readout
+V1 in 0 1.5
+R1 in a 10k
+R2 a 0 10k
+R3 in b 12k
+R4 b 0 10k
+E1 out 0 a b 4
+.end

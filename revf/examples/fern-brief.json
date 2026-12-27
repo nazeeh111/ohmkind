@@ -1,0 +1,99 @@
+{
+  "format": "Ohmkind-brief-1",
+  "base": {
+    "revision": 1,
+    "device": {
+      "name": "Fern friend",
+      "lanes": [
+        {
+          "id": "soil",
+          "side": "low",
+          "trip": 30,
+          "r": 10000,
+          "c": 2200,
+          "polar": true
+        },
+        {
+          "id": "light",
+          "side": "high",
+          "trip": 35,
+          "r": 10000,
+          "c": 2200,
+          "polar": true
+        }
+      ],
+      "logic": "all",
+      "output": "flag",
+      "wait": 150,
+      "noise": 100,
+      "deadline": 450,
+      "release": 500,
+      "size": "small",
+      "moves": {},
+      "locked": []
+    }
+  },
+  "rule": "Soil moisture ≤ 30% and Light level ≥ 35% for 150 ms → flag raised.",
+  "projectScope": "Simulation. Inputs are normalized to 0–1 V. One ideal 12-bit ADC reading per 10 ms tick. Output is a virtual request. The board is a passive filter card only.",
+  "allowed": [
+    "hold",
+    "logic",
+    "output",
+    "A.side",
+    "A.threshold",
+    "A.ohms",
+    "A.nanofarads",
+    "A.polar",
+    "B.side",
+    "B.threshold",
+    "B.ohms",
+    "B.nanofarads",
+    "B.polar"
+  ],
+  "instructions": "Return an Ohmkind-change-1 object with this exact base, one concise reason and an edits array. Each edit has control and value strings. Hold uses ms, threshold uses sensor units, side is low or high. Preserve the goals. Never send credentials or measurements.",
+  "observations": {
+    "passed": true,
+    "cases": 102,
+    "failed": 0,
+    "delayMs": [
+      170,
+      170
+    ],
+    "releaseMs": 30,
+    "reason": "The device ignored the brief changes and met the timing and release goals in every sampled case.",
+    "boardIssues": [],
+    "copperMm": 84.455,
+    "boardMm": [
+      30.48,
+      27.94
+    ],
+    "estimateUSD": 1.32,
+    "passivePlans": [
+      {
+        "lane": "A",
+        "plan": {
+          "R1.1": "B5",
+          "R1.2": "B7",
+          "C1.1": "D7",
+          "C1.2": "D9",
+          "V1.1": "A5",
+          "V1.2": "A9"
+        },
+        "equivalent": true
+      },
+      {
+        "lane": "B",
+        "plan": {
+          "R1.1": "B5",
+          "R1.2": "B7",
+          "C1.1": "D7",
+          "C1.2": "D9",
+          "V1.1": "A5",
+          "V1.2": "A9"
+        },
+        "equivalent": true
+      }
+    ]
+  },
+  "hardware": false
+}

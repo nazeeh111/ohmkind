@@ -1,0 +1,96 @@
+{
+  "format": "BenchGuide-D-1",
+  "title": "Low-pass filter",
+  "source": "V1 in 0 1.0000000000e+0\nR1 in out 1.0000000000e+4\nC1 out 0 1.0000000000e-6\n.end",
+  "book": {
+    "runs": [
+      {
+        "title": "Substitute · 1 µF",
+        "note": "The slow controller samples every 250 ms. Use the step curve to see the change it misses.",
+        "revision": 2,
+        "design": "Low-pass filter",
+        "source": "V1 in 0 1.0000000000e+0\nR1 in out 1.0000000000e+4\nC1 out 0 1.0000000000e-6\n.end",
+        "out": "out",
+        "rule": "average 3\nabove 0.71\nbelow 0.63\nhold 2\noutput led",
+        "plant": "heat",
+        "disturbance": "none",
+        "stress": 1,
+        "hz": 100,
+        "spec": null
+      },
+      {
+        "title": "Specified · 100 nF",
+        "note": "Does a working fan prove the filter time constant? Compare Step and System.",
+        "revision": 1,
+        "design": "Low-pass filter",
+        "source": "V1 in 0 1.0000000000e+0\nR1 in out 1.0000000000e+4\nC1 out 0 1.0000000000e-7\n.end",
+        "out": "out",
+        "rule": "average 3\nabove 0.71\nbelow 0.63\nhold 2\noutput led",
+        "plant": "heat",
+        "disturbance": "none",
+        "stress": 1,
+        "hz": 100,
+        "spec": null
+      }
+    ],
+    "selected": 1,
+    "name": "",
+    "note": "",
+    "chart": "step"
+  },
+  "out": "out",
+  "spec": null,
+  "kit": "passive",
+  "drawing": null,
+  "surface": "guide",
+  "revision": 2,
+  "placed": {},
+  "plan": {
+    "R1.1": "B5",
+    "R1.2": "B7",
+    "C1.1": "D7",
+    "C1.2": "D9",
+    "V1.1": "A5",
+    "V1.2": "A9"
+  },
+  "variant": 0,
+  "selection": "C1.1",
+  "readOnly": false,
+  "generated": {
+    "values": {
+      "V1": 1,
+      "R1": 10000,
+      "C1": 0.000001
+    },
+    "poor": [],
+    "links": [],
+    "gain": 1
+  },
+  "surveys": [],
+  "events": [
+    {
+      "revision": 2,
+      "text": "Design changed. Repeat all checks."
+    }
+  ],
+  "controls": {
+    "stepBase": 0.005001160060279103,
+    "plant": "heat",
+    "disturbance": "none",
+    "stress": 1,
+    "systemTrace": "physical",
+    "mode": "step",
+    "hz": 100,
+    "rule": "average 3\nabove 0.71\nbelow 0.63\nhold 2\noutput led",
+    "stim": "pulse",
+    "technical": false,
+    "view": {
+      "yaw": -17,
+      "tilt": 49,
+      "zoom": 1.03
+    },
+    "window": 1,
+    "mastery": []
+  },
+  "overlay": null
+}

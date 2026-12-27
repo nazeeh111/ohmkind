@@ -1,0 +1,835 @@
+node reve/checks/bench.cjs
+10 imports, 55 refusals. Paired records, expired evidence, observed SPICE, alternate layout, equivalent fit and component changes passed.
+
+node reve/checks/edits.cjs
+7 edit lifecycles, 24 stale or modified imports denied. Valid newer records all linked to the prior failure.
+
+node reve/checks/continuity.cjs
+Observation identity, time windows, station, polarity and CLI consistency. 19 refusals and 15 fresh retries passed.
+
+node reve/checks/pins.cjs
+2640 ordered RC placements. Reversed terminals, free probe holes, 3D labels, export, poor contact and post-edit refusal passed.
+
+node reve/checks/runner.cjs
+Two checked scenarios, saved workbooks, printable pages, SPICE, goals, imports, ranking, stdin and 19 negative controls passed.
+
+node reve/checks/guided.cjs
+8 builds, 28 isolated fault histories, 18 adapted labs. Custom limits, conflicts, independent contacts and probe cues passed.
+
+node reve/checks/labs.cjs
+160 goal runs. 110192 analytical or direct sample checks, peak absolute voltage delta 0.00004762431032667713
+
+node reve/checks/mount.cjs
+Packaged mount passed. Pointer, keyboard, 3D, text mode, resize, repair, downloads, files, Studio, custom challenge and visibility tested. Downloads 3
+
+node reve/checks/mount.cjs --reduce
+Reduced motion steps by event and never autoplays.
+
+node reve/checks/mount.cjs --bench
+Stored revision floor still applies after switching projects. Design, substitutions and report passed.
+
+node reve/checks/mount.cjs --files
+Packaged mount, two-file update, expired record and 320 px interaction passed.
+
+node reve/checks/screens.cjs <scratch>/labs
+{"checks":1941,"widgets":40104,"states":111,"issues":0,"under44":[],"shortLabels":[],"first":[]}
+
+/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -B revd/checks/contrast.py <scratch>/labs
+{
+  "scope": "Root text at 10.5 px or above over solid untransformed rectangles. Estimates from program SVG. No browser or screen reader.",
+  "views": 222,
+  "sampled_labels": 10892,
+  "flagged": 0,
+  "examples": [],
+  "pairs": [
+    {
+      "foreground": "#00685c",
+      "background": "#dfeae5",
+      "ratio": 5.435,
+      "count": 81
+    },
+    {
+      "foreground": "#00685c",
+      "background": "#e2f3ee",
+      "ratio": 5.834,
+      "count": 295
+    },
+    {
+      "foreground": "#00685c",
+      "background": "#f5f8f7",
+      "ratio": 6.269,
+      "count": 14
+    },
+    {
+      "foreground": "#00685c",
+      "background": "#ffffff",
+      "ratio": 6.699,
+      "count": 730
+    },
+    {
+      "foreground": "#172e31",
+      "background": "#e2f3ee",
+      "ratio": 12.428,
+      "count": 142
+    },
+    {
+      "foreground": "#172e31",
+      "background": "#edf2f0",
+      "ratio": 12.612,
+      "count": 1251
+    },
+    {
+      "foreground": "#172e31",
+      "background": "#f5f8f7",
+      "ratio": 13.355,
+      "count": 505
+    },
+    {
+      "foreground": "#172e31",
+      "background": "#fff1db",
+      "ratio": 12.814,
+      "count": 122
+    },
+    {
+      "foreground": "#172e31",
+      "background": "#ffffff",
+      "ratio": 14.27,
+      "count": 2785
+    },
+    {
+      "foreground": "#182e31",
+      "background": "#f8faf9",
+      "ratio": 13.591,
+      "count": 26
+    },
+    {
+      "foreground": "#315d91",
+      "background": "#ffffff",
+      "ratio": 6.763,
+      "count": 16
+    },
+    {
+      "foreground": "#526866",
+      "background": "#edf2f0",
+      "ratio": 5.257,
+      "count": 666
+    },
+    {
+      "foreground": "#526866",
+      "background": "#f5f8f7",
+      "ratio": 5.566,
+      "count": 136
+    },
+    {
+      "foreground": "#526866",
+      "background": "#ffffff",
+      "ratio": 5.948,
+      "count": 3662
+    },
+    {
+      "foreground": "#5a6074",
+      "background": "#ffffff",
+      "ratio": 6.25,
+      "count": 6
+    },
+    {
+      "foreground": "#854482",
+      "background": "#ffffff",
+      "ratio": 6.674,
+      "count": 2
+    },
+    {
+      "foreground": "#9c4519",
+      "background": "#e2f3ee",
+      "ratio": 5.578,
+      "count": 2
+    },
+    {
+      "foreground": "#9c4519",
+      "background": "#f5f8f7",
+      "ratio": 5.994,
+      "count": 6
+    },
+    {
+      "foreground": "#9c4519",
+      "background": "#fff1db",
+      "ratio": 5.751,
+      "count": 47
+    },
+    {
+      "foreground": "#9c4519",
+      "background": "#ffffff",
+      "ratio": 6.405,
+      "count": 166
+    },
+    {
+      "foreground": "#aa3c24",
+      "background": "#e2f3ee",
+      "ratio": 5.409,
+      "count": 2
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#00685c",
+      "ratio": 6.699,
+      "count": 230
+    }
+  ]
+}
+
+node revd/checks/workflow.cjs
+7 file inputs passed
+11 project layouts, simulations and saves passed
+Seven guided repairs, wrong replacement, stale records, rechecks and session resumption passed
+3D picking, alternatives, drawn designs, goal synthesis, tolerance tuning, controller, lessons, imports and refusals passed.
+
+node revd/checks/onboarding.cjs
+85 guided action layouts, slider shortcut, placement, incorrect repair, full repeat and notebook handoff passed.
+
+node revd/checks/adversarial.cjs
+41 review cases checked including chronology on both entry paths, incomplete sweeps, pickup identity, excess loading and ambiguous bridges.
+
+node revd/checks/match.cjs
+Unlabelled bodies 30 resolved, 0 unresolved in 30 variants. Equivalent parallel bodies refused. Raw-net export checked.
+
+node revd/checks/station.cjs
+Atomic station handoff, revisions, pending edit, verified retest, replacement, stall, expiry and conflicting stream tests passed.
+
+node revd/checks/notebook.cjs
+Notebook saved, reopened and branched with fresh evidence required. 10 full notebook widths, 11 report models, marked-up text, both repairs and CLI export passed.
+
+node revd/checks/transfer.cjs
+Equal system traces. Step samples at 1 ms [ 0.6320560827027717, 0.09515757817727502 ]
+144 fan simulations verified against sample statistics. Healthy actuator and sensor, grouped by demand. {
+  '1': {
+    n: 5,
+    original: {
+      under_limit: 0,
+      peak_max_c: 44.36285874388329,
+      duty_max: 0.21805555555555556
+    },
+    proposal: {
+      under_limit: 5,
+      peak_max_c: 38.84624910687666,
+      duty_max: 0.35138888888888886
+    }
+  },
+  '0.75': {
+    n: 5,
+    original: {
+      under_limit: 0,
+      peak_max_c: 44.1175320247353,
+      duty_max: 0.10694444444444444
+    },
+    proposal: {
+      under_limit: 5,
+      peak_max_c: 38.607104348613554,
+      duty_max: 0.19583333333333333
+    }
+  },
+  '1.25': {
+    n: 5,
+    original: {
+      under_limit: 0,
+      peak_max_c: 44.519663626433804,
+      duty_max: 0.35833333333333334
+    },
+    proposal: {
+      under_limit: 5,
+      peak_max_c: 39.0408814517731,
+      duty_max: 0.49027777777777776
+    }
+  }
+}
+
+node revd/checks/optics.cjs
+360 synthetic optical changes across three projections. Labels, glare, occlusion, stale frames and position-only snapshot passed.
+
+node revd/checks/io.cjs
+Serial isolation, lamp and probe cues, missing ACK, stale sequence, dark timeout and camera presentation stall passed, 16 redraws.
+
+node revd/checks/firmware-loop.cjs
+Main firmware loop confirmed all 60 cues, probe, tick wrap, heartbeat, watchdog feeds, timeout and output refusal on simulated pins.
+
+node revd/checks/mount.cjs
+Actual application mount, pointer drag, keyboard, focus, resizing, files, diagnosis and controller passed. 4 downloads tested.
+
+node revd/checks/systems.cjs
+Nine feedback conditions, 27 injected faults, rechecks, virtual ADC, tuned control replay passed.
+
+node revd/checks/spec.cjs
+Four synthesized goals, edits, DC intervals, crossing ambiguity and a nominal-only 2% check passed.
+
+node revd/checks/probes.cjs
+5973 time samples checked. Node values, R power, C/L energy, probe readout, marker and units passed.
+Fixed-time component drag, saved span and refit passed.
+
+node revd/checks/logic.cjs
+Digital traces, unknown and floating intervals, vector ordering, UART text, VCD errors and three controller round-trips passed.
+
+node revd/checks/markings.cjs
+11880 resistor encodings, color order, tolerance, marking comparison and 1.6 V gain passed.
+
+node revd/checks/cli.cjs
+CLI, stdin, error exits, recipe, mini layout, SVG, CSV, project re-open, tuning, SDK record and impedance passed.
+
+node revd/checks/mini.cjs
+11 mini projects, 360 equivalent RC starts and all 60 shroud registrations passed.
+
+node revd/checks/sketch.cjs
+99 sketch builds compared over 23760 gate states in a host C++17 translation unit.
+
+node revd/checks/convergence.cjs
+[
+  [ 'passive', '0.00901', '0.00000842' ],
+  [ 'divider', '0.00138', '1.78e-15' ],
+  [ 'sensor', '0.0161', '0.0000152' ],
+  [ 'highpass', '0.00872', '0.00000814' ],
+  [ 'multistage', '0.00645', '0.00000599' ],
+  [ 'bandpass', '0.138', '0.000177' ],
+  [ 'inductor', '0.0665', '0.0000715' ],
+  [ 'active', '0.0108', '0.0000101' ],
+  [ 'bridge', '0.000229', '5.50e-15' ],
+  [ 'highz', '0.0199', '6.77e-15' ],
+  [ 'fanout', '0.00224', '4.44e-16' ]
+]
+
+node revd/checks/screens.cjs <scratch>/studio
+{"total":1186,"states":139,"widgets":45960,"issues":0,"targets":["answer","apply-editor","assemble","back","band-color","band-index","bank","baud","bit-cursor","book","book-chart","brief","camera-demo","camera-start","camera-twin","clue","compile","confirm-lead","connect","cursor","decode","dismiss","disturbance","draw-apply","draw-clear","draw-example","draw-new","draw-tool","drawing-grid","edge","extra-pf","fault","field-brief","field-deck","field-drawName","field-drawVal","field-editOut","field-editTitle","field-frequency","field-goal","field-markCode","field-out","field-rule","field-runName","field-runNote","field-search","field-source","field-specTarget","field-target","field-value","file","file-open","first","first-end","first-start","fit-time","follow","go","goal-type","guess","hole","hz","import","inspect","kit","lane","layer","layout","lesson","level","load-hz","load-mode","logic-demo","logic-program","logic-zoom","mark","mark-mode","mark-try","match-demo","measure","mode","mystery","next-node","next-part","orbit","overlay-node","part","pin","pin-design","place","plant","play","prev-part","probe-node","probes","program","read-code","reader","rec-open","rec-step","rec-trace","recent","recording","remove","repair","repair-do","replace","reset-loading","restart","run","sample","sample-sweep","save","schema","see-pin","set-hz","source-ohms","spec-band","spec-mode","spec-part","spec-run","station-open","station-step","stim","stress","surface","sweep-part","sweep-set","sym-page","synthesize","sys-apply","sys-search","sys-trace","sys-undo","taps","tick","tour-next","tour-play","tour-prev","trace","try-sweep","tune","tune-apply","tune-next","undo-design","use-proposal","value","values","view","window","yaw","zoom"]}
+
+/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 -B revd/checks/contrast.py <scratch>/studio
+{
+  "scope": "Root text at 10.5 px or above over solid untransformed rectangles. Estimates from program SVG. No browser or screen reader.",
+  "views": 278,
+  "sampled_labels": 19058,
+  "flagged": 0,
+  "examples": [],
+  "pairs": [
+    {
+      "foreground": "#006b62",
+      "background": "#e1f4ef",
+      "ratio": 5.607,
+      "count": 387
+    },
+    {
+      "foreground": "#006b62",
+      "background": "#e8efed",
+      "ratio": 5.489,
+      "count": 30
+    },
+    {
+      "foreground": "#006b62",
+      "background": "#edf4f0",
+      "ratio": 5.733,
+      "count": 8
+    },
+    {
+      "foreground": "#006b62",
+      "background": "#f0f3f2",
+      "ratio": 5.735,
+      "count": 46
+    },
+    {
+      "foreground": "#006b62",
+      "background": "#f3f5f4",
+      "ratio": 5.848,
+      "count": 874
+    },
+    {
+      "foreground": "#006b62",
+      "background": "#ffffff",
+      "ratio": 6.404,
+      "count": 1255
+    },
+    {
+      "foreground": "#056862",
+      "background": "#e5f4ee",
+      "ratio": 5.851,
+      "count": 20
+    },
+    {
+      "foreground": "#056862",
+      "background": "#ffffff",
+      "ratio": 6.639,
+      "count": 48
+    },
+    {
+      "foreground": "#086665",
+      "background": "#e1f4ef",
+      "ratio": 5.934,
+      "count": 333
+    },
+    {
+      "foreground": "#086665",
+      "background": "#ffffff",
+      "ratio": 6.777,
+      "count": 6
+    },
+    {
+      "foreground": "#172f36",
+      "background": "#e1f4ef",
+      "ratio": 12.289,
+      "count": 152
+    },
+    {
+      "foreground": "#172f36",
+      "background": "#e6f4ee",
+      "ratio": 12.39,
+      "count": 30
+    },
+    {
+      "foreground": "#172f36",
+      "background": "#e8efed",
+      "ratio": 12.03,
+      "count": 30
+    },
+    {
+      "foreground": "#172f36",
+      "background": "#e9efee",
+      "ratio": 12.06,
+      "count": 34
+    },
+    {
+      "foreground": "#172f36",
+      "background": "#eaf0ef",
+      "ratio": 12.169,
+      "count": 56
+    },
+    {
+      "foreground": "#172f36",
+      "background": "#edf4f0",
+      "ratio": 12.564,
+      "count": 8
+    },
+    {
+      "foreground": "#172f36",
+      "background": "#f0f3f2",
+      "ratio": 12.569,
+      "count": 46
+    },
+    {
+      "foreground": "#172f36",
+      "background": "#f3f5f4",
+      "ratio": 12.817,
+      "count": 332
+    },
+    {
+      "foreground": "#172f36",
+      "background": "#ffffff",
+      "ratio": 14.035,
+      "count": 4918
+    },
+    {
+      "foreground": "#182e31",
+      "background": "#f8faf9",
+      "ratio": 13.591,
+      "count": 98
+    },
+    {
+      "foreground": "#182e31",
+      "background": "#ffffff",
+      "ratio": 14.247,
+      "count": 72
+    },
+    {
+      "foreground": "#344f55",
+      "background": "#ffffff",
+      "ratio": 8.766,
+      "count": 27
+    },
+    {
+      "foreground": "#3d5c88",
+      "background": "#ffffff",
+      "ratio": 6.808,
+      "count": 10
+    },
+    {
+      "foreground": "#3e565d",
+      "background": "#ffffff",
+      "ratio": 7.795,
+      "count": 12
+    },
+    {
+      "foreground": "#422f16",
+      "background": "#dc9b43",
+      "ratio": 5.342,
+      "count": 2
+    },
+    {
+      "foreground": "#53686b",
+      "background": "#f3f5f4",
+      "ratio": 5.387,
+      "count": 42
+    },
+    {
+      "foreground": "#53686b",
+      "background": "#ffffff",
+      "ratio": 5.898,
+      "count": 118
+    },
+    {
+      "foreground": "#53e1c3",
+      "background": "#122935",
+      "ratio": 9.271,
+      "count": 130
+    },
+    {
+      "foreground": "#53e1c3",
+      "background": "#294956",
+      "ratio": 5.925,
+      "count": 6
+    },
+    {
+      "foreground": "#566966",
+      "background": "#eef1f0",
+      "ratio": 5.121,
+      "count": 64
+    },
+    {
+      "foreground": "#566d73",
+      "background": "#e1f4ef",
+      "ratio": 4.8,
+      "count": 126
+    },
+    {
+      "foreground": "#566d73",
+      "background": "#e8efed",
+      "ratio": 4.699,
+      "count": 30
+    },
+    {
+      "foreground": "#566d73",
+      "background": "#eaf0ef",
+      "ratio": 4.753,
+      "count": 767
+    },
+    {
+      "foreground": "#566d73",
+      "background": "#edf4f0",
+      "ratio": 4.908,
+      "count": 32
+    },
+    {
+      "foreground": "#566d73",
+      "background": "#f0f3f2",
+      "ratio": 4.91,
+      "count": 46
+    },
+    {
+      "foreground": "#566d73",
+      "background": "#f3f5f4",
+      "ratio": 5.006,
+      "count": 963
+    },
+    {
+      "foreground": "#566d73",
+      "background": "#ffffff",
+      "ratio": 5.482,
+      "count": 5180
+    },
+    {
+      "foreground": "#9ec4db",
+      "background": "#122935",
+      "ratio": 8.157,
+      "count": 18
+    },
+    {
+      "foreground": "#9f421e",
+      "background": "#fff1e5",
+      "ratio": 5.796,
+      "count": 38
+    },
+    {
+      "foreground": "#9f421e",
+      "background": "#ffffff",
+      "ratio": 6.418,
+      "count": 32
+    },
+    {
+      "foreground": "#9f4d2e",
+      "background": "#fff1e5",
+      "ratio": 5.305,
+      "count": 8
+    },
+    {
+      "foreground": "#aac8d1",
+      "background": "#122935",
+      "ratio": 8.529,
+      "count": 59
+    },
+    {
+      "foreground": "#ab3c2b",
+      "background": "#e1f4ef",
+      "ratio": 5.388,
+      "count": 2
+    },
+    {
+      "foreground": "#ab3c2b",
+      "background": "#edf4f0",
+      "ratio": 5.508,
+      "count": 8
+    },
+    {
+      "foreground": "#ab3c2b",
+      "background": "#f3f5f4",
+      "ratio": 5.619,
+      "count": 8
+    },
+    {
+      "foreground": "#ab3c2b",
+      "background": "#ffffff",
+      "ratio": 6.153,
+      "count": 60
+    },
+    {
+      "foreground": "#b7cdd2",
+      "background": "#0e222d",
+      "ratio": 9.862,
+      "count": 254
+    },
+    {
+      "foreground": "#bad3df",
+      "background": "#122935",
+      "ratio": 9.662,
+      "count": 12
+    },
+    {
+      "foreground": "#bdd3da",
+      "background": "#122935",
+      "ratio": 9.678,
+      "count": 590
+    },
+    {
+      "foreground": "#c1d6dc",
+      "background": "#122935",
+      "ratio": 9.983,
+      "count": 472
+    },
+    {
+      "foreground": "#c3d8de",
+      "background": "#122935",
+      "ratio": 10.183,
+      "count": 46
+    },
+    {
+      "foreground": "#d6e5ed",
+      "background": "#122935",
+      "ratio": 11.683,
+      "count": 7
+    },
+    {
+      "foreground": "#dbedef",
+      "background": "#122935",
+      "ratio": 12.459,
+      "count": 4
+    },
+    {
+      "foreground": "#e3eeee",
+      "background": "#122935",
+      "ratio": 12.716,
+      "count": 236
+    },
+    {
+      "foreground": "#edfafa",
+      "background": "#254452",
+      "ratio": 9.695,
+      "count": 118
+    },
+    {
+      "foreground": "#f0fafb",
+      "background": "#122935",
+      "ratio": 14.181,
+      "count": 120
+    },
+    {
+      "foreground": "#f8ffff",
+      "background": "#006b62",
+      "ratio": 6.324,
+      "count": 10
+    },
+    {
+      "foreground": "#f8ffff",
+      "background": "#122935",
+      "ratio": 14.874,
+      "count": 8
+    },
+    {
+      "foreground": "#f8ffff",
+      "background": "#172f36",
+      "ratio": 13.86,
+      "count": 2
+    },
+    {
+      "foreground": "#f8ffff",
+      "background": "#254452",
+      "ratio": 10.23,
+      "count": 4
+    },
+    {
+      "foreground": "#f8ffff",
+      "background": "#335561",
+      "ratio": 7.938,
+      "count": 2
+    },
+    {
+      "foreground": "#ffc184",
+      "background": "#122935",
+      "ratio": 9.477,
+      "count": 18
+    },
+    {
+      "foreground": "#ffc184",
+      "background": "#294956",
+      "ratio": 6.056,
+      "count": 6
+    },
+    {
+      "foreground": "#fff",
+      "background": "#375560",
+      "ratio": 7.983,
+      "count": 104
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#122935",
+      "ratio": 15.061,
+      "count": 6
+    },
+    {
+      "foreground": "white",
+      "background": "#006b62",
+      "ratio": 6.404,
+      "count": 466
+    },
+    {
+      "foreground": "white",
+      "background": "#704a3a",
+      "ratio": 7.694,
+      "count": 2
+    }
+  ]
+}
+
+node revd/checks/evaluate.cjs classify
+Frozen 144 decisions and 112 impedance estimates.
+
+node revd/checks/evaluate.cjs grade
+{
+  "all": {
+    "n": 144,
+    "correct": 144,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 18,
+    "missed_shorts": 0,
+    "p50_ms": 5.1049,
+    "p95_ms": 643.0005,
+    "max_ms": 1011.9452,
+    "counts": {
+      "short → short": 18,
+      "capacitance → capacitance": 18,
+      "wiring → wiring": 18,
+      "healthy → healthy": 18,
+      "performance → performance": 18,
+      "occupancy → occupancy": 18,
+      "polarity → polarity": 18,
+      "contact → contact": 18
+    }
+  },
+  "passive": {
+    "n": 48,
+    "correct": 48,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 6,
+    "missed_shorts": 0,
+    "p50_ms": 3.7319,
+    "p95_ms": 439.8216,
+    "max_ms": 711.6038,
+    "counts": {
+      "performance → performance": 6,
+      "occupancy → occupancy": 6,
+      "wiring → wiring": 6,
+      "healthy → healthy": 6,
+      "polarity → polarity": 6,
+      "capacitance → capacitance": 6,
+      "contact → contact": 6,
+      "short → short": 6
+    }
+  },
+  "active": {
+    "n": 48,
+    "correct": 48,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 6,
+    "missed_shorts": 0,
+    "p50_ms": 5.6158,
+    "p95_ms": 531.9069,
+    "max_ms": 857.634,
+    "counts": {
+      "short → short": 6,
+      "capacitance → capacitance": 6,
+      "wiring → wiring": 6,
+      "healthy → healthy": 6,
+      "polarity → polarity": 6,
+      "performance → performance": 6,
+      "contact → contact": 6,
+      "occupancy → occupancy": 6
+    }
+  },
+  "multistage": {
+    "n": 48,
+    "correct": 48,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 6,
+    "missed_shorts": 0,
+    "p50_ms": 14.3069,
+    "p95_ms": 812.4213,
+    "max_ms": 1011.9452,
+    "counts": {
+      "capacitance → capacitance": 6,
+      "performance → performance": 6,
+      "wiring → wiring": 6,
+      "contact → contact": 6,
+      "short → short": 6,
+      "healthy → healthy": 6,
+      "polarity → polarity": 6,
+      "occupancy → occupancy": 6
+    }
+  },
+  "interventions": 126,
+  "verified": 126,
+  "dc_blind": 18,
+  "rlc": {
+    "R": {
+      "n": 28,
+      "correct": 28,
+      "max_relative_error": 0.00024477931702771016
+    },
+    "C": {
+      "n": 28,
+      "correct": 28,
+      "max_relative_error": 0.00029089465411513693
+    },
+    "L": {
+      "n": 28,
+      "correct": 28,
+      "max_relative_error": 0.00004460756995050552
+    },
+    "ambiguous": {
+      "n": 28,
+      "correct": 28,
+      "max_relative_error": null
+    }
+  }
+}

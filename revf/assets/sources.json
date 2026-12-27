@@ -1,0 +1,375 @@
+{
+  "profile": {
+    "source": {
+      "model.cpp": "6c47bc51e03b8bf00e561c6622f582eb32ffaa944fb086e841bdcac3b4d69686",
+      "modules.hpp": "754733fe534ffcc533c74927a9056370e09a53e122b962f5a16d8b93009afa24",
+      "studio.hpp": "d0a88372cc10638b9d559c4bc4d8dc4f1db36d6b8e02bf066479d33549d20f2e"
+    },
+    "width": 1600,
+    "samples": 6,
+    "antialias": 2,
+    "quality": 95
+  },
+  "images": [
+    {
+      "file": "soil0.jpg",
+      "sha256": "16eb776f311610cb3571f24482295842e0f198dbef4af6fe4dedd954fc55582c",
+      "frame": "dbf1a756e55ad65945c8fbc96cc41a97651b1f60c2eb460e385127668bc52cf4",
+      "args": [
+        "soil",
+        0,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ]
+    },
+    {
+      "file": "flag0.jpg",
+      "sha256": "fbf35bf8d6c5a48eb646fedfb7bb1775e72f16fdbded4d35ed3b4f69ea7073c8",
+      "frame": "b4c173afa309247d057752ef123b700b2230206ca9ebec5a6d69b84f835580e1",
+      "args": [
+        "soil",
+        1,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        1
+      ]
+    },
+    {
+      "file": "heat0.jpg",
+      "sha256": "d127d39cc38bf8b556f987cde696accc18a653dba6912f9a8a69722022bdae4a",
+      "frame": "6b462e966d8a2aa043d918cec383091f28b41edb98a90de7c57de3f1cd874f12",
+      "args": [
+        "heat",
+        0,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ]
+    },
+    {
+      "file": "lamp0.jpg",
+      "sha256": "e4ee423ebe9ee1f1bc72daf5d910bad0333affa165486b9a331fa7b6022f1398",
+      "frame": "253ca01e2744b50c6393f513ddd28c7fe478492588786f6cb881718652947c97",
+      "args": [
+        "soil",
+        1,
+        "lamp",
+        0,
+        1600,
+        6,
+        2,
+        1
+      ]
+    },
+    {
+      "file": "motion0.jpg",
+      "sha256": "d8d8189ddd84cd127c178c55f630982800f9e51aa8e4c9f4dae70b8095dabced",
+      "frame": "91a1013d9387f4977f4d97fbf435c80d6d7c17184a422795c748d59ba90c5351",
+      "args": [
+        "motion",
+        0,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ]
+    },
+    {
+      "file": "fan0.jpg",
+      "sha256": "4eb703bb7d867031e0dbd56a119afcfd1fc3695abbf43257db13d73f777c34e4",
+      "frame": "3be0c9bcfec07ed7a872a5dddc7668f5870eaf4e6da090652e15b2e955de078f",
+      "args": [
+        "soil",
+        1,
+        "fan",
+        0,
+        1600,
+        6,
+        2,
+        1
+      ]
+    },
+    {
+      "file": "light0.jpg",
+      "sha256": "76b9e4de52c69b2cee5fa76af2a10ff25c94d1a4247cc2a43f4781a14860c478",
+      "frame": "e3ac85754baa2e784d41d41208a1bf64efee89ec7fc3feeb368d474aee2d6bc1",
+      "args": [
+        "light",
+        0,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ]
+    },
+    {
+      "file": "bell0.jpg",
+      "sha256": "7d12c605ddf8b0374107fd74cbb764509fec0e80e4c6b82e5373d32a9c18c9ff",
+      "frame": "887baadfadba3d47b05e80f60de236e4712cad824f07d1b8db9af0bd6ac66505",
+      "args": [
+        "soil",
+        1,
+        "bell",
+        0,
+        1600,
+        6,
+        2,
+        1
+      ]
+    },
+    {
+      "file": "level0.jpg",
+      "sha256": "0d9c190589d8d75179ca7efc25a599091c14e0b89f17abf19ada972891e07dd7",
+      "frame": "25f1eb4d493779532dca308b6588a43e3614f55bb53e39b12c8503cc949843cf",
+      "args": [
+        "level",
+        0,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ]
+    },
+    {
+      "file": "sound0.jpg",
+      "sha256": "0b1bfd5a769227c3b559e2a8aac50f8fd9ef0408201f184cba80196259247c2c",
+      "frame": "64e2529b0848ba79e86bccec8a07244852d335a97f1261e30290fc385411300c",
+      "args": [
+        "sound",
+        0,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ]
+    },
+    {
+      "file": "door0.jpg",
+      "sha256": "93035a1c3bc698871821c9420683907ae139181d49128ba323f2f07a2784097b",
+      "frame": "f5fd4358d9d64dc4a5d862074772b6e89f8378781da96e4f5803806f041387eb",
+      "args": [
+        "door",
+        0,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ]
+    },
+    {
+      "file": "push0.jpg",
+      "sha256": "f2cfadb7d0a05f8370e688b56d16a3e8968c71060ff7e52472730655b5c18b20",
+      "frame": "f7689e89d1f6b4c359d57947fd3811c5ff9b027e82e06002fb65fe0fd8ca3525",
+      "args": [
+        "push",
+        0,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ]
+    },
+    {
+      "file": "soil1.jpg",
+      "sha256": "59c268b82b98c15cc67f6bb6e41f8f417fa2782ae5d2b14bc17bfee8c32283bb",
+      "frame": "3a73dbe3350c97d44fdf0b9da9a9b5da862613bd43ab306fceb1ae96b1804ae3",
+      "args": [
+        "soil",
+        1,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ]
+    },
+    {
+      "file": "flag1.jpg",
+      "sha256": "7b46119b2e7877be2329b64e4dc0ab7a4cf719d82bdf9f4223dd1dc587f5a201",
+      "frame": "a211fad7b9a79fb88bfe15cfabb0cd4306499514ac8533116622ae1feaadb656",
+      "args": [
+        "soil",
+        1,
+        "flag",
+        1,
+        1600,
+        6,
+        2,
+        1
+      ]
+    },
+    {
+      "file": "heat1.jpg",
+      "sha256": "2b21bcfe34467f967996f038ed81ea28586628fcf041b211308b0b9893eaa29e",
+      "frame": "5c8edf413607d35b6152fbe201b72d257249b838f4e213e7011049a6d7ce94bb",
+      "args": [
+        "heat",
+        1,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ]
+    },
+    {
+      "file": "lamp1.jpg",
+      "sha256": "f53f741a611135db4212faa1621059cf53fd748b4cf934d1af4631bfce3e27ba",
+      "frame": "126cf591570ef17bfdf790ab2dc66a1af44e9d38a4955457a18e3e8e0e657b47",
+      "args": [
+        "soil",
+        1,
+        "lamp",
+        1,
+        1600,
+        6,
+        2,
+        1
+      ]
+    },
+    {
+      "file": "motion1.jpg",
+      "sha256": "5dca59151ede9ee9f2e89338267365d1d731385dbac27631481fe288de82e3bc",
+      "frame": "fb86bbaacc6cf2b39b959294e1eb70774cb09a0da065030a5a643822c9c00983",
+      "args": [
+        "motion",
+        1,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ]
+    },
+    {
+      "file": "fan1.jpg",
+      "sha256": "06246858ffbbeccdff9011db4fb05755b61f827130433e4762c277e32ce92d47",
+      "frame": "47a580e574d53f6286760cde74382020ea45289f05c5854a6fa1c8e6286eb9d6",
+      "args": [
+        "soil",
+        1,
+        "fan",
+        1,
+        1600,
+        6,
+        2,
+        1
+      ]
+    },
+    {
+      "file": "light1.jpg",
+      "sha256": "a2c7a3dde77cccff3aaa30e2330a1012bf4d26af53dfba4e25090fe435cec519",
+      "frame": "5fe639cb9721934ab74c06d2f39a41e585e847addb079658f1644fe8a285b4dc",
+      "args": [
+        "light",
+        1,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ]
+    },
+    {
+      "file": "bell1.jpg",
+      "sha256": "942baef96578a7670c2c3c9370315f9a15e403d0275aa4e676d262efdac9d813",
+      "frame": "e398ba9bc8b6571136c20e253f4e23548c4749173b497e0efc7f93ed7937f355",
+      "args": [
+        "soil",
+        1,
+        "bell",
+        1,
+        1600,
+        6,
+        2,
+        1
+      ]
+    },
+    {
+      "file": "level1.jpg",
+      "sha256": "22b8d2e835d003f6490c50075c04b5a6c1305ceb1372d26b0c613b79982620ad",
+      "frame": "e0f2374891edaf7362afafa479c2866dc0de8906d3ae2d4eb580ac60ba32fe0d",
+      "args": [
+        "level",
+        1,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ]
+    },
+    {
+      "file": "sound1.jpg",
+      "sha256": "40f9db4dc06cf3ce19c5ba81524643b1827f77212383040f8c4ca650846bd4db",
+      "frame": "c01344e91af890c6a3435ef3c3ecff69ec74dccf7c48545e9864efbab6504411",
+      "args": [
+        "sound",
+        1,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ]
+    },
+    {
+      "file": "door1.jpg",
+      "sha256": "ce8f606ed8b3a4d308e64528674e7838c3334f805b1ad3f3f0111a660cae5242",
+      "frame": "65be9b84619d7219a1c3307e0050d7a515f599679544a7fc23701070094729e3",
+      "args": [
+        "door",
+        1,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ]
+    },
+    {
+      "file": "push1.jpg",
+      "sha256": "5f120e7244e1221f72ec0b5e9398530805978adcafd369df6366575e5415c50f",
+      "frame": "c0e595e760a6d9d39a10287df70f7506c3c407fb319d563dd71ead7eb1a9e5c5",
+      "args": [
+        "push",
+        1,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ]
+    }
+  ]
+}

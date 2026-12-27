@@ -1,0 +1,314 @@
+[
+  {
+    "id": "fern",
+    "passed": true,
+    "cases": 102,
+    "failed": 0,
+    "delayMs": [
+      170,
+      170
+    ],
+    "releaseMs": 30,
+    "reason": "The device ignored the brief changes and met the timing and release goals in every sampled case.",
+    "boardIssues": [],
+    "copperMm": 84.455,
+    "boardMm": [
+      30.48,
+      27.94
+    ],
+    "estimateUSD": 1.32,
+    "passivePlans": [
+      {
+        "lane": "A",
+        "plan": {
+          "R1.1": "B5",
+          "R1.2": "B7",
+          "C1.1": "D7",
+          "C1.2": "D9",
+          "V1.1": "A5",
+          "V1.2": "A9"
+        },
+        "equivalent": true
+      },
+      {
+        "lane": "B",
+        "plan": {
+          "R1.1": "B5",
+          "R1.2": "B7",
+          "C1.1": "D7",
+          "C1.2": "D9",
+          "V1.1": "A5",
+          "V1.2": "A9"
+        },
+        "equivalent": true
+      }
+    ]
+  },
+  {
+    "id": "path",
+    "passed": true,
+    "cases": 102,
+    "failed": 0,
+    "delayMs": [
+      170,
+      170
+    ],
+    "releaseMs": 20,
+    "reason": "The device ignored the brief changes and met the timing and release goals in every sampled case.",
+    "boardIssues": [],
+    "copperMm": 84.455,
+    "boardMm": [
+      30.48,
+      27.94
+    ],
+    "estimateUSD": 1.32,
+    "passivePlans": [
+      {
+        "lane": "A",
+        "plan": {
+          "R1.1": "B5",
+          "R1.2": "B7",
+          "C1.1": "D7",
+          "C1.2": "D9",
+          "V1.1": "A5",
+          "V1.2": "A9"
+        },
+        "equivalent": true
+      },
+      {
+        "lane": "B",
+        "plan": {
+          "R1.1": "B5",
+          "R1.2": "B7",
+          "C1.1": "D7",
+          "C1.2": "D9",
+          "V1.1": "A5",
+          "V1.2": "A9"
+        },
+        "equivalent": true
+      }
+    ]
+  },
+  {
+    "id": "door",
+    "passed": true,
+    "cases": 10,
+    "failed": 0,
+    "delayMs": [
+      520,
+      520
+    ],
+    "releaseMs": 20,
+    "reason": "The device ignored the brief changes and met the timing and release goals in every sampled case.",
+    "boardIssues": [],
+    "copperMm": 38.1,
+    "boardMm": [
+      30.48,
+      15.24
+    ],
+    "estimateUSD": 0.66,
+    "passivePlans": [
+      {
+        "lane": "A",
+        "plan": {
+          "R1.1": "B5",
+          "R1.2": "B7",
+          "C1.1": "D7",
+          "C1.2": "D9",
+          "V1.1": "A5",
+          "V1.2": "A9"
+        },
+        "equivalent": true
+      }
+    ]
+  },
+  {
+    "id": "desk",
+    "passed": true,
+    "cases": 102,
+    "failed": 0,
+    "delayMs": [
+      170,
+      170
+    ],
+    "releaseMs": 30,
+    "reason": "The device ignored the brief changes and met the timing and release goals in every sampled case.",
+    "boardIssues": [],
+    "copperMm": 84.455,
+    "boardMm": [
+      30.48,
+      27.94
+    ],
+    "estimateUSD": 1.32,
+    "passivePlans": [
+      {
+        "lane": "A",
+        "plan": {
+          "R1.1": "B5",
+          "R1.2": "B7",
+          "C1.1": "D7",
+          "C1.2": "D9",
+          "V1.1": "A5",
+          "V1.2": "A9"
+        },
+        "equivalent": true
+      },
+      {
+        "lane": "B",
+        "plan": {
+          "R1.1": "B5",
+          "R1.2": "B7",
+          "C1.1": "D7",
+          "C1.2": "D9",
+          "V1.1": "A5",
+          "V1.2": "A9"
+        },
+        "equivalent": true
+      }
+    ]
+  },
+  {
+    "id": "pool",
+    "passed": true,
+    "cases": 10,
+    "failed": 0,
+    "delayMs": [
+      170,
+      170
+    ],
+    "releaseMs": 30,
+    "reason": "The device ignored the brief changes and met the timing and release goals in every sampled case.",
+    "boardIssues": [],
+    "copperMm": 38.1,
+    "boardMm": [
+      30.48,
+      15.24
+    ],
+    "estimateUSD": 0.66,
+    "passivePlans": [
+      {
+        "lane": "A",
+        "plan": {
+          "R1.1": "B5",
+          "R1.2": "B7",
+          "C1.1": "D7",
+          "C1.2": "D9",
+          "V1.1": "A5",
+          "V1.2": "A9"
+        },
+        "equivalent": true
+      }
+    ]
+  },
+  {
+    "id": "hush",
+    "passed": true,
+    "cases": 10,
+    "failed": 0,
+    "delayMs": [
+      170,
+      170
+    ],
+    "releaseMs": 30,
+    "reason": "The device ignored the brief changes and met the timing and release goals in every sampled case.",
+    "boardIssues": [],
+    "copperMm": 38.1,
+    "boardMm": [
+      30.48,
+      15.24
+    ],
+    "estimateUSD": 0.66,
+    "passivePlans": [
+      {
+        "lane": "A",
+        "plan": {
+          "R1.1": "B5",
+          "R1.2": "B7",
+          "C1.1": "D7",
+          "C1.2": "D9",
+          "V1.1": "A5",
+          "V1.2": "A9"
+        },
+        "equivalent": true
+      }
+    ]
+  },
+  {
+    "id": "box",
+    "passed": true,
+    "cases": 102,
+    "failed": 0,
+    "delayMs": [
+      170,
+      170
+    ],
+    "releaseMs": 30,
+    "reason": "The device ignored the brief changes and met the timing and release goals in every sampled case.",
+    "boardIssues": [],
+    "copperMm": 84.455,
+    "boardMm": [
+      30.48,
+      27.94
+    ],
+    "estimateUSD": 1.32,
+    "passivePlans": [
+      {
+        "lane": "A",
+        "plan": {
+          "R1.1": "B5",
+          "R1.2": "B7",
+          "C1.1": "D7",
+          "C1.2": "D9",
+          "V1.1": "A5",
+          "V1.2": "A9"
+        },
+        "equivalent": true
+      },
+      {
+        "lane": "B",
+        "plan": {
+          "R1.1": "B5",
+          "R1.2": "B7",
+          "C1.1": "D7",
+          "C1.2": "D9",
+          "V1.1": "A5",
+          "V1.2": "A9"
+        },
+        "equivalent": true
+      }
+    ]
+  },
+  {
+    "id": "dusk",
+    "passed": true,
+    "cases": 10,
+    "failed": 0,
+    "delayMs": [
+      170,
+      170
+    ],
+    "releaseMs": 30,
+    "reason": "The device ignored the brief changes and met the timing and release goals in every sampled case.",
+    "boardIssues": [],
+    "copperMm": 38.1,
+    "boardMm": [
+      30.48,
+      15.24
+    ],
+    "estimateUSD": 0.66,
+    "passivePlans": [
+      {
+        "lane": "A",
+        "plan": {
+          "R1.1": "B5",
+          "R1.2": "B7",
+          "C1.1": "D7",
+          "C1.2": "D9",
+          "V1.1": "A5",
+          "V1.2": "A9"
+        },
+        "equivalent": true
+      }
+    ]
+  }
+]

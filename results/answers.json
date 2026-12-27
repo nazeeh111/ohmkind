@@ -1,0 +1,386 @@
+{
+ "03d5335e1a49a64d": [
+  "active",
+  "polarity"
+ ],
+ "0a0e9f0f656ce0e0": [
+  "multistage",
+  "healthy"
+ ],
+ "0b0045b8f050fc21": [
+  "active",
+  "contact"
+ ],
+ "0bd6b22a87c06d99": [
+  "multistage",
+  "occupancy"
+ ],
+ "0d4e189322d37053": [
+  "active",
+  "occupancy"
+ ],
+ "10ef021e05f49ff0": [
+  "passive",
+  "polarity"
+ ],
+ "120decbfb5578f63": [
+  "multistage",
+  "performance"
+ ],
+ "144d24af9ee01f1e": [
+  "multistage",
+  "contact"
+ ],
+ "19e126a7c6448de7": [
+  "multistage",
+  "short"
+ ],
+ "1a5d5d5d8620bff5": [
+  "passive",
+  "polarity"
+ ],
+ "1b434727a38ffafe": [
+  "multistage",
+  "capacitance"
+ ],
+ "1faf09f1ef87806f": [
+  "active",
+  "performance"
+ ],
+ "20e50ac4821816c8": [
+  "multistage",
+  "healthy"
+ ],
+ "2109a926aa970dfe": [
+  "passive",
+  "performance"
+ ],
+ "24570a72fafb7666": [
+  "active",
+  "capacitance"
+ ],
+ "2a1faf4d4a612cca": [
+  "active",
+  "healthy"
+ ],
+ "2ca399bc5472382b": [
+  "passive",
+  "performance"
+ ],
+ "2ccdc940a5f94bca": [
+  "active",
+  "short"
+ ],
+ "2d5490df594c83ef": [
+  "active",
+  "contact"
+ ],
+ "2d61b4df46e96c24": [
+  "active",
+  "performance"
+ ],
+ "394ad6a91447ee32": [
+  "passive",
+  "capacitance"
+ ],
+ "3d94f7db105e8436": [
+  "multistage",
+  "capacitance"
+ ],
+ "3e6052fe30a27759": [
+  "passive",
+  "occupancy"
+ ],
+ "3f9c92d8a62e0de5": [
+  "active",
+  "performance"
+ ],
+ "3fdc8038223d2687": [
+  "passive",
+  "wiring"
+ ],
+ "41c332111b6ce6b0": [
+  "passive",
+  "polarity"
+ ],
+ "424014fc81bf69f0": [
+  "active",
+  "occupancy"
+ ],
+ "44f05ac7e0c825d9": [
+  "active",
+  "wiring"
+ ],
+ "46b1fb1069df6c15": [
+  "passive",
+  "healthy"
+ ],
+ "479210abfe21aaad": [
+  "active",
+  "polarity"
+ ],
+ "4a4e48bb619707c7": [
+  "multistage",
+  "capacitance"
+ ],
+ "4f223107b27b3ffb": [
+  "active",
+  "wiring"
+ ],
+ "4f2503322662e59c": [
+  "active",
+  "healthy"
+ ],
+ "5520c91b0299e5c6": [
+  "passive",
+  "contact"
+ ],
+ "5ab3772acb34eab3": [
+  "multistage",
+  "occupancy"
+ ],
+ "5b66240c09245da7": [
+  "active",
+  "healthy"
+ ],
+ "5cbea4f0a4763b23": [
+  "multistage",
+  "wiring"
+ ],
+ "642074c2b126332f": [
+  "multistage",
+  "healthy"
+ ],
+ "6471dcf12d0ab5a5": [
+  "passive",
+  "occupancy"
+ ],
+ "656bf1ee95418101": [
+  "multistage",
+  "polarity"
+ ],
+ "669ebecba6c53452": [
+  "multistage",
+  "occupancy"
+ ],
+ "6b08994a39e3cc98": [
+  "passive",
+  "wiring"
+ ],
+ "6bf379e8cc0441df": [
+  "multistage",
+  "contact"
+ ],
+ "6ec7b2412f6f9339": [
+  "multistage",
+  "polarity"
+ ],
+ "6f6e50e34e08f965": [
+  "passive",
+  "occupancy"
+ ],
+ "71034b0677728283": [
+  "multistage",
+  "capacitance"
+ ],
+ "718d1f209bada024": [
+  "multistage",
+  "wiring"
+ ],
+ "74408c415961143a": [
+  "passive",
+  "occupancy"
+ ],
+ "75912ae96658fe78": [
+  "active",
+  "polarity"
+ ],
+ "75a1cec065d93b09": [
+  "passive",
+  "contact"
+ ],
+ "792beb6933ea9142": [
+  "active",
+  "capacitance"
+ ],
+ "7a411a28b6ffde21": [
+  "passive",
+  "short"
+ ],
+ "7bcc69095f1c1cd0": [
+  "active",
+  "occupancy"
+ ],
+ "821aa8a973c4ba1d": [
+  "passive",
+  "wiring"
+ ],
+ "82dae5a44255385f": [
+  "passive",
+  "wiring"
+ ],
+ "85b82ba72b634549": [
+  "active",
+  "wiring"
+ ],
+ "888f0387c5674a05": [
+  "active",
+  "short"
+ ],
+ "89a1123fdb5bfeb0": [
+  "active",
+  "contact"
+ ],
+ "8a0f89e05a3dcbce": [
+  "active",
+  "performance"
+ ],
+ "8b3246d433e142c2": [
+  "passive",
+  "healthy"
+ ],
+ "8df00446ed207d67": [
+  "active",
+  "short"
+ ],
+ "8f9eab1d22758af3": [
+  "passive",
+  "healthy"
+ ],
+ "913196888a0c8b64": [
+  "active",
+  "occupancy"
+ ],
+ "9182b95497cd4268": [
+  "passive",
+  "short"
+ ],
+ "9689513277809926": [
+  "multistage",
+  "short"
+ ],
+ "96f273fbd27f8f21": [
+  "active",
+  "short"
+ ],
+ "9d9acf2b6907dbaa": [
+  "active",
+  "healthy"
+ ],
+ "a06a91dfe298d026": [
+  "passive",
+  "contact"
+ ],
+ "a926277bcaedad77": [
+  "passive",
+  "contact"
+ ],
+ "a9c060707b4a66b9": [
+  "passive",
+  "short"
+ ],
+ "acd69d960a3d6629": [
+  "passive",
+  "healthy"
+ ],
+ "aead2a1c240620f5": [
+  "active",
+  "capacitance"
+ ],
+ "b63ff1edcc74114b": [
+  "multistage",
+  "polarity"
+ ],
+ "b7a4ae5dc9a89bab": [
+  "passive",
+  "performance"
+ ],
+ "b8ad86ac8edcc143": [
+  "multistage",
+  "contact"
+ ],
+ "c39de3feb1d1ab6d": [
+  "passive",
+  "capacitance"
+ ],
+ "c8a65606b58fed1b": [
+  "multistage",
+  "performance"
+ ],
+ "ca52dff0bf887a86": [
+  "active",
+  "polarity"
+ ],
+ "cea9d4dea8760279": [
+  "multistage",
+  "polarity"
+ ],
+ "d4d607f078ff74b2": [
+  "passive",
+  "polarity"
+ ],
+ "d7a2ada89834f69c": [
+  "passive",
+  "capacitance"
+ ],
+ "d944dc5260f0a9d7": [
+  "multistage",
+  "occupancy"
+ ],
+ "d94cd8e383799d36": [
+  "passive",
+  "capacitance"
+ ],
+ "d95f2015ea64da38": [
+  "passive",
+  "performance"
+ ],
+ "db31cf9dc7197c63": [
+  "multistage",
+  "healthy"
+ ],
+ "dbc669b9867ef892": [
+  "passive",
+  "short"
+ ],
+ "dd891ed9e5827a8c": [
+  "active",
+  "contact"
+ ],
+ "de25191a05d78d14": [
+  "multistage",
+  "performance"
+ ],
+ "dedfb5d7a33dda67": [
+  "multistage",
+  "performance"
+ ],
+ "e34bdbeb3163d087": [
+  "multistage",
+  "short"
+ ],
+ "e3e256bdbe3fc587": [
+  "active",
+  "capacitance"
+ ],
+ "e5cbe921ef93b233": [
+  "multistage",
+  "wiring"
+ ],
+ "e6b969a4f361fec7": [
+  "multistage",
+  "short"
+ ],
+ "f77d941a75a1e6e1": [
+  "active",
+  "wiring"
+ ],
+ "f8d0449be59dbdcb": [
+  "multistage",
+  "contact"
+ ],
+ "faa7c0f31f6ab944": [
+  "multistage",
+  "wiring"
+ ]
+}

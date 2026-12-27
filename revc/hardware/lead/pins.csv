@@ -1,0 +1,10 @@
+ref,part,pin,net,x_mm,y_from_bottom_mm
+P1,1x6 male pin 3 removed,1,ID,3.81,6.985
+P1,1x6 male pin 3 removed,2,RET,6.35,6.985
+P1,1x6 male pin 3 removed,3,KEY,8.89,6.985
+P1,1x6 male pin 3 removed,4,LEAD,11.43,6.985
+P1,1x6 male pin 3 removed,5,LEAD,13.97,6.985
+P1,1x6 male pin 3 removed,6,LEAD,16.51,6.985
+R1,Tag resistor vertical 0.1%,1,ID,3.81,3.175
+R1,Tag resistor vertical 0.1%,2,RET,6.35,3.175
+J1,2.54 mm header,1,LEAD,13.97,3.175

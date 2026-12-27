@@ -1,0 +1,242 @@
+[
+  {
+    "id": "2a242855cc411e0f",
+    "change": "missing_pair",
+    "finding": "unknown",
+    "reason": "Awaiting the full strip continuity record."
+  },
+  {
+    "id": "2a242855cc411e0f",
+    "change": "old_contact",
+    "finding": "unknown",
+    "reason": "No qualified electrical contact reading for V1.2"
+  },
+  {
+    "id": "2a242855cc411e0f",
+    "change": "absent_value",
+    "finding": "unknown",
+    "reason": "Part identity or value needs independent confirmation."
+  },
+  {
+    "id": "2a242855cc411e0f",
+    "change": "low_confidence",
+    "finding": "unknown",
+    "reason": "No qualified electrical contact reading for V1.2"
+  },
+  {
+    "id": "2a242855cc411e0f",
+    "change": "unidentified_capture",
+    "finding": "stale",
+    "reason": ""
+  },
+  {
+    "id": "2a242855cc411e0f",
+    "change": "extra_tag",
+    "finding": "unknown",
+    "reason": "Unidentified occupied socket A1"
+  },
+  {
+    "id": "2a242855cc411e0f",
+    "change": "changed_load",
+    "finding": "stale",
+    "reason": ""
+  },
+  {
+    "id": "2a242855cc411e0f",
+    "change": "pickup",
+    "finding": "unknown",
+    "reason": "No qualified electrical contact reading for V1.2"
+  },
+  {
+    "id": "2c4833106f660d44",
+    "change": "missing_pair",
+    "finding": "unknown",
+    "reason": "Awaiting the full strip continuity record."
+  },
+  {
+    "id": "2c4833106f660d44",
+    "change": "old_contact",
+    "finding": "unknown",
+    "reason": "No qualified electrical contact reading for R1.1"
+  },
+  {
+    "id": "2c4833106f660d44",
+    "change": "absent_value",
+    "finding": "unknown",
+    "reason": "Part identity or value needs independent confirmation."
+  },
+  {
+    "id": "2c4833106f660d44",
+    "change": "low_confidence",
+    "finding": "unknown",
+    "reason": "No qualified electrical contact reading for R1.1"
+  },
+  {
+    "id": "2c4833106f660d44",
+    "change": "unidentified_capture",
+    "finding": "stale",
+    "reason": ""
+  },
+  {
+    "id": "2c4833106f660d44",
+    "change": "extra_tag",
+    "finding": "unknown",
+    "reason": "Unidentified occupied socket A1"
+  },
+  {
+    "id": "2c4833106f660d44",
+    "change": "changed_load",
+    "finding": "stale",
+    "reason": ""
+  },
+  {
+    "id": "2c4833106f660d44",
+    "change": "pickup",
+    "finding": "unknown",
+    "reason": "No qualified electrical contact reading for R1.1"
+  },
+  {
+    "id": "3e1b122836498d14",
+    "change": "missing_pair",
+    "finding": "unknown",
+    "reason": "Awaiting the full strip continuity record."
+  },
+  {
+    "id": "3e1b122836498d14",
+    "change": "old_contact",
+    "finding": "unknown",
+    "reason": "No qualified electrical contact reading for R1.1"
+  },
+  {
+    "id": "3e1b122836498d14",
+    "change": "absent_value",
+    "finding": "unknown",
+    "reason": "Part identity or value needs independent confirmation."
+  },
+  {
+    "id": "3e1b122836498d14",
+    "change": "low_confidence",
+    "finding": "unknown",
+    "reason": "No qualified electrical contact reading for R1.1"
+  },
+  {
+    "id": "3e1b122836498d14",
+    "change": "unidentified_capture",
+    "finding": "stale",
+    "reason": ""
+  },
+  {
+    "id": "3e1b122836498d14",
+    "change": "extra_tag",
+    "finding": "unknown",
+    "reason": "Unidentified occupied socket A1"
+  },
+  {
+    "id": "3e1b122836498d14",
+    "change": "changed_load",
+    "finding": "stale",
+    "reason": ""
+  },
+  {
+    "id": "3e1b122836498d14",
+    "change": "pickup",
+    "finding": "unknown",
+    "reason": "No qualified electrical contact reading for R1.1"
+  },
+  {
+    "id": "d22b285bd7183563",
+    "change": "missing_pair",
+    "finding": "unknown",
+    "reason": "Awaiting the full strip continuity record."
+  },
+  {
+    "id": "d22b285bd7183563",
+    "change": "old_contact",
+    "finding": "unknown",
+    "reason": "No qualified electrical contact reading for R1.1"
+  },
+  {
+    "id": "d22b285bd7183563",
+    "change": "absent_value",
+    "finding": "unknown",
+    "reason": "Part identity or value needs independent confirmation."
+  },
+  {
+    "id": "d22b285bd7183563",
+    "change": "low_confidence",
+    "finding": "unknown",
+    "reason": "No qualified electrical contact reading for R1.1"
+  },
+  {
+    "id": "d22b285bd7183563",
+    "change": "unidentified_capture",
+    "finding": "stale",
+    "reason": ""
+  },
+  {
+    "id": "d22b285bd7183563",
+    "change": "extra_tag",
+    "finding": "unknown",
+    "reason": "Unidentified occupied socket A1"
+  },
+  {
+    "id": "d22b285bd7183563",
+    "change": "changed_load",
+    "finding": "stale",
+    "reason": ""
+  },
+  {
+    "id": "d22b285bd7183563",
+    "change": "pickup",
+    "finding": "unknown",
+    "reason": "No qualified electrical contact reading for R1.1"
+  },
+  {
+    "id": "f072cb88eae82776",
+    "change": "missing_pair",
+    "finding": "unknown",
+    "reason": "Awaiting the full strip continuity record."
+  },
+  {
+    "id": "f072cb88eae82776",
+    "change": "old_contact",
+    "finding": "unknown",
+    "reason": "No qualified electrical contact reading for R1.1"
+  },
+  {
+    "id": "f072cb88eae82776",
+    "change": "absent_value",
+    "finding": "unknown",
+    "reason": "Part identity or value needs independent confirmation."
+  },
+  {
+    "id": "f072cb88eae82776",
+    "change": "low_confidence",
+    "finding": "unknown",
+    "reason": "No qualified electrical contact reading for R1.1"
+  },
+  {
+    "id": "f072cb88eae82776",
+    "change": "unidentified_capture",
+    "finding": "stale",
+    "reason": ""
+  },
+  {
+    "id": "f072cb88eae82776",
+    "change": "extra_tag",
+    "finding": "unknown",
+    "reason": "Unidentified occupied socket A1"
+  },
+  {
+    "id": "f072cb88eae82776",
+    "change": "changed_load",
+    "finding": "stale",
+    "reason": ""
+  },
+  {
+    "id": "f072cb88eae82776",
+    "change": "pickup",
+    "finding": "unknown",
+    "reason": "No qualified electrical contact reading for R1.1"
+  }
+]

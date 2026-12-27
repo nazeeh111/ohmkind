@@ -1,0 +1,18 @@
+{
+  "format":"BenchGuide-E-scenario-1",
+  "lab":"key",
+  "steps":[
+    {"action":"e-test", "expect":{"goals":false}},
+    {"setting":150},
+    {"action":"e-test", "expect":{"goals":true}},
+    {"bits":"0110111000001110", "expect":{"condition":2,"goals":true}},
+    {"seek":0.5},
+    {"action":"e-tab:repair"},
+    {"action":"e-fault:capacitance"},
+    {"action":"e-reveal:signal", "expect":{"finding":"capacitance"}},
+    {"action":"e-fix:0.1", "expect":{"practiceStage":"edited"}},
+    {"action":"e-recheck", "expect":{"verified":false,"finding":"capacitance"}},
+    {"action":"e-fix:1"},
+    {"action":"e-recheck", "expect":{"finding":"healthy","verified":true}}
+  ]
+}

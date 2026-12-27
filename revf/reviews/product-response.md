@@ -1,0 +1,8 @@
+# Device handoff review
+
+The project’s Stack+ review procedure called for a fresh reader. The bounded product review used a separate reviewer with no inherited conversation. The [first record](product-first.txt) identifies the input snapshot. [Original return](product-return.md) records two problems serious enough to hold the release. I reproduced both in the original app with the [decision tests](../checks/decisions.cjs) before changing the model.
+
+- A request to change a 150 ms wait to 190 ms and R1 from 10,000 Ω to 10,004 Ω showed only the wait. Both resistance values formatted as 10 kΩ. Comparing the same 190 ms controller at 0.11138 V on A and 0.90 V on B gave 210 and 220 ms on the respective circuits. The parts comparison now uses the underlying values in Ω and nF. Both numbers must be visible in the graphical and text views. The test extracts the accepted value from the saved project, rendered SPICE and parts file.
+- With “soil is dry and light above 50%”, the old reader inferred a single high-moisture trigger. Inserting “level” produced two correctly oriented sensors. The parser now recognizes light with a threshold, scopes each limit to a sensor in its clause and stops on unresolved assignments. Tests compare the two phrasings and the earlier error message's example, including their responses to opposite input pairs. Ordinary language remains an explicitly limited convenience. Preview and human acceptance are required.
+
+[Recorded decisions](../data/decisions.json) come from the corrected build. The original reviewer assessed the first snapshot. The author ran the subsequent regression tests.

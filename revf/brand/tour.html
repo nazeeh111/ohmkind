@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Ohmkind · A plant asks for water</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;color-scheme:dark;background:#102524;color:#fbfcf4}
+*{box-sizing:border-box}body{margin:0;padding:0 18px 40px}main{max-width:min(1150px,calc(142vh - 166px));min-width:min(100%,460px);margin:auto}header,.time,.top{display:flex;align-items:center;justify-content:space-between;gap:12px}header{min-height:76px;font-weight:530;color:#adc8bf}header strong{color:#fffef5;font-size:21px;letter-spacing:-.6px}header b{color:#fdac6d;margin-right:8px}
+figure{margin:0}canvas,img{display:block;width:100%;height:auto;border-radius:16px;aspect-ratio:16/9;background:#fcfcf6}figcaption{padding:14px 0 8px;font-size:18px;line-height:1.45;min-height:64px}button{background:#233e3c;color:inherit;border:none;min-height:46px;border-radius:10px;cursor:pointer;font:inherit;font-weight:540;font-size:14px;text-align:center;padding:10px 15px}button:hover{background:#37534f}button[aria-current=true]{background:#d1eadf;color:#113633}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffa46b;outline-offset:4px}
+#play{background:#ff965b;color:#201f15;width:104px;flex:none;font-weight:650}input{margin:0;flex:auto;min-width:48px;height:44px;cursor:pointer;accent-color:#5ed4ab}output{font:14px Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+nav{display:grid;gap:6px;grid-template-columns:repeat(6,minmax(0,1fr));margin:16px auto 0}nav button{padding:8px 5px}button span{display:inline-block;margin-right:7px;font-family:Menlo,monospace;font-size:12px;opacity:.87}
+details{margin-top:23px;border-top:1px solid #32504c;padding:14px 0 0;color:#c2d9d2;font-size:15px;line-height:1.56}summary{cursor:pointer;min-height:44px;padding:.6rem 0}details li{margin-bottom:.65rem;max-width:69ch}small{font-size:13px;letter-spacing:.08px}#problem{color:#ffcb8e}
+[hidden]{display:none!important}
+@media(max-width:845px){nav{grid-template-columns:repeat(3,1fr)}body{padding:0 13px 18px}header{min-height:61px}header strong{font-size:20px}small{font-size:12px}figcaption{font-size:16px;min-height:90px}#play{width:80px}output{font-size:12px}.time{gap:9px}nav button{font-size:13px}canvas,img{border-radius:11px}}
+@media(max-width:430px){button span{display:none}header{gap:4px}nav button{min-height:47px}}
+</style></head>
+<body><main>
+<header><strong><b aria-hidden="true">Ω</b>Ohmkind</strong><small>29 s · Silent studio tour</small></header>
+<figure><canvas width="1600" height="900" id="screen" aria-label="Silent animation demonstrating a plant monitor, its rule, controller timing, passive board and simulated repair"></canvas>
+<figcaption id="caption">A plant asks for water.</figcaption></figure>
+<div class="time" id="transport"><button id="play" type="button" disabled>Play</button><input type="range" id="seek" min="0" max="696" step="1" value="0" aria-label="Tour position"><output id="time" for="seek">0:00 / 0:29</output></div>
+<p id="problem" role="status" hidden></p>
+<nav id="chapters" aria-label="Jump to a scene"></nav>
+<details><summary>Transcript and shortcuts</summary>
+<ol>+TRANSCRIPT+</ol>
+<p>Press Space to play or pause. Use left and right arrows to step through the animation. Select a chapter to pause on it.</p>
+<p>All scenes use simulations. Open Ohmkind.html to try the device. The controller is host logic only and the layout covers a passive filter card.</p>
+</details>
+<noscript>Playback uses local JavaScript. The transcript is available above.</noscript>
+</main><script>
+'use strict'
+const story=+STORY+
+const file="+DATA+"
++SCRIPT+
+</script></body></html>

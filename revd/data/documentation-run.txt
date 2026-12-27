@@ -1,0 +1,27 @@
+Worked examples from DEVELOPER.md, exercised in a new temporary folder. Local paths removed.
+OK   --help   CLI help
+OK   projects   list example projects
+OK   run   execute the repair recipe
+OK   goal   parse a 330 Hz brief
+OK   check   parse, normalize, validate or reopen input
+OK   layout   generate placement
+OK   simulate   simulate frequency response
+OK   sweep   sweep capacitor values
+OK   system   compare feedback rules
+OK   run   execute the repair recipe
+OK   inspect   check recorded evidence
+OK   inspect   check recorded evidence
+OK   logic   decode serial input
+OK   loading   probe budget or sensitivity sweep export
+OK   loading   probe budget or sensitivity sweep export
+OK   report   build a script-free report
+OK   Public JavaScript API example and fresh recheck
+OK   check   parse, normalize, validate or reopen input
+OK   Recorded WaveForms conversion
+OK   inspect   check recorded evidence
+OK   tune   suggest a capacitor value
+OK   layout   generate placement
+OK   check   parse, normalize, validate or reopen input
+OK   check   parse, normalize, validate or reopen input
+OK   check   parse, normalize, validate or reopen input
+Published workflow complete

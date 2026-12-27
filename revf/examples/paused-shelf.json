@@ -1,0 +1,178 @@
+{
+  "format": "Ohmkind-shelf-1",
+  "projects": [
+    {
+      "project": {
+        "format": "Ohmkind-project-1",
+        "revision": 1,
+        "device": {
+          "name": "Desk breeze",
+          "lanes": [
+            {
+              "id": "heat",
+              "side": "high",
+              "trip": 30,
+              "r": 10000,
+              "c": 2200,
+              "polar": true
+            },
+            {
+              "id": "push",
+              "side": "high",
+              "trip": 50,
+              "r": 10000,
+              "c": 2200,
+              "polar": true
+            }
+          ],
+          "logic": "any",
+          "output": "fan",
+          "wait": 150,
+          "noise": 100,
+          "deadline": 450,
+          "release": 500,
+          "size": "small",
+          "moves": {},
+          "locked": []
+        },
+        "pattern": [
+          "0011100011111100",
+          "0000111111110000"
+        ],
+        "history": [],
+        "note": ""
+      },
+      "lane": 0,
+      "ref": "R1",
+      "at": 134,
+      "mode": "recorded",
+      "inside": false,
+      "states": [
+        0,
+        0
+      ],
+      "prior": null,
+      "manual": null,
+      "csv": "time_ms,A_V,B_V,want\n10,0.3200,0.0000,0\n210,0.8800,1.0000,0\n290,0.3200,0.0000,0\n810,0.8800,1.0000,0\n1010,0.8800,1.0000,1\n2210,0.3200,0.0000,1\n2230,0.3200,0.0000,0\n3500,0.8800,1.0000,0\n3700,0.8800,1.0000,1\n4000,0.8800,1.0000,1\n",
+      "practice": [
+        null,
+        null
+      ]
+    },
+    {
+      "project": {
+        "format": "Ohmkind-project-1",
+        "revision": 1,
+        "device": {
+          "name": "Fern friend",
+          "lanes": [
+            {
+              "id": "soil",
+              "side": "low",
+              "trip": 30,
+              "r": 10000,
+              "c": 2200,
+              "polar": true
+            },
+            {
+              "id": "light",
+              "side": "high",
+              "trip": 35,
+              "r": 10000,
+              "c": 2200,
+              "polar": true
+            }
+          ],
+          "logic": "all",
+          "output": "flag",
+          "wait": 150,
+          "noise": 100,
+          "deadline": 450,
+          "release": 500,
+          "size": "small",
+          "moves": {},
+          "locked": []
+        },
+        "pattern": [
+          "0011100011111100",
+          "0000111111110000"
+        ],
+        "history": [],
+        "note": "Keep these values. <tag> 私のテスト"
+      },
+      "lane": 1,
+      "ref": "R2",
+      "at": 287,
+      "mode": "hands",
+      "inside": true,
+      "states": [
+        1,
+        0
+      ],
+      "prior": null,
+      "manual": {
+        "before": [
+          0.5800000000000001,
+          0.63
+        ],
+        "edges": [
+          {
+            "at": 50,
+            "drive": [
+              0.019999999999999962,
+              0.63
+            ]
+          },
+          {
+            "at": 57,
+            "drive": [
+              0.019999999999999962,
+              0.06999999999999995
+            ]
+          }
+        ],
+        "angle": null
+      },
+      "csv": null,
+      "practice": [
+        {
+          "surface": "guide",
+          "variant": 0,
+          "plan": {
+            "R1.1": "C5",
+            "R1.2": "C7",
+            "C1.1": "B7",
+            "C1.2": "B9",
+            "V1.1": "A5",
+            "V1.2": "A9"
+          },
+          "placed": {
+            "R1.1": "C5",
+            "R1.2": "C7",
+            "C1.1": "B7",
+            "C1.2": "B9",
+            "V1.1": "A5",
+            "V1.2": "A9"
+          },
+          "pin": "V1.2"
+        },
+        {
+          "surface": "mini",
+          "variant": 0,
+          "plan": {
+            "R1.1": "B1",
+            "R1.2": "B7",
+            "C1.1": "D7",
+            "C1.2": "D12",
+            "V1.1": "A1",
+            "V1.2": "A12"
+          },
+          "placed": {
+            "R1.1": "B1"
+          },
+          "pin": "R1.2"
+        }
+      ]
+    }
+  ]
+}

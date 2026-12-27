@@ -1,0 +1,29 @@
+{
+  "html": "d030e22ff8b8e8a8d9602712b5a7611a35957c259e026cadf9b7eff3aa7eea99",
+  "suite": "all",
+  "passed": [
+    "reproduce SDK pair",
+    "build E",
+    "serve current and previous apps in memory",
+    "check bench",
+    "check edits",
+    "check continuity",
+    "check pins",
+    "check runner",
+    "packaged controls core",
+    "packaged controls --reduce",
+    "packaged controls --bench",
+    "packaged controls --files",
+    "merge two SDK records",
+    "refuse output reuse",
+    "check guided",
+    "check labs",
+    "check screen geometry",
+    "check flat text contrast",
+    "inherited base",
+    "inherited studio"
+  ],
+  "physical": false,
+  "realBrowser": false,
+  "humanTrials": 0
+}

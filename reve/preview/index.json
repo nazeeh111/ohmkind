@@ -1,0 +1,54 @@
+{
+  "html": "d030e22ff8b8e8a8d9602712b5a7611a35957c259e026cadf9b7eff3aa7eea99",
+  "method": "Application renderScreen at the stated width. SVG rasterized with checks/render.swift on macOS. No browser or device.",
+  "images": [
+    {
+      "file": "night-light.png",
+      "sha256": "17199d1215a9960ff3b2e31974d65a77402fe2d21eb5179551efb965ea545665",
+      "source": "lamp-start-1440.svg",
+      "svgSha256": "9adc648dafcac6ba0b9ca43106b887443760b215ef8336385ff7cd18aa3047fc"
+    },
+    {
+      "file": "phone.png",
+      "sha256": "0d7a79b9457c3b1c4831fe476f9b1df3a9459c8a62b1d99ecc09bbefea036a57",
+      "source": "lamp-start-390.svg",
+      "svgSha256": "ffecc7c8b91b9b10ce4a8630a65e95c1ed876a0e6a0ce9fb8ce786bde8aa5f47"
+    },
+    {
+      "file": "probes.png",
+      "sha256": "7b1c5990dbfed4c479d15003430d78b3668ea5ca008aa3c3e857272acf67ddf1",
+      "source": "board-probes-1440.svg",
+      "svgSha256": "a0ac4c2c601587f5093ebe01c4b5c2fb0411387da01ec7919087ba5ef19702a9"
+    },
+    {
+      "file": "ad2-recheck.png",
+      "sha256": "49b85b5ecef74633927c9ef83e5bcd349e39762d408775c244eae11fe789f9b8",
+      "source": "bench-after-1440.svg",
+      "svgSha256": "cbaed3a045b13f948fb67ffe7c600813e0ccbcd9f39cdfb3eafe7726f47fb8f5"
+    },
+    {
+      "file": "contact.png",
+      "sha256": "af1372c3f4e0b20ce7498478c281d0c62d1de8e8b4c6c7a735cb3c5a030ec5c4",
+      "source": "bench-contact-390.svg",
+      "svgSha256": "673ad85eb25c7cdb1d2099701d1f52f9b54c7f203ad726cc6b52385986b2ffb4"
+    },
+    {
+      "file": "pending.png",
+      "sha256": "ceb7d8c0875f6db1a28a434c713a073bd300d8cb3a910b491cf4852d7a4c5daf",
+      "source": "bench-gone-390.svg",
+      "svgSha256": "c5e1707f5f19091143ec324623cfc246d04223d896e8a174fd04552242d2a3c6"
+    },
+    {
+      "file": "limits.png",
+      "sha256": "eb8eaf01a5ea8624d993ed2b9908442c8ae1b488de46cc789aa97b55957a4955",
+      "source": "lamp-limits-1440.svg",
+      "svgSha256": "59a3f762113328b8f5806bd4f243b35a410686a51d0b14e077082a0d8fcc329a"
+    },
+    {
+      "file": "leads.png",
+      "sha256": "8a1347c2e56b28fea17d1963fb8c6bb6d94fffcb776aed09981dd33dc65e168e",
+      "source": "bench-holes-1440.svg",
+      "svgSha256": "f1d4cbbebb90d06e29c2a321580bc9b26ef497c7cc5a8bc335fb86f71fea3101"
+    }
+  ]
+}

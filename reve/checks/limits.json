@@ -1,0 +1,10 @@
+{
+  "scope": "Engineering regression thresholds for Rev E. Not a new blind study.",
+  "twoPoleMaxV": 0.00025,
+  "twoPoleTransitionSamples": 1,
+  "advanceVsDirectV": 0.0002,
+  "fitRelativeError": 0.02,
+  "acceptedReplaysWithStaleEvidence": 0,
+  "guideTargetsMinPx": 44,
+  "activationCollisions": 0
+}

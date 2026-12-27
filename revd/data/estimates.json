@@ -1,0 +1,646 @@
+{
+  "008581f927d7a57a": {
+    "decision": "ambiguous",
+    "reason": "The surrounding network masks the part. Small measurement errors could change its value by over 5%.",
+    "ms": 2.4299
+  },
+  "01eb0302ebfcbcba": {
+    "decision": "R",
+    "value": 752.4088103937556,
+    "bound": 0.0021589841803316173,
+    "ms": 2.6375
+  },
+  "0654d6a741e77d20": {
+    "decision": "C",
+    "value": 4.938042566841546e-8,
+    "bound": 0.004716985895429298,
+    "ms": 1.0084
+  },
+  "07df44ca433f58b2": {
+    "decision": "C",
+    "value": 1.0320398445262635e-7,
+    "bound": 0.0032532245275693115,
+    "ms": 0.9289
+  },
+  "09c476758246e1e1": {
+    "decision": "L",
+    "value": 0.02341331428944613,
+    "bound": 0.0020259032973477917,
+    "ms": 0.3282
+  },
+  "0f131cec7a784767": {
+    "decision": "ambiguous",
+    "reason": "Another branch has an unknown value. These terminals only reveal a combined impedance.",
+    "ms": 0.084
+  },
+  "0f680638fe3f9165": {
+    "decision": "ambiguous",
+    "reason": "The surrounding network masks the part. Small measurement errors could change its value by over 5%.",
+    "ms": 0.1706
+  },
+  "11aeff708d4b60d2": {
+    "decision": "R",
+    "value": 223.77453574383725,
+    "bound": 0.0020868289026929826,
+    "ms": 0.523
+  },
+  "127876bcf142b077": {
+    "decision": "ambiguous",
+    "reason": "The surrounding network masks the part. Small measurement errors could change its value by over 5%.",
+    "ms": 0.0887
+  },
+  "1b77a14ba2b741e4": {
+    "decision": "L",
+    "value": 0.008285438066249191,
+    "bound": 0.002088203265275021,
+    "ms": 0.0656
+  },
+  "1c1615f0a7894d44": {
+    "decision": "ambiguous",
+    "reason": "The surrounding network masks the part. Small measurement errors could change its value by over 5%.",
+    "ms": 0.0891
+  },
+  "1df80ee8642ea27d": {
+    "decision": "C",
+    "value": 3.67197494342847e-7,
+    "bound": 0.00238110091279304,
+    "ms": 1.4766
+  },
+  "1e315483f4493495": {
+    "decision": "R",
+    "value": 243.2205543777213,
+    "bound": 0.0020746408493650024,
+    "ms": 0.9734
+  },
+  "20c786e8bd8569de": {
+    "decision": "R",
+    "value": 219.13247726659083,
+    "bound": 0.0020882433490078648,
+    "ms": 378.9608
+  },
+  "237d3c72a94bbd40": {
+    "decision": "R",
+    "value": 549.1115651361973,
+    "bound": 0.002107036849963142,
+    "ms": 128.7504
+  },
+  "268b1684eb72fe54": {
+    "decision": "ambiguous",
+    "reason": "Another branch has an unknown value. These terminals only reveal a combined impedance.",
+    "ms": 11.9086
+  },
+  "2ae11a89b83e448a": {
+    "decision": "ambiguous",
+    "reason": "Another branch has an unknown value. These terminals only reveal a combined impedance.",
+    "ms": 14.8822
+  },
+  "30b81bd0e79e0467": {
+    "decision": "C",
+    "value": 2.2073145330354587e-7,
+    "bound": 0.0020398129451601964,
+    "ms": 0.1644
+  },
+  "30f5762d8f45eb64": {
+    "decision": "C",
+    "value": 5.517430208416292e-8,
+    "bound": 0.0023456387977345682,
+    "ms": 0.1157
+  },
+  "32f0af963e31b5c8": {
+    "decision": "L",
+    "value": 0.03560923863323344,
+    "bound": 0.0021313296139268694,
+    "ms": 0.044
+  },
+  "35f7b51eeec6bc89": {
+    "decision": "R",
+    "value": 599.1917715981325,
+    "bound": 0.0020733619169878265,
+    "ms": 0.0769
+  },
+  "38e2f142dd832844": {
+    "decision": "L",
+    "value": 0.01156722804912054,
+    "bound": 0.002077101934188688,
+    "ms": 0.4813
+  },
+  "3eeb643923ae0091": {
+    "decision": "L",
+    "value": 0.01984827534992169,
+    "bound": 0.0020469612122515695,
+    "ms": 209.0638
+  },
+  "40d3b46a8511d53a": {
+    "decision": "L",
+    "value": 0.010354461701215234,
+    "bound": 0.0020753512278175934,
+    "ms": 8.4009
+  },
+  "42eda5bd96375b7d": {
+    "decision": "R",
+    "value": 9944.26449790991,
+    "bound": 0.0035644926544039905,
+    "ms": 0.3918
+  },
+  "435dd13b2c782789": {
+    "decision": "C",
+    "value": 2.2688536271174109e-7,
+    "bound": 0.0020391925956994017,
+    "ms": 0.0639
+  },
+  "4424151428722760": {
+    "decision": "R",
+    "value": 1443.452536674477,
+    "bound": 0.0022276645900278116,
+    "ms": 60.6614
+  },
+  "44bc15f375790dc7": {
+    "decision": "C",
+    "value": 3.455859645526568e-8,
+    "bound": 0.0029578262110660845,
+    "ms": 0.0926
+  },
+  "453901cfe49f01ba": {
+    "decision": "L",
+    "value": 0.014464943361365713,
+    "bound": 0.0020894427563879488,
+    "ms": 0.0581
+  },
+  "46299ab035835287": {
+    "decision": "R",
+    "value": 5388.101571013122,
+    "bound": 0.0021092125779830634,
+    "ms": 0.0442
+  },
+  "463a40a8caf5dcc1": {
+    "decision": "R",
+    "value": 1794.8023072627311,
+    "bound": 0.002064892502701479,
+    "ms": 0.0435
+  },
+  "4721a60ef3bb7130": {
+    "decision": "R",
+    "value": 259.19972872099504,
+    "bound": 0.002068203861472678,
+    "ms": 24.5272
+  },
+  "47508f5722d43c1e": {
+    "decision": "ambiguous",
+    "reason": "Another branch has an unknown value. These terminals only reveal a combined impedance.",
+    "ms": 0.0675
+  },
+  "479893d371be4722": {
+    "decision": "L",
+    "value": 0.029335444986305036,
+    "bound": 0.002098270565965295,
+    "ms": 0.076
+  },
+  "4899e3409a54425a": {
+    "decision": "ambiguous",
+    "reason": "Another branch has an unknown value. These terminals only reveal a combined impedance.",
+    "ms": 0.0217
+  },
+  "4c62ea7e2dbb4fb1": {
+    "decision": "C",
+    "value": 1.479117660648697e-7,
+    "bound": 0.0023424444570435943,
+    "ms": 0.0369
+  },
+  "4ce18e7e3603cb0f": {
+    "decision": "L",
+    "value": 0.04286767380794324,
+    "bound": 0.002141966202457135,
+    "ms": 1.4033
+  },
+  "50d956f89b33c688": {
+    "decision": "ambiguous",
+    "reason": "Another branch has an unknown value. These terminals only reveal a combined impedance.",
+    "ms": 0.1075
+  },
+  "58fa9dcd3f869925": {
+    "decision": "L",
+    "value": 0.01975236669767824,
+    "bound": 0.002098884190079685,
+    "ms": 1.1333
+  },
+  "5e8bd54f2a78ad42": {
+    "decision": "ambiguous",
+    "reason": "The surrounding network masks the part. Small measurement errors could change its value by over 5%.",
+    "ms": 0.2033
+  },
+  "6554266a6ad5b915": {
+    "decision": "R",
+    "value": 3182.7252303679466,
+    "bound": 0.002085144966954929,
+    "ms": 0.0283
+  },
+  "7347d7af5371eacf": {
+    "decision": "R",
+    "value": 1694.707672977068,
+    "bound": 0.0020878902933403015,
+    "ms": 0.0201
+  },
+  "749ec0cbd5e9e715": {
+    "decision": "C",
+    "value": 8.833072418991927e-8,
+    "bound": 0.0036747972571691424,
+    "ms": 0.1326
+  },
+  "74d4060b2df697e2": {
+    "decision": "C",
+    "value": 3.764917204984485e-8,
+    "bound": 0.006185861594361971,
+    "ms": 1.0797
+  },
+  "77ab5a2dae358690": {
+    "decision": "R",
+    "value": 1978.6016976579858,
+    "bound": 0.0021216490032276818,
+    "ms": 0.0835
+  },
+  "785a9e92afbba3ee": {
+    "decision": "C",
+    "value": 6.811051986413102e-8,
+    "bound": 0.0043172242565669055,
+    "ms": 0.5712
+  },
+  "7a8e0680c0633336": {
+    "decision": "ambiguous",
+    "reason": "Another branch has an unknown value. These terminals only reveal a combined impedance.",
+    "ms": 0.1088
+  },
+  "7b2a8fa5e24d2dd5": {
+    "decision": "C",
+    "value": 1.0353701304334399e-7,
+    "bound": 0.002318754700925727,
+    "ms": 0.0605
+  },
+  "7d1a7baab6d20739": {
+    "decision": "ambiguous",
+    "reason": "Another branch has an unknown value. These terminals only reveal a combined impedance.",
+    "ms": 0.0209
+  },
+  "7d709353130090e7": {
+    "decision": "R",
+    "value": 8846.011354607288,
+    "bound": 0.0020895205394571704,
+    "ms": 0.0348
+  },
+  "8110adfa74519378": {
+    "decision": "R",
+    "value": 102.27610281413529,
+    "bound": 0.0020519309885700067,
+    "ms": 0.0218
+  },
+  "82e6a149440dcf89": {
+    "decision": "R",
+    "value": 3903.845914324446,
+    "bound": 0.0026996260827331624,
+    "ms": 0.2948
+  },
+  "84cc459efe93c695": {
+    "decision": "L",
+    "value": 0.056540945941420395,
+    "bound": 0.0021190303114084087,
+    "ms": 1.0996
+  },
+  "88bd4acf6e949ca0": {
+    "decision": "C",
+    "value": 5.562636523089503e-8,
+    "bound": 0.004452181279661859,
+    "ms": 2.1233
+  },
+  "89f25823a83f994f": {
+    "decision": "L",
+    "value": 0.02077323955879526,
+    "bound": 0.002088877028135652,
+    "ms": 0.3808
+  },
+  "8b4a88bc885c7677": {
+    "decision": "ambiguous",
+    "reason": "The surrounding network masks the part. Small measurement errors could change its value by over 5%.",
+    "ms": 0.2016
+  },
+  "8b8aa7c9696f49cb": {
+    "decision": "ambiguous",
+    "reason": "Another branch has an unknown value. These terminals only reveal a combined impedance.",
+    "ms": 0.1123
+  },
+  "8ddd67987ccbc037": {
+    "decision": "C",
+    "value": 9.806209445484865e-8,
+    "bound": 0.0033701573658000725,
+    "ms": 0.5875
+  },
+  "92ea6a5c51c1bc46": {
+    "decision": "L",
+    "value": 0.00451755988908751,
+    "bound": 0.002186462732964773,
+    "ms": 0.5632
+  },
+  "9420f38a633fcefa": {
+    "decision": "ambiguous",
+    "reason": "The surrounding network masks the part. Small measurement errors could change its value by over 5%.",
+    "ms": 0.2454
+  },
+  "98af4413dc7990dd": {
+    "decision": "ambiguous",
+    "reason": "The surrounding network masks the part. Small measurement errors could change its value by over 5%.",
+    "ms": 1.0923
+  },
+  "9a1a26b3e7cb340a": {
+    "decision": "C",
+    "value": 2.599261533518884e-7,
+    "bound": 0.002063140194045006,
+    "ms": 0.1711
+  },
+  "9b44fcbb0845c14d": {
+    "decision": "C",
+    "value": 9.742201347825971e-8,
+    "bound": 0.0021010588840282333,
+    "ms": 0.1455
+  },
+  "9ca0d76e065d0a9d": {
+    "decision": "ambiguous",
+    "reason": "The surrounding network masks the part. Small measurement errors could change its value by over 5%.",
+    "ms": 0.0867
+  },
+  "9cf7c481a770fa4c": {
+    "decision": "C",
+    "value": 9.899860873127341e-8,
+    "bound": 0.002229790382794138,
+    "ms": 0.0363
+  },
+  "a288e85d65162c3c": {
+    "decision": "C",
+    "value": 5.891932618459439e-8,
+    "bound": 0.002504706705940915,
+    "ms": 0.0256
+  },
+  "a28b03e78cc33555": {
+    "decision": "R",
+    "value": 3206.8579741897006,
+    "bound": 0.0025071026536070125,
+    "ms": 0.6585
+  },
+  "a2bf08675bb524b9": {
+    "decision": "L",
+    "value": 0.02560641529314909,
+    "bound": 0.002107661689823517,
+    "ms": 0.234
+  },
+  "a2d1f24b35edf1dc": {
+    "decision": "C",
+    "value": 1.9452584976431342e-7,
+    "bound": 0.0026997730344225177,
+    "ms": 0.5717
+  },
+  "a6db7e8a996c895a": {
+    "decision": "ambiguous",
+    "reason": "Another branch has an unknown value. These terminals only reveal a combined impedance.",
+    "ms": 0.057
+  },
+  "a74c782baf8d08ba": {
+    "decision": "R",
+    "value": 5345.806079022274,
+    "bound": 0.0020342505497456674,
+    "ms": 0.0382
+  },
+  "ad2daba23b34cbd9": {
+    "decision": "C",
+    "value": 3.225415381565844e-7,
+    "bound": 0.0021011185382250543,
+    "ms": 0.063
+  },
+  "ae919756b6eeecae": {
+    "decision": "R",
+    "value": 3321.09283371484,
+    "bound": 0.0025520705782444623,
+    "ms": 0.6075
+  },
+  "af7d7217e3ba0af6": {
+    "decision": "L",
+    "value": 0.005924148350764173,
+    "bound": 0.0021097951495453607,
+    "ms": 0.0298
+  },
+  "b1355412157d3693": {
+    "decision": "C",
+    "value": 3.146514398802228e-7,
+    "bound": 0.0020976048880008273,
+    "ms": 0.025
+  },
+  "b31b2f1f180b4533": {
+    "decision": "L",
+    "value": 0.0626598179912295,
+    "bound": 0.0022500498726480502,
+    "ms": 0.0459
+  },
+  "b36bc94d1777a75f": {
+    "decision": "R",
+    "value": 666.5479389281039,
+    "bound": 0.002131426689789737,
+    "ms": 257.1062
+  },
+  "b5c7e808bbe41508": {
+    "decision": "L",
+    "value": 0.02509578733420674,
+    "bound": 0.0021913676249068065,
+    "ms": 261.1907
+  },
+  "b647794d8abf15ca": {
+    "decision": "ambiguous",
+    "reason": "Another branch has an unknown value. These terminals only reveal a combined impedance.",
+    "ms": 0.1377
+  },
+  "bbeeb7e3450981d5": {
+    "decision": "C",
+    "value": 5.8548440172586395e-8,
+    "bound": 0.004897350949707435,
+    "ms": 15.0866
+  },
+  "bc0a6e5a91bb4391": {
+    "decision": "C",
+    "value": 1.864273844701647e-7,
+    "bound": 0.0020693649535472795,
+    "ms": 0.062
+  },
+  "be44aaac5dfc240c": {
+    "decision": "L",
+    "value": 0.019619947339163956,
+    "bound": 0.002054465345508003,
+    "ms": 19.2553
+  },
+  "beabaeb28256267c": {
+    "decision": "L",
+    "value": 0.010196504369986774,
+    "bound": 0.0020884575900733007,
+    "ms": 0.0525
+  },
+  "becf82e9f396698a": {
+    "decision": "R",
+    "value": 529.0424095278256,
+    "bound": 0.002045756271974707,
+    "ms": 0.0391
+  },
+  "c0b5aa9005e963ae": {
+    "decision": "R",
+    "value": 100.19951089000725,
+    "bound": 0.002033629746890518,
+    "ms": 0.0187
+  },
+  "c25306c310771e77": {
+    "decision": "R",
+    "value": 7213.475466463819,
+    "bound": 0.003042035812546552,
+    "ms": 46.5441
+  },
+  "c4aa57eda9524a9e": {
+    "decision": "R",
+    "value": 519.628619665555,
+    "bound": 0.0021211453756197324,
+    "ms": 1.7095
+  },
+  "c65d955559545245": {
+    "decision": "C",
+    "value": 9.01361902478067e-8,
+    "bound": 0.0033805075076939967,
+    "ms": 0.6495
+  },
+  "c752f43d26620982": {
+    "decision": "ambiguous",
+    "reason": "The surrounding network masks the part. Small measurement errors could change its value by over 5%.",
+    "ms": 0.1542
+  },
+  "c9b687727472353c": {
+    "decision": "L",
+    "value": 0.004081604973009125,
+    "bound": 0.0022439139222238218,
+    "ms": 0.3142
+  },
+  "cd888f3d79afbf88": {
+    "decision": "ambiguous",
+    "reason": "The surrounding network masks the part. Small measurement errors could change its value by over 5%.",
+    "ms": 0.1412
+  },
+  "d3873433a7439cb8": {
+    "decision": "ambiguous",
+    "reason": "The surrounding network masks the part. Small measurement errors could change its value by over 5%.",
+    "ms": 0.0632
+  },
+  "d4c98f7ddea45824": {
+    "decision": "L",
+    "value": 0.017580965726730412,
+    "bound": 0.0020662320893574844,
+    "ms": 107.453
+  },
+  "d8bc68ca5913b754": {
+    "decision": "ambiguous",
+    "reason": "The surrounding network masks the part. Small measurement errors could change its value by over 5%.",
+    "ms": 0.1587
+  },
+  "d8f1561d2443123f": {
+    "decision": "L",
+    "value": 0.04760180094702051,
+    "bound": 0.0020471985976215985,
+    "ms": 0.0515
+  },
+  "e2f3fa9999295fb4": {
+    "decision": "ambiguous",
+    "reason": "The surrounding network masks the part. Small measurement errors could change its value by over 5%.",
+    "ms": 0.0696
+  },
+  "e3648e6230760c46": {
+    "decision": "L",
+    "value": 0.060649863375277904,
+    "bound": 0.002312326327522184,
+    "ms": 0.2483
+  },
+  "e410e1cc81ff380b": {
+    "decision": "ambiguous",
+    "reason": "Another branch has an unknown value. These terminals only reveal a combined impedance.",
+    "ms": 0.0384
+  },
+  "e7ed5b1de9919772": {
+    "decision": "R",
+    "value": 863.226236957892,
+    "bound": 0.002048596496621347,
+    "ms": 0.0428
+  },
+  "e901859743dfbc8e": {
+    "decision": "C",
+    "value": 1.0931156554347118e-7,
+    "bound": 0.0023548126639613845,
+    "ms": 0.0408
+  },
+  "ecda9943b6ecdf67": {
+    "decision": "L",
+    "value": 0.013033401295733767,
+    "bound": 0.0020700511553880677,
+    "ms": 0.0318
+  },
+  "ece0ce9bfab615d8": {
+    "decision": "R",
+    "value": 1401.4928125561996,
+    "bound": 0.0020703784259790913,
+    "ms": 0.0347
+  },
+  "ecf4288a19837fab": {
+    "decision": "L",
+    "value": 0.00840078996117146,
+    "bound": 0.0020688106669436396,
+    "ms": 0.3138
+  },
+  "ee326f2c4ff1bdbd": {
+    "decision": "L",
+    "value": 0.00881833469107557,
+    "bound": 0.002054595945623172,
+    "ms": 0.0479
+  },
+  "f1b5f515ff92abe9": {
+    "decision": "L",
+    "value": 0.026505614465405298,
+    "bound": 0.002105611630074455,
+    "ms": 0.0324
+  },
+  "f44ca7eea4d86308": {
+    "decision": "C",
+    "value": 1.1764057095654711e-7,
+    "bound": 0.0032088877210097364,
+    "ms": 0.2115
+  },
+  "f4770570949abe16": {
+    "decision": "L",
+    "value": 0.023745908677037065,
+    "bound": 0.0020501381689922767,
+    "ms": 58.8683
+  },
+  "f77d787cfdf79432": {
+    "decision": "R",
+    "value": 231.3281338137818,
+    "bound": 0.002047974829410748,
+    "ms": 0.0408
+  },
+  "f7bf0e4f93c1be48": {
+    "decision": "C",
+    "value": 5.550882817451551e-8,
+    "bound": 0.004277207661628259,
+    "ms": 7.596
+  },
+  "f97caf9993882c42": {
+    "decision": "ambiguous",
+    "reason": "Another branch has an unknown value. These terminals only reveal a combined impedance.",
+    "ms": 0.8228
+  },
+  "fae5c06a5b30d8a3": {
+    "decision": "C",
+    "value": 5.992613640502992e-8,
+    "bound": 0.004666262082291221,
+    "ms": 0.4998
+  },
+  "ffbddbba8675f9fe": {
+    "decision": "ambiguous",
+    "reason": "Another branch has an unknown value. These terminals only reveal a combined impedance.",
+    "ms": 0.0794
+  }
+}

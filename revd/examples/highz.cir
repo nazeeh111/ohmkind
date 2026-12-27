@@ -1,0 +1,4 @@
+* High source resistance test fixture
+V1 in 0 1
+R1 in out 100k
+.end

@@ -1,0 +1,10 @@
+test_chain (__main__.Assembly.test_chain) ... ok
+test_domains (__main__.Assembly.test_domains) ... ok
+test_echo_and_expiry (__main__.Assembly.test_echo_and_expiry) ... ok
+test_mux (__main__.Assembly.test_mux) ... ok
+test_reject (__main__.Assembly.test_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.609s
+
+OK

@@ -1,0 +1,9 @@
+* BenchGuide D observed connectivity, revision 1
+* Simulated readings. N numbers are measured conductor groups.
+* Return is the independently reported negative supply terminal.
+V1 N3 0 1.000000000000e+0
+C2 N7 0 4.700000000000e-8
+C1 N5 0 1.000000000000e-7
+R2 N5 N7 4.700000000000e+3
+R1 N3 N5 1.000000000000e+4
+.end

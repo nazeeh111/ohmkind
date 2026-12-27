@@ -1,0 +1,632 @@
+Frozen 144 decisions and 112 impedance estimates.
+
+{
+  "all": {
+    "n": 144,
+    "correct": 144,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 18,
+    "missed_shorts": 0,
+    "p50_ms": 3.1815,
+    "p95_ms": 718.9612,
+    "max_ms": 1942.8989,
+    "counts": {
+      "short → short": 18,
+      "capacitance → capacitance": 18,
+      "wiring → wiring": 18,
+      "healthy → healthy": 18,
+      "performance → performance": 18,
+      "occupancy → occupancy": 18,
+      "polarity → polarity": 18,
+      "contact → contact": 18
+    }
+  },
+  "passive": {
+    "n": 48,
+    "correct": 48,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 6,
+    "missed_shorts": 0,
+    "p50_ms": 1.2595,
+    "p95_ms": 436.1793,
+    "max_ms": 594.9672,
+    "counts": {
+      "performance → performance": 6,
+      "occupancy → occupancy": 6,
+      "wiring → wiring": 6,
+      "healthy → healthy": 6,
+      "polarity → polarity": 6,
+      "capacitance → capacitance": 6,
+      "contact → contact": 6,
+      "short → short": 6
+    }
+  },
+  "active": {
+    "n": 48,
+    "correct": 48,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 6,
+    "missed_shorts": 0,
+    "p50_ms": 3.6548,
+    "p95_ms": 505.9826,
+    "max_ms": 684.1264,
+    "counts": {
+      "short → short": 6,
+      "capacitance → capacitance": 6,
+      "wiring → wiring": 6,
+      "healthy → healthy": 6,
+      "polarity → polarity": 6,
+      "performance → performance": 6,
+      "contact → contact": 6,
+      "occupancy → occupancy": 6
+    }
+  },
+  "multistage": {
+    "n": 48,
+    "correct": 48,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 6,
+    "missed_shorts": 0,
+    "p50_ms": 6.8911,
+    "p95_ms": 869.2432,
+    "max_ms": 1942.8989,
+    "counts": {
+      "capacitance → capacitance": 6,
+      "performance → performance": 6,
+      "wiring → wiring": 6,
+      "contact → contact": 6,
+      "short → short": 6,
+      "healthy → healthy": 6,
+      "polarity → polarity": 6,
+      "occupancy → occupancy": 6
+    }
+  },
+  "interventions": 126,
+  "verified": 126,
+  "dc_blind": 18,
+  "rlc": {
+    "R": {
+      "n": 28,
+      "correct": 28,
+      "max_relative_error": 0.00024477931702771016
+    },
+    "C": {
+      "n": 28,
+      "correct": 28,
+      "max_relative_error": 0.00029089465411513693
+    },
+    "L": {
+      "n": 28,
+      "correct": 28,
+      "max_relative_error": 0.00004460756995050552
+    },
+    "ambiguous": {
+      "n": 28,
+      "correct": 28,
+      "max_relative_error": null
+    }
+  }
+}
+
+7 file inputs passed
+11 project layouts, simulations and saves passed
+Seven guided repairs, wrong replacement, stale records, rechecks and session resumption passed
+3D picking, alternatives, drawn designs, goal synthesis, tolerance tuning, controller, lessons, imports and refusals passed.
+
+85 guided action layouts, slider shortcut, placement, incorrect repair, full repeat and notebook handoff passed.
+
+41 review cases checked including chronology on both entry paths, incomplete sweeps, pickup identity, excess loading and ambiguous bridges.
+
+Unlabelled bodies 30 resolved, 0 unresolved in 30 variants. Equivalent parallel bodies refused. Raw-net export checked.
+
+Atomic station handoff, revisions, pending edit, verified retest, replacement, stall, expiry and conflicting stream tests passed.
+
+Notebook saved, reopened and branched with fresh evidence required. 10 full notebook widths, 11 report models, marked-up text, both repairs and CLI export passed.
+
+Equal system traces. Step samples at 1 ms [ 0.6320560827027717, 0.09515757817727502 ]
+144 fan simulations verified against sample statistics. Healthy actuator and sensor, grouped by demand. {
+  '1': {
+    n: 5,
+    original: {
+      under_limit: 0,
+      peak_max_c: 44.36285874388329,
+      duty_max: 0.21805555555555556
+    },
+    proposal: {
+      under_limit: 5,
+      peak_max_c: 38.84624910687666,
+      duty_max: 0.35138888888888886
+    }
+  },
+  '0.75': {
+    n: 5,
+    original: {
+      under_limit: 0,
+      peak_max_c: 44.1175320247353,
+      duty_max: 0.10694444444444444
+    },
+    proposal: {
+      under_limit: 5,
+      peak_max_c: 38.607104348613554,
+      duty_max: 0.19583333333333333
+    }
+  },
+  '1.25': {
+    n: 5,
+    original: {
+      under_limit: 0,
+      peak_max_c: 44.519663626433804,
+      duty_max: 0.35833333333333334
+    },
+    proposal: {
+      under_limit: 5,
+      peak_max_c: 39.0408814517731,
+      duty_max: 0.49027777777777776
+    }
+  }
+}
+
+360 synthetic optical changes across three projections. Labels, glare, occlusion, stale frames and position-only snapshot passed.
+
+Serial isolation, lamp and probe cues, missing ACK, stale sequence, dark timeout and camera presentation stall passed, 16 redraws.
+
+Main firmware loop confirmed all 60 cues, probe, tick wrap, heartbeat, watchdog feeds, timeout and output refusal on simulated pins.
+
+Actual application mount, pointer drag, keyboard, focus, resizing, files, diagnosis and controller passed. 4 downloads tested.
+
+Nine feedback conditions, 27 injected faults, rechecks, virtual ADC, tuned control replay passed.
+
+Four synthesized goals, edits, DC intervals, crossing ambiguity and a nominal-only 2% check passed.
+
+5973 time samples checked. Node values, R power, C/L energy, probe readout, marker and units passed.
+Fixed-time component drag, saved span and refit passed.
+
+Digital traces, unknown and floating intervals, vector ordering, UART text, VCD errors and three controller round-trips passed.
+
+11880 resistor encodings, color order, tolerance, marking comparison and 1.6 V gain passed.
+
+CLI, stdin, error exits, recipe, mini layout, SVG, CSV, project re-open, tuning, SDK record and impedance passed.
+
+11 mini projects, 360 equivalent RC starts and all 60 shroud registrations passed.
+
+99 sketch builds compared over 23760 gate states in a host C++17 translation unit.
+
+[
+  [ 'passive', '0.00901', '0.00000842' ],
+  [ 'divider', '0.00138', '1.78e-15' ],
+  [ 'sensor', '0.0161', '0.0000152' ],
+  [ 'highpass', '0.00872', '0.00000814' ],
+  [ 'multistage', '0.00645', '0.00000599' ],
+  [ 'bandpass', '0.138', '0.000177' ],
+  [ 'inductor', '0.0665', '0.0000715' ],
+  [ 'active', '0.0108', '0.0000101' ],
+  [ 'bridge', '0.000229', '5.50e-15' ],
+  [ 'highz', '0.0199', '6.77e-15' ],
+  [ 'fanout', '0.00224', '4.44e-16' ]
+]
+
+{"total":1186,"states":139,"widgets":45960,"issues":0,"targets":["answer","apply-editor","assemble","back","band-color","band-index","bank","baud","bit-cursor","book","book-chart","brief","camera-demo","camera-start","camera-twin","clue","compile","confirm-lead","connect","cursor","decode","dismiss","disturbance","draw-apply","draw-clear","draw-example","draw-new","draw-tool","drawing-grid","edge","extra-pf","fault","field-brief","field-deck","field-drawName","field-drawVal","field-editOut","field-editTitle","field-frequency","field-goal","field-markCode","field-out","field-rule","field-runName","field-runNote","field-search","field-source","field-specTarget","field-target","field-value","file","file-open","first","first-end","first-start","fit-time","follow","go","goal-type","guess","hole","hz","import","inspect","kit","lane","layer","layout","lesson","level","load-hz","load-mode","logic-demo","logic-program","logic-zoom","mark","mark-mode","mark-try","match-demo","measure","mode","mystery","next-node","next-part","orbit","overlay-node","part","pin","pin-design","place","plant","play","prev-part","probe-node","probes","program","read-code","reader","rec-open","rec-step","rec-trace","recent","recording","remove","repair","repair-do","replace","reset-loading","restart","run","sample","sample-sweep","save","schema","see-pin","set-hz","source-ohms","spec-band","spec-mode","spec-part","spec-run","station-open","station-step","stim","stress","surface","sweep-part","sweep-set","sym-page","synthesize","sys-apply","sys-search","sys-trace","sys-undo","taps","tick","tour-next","tour-play","tour-prev","trace","try-sweep","tune","tune-apply","tune-next","undo-design","use-proposal","value","values","view","window","yaw","zoom"]}
+
+{
+  "scope": "Root text at 10.5 px or above over solid untransformed rectangles. Estimates from program SVG. No browser or screen reader.",
+  "views": 278,
+  "sampled_labels": 19057,
+  "flagged": 0,
+  "examples": [],
+  "pairs": [
+    {
+      "foreground": "#006b62",
+      "background": "#e1f4ef",
+      "ratio": 5.607,
+      "count": 387
+    },
+    {
+      "foreground": "#006b62",
+      "background": "#e8efed",
+      "ratio": 5.489,
+      "count": 30
+    },
+    {
+      "foreground": "#006b62",
+      "background": "#edf4f0",
+      "ratio": 5.733,
+      "count": 8
+    },
+    {
+      "foreground": "#006b62",
+      "background": "#f0f3f2",
+      "ratio": 5.735,
+      "count": 46
+    },
+    {
+      "foreground": "#006b62",
+      "background": "#f3f5f4",
+      "ratio": 5.848,
+      "count": 874
+    },
+    {
+      "foreground": "#006b62",
+      "background": "#ffffff",
+      "ratio": 6.404,
+      "count": 1255
+    },
+    {
+      "foreground": "#056862",
+      "background": "#e5f4ee",
+      "ratio": 5.851,
+      "count": 20
+    },
+    {
+      "foreground": "#056862",
+      "background": "#ffffff",
+      "ratio": 6.639,
+      "count": 48
+    },
+    {
+      "foreground": "#086665",
+      "background": "#e1f4ef",
+      "ratio": 5.934,
+      "count": 333
+    },
+    {
+      "foreground": "#086665",
+      "background": "#ffffff",
+      "ratio": 6.777,
+      "count": 6
+    },
+    {
+      "foreground": "#172f36",
+      "background": "#e1f4ef",
+      "ratio": 12.289,
+      "count": 152
+    },
+    {
+      "foreground": "#172f36",
+      "background": "#e6f4ee",
+      "ratio": 12.39,
+      "count": 30
+    },
+    {
+      "foreground": "#172f36",
+      "background": "#e8efed",
+      "ratio": 12.03,
+      "count": 30
+    },
+    {
+      "foreground": "#172f36",
+      "background": "#e9efee",
+      "ratio": 12.06,
+      "count": 34
+    },
+    {
+      "foreground": "#172f36",
+      "background": "#eaf0ef",
+      "ratio": 12.169,
+      "count": 56
+    },
+    {
+      "foreground": "#172f36",
+      "background": "#edf4f0",
+      "ratio": 12.564,
+      "count": 8
+    },
+    {
+      "foreground": "#172f36",
+      "background": "#f0f3f2",
+      "ratio": 12.569,
+      "count": 46
+    },
+    {
+      "foreground": "#172f36",
+      "background": "#f3f5f4",
+      "ratio": 12.817,
+      "count": 332
+    },
+    {
+      "foreground": "#172f36",
+      "background": "#ffffff",
+      "ratio": 14.035,
+      "count": 4918
+    },
+    {
+      "foreground": "#182e31",
+      "background": "#f8faf9",
+      "ratio": 13.591,
+      "count": 98
+    },
+    {
+      "foreground": "#182e31",
+      "background": "#ffffff",
+      "ratio": 14.247,
+      "count": 72
+    },
+    {
+      "foreground": "#344f55",
+      "background": "#ffffff",
+      "ratio": 8.766,
+      "count": 27
+    },
+    {
+      "foreground": "#3d5c88",
+      "background": "#ffffff",
+      "ratio": 6.808,
+      "count": 10
+    },
+    {
+      "foreground": "#3e565d",
+      "background": "#ffffff",
+      "ratio": 7.795,
+      "count": 12
+    },
+    {
+      "foreground": "#422f16",
+      "background": "#dc9b43",
+      "ratio": 5.342,
+      "count": 2
+    },
+    {
+      "foreground": "#53686b",
+      "background": "#f3f5f4",
+      "ratio": 5.387,
+      "count": 42
+    },
+    {
+      "foreground": "#53686b",
+      "background": "#ffffff",
+      "ratio": 5.898,
+      "count": 118
+    },
+    {
+      "foreground": "#53e1c3",
+      "background": "#122935",
+      "ratio": 9.271,
+      "count": 130
+    },
+    {
+      "foreground": "#53e1c3",
+      "background": "#294956",
+      "ratio": 5.925,
+      "count": 6
+    },
+    {
+      "foreground": "#566966",
+      "background": "#eef1f0",
+      "ratio": 5.121,
+      "count": 64
+    },
+    {
+      "foreground": "#566d73",
+      "background": "#e1f4ef",
+      "ratio": 4.8,
+      "count": 126
+    },
+    {
+      "foreground": "#566d73",
+      "background": "#e8efed",
+      "ratio": 4.699,
+      "count": 30
+    },
+    {
+      "foreground": "#566d73",
+      "background": "#eaf0ef",
+      "ratio": 4.753,
+      "count": 767
+    },
+    {
+      "foreground": "#566d73",
+      "background": "#edf4f0",
+      "ratio": 4.908,
+      "count": 32
+    },
+    {
+      "foreground": "#566d73",
+      "background": "#f0f3f2",
+      "ratio": 4.91,
+      "count": 46
+    },
+    {
+      "foreground": "#566d73",
+      "background": "#f3f5f4",
+      "ratio": 5.006,
+      "count": 963
+    },
+    {
+      "foreground": "#566d73",
+      "background": "#ffffff",
+      "ratio": 5.482,
+      "count": 5179
+    },
+    {
+      "foreground": "#9ec4db",
+      "background": "#122935",
+      "ratio": 8.157,
+      "count": 18
+    },
+    {
+      "foreground": "#9f421e",
+      "background": "#fff1e5",
+      "ratio": 5.796,
+      "count": 38
+    },
+    {
+      "foreground": "#9f421e",
+      "background": "#ffffff",
+      "ratio": 6.418,
+      "count": 32
+    },
+    {
+      "foreground": "#9f4d2e",
+      "background": "#fff1e5",
+      "ratio": 5.305,
+      "count": 8
+    },
+    {
+      "foreground": "#aac8d1",
+      "background": "#122935",
+      "ratio": 8.529,
+      "count": 59
+    },
+    {
+      "foreground": "#ab3c2b",
+      "background": "#e1f4ef",
+      "ratio": 5.388,
+      "count": 2
+    },
+    {
+      "foreground": "#ab3c2b",
+      "background": "#edf4f0",
+      "ratio": 5.508,
+      "count": 8
+    },
+    {
+      "foreground": "#ab3c2b",
+      "background": "#f3f5f4",
+      "ratio": 5.619,
+      "count": 8
+    },
+    {
+      "foreground": "#ab3c2b",
+      "background": "#ffffff",
+      "ratio": 6.153,
+      "count": 60
+    },
+    {
+      "foreground": "#b7cdd2",
+      "background": "#0e222d",
+      "ratio": 9.862,
+      "count": 254
+    },
+    {
+      "foreground": "#bad3df",
+      "background": "#122935",
+      "ratio": 9.662,
+      "count": 12
+    },
+    {
+      "foreground": "#bdd3da",
+      "background": "#122935",
+      "ratio": 9.678,
+      "count": 590
+    },
+    {
+      "foreground": "#c1d6dc",
+      "background": "#122935",
+      "ratio": 9.983,
+      "count": 472
+    },
+    {
+      "foreground": "#c3d8de",
+      "background": "#122935",
+      "ratio": 10.183,
+      "count": 46
+    },
+    {
+      "foreground": "#d6e5ed",
+      "background": "#122935",
+      "ratio": 11.683,
+      "count": 7
+    },
+    {
+      "foreground": "#dbedef",
+      "background": "#122935",
+      "ratio": 12.459,
+      "count": 4
+    },
+    {
+      "foreground": "#e3eeee",
+      "background": "#122935",
+      "ratio": 12.716,
+      "count": 236
+    },
+    {
+      "foreground": "#edfafa",
+      "background": "#254452",
+      "ratio": 9.695,
+      "count": 118
+    },
+    {
+      "foreground": "#f0fafb",
+      "background": "#122935",
+      "ratio": 14.181,
+      "count": 120
+    },
+    {
+      "foreground": "#f8ffff",
+      "background": "#006b62",
+      "ratio": 6.324,
+      "count": 10
+    },
+    {
+      "foreground": "#f8ffff",
+      "background": "#122935",
+      "ratio": 14.874,
+      "count": 8
+    },
+    {
+      "foreground": "#f8ffff",
+      "background": "#172f36",
+      "ratio": 13.86,
+      "count": 2
+    },
+    {
+      "foreground": "#f8ffff",
+      "background": "#254452",
+      "ratio": 10.23,
+      "count": 4
+    },
+    {
+      "foreground": "#f8ffff",
+      "background": "#335561",
+      "ratio": 7.938,
+      "count": 2
+    },
+    {
+      "foreground": "#ffc184",
+      "background": "#122935",
+      "ratio": 9.477,
+      "count": 18
+    },
+    {
+      "foreground": "#ffc184",
+      "background": "#294956",
+      "ratio": 6.056,
+      "count": 6
+    },
+    {
+      "foreground": "#fff",
+      "background": "#375560",
+      "ratio": 7.983,
+      "count": 104
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#122935",
+      "ratio": 15.061,
+      "count": 6
+    },
+    {
+      "foreground": "white",
+      "background": "#006b62",
+      "ratio": 6.404,
+      "count": 466
+    },
+    {
+      "foreground": "white",
+      "background": "#704a3a",
+      "ratio": 7.694,
+      "count": 2
+    }
+  ]
+}

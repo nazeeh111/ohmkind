@@ -1,0 +1,25 @@
+ref,value,package,x,y,rotation
+J1,Dock pair cold,PTH,7.62,5.08,0
+J2,Dock pair cold,PTH,12.7,5.08,0
+J3,Dock pair cold,PTH,17.78,5.08,0
+J4,Dock pair cold,PTH,22.86,5.08,0
+J5,Dock pair cold,PTH,27.94,5.08,0
+J6,Dock pair cold,PTH,33.02,5.08,0
+J7,Dock pair cold,PTH,38.1,5.08,0
+J8,Dock pair cold,PTH,43.18,5.08,0
+J9,Dock pair cold,PTH,48.26,5.08,0
+J10,Dock pair cold,PTH,53.34,5.08,0
+J11,Dock pair cold,PTH,58.42,5.08,0
+J12,Dock pair cold,PTH,63.5,5.08,0
+U1,CD74HC4067M96,SOIC-24,19.3675,26.035,0
+CM1,100n,0603,23.8125,17.4625,0
+U2,CD74HC4067M96,SOIC-24,56.515,26.035,0
+CM2,100n,0603,60.96,17.4625,0
+JC,Captive solder pads,PTH,35.56,52.3875,0
+RE,10k,0603,32.0675,47.9425,0
+RP1,47k,0603,35.56,47.9425,270
+RP2,47k,0603,38.1,47.9425,270
+RP3,47k,0603,40.64,47.9425,270
+RP4,47k,0603,43.18,47.9425,270
+CB,1u,0603,27.6225,47.9425,0
+JP,Captive solder pads,PTH,10.4775,46.355,0

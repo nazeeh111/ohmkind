@@ -1,0 +1,86 @@
+{
+  "guide": {
+    "pads": 268,
+    "mounts": 4,
+    "plated_pads": 124,
+    "vias": 93,
+    "nets": 64,
+    "steps": 4553,
+    "clearance_mm": 0.1575,
+    "edge_mm": 2.985,
+    "tightest": [
+      "GP6",
+      "GP5"
+    ]
+  },
+  "scope": {
+    "pads": 247,
+    "mounts": 4,
+    "plated_pads": 39,
+    "vias": 63,
+    "nets": 83,
+    "steps": 5349,
+    "clearance_mm": 0.1575,
+    "edge_mm": 2.985,
+    "tightest": [
+      "V",
+      "G"
+    ],
+    "input_path_mm": [
+      24.765,
+      21.59,
+      21.59,
+      20.955,
+      20.955,
+      21.59,
+      21.59,
+      20.955,
+      20.955,
+      21.59,
+      21.59,
+      24.765
+    ]
+  },
+  "cutoff": {
+    "pads": 115,
+    "mounts": 4,
+    "plated_pads": 29,
+    "vias": 39,
+    "nets": 36,
+    "steps": 3373,
+    "clearance_mm": 0.1575,
+    "edge_mm": 3.62,
+    "tightest": [
+      "V",
+      "DIS"
+    ]
+  },
+  "kelvin": {
+    "pads": 58,
+    "mounts": 4,
+    "plated_pads": 28,
+    "vias": 9,
+    "nets": 20,
+    "steps": 1639,
+    "clearance_mm": 0.1575,
+    "edge_mm": 5.8425,
+    "tightest": [
+      "LO",
+      "G"
+    ]
+  },
+  "cold": {
+    "pads": 97,
+    "mounts": 4,
+    "plated_pads": 33,
+    "vias": 48,
+    "nets": 41,
+    "steps": 5014,
+    "clearance_mm": 0.1575,
+    "edge_mm": 1.825,
+    "tightest": [
+      "S11",
+      "G"
+    ]
+  }
+}

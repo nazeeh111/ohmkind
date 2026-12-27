@@ -1,0 +1,1562 @@
+{
+  "0a731bd7ebdf81": {
+    "checks": {
+      "db": {
+        "excess": 1.880864231851679,
+        "index": 0,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0.21994971374015537,
+        "index": 0,
+        "pass": false
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0.16173513880869672,
+        "index": 59,
+        "pass": false
+      }
+    },
+    "ms": 1632.8056659986032,
+    "next": {
+      "check": "review existing channels",
+      "hypotheses": [
+        "gain",
+        "load",
+        "clipping",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 6
+    },
+    "result": "performance"
+  },
+  "0d032f0c5a7ca0": {
+    "checks": {
+      "db": {
+        "excess": 1.8817695016197158,
+        "index": 0,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0.21993083014640535,
+        "index": 0,
+        "pass": false
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0.16446153880869674,
+        "index": 59,
+        "pass": false
+      }
+    },
+    "ms": 685.8249169890769,
+    "next": {
+      "check": "review existing channels",
+      "hypotheses": [
+        "gain",
+        "load",
+        "clipping",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 6
+    },
+    "result": "performance"
+  },
+  "12630c2a891de0": {
+    "checks": {
+      "db": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      }
+    },
+    "ms": 596.916542010149,
+    "next": null,
+    "result": "healthy"
+  },
+  "1bcab53fb14648": {
+    "checks": {
+      "db": {
+        "excess": 18.918806349047127,
+        "index": 5,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 47.371702878755414,
+        "index": 2,
+        "pass": false
+      },
+      "step": {
+        "excess": 0.6266655569574124,
+        "index": 37,
+        "pass": false
+      }
+    },
+    "ms": 1464.591833006125,
+    "next": {
+      "check": "read part code",
+      "hypotheses": [
+        "value",
+        "load",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 2
+    },
+    "result": "capacitance"
+  },
+  "1ca84c63ee2d2b": {
+    "checks": {
+      "db": {
+        "excess": 1.881690730095773,
+        "index": 0,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0.2199288246776554,
+        "index": 0,
+        "pass": false
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0.16435263880869677,
+        "index": 59,
+        "pass": false
+      }
+    },
+    "ms": 4.889542004093528,
+    "next": {
+      "check": "review existing channels",
+      "hypotheses": [
+        "gain",
+        "load",
+        "clipping",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 6
+    },
+    "result": "performance"
+  },
+  "257525e0151bff": {
+    "checks": {
+      "db": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      }
+    },
+    "ms": 394.1506659903098,
+    "next": null,
+    "result": "healthy"
+  },
+  "2ab451f387284c": {
+    "checks": {
+      "db": {
+        "excess": 18.862981352981393,
+        "index": 6,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 47.234226297190446,
+        "index": 2,
+        "pass": false
+      },
+      "step": {
+        "excess": 0.6247001343549553,
+        "index": 36,
+        "pass": false
+      }
+    },
+    "ms": 196.76383399928454,
+    "next": {
+      "check": "read part code",
+      "hypotheses": [
+        "value",
+        "load",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 2
+    },
+    "result": "capacitance"
+  },
+  "2bd2654f3b8fd1": {
+    "checks": {
+      "db": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      }
+    },
+    "ms": 7.816459008608945,
+    "next": null,
+    "result": "healthy"
+  },
+  "2e1f0df2535434": {
+    "checks": {
+      "db": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      }
+    },
+    "ms": 345.1002500078175,
+    "next": null,
+    "result": "healthy"
+  },
+  "30ef09b7f49e95": {
+    "checks": {
+      "db": {
+        "excess": 1.8783241980880239,
+        "index": 0,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0.2199224067089054,
+        "index": 0,
+        "pass": false
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0.13476025375195166,
+        "index": 59,
+        "pass": false
+      }
+    },
+    "ms": 260.0387080019573,
+    "next": {
+      "check": "review existing channels",
+      "hypotheses": [
+        "gain",
+        "load",
+        "clipping",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 6
+    },
+    "result": "performance"
+  },
+  "34a530fc69489a": {
+    "checks": {
+      "db": {
+        "excess": 1.8832405491379778,
+        "index": 0,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0.21996750738016768,
+        "index": 0,
+        "pass": false
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0.18591258083082063,
+        "index": 59,
+        "pass": false
+      }
+    },
+    "ms": 660.5200840131147,
+    "next": {
+      "check": "review existing channels",
+      "hypotheses": [
+        "gain",
+        "load",
+        "clipping",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 6
+    },
+    "result": "performance"
+  },
+  "39358802d4d037": {
+    "checks": {
+      "db": {
+        "excess": 18.861554562402382,
+        "index": 6,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 45.40208035666555,
+        "index": 1,
+        "pass": false
+      },
+      "step": {
+        "excess": 0.6270708088451296,
+        "index": 52,
+        "pass": false
+      }
+    },
+    "ms": 94.10441700310912,
+    "next": {
+      "check": "read part code",
+      "hypotheses": [
+        "value",
+        "load",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 2
+    },
+    "result": "capacitance"
+  },
+  "399b29ad7ac088": {
+    "checks": {},
+    "ms": 48.46337500202935,
+    "next": {
+      "check": "inspect seating",
+      "hypotheses": [
+        "empty",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 1
+    },
+    "result": "occupancy"
+  },
+  "3a295b4f869e79": {
+    "checks": {
+      "db": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      }
+    },
+    "ms": 1.8709580035647377,
+    "next": null,
+    "result": "healthy"
+  },
+  "3b63642c710284": {
+    "checks": {},
+    "ms": 0.7483750086976215,
+    "next": {
+      "check": "review independent contact evidence",
+      "hypotheses": [
+        "contact",
+        "normal",
+        "empty"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 3
+    },
+    "result": "contact"
+  },
+  "3bc0f8f31ef44d": {
+    "checks": {
+      "db": {
+        "excess": 1.8817537076116402,
+        "index": 0,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0.21993233405265533,
+        "index": 0,
+        "pass": false
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0.16424533880869674,
+        "index": 59,
+        "pass": false
+      }
+    },
+    "ms": 108.7536670092959,
+    "next": {
+      "check": "review existing channels",
+      "hypotheses": [
+        "gain",
+        "load",
+        "clipping",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 6
+    },
+    "result": "performance"
+  },
+  "3cb5b7de13f7e8": {
+    "checks": {
+      "db": {
+        "excess": 1.8813049404022757,
+        "index": 0,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0.2199343973339054,
+        "index": 0,
+        "pass": false
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0.16275533880869675,
+        "index": 59,
+        "pass": false
+      }
+    },
+    "ms": 3.0051250068936497,
+    "next": {
+      "check": "review existing channels",
+      "hypotheses": [
+        "gain",
+        "load",
+        "clipping",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 6
+    },
+    "result": "performance"
+  },
+  "4828e105cc3e6f": {
+    "checks": {
+      "db": {
+        "excess": 18.922386076323292,
+        "index": 5,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 48.61284718788944,
+        "index": 2,
+        "pass": false
+      },
+      "step": {
+        "excess": 0.6255131279581874,
+        "index": 29,
+        "pass": false
+      }
+    },
+    "ms": 75.07308300409932,
+    "next": {
+      "check": "read part code",
+      "hypotheses": [
+        "value",
+        "load",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 2
+    },
+    "result": "capacitance"
+  },
+  "4db9199cb86b79": {
+    "checks": {
+      "db": {
+        "excess": 1.8817251051702355,
+        "index": 0,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0.21995337673325943,
+        "index": 0,
+        "pass": false
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0.1652532647236996,
+        "index": 59,
+        "pass": false
+      }
+    },
+    "ms": 315.77266700332984,
+    "next": {
+      "check": "review existing channels",
+      "hypotheses": [
+        "gain",
+        "load",
+        "clipping",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 6
+    },
+    "result": "performance"
+  },
+  "4de641ea2c69f7": {
+    "checks": {},
+    "ms": 3.6010829935548827,
+    "next": {
+      "check": "inspect seating",
+      "hypotheses": [
+        "empty",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 1
+    },
+    "result": "occupancy"
+  },
+  "4f366fc17ee654": {
+    "checks": {},
+    "ms": 0.6357079982990399,
+    "next": {
+      "check": "review independent contact evidence",
+      "hypotheses": [
+        "contact",
+        "normal",
+        "empty"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 3
+    },
+    "result": "contact"
+  },
+  "4f8077c70d3dcf": {
+    "checks": {},
+    "ms": 18.340082999202423,
+    "next": {
+      "check": "review independent contact evidence",
+      "hypotheses": [
+        "contact",
+        "normal",
+        "empty"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 3
+    },
+    "result": "contact"
+  },
+  "54795f12bb59bc": {
+    "checks": {
+      "db": {
+        "excess": 19.140637827534896,
+        "index": 6,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 46.1460016406414,
+        "index": 1,
+        "pass": false
+      },
+      "step": {
+        "excess": 0.6336356004876346,
+        "index": 54,
+        "pass": false
+      }
+    },
+    "ms": 210.48999999766238,
+    "next": {
+      "check": "read part code",
+      "hypotheses": [
+        "value",
+        "load",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 2
+    },
+    "result": "capacitance"
+  },
+  "5af2a199a25461": {
+    "checks": {},
+    "ms": 0.9185829985653982,
+    "next": {
+      "check": "review independent contact evidence",
+      "hypotheses": [
+        "contact",
+        "normal",
+        "empty"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 3
+    },
+    "result": "contact"
+  },
+  "6155e6801d6883": {
+    "checks": {},
+    "ms": 0.5971669888822362,
+    "next": {
+      "check": "inspect seating",
+      "hypotheses": [
+        "empty",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 1
+    },
+    "result": "occupancy"
+  },
+  "63537057447379": {
+    "checks": {},
+    "ms": 0.6471660017268732,
+    "next": {
+      "check": "review independent contact evidence",
+      "hypotheses": [
+        "contact",
+        "normal",
+        "empty"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 3
+    },
+    "result": "contact"
+  },
+  "64e0358843a76f": {
+    "checks": {
+      "db": {
+        "excess": 1.8819620025326698,
+        "index": 0,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0.21997147907700942,
+        "index": 0,
+        "pass": false
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0.17328159450195146,
+        "index": 59,
+        "pass": false
+      }
+    },
+    "ms": 788.250915997196,
+    "next": {
+      "check": "review existing channels",
+      "hypotheses": [
+        "gain",
+        "load",
+        "clipping",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 6
+    },
+    "result": "performance"
+  },
+  "6c2cef0e357fe9": {
+    "checks": {},
+    "ms": 141.6636250069132,
+    "next": {
+      "check": "inspect seating",
+      "hypotheses": [
+        "empty",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 1
+    },
+    "result": "occupancy"
+  },
+  "6d537bc0c3799d": {
+    "checks": {
+      "db": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      }
+    },
+    "ms": 281.91216599952895,
+    "next": null,
+    "result": "healthy"
+  },
+  "78bac5e76d5df5": {
+    "checks": {},
+    "ms": 7.505874993512407,
+    "next": {
+      "check": "review independent contact evidence",
+      "hypotheses": [
+        "contact",
+        "normal",
+        "empty"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 3
+    },
+    "result": "contact"
+  },
+  "7978acdcba3fc0": {
+    "checks": {
+      "db": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      }
+    },
+    "ms": 74.62599998689257,
+    "next": null,
+    "result": "healthy"
+  },
+  "7cb0173df47dc9": {
+    "checks": {},
+    "ms": 0.5419590015662834,
+    "next": null,
+    "result": "unknown"
+  },
+  "83b58a09f773da": {
+    "checks": {},
+    "ms": 214.18679199996404,
+    "next": null,
+    "result": "unknown"
+  },
+  "8c7def72d8aa49": {
+    "checks": {
+      "db": {
+        "excess": 18.810665369637,
+        "index": 6,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 48.42324780853521,
+        "index": 2,
+        "pass": false
+      },
+      "step": {
+        "excess": 0.6230111279581874,
+        "index": 29,
+        "pass": false
+      }
+    },
+    "ms": 2.0374169980641454,
+    "next": {
+      "check": "read part code",
+      "hypotheses": [
+        "value",
+        "load",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 2
+    },
+    "result": "capacitance"
+  },
+  "91e427b09924e0": {
+    "checks": {},
+    "ms": 89.05041600519326,
+    "next": {
+      "check": "inspect seating",
+      "hypotheses": [
+        "empty",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 1
+    },
+    "result": "occupancy"
+  },
+  "9666550153f1b5": {
+    "checks": {
+      "db": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      }
+    },
+    "ms": 107.60862499591894,
+    "next": null,
+    "result": "healthy"
+  },
+  "9ae589a2e90b2d": {
+    "checks": {
+      "db": {
+        "excess": 18.97415567271404,
+        "index": 6,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 47.76149413604401,
+        "index": 1,
+        "pass": false
+      },
+      "step": {
+        "excess": 0.627554307435767,
+        "index": 59,
+        "pass": false
+      }
+    },
+    "ms": 369.60362500394695,
+    "next": {
+      "check": "read part code",
+      "hypotheses": [
+        "value",
+        "load",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 2
+    },
+    "result": "capacitance"
+  },
+  "9b73c30d6d10bb": {
+    "checks": {},
+    "ms": 0.8222080068662763,
+    "next": {
+      "check": "review independent contact evidence",
+      "hypotheses": [
+        "contact",
+        "normal",
+        "empty"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 3
+    },
+    "result": "contact"
+  },
+  "a32798cb301b13": {
+    "checks": {
+      "db": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      }
+    },
+    "ms": 17.2415419947356,
+    "next": null,
+    "result": "healthy"
+  },
+  "a4c6daf80b278f": {
+    "checks": {},
+    "ms": 2.2063749929657206,
+    "next": {
+      "check": "review independent contact evidence",
+      "hypotheses": [
+        "contact",
+        "normal",
+        "empty"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 3
+    },
+    "result": "contact"
+  },
+  "a74d535997d379": {
+    "checks": {},
+    "ms": 0.7418749883072451,
+    "next": {
+      "check": "review independent contact evidence",
+      "hypotheses": [
+        "contact",
+        "normal",
+        "empty"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 3
+    },
+    "result": "contact"
+  },
+  "a9808c4665f65d": {
+    "checks": {
+      "db": {
+        "excess": 1.8829450901036566,
+        "index": 0,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0.2199598323801677,
+        "index": 0,
+        "pass": false
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0.1856700808308206,
+        "index": 59,
+        "pass": false
+      }
+    },
+    "ms": 191.628208005568,
+    "next": {
+      "check": "review existing channels",
+      "hypotheses": [
+        "gain",
+        "load",
+        "clipping",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 6
+    },
+    "result": "performance"
+  },
+  "af2603315b0ccd": {
+    "checks": {
+      "db": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      }
+    },
+    "ms": 124.3207910010824,
+    "next": null,
+    "result": "healthy"
+  },
+  "b264bd397c29f0": {
+    "checks": {},
+    "ms": 0.6195829919306561,
+    "next": {
+      "check": "inspect seating",
+      "hypotheses": [
+        "empty",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 1
+    },
+    "result": "occupancy"
+  },
+  "bdcffa9285f156": {
+    "checks": {
+      "db": {
+        "excess": 1.8806927512758356,
+        "index": 0,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0.21992212311515535,
+        "index": 0,
+        "pass": false
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0.16152543880869674,
+        "index": 59,
+        "pass": false
+      }
+    },
+    "ms": 8.348500006832182,
+    "next": {
+      "check": "review existing channels",
+      "hypotheses": [
+        "gain",
+        "load",
+        "clipping",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 6
+    },
+    "result": "performance"
+  },
+  "c4c427e673f408": {
+    "checks": {},
+    "ms": 19.093167007667944,
+    "next": {
+      "check": "inspect seating",
+      "hypotheses": [
+        "empty",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 1
+    },
+    "result": "occupancy"
+  },
+  "c6741b8d104cc2": {
+    "checks": {},
+    "ms": 0.7087499980116263,
+    "next": {
+      "check": "inspect seating",
+      "hypotheses": [
+        "empty",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 1
+    },
+    "result": "occupancy"
+  },
+  "d185ddfd0cb397": {
+    "checks": {
+      "db": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      }
+    },
+    "ms": 73.39620900165755,
+    "next": null,
+    "result": "healthy"
+  },
+  "dbdc6af557bbf4": {
+    "checks": {},
+    "ms": 44.37879100441933,
+    "next": {
+      "check": "inspect seating",
+      "hypotheses": [
+        "empty",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 1
+    },
+    "result": "occupancy"
+  },
+  "dc1e584cb9024b": {
+    "checks": {
+      "db": {
+        "excess": 18.921236841658992,
+        "index": 5,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 45.61086570557248,
+        "index": 1,
+        "pass": false
+      },
+      "step": {
+        "excess": 0.6288056004876346,
+        "index": 54,
+        "pass": false
+      }
+    },
+    "ms": 4.152416993747465,
+    "next": {
+      "check": "read part code",
+      "hypotheses": [
+        "value",
+        "load",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 2
+    },
+    "result": "capacitance"
+  },
+  "dc5b5392164567": {
+    "checks": {},
+    "ms": 0.8966659952420741,
+    "next": {
+      "check": "inspect seating",
+      "hypotheses": [
+        "empty",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 1
+    },
+    "result": "occupancy"
+  },
+  "e4fd9f8c6be319": {
+    "checks": {
+      "db": {
+        "excess": 18.844543305932746,
+        "index": 6,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 47.161307906249135,
+        "index": 2,
+        "pass": false
+      },
+      "step": {
+        "excess": 0.6233064922375372,
+        "index": 36,
+        "pass": false
+      }
+    },
+    "ms": 3.30137500714045,
+    "next": {
+      "check": "read part code",
+      "hypotheses": [
+        "value",
+        "load",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 2
+    },
+    "result": "capacitance"
+  },
+  "e66e672cefe014": {
+    "checks": {
+      "db": {
+        "excess": 1.8821856579331224,
+        "index": 0,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0.21994531970200937,
+        "index": 0,
+        "pass": false
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0.17476759450195145,
+        "index": 59,
+        "pass": false
+      }
+    },
+    "ms": 6.447499996284023,
+    "next": {
+      "check": "review existing channels",
+      "hypotheses": [
+        "gain",
+        "load",
+        "clipping",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 6
+    },
+    "result": "performance"
+  },
+  "e72d0c20eddc9b": {
+    "checks": {},
+    "ms": 0.8245420031016693,
+    "next": {
+      "check": "review independent contact evidence",
+      "hypotheses": [
+        "contact",
+        "normal",
+        "empty"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 3
+    },
+    "result": "contact"
+  },
+  "e76cb820bd09eb": {
+    "checks": {
+      "db": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "step": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      }
+    },
+    "ms": 3.642249997938052,
+    "next": null,
+    "result": "healthy"
+  },
+  "e892fd0212b6ff": {
+    "checks": {
+      "db": {
+        "excess": 18.862780124403656,
+        "index": 6,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 45.479071980522434,
+        "index": 1,
+        "pass": false
+      },
+      "step": {
+        "excess": 0.625542815371935,
+        "index": 54,
+        "pass": false
+      }
+    },
+    "ms": 4.174250003416091,
+    "next": {
+      "check": "read part code",
+      "hypotheses": [
+        "value",
+        "load",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 2
+    },
+    "result": "capacitance"
+  },
+  "e96b6d8f6420b7": {
+    "checks": {
+      "db": {
+        "excess": 19.011590948255485,
+        "index": 5,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 47.47760716973383,
+        "index": 2,
+        "pass": false
+      },
+      "step": {
+        "excess": 0.6286054572478545,
+        "index": 37,
+        "pass": false
+      }
+    },
+    "ms": 8.17662499321159,
+    "next": {
+      "check": "read part code",
+      "hypotheses": [
+        "value",
+        "load",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 2
+    },
+    "result": "capacitance"
+  },
+  "ea565d5b2c7105": {
+    "checks": {
+      "db": {
+        "excess": 18.82249003489745,
+        "index": 6,
+        "pass": false
+      },
+      "dc": {
+        "excess": 0,
+        "index": 0,
+        "pass": true
+      },
+      "phase": {
+        "excess": 48.57079773431738,
+        "index": 2,
+        "pass": false
+      },
+      "step": {
+        "excess": 0.6209497673920693,
+        "index": 24,
+        "pass": false
+      }
+    },
+    "ms": 2.943542000139132,
+    "next": {
+      "check": "read part code",
+      "hypotheses": [
+        "value",
+        "load",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 2
+    },
+    "result": "capacitance"
+  },
+  "ec615198b1cef5": {
+    "checks": {},
+    "ms": 0.8033749909373,
+    "next": {
+      "check": "review independent contact evidence",
+      "hypotheses": [
+        "contact",
+        "normal",
+        "empty"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 3
+    },
+    "result": "contact"
+  },
+  "ed8ca4a9a0b8d3": {
+    "checks": {},
+    "ms": 0.6373749929480255,
+    "next": {
+      "check": "inspect seating",
+      "hypotheses": [
+        "empty",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 1
+    },
+    "result": "occupancy"
+  },
+  "f2a8bf0e4f9fe3": {
+    "checks": {},
+    "ms": 0.6911249947734177,
+    "next": {
+      "check": "review independent contact evidence",
+      "hypotheses": [
+        "contact",
+        "normal",
+        "empty"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 3
+    },
+    "result": "contact"
+  },
+  "ffcd8b579f4434": {
+    "checks": {},
+    "ms": 0.5905839934712276,
+    "next": {
+      "check": "inspect seating",
+      "hypotheses": [
+        "empty",
+        "normal"
+      ],
+      "requires_stimulus": false,
+      "separated_pairs": 1
+    },
+    "result": "occupancy"
+  }
+}

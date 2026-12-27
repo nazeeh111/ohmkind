@@ -1,0 +1,3362 @@
+{
+ "03d5335e1a49a64d": {
+  "after": "healthy",
+  "before": "polarity",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "470ce14f9e1fabf7bc41cd64e36f5985f4ef2edb85704ed60bd14d4ff15fb500",
+   "e9d7ba400f50be42e8a7a4b7e4c257decc888f79e2a6cf68a1342e9e87df4810"
+  ],
+  "verified_replay": true
+ },
+ "0b0045b8f050fc21": {
+  "after": "healthy",
+  "before": "contact",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "8c0ab8824d1a59a18f75d3d1d621ac1886ed991086a27d9f15a823cb9ad9d737",
+   "0bf71a8ecab2343e6ea5020fe56fb847c9b007f8ed5246a6b54b652519a4200b"
+  ],
+  "verified_replay": true
+ },
+ "0bd6b22a87c06d99": {
+  "after": "healthy",
+  "before": "occupancy",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "c6319930557307d491dc54c6f4a2d833e8069312bb81aa629a506464b717ed28",
+   "ac2b78b371bffeba4ef25578babc3734054ba71828a046501cc6a6eed1a6a2f7"
+  ],
+  "verified_replay": true
+ },
+ "0d4e189322d37053": {
+  "after": "healthy",
+  "before": "occupancy",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "5e17db7a379175cd2c8afd974e1930a6034df9762ec5bfb6bdf6df6eca78936c",
+   "b4135e7cee3c1a27cda626af7500c74a2ddba98f5c1568065964edf98ca17789"
+  ],
+  "verified_replay": true
+ },
+ "10ef021e05f49ff0": {
+  "after": "healthy",
+  "before": "polarity",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "30ddc745bd6ebcc8d5e6b87cb6e053373cfcf9cd61d49a0d888152123a330124",
+   "7fb317d62f00fe291821459482bd4b8475abed62de79b3822ae6bb08d65d1a7a"
+  ],
+  "verified_replay": true
+ },
+ "120decbfb5578f63": {
+  "after": "healthy",
+  "before": "performance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "d67c097ee30a2ef7023acc530d041164c367fefb80b4f15590f6298f3e430b66",
+   "12d0693b55c5f877bb19c62985c8385656143cb4dcbaab375e1af9dd4c1729bd"
+  ],
+  "verified_replay": true
+ },
+ "144d24af9ee01f1e": {
+  "after": "healthy",
+  "before": "contact",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "9c878ca7ec9e67b968bdcf738380e2bac352a6a3138d3ce3f3d953f11acf9db2",
+   "92b6747b775374cbddbe206c17423258be9fd0cc4cd4490ccbf9ecf5953a8fa7"
+  ],
+  "verified_replay": true
+ },
+ "19e126a7c6448de7": {
+  "after": "healthy",
+  "before": "short",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "94ed6b45d099809a9d83bbe046362d9fcefd5e7f04f4d5714ff0f5135bfaed0e",
+   "b71f2a0ee84353470d44cbe39bc6c9f1f492e6b4ee02b54b4bff15edeb06ef1b"
+  ],
+  "verified_replay": true
+ },
+ "1a5d5d5d8620bff5": {
+  "after": "healthy",
+  "before": "polarity",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "b3c8656d087532f2e5adc2e99f8bc82cd4b162c071d2fb22572aac2c452ba9e8",
+   "d22f8c066e8b093a1410faeaa8837d39281cd502f0ba79eb732d85f90fb1a41f"
+  ],
+  "verified_replay": true
+ },
+ "1b434727a38ffafe": {
+  "after": "healthy",
+  "before": "capacitance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "07e2c8e146241b9a05534a8140cc0ed1fa74abb4b12b12520968df15548539b1",
+   "910833b85c75603fd2b838ce08a8a648b0bb00f42e4cc80393b5da8df95766e2"
+  ],
+  "verified_replay": true
+ },
+ "1faf09f1ef87806f": {
+  "after": "healthy",
+  "before": "performance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "d5f9d0f7af553264b1ec22ab6ad0c48d6b159b182211d2e69ab60adfc303f345",
+   "c12e9bde2c2b6ecd414bb09ae6e0d2765715c82269d5e9688a30829eec7b3fb2"
+  ],
+  "verified_replay": true
+ },
+ "2109a926aa970dfe": {
+  "after": "healthy",
+  "before": "performance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "2617866f707a6e835cc1e73e006422fb3be9e9afc79370c08df23c81dd6ab6d5",
+   "d6c35935a80cfdb8dff4ffc8c3a3ebe9a6bc44d8fd055eac6caaa493ba57ef55"
+  ],
+  "verified_replay": true
+ },
+ "24570a72fafb7666": {
+  "after": "healthy",
+  "before": "capacitance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "6fd77b7485ed9fefcd5fddce9173a3cebd1bd3e758022a663aee231e37f505ce",
+   "24877969b0a38d96fef053b21419b228e2530b28f80406f991acc9315a14faeb"
+  ],
+  "verified_replay": true
+ },
+ "2ca399bc5472382b": {
+  "after": "healthy",
+  "before": "performance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "c2d37592656741f0bdbd006f4ae81f3306be85ed6bc773f04dd962bbe1276ea1",
+   "5299dafc5789ca258d72f073c2604a36dd979da8e353ed799d2b71bb7f337d1b"
+  ],
+  "verified_replay": true
+ },
+ "2ccdc940a5f94bca": {
+  "after": "healthy",
+  "before": "short",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "6596f17497db96aba1cafb33ccf7925dd263708add25655c40f38dd52687e080",
+   "ebec1efd321ce51b686f028320fd03bb71e2a7af1a361002c4ce525d1c42ce7b"
+  ],
+  "verified_replay": true
+ },
+ "2d5490df594c83ef": {
+  "after": "healthy",
+  "before": "contact",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "afb00316449e088f656513e604f549e495cfaa1f8efd20d510cadefab9ce9b76",
+   "63b27ecdd42ec89494d8cf988573ad1c89313df857ea5d569e14fa3e437e1d93"
+  ],
+  "verified_replay": true
+ },
+ "2d61b4df46e96c24": {
+  "after": "healthy",
+  "before": "performance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "e97b599b7df622412973b6ec86d2c8e1c920c32d7c2b49f9c2ace8263f45a7c0",
+   "cf04cbe0f9754a18f05c369033f8f1d60fd42b70fee2d35ca49e9d99ac12d726"
+  ],
+  "verified_replay": true
+ },
+ "394ad6a91447ee32": {
+  "after": "healthy",
+  "before": "capacitance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "67571a01266ca0277f6497c382bfb57801e00c54b77f9f22b1a314778dee993f",
+   "3131761d5d92df96770f3bbd35ef271053047d4f207061a4490a654fa7f13bdd"
+  ],
+  "verified_replay": true
+ },
+ "3d94f7db105e8436": {
+  "after": "healthy",
+  "before": "capacitance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "90968cd26b628f126d4193de466c143f93845637943688f61cda21117b2003b7",
+   "53941d0198e1303f4847045617e56feeb6205ed1ba43581c1033a0c522b3e72a"
+  ],
+  "verified_replay": true
+ },
+ "3e6052fe30a27759": {
+  "after": "healthy",
+  "before": "occupancy",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "6e9ce27948ac21bd64d749cb6884d63888dc058901e2d8a5d877a6f75a0548aa",
+   "24f1e7763e7ee06773ddda6a8e50424e733710cee3a0ddbf8850ebdb184ccce8"
+  ],
+  "verified_replay": true
+ },
+ "3f9c92d8a62e0de5": {
+  "after": "healthy",
+  "before": "performance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "b346f14497d12105d6cbacb805e6040698f1d74ff880cc33a3a4af4f5fec0f24",
+   "7a3a5e4c4711c06953d752c7352b3414cb7866f21821943a209f17c896a1f4cd"
+  ],
+  "verified_replay": true
+ },
+ "3fdc8038223d2687": {
+  "after": "healthy",
+  "before": "wiring",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "07fd0c8936b7949ed5265b9e083d8d0ff8b3cfe9e671ed6211f5c06e508907ac",
+   "81ac935a50d70a9e6eb6a2ec2bb9efaec2816a6c0fdd9fb7f984a0276b2e5ae9"
+  ],
+  "verified_replay": true
+ },
+ "41c332111b6ce6b0": {
+  "after": "healthy",
+  "before": "polarity",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "74ccf235c9d36b15a053e73525145af6b3d6f7445a5c34e30fd59a73e29bfbb6",
+   "6381d1bac12b2c095dd1f049b6347f907557ef09c7e5457a8664d803a0579610"
+  ],
+  "verified_replay": true
+ },
+ "424014fc81bf69f0": {
+  "after": "healthy",
+  "before": "occupancy",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "e4ed355151a9afb6fb6a59419b7eb70f53805796f1d67e108122e4bb617ed9dd",
+   "4c9e2bb6195367e75c07f8a50e8258b1a6afa30045a19d0bfe34317cab6bc4e1"
+  ],
+  "verified_replay": true
+ },
+ "44f05ac7e0c825d9": {
+  "after": "healthy",
+  "before": "wiring",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "4cdb8ddc8ad8a24f394525c7f42704c8786caf5bdacebfba27596f94b2e12085",
+   "9e5a0f34e4792c7c9020c4cf08dcd66804613f33dd74649974c21dae80fd8142"
+  ],
+  "verified_replay": true
+ },
+ "479210abfe21aaad": {
+  "after": "healthy",
+  "before": "polarity",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "c3c27d76e9dae2501c6a783159e8045f6f384e6d08a001766f480d07d3bfe117",
+   "718183cc947974bcd6d200e172121b48562d1bcebdc91930b4bde214a19b3a88"
+  ],
+  "verified_replay": true
+ },
+ "4a4e48bb619707c7": {
+  "after": "healthy",
+  "before": "capacitance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "bf7408a92f33f319af7a9678f6a7db2154175f4baea18a9f9e8c61679167b3c3",
+   "29c71ebe2ba151f378ec4d37061829c9b3b2c3178a0b7d520c72669b54b2ee86"
+  ],
+  "verified_replay": true
+ },
+ "4f223107b27b3ffb": {
+  "after": "healthy",
+  "before": "wiring",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "0ecc0fe073fc54761eb9575840bda9682ada970e8cf1009bceae366e475859f1",
+   "6d06b79245abdc7d6408e64b39153c3e713f7d0d70558bcd0b70c1d2b4e30f9d"
+  ],
+  "verified_replay": true
+ },
+ "5520c91b0299e5c6": {
+  "after": "healthy",
+  "before": "contact",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "c4af7ce42b83fa2fc819fd61a9f5b78173d90d9fc5306fa9ef54ae4ecf285a42",
+   "83aba8d8c6050225a84b1b0dce95d69a6b163da9cdb57e8e53ce346beefa5e67"
+  ],
+  "verified_replay": true
+ },
+ "5ab3772acb34eab3": {
+  "after": "healthy",
+  "before": "occupancy",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "76ee5fe268b9af67d1b061c58048087969fe72ce4bb3e6c1e0e49339667ee8ca",
+   "5f96efd834a83fb3ec77b23d8768300e03d10c0a56bb946f2b37dd17217ce0dc"
+  ],
+  "verified_replay": true
+ },
+ "5cbea4f0a4763b23": {
+  "after": "healthy",
+  "before": "wiring",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "96c0bce578df9599cf728a2da7100a569a92de8f6618d6ca000a2c80b0e60557",
+   "5b8fda91ee71203e1cc5ab14805c4a3829958db5092f7874ddaf550eae20f0dd"
+  ],
+  "verified_replay": true
+ },
+ "6471dcf12d0ab5a5": {
+  "after": "healthy",
+  "before": "occupancy",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "62139b74d5d9f406962a4f1ff80ecb60cc1f6851e454761e6ba3b2081bd6b20e",
+   "c92c49465d57746b38cb6b8bb05ca5c8e3e27822e8f55daf6a8caf99836b3384"
+  ],
+  "verified_replay": true
+ },
+ "656bf1ee95418101": {
+  "after": "healthy",
+  "before": "polarity",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "f344f0e46b225a828ae3d3f9768e9313a20e3688126d25b1065dbf7f52e4f885",
+   "34e44ed30bd8a4e94963b325d5ad7f6a6bcf3adba673afc61838e75af127c846"
+  ],
+  "verified_replay": true
+ },
+ "669ebecba6c53452": {
+  "after": "healthy",
+  "before": "occupancy",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "8ec203f2a4a5d48183af656c52d62ee786dd5206d30c025c00bda0074d74b5aa",
+   "c636beaeea024c09383fdc6386a7041f3785b4de9035840fdf51e8e64be8a9e1"
+  ],
+  "verified_replay": true
+ },
+ "6b08994a39e3cc98": {
+  "after": "healthy",
+  "before": "wiring",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "38bcb76ba3d76a150b49503331c4ba3b51bcbc6c6acfb478fae7acc6758815b2",
+   "b80a29265888ef9958cef1544d4126f150ad5e0718b868c4e73d16ce69a089e0"
+  ],
+  "verified_replay": true
+ },
+ "6bf379e8cc0441df": {
+  "after": "healthy",
+  "before": "contact",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "98ccda2f5d74f0ff78c3a6988679544c22ec55b72a4283bf5857afa69aef90fb",
+   "e09c2aaa9c358cfd9c52183731b9e3578d455f8e0aa098bef1e827fe77d26dd6"
+  ],
+  "verified_replay": true
+ },
+ "6ec7b2412f6f9339": {
+  "after": "healthy",
+  "before": "polarity",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "09466db5a68fa1154bb952452e35ea0e10eb883f9a4b1c065c6a9fab2824ddde",
+   "ec08433c1cff777f2f3fb83e10a3fb6c79c8df7ff53d5582ef85b517d22cc58d"
+  ],
+  "verified_replay": true
+ },
+ "6f6e50e34e08f965": {
+  "after": "healthy",
+  "before": "occupancy",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "8c7457c92480d3499ffcd9de33e5c04b169536b1a6ce266d47924a4911c323ef",
+   "ea3d528128f23872cbcfe7e4aa658c863e79ae72d37cbfd5b03be58a7c9f3a35"
+  ],
+  "verified_replay": true
+ },
+ "71034b0677728283": {
+  "after": "healthy",
+  "before": "capacitance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "8166df977560dcde98e455797196fd25198f80f2c7e6dd1b2aee6088bd6c73c4",
+   "28b2b64769c08185a0962ded7d267d681d11241dd468f2c1a8e5a071549e92e6"
+  ],
+  "verified_replay": true
+ },
+ "718d1f209bada024": {
+  "after": "healthy",
+  "before": "wiring",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "52a1759ad0c70327a3feffdd050d14fb247b33c385fc7a10c2ff5988faa2a8f7",
+   "e337773897b923371fd66cb960760733cf7f3e6b22722e89a37b6885c3caae20"
+  ],
+  "verified_replay": true
+ },
+ "74408c415961143a": {
+  "after": "healthy",
+  "before": "occupancy",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "2170ee5ecf500e3e7e1491ca4d053be8d57d92658ee7f0ac292b0093913ef68e",
+   "c99630d00d734ea29f0a6923e6542fd3601c8ccbebabef5ab9571e4822107e72"
+  ],
+  "verified_replay": true
+ },
+ "75912ae96658fe78": {
+  "after": "healthy",
+  "before": "polarity",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "39fcfaf7ad595fe100de3fd84f4867dfb61d9f715c0442e99b0929f4f6b1f735",
+   "63e045ba157fca3d14512876e05e41d087515e304bcb9171d3b4a0d899680d40"
+  ],
+  "verified_replay": true
+ },
+ "75a1cec065d93b09": {
+  "after": "healthy",
+  "before": "contact",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "e8bff64087c826e09de3d4f53e37000edccd4bfb41d69ae0c5b102ff8757a390",
+   "21160041d1933e825d23012f2a8db9424c8ef7c2f7521ebeee5ca0658c2e513e"
+  ],
+  "verified_replay": true
+ },
+ "792beb6933ea9142": {
+  "after": "healthy",
+  "before": "capacitance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "fc3bc11b9899d5c9212f7e15ab4211cac38cc8f1024e26eef72af56eafbe810f",
+   "0e59c86f9a7ba5e39e52687b0710da792d0039209f147273e8054fda1c06c8b5"
+  ],
+  "verified_replay": true
+ },
+ "7a411a28b6ffde21": {
+  "after": "healthy",
+  "before": "short",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "21bf051de797dfeece3b7d66d479d0d03ac39b14bfb6b05988127cb6b0b41138",
+   "674e13a7757a14f0a8ce1ef5c784f4bc7b8c9f82df25ae552905e49e02e9d3ba"
+  ],
+  "verified_replay": true
+ },
+ "7bcc69095f1c1cd0": {
+  "after": "healthy",
+  "before": "occupancy",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "1117e46480de813b14491a5a0c0aa27e926ad2922e027037620f4b38150393eb",
+   "19d47fc23eff2cfeec6c3d48d56b42c58a5c8f0c1793bf9cd71d042b5b2e7d41"
+  ],
+  "verified_replay": true
+ },
+ "821aa8a973c4ba1d": {
+  "after": "healthy",
+  "before": "wiring",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "6d71b4a6a3f682502b65d6d3faced1f2a277d2d610621dbcd19438e3c786a32f",
+   "d4a527bdc3adfb9f69e779a02ac2ef97407fa2ee4edb529b3fab3adc728dcf23"
+  ],
+  "verified_replay": true
+ },
+ "82dae5a44255385f": {
+  "after": "healthy",
+  "before": "wiring",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "0453773e137edb9c53a71680ea62c834aad20a70ab31cfc9418a985b199abaf7",
+   "4dffc944726421013022dddc560e0bb539afd12672392d3dab3d4853fd22f12a"
+  ],
+  "verified_replay": true
+ },
+ "85b82ba72b634549": {
+  "after": "healthy",
+  "before": "wiring",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "fa8ce8a8ad2a280dce445a75b7bc7f161d99bc3fbff531983026ff8b795cdec8",
+   "6306550b0fea463ad241a1ea085df1debb65e4d2d13307e596908febc812cfe1"
+  ],
+  "verified_replay": true
+ },
+ "888f0387c5674a05": {
+  "after": "healthy",
+  "before": "short",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "ad2d6b5575fc095c979d10dcbb78d6c74faff43a72e1f719e0a99377d91e820a",
+   "7ef44abde929e595e70ab1cbb7b25fa1c8d2b79f0438887f70ed4a7bfc1bf157"
+  ],
+  "verified_replay": true
+ },
+ "89a1123fdb5bfeb0": {
+  "after": "healthy",
+  "before": "contact",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "95e0af7e0c0db01070dce496af7401c87cbd6a46d25636c2ba29933cf23747d2",
+   "b75ec5745fb55bf29e2ed479a59cbc53a584dd0e33670808deb29f5a3ff64e32"
+  ],
+  "verified_replay": true
+ },
+ "8a0f89e05a3dcbce": {
+  "after": "healthy",
+  "before": "performance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "1a407d394f8ed71a567f7f4230e9eafcb417d62535a0101e828db771899de41b",
+   "1a5d819c561dfe7e32a4bfc437e784c10668815579a2fb3298092987f111624c"
+  ],
+  "verified_replay": true
+ },
+ "8df00446ed207d67": {
+  "after": "healthy",
+  "before": "short",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "3c55e7a5a2f8f6b6e90f8d5b4a1b44b1213f524d9674d2abfda6e7ff1ebdd276",
+   "6c807de3e00ad8c348d2594308ed17196765c8631e3565d4e147448a35f7cd49"
+  ],
+  "verified_replay": true
+ },
+ "913196888a0c8b64": {
+  "after": "healthy",
+  "before": "occupancy",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "5bde5d1557dd8f3d0dbee600fe5c17f2abd0ff6bfcd93ae16d8a21fb072fb6bb",
+   "960dec5eb67c232dd8b26ee2e2e1c7af3cc1a462183b3e03519dabe056d8bb10"
+  ],
+  "verified_replay": true
+ },
+ "9182b95497cd4268": {
+  "after": "healthy",
+  "before": "short",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "a177011455269b94d996877348d449888eb19902cc1acabb949d2df0b483d04e",
+   "dbcfb31e2afccf0037c3f931f03268c56fe884b16871e2124050b07678f9db86"
+  ],
+  "verified_replay": true
+ },
+ "9689513277809926": {
+  "after": "healthy",
+  "before": "short",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "2a3be93d3d9cf2d20ccaf04fd56286b5f565e65f886b7af1b71ab5002f2f2941",
+   "3b63798d47a02201170eaf71e835780eeca74b3f3cf1aff4051286e2e0efa20e"
+  ],
+  "verified_replay": true
+ },
+ "96f273fbd27f8f21": {
+  "after": "healthy",
+  "before": "short",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "c540f2b9b9c811d6ae6ce94dbe541c72b2c6bae9bd92157807286bb7c5e387fb",
+   "2b3f466522ae410d17d4e1795e6a6a52133c8f60d9a2dff1f9644f20de7a0935"
+  ],
+  "verified_replay": true
+ },
+ "a06a91dfe298d026": {
+  "after": "healthy",
+  "before": "contact",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "df0dded67d85e3090dab2b4a4a972b026e01c8398bb4e8de0e2e63cc0e070078",
+   "15054a403563b4976f0cebf880cb8f766c2c38498e794bdeb07c4d6396dfdd5b"
+  ],
+  "verified_replay": true
+ },
+ "a926277bcaedad77": {
+  "after": "healthy",
+  "before": "contact",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "3cda9037bbe014a1932249e5f32d021ff795413b648232e58554cdee602f87e9",
+   "dfcde43e8ad2d644aa8eb0825ee6ea33e0bb82ad4ff6e7416320dd4923d66dcd"
+  ],
+  "verified_replay": true
+ },
+ "a9c060707b4a66b9": {
+  "after": "healthy",
+  "before": "short",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "f0aa284325e89c7bfc49c0bb632435866d7ceac3972dee757973c95b1cc4f994",
+   "dd61f821d0024bd65ab1571e999ec04240b4f70844801116c7e58bc818fff5ea"
+  ],
+  "verified_replay": true
+ },
+ "aead2a1c240620f5": {
+  "after": "healthy",
+  "before": "capacitance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "f59950a1752d2dfaa23f8cebcdbf132cf31035e8e07a68998269e5db47992a7f",
+   "badfbe1944bcdc5950f644a8ca22b07af8330c87b34d95c4d3518f8c0be77709"
+  ],
+  "verified_replay": true
+ },
+ "b63ff1edcc74114b": {
+  "after": "healthy",
+  "before": "polarity",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "59abfef2f3951ed8bca062fba9ad2fe221d3cc9b87d8c123157a5b539e3881f5",
+   "5970ee7c25c3d7957f8690aab8e531fd3c2ec88c719150d8b628d77f9486b01c"
+  ],
+  "verified_replay": true
+ },
+ "b7a4ae5dc9a89bab": {
+  "after": "healthy",
+  "before": "performance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "82cfe3badf269c4e181a74b7bcfcbd9b3d2efc0ef508e1e2100f574f69723f1a",
+   "c0fd7ad353d7456487d6efd5a518fd0fd4325828784c77636b2de92de78edbb1"
+  ],
+  "verified_replay": true
+ },
+ "b8ad86ac8edcc143": {
+  "after": "healthy",
+  "before": "contact",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "05e4059756b5a3842e05cbd55c264b8bcef8d093942b5244a61e19270b628767",
+   "6af65d9292ddce78f82dabdde654f797ebaa0aeb69d587654490d0620d3e0221"
+  ],
+  "verified_replay": true
+ },
+ "c39de3feb1d1ab6d": {
+  "after": "healthy",
+  "before": "capacitance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "6e9a780dfd30521d3a030ce46ada219402700cbab382f2c78114fff89e405982",
+   "44af00ed59fac5164e0fea553ccba17f16c530e53d3b79ed958122c4b7c936c1"
+  ],
+  "verified_replay": true
+ },
+ "c8a65606b58fed1b": {
+  "after": "healthy",
+  "before": "performance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "b74df6269280752ec382744f6062ebe3952d56439c6d2aa5eebf436d9600a007",
+   "9d0611341ca20f77c372648305e210269f9cd671c9395e51b08b3e1787378640"
+  ],
+  "verified_replay": true
+ },
+ "ca52dff0bf887a86": {
+  "after": "healthy",
+  "before": "polarity",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "9921c5e9f9038f606cb1fe26b71fac5faa75f3e93f0d82faae8bc3db77ff9410",
+   "0ec81de411e1f44b8d8dbf7c14f9a36590e13ce0a1e05cf01b508abcb0193810"
+  ],
+  "verified_replay": true
+ },
+ "cea9d4dea8760279": {
+  "after": "healthy",
+  "before": "polarity",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "f4684d1873ad2e9f77e025c591cfbbb7160b67078f5022450b70706f0fbcd835",
+   "59e243f2816e952989d00b9a6baed65654bd2085e558ce6f8de9460eed7c867d"
+  ],
+  "verified_replay": true
+ },
+ "d4d607f078ff74b2": {
+  "after": "healthy",
+  "before": "polarity",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "a64e4d28a0218d1ffdb0249af97ccd29973c9f94449ebccf9dc86b32663450e8",
+   "6df926b3ffa3bbfeb0250d48c3ee20bd2f3660ce0b3882d6262c4545de8ef503"
+  ],
+  "verified_replay": true
+ },
+ "d7a2ada89834f69c": {
+  "after": "healthy",
+  "before": "capacitance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "fa5cc3c9684542977f5a588c6e767d2e2a4b49e42e92b2f5db889aa12e0bdab6",
+   "fe1f878ac65c2169594d8e041108b025f87ab63ec5e701d781718d8a463a49b2"
+  ],
+  "verified_replay": true
+ },
+ "d944dc5260f0a9d7": {
+  "after": "healthy",
+  "before": "occupancy",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "ed3d4804fd617f8695db15e7349aab3907d9529c58da62843d9da15ae438d619",
+   "44e77946296140770d92a5feea4236761813d000aedbda948dc99f3234cf216f"
+  ],
+  "verified_replay": true
+ },
+ "d94cd8e383799d36": {
+  "after": "healthy",
+  "before": "capacitance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "c2b5a1ec20ab3b37a229aa3c65bf451d007895765be4b19f1e3f56dab90c5e71",
+   "cf8b28983a1f9ccc374ad96a17c12f10e3d190b4072019adb2be3320436ab068"
+  ],
+  "verified_replay": true
+ },
+ "d95f2015ea64da38": {
+  "after": "healthy",
+  "before": "performance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "ff935bc4ae22c341a31dd4a3bf44f46324687b3ef2dbbb7e224cce10d9563b01",
+   "a259794e2663ec55c38b16abdf1f728e36dd04bac86809b77c8ffb5ef06f1b60"
+  ],
+  "verified_replay": true
+ },
+ "dbc669b9867ef892": {
+  "after": "healthy",
+  "before": "short",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "5a277cfead46533adea67e8ebb1ea98b4eb9c67470aacd2bac398f25bccc075f",
+   "d540d14ca1121f62afef179cf6843b443c5ab3e6002e34b4ad53647417a96324"
+  ],
+  "verified_replay": true
+ },
+ "dd891ed9e5827a8c": {
+  "after": "healthy",
+  "before": "contact",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "76a41dc3ba9e2e2c478685f99ac17636c88598ae0eec1d4a499ad2676e16f616",
+   "7ef7c131896aa0675b53f91b29dc1feedd5f4d748e28fe47634fc8f031bf4c0a"
+  ],
+  "verified_replay": true
+ },
+ "de25191a05d78d14": {
+  "after": "healthy",
+  "before": "performance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "6034062b015c7ac81b6d05b5ef4b90728c226e05d8d46f85138916a7b3be4a90",
+   "5afdc4dff90eda8668d279d31f0489798515113e7489b6477f36d899e12abe2e"
+  ],
+  "verified_replay": true
+ },
+ "dedfb5d7a33dda67": {
+  "after": "healthy",
+  "before": "performance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "e2af69dcb9ef7bd8070cbe1141b6fcb944cd410a2797c9968298606f8ae20790",
+   "71205cc0cfae3a522230720868ebab7b352f855df6b53b1282325cbf070f4cc8"
+  ],
+  "verified_replay": true
+ },
+ "e34bdbeb3163d087": {
+  "after": "healthy",
+  "before": "short",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "f51764592a96ae51608305edbb7531f2d665b295bf6d8cd2f8c19d915a45a04e",
+   "fa3cdde3fff358c3fca0c1077262b11085d9147d6517d945aff1cee18576f407"
+  ],
+  "verified_replay": true
+ },
+ "e3e256bdbe3fc587": {
+  "after": "healthy",
+  "before": "capacitance",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "9f496d113481b7b6bb2087dcaf45512361d30ffcac5e7c97fcf930467e701b08",
+   "3b897253472dda23db0b1cb0ead257d9d550369a8e2a796446b1f9449f7417dc"
+  ],
+  "verified_replay": true
+ },
+ "e5cbe921ef93b233": {
+  "after": "healthy",
+  "before": "wiring",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "993c85e8bb661d97864386053af794c28479838386406bb9488373940f7ed92b",
+   "de4ed1394fb2e06be5d302f51c320ad4dd4dd86211373af397ab5588c7ab4671"
+  ],
+  "verified_replay": true
+ },
+ "e6b969a4f361fec7": {
+  "after": "healthy",
+  "before": "short",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "72278fb0a0cff949e25d537fef5f2d6794ca9966fd0609e28d64eacecb6f7138",
+   "66c87c68b693d42f0b0481c9b08cd7db990bc53424081876cd84a8c0bcbb24b6"
+  ],
+  "verified_replay": true
+ },
+ "f77d941a75a1e6e1": {
+  "after": "healthy",
+  "before": "wiring",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "654cfadd0bc836f3fc35b4d80be1b17c474eec527fc6577249bbc4610bab2695",
+   "4b90bc99d861afa6113bac0fefb8ed4cfe8ff4a38a09424a89994c6a730735fa"
+  ],
+  "verified_replay": true
+ },
+ "f8d0449be59dbdcb": {
+  "after": "healthy",
+  "before": "contact",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "21668bf17df6a1a8e74541a62743e6ecae184f06751903c3968b2fcedb2dee2a",
+   "648ea2b97c9a786dee7ec7bf664a1b7ed80a0b1faba877eb2434c51a41dc924b"
+  ],
+  "verified_replay": true
+ },
+ "faa7c0f31f6ab944": {
+  "after": "healthy",
+  "before": "wiring",
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "intervention": "oracle fixture restore",
+  "repeat": [
+   "structure",
+   "identity",
+   "dc",
+   "step",
+   "db",
+   "phase"
+  ],
+  "revisions": [
+   "11b6fc97b35ddf00775135a73c64dee201fd6fa73ce4a4f78138645a7eedda6a",
+   "58725f271448eec88ba7e521420e6954803e96eb245eeaa2ed231e7916c65131"
+  ],
+  "verified_replay": true
+ }
+}

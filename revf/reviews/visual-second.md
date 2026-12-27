@@ -1,0 +1,9 @@
+I reviewed the six desktop renders, two mobile sheets and two 10 ms frame strips. This is a visual review only. I didn’t test interactions, playback or hardware.
+
+1. **High — Make the timing lesson visible.** In `finish`, the yellow bar lacks a legend. “Request 670 ms” leaves beginners to infer why a flag rises. In `set4`, the failed test reports a 20 ms response, yet the input and request edges look simultaneous. Label the output, shade the 150 ms wait, and mark the actual edges. A reader should be able to point to the trigger, delay and response on both charts.
+
+2. **High — Show exactly what’s connected.** In `angle`, resistor leads appear suspended above their pads, and the selected C1 is hard to distinguish from C2. In `practice-probes`, two loose wire ends sit above a completed build. Draw continuous lead-to-pad connections, outline the selected component and label the simulated wire endpoints. A novice should be able to trace the selected path without guessing.
+
+3. **Medium — Make motion easier to read.** The flag advances monotonically, with repeated poses at 720–730 and 750–770 ms. The rotor holds one pose from 810–840 ms, and its A marker floats beside the thermometer. Interpolate travel and rotation, anchor A, then review consecutive frames through startup and steady running. Preserve the stable camera and housing.
+
+4. **Medium — Focus the first visit.** `hello` presents three similarly prominent actions and a flat graph. Lead with “Let soil dry,” explain what to watch, then offer “Open this design.” Describe the takeaway as controller code and a draft input board. In `new`, make “Review idea” wider than “Open a file.” On mobile repair results, replace the red D7 warning pin with a confirmed marker and distinguish project revision from practice-board revision.

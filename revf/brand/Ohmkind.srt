@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:04,000
+Can a plant ask for water? Let the soil dry. The flag rises after a 150 ms wait.
+
+2
+00:00:04,000 --> 00:00:08,000
+Dim the light and the flag falls. Restore daylight and the timer starts again.
+
+3
+00:00:08,000 --> 00:00:14,000
+A 100 ms pulse fools the fast controller. A 150 ms wait keeps the flag down.
+
+4
+00:00:14,000 --> 00:00:19,000
+Lift the parts. Follow the copper. Take a draft KiCad card and controller code.
+
+5
+00:00:19,000 --> 00:00:25,000
+Both circuits read one volt at rest. At one millisecond, the repair is visible.
+
+6
+00:00:25,000 --> 00:00:29,000
+Ohmkind. Give your idea a circuit. Try the offline studio.

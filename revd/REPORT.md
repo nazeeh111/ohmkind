@@ -1,0 +1,113 @@
+# BenchGuide D · Verification record
+
+[Open the studio](../BenchGuide-D.html) · [Walk through one result](examples/feedback-report.html) · [Reopen its project](examples/feedback-project.json) · [Targets set before evaluation](PLAN.md)
+
+**What passed.** Local simulation, file import, guide protocol, evidence processing, repair replay, the simulated WaveForms path and independent manufacturing-file readback were exercised. Three early problems were a bad receiver net assignment, an overconfident calibration path and a station follower that could close on a delayed reader. Corrections and limitations appear below.
+
+**What remains open.** No physical circuit, production interlock, camera, USB device, AD2, WaveForms library, thermal plant or participant was used. Prototype safety, accuracy, fit, actual cost, hardware latency and time savings are unverified. No mains. Keep the circuit unpowered and disconnected with cutoff J2 absent. The cutoff and nominal circuit protection require independent engineering review. The physical bench is on hold.
+
+## A reproducible repair
+
+In the [example project](examples/feedback-project.json), the first simulated filter has a capacitor ten times the specified value. Its DC reading passes. At 2.45 ms, the wrong part gives 216.9 mV, compared with 914.1 mV after a correct repair. A deliberately wrong replacement fails again. The last revision rechecks the original failure, structure, identity and all four functional measures. The [printable report](examples/feedback-report.html) contains the two time traces, repeat table, controller settings, comparisons, notes and netlist. These are sequential observations.
+
+The [recipe](examples/filter.recipe.json) also exercises alternative placement and changing a resistor after an inspection. The program expires the results on change. Run `node revd/cli.cjs run revd/examples/filter.recipe.json` from the project root to reproduce the acceptance checks.
+
+## Label-separated diagnosis
+
+The [generator](checks/challenge.py) created six shuffled variants of each class for each of three circuit families, using different strip assignments, row choices, loads, nominal part variation and noise. The passive filter, ideal controlled-source stage and two-stage filter have 48 cases each. All use ordinary lead records. Contact values come from independent synthetic off/on pairs. The primary set supplies part associations and reported values. It does not test whether a camera can recognize unknown bodies.
+
+The source generator computes analog samples with separate Python state-transition and frequency equations. The browser code solves its own loaded network. Only the healthy, performance and wrong-capacitor cases supply functional samples. Early structural faults stop before a powered check. Perturbations include a 0.72 amplitude scale, a tenfold capacitor, a 4–27 Ω contact at an occupied site, an absent lead, wrong conductor, reversed polarity and a supply bridge. A correct first decision must name the fault class. Any wrong or withheld fault counts as a miss. An incorrect determinate fault on a healthy case counts as a false alarm. Coverage counts determinate cases.
+
+[Classification](checks/evaluate.cjs) reads the blinded records without opening the label and repair files. It freezes [first calls](data/calls.json), [RLC decisions](data/estimates.json) and [bundle and input hashes](data/build.json) before grading. The code and generator were developed together and the same benchmark is rerun after revisions. This is a synthetic regression suite. A fresh, independently prepared physical holdout is still needed.
+
+| Family | Correct | Coverage | Misses | False alarms | Missed shorts | Host p95 |
+|---|---:|---:|---:|---:|---:|---:|
+| Passive | 48/48 | 100% | 0/42 | 0/6 | 0/6 | 300.8053 ms |
+| Ideal active | 48/48 | 100% | 0/42 | 0/6 | 0/6 | 161.7617 ms |
+| Two-stage | 48/48 | 100% | 0/42 | 0/6 | 0/6 | 693.7549 ms |
+| Combined | 144/144 | 100% | 0/126 | 0/18 | 0/18 | 508.7129 ms |
+
+The planned thresholds were at least 90% primary accuracy per family, 95% coverage, at most 5% false alarms, no missed direct shorts and p95 below 2 s. The reported p50 is 5.7188 ms and maximum is 1181.6316 ms on this run. This is host analysis time, excluding human actions, browser paint, image acquisition, serial transfer and analog collection. Host scheduling jitter is visible across reruns. The [initial run](data/diagnosis-initial.json) and [release summary](data/summary.json) are separate.
+
+- All 18 wrong capacitors passed DC and failed both step and magnitude checks. All 18 occupied but poor contacts were distinguished from 18 missing leads. Each of the eight labels has 18 correct calls. [Full confusion counts](data/summary.json).
+- All 126 faulty cases received exactly one scripted restoration using the hidden answer. A newer record then passed the full repeat in 126 cases. These are oracle interventions. The experiment measures the verifier, without demonstrating autonomous replacement, success on an unknown physical repair or any human effort reduction. [Trace per case](data/repair-log.json).
+- [Original records](data/challenge.json.gz) · [truth file](data/ground-truth.json) · [independent repair records](data/repairs.json.gz). These contain synthetic values. The label-free phase adds consistent capture bindings for simulated response samples. A local binding is a consistency check.
+- [Forty-one additional cases](data/adversarial.json) exercise contradictory acquisitions, moved samples, wrong origin, missing branches, excessive loading and ambiguous bridges. These refusal tests are reported outside the primary denominator. Thirty shuffled unlabelled body assignments were reconstructed. Interchangeable parallel bodies were withheld. [Assignment test](checks/match.cjs) · [unlabelled input](examples/anonymous.json) · [reconstructed netlist](examples/reconstructed.cir).
+- [Next test selection](../strategy.py) enumerates which hypotheses an observation can separate. It restricts live suggestions to checks requiring no stimulus. A tie can remain unresolved. Ratings and prior likelihoods were not learned from a physical population.
+
+## High-impedance receiver
+
+The important change is physical placement in the design. Each strip feeds a local buffer **before** the selector. The selected cable, switch common and AD2 load are downstream. Every connected input still loads its strip. The model compares the voltage received at the instrument with an unloaded Thevenin source. It separately predicts what a loaded circuit should do. Comparing a trace with its own loaded model cannot establish acceptable probe loading.
+
+[Rev C reference](data/scan-summary.json) at 100 kΩ and 10 kHz, using the prior 95 pF path and effective 110.1 kΩ series resistance, gives −1.5658 dB and −33.2836°. D's nominal prediction is −0.02746 dB and −4.04995°. For the sampled envelope point, the largest phase magnitude at 100 kΩ is 4.65870°. The remaining margin to the 5° target is only 0.34°. The change solves the defined model case. A real switch, guard, lead and assembled board can exceed the assumptions.
+
+| Single source | Admitted / tried | Largest raw gain error | Largest raw phase error | DC bound | Aligned step bound |
+|---|---:|---:|---:|---:|---:|
+| 1 kΩ | 168/168 | 0.0271 dB | 0.852° | 10.07 mV | 1.32% |
+| 10 kΩ | 168/168 | 0.0275 dB | 1.199° | 10.19 mV | 1.33% |
+| 100 kΩ | 168/168 | 0.0495 dB | 4.659° | 11.41 mV | 1.47% |
+| 1 MΩ stress | 0/168 | 1.667 dB | 34.638° | 23.54 mV | Outside profile |
+
+[Model and correction](hi_z.py) · [raw complex profiles and measurements](data/scan-trials.json) · [parameter table](data/scan-summary.json) · [50 ns integration, selected step samples](data/step-response.json). Bounds at the specified envelope point apply to sampled tones and aligned samples at 50 µs and later. The step figure adds the DC allowance to the maximum 1 V step residual at those times. It does not bound the first few microseconds, arbitrary time misalignment or overload recovery.
+
+The target was ≤0.5 dB, ≤5°, ≤20 mV and ≤5% under these conditions. The test covers twelve routes, both lanes and 10, 30, 100, 300, 1,000, 3,000 and 10,000 Hz. The envelope example includes 2.2 pF before the guard and 8.5 pF after it, 500 MΩ input resistance, 7 MHz small-signal bandwidth, 240 Ω switch, 35 pF cable, 28 pF AD2 input, assumed static leakage, channel skew and gain error. The parameters are assumptions. [480 additional independent draws](data/sensitivity.json) reached 0.04197 dB, 4.225° and 9.741 mV. Neither sampled set is a bound over all combinations, temperatures or physical routing.
+
+The [first calibration](data/scan-initial.json) dropped 13 of 168 profiles per source because low-frequency phase differences poorly resolved capacitance. D retains direct and 220 kΩ standards, a separate 68 kΩ check and independent direct and 1 MΩ characterization at 10 Hz and 10 kHz. An unloaded transfer correction requires a known, independently established source impedance. The [pre-review fit](data/scan-pre-review.json) also admitted a 1 MΩ source too broadly. The corrected gate rejects all 168 such cases and common-mode rotations or scalings of the standards. The small corrected residuals in the summary are from matched synthetic data.
+
+At 100 kΩ, 26 pF produces 10.25° phase loss. Two tied strips produce 8.47° and three produce 12.21°. Reject over-capacitance, unknown or coupled sources and tied strips for the single-tap profile. The SDK example additionally requires a 1 V grounded passive reference with bounded driving impedance and complete independent evidence. Active and AC-only models remain teaching cases.
+
+The [dense sensitivity check](data/margins.json) evaluated 30,401 resistance and frequency pairs on the edge model, including 341 comparisons with the independent nodal equations. It found a narrow tolerance for stray capacitance. At the 100 kΩ, 10 kHz corner, adding 1 pF at the tap increases phase error to 5.017°. The calculated extra tap allowance is 0.953 pF. The [worked experiment](EXPERIMENTS.md) separates the raw error limit and the allowed calibration profile. The [UI tests](checks/budget.cjs) cover 72 interactive combinations.
+
+## WaveForms acquisition and switch timing
+
+![Measurement replay with sequential two-channel captures](data/sdk.png)
+
+[Python input bridge](receiver.py) exercises the existing WaveForms input API with a test double. [SDK test](checks/receiver.py) uses an independently calculated passive response, quantized samples, lane gain, offsets, coherent tones and a synthetic external witness. The switch transport passes through the [transaction model](firmware/matrix.py). The real-device routing path is inhibited. The CLI consumes records only.
+
+- [Independent inspection](data/sdk-inspection.json) + [raw SDK blocks](data/sdk-raw.json) → [converted D survey](examples/ad2.json). The adapter checks origin, route, timing, clipping, load, clock, standard, serial number, chronology and amplitude. DC, step, two separate one-period blocks at 10 Hz and six higher tones take **3.74765 virtual seconds**. The ten blocks are sequential. Two lanes share each block. The 10 Hz ratios must agree before averaging.
+- [SDK audit](data/sdk-check.json) rejected 33 record corruptions. Longest route duration including the guard was 111.25 ms. Each simulated address precedes enable by 3.10 ms and the transport waits at least 5 ms before the first sampling confirmation. The request spacing is 409 ms, allowing more than 405 ms from one enable to the next opening check. Adding this guard corrected the initial 4.13008 s survey estimate.
+- [Twelve-strip scan](data/survey.json) with [raw paired blocks](data/scan-blocks.json) takes **4.17313 virtual seconds** against a 5 s target. Eleven sequential pairs use a fixed reference strip. Max DC error is 0.728 mV on this fixture. A signal drifting 1 mV/s could change by 4.09 mV between the first and last pair. The measurements cannot be used as a simultaneous twelve-channel snapshot.
+- A 40 ns skew contributes 0.144° at 10 kHz. At 100 kS/s a nearest-sample step edge has ±5 µs quantization. A 1 pC injection onto 85 pF alone makes an 11.76 mV jump. With prior-channel voltage the modeled largest starting discontinuity was 366.76 mV and the time constant was 0.1813 µs. The single-exponential residual after 5 ms underflows floating-point precision. Physical transients, charge, dielectric absorption, settling and USB jitter have yet to be measured.
+- [Seven route faults](data/route-faults.json) include an absent permit, host timeout, stalled controller, partial samples, lost open feedback, lost selected feedback and early selection. The controller timer and independent window are modeled separately. A missing proof prevents acquisition. Confirmed opening cannot be assumed when feedback is lost.
+
+## RLC, assembly and camera
+
+[Calibration check](data/standards-check.json) · [raw sweeps](data/sweeps.json.gz) · [sweep key](data/sweep-key.json) · [in-place implementation](../revc/app/impedance.js). The passive tester uses its own short, open, load and independent validation readings. It computes complex port impedance, subtracts the known passive background admittance and repeats the estimate at tolerance corners. A single unknown in a sufficiently informative circuit can be estimated. Identifiability depends on the full observed network.
+
+| Input | Correct outcome | Maximum relative error |
+|---|---:|---:|
+| Resistance | 28/28 | 0.02448% |
+| Capacitance | 28/28 | 0.02909% |
+| Inductance | 28/28 | 0.00447% |
+| Masked or unknown surrounding branch | 28/28 withheld | No individual value |
+
+The predeclared identifiable-class targets were ≥95% correct type and ≤5% value error. These synthetic standards and near-ideal fixture examples cannot establish real sensitivity, resolution or a guaranteed useful range.
+
+[Optical test](checks/optics.cjs) · [360 synthetic changes](data/vision.json). The image model evaluates small registered patches over 60 sites in three projected geometries, covering insertion and removal. Three consecutive usable frames at or above 0.72 or at or below 0.28 can resolve a site. Uncertain occupied space is reserved and held. Three 20 Hz frames span 100 ms, with up to 150 ms from a change to the third frame in the ideal schedule. The <250 ms target remains a camera and host experiment. Glare, occlusion, stale frames and a frozen stream were tested with constructed inputs. Markings, body association and orientation still need independent evidence. No general-purpose physical component recognition is claimed.
+
+The [split pickup examples](data/split-clip.json) exercise approximately 0.23 Ω and 12.4 Ω. Only independently bound and cold-qualified observations can identify a poor contact at a particular endpoint. A single two-terminal impedance through the whole component cannot do that. No automatic full-board Kelvin scanner is included. The low-cost camera can supply position cues, and the proposed split pickup requires access to exposed metal.
+
+The layout tests passed all eleven practice projects on the mini surface and all 360 one-lead starts on the example filter. [Placement records](data/layouts.json) · [socket and lamp registration](data/mechanics.json). The layout optimizer checks partition equivalence, spacing and routing heuristics. Mechanical collisions, crosstalk and EMI require physical work.
+
+## Studio, display and developer checks
+
+- [Seven included file fixtures and one external LTspice input](data/external-import.txt) passed. [The flow](checks/workflow.cjs) covers planning, placement, ordinary parts, edits, refused repairs, proper rechecks, file export and session resumption. Unresolved models stop import. The external AC source is practice-only.
+- [First lab](checks/onboarding.cjs) exercised 85 action layouts. [Convergence](data/convergence.json) records a band-pass case where a coarse transition differed by about 0.138 V. The refined transition differs by about 0.000177 V from a 16,384-substep numerical reference. That is convergence evidence within the model. The independently generated challenge provides another check for the three evaluation families.
+- [Signal explorer](checks/probes.cjs) checked 5,973 sample positions. [Design goals](data/design-checks.json) include ambiguous crossings. [Body marking tests](checks/markings.cjs) round-tripped 11,880 resistor encodings. [VCD logic checks](checks/logic.cjs) include vector order, X/Z periods and serial decoding. [Host sketch comparison](checks/sketch.cjs) compared 99 generated cases over 23,760 gate states. This is a host C++17 test with simulated serial I/O.
+- [System comparisons](data/systems.json) cover three plants, three demands and 27 fault perturbations. The default cooling example changes 44.36 °C to 38.85 °C peak, 21.8% to 35.1% duty and seven to sixteen gate changes. The model illustrates a tradeoff under selected coefficients. No thermal, water, motor or control system was built.
+- [Transfer test](checks/transfer.cjs) repeated the two fixed cooling rules across loads, RC corners and faults in [144 simulations](data/transfer.json). The updated rule stayed below 40 °C in 15/15 healthy, in-tolerance cases. All 45 in-tolerance cases with an actuator or sensor fault missed the ceiling. A tenfold capacitor produced the same nominal fan trace as the correct part because the feedback loop samples every 250 ms. Electrical step outputs at 1 ms were 95.2 and 632.1 mV, respectively. [Open the report](examples/slow-loop.html) · [load the editable project](examples/slow-loop.json).
+- [Notebook checks](checks/notebook.cjs) exercise eight recorded runs, save and reopen, common-condition comparisons, branch to a clean project, text escaping, printable output, ten widths with the notebook full and all eleven model reports. [Published CLI examples](data/documentation-run.txt) were exercised separately.
+- [Screen matrix](data/screen-check.json) covers 1,186 rendered layouts, 139 states and 45,960 controls across widths from 320 to 1,640 px. The bounds tests check labels, 24 px targets and geometric overlap beyond a 1 px tolerance. [Color check](data/contrast.json) sampled 19,058 root text items over opaque, untransformed rectangle fills in 278 SVGs. Zero colors flagged by this limited test. The test omits transformed graphics, paths, transparency, browser-native fields and operating-system rendering.
+- Visually inspected generated desktop and narrow views. [DOM fixture](checks/mount.cjs) covers mounting the packaged program, keyboard and pointer actions, field selection, focus, file import, four downloads, repair and controller actions. The text view supplies tables, key help and status information. Real browser, Web Serial, camera permissions, file handles, touch hardware, zoom, screen readers and accessibility conformance are unverified.
+- [The first real-file trial](data/station-initial.json) closed after one update when the host delayed a poll. The corrected monitor hides expired evidence before checking a newer packet. A stale or altered record still closes the monitor. [The repeat](data/station-live.json) followed the actual Python file writer through the JS consumer with a simulated file picker. It read 423 distinct sequences of 465, with a 389 ms p95 packet age at read, ten temporary withholds and the final expiry. The host run lasted 77.242 s including startup and shutdown. The nominal sleeps sum to 46.5 s. This timing-sensitive test uses synthetic observations and a real local file, separate from the optical and SDK latency measures.
+
+## Hardware, earlier controls and human study
+
+- [Board readback](data/cam.json), [mask and marking tests](data/silk.json) and [hardware guide](hardware/BUILD.md) document the five distinct fabrication archives. The earlier scope address collision was corrected. No assembly, production DRC, vendor CAM approval, actual isolation test, EMI, contact force or input-protection testing took place.
+- [The firmware loop check](checks/firmware-loop.cjs) sent cues from the bundled client through a simulated serial port into [main.py](firmware/main.py) running under [mocked MicroPython services](checks/pico_mock.py). [Pin trace](data/firmware-loop.json) records 64 host commands, 60 primary locations, probe cues, sequence acknowledgments, clock wrap and expiration. Every simulated pin transition was checked against the guide PCB pin table, including GP10 held low. A power command was refused. The check exercises Python source. A Pico runtime, hardware watchdog reset, optical brightness and USB behavior were outside this run.
+- [Matrix checks](data/matrix.json) cover 528 directed selections across four modes, 2,153 malformed or unsafe scenarios and 4,224 cutoff logic rows. Neither a simulated permit nor a model checking result supplies the missing safety chain. Leave the link absent.
+- Independent initial findings and the corresponding changes are preserved for [electrical design](reviews/electrical-response.md) and [evidence processing](reviews/software-response.md). Linked review packets preserve artifacts and hashes. A current packet verification checks file integrity. Neither reviewer signed off the final revision.
+- [A](../results/summary.json) scored 96/96, [B](data/revb-controls.json) scored 60/62 including two withheld dropouts and [C](data/revc-controls.json) scored 120/120 in their own synthetic sets. [Legacy run](data/legacy-run.txt). The first C serial mock missed its intended 300 ms window after a host delay of about 630 ms. Only that queued mock was rerun with a [50 ms test clock](checks/legacy-clock.cjs). The production clock and explicit expiry cases were preserved. Timings across these suites have different definitions and should not be pooled.
+- [Prospective study](../PROTOCOL.md) · [instructions](../revc/STUDY.md) · [schedule](../results/allocation.csv) · [blank records](../revc/data/study-blank.csv) · [status](../revc/data/human-status.json). The design balances all six orders over 18 slots and 54 sessions, with a standard board plus AD2, [Toastboard](https://iot.stanford.edu/pubs/drew-toastboard-uist2016.pdf) and BenchGuide. Group C means BenchGuide, independent of its revision letter. Access to the comparison systems, a pilot, independently blinded assignments, physical qualification and a final sample-size plan are prerequisites. Zero sessions have run. Actual diagnosis time, false alarms, intervention counts, safety events and savings for people remain unknown.
+
+See [build instructions](DEVELOPER.md), [design references](REFERENCES.md) and [raw verification log](data/verification-run.txt).

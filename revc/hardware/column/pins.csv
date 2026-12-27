@@ -1,0 +1,121 @@
+ref,part,pin,net,x_mm,y_from_bottom_mm
+JA,Keyed 1x6 contact carrier,1,TA,3.81,144.78
+JA,Keyed 1x6 contact carrier,2,DG,6.35,144.78
+JA,Keyed 1x6 contact carrier,3,KEYA,8.89,144.78
+JA,Keyed 1x6 contact carrier,4,FA,11.43,144.78
+JA,Keyed 1x6 contact carrier,5,NODE,13.97,144.78
+JA,Keyed 1x6 contact carrier,6,SA,16.51,144.78
+D1,WP710A10LID anode first,1,LIGHTA,20.955,144.78
+D1,WP710A10LID anode first,2,DG,23.495,144.78
+R1,1k,1,QA,5.08,92.71
+R1,1k,2,LIGHTA,15.24,92.71
+JB,Keyed 1x6 contact carrier,1,TB,3.81,134.62
+JB,Keyed 1x6 contact carrier,2,DG,6.35,134.62
+JB,Keyed 1x6 contact carrier,3,KEYB,8.89,134.62
+JB,Keyed 1x6 contact carrier,4,FB,11.43,134.62
+JB,Keyed 1x6 contact carrier,5,NODE,13.97,134.62
+JB,Keyed 1x6 contact carrier,6,SB,16.51,134.62
+D2,WP710A10LID anode first,1,LIGHTB,20.955,134.62
+D2,WP710A10LID anode first,2,DG,23.495,134.62
+R2,1k,1,QB,5.08,87.63
+R2,1k,2,LIGHTB,15.24,87.63
+JC,Keyed 1x6 contact carrier,1,TC,3.81,124.46
+JC,Keyed 1x6 contact carrier,2,DG,6.35,124.46
+JC,Keyed 1x6 contact carrier,3,KEYC,8.89,124.46
+JC,Keyed 1x6 contact carrier,4,FC,11.43,124.46
+JC,Keyed 1x6 contact carrier,5,NODE,13.97,124.46
+JC,Keyed 1x6 contact carrier,6,SC,16.51,124.46
+D3,WP710A10LID anode first,1,LIGHTC,20.955,124.46
+D3,WP710A10LID anode first,2,DG,23.495,124.46
+R3,1k,1,QC,5.08,82.55
+R3,1k,2,LIGHTC,15.24,82.55
+JD,Keyed 1x6 contact carrier,1,TD,3.81,114.3
+JD,Keyed 1x6 contact carrier,2,DG,6.35,114.3
+JD,Keyed 1x6 contact carrier,3,KEYD,8.89,114.3
+JD,Keyed 1x6 contact carrier,4,FD,11.43,114.3
+JD,Keyed 1x6 contact carrier,5,NODE,13.97,114.3
+JD,Keyed 1x6 contact carrier,6,SD,16.51,114.3
+D4,WP710A10LID anode first,1,LIGHTD,20.955,114.3
+D4,WP710A10LID anode first,2,DG,23.495,114.3
+R4,1k,1,QD,5.08,77.47
+R4,1k,2,LIGHTD,15.24,77.47
+JE,Keyed 1x6 contact carrier,1,TE,3.81,104.14
+JE,Keyed 1x6 contact carrier,2,DG,6.35,104.14
+JE,Keyed 1x6 contact carrier,3,KEYE,8.89,104.14
+JE,Keyed 1x6 contact carrier,4,FE,11.43,104.14
+JE,Keyed 1x6 contact carrier,5,NODE,13.97,104.14
+JE,Keyed 1x6 contact carrier,6,SE,16.51,104.14
+D5,WP710A10LID anode first,1,LIGHTE,20.955,104.14
+D5,WP710A10LID anode first,2,DG,23.495,104.14
+R5,1k,1,QE,5.08,72.39
+R5,1k,2,LIGHTE,15.24,72.39
+U1,SN74HC595N,1,QB,5.715,60.325
+U1,SN74HC595N,2,QC,5.715,57.785
+U1,SN74HC595N,3,QD,5.715,55.245
+U1,SN74HC595N,4,QE,5.715,52.705
+U1,SN74HC595N,5,INH,5.715,50.165
+U1,SN74HC595N,6,NC1,5.715,47.625
+U1,SN74HC595N,7,NC2,5.715,45.085
+U1,SN74HC595N,8,DG,5.715,42.545
+U1,SN74HC595N,9,DO,13.335,42.545
+U1,SN74HC595N,10,DV,13.335,45.085
+U1,SN74HC595N,11,SCK,13.335,47.625
+U1,SN74HC595N,12,LAT,13.335,50.165
+U1,SN74HC595N,13,OE,13.335,52.705
+U1,SN74HC595N,14,DI,13.335,55.245
+U1,SN74HC595N,15,QA,13.335,57.785
+U1,SN74HC595N,16,DV,13.335,60.325
+C1,100n,1,DV,13.335,64.77
+C1,100n,2,DG,15.875,64.77
+U2,CD74HC4051E,1,CHK2,5.715,28.575
+U2,CD74HC4051E,2,TE,5.715,26.035
+U2,CD74HC4051E,3,BUSLOCAL,5.715,23.495
+U2,CD74HC4051E,4,CHK3,5.715,20.955
+U2,CD74HC4051E,5,TD,5.715,18.415
+U2,CD74HC4051E,6,INH,5.715,15.875
+U2,CD74HC4051E,7,DG,5.715,13.335
+U2,CD74HC4051E,8,DG,5.715,10.795
+U2,CD74HC4051E,9,A2,13.335,10.795
+U2,CD74HC4051E,10,A1,13.335,13.335
+U2,CD74HC4051E,11,A0,13.335,15.875
+U2,CD74HC4051E,12,TC,13.335,18.415
+U2,CD74HC4051E,13,TA,13.335,20.955
+U2,CD74HC4051E,14,CHK1,13.335,23.495
+U2,CD74HC4051E,15,TB,13.335,26.035
+U2,CD74HC4051E,16,DV,13.335,28.575
+C2,100n,1,DV,13.335,33.02
+C2,100n,2,DG,15.875,33.02
+R6,47k,1,INH,4.445,5.715
+R6,47k,2,DV,14.605,5.715
+R7,1k 1%,1,BUSLOCAL,4.445,37.465
+R7,1k 1%,2,BUS,14.605,37.465
+R8,330R 0.1%,1,CHK1,4.445,97.79
+R8,330R 0.1%,2,DG,14.605,97.79
+R9,22k 0.1%,1,CHK2,4.445,67.945
+R9,22k 0.1%,2,DG,14.605,67.945
+R10,100k 0.1%,1,CHK3,19.685,22.86
+R10,100k 0.1%,2,DG,29.845,22.86
+JIO,Captive logic pigtail. Solder only,1,DV,29.845,65.405
+JIO,Captive logic pigtail. Solder only,2,DG,29.845,62.865
+JIO,Captive logic pigtail. Solder only,3,DI,29.845,60.325
+JIO,Captive logic pigtail. Solder only,4,DO,29.845,57.785
+JIO,Captive logic pigtail. Solder only,5,SCK,29.845,55.245
+JIO,Captive logic pigtail. Solder only,6,LAT,29.845,52.705
+JIO,Captive logic pigtail. Solder only,7,OE,29.845,50.165
+JIO,Captive logic pigtail. Solder only,8,A0,29.845,47.625
+JIO,Captive logic pigtail. Solder only,9,A1,29.845,45.085
+JIO,Captive logic pigtail. Solder only,10,A2,29.845,42.545
+JIO,Captive logic pigtail. Solder only,11,BUS,29.845,40.005
+JTEST,Captive analog pigtail. Solder only,1,FA,28.575,139.065
+JTEST,Captive analog pigtail. Solder only,2,SA,28.575,136.525
+JTEST,Captive analog pigtail. Solder only,3,FB,28.575,133.985
+JTEST,Captive analog pigtail. Solder only,4,SB,28.575,131.445
+JTEST,Captive analog pigtail. Solder only,5,FC,28.575,128.905
+JTEST,Captive analog pigtail. Solder only,6,SC,28.575,126.365
+JTEST,Captive analog pigtail. Solder only,7,FD,28.575,123.825
+JTEST,Captive analog pigtail. Solder only,8,SD,28.575,121.285
+JTEST,Captive analog pigtail. Solder only,9,FE,28.575,118.745
+JTEST,Captive analog pigtail. Solder only,10,SE,28.575,116.205
+JTEST,Captive analog pigtail. Solder only,11,NODE,28.575,113.665
+JTEST,Captive analog pigtail. Solder only,12,NODE,28.575,111.125
+JTEST,Captive analog pigtail. Solder only,13,NODE,28.575,108.585

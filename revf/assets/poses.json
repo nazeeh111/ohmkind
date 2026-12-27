@@ -1,0 +1,273 @@
+{
+  "geometry": {
+    "studio.hpp": "d0a88372cc10638b9d559c4bc4d8dc4f1db36d6b8e02bf066479d33549d20f2e",
+    "modules.hpp": "754733fe534ffcc533c74927a9056370e09a53e122b962f5a16d8b93009afa24",
+    "model.cpp": "6c47bc51e03b8bf00e561c6622f582eb32ffaa944fb086e841bdcac3b4d69686",
+    "variants/fern.inc": "1a54f7bc70fccfd9f5b6a7f66eadc3ec53ad93e558c3486f9110793abb88c2d6",
+    "variants/produce.py": "01a9f76656db4bda665e80a6d61c0f57ea7e6598861afba5783e51ddf51fc4c4"
+  },
+  "crop": [
+    1024,
+    0,
+    576,
+    352
+  ],
+  "images": [
+    {
+      "file": "fern0.jpg",
+      "sha256": "6bff736a234fd7dc2ed312e5bb2168ba265c32fd0495b6e6ec037c7b39e0eabf",
+      "png": "ffabd43bbed8f277b1c3ad49961cee3ea091b011385d6a90b6cf6ce335b59144",
+      "params": [
+        "soil",
+        0,
+        "flag",
+        0,
+        1600,
+        7,
+        2,
+        -1
+      ],
+      "quality": 96
+    },
+    {
+      "file": "fern1.jpg",
+      "sha256": "11d5e7d95c93fed479667d51510148876a2da9279a9b95d223aaf737c38767a5",
+      "png": "d58738232003e3a6766c8620ef24fd272129a9ab972cbcd0edb8245845290c60",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        0,
+        1600,
+        7,
+        2,
+        -1
+      ],
+      "quality": 96
+    },
+    {
+      "file": "flag-at-4.jpg",
+      "sha256": "5b01ad693893cff90525f5b269406deda760d3b6ec52d52266d69ff9e2089c96",
+      "png": "93ed9ad56beb7c81c906cf4ae56b5ac03602c51dbc11f69e4fafd31c00361a6d",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        4,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-at-4.jpg",
+      "sha256": "f2a959611f4afc828446635646099f2b9dfacbe58f84c45a67700ea2c33292c2",
+      "png": "06664554bec278e0a606afb810afc05e81708557042ef677ecfec7592fc3bef1",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        4,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-at-1.jpg",
+      "sha256": "9a0033e9a5262e8adde50ec3251573c143909f52835168e65dd16cadda32bba7",
+      "png": "5dfc880edd520a5f0150213cd8c6a47ed4d4eb193733b7c102c874cb0c6eca83",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        1,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-at-1.jpg",
+      "sha256": "9f9e896212fe59806854a37576ae38e1c946d1766643e99f00370555d940478b",
+      "png": "b8da05904d86cc74c937597509cccfd52f922264890e98e497238490e6ab161e",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        1,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-at-2.jpg",
+      "sha256": "682c7f28bc242dd7303b856e3cc40dc943fdf5381dc3e29f040ec5953e8eb03b",
+      "png": "fea42fedd0abfbf2c1ca10c96829a8ee09ac40544e29714bda0c332e72088ea0",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        2,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-at-2.jpg",
+      "sha256": "9817c164ff38179edf8674f996aad06cb5db55bdf191739eba68b84827d74e08",
+      "png": "cc89f0fe549c89af2f5bf5973ae9f0977d2b2dc5cf7b467f87cddb7ce623e921",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        2,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-at-3.jpg",
+      "sha256": "11733f7308511aa8ae36bf5adea99a4b2d9174607a26c190ae37dc8294c15c7d",
+      "png": "1c3fb7927a5779018c9d30d923aac1ecf1853bf544bdd6c476ecec4431869594",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        3,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-at-3.jpg",
+      "sha256": "6f5c30549a7ef5bf370255449f53be9eb65109316e81dfba94ea9a223ea4b7e1",
+      "png": "0fcd624ddc364f2da771d79486ef845d2dcc9ccd294fb3c7b5275144fd7e604e",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        3,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-at-5.jpg",
+      "sha256": "76509d6e2831b9bc1096c49bf7fde6d875470260af0ace78d9094f3785716ead",
+      "png": "c932b91b082375bd6c90fdcfb778c7003069cfa69e5f622c494a6e5e5f0c6dea",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        5,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-at-5.jpg",
+      "sha256": "ecdde2371ce9ac6f8ad6c220feccbf27c2ec01b6ab28fbc6bffe1f4aa7e24d7a",
+      "png": "21c59f2dd74620603658638f9d52dc1aca442199c83e0a7c17a588e20def5bc9",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        5,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-at-6.jpg",
+      "sha256": "19ddec2fa7c085ee3424fb14fa0348c0a68a49945c1eb7b2832cf39ec871619a",
+      "png": "d8d9d8ec2cb5d6b00bec480c443b3a0944b6f4c94bf41b8a5a3f5cd9fe6c5dfb",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        6,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-at-6.jpg",
+      "sha256": "c4137a772161d01e5681921d78250d930d91fd2e15648d9b8af68652d4f85483",
+      "png": "35fad94030fe7d368b6f9ded7f5f9fb5d278e00354303c1819052badc684e8d5",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        6,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "flag-at-7.jpg",
+      "sha256": "3707e4662c610670c1e598fe2b45066ff4ef9f7d0783f473a2d74ff2b03530b2",
+      "png": "71449687f836bc345d0b7262ee4b01b5f575874c5044c31288ab49a00ae4f598",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        7,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "fan-at-7.jpg",
+      "sha256": "8aef4fc3a1613f66db59af54cb427f29cd7e50910e3288b068e6957044cce5fc",
+      "png": "5da590174512397654620b6d011f7c2a8936de48175feab30578a13fd68ec502",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        7,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    }
+  ]
+}

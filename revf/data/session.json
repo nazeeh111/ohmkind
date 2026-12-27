@@ -1,0 +1,74 @@
+{
+  "format": "Ohmkind-shelf-1",
+  "checks": false,
+  "surveys": false,
+  "refused": [
+    {
+      "name": "claimed pass",
+      "error": "Check the fields in this saved view. Use the current Ohmkind format."
+    },
+    {
+      "name": "unbound CSV",
+      "error": "The recorded signal is missing."
+    },
+    {
+      "name": "bad CSV",
+      "error": "Row 2. Supply a voltage from 0 to 1 V."
+    },
+    {
+      "name": "stale waveform",
+      "error": "Check the fields in this practice layout. Use the current Ohmkind format."
+    },
+    {
+      "name": "missing lead",
+      "error": "Check the fields in this planned holes. Use the current Ohmkind format."
+    },
+    {
+      "name": "changed nets",
+      "error": "The saved holes no longer match the input circuit."
+    },
+    {
+      "name": "duplicate socket",
+      "error": "Invalid or duplicate saved placement."
+    },
+    {
+      "name": "out of range",
+      "error": "Invalid starting signal."
+    },
+    {
+      "name": "reordered input",
+      "error": "Signal steps must advance and stay within the simulated range."
+    },
+    {
+      "name": "angle",
+      "error": "Invalid starting signal."
+    },
+    {
+      "name": "unknown layout",
+      "error": "Choose a valid practice board and pin."
+    },
+    {
+      "name": "unknown pose",
+      "error": "The saved device view is incomplete."
+    },
+    {
+      "name": "unknown input",
+      "error": "The saved device view is incomplete."
+    },
+    {
+      "name": "empty",
+      "error": "A shelf file holds one to nine projects."
+    },
+    {
+      "name": "too large",
+      "error": "A shelf file holds one to nine projects."
+    }
+  ],
+  "views": [
+    {
+      "name": "review",
+      "width": 390,
+      "height": 1199
+    }
+  ]
+}

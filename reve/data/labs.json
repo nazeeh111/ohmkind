@@ -1,0 +1,4044 @@
+{
+  "origin": "simulation",
+  "physical": false,
+  "reference": [
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.000009999999999999999,
+      "test": 0,
+      "peakErrorV": 0.0000035925249596280295,
+      "eventCount": 2,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.000009999999999999999,
+      "test": 1,
+      "peakErrorV": 0.0000035925249596280295,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 9900,
+      "c": 0.000009499999999999999,
+      "test": 0,
+      "peakErrorV": 0.00000381980071340049,
+      "eventCount": 2,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 9900,
+      "c": 0.000009499999999999999,
+      "test": 1,
+      "peakErrorV": 0.00000381980071340049,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 9900,
+      "c": 0.0000105,
+      "test": 0,
+      "peakErrorV": 0.000003456013449865125,
+      "eventCount": 2,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 9900,
+      "c": 0.0000105,
+      "test": 1,
+      "peakErrorV": 0.000003456013449865125,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10100,
+      "c": 0.000009499999999999999,
+      "test": 0,
+      "peakErrorV": 0.000003744160678942343,
+      "eventCount": 2,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10100,
+      "c": 0.000009499999999999999,
+      "test": 1,
+      "peakErrorV": 0.000003744160678942343,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10100,
+      "c": 0.0000105,
+      "test": 0,
+      "peakErrorV": 0.0000033875791811688316,
+      "eventCount": 2,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10100,
+      "c": 0.0000105,
+      "test": 1,
+      "peakErrorV": 0.0000033875791811688316,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.000009999999999999999,
+      "test": 2,
+      "peakErrorV": 0,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.000009999999999999999,
+      "test": 2,
+      "peakErrorV": 0.000003592524959850074,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.000009999999999999999,
+      "test": 2,
+      "peakErrorV": 0.000003592524959850074,
+      "eventCount": 9,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.000009999999999999999,
+      "test": 2,
+      "peakErrorV": 0.000003592524959850074,
+      "eventCount": 5,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.000022,
+      "test": 0,
+      "peakErrorV": 0.000001632970492049246,
+      "eventCount": 2,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.000022,
+      "test": 1,
+      "peakErrorV": 0.000001632970492049246,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 9900,
+      "c": 0.0000209,
+      "test": 0,
+      "peakErrorV": 0.000001736263125828863,
+      "eventCount": 2,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 9900,
+      "c": 0.0000209,
+      "test": 1,
+      "peakErrorV": 0.000001736263125828863,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 9900,
+      "c": 0.0000231,
+      "test": 0,
+      "peakErrorV": 0.000001570917246507264,
+      "eventCount": 2,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 9900,
+      "c": 0.0000231,
+      "test": 1,
+      "peakErrorV": 0.000001570917246507264,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10100,
+      "c": 0.0000209,
+      "test": 0,
+      "peakErrorV": 0.000001701883617366562,
+      "eventCount": 2,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10100,
+      "c": 0.0000209,
+      "test": 1,
+      "peakErrorV": 0.000001701883617366562,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10100,
+      "c": 0.0000231,
+      "test": 0,
+      "peakErrorV": 0.0000015398062906957222,
+      "eventCount": 2,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10100,
+      "c": 0.0000231,
+      "test": 1,
+      "peakErrorV": 0.0000015398062906957222,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.000022,
+      "test": 2,
+      "peakErrorV": 0,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.000022,
+      "test": 2,
+      "peakErrorV": 0.000001632970492049246,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.000022,
+      "test": 2,
+      "peakErrorV": 0.0000013642997757079556,
+      "eventCount": 3,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.000022,
+      "test": 2,
+      "peakErrorV": 0.000001632970492049246,
+      "eventCount": 2,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.000047,
+      "test": 0,
+      "peakErrorV": 6.492827538395751e-7,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.000047,
+      "test": 1,
+      "peakErrorV": 7.643654550415491e-7,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 9900,
+      "c": 0.000044649999999999994,
+      "test": 0,
+      "peakErrorV": 7.097467011885072e-7,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 9900,
+      "c": 0.000044649999999999994,
+      "test": 1,
+      "peakErrorV": 8.127300579197083e-7,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 9900,
+      "c": 0.00004935,
+      "test": 0,
+      "peakErrorV": 6.131485310034712e-7,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 9900,
+      "c": 0.00004935,
+      "test": 1,
+      "peakErrorV": 7.353300816026476e-7,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10100,
+      "c": 0.000044649999999999994,
+      "test": 0,
+      "peakErrorV": 6.895951488727903e-7,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10100,
+      "c": 0.000044649999999999994,
+      "test": 1,
+      "peakErrorV": 7.966317597807304e-7,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10100,
+      "c": 0.00004935,
+      "test": 0,
+      "peakErrorV": 5.951050560115689e-7,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10100,
+      "c": 0.00004935,
+      "test": 1,
+      "peakErrorV": 7.207678848208943e-7,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.000047,
+      "test": 2,
+      "peakErrorV": 0,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.000047,
+      "test": 2,
+      "peakErrorV": 7.643654550415491e-7,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.000047,
+      "test": 2,
+      "peakErrorV": 6.776286791687625e-7,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.000047,
+      "test": 2,
+      "peakErrorV": 7.643654550415491e-7,
+      "eventCount": 2,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.0001,
+      "test": 0,
+      "peakErrorV": 1.901366868395371e-7,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.0001,
+      "test": 1,
+      "peakErrorV": 3.5925022223715075e-7,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 9900,
+      "c": 0.000095,
+      "test": 0,
+      "peakErrorV": 2.1158258059483792e-7,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 9900,
+      "c": 0.000095,
+      "test": 1,
+      "peakErrorV": 3.8198055596350144e-7,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 9900,
+      "c": 0.000105,
+      "test": 0,
+      "peakErrorV": 1.7764118306895504e-7,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 9900,
+      "c": 0.000105,
+      "test": 1,
+      "peakErrorV": 3.456032071635917e-7,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10100,
+      "c": 0.000095,
+      "test": 0,
+      "peakErrorV": 2.043592870759614e-7,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10100,
+      "c": 0.000095,
+      "test": 1,
+      "peakErrorV": 3.74419750648336e-7,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10100,
+      "c": 0.000105,
+      "test": 0,
+      "peakErrorV": 1.7148891562346336e-7,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10100,
+      "c": 0.000105,
+      "test": 1,
+      "peakErrorV": 3.3874372817876974e-7,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.0001,
+      "test": 2,
+      "peakErrorV": 0,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.0001,
+      "test": 2,
+      "peakErrorV": 3.5925022223715075e-7,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.0001,
+      "test": 2,
+      "peakErrorV": 2.424469434103571e-7,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "lamp",
+      "r": 10000,
+      "c": 0.0001,
+      "test": 2,
+      "peakErrorV": 2.961555707337027e-7,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 1e-8,
+      "test": 0,
+      "peakErrorV": 0.00004487522927582033,
+      "eventCount": 8,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 1e-8,
+      "test": 1,
+      "peakErrorV": 0.00004487522927582033,
+      "eventCount": 16,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 9900,
+      "c": 9.499999999999999e-9,
+      "test": 0,
+      "peakErrorV": 0.00004762431032667713,
+      "eventCount": 8,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 9900,
+      "c": 9.499999999999999e-9,
+      "test": 1,
+      "peakErrorV": 0.00004762431032667713,
+      "eventCount": 16,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 9900,
+      "c": 1.0500000000000001e-8,
+      "test": 0,
+      "peakErrorV": 0.000043138003371134825,
+      "eventCount": 8,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 9900,
+      "c": 1.0500000000000001e-8,
+      "test": 1,
+      "peakErrorV": 0.000043138003371134825,
+      "eventCount": 16,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10100,
+      "c": 9.499999999999999e-9,
+      "test": 0,
+      "peakErrorV": 0.000046729145763535485,
+      "eventCount": 8,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10100,
+      "c": 9.499999999999999e-9,
+      "test": 1,
+      "peakErrorV": 0.000046729145763535485,
+      "eventCount": 16,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10100,
+      "c": 1.0500000000000001e-8,
+      "test": 0,
+      "peakErrorV": 0.000042242580329254764,
+      "eventCount": 8,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10100,
+      "c": 1.0500000000000001e-8,
+      "test": 1,
+      "peakErrorV": 0.000042242580329254764,
+      "eventCount": 16,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 1e-8,
+      "test": 2,
+      "peakErrorV": 0,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 1e-8,
+      "test": 2,
+      "peakErrorV": 0.000044875229093355173,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 1e-8,
+      "test": 2,
+      "peakErrorV": 0.00004487522927598686,
+      "eventCount": 9,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 1e-8,
+      "test": 2,
+      "peakErrorV": 0.00004487522927892895,
+      "eventCount": 5,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 4.7e-8,
+      "test": 0,
+      "peakErrorV": 0.000009552719368310925,
+      "eventCount": 6,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 4.7e-8,
+      "test": 1,
+      "peakErrorV": 0.000009552719368310925,
+      "eventCount": 12,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 9900,
+      "c": 4.464999999999999e-8,
+      "test": 0,
+      "peakErrorV": 0.0000101559507413862,
+      "eventCount": 6,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 9900,
+      "c": 4.464999999999999e-8,
+      "test": 1,
+      "peakErrorV": 0.0000101559507413862,
+      "eventCount": 12,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 9900,
+      "c": 4.935e-8,
+      "test": 0,
+      "peakErrorV": 0.000009187856061410038,
+      "eventCount": 6,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 9900,
+      "c": 4.935e-8,
+      "test": 1,
+      "peakErrorV": 0.000009187856061410038,
+      "eventCount": 12,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10100,
+      "c": 4.464999999999999e-8,
+      "test": 0,
+      "peakErrorV": 0.000009956359658169767,
+      "eventCount": 6,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10100,
+      "c": 4.464999999999999e-8,
+      "test": 1,
+      "peakErrorV": 0.000009956359658169767,
+      "eventCount": 12,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10100,
+      "c": 4.935e-8,
+      "test": 0,
+      "peakErrorV": 0.000009008257388698482,
+      "eventCount": 6,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10100,
+      "c": 4.935e-8,
+      "test": 1,
+      "peakErrorV": 0.000009008257388698482,
+      "eventCount": 12,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 4.7e-8,
+      "test": 2,
+      "peakErrorV": 0,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 4.7e-8,
+      "test": 2,
+      "peakErrorV": 0.00000955271936808888,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 4.7e-8,
+      "test": 2,
+      "peakErrorV": 0.000009552719368310925,
+      "eventCount": 9,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 4.7e-8,
+      "test": 2,
+      "peakErrorV": 0.00000955271936808888,
+      "eventCount": 5,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 1.5e-7,
+      "test": 0,
+      "peakErrorV": 0.0000025703647706376564,
+      "eventCount": 2,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 1.5e-7,
+      "test": 1,
+      "peakErrorV": 0.0000025844122431561978,
+      "eventCount": 4,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 9900,
+      "c": 1.4249999999999999e-7,
+      "test": 0,
+      "peakErrorV": 0.000002755405393239929,
+      "eventCount": 2,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 9900,
+      "c": 1.4249999999999999e-7,
+      "test": 1,
+      "peakErrorV": 0.0000027653971000907163,
+      "eventCount": 4,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 9900,
+      "c": 1.575e-7,
+      "test": 0,
+      "peakErrorV": 0.000002456235862091649,
+      "eventCount": 2,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 9900,
+      "c": 1.575e-7,
+      "test": 1,
+      "peakErrorV": 0.0000024733241055230337,
+      "eventCount": 4,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10100,
+      "c": 1.4249999999999999e-7,
+      "test": 0,
+      "peakErrorV": 0.000002694450400686499,
+      "eventCount": 2,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10100,
+      "c": 1.4249999999999999e-7,
+      "test": 1,
+      "peakErrorV": 0.0000027056988875506782,
+      "eventCount": 4,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10100,
+      "c": 1.575e-7,
+      "test": 0,
+      "peakErrorV": 0.0000023981097183600752,
+      "eventCount": 2,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10100,
+      "c": 1.575e-7,
+      "test": 1,
+      "peakErrorV": 0.000002417085918526851,
+      "eventCount": 4,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 1.5e-7,
+      "test": 2,
+      "peakErrorV": 0,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 1.5e-7,
+      "test": 2,
+      "peakErrorV": 0.0000029936553432863278,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 1.5e-7,
+      "test": 2,
+      "peakErrorV": 0.0000029936553432863278,
+      "eventCount": 9,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 1.5e-7,
+      "test": 2,
+      "peakErrorV": 0.0000029936553432863278,
+      "eventCount": 5,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 6.8e-7,
+      "test": 0,
+      "peakErrorV": 6.418991272960639e-7,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 6.8e-7,
+      "test": 1,
+      "peakErrorV": 6.418991272960639e-7,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 9900,
+      "c": 6.459999999999999e-7,
+      "test": 0,
+      "peakErrorV": 6.861272500158222e-7,
+      "eventCount": 2,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 9900,
+      "c": 6.459999999999999e-7,
+      "test": 1,
+      "peakErrorV": 6.861272500158222e-7,
+      "eventCount": 3,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 9900,
+      "c": 7.14e-7,
+      "test": 0,
+      "peakErrorV": 6.144256481377397e-7,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 9900,
+      "c": 7.14e-7,
+      "test": 1,
+      "peakErrorV": 6.144256481377397e-7,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10100,
+      "c": 6.459999999999999e-7,
+      "test": 0,
+      "peakErrorV": 6.716152685104504e-7,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10100,
+      "c": 6.459999999999999e-7,
+      "test": 1,
+      "peakErrorV": 6.716152685104504e-7,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10100,
+      "c": 7.14e-7,
+      "test": 0,
+      "peakErrorV": 6.004060395525812e-7,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10100,
+      "c": 7.14e-7,
+      "test": 1,
+      "peakErrorV": 6.004060395525812e-7,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 6.8e-7,
+      "test": 2,
+      "peakErrorV": 0,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 6.8e-7,
+      "test": 2,
+      "peakErrorV": 6.603963834672655e-7,
+      "eventCount": 1,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 6.8e-7,
+      "test": 2,
+      "peakErrorV": 5.882456881600717e-7,
+      "eventCount": 0,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "key",
+      "r": 10000,
+      "c": 6.8e-7,
+      "test": 2,
+      "peakErrorV": 6.603963834672655e-7,
+      "eventCount": 2,
+      "indicesDiffering": 0
+    },
+    {
+      "lab": "heat",
+      "value": 32,
+      "test": 0,
+      "peakErrorV": 1.1102230246251565e-15,
+      "eventCount": 1
+    },
+    {
+      "lab": "heat",
+      "value": 32,
+      "test": 1,
+      "peakErrorV": 1.1102230246251565e-15,
+      "eventCount": 1
+    },
+    {
+      "lab": "heat",
+      "value": 36,
+      "test": 0,
+      "peakErrorV": 1.2212453270876722e-15,
+      "eventCount": 5
+    },
+    {
+      "lab": "heat",
+      "value": 36,
+      "test": 1,
+      "peakErrorV": 1.2212453270876722e-15,
+      "eventCount": 1
+    },
+    {
+      "lab": "heat",
+      "value": 38,
+      "test": 0,
+      "peakErrorV": 1.3322676295501878e-15,
+      "eventCount": 8
+    },
+    {
+      "lab": "heat",
+      "value": 38,
+      "test": 1,
+      "peakErrorV": 1.2212453270876722e-15,
+      "eventCount": 5
+    },
+    {
+      "lab": "heat",
+      "value": 42,
+      "test": 0,
+      "peakErrorV": 1.4432899320127035e-15,
+      "eventCount": 10
+    },
+    {
+      "lab": "heat",
+      "value": 42,
+      "test": 1,
+      "peakErrorV": 1.4432899320127035e-15,
+      "eventCount": 11
+    },
+    {
+      "lab": "tank",
+      "value": 40,
+      "test": 0,
+      "peakErrorV": 1.1102230246251565e-15,
+      "eventCount": 10
+    },
+    {
+      "lab": "tank",
+      "value": 40,
+      "test": 1,
+      "peakErrorV": 1.1102230246251565e-15,
+      "eventCount": 11
+    },
+    {
+      "lab": "tank",
+      "value": 48,
+      "test": 0,
+      "peakErrorV": 1.2212453270876722e-15,
+      "eventCount": 10
+    },
+    {
+      "lab": "tank",
+      "value": 48,
+      "test": 1,
+      "peakErrorV": 1.4432899320127035e-15,
+      "eventCount": 10
+    },
+    {
+      "lab": "tank",
+      "value": 52,
+      "test": 0,
+      "peakErrorV": 1.3322676295501878e-15,
+      "eventCount": 9
+    },
+    {
+      "lab": "tank",
+      "value": 52,
+      "test": 1,
+      "peakErrorV": 1.3322676295501878e-15,
+      "eventCount": 10
+    },
+    {
+      "lab": "tank",
+      "value": 60,
+      "test": 0,
+      "peakErrorV": 1.4432899320127035e-15,
+      "eventCount": 9
+    },
+    {
+      "lab": "tank",
+      "value": 60,
+      "test": 1,
+      "peakErrorV": 1.4432899320127035e-15,
+      "eventCount": 9
+    }
+  ],
+  "runs": [
+    {
+      "id": "lamp",
+      "val": 10,
+      "test": 0,
+      "peak": 0.9179013243291775,
+      "rises": [
+        0.292
+      ],
+      "falls": [
+        0.534
+      ],
+      "pass": false,
+      "delay": 0.09199999999999997,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 0.000009999999999999999
+    },
+    {
+      "id": "lamp",
+      "val": 10,
+      "test": 1,
+      "peak": 0.9999844686883909,
+      "rises": [
+        0.292
+      ],
+      "falls": [],
+      "pass": true,
+      "delay": 0.09199999999999997,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 0.000009999999999999999
+    },
+    {
+      "id": "lamp",
+      "val": 10,
+      "test": 0,
+      "peak": 0.9299091068721608,
+      "rises": [
+        0.28800000000000003
+      ],
+      "falls": [
+        0.53
+      ],
+      "pass": false,
+      "delay": 0.08800000000000002,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 0.000009499999999999999
+    },
+    {
+      "id": "lamp",
+      "val": 10,
+      "test": 1,
+      "peak": 0.9999850572638406,
+      "rises": [
+        0.28800000000000003
+      ],
+      "falls": [],
+      "pass": true,
+      "delay": 0.08800000000000002,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 0.000009499999999999999
+    },
+    {
+      "id": "lamp",
+      "val": 10,
+      "test": 0,
+      "peak": 0.9097213139873652,
+      "rises": [
+        0.296
+      ],
+      "falls": [
+        0.536
+      ],
+      "pass": false,
+      "delay": 0.09599999999999997,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 0.0000105
+    },
+    {
+      "id": "lamp",
+      "val": 10,
+      "test": 1,
+      "peak": 0.9999839847020479,
+      "rises": [
+        0.296
+      ],
+      "falls": [],
+      "pass": true,
+      "delay": 0.09599999999999997,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 0.0000105
+    },
+    {
+      "id": "lamp",
+      "val": 10,
+      "test": 0,
+      "peak": 0.9261216074266713,
+      "rises": [
+        0.28800000000000003
+      ],
+      "falls": [
+        0.532
+      ],
+      "pass": false,
+      "delay": 0.08800000000000002,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 0.000009499999999999999
+    },
+    {
+      "id": "lamp",
+      "val": 10,
+      "test": 1,
+      "peak": 0.9999847397102837,
+      "rises": [
+        0.28800000000000003
+      ],
+      "falls": [],
+      "pass": true,
+      "delay": 0.08800000000000002,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 0.000009499999999999999
+    },
+    {
+      "id": "lamp",
+      "val": 10,
+      "test": 0,
+      "peak": 0.9053184968135158,
+      "rises": [
+        0.298
+      ],
+      "falls": [
+        0.538
+      ],
+      "pass": false,
+      "delay": 0.09799999999999998,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 0.0000105
+    },
+    {
+      "id": "lamp",
+      "val": 10,
+      "test": 1,
+      "peak": 0.9999833520778729,
+      "rises": [
+        0.298
+      ],
+      "falls": [],
+      "pass": true,
+      "delay": 0.09799999999999998,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 0.0000105
+    },
+    {
+      "id": "lamp",
+      "val": 22,
+      "test": 0,
+      "peak": 0.6790077124862076,
+      "rises": [
+        0.402
+      ],
+      "falls": [
+        0.5680000000000001
+      ],
+      "pass": false,
+      "delay": 0.202,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 0.000022
+    },
+    {
+      "id": "lamp",
+      "val": 22,
+      "test": 1,
+      "peak": 0.9982622918264613,
+      "rises": [
+        0.402
+      ],
+      "falls": [],
+      "pass": true,
+      "delay": 0.202,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 0.000022
+    },
+    {
+      "id": "lamp",
+      "val": 22,
+      "test": 0,
+      "peak": 0.7012732588805025,
+      "rises": [
+        0.39
+      ],
+      "falls": [
+        0.5680000000000001
+      ],
+      "pass": false,
+      "delay": 0.19,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 0.0000209
+    },
+    {
+      "id": "lamp",
+      "val": 22,
+      "test": 1,
+      "peak": 0.9988334203117636,
+      "rises": [
+        0.39
+      ],
+      "falls": [],
+      "pass": true,
+      "delay": 0.19,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 0.0000209
+    },
+    {
+      "id": "lamp",
+      "val": 22,
+      "test": 0,
+      "peak": 0.6648440976182413,
+      "rises": [
+        0.41000000000000003
+      ],
+      "falls": [
+        0.5680000000000001
+      ],
+      "pass": false,
+      "delay": 0.21000000000000002,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 0.0000231
+    },
+    {
+      "id": "lamp",
+      "val": 22,
+      "test": 1,
+      "peak": 0.9977910528424125,
+      "rises": [
+        0.41000000000000003
+      ],
+      "falls": [],
+      "pass": true,
+      "delay": 0.21000000000000002,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 0.0000231
+    },
+    {
+      "id": "lamp",
+      "val": 22,
+      "test": 0,
+      "peak": 0.6940400706369041,
+      "rises": [
+        0.394
+      ],
+      "falls": [
+        0.5680000000000001
+      ],
+      "pass": false,
+      "delay": 0.194,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 0.0000209
+    },
+    {
+      "id": "lamp",
+      "val": 22,
+      "test": 1,
+      "peak": 0.9986680568312549,
+      "rises": [
+        0.394
+      ],
+      "falls": [],
+      "pass": true,
+      "delay": 0.194,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 0.0000209
+    },
+    {
+      "id": "lamp",
+      "val": 22,
+      "test": 0,
+      "peak": 0.6575100734303365,
+      "rises": [
+        0.41400000000000003
+      ],
+      "falls": [
+        0.5660000000000001
+      ],
+      "pass": false,
+      "delay": 0.21400000000000002,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 0.0000231
+    },
+    {
+      "id": "lamp",
+      "val": 22,
+      "test": 1,
+      "peak": 0.9975080528733383,
+      "rises": [
+        0.41400000000000003
+      ],
+      "falls": [],
+      "pass": true,
+      "delay": 0.21400000000000002,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 0.0000231
+    },
+    {
+      "id": "lamp",
+      "val": 47,
+      "test": 0,
+      "peak": 0.4125173671680022,
+      "rises": [],
+      "falls": [],
+      "pass": true,
+      "delay": null,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 0.000047
+    },
+    {
+      "id": "lamp",
+      "val": 47,
+      "test": 1,
+      "peak": 0.9491294950918321,
+      "rises": [
+        0.632
+      ],
+      "falls": [],
+      "pass": true,
+      "delay": 0.432,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 0.000047
+    },
+    {
+      "id": "lamp",
+      "val": 47,
+      "test": 0,
+      "peak": 0.43195754203036457,
+      "rises": [],
+      "falls": [],
+      "pass": true,
+      "delay": null,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 0.000044649999999999994
+    },
+    {
+      "id": "lamp",
+      "val": 47,
+      "test": 1,
+      "peak": 0.957864372728372,
+      "rises": [
+        0.606
+      ],
+      "falls": [],
+      "pass": true,
+      "delay": 0.40599999999999997,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 0.000044649999999999994
+    },
+    {
+      "id": "lamp",
+      "val": 47,
+      "test": 0,
+      "peak": 0.40052244766946543,
+      "rises": [],
+      "falls": [],
+      "pass": true,
+      "delay": null,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 0.00004935
+    },
+    {
+      "id": "lamp",
+      "val": 47,
+      "test": 1,
+      "peak": 0.943034818514754,
+      "rises": [
+        0.648
+      ],
+      "falls": [],
+      "pass": true,
+      "delay": 0.448,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 0.00004935
+    },
+    {
+      "id": "lamp",
+      "val": 47,
+      "test": 0,
+      "peak": 0.4255602012330625,
+      "rises": [],
+      "falls": [],
+      "pass": true,
+      "delay": null,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 0.000044649999999999994
+    },
+    {
+      "id": "lamp",
+      "val": 47,
+      "test": 1,
+      "peak": 0.955137925190752,
+      "rises": [
+        0.614
+      ],
+      "falls": [],
+      "pass": true,
+      "delay": 0.414,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 0.000044649999999999994
+    },
+    {
+      "id": "lamp",
+      "val": 47,
+      "test": 0,
+      "peak": 0.3944173233779529,
+      "rises": [],
+      "falls": [],
+      "pass": true,
+      "delay": null,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 0.00004935
+    },
+    {
+      "id": "lamp",
+      "val": 47,
+      "test": 1,
+      "peak": 0.9397096393288834,
+      "rises": [
+        0.658
+      ],
+      "falls": [],
+      "pass": true,
+      "delay": 0.458,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 0.00004935
+    },
+    {
+      "id": "lamp",
+      "val": 100,
+      "test": 0,
+      "peak": 0.22119767381007852,
+      "rises": [],
+      "falls": [],
+      "pass": true,
+      "delay": null,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 0.0001
+    },
+    {
+      "id": "lamp",
+      "val": 100,
+      "test": 1,
+      "peak": 0.7533950332255297,
+      "rises": [
+        1.118
+      ],
+      "falls": [],
+      "pass": false,
+      "delay": 0.9180000000000001,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 0.0001
+    },
+    {
+      "id": "lamp",
+      "val": 100,
+      "test": 0,
+      "peak": 0.23341822325332676,
+      "rises": [],
+      "falls": [],
+      "pass": true,
+      "delay": null,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 0.000095
+    },
+    {
+      "id": "lamp",
+      "val": 100,
+      "test": 1,
+      "peak": 0.7742964393673276,
+      "rises": [
+        1.062
+      ],
+      "falls": [],
+      "pass": false,
+      "delay": 0.8620000000000001,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 0.000095
+    },
+    {
+      "id": "lamp",
+      "val": 100,
+      "test": 0,
+      "peak": 0.21376407093053765,
+      "rises": [],
+      "falls": [],
+      "pass": true,
+      "delay": null,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 0.000105
+    },
+    {
+      "id": "lamp",
+      "val": 100,
+      "test": 1,
+      "peak": 0.7399214856190772,
+      "rises": [
+        1.154
+      ],
+      "falls": [],
+      "pass": false,
+      "delay": 0.954,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 0.000105
+    },
+    {
+      "id": "lamp",
+      "val": 100,
+      "test": 0,
+      "peak": 0.22937258110722045,
+      "rises": [],
+      "falls": [],
+      "pass": true,
+      "delay": null,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 0.000095
+    },
+    {
+      "id": "lamp",
+      "val": 100,
+      "test": 1,
+      "peak": 0.7675447325169077,
+      "rises": [
+        1.08
+      ],
+      "falls": [],
+      "pass": false,
+      "delay": 0.8800000000000001,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 0.000095
+    },
+    {
+      "id": "lamp",
+      "val": 100,
+      "test": 0,
+      "peak": 0.2100108212982694,
+      "rises": [],
+      "falls": [],
+      "pass": true,
+      "delay": null,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 0.000105
+    },
+    {
+      "id": "lamp",
+      "val": 100,
+      "test": 1,
+      "peak": 0.7328923085234699,
+      "rises": [
+        1.172
+      ],
+      "falls": [],
+      "pass": false,
+      "delay": 0.972,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 0.000105
+    },
+    {
+      "id": "key",
+      "val": 10,
+      "test": 0,
+      "peak": 0.9999853002162714,
+      "rises": [
+        0.0021000000000000003,
+        0.0031000000000000003,
+        0.0041,
+        0.0095
+      ],
+      "falls": [
+        0.0026000000000000003,
+        0.0036000000000000003,
+        0.0091,
+        0.0099
+      ],
+      "pass": false,
+      "delay": -0.19790000000000002,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 1e-8
+    },
+    {
+      "id": "key",
+      "val": 10,
+      "test": 1,
+      "peak": 0.9999853002162714,
+      "rises": [
+        0.0021000000000000003,
+        0.0031000000000000003,
+        0.0041,
+        0.0095,
+        0.0131,
+        0.014100000000000001,
+        0.0151,
+        0.0205
+      ],
+      "falls": [
+        0.0026000000000000003,
+        0.0036000000000000003,
+        0.0091,
+        0.0099,
+        0.013600000000000001,
+        0.0146,
+        0.0201,
+        0.020900000000000002
+      ],
+      "pass": false,
+      "delay": -0.19790000000000002,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 1e-8
+    },
+    {
+      "id": "key",
+      "val": 10,
+      "test": 0,
+      "peak": 0.9999854002131625,
+      "rises": [
+        0.0021000000000000003,
+        0.0031000000000000003,
+        0.0041,
+        0.0095
+      ],
+      "falls": [
+        0.0026000000000000003,
+        0.0036000000000000003,
+        0.0091,
+        0.0099
+      ],
+      "pass": false,
+      "delay": -0.19790000000000002,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 9.499999999999999e-9
+    },
+    {
+      "id": "key",
+      "val": 10,
+      "test": 1,
+      "peak": 0.9999854002131625,
+      "rises": [
+        0.0021000000000000003,
+        0.0031000000000000003,
+        0.0041,
+        0.0095,
+        0.0131,
+        0.014100000000000001,
+        0.0151,
+        0.0205
+      ],
+      "falls": [
+        0.0026000000000000003,
+        0.0036000000000000003,
+        0.0091,
+        0.0099,
+        0.013600000000000001,
+        0.0146,
+        0.0201,
+        0.020900000000000002
+      ],
+      "pass": false,
+      "delay": -0.19790000000000002,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 9.499999999999999e-9
+    },
+    {
+      "id": "key",
+      "val": 10,
+      "test": 0,
+      "peak": 0.9999854002132302,
+      "rises": [
+        0.0021000000000000003,
+        0.0031000000000000003,
+        0.0041,
+        0.0095
+      ],
+      "falls": [
+        0.0026000000000000003,
+        0.0036000000000000003,
+        0.0091,
+        0.0099
+      ],
+      "pass": false,
+      "delay": -0.19790000000000002,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 1.0500000000000001e-8
+    },
+    {
+      "id": "key",
+      "val": 10,
+      "test": 1,
+      "peak": 0.9999854002132302,
+      "rises": [
+        0.0021000000000000003,
+        0.0031000000000000003,
+        0.0041,
+        0.0095,
+        0.0131,
+        0.014100000000000001,
+        0.0151,
+        0.0205
+      ],
+      "falls": [
+        0.0026000000000000003,
+        0.0036000000000000003,
+        0.0091,
+        0.0099,
+        0.013600000000000001,
+        0.0146,
+        0.0201,
+        0.020900000000000002
+      ],
+      "pass": false,
+      "delay": -0.19790000000000002,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 1.0500000000000001e-8
+    },
+    {
+      "id": "key",
+      "val": 10,
+      "test": 0,
+      "peak": 0.9999852002190089,
+      "rises": [
+        0.0021000000000000003,
+        0.0031000000000000003,
+        0.0041,
+        0.0095
+      ],
+      "falls": [
+        0.0026000000000000003,
+        0.0036000000000000003,
+        0.0091,
+        0.0099
+      ],
+      "pass": false,
+      "delay": -0.19790000000000002,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 9.499999999999999e-9
+    },
+    {
+      "id": "key",
+      "val": 10,
+      "test": 1,
+      "peak": 0.9999852002190089,
+      "rises": [
+        0.0021000000000000003,
+        0.0031000000000000003,
+        0.0041,
+        0.0095,
+        0.0131,
+        0.014100000000000001,
+        0.0151,
+        0.0205
+      ],
+      "falls": [
+        0.0026000000000000003,
+        0.0036000000000000003,
+        0.0091,
+        0.0099,
+        0.013600000000000001,
+        0.0146,
+        0.0201,
+        0.020900000000000002
+      ],
+      "pass": false,
+      "delay": -0.19790000000000002,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 9.499999999999999e-9
+    },
+    {
+      "id": "key",
+      "val": 10,
+      "test": 0,
+      "peak": 0.999985200219417,
+      "rises": [
+        0.0021000000000000003,
+        0.0031000000000000003,
+        0.0041,
+        0.0095
+      ],
+      "falls": [
+        0.0026000000000000003,
+        0.0036000000000000003,
+        0.0091,
+        0.0099
+      ],
+      "pass": false,
+      "delay": -0.19790000000000002,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 1.0500000000000001e-8
+    },
+    {
+      "id": "key",
+      "val": 10,
+      "test": 1,
+      "peak": 0.999985200219417,
+      "rises": [
+        0.0021000000000000003,
+        0.0031000000000000003,
+        0.0041,
+        0.0095,
+        0.0131,
+        0.014100000000000001,
+        0.0151,
+        0.0205
+      ],
+      "falls": [
+        0.0026000000000000003,
+        0.0036000000000000003,
+        0.0091,
+        0.0099,
+        0.013600000000000001,
+        0.0146,
+        0.0201,
+        0.020900000000000002
+      ],
+      "pass": false,
+      "delay": -0.19790000000000002,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 1.0500000000000001e-8
+    },
+    {
+      "id": "key",
+      "val": 47,
+      "test": 0,
+      "peak": 0.9999673427965694,
+      "rises": [
+        0.00245,
+        0.0033250000000000003,
+        0.0043
+      ],
+      "falls": [
+        0.0027500000000000003,
+        0.0038,
+        0.010100000000000001
+      ],
+      "pass": false,
+      "delay": -0.19755,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 4.7e-8
+    },
+    {
+      "id": "key",
+      "val": 47,
+      "test": 1,
+      "peak": 0.9999673430817761,
+      "rises": [
+        0.00245,
+        0.0033250000000000003,
+        0.0043,
+        0.01345,
+        0.014325000000000001,
+        0.015300000000000001
+      ],
+      "falls": [
+        0.0027500000000000003,
+        0.0038,
+        0.010100000000000001,
+        0.01375,
+        0.0148,
+        0.0211
+      ],
+      "pass": false,
+      "delay": -0.19755,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 4.7e-8
+    },
+    {
+      "id": "key",
+      "val": 47,
+      "test": 0,
+      "peak": 0.9999760936273258,
+      "rises": [
+        0.002425,
+        0.0033,
+        0.0043
+      ],
+      "falls": [
+        0.0027500000000000003,
+        0.0038,
+        0.010100000000000001
+      ],
+      "pass": false,
+      "delay": -0.197575,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 4.464999999999999e-8
+    },
+    {
+      "id": "key",
+      "val": 47,
+      "test": 1,
+      "peak": 0.9999760936999882,
+      "rises": [
+        0.002425,
+        0.0033,
+        0.0043,
+        0.013425000000000001,
+        0.0143,
+        0.015300000000000001
+      ],
+      "falls": [
+        0.0027500000000000003,
+        0.0038,
+        0.010100000000000001,
+        0.01375,
+        0.0148,
+        0.0211
+      ],
+      "pass": false,
+      "delay": -0.197575,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 4.464999999999999e-8
+    },
+    {
+      "id": "key",
+      "val": 47,
+      "test": 0,
+      "peak": 0.9999587549804771,
+      "rises": [
+        0.00245,
+        0.0033250000000000003,
+        0.004325
+      ],
+      "falls": [
+        0.0027500000000000003,
+        0.0038,
+        0.010125
+      ],
+      "pass": false,
+      "delay": -0.19755,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 4.935e-8
+    },
+    {
+      "id": "key",
+      "val": 47,
+      "test": 1,
+      "peak": 0.9999587556292001,
+      "rises": [
+        0.00245,
+        0.0033250000000000003,
+        0.004325,
+        0.01345,
+        0.014325000000000001,
+        0.015325
+      ],
+      "falls": [
+        0.0027500000000000003,
+        0.0038,
+        0.010125,
+        0.01375,
+        0.0148,
+        0.021125
+      ],
+      "pass": false,
+      "delay": -0.19755,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 4.935e-8
+    },
+    {
+      "id": "key",
+      "val": 47,
+      "test": 0,
+      "peak": 0.9999736171021589,
+      "rises": [
+        0.002425,
+        0.0033250000000000003,
+        0.0043
+      ],
+      "falls": [
+        0.0027500000000000003,
+        0.0038,
+        0.010100000000000001
+      ],
+      "pass": false,
+      "delay": -0.197575,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 4.464999999999999e-8
+    },
+    {
+      "id": "key",
+      "val": 47,
+      "test": 1,
+      "peak": 0.999973617216692,
+      "rises": [
+        0.002425,
+        0.0033250000000000003,
+        0.0043,
+        0.013425000000000001,
+        0.014325000000000001,
+        0.015300000000000001
+      ],
+      "falls": [
+        0.0027500000000000003,
+        0.0038,
+        0.010100000000000001,
+        0.01375,
+        0.0148,
+        0.0211
+      ],
+      "pass": false,
+      "delay": -0.197575,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 4.464999999999999e-8
+    },
+    {
+      "id": "key",
+      "val": 47,
+      "test": 0,
+      "peak": 0.9999527258369929,
+      "rises": [
+        0.002475,
+        0.00335,
+        0.004325
+      ],
+      "falls": [
+        0.0027500000000000003,
+        0.0038,
+        0.010125
+      ],
+      "pass": false,
+      "delay": -0.197525,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 4.935e-8
+    },
+    {
+      "id": "key",
+      "val": 47,
+      "test": 1,
+      "peak": 0.999952726816703,
+      "rises": [
+        0.002475,
+        0.00335,
+        0.004325,
+        0.013475,
+        0.014325000000000001,
+        0.015325
+      ],
+      "falls": [
+        0.0027500000000000003,
+        0.0038,
+        0.010125,
+        0.01375,
+        0.0148,
+        0.021125
+      ],
+      "pass": false,
+      "delay": -0.197525,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 4.935e-8
+    },
+    {
+      "id": "key",
+      "val": 150,
+      "test": 0,
+      "peak": 0.9752716864230907,
+      "rises": [
+        0.004825
+      ],
+      "falls": [
+        0.010875000000000001
+      ],
+      "pass": true,
+      "delay": -0.19517500000000002,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 1.5e-7
+    },
+    {
+      "id": "key",
+      "val": 150,
+      "test": 1,
+      "peak": 0.9761700381589982,
+      "rises": [
+        0.004825,
+        0.015775
+      ],
+      "falls": [
+        0.010875000000000001,
+        0.021875000000000002
+      ],
+      "pass": true,
+      "delay": -0.19517500000000002,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 1.5e-7
+    },
+    {
+      "id": "key",
+      "val": 150,
+      "test": 0,
+      "peak": 0.9801151188438609,
+      "rises": [
+        0.004775000000000001
+      ],
+      "falls": [
+        0.0108
+      ],
+      "pass": true,
+      "delay": -0.195225,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 1.4249999999999999e-7
+    },
+    {
+      "id": "key",
+      "val": 150,
+      "test": 1,
+      "peak": 0.9806969438222788,
+      "rises": [
+        0.004775000000000001,
+        0.015725
+      ],
+      "falls": [
+        0.0108,
+        0.0218
+      ],
+      "pass": true,
+      "delay": -0.195225,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 1.4249999999999999e-7
+    },
+    {
+      "id": "key",
+      "val": 150,
+      "test": 0,
+      "peak": 0.9717937810954251,
+      "rises": [
+        0.004875
+      ],
+      "falls": [
+        0.0109
+      ],
+      "pass": true,
+      "delay": -0.19512500000000002,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 1.575e-7
+    },
+    {
+      "id": "key",
+      "val": 150,
+      "test": 1,
+      "peak": 0.9729596056335045,
+      "rises": [
+        0.004875,
+        0.0158
+      ],
+      "falls": [
+        0.0109,
+        0.0219
+      ],
+      "pass": true,
+      "delay": -0.19512500000000002,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 1.575e-7
+    },
+    {
+      "id": "key",
+      "val": 150,
+      "test": 0,
+      "peak": 0.9786218532133482,
+      "rises": [
+        0.0048000000000000004
+      ],
+      "falls": [
+        0.010825000000000001
+      ],
+      "pass": true,
+      "delay": -0.1952,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 1.4249999999999999e-7
+    },
+    {
+      "id": "key",
+      "val": 150,
+      "test": 1,
+      "peak": 0.9792942164232792,
+      "rises": [
+        0.0048000000000000004,
+        0.01575
+      ],
+      "falls": [
+        0.010825000000000001,
+        0.021825
+      ],
+      "pass": true,
+      "delay": -0.1952,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 1.4249999999999999e-7
+    },
+    {
+      "id": "key",
+      "val": 150,
+      "test": 0,
+      "peak": 0.9698639201318583,
+      "rises": [
+        0.0049
+      ],
+      "falls": [
+        0.010925
+      ],
+      "pass": true,
+      "delay": -0.19510000000000002,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 1.575e-7
+    },
+    {
+      "id": "key",
+      "val": 150,
+      "test": 1,
+      "peak": 0.9711923336356757,
+      "rises": [
+        0.0049,
+        0.015825000000000002
+      ],
+      "falls": [
+        0.010925,
+        0.021925
+      ],
+      "pass": true,
+      "delay": -0.19510000000000002,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 1.575e-7
+    },
+    {
+      "id": "key",
+      "val": 680,
+      "test": 0,
+      "peak": 0.5794518538409046,
+      "rises": [],
+      "falls": [],
+      "pass": false,
+      "delay": null,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 6.8e-7
+    },
+    {
+      "id": "key",
+      "val": 680,
+      "test": 1,
+      "peak": 0.7071436582859117,
+      "rises": [
+        0.0179
+      ],
+      "falls": [],
+      "pass": false,
+      "delay": -0.1821,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 6.8e-7
+    },
+    {
+      "id": "key",
+      "val": 680,
+      "test": 0,
+      "peak": 0.6014503613134922,
+      "rises": [
+        0.009000000000000001
+      ],
+      "falls": [
+        0.012325000000000001
+      ],
+      "pass": false,
+      "delay": -0.191,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 6.459999999999999e-7
+    },
+    {
+      "id": "key",
+      "val": 680,
+      "test": 1,
+      "peak": 0.7214570236398858,
+      "rises": [
+        0.009000000000000001,
+        0.0177
+      ],
+      "falls": [
+        0.012325000000000001
+      ],
+      "pass": false,
+      "delay": -0.191,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 6.459999999999999e-7
+    },
+    {
+      "id": "key",
+      "val": 680,
+      "test": 0,
+      "peak": 0.5656331013639008,
+      "rises": [],
+      "falls": [],
+      "pass": false,
+      "delay": null,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 7.14e-7
+    },
+    {
+      "id": "key",
+      "val": 680,
+      "test": 1,
+      "peak": 0.697946212226626,
+      "rises": [
+        0.018025
+      ],
+      "falls": [],
+      "pass": false,
+      "delay": -0.181975,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 7.14e-7
+    },
+    {
+      "id": "key",
+      "val": 680,
+      "test": 0,
+      "peak": 0.5942654485547427,
+      "rises": [],
+      "falls": [],
+      "pass": false,
+      "delay": null,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 6.459999999999999e-7
+    },
+    {
+      "id": "key",
+      "val": 680,
+      "test": 1,
+      "peak": 0.7168232401274013,
+      "rises": [
+        0.017750000000000002
+      ],
+      "falls": [],
+      "pass": false,
+      "delay": -0.18225000000000002,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 6.459999999999999e-7
+    },
+    {
+      "id": "key",
+      "val": 680,
+      "test": 0,
+      "peak": 0.5585278701071871,
+      "rises": [],
+      "falls": [],
+      "pass": false,
+      "delay": null,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 7.14e-7
+    },
+    {
+      "id": "key",
+      "val": 680,
+      "test": 1,
+      "peak": 0.6931484102191693,
+      "rises": [
+        0.0181
+      ],
+      "falls": [],
+      "pass": false,
+      "delay": -0.1819,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 7.14e-7
+    },
+    {
+      "id": "heat",
+      "val": 32,
+      "test": 0,
+      "peak": 32.24698801612457,
+      "duty": 0.8458333333333333,
+      "low": 29.13705833002752,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 1,
+      "uncertain": 0,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 1.0000000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 32,
+      "test": 1,
+      "peak": 33.811279367020035,
+      "duty": 0.8833333333333333,
+      "low": 30.9213155617165,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 1,
+      "uncertain": 0,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 1.0000000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 32,
+      "test": 0,
+      "peak": 32.24698801612457,
+      "duty": 0.8458333333333333,
+      "low": 29.13705833002752,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 1,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 9.5e-8
+    },
+    {
+      "id": "heat",
+      "val": 32,
+      "test": 1,
+      "peak": 33.811279367020035,
+      "duty": 0.8833333333333333,
+      "low": 30.9213155617165,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 1,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 9.5e-8
+    },
+    {
+      "id": "heat",
+      "val": 32,
+      "test": 0,
+      "peak": 32.24698801612457,
+      "duty": 0.8458333333333333,
+      "low": 29.13705833002752,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 1,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 32,
+      "test": 1,
+      "peak": 33.811279367020035,
+      "duty": 0.8833333333333333,
+      "low": 30.9213155617165,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 1,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 32,
+      "test": 0,
+      "peak": 32.24698801612457,
+      "duty": 0.8458333333333333,
+      "low": 29.13705833002752,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 1,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 9.5e-8
+    },
+    {
+      "id": "heat",
+      "val": 32,
+      "test": 1,
+      "peak": 33.811279367020035,
+      "duty": 0.8833333333333333,
+      "low": 30.9213155617165,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 1,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 9.5e-8
+    },
+    {
+      "id": "heat",
+      "val": 32,
+      "test": 0,
+      "peak": 32.24698801612457,
+      "duty": 0.8458333333333333,
+      "low": 29.13705833002752,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 1,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 32,
+      "test": 1,
+      "peak": 33.811279367020035,
+      "duty": 0.8833333333333333,
+      "low": 30.9213155617165,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 1,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 36,
+      "test": 0,
+      "peak": 36.49818446134293,
+      "duty": 0.5958333333333333,
+      "low": 30.338525455964895,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 5,
+      "uncertain": 0,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 1.0000000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 36,
+      "test": 1,
+      "peak": 36.268625127609695,
+      "duty": 0.8208333333333333,
+      "low": 30.921332102044264,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 1,
+      "uncertain": 0,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 1.0000000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 36,
+      "test": 0,
+      "peak": 36.49818446134293,
+      "duty": 0.5958333333333333,
+      "low": 30.338525455964895,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 5,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 9.5e-8
+    },
+    {
+      "id": "heat",
+      "val": 36,
+      "test": 1,
+      "peak": 36.268625127609695,
+      "duty": 0.8208333333333333,
+      "low": 30.921332102044264,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 1,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 9.5e-8
+    },
+    {
+      "id": "heat",
+      "val": 36,
+      "test": 0,
+      "peak": 36.49818446134293,
+      "duty": 0.5958333333333333,
+      "low": 30.338525455964895,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 5,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 36,
+      "test": 1,
+      "peak": 36.268625127609695,
+      "duty": 0.8208333333333333,
+      "low": 30.921332102044264,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 1,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 36,
+      "test": 0,
+      "peak": 36.49818446134293,
+      "duty": 0.5958333333333333,
+      "low": 30.338525455964895,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 5,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 9.5e-8
+    },
+    {
+      "id": "heat",
+      "val": 36,
+      "test": 1,
+      "peak": 36.268625127609695,
+      "duty": 0.8208333333333333,
+      "low": 30.921332102044264,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 1,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 9.5e-8
+    },
+    {
+      "id": "heat",
+      "val": 36,
+      "test": 0,
+      "peak": 36.49818446134293,
+      "duty": 0.5958333333333333,
+      "low": 30.338525455964895,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 5,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 36,
+      "test": 1,
+      "peak": 36.268625127609695,
+      "duty": 0.8208333333333333,
+      "low": 30.921332102044264,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 1,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 38,
+      "test": 0,
+      "peak": 38.485214711807174,
+      "duty": 0.41805555555555557,
+      "low": 32.16155147893596,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 8,
+      "uncertain": 0,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 1.0000000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 38,
+      "test": 1,
+      "peak": 38.296832584960974,
+      "duty": 0.6472222222222223,
+      "low": 32.277245130755816,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 5,
+      "uncertain": 0,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 1.0000000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 38,
+      "test": 0,
+      "peak": 38.485214711807174,
+      "duty": 0.41805555555555557,
+      "low": 32.16155147893596,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 8,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 9.5e-8
+    },
+    {
+      "id": "heat",
+      "val": 38,
+      "test": 1,
+      "peak": 38.296832584960974,
+      "duty": 0.6472222222222223,
+      "low": 32.277245130755816,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 5,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 9.5e-8
+    },
+    {
+      "id": "heat",
+      "val": 38,
+      "test": 0,
+      "peak": 38.485214711807174,
+      "duty": 0.41805555555555557,
+      "low": 32.16155147893596,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 8,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 38,
+      "test": 1,
+      "peak": 38.296832584960974,
+      "duty": 0.6472222222222223,
+      "low": 32.277245130755816,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 5,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 38,
+      "test": 0,
+      "peak": 38.485214711807174,
+      "duty": 0.41805555555555557,
+      "low": 32.16155147893596,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 8,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 9.5e-8
+    },
+    {
+      "id": "heat",
+      "val": 38,
+      "test": 1,
+      "peak": 38.296832584960974,
+      "duty": 0.6472222222222223,
+      "low": 32.277245130755816,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 5,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 9.5e-8
+    },
+    {
+      "id": "heat",
+      "val": 38,
+      "test": 0,
+      "peak": 38.485214711807174,
+      "duty": 0.41805555555555557,
+      "low": 32.16155147893596,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 8,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 38,
+      "test": 1,
+      "peak": 38.296832584960974,
+      "duty": 0.6472222222222223,
+      "low": 32.277245130755816,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 5,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 42,
+      "test": 0,
+      "peak": 42.34410316530678,
+      "duty": 0.2638888888888889,
+      "low": 35.85883270865138,
+      "budget": true,
+      "safe": false,
+      "pass": false,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 1.0000000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 42,
+      "test": 1,
+      "peak": 42.54660145883689,
+      "duty": 0.3958333333333333,
+      "low": 36.03080563691466,
+      "budget": true,
+      "safe": false,
+      "pass": false,
+      "flips": 11,
+      "uncertain": 0,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 1.0000000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 42,
+      "test": 0,
+      "peak": 42.34410316530678,
+      "duty": 0.2638888888888889,
+      "low": 35.85883270865138,
+      "budget": true,
+      "safe": false,
+      "pass": false,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 9.5e-8
+    },
+    {
+      "id": "heat",
+      "val": 42,
+      "test": 1,
+      "peak": 42.54660145883689,
+      "duty": 0.3958333333333333,
+      "low": 36.03080563691466,
+      "budget": true,
+      "safe": false,
+      "pass": false,
+      "flips": 11,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 9.5e-8
+    },
+    {
+      "id": "heat",
+      "val": 42,
+      "test": 0,
+      "peak": 42.34410316530678,
+      "duty": 0.2638888888888889,
+      "low": 35.85883270865138,
+      "budget": true,
+      "safe": false,
+      "pass": false,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 42,
+      "test": 1,
+      "peak": 42.54660145883689,
+      "duty": 0.3958333333333333,
+      "low": 36.03080563691466,
+      "budget": true,
+      "safe": false,
+      "pass": false,
+      "flips": 11,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 42,
+      "test": 0,
+      "peak": 42.34410316530678,
+      "duty": 0.2638888888888889,
+      "low": 35.85883270865138,
+      "budget": true,
+      "safe": false,
+      "pass": false,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 9.5e-8
+    },
+    {
+      "id": "heat",
+      "val": 42,
+      "test": 1,
+      "peak": 42.54660145883689,
+      "duty": 0.3958333333333333,
+      "low": 36.03080563691466,
+      "budget": true,
+      "safe": false,
+      "pass": false,
+      "flips": 11,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 9.5e-8
+    },
+    {
+      "id": "heat",
+      "val": 42,
+      "test": 0,
+      "peak": 42.34410316530678,
+      "duty": 0.2638888888888889,
+      "low": 35.85883270865138,
+      "budget": true,
+      "safe": false,
+      "pass": false,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "heat",
+      "val": 42,
+      "test": 1,
+      "peak": 42.54660145883689,
+      "duty": 0.3958333333333333,
+      "low": 36.03080563691466,
+      "budget": true,
+      "safe": false,
+      "pass": false,
+      "flips": 11,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 40,
+      "test": 0,
+      "peak": 40.99601318841662,
+      "duty": 0.375,
+      "low": 27.50173448336705,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 1.0000000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 40,
+      "test": 1,
+      "peak": 41.556765387893066,
+      "duty": 0.5291666666666667,
+      "low": 27.947196896669606,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 11,
+      "uncertain": 0,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 1.0000000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 40,
+      "test": 0,
+      "peak": 40.99601318841662,
+      "duty": 0.375,
+      "low": 27.50173448336705,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 9.5e-8
+    },
+    {
+      "id": "tank",
+      "val": 40,
+      "test": 1,
+      "peak": 41.556765387893066,
+      "duty": 0.5291666666666667,
+      "low": 27.947196896669606,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 11,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 9.5e-8
+    },
+    {
+      "id": "tank",
+      "val": 40,
+      "test": 0,
+      "peak": 40.99601318841662,
+      "duty": 0.375,
+      "low": 27.50173448336705,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 40,
+      "test": 1,
+      "peak": 41.556765387893066,
+      "duty": 0.5291666666666667,
+      "low": 27.947196896669606,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 11,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 40,
+      "test": 0,
+      "peak": 40.99601318841662,
+      "duty": 0.375,
+      "low": 27.50173448336705,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 9.5e-8
+    },
+    {
+      "id": "tank",
+      "val": 40,
+      "test": 1,
+      "peak": 41.556765387893066,
+      "duty": 0.5291666666666667,
+      "low": 27.947196896669606,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 11,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 9.5e-8
+    },
+    {
+      "id": "tank",
+      "val": 40,
+      "test": 0,
+      "peak": 40.99601318841662,
+      "duty": 0.375,
+      "low": 27.50173448336705,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 40,
+      "test": 1,
+      "peak": 41.556765387893066,
+      "duty": 0.5291666666666667,
+      "low": 27.947196896669606,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 11,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 48,
+      "test": 0,
+      "peak": 48.99449171102887,
+      "duty": 0.35833333333333334,
+      "low": 35.52000042884334,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 1.0000000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 48,
+      "test": 1,
+      "peak": 49.47152863455502,
+      "duty": 0.5180555555555556,
+      "low": 35.92018673024852,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 1.0000000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 48,
+      "test": 0,
+      "peak": 48.99449171102887,
+      "duty": 0.35833333333333334,
+      "low": 35.52000042884334,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 9.5e-8
+    },
+    {
+      "id": "tank",
+      "val": 48,
+      "test": 1,
+      "peak": 49.47152863455502,
+      "duty": 0.5180555555555556,
+      "low": 35.92018673024852,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 9.5e-8
+    },
+    {
+      "id": "tank",
+      "val": 48,
+      "test": 0,
+      "peak": 48.99449171102887,
+      "duty": 0.35833333333333334,
+      "low": 35.52000042884334,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 48,
+      "test": 1,
+      "peak": 49.47152863455502,
+      "duty": 0.5180555555555556,
+      "low": 35.92018673024852,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 48,
+      "test": 0,
+      "peak": 48.99449171102887,
+      "duty": 0.35833333333333334,
+      "low": 35.52000042884334,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 9.5e-8
+    },
+    {
+      "id": "tank",
+      "val": 48,
+      "test": 1,
+      "peak": 49.47152863455502,
+      "duty": 0.5180555555555556,
+      "low": 35.92018673024852,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 9.5e-8
+    },
+    {
+      "id": "tank",
+      "val": 48,
+      "test": 0,
+      "peak": 48.99449171102887,
+      "duty": 0.35833333333333334,
+      "low": 35.52000042884334,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 48,
+      "test": 1,
+      "peak": 49.47152863455502,
+      "duty": 0.5180555555555556,
+      "low": 35.92018673024852,
+      "budget": false,
+      "safe": true,
+      "pass": false,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 52,
+      "test": 0,
+      "peak": 52.93457804373321,
+      "duty": 0.3416666666666667,
+      "low": 39.425494023958386,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 9,
+      "uncertain": 0,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 1.0000000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 52,
+      "test": 1,
+      "peak": 53.55424202793817,
+      "duty": 0.5,
+      "low": 39.892664441311986,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 1.0000000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 52,
+      "test": 0,
+      "peak": 52.93457804373321,
+      "duty": 0.3416666666666667,
+      "low": 39.425494023958386,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 9,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 9.5e-8
+    },
+    {
+      "id": "tank",
+      "val": 52,
+      "test": 1,
+      "peak": 53.55424202793817,
+      "duty": 0.5,
+      "low": 39.892664441311986,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 9.5e-8
+    },
+    {
+      "id": "tank",
+      "val": 52,
+      "test": 0,
+      "peak": 52.93457804373321,
+      "duty": 0.3416666666666667,
+      "low": 39.425494023958386,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 9,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 52,
+      "test": 1,
+      "peak": 53.55424202793817,
+      "duty": 0.5,
+      "low": 39.892664441311986,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 52,
+      "test": 0,
+      "peak": 52.93457804373321,
+      "duty": 0.3416666666666667,
+      "low": 39.425494023958386,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 9,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 9.5e-8
+    },
+    {
+      "id": "tank",
+      "val": 52,
+      "test": 1,
+      "peak": 53.55424202793817,
+      "duty": 0.5,
+      "low": 39.892664441311986,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 9.5e-8
+    },
+    {
+      "id": "tank",
+      "val": 52,
+      "test": 0,
+      "peak": 52.93457804373321,
+      "duty": 0.3416666666666667,
+      "low": 39.425494023958386,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 9,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 52,
+      "test": 1,
+      "peak": 53.55424202793817,
+      "duty": 0.5,
+      "low": 39.892664441311986,
+      "budget": true,
+      "safe": true,
+      "pass": true,
+      "flips": 10,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 60,
+      "test": 0,
+      "peak": 61.028822546049355,
+      "duty": 0.2763888888888889,
+      "low": 47.4523234378236,
+      "budget": true,
+      "safe": false,
+      "pass": false,
+      "flips": 9,
+      "uncertain": 0,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 1.0000000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 60,
+      "test": 1,
+      "peak": 61.41084722129597,
+      "duty": 0.4583333333333333,
+      "low": 47.84427014828186,
+      "budget": true,
+      "safe": false,
+      "pass": false,
+      "flips": 9,
+      "uncertain": 0,
+      "rm": 0,
+      "cm": 0,
+      "r": 10000,
+      "c": 1.0000000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 60,
+      "test": 0,
+      "peak": 61.028822546049355,
+      "duty": 0.2763888888888889,
+      "low": 47.4523234378236,
+      "budget": true,
+      "safe": false,
+      "pass": false,
+      "flips": 9,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 9.5e-8
+    },
+    {
+      "id": "tank",
+      "val": 60,
+      "test": 1,
+      "peak": 61.41084722129597,
+      "duty": 0.4583333333333333,
+      "low": 47.84427014828186,
+      "budget": true,
+      "safe": false,
+      "pass": false,
+      "flips": 9,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": -1,
+      "r": 9900,
+      "c": 9.5e-8
+    },
+    {
+      "id": "tank",
+      "val": 60,
+      "test": 0,
+      "peak": 61.028822546049355,
+      "duty": 0.2763888888888889,
+      "low": 47.4523234378236,
+      "budget": true,
+      "safe": false,
+      "pass": false,
+      "flips": 9,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 60,
+      "test": 1,
+      "peak": 61.41084722129597,
+      "duty": 0.4583333333333333,
+      "low": 47.84427014828186,
+      "budget": true,
+      "safe": false,
+      "pass": false,
+      "flips": 9,
+      "uncertain": 0,
+      "rm": -1,
+      "cm": 1,
+      "r": 9900,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 60,
+      "test": 0,
+      "peak": 61.028822546049355,
+      "duty": 0.2763888888888889,
+      "low": 47.4523234378236,
+      "budget": true,
+      "safe": false,
+      "pass": false,
+      "flips": 9,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 9.5e-8
+    },
+    {
+      "id": "tank",
+      "val": 60,
+      "test": 1,
+      "peak": 61.41084722129597,
+      "duty": 0.4583333333333333,
+      "low": 47.84427014828186,
+      "budget": true,
+      "safe": false,
+      "pass": false,
+      "flips": 9,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": -1,
+      "r": 10100,
+      "c": 9.5e-8
+    },
+    {
+      "id": "tank",
+      "val": 60,
+      "test": 0,
+      "peak": 61.028822546049355,
+      "duty": 0.2763888888888889,
+      "low": 47.4523234378236,
+      "budget": true,
+      "safe": false,
+      "pass": false,
+      "flips": 9,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 1.0500000000000001e-7
+    },
+    {
+      "id": "tank",
+      "val": 60,
+      "test": 1,
+      "peak": 61.41084722129597,
+      "duty": 0.4583333333333333,
+      "low": 47.84427014828186,
+      "budget": true,
+      "safe": false,
+      "pass": false,
+      "flips": 9,
+      "uncertain": 0,
+      "rm": 1,
+      "cm": 1,
+      "r": 10100,
+      "c": 1.0500000000000001e-7
+    }
+  ],
+  "goals": {
+    "lamp": {
+      "settings": [
+        10,
+        22,
+        47,
+        100
+      ],
+      "solution": 47
+    },
+    "key": {
+      "settings": [
+        10,
+        47,
+        150,
+        680
+      ],
+      "solution": 150
+    },
+    "heat": {
+      "settings": [
+        32,
+        36,
+        38,
+        42
+      ],
+      "solution": 38
+    },
+    "tank": {
+      "settings": [
+        40,
+        48,
+        52,
+        60
+      ],
+      "solution": 52
+    }
+  },
+  "rows": 110192
+}

@@ -1,0 +1,1426 @@
+{
+  "simulation": true,
+  "answers": [
+    {
+      "name": "door",
+      "answers": [
+        null,
+        null
+      ],
+      "completions": [
+        "10",
+        "01"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "door",
+      "answers": [
+        0,
+        null
+      ],
+      "completions": [
+        "01"
+      ],
+      "minimum": 0,
+      "query": 1
+    },
+    {
+      "name": "door",
+      "answers": [
+        1,
+        null
+      ],
+      "completions": [
+        "10"
+      ],
+      "minimum": 0,
+      "query": 1
+    },
+    {
+      "name": "door",
+      "answers": [
+        null,
+        0
+      ],
+      "completions": [
+        "10"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "door",
+      "answers": [
+        0,
+        0
+      ],
+      "completions": [],
+      "minimum": 1
+    },
+    {
+      "name": "door",
+      "answers": [
+        1,
+        0
+      ],
+      "completions": [
+        "10"
+      ],
+      "minimum": 0
+    },
+    {
+      "name": "door",
+      "answers": [
+        null,
+        1
+      ],
+      "completions": [
+        "01"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "door",
+      "answers": [
+        0,
+        1
+      ],
+      "completions": [
+        "01"
+      ],
+      "minimum": 0
+    },
+    {
+      "name": "door",
+      "answers": [
+        1,
+        1
+      ],
+      "completions": [],
+      "minimum": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "completions": [
+        "1000",
+        "0100",
+        "0010",
+        "0001",
+        "1110",
+        "1101",
+        "1011",
+        "0111"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        null,
+        null,
+        null
+      ],
+      "completions": [
+        "0100",
+        "0010",
+        "0001",
+        "0111"
+      ],
+      "minimum": 0,
+      "query": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        null,
+        null,
+        null
+      ],
+      "completions": [
+        "1000",
+        "1110",
+        "1101",
+        "1011"
+      ],
+      "minimum": 0,
+      "query": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        0,
+        null,
+        null
+      ],
+      "completions": [
+        "1000",
+        "0010",
+        "0001",
+        "1011"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        0,
+        null,
+        null
+      ],
+      "completions": [
+        "0010",
+        "0001"
+      ],
+      "minimum": 0,
+      "query": 2
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        0,
+        null,
+        null
+      ],
+      "completions": [
+        "1000",
+        "1011"
+      ],
+      "minimum": 0,
+      "query": 2
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        1,
+        null,
+        null
+      ],
+      "completions": [
+        "0100",
+        "1110",
+        "1101",
+        "0111"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        1,
+        null,
+        null
+      ],
+      "completions": [
+        "0100",
+        "0111"
+      ],
+      "minimum": 0,
+      "query": 2
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        1,
+        null,
+        null
+      ],
+      "completions": [
+        "1110",
+        "1101"
+      ],
+      "minimum": 0,
+      "query": 2
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        null,
+        0,
+        null
+      ],
+      "completions": [
+        "1000",
+        "0100",
+        "0001",
+        "1101"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        null,
+        0,
+        null
+      ],
+      "completions": [
+        "0100",
+        "0001"
+      ],
+      "minimum": 0,
+      "query": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        null,
+        0,
+        null
+      ],
+      "completions": [
+        "1000",
+        "1101"
+      ],
+      "minimum": 0,
+      "query": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        0,
+        0,
+        null
+      ],
+      "completions": [
+        "1000",
+        "0001"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        0,
+        0,
+        null
+      ],
+      "completions": [
+        "0001"
+      ],
+      "minimum": 0,
+      "query": 3
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        0,
+        0,
+        null
+      ],
+      "completions": [
+        "1000"
+      ],
+      "minimum": 0,
+      "query": 3
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        1,
+        0,
+        null
+      ],
+      "completions": [
+        "0100",
+        "1101"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        1,
+        0,
+        null
+      ],
+      "completions": [
+        "0100"
+      ],
+      "minimum": 0,
+      "query": 3
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        1,
+        0,
+        null
+      ],
+      "completions": [
+        "1101"
+      ],
+      "minimum": 0,
+      "query": 3
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        null,
+        1,
+        null
+      ],
+      "completions": [
+        "0010",
+        "1110",
+        "1011",
+        "0111"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        null,
+        1,
+        null
+      ],
+      "completions": [
+        "0010",
+        "0111"
+      ],
+      "minimum": 0,
+      "query": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        null,
+        1,
+        null
+      ],
+      "completions": [
+        "1110",
+        "1011"
+      ],
+      "minimum": 0,
+      "query": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        0,
+        1,
+        null
+      ],
+      "completions": [
+        "0010",
+        "1011"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        0,
+        1,
+        null
+      ],
+      "completions": [
+        "0010"
+      ],
+      "minimum": 0,
+      "query": 3
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        0,
+        1,
+        null
+      ],
+      "completions": [
+        "1011"
+      ],
+      "minimum": 0,
+      "query": 3
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        1,
+        1,
+        null
+      ],
+      "completions": [
+        "1110",
+        "0111"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        1,
+        1,
+        null
+      ],
+      "completions": [
+        "0111"
+      ],
+      "minimum": 0,
+      "query": 3
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        1,
+        1,
+        null
+      ],
+      "completions": [
+        "1110"
+      ],
+      "minimum": 0,
+      "query": 3
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        null,
+        null,
+        0
+      ],
+      "completions": [
+        "1000",
+        "0100",
+        "0010",
+        "1110"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        null,
+        null,
+        0
+      ],
+      "completions": [
+        "0100",
+        "0010"
+      ],
+      "minimum": 0,
+      "query": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        null,
+        null,
+        0
+      ],
+      "completions": [
+        "1000",
+        "1110"
+      ],
+      "minimum": 0,
+      "query": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "completions": [
+        "1000",
+        "0010"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        0,
+        null,
+        0
+      ],
+      "completions": [
+        "0010"
+      ],
+      "minimum": 0,
+      "query": 2
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        0,
+        null,
+        0
+      ],
+      "completions": [
+        "1000"
+      ],
+      "minimum": 0,
+      "query": 2
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        1,
+        null,
+        0
+      ],
+      "completions": [
+        "0100",
+        "1110"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        1,
+        null,
+        0
+      ],
+      "completions": [
+        "0100"
+      ],
+      "minimum": 0,
+      "query": 2
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        1,
+        null,
+        0
+      ],
+      "completions": [
+        "1110"
+      ],
+      "minimum": 0,
+      "query": 2
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        null,
+        0,
+        0
+      ],
+      "completions": [
+        "1000",
+        "0100"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        null,
+        0,
+        0
+      ],
+      "completions": [
+        "0100"
+      ],
+      "minimum": 0,
+      "query": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        null,
+        0,
+        0
+      ],
+      "completions": [
+        "1000"
+      ],
+      "minimum": 0,
+      "query": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        0,
+        0,
+        0
+      ],
+      "completions": [
+        "1000"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "completions": [],
+      "minimum": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "completions": [
+        "1000"
+      ],
+      "minimum": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        1,
+        0,
+        0
+      ],
+      "completions": [
+        "0100"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "completions": [
+        "0100"
+      ],
+      "minimum": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "completions": [],
+      "minimum": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        null,
+        1,
+        0
+      ],
+      "completions": [
+        "0010",
+        "1110"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        null,
+        1,
+        0
+      ],
+      "completions": [
+        "0010"
+      ],
+      "minimum": 0,
+      "query": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        null,
+        1,
+        0
+      ],
+      "completions": [
+        "1110"
+      ],
+      "minimum": 0,
+      "query": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        0,
+        1,
+        0
+      ],
+      "completions": [
+        "0010"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "completions": [
+        "0010"
+      ],
+      "minimum": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "completions": [],
+      "minimum": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        1,
+        1,
+        0
+      ],
+      "completions": [
+        "1110"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "completions": [],
+      "minimum": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "completions": [
+        "1110"
+      ],
+      "minimum": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        null,
+        null,
+        1
+      ],
+      "completions": [
+        "0001",
+        "1101",
+        "1011",
+        "0111"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        null,
+        null,
+        1
+      ],
+      "completions": [
+        "0001",
+        "0111"
+      ],
+      "minimum": 0,
+      "query": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        null,
+        null,
+        1
+      ],
+      "completions": [
+        "1101",
+        "1011"
+      ],
+      "minimum": 0,
+      "query": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        0,
+        null,
+        1
+      ],
+      "completions": [
+        "0001",
+        "1011"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        0,
+        null,
+        1
+      ],
+      "completions": [
+        "0001"
+      ],
+      "minimum": 0,
+      "query": 2
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        0,
+        null,
+        1
+      ],
+      "completions": [
+        "1011"
+      ],
+      "minimum": 0,
+      "query": 2
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        1,
+        null,
+        1
+      ],
+      "completions": [
+        "1101",
+        "0111"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        1,
+        null,
+        1
+      ],
+      "completions": [
+        "0111"
+      ],
+      "minimum": 0,
+      "query": 2
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        1,
+        null,
+        1
+      ],
+      "completions": [
+        "1101"
+      ],
+      "minimum": 0,
+      "query": 2
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        null,
+        0,
+        1
+      ],
+      "completions": [
+        "0001",
+        "1101"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        null,
+        0,
+        1
+      ],
+      "completions": [
+        "0001"
+      ],
+      "minimum": 0,
+      "query": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        null,
+        0,
+        1
+      ],
+      "completions": [
+        "1101"
+      ],
+      "minimum": 0,
+      "query": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        0,
+        0,
+        1
+      ],
+      "completions": [
+        "0001"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "completions": [
+        "0001"
+      ],
+      "minimum": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "completions": [],
+      "minimum": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        1,
+        0,
+        1
+      ],
+      "completions": [
+        "1101"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "completions": [],
+      "minimum": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "completions": [
+        "1101"
+      ],
+      "minimum": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        null,
+        1,
+        1
+      ],
+      "completions": [
+        "1011",
+        "0111"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        null,
+        1,
+        1
+      ],
+      "completions": [
+        "0111"
+      ],
+      "minimum": 0,
+      "query": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        null,
+        1,
+        1
+      ],
+      "completions": [
+        "1011"
+      ],
+      "minimum": 0,
+      "query": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        0,
+        1,
+        1
+      ],
+      "completions": [
+        "1011"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "completions": [],
+      "minimum": 1
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "completions": [
+        "1011"
+      ],
+      "minimum": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        null,
+        1,
+        1,
+        1
+      ],
+      "completions": [
+        "0111"
+      ],
+      "minimum": 0,
+      "query": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "completions": [
+        "0111"
+      ],
+      "minimum": 0
+    },
+    {
+      "name": "fern",
+      "answers": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "completions": [],
+      "minimum": 1
+    }
+  ],
+  "models": [
+    {
+      "name": "door",
+      "rule": "10",
+      "compared": true,
+      "logic": "single",
+      "directions": [
+        "low"
+      ]
+    },
+    {
+      "name": "door",
+      "rule": "01",
+      "compared": false,
+      "logic": "single",
+      "directions": [
+        "high"
+      ]
+    },
+    {
+      "name": "fern",
+      "rule": "1000",
+      "compared": true,
+      "logic": "all",
+      "directions": [
+        "low",
+        "low"
+      ]
+    },
+    {
+      "name": "fern",
+      "rule": "0100",
+      "compared": true,
+      "logic": "all",
+      "directions": [
+        "high",
+        "low"
+      ]
+    },
+    {
+      "name": "fern",
+      "rule": "0010",
+      "compared": false,
+      "logic": "all",
+      "directions": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "name": "fern",
+      "rule": "0001",
+      "compared": true,
+      "logic": "all",
+      "directions": [
+        "high",
+        "high"
+      ]
+    },
+    {
+      "name": "fern",
+      "rule": "1110",
+      "compared": true,
+      "logic": "any",
+      "directions": [
+        "low",
+        "low"
+      ]
+    },
+    {
+      "name": "fern",
+      "rule": "1101",
+      "compared": true,
+      "logic": "any",
+      "directions": [
+        "high",
+        "low"
+      ]
+    },
+    {
+      "name": "fern",
+      "rule": "1011",
+      "compared": true,
+      "logic": "any",
+      "directions": [
+        "low",
+        "high"
+      ]
+    },
+    {
+      "name": "fern",
+      "rule": "0111",
+      "compared": true,
+      "logic": "any",
+      "directions": [
+        "high",
+        "high"
+      ]
+    }
+  ],
+  "traces": [
+    {
+      "name": "fern",
+      "lane": 0,
+      "count": 400
+    },
+    {
+      "name": "fern",
+      "lane": 1,
+      "count": 400
+    },
+    {
+      "name": "path",
+      "lane": 0,
+      "count": 400
+    },
+    {
+      "name": "path",
+      "lane": 1,
+      "count": 400
+    },
+    {
+      "name": "door",
+      "lane": 0,
+      "count": 400
+    },
+    {
+      "name": "desk",
+      "lane": 0,
+      "count": 400
+    },
+    {
+      "name": "desk",
+      "lane": 1,
+      "count": 400
+    },
+    {
+      "name": "pool",
+      "lane": 0,
+      "count": 400
+    },
+    {
+      "name": "hush",
+      "lane": 0,
+      "count": 400
+    },
+    {
+      "name": "box",
+      "lane": 0,
+      "count": 400
+    },
+    {
+      "name": "box",
+      "lane": 1,
+      "count": 400
+    },
+    {
+      "name": "dusk",
+      "lane": 0,
+      "count": 400
+    }
+  ],
+  "edits": 8
+}

@@ -1,0 +1,8 @@
+test_pairs (__main__.Cold.test_pairs) ... ok
+test_station (__main__.Cold.test_station) ... ok
+test_timing (__main__.Cold.test_timing) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.030s
+
+OK

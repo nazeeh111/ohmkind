@@ -1,0 +1,14 @@
+# Response to the first independent review
+
+[Original return](bench-return.md) · [Edit tests](../checks/edits.cjs) · [Evidence tests](../checks/bench.cjs) · [Observed pin mapping](../checks/pins.cjs)
+
+I reproduced all four reported problems on the initial E packet. The release requires the revised behaviors below.
+
+1. **Board edits now belong to the workspace.** The pending project retains a prior inspection and a minimum acceptable next revision. Import through the bench, Studio, ordinary file intake and project restore applies the same revision check. A pending file can be saved and resumed. The original project-switch sequence now rejects the earlier record and links the next revision to the original failure. Seven routes and 24 stale or changed input refusals are in [the edit results](../data/edits.json).
+2. **E exports include a consistency check for the whole acquisition.** The redundant record covers samples, channel pair, timestamps, ID, fixture and inspection. The original failed project reopens as failed. A changed sample or altered metadata invalidates the saved comparison. This is a plain data consistency check. Anyone able to change both copies can make a consistent modification. A third-party file has no independent authenticity guarantee. Historical D files can predate this check.
+3. **The minimum recorded separation also applies across acquisitions.** Subtracting the maximum 190 ms route window from the modeled 405 ms start cadence gives a conservative 215 ms necessary separation. The earlier test accepted a one-nanosecond gap. Both that gap and 214,999,999 ns now fail. This timestamp check alone cannot prove switching or isolation. The raw converter independently checks the complete route history.
+4. **All seven tones can refute an estimate.** Tones near zero and unity gain remain outside the estimator. They still have to agree with its prediction within 0.5 dB and 5 degrees. DC and the whole separate step also have to agree. Both contradictory examples now produce an ambiguous result. The good and slow simulations retain their approximate 99 nF and 988 nF equivalent readings. This explanation is limited to a single series resistor and shunt capacitor with the recorded receiver load.
+
+## Additional finding from hands-on testing
+
+Flipping a reversible resistor produced a valid accepted circuit, but the old probe lookup used the original netlist terminal order. It could therefore label an input strip as the output. The E bundle derives lead labels and unused probe positions from the same conductor mapping as the plan proof, including jumpers. The reversed example's input, output and return moved to B2, C4 and A6. A separate test enumerates all 2,640 ordered three-strip assignments and resistor orientations, checks the actual hole numbers, and reads back the CSV, 3D labels and printable record.

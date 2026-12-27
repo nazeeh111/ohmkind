@@ -1,0 +1,35 @@
+{
+  "behaviors": [
+    [
+      "Soil moisture ≤ 30% and Light level ≥ 50% for 150 ms → flag raised.",
+      true,
+      false
+    ],
+    [
+      "Soil moisture ≤ 30% and Light level ≥ 50% for 150 ms → flag raised.",
+      true,
+      false
+    ],
+    [
+      "Soil moisture ≤ 30% and Light level ≥ 50% for 150 ms → flag raised.",
+      true,
+      false
+    ]
+  ],
+  "delta": [
+    {
+      "label": "Wait",
+      "from": "150 ms",
+      "to": "190 ms"
+    },
+    {
+      "label": "R1",
+      "from": "10000 Ω",
+      "to": "10004 Ω"
+    }
+  ],
+  "times": [
+    210,
+    220
+  ]
+}

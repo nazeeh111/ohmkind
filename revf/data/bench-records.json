@@ -1,0 +1,155 @@
+{
+  "physical": false,
+  "observations": [
+    {
+      "label": "Simulated AD2 before",
+      "revision": 7,
+      "origin": "simulated",
+      "matched": true,
+      "contact": 6,
+      "occupied": 6,
+      "identities": 3,
+      "signals": true,
+      "finding": "performance",
+      "pending": false,
+      "accepted": false
+    },
+    {
+      "label": "Simulated AD2 expired",
+      "revision": 8,
+      "origin": "none",
+      "contact": 0,
+      "occupied": null,
+      "identities": 0,
+      "signals": false,
+      "pending": true,
+      "accepted": false
+    },
+    {
+      "label": "Contact before",
+      "revision": 1,
+      "origin": "simulated",
+      "matched": false,
+      "contact": 5,
+      "occupied": 6,
+      "identities": 3,
+      "signals": false,
+      "finding": "contact",
+      "pending": false,
+      "accepted": false
+    },
+    {
+      "label": "Contact replayed",
+      "revision": 2,
+      "origin": "simulated",
+      "matched": true,
+      "contact": 6,
+      "occupied": 6,
+      "identities": 3,
+      "signals": true,
+      "finding": "healthy",
+      "pending": false,
+      "accepted": true
+    },
+    {
+      "label": "Simulated AD2 after",
+      "revision": 8,
+      "origin": "simulated",
+      "matched": true,
+      "contact": 6,
+      "occupied": 6,
+      "identities": 3,
+      "signals": true,
+      "finding": "healthy",
+      "pending": false,
+      "accepted": true
+    },
+    {
+      "label": "Restarted example",
+      "revision": 7,
+      "origin": "simulated",
+      "matched": true,
+      "contact": 6,
+      "occupied": 6,
+      "identities": 3,
+      "signals": true,
+      "finding": "performance",
+      "pending": false,
+      "accepted": false
+    },
+    {
+      "label": "Imported SDK pair before",
+      "revision": 7,
+      "origin": "simulated",
+      "matched": true,
+      "contact": 6,
+      "occupied": 6,
+      "identities": 3,
+      "signals": true,
+      "finding": "performance",
+      "pending": false,
+      "accepted": false
+    },
+    {
+      "label": "Imported edit pending",
+      "revision": 8,
+      "origin": "none",
+      "contact": 0,
+      "occupied": null,
+      "identities": 0,
+      "signals": false,
+      "pending": true,
+      "accepted": false
+    },
+    {
+      "label": "No substitution from a successful example",
+      "revision": 8,
+      "origin": "none",
+      "contact": 0,
+      "occupied": null,
+      "identities": 0,
+      "signals": false,
+      "pending": true,
+      "accepted": false
+    },
+    {
+      "label": "Imported after",
+      "revision": 8,
+      "origin": "simulated",
+      "matched": true,
+      "contact": 6,
+      "occupied": 6,
+      "identities": 3,
+      "signals": true,
+      "finding": "healthy",
+      "pending": false,
+      "accepted": true
+    }
+  ],
+  "refused": [
+    [
+      "pending netlist",
+      "The board changed. Save the pending recheck while waiting for new evidence."
+    ],
+    [
+      "pending trace",
+      "These controls require a current record."
+    ],
+    [
+      "contact export",
+      "The as-built circuit is incomplete."
+    ],
+    [
+      "use demo as user evidence",
+      "A real bench needs a fresh independent file."
+    ],
+    [
+      "reuse previous acquisition",
+      "These readings predate your edit. Keep the circuit disconnected."
+    ],
+    [
+      "nonmonotonic SDK data",
+      "The recorded blocks cannot fit the receiver cadence and settling windows."
+    ]
+  ]
+}

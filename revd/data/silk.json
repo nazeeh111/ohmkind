@@ -1,0 +1,48 @@
+{
+  "guide": {
+    "marks": [
+      "U1"
+    ],
+    "strokes": 81,
+    "sampled_mask_gap_mm": 0.305
+  },
+  "scope": {
+    "marks": [
+      "U1",
+      "U2",
+      "U3",
+      "U4",
+      "U5"
+    ],
+    "strokes": 88,
+    "sampled_mask_gap_mm": 0.305
+  },
+  "cold": {
+    "marks": [
+      "U1",
+      "U2"
+    ],
+    "strokes": 77,
+    "sampled_mask_gap_mm": 0.305
+  },
+  "kelvin": {
+    "marks": [
+      "U1",
+      "U2"
+    ],
+    "strokes": 72,
+    "sampled_mask_gap_mm": 0.4775
+  },
+  "cutoff": {
+    "marks": [
+      "U1",
+      "U2",
+      "U3",
+      "U4",
+      "K1",
+      "K2"
+    ],
+    "strokes": 97,
+    "sampled_mask_gap_mm": 0.4525
+  }
+}

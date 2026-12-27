@@ -1,0 +1,2 @@
+AC-only RC import verified. 6800 ohms, 100 nF. Source and nonpolar placement retained. Loaded DC, step, magnitude and phase practice checks passed.
+AC-only RC import verified. 1000 ohms, 100 nF. Source and nonpolar placement retained. Loaded DC, step, magnitude and phase practice checks passed.

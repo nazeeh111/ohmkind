@@ -1,0 +1,4 @@
+const fs=require('node:fs')
+const code=fs.readFileSync('BenchGuide-C.html','utf8').split('<script>')[1].split('</script>')[0]
+// Execute the assembled local application logic, leaving out only the DOM mount call.
+module.exports=new Function(code.replace(/\nmount\(\)\s*$/,'')+'\nreturn {KIT,initial,handle,exportData,readSession,renderScreen,widthOf,parseDesign,planLayout,provePlan,adapt,exercise,makeProject,place,testBuild,reportCopy,fix,observe:observation,assess,basis,verifyRepair,identify,practiceSweep,resolveSweep,background,Watch,takeFrame,matchLabels,applyContact,updateContactAge,fileMonitor,serialClient,decodeADC,codes,contactStatus,decodeParts,serialMask,rows,sockets,si,scoreTrace,envelope,prediction,tune,withValues,partValue,inventoryFor,groupPins,reconstructEvidence,clone,stableKey}')()

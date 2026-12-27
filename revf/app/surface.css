@@ -1,0 +1,14 @@
+body {background:#f2f5f1}
+#app button[data-key^=f-]{transition:background-color .12s ease}
+#app:not(.reader) button[data-key^=f-]:hover{background:#184b380b;box-shadow:inset 0 0 0 1px #0e593725}
+#app:not(.reader) button[data-key^=f-]:active{background:#0b716423}
+#app button[data-key^=f-]:focus-visible{outline:3px solid #15479a;outline-offset:2px}
+#app .field#in-ideaF,#app .field#in-noteF,#app .field#in-shelfRF,#app .field#in-shelfCF {font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif}
+#app.reader pre{white-space:pre-wrap}
+#app.reader details{padding: .5rem 0}
+@media (prefers-reduced-motion:reduce){#app button[data-key^=f-]{transition:none}}
+
+button[data-key^="sensor:"]{cursor:ew-resize;touch-action:pan-y}
+#app:not(.reader) button[data-key^="f-hot:"]:hover{background:#74b8ac0b;box-shadow:inset 0 0 0 1px #193b3714}
+#app:not(.reader) button[data-key^="sensor:"]:active{background:#04655509}
+#app button[data-key^="sensor:"]:focus-visible{outline:3px solid #2f69a1;outline-offset:2px}

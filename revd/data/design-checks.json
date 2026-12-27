@@ -1,0 +1,326 @@
+{
+  "Filter at 330 Hz": {
+    "goal": {
+      "spec": {
+        "mode": "lowpass",
+        "target": 330,
+        "band": 10
+      },
+      "l": 297,
+      "h": 363.00000000000006,
+      "nominal": 328.69006351736255,
+      "min": 309.94821443804943,
+      "max": 349.4756947523909,
+      "margin": 0.039237013448634644,
+      "pass": true,
+      "inRange": true,
+      "bounds": [
+        {
+          "mask": 0,
+          "values": {
+            "R1": 21780,
+            "C1": 2.09e-8
+          },
+          "value": 349.4756947523909,
+          "inside": true
+        },
+        {
+          "mask": 1,
+          "values": {
+            "R1": 22220,
+            "C1": 2.09e-8
+          },
+          "value": 342.55547349870307,
+          "inside": true
+        },
+        {
+          "mask": 2,
+          "values": {
+            "R1": 21780,
+            "C1": 2.31e-8
+          },
+          "value": 316.20971188017074,
+          "inside": true
+        },
+        {
+          "mask": 3,
+          "values": {
+            "R1": 22220,
+            "C1": 2.31e-8
+          },
+          "value": 309.94821443804943,
+          "inside": true
+        }
+      ],
+      "ranked": [
+        {
+          "ref": "C1",
+          "tol": 0.05,
+          "ends": [
+            345.984607537601,
+            313.05093517863384
+          ],
+          "impact": 0.05240770915223772
+        },
+        {
+          "ref": "R1",
+          "tol": 0.01,
+          "ends": [
+            332.0153924788746,
+            325.44091531183807
+          ],
+          "impact": 0.010076754428824457
+        }
+      ]
+    },
+    "measured": {
+      "status": "unresolved",
+      "low": 100,
+      "high": 1000,
+      "why": "The sample interval or measurement allowance crosses the limit."
+    }
+  },
+  "Block DC at 100 Hz": {
+    "goal": {
+      "spec": {
+        "mode": "highpass",
+        "target": 100,
+        "band": 10
+      },
+      "l": 90,
+      "h": 110.00000000000001,
+      "nominal": 99.48354120295922,
+      "min": 93.80853536105109,
+      "max": 105.77744719598239,
+      "margin": 0.03808535361051085,
+      "pass": true,
+      "inRange": true,
+      "bounds": [
+        {
+          "mask": 0,
+          "values": {
+            "C1": 9.499999999999999e-8,
+            "R1": 15840
+          },
+          "value": 105.77744719598239,
+          "inside": true
+        },
+        {
+          "mask": 1,
+          "values": {
+            "C1": 1.05e-7,
+            "R1": 15840
+          },
+          "value": 95.70363227353796,
+          "inside": true
+        },
+        {
+          "mask": 2,
+          "values": {
+            "C1": 9.499999999999999e-8,
+            "R1": 16160
+          },
+          "value": 103.68287138073119,
+          "inside": true
+        },
+        {
+          "mask": 3,
+          "values": {
+            "C1": 1.05e-7,
+            "R1": 16160
+          },
+          "value": 93.80853536105109,
+          "inside": true
+        }
+      ],
+      "ranked": [
+        {
+          "ref": "C1",
+          "tol": 0.05,
+          "ends": [
+            104.72078345923627,
+            94.74510424342155
+          ],
+          "impact": 0.05237242256277057
+        },
+        {
+          "ref": "R1",
+          "tol": 0.01,
+          "ends": [
+            100.4900075902174,
+            98.5001321947288
+          ],
+          "impact": 0.01006466387258186
+        }
+      ]
+    },
+    "measured": {
+      "status": "unresolved",
+      "low": 30,
+      "high": 300,
+      "why": "The sample interval or measurement allowance crosses the limit."
+    }
+  },
+  "Delay by 2 ms": {
+    "goal": {
+      "spec": {
+        "mode": "delay",
+        "target": 2,
+        "band": 10
+      },
+      "l": 1.8,
+      "h": 2.2,
+      "nominal": 1.9964032204344957,
+      "min": 1.877625132019311,
+      "max": 2.117177527769482,
+      "margin": 0.038812566009655436,
+      "pass": true,
+      "inRange": true,
+      "bounds": [
+        {
+          "mask": 0,
+          "values": {
+            "R1": 15840,
+            "C1": 1.7099999999999998e-7
+          },
+          "value": 1.877625132019311,
+          "inside": true
+        },
+        {
+          "mask": 1,
+          "values": {
+            "R1": 16160,
+            "C1": 1.7099999999999998e-7
+          },
+          "value": 1.9155555827824764,
+          "inside": true
+        },
+        {
+          "mask": 2,
+          "values": {
+            "R1": 15840,
+            "C1": 1.89e-7
+          },
+          "value": 2.075254626382299,
+          "inside": true
+        },
+        {
+          "mask": 3,
+          "values": {
+            "R1": 16160,
+            "C1": 1.89e-7
+          },
+          "value": 2.117177527769482,
+          "inside": true
+        }
+      ],
+      "ranked": [
+        {
+          "ref": "C1",
+          "tol": 0.05,
+          "ends": [
+            1.8965903604341199,
+            2.096216080430697
+          ],
+          "impact": 0.04990643000018791
+        },
+        {
+          "ref": "R1",
+          "tol": 0.01,
+          "ends": [
+            1.9764398792148776,
+            2.0163665552779766
+          ],
+          "impact": 0.009981670609809035
+        }
+      ]
+    },
+    "measured": {
+      "status": "unresolved",
+      "low": 1.65,
+      "high": 2.4000000000000004,
+      "why": "The sample interval or measurement allowance crosses the limit."
+    }
+  },
+  "Reduce to 0.9 V": {
+    "goal": {
+      "spec": {
+        "mode": "divider",
+        "target": 0.9,
+        "band": 10
+      },
+      "l": 0.81,
+      "h": 0.9900000000000001,
+      "nominal": 0.8999912700846802,
+      "min": 0.890991357829325,
+      "max": 0.9089911832400185,
+      "margin": 0.08999039758813887,
+      "pass": true,
+      "inRange": true,
+      "bounds": [
+        {
+          "mask": 0,
+          "values": {
+            "R1": 9900,
+            "R2": 9900
+          },
+          "value": 0.8999913150838094,
+          "inside": true
+        },
+        {
+          "mask": 1,
+          "values": {
+            "R1": 10100,
+            "R2": 9900
+          },
+          "value": 0.890991357829325,
+          "inside": true
+        },
+        {
+          "mask": 2,
+          "values": {
+            "R1": 9900,
+            "R2": 10100
+          },
+          "value": 0.9089911832400185,
+          "inside": true
+        },
+        {
+          "mask": 3,
+          "values": {
+            "R1": 10100,
+            "R2": 10100
+          },
+          "value": 0.8999912250855557,
+          "inside": true
+        }
+      ],
+      "ranked": [
+        {
+          "ref": "R1",
+          "tol": 0.01,
+          "ends": [
+            0.9045138620073444,
+            0.8955136793005526
+          ],
+          "impact": 0.005025102136293603
+        },
+        {
+          "ref": "R2",
+          "tol": 0.01,
+          "ends": [
+            0.895468723387271,
+            0.9044688160935581
+          ],
+          "impact": 0.005025051886010163
+        }
+      ]
+    },
+    "measured": {
+      "status": "pass",
+      "low": 0.8803331096479154,
+      "high": 0.9203331096479155,
+      "why": "The full estimated interval is inside the target."
+    }
+  }
+}

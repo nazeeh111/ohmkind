@@ -1,0 +1,16 @@
+{
+  "format": "BenchGuide-D-recipe-1",
+  "kit": "passive",
+  "steps": [
+    {"place": "C1.1", "at": "E7"},
+    {"action": "assemble"},
+    {"action": "inspect", "expect": "healthy"},
+    {"change": "R1", "value": "4.7k", "expect": null},
+    {"action": "inspect", "expect": "healthy"},
+    {"case": "capacitance", "expect": "capacitance"},
+    {"repair": true, "ratio": 0.1, "expect": null},
+    {"action": "inspect", "expect": "capacitance", "verified": false},
+    {"repair": true, "ratio": 1, "expect": null},
+    {"action": "inspect", "expect": "healthy", "verified": true}
+  ]
+}

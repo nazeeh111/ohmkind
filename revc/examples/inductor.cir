@@ -1,0 +1,6 @@
+* Damped RLC low-pass
+V1 in 0 1
+R1 in tap 680
+L1 tap out 10m
+C1 out 0 220n
+.end

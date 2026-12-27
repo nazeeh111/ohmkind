@@ -1,0 +1,3 @@
+# Acquisition timing regression
+
+The first integrated receiver test and a rerun of the B mock timed out when CPU work for synthetic samples took longer than the hardware deadline. The mocks now use deterministic virtual time and preserve a separate, deliberately late 240 ms read that trips and calls OFF. This timing is never a physical result. No production deadline was extended. A distinct issue was found in the B link. Inter-request sleep was charged to the next active slot. The link now waits while off before starting the active timer, with a repeated spacing check in pair. The receiver test uses the real serial protocol implementation against a simulated clock and verifies the 405 ms minimum start spacing and clean instrument release.

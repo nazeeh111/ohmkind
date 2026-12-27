@@ -1,0 +1,1967 @@
+{
+  "method": "Two fixed rules from feedback-project.json. Demand and circuit corners varied without retuning. Separate failure stresses.",
+  "counterexample": {
+    "peak_c": 38.84624910687666,
+    "duty": 0.35138888888888886,
+    "gate_changes": 16,
+    "max_system_delta_c": 0,
+    "nominal_dc_v": 0.9999853002160868,
+    "substitute_dc_v": 0.9999853002160868,
+    "sample_s": 0.00005,
+    "nominal_step_v": [
+      0.04872875154055016,
+      0.09511699540140504,
+      0.1392431059066583,
+      0.18121739650843965,
+      0.2211448011980744,
+      0.2591251368367239,
+      0.29525335269341213,
+      0.32961976781427305,
+      0.36231029681643234,
+      0.39340666467099855,
+      0.42298661101211255,
+      0.4511240844828189,
+      0.4778894276036165,
+      0.5033495526258525,
+      0.527568108809584,
+      0.5506056415440971,
+      0.5725197437088774,
+      0.5933651996534276,
+      0.613194122155877,
+      0.6320560827027717,
+      0.6499982354157429,
+      0.6670654349348606,
+      0.6833003485533802,
+      0.698743562884211,
+      0.7134336853247718,
+      0.7274074405738877,
+      0.7406997624420191,
+      0.7533438811843436,
+      0.7653714065750208,
+      0.7768124069303203,
+      0.7876954842781698,
+      0.7980478458620422,
+      0.8078953721579403,
+      0.8172626815745156,
+      0.8261731919980738,
+      0.8346491793363211,
+      0.8427118332072138,
+      0.850381309912126,
+      0.857676782825771,
+      0.8646164903288446,
+      0.8712177814032233,
+      0.8774971590037014,
+      0.8834703213146966,
+      0.8891522009950611,
+      0.8945570025091122,
+      0.8996982376372054,
+      0.9045887592546269,
+      0.9092407934632504,
+      0.9136659701562868,
+      0.9178753520925357,
+      0.9218794625528257,
+      0.9256883116477815,
+      0.929311421342686,
+      0.9327578492620001,
+      0.93603621133305,
+      0.9391547033254891,
+      0.9421211213403826,
+      0.9449428813001388,
+      0.947627037488008,
+      0.9501803001834993
+    ],
+    "substitute_step_v": [
+      0.00498369518161231,
+      0.009946275294652862,
+      0.014884104491459533,
+      0.019797306217466046,
+      0.024686003302420816,
+      0.029550317963457723,
+      0.0343903718081515,
+      0.03920628583755793,
+      0.04399818044923885,
+      0.048766175440272105,
+      0.05351039001024647,
+      0.058230942764241594,
+      0.06292795171579316,
+      0.0676015342898432,
+      0.07225180732567572,
+      0.07687888707983767,
+      0.08148288922904534,
+      0.08606392887307625,
+      0.09062212053764676,
+      0.09515757817727502,
+      0.09967041517812995,
+      0.10416074436086588,
+      0.10862867798344301,
+      0.1130743277439339,
+      0.11749780478331588,
+      0.12189921968824957,
+      0.1262786824938436,
+      0.13063630268640541,
+      0.13497218920617834,
+      0.13928645045006538,
+      0.1435791942743388,
+      0.1478505279973367,
+      0.15210055840214587,
+      0.1563293917392716,
+      0.1605371337292936,
+      0.16472388956550918,
+      0.1688897639165631,
+      0.1730348609290643,
+      0.17715928423018942,
+      0.1812631369302736,
+      0.18534652162538806,
+      0.18940954039990537,
+      0.1934522948290511,
+      0.19747488598144347,
+      0.20147741442161998,
+      0.20545998021255155,
+      0.2094226829181441,
+      0.21336562160572745,
+      0.2172888948485324,
+      0.2211926007281546,
+      0.22507683683700688,
+      0.22894170028075894,
+      0.2327872876807651,
+      0.23661369517647962,
+      0.24042101842786034,
+      0.24420935261776022,
+      0.24797879245430682,
+      0.25172943217326976,
+      0.2554613655404171,
+      0.2591746858538592
+    ],
+    "one_ms_v": [
+      0.6320560827027717,
+      0.09515757817727502
+    ]
+  },
+  "original": "average 4\nabove 0.85\nbelow 0.65\nhold 2\noutput led",
+  "proposal": "average 3\nabove 0.71\nbelow 0.63\nhold 2\noutput led",
+  "design": "V1 in 0 1.0000000000e+0\nR1 in out 1.0000000000e+4\nC1 out 0 1.0000000000e-7",
+  "summary_excluding_wrong_value": {
+    "none": {
+      "1": {
+        "n": 5,
+        "original": {
+          "under_limit": 0,
+          "peak_max_c": 44.36285874388329,
+          "duty_max": 0.21805555555555556
+        },
+        "proposal": {
+          "under_limit": 5,
+          "peak_max_c": 38.84624910687666,
+          "duty_max": 0.35138888888888886
+        }
+      },
+      "0.75": {
+        "n": 5,
+        "original": {
+          "under_limit": 0,
+          "peak_max_c": 44.1175320247353,
+          "duty_max": 0.10694444444444444
+        },
+        "proposal": {
+          "under_limit": 5,
+          "peak_max_c": 38.607104348613554,
+          "duty_max": 0.19583333333333333
+        }
+      },
+      "1.25": {
+        "n": 5,
+        "original": {
+          "under_limit": 0,
+          "peak_max_c": 44.519663626433804,
+          "duty_max": 0.35833333333333334
+        },
+        "proposal": {
+          "under_limit": 5,
+          "peak_max_c": 39.0408814517731,
+          "duty_max": 0.49027777777777776
+        }
+      }
+    },
+    "stuck": {
+      "1": {
+        "n": 5,
+        "original": {
+          "under_limit": 0,
+          "peak_max_c": 57.40040170887107,
+          "duty_max": 0.6708333333333333
+        },
+        "proposal": {
+          "under_limit": 0,
+          "peak_max_c": 57.40040170887107,
+          "duty_max": 0.7416666666666667
+        }
+      },
+      "0.75": {
+        "n": 5,
+        "original": {
+          "under_limit": 0,
+          "peak_max_c": 48.550301281653304,
+          "duty_max": 0.5430555555555555
+        },
+        "proposal": {
+          "under_limit": 0,
+          "peak_max_c": 48.550301281653304,
+          "duty_max": 0.675
+        }
+      },
+      "1.25": {
+        "n": 5,
+        "original": {
+          "under_limit": 0,
+          "peak_max_c": 66.25050213608885,
+          "duty_max": 0.7277777777777777
+        },
+        "proposal": {
+          "under_limit": 0,
+          "peak_max_c": 66.25050213608885,
+          "duty_max": 0.7763888888888889
+        }
+      }
+    },
+    "drift": {
+      "1": {
+        "n": 5,
+        "original": {
+          "under_limit": 0,
+          "peak_max_c": 50.22378184748701,
+          "duty_max": 0.08472222222222223
+        },
+        "proposal": {
+          "under_limit": 0,
+          "peak_max_c": 44.7422882932059,
+          "duty_max": 0.1527777777777778
+        }
+      },
+      "0.75": {
+        "n": 5,
+        "original": {
+          "under_limit": 0,
+          "peak_max_c": 48.550301281653304,
+          "duty_max": 0
+        },
+        "proposal": {
+          "under_limit": 0,
+          "peak_max_c": 44.47960612411818,
+          "duty_max": 0.044444444444444446
+        }
+      },
+      "1.25": {
+        "n": 5,
+        "original": {
+          "under_limit": 0,
+          "peak_max_c": 50.4278603665074,
+          "duty_max": 0.19444444444444445
+        },
+        "proposal": {
+          "under_limit": 0,
+          "peak_max_c": 44.90294835909171,
+          "duty_max": 0.27361111111111114
+        }
+      }
+    },
+    "open": {
+      "1": {
+        "n": 5,
+        "original": {
+          "under_limit": 0,
+          "peak_max_c": 57.40040170887107,
+          "duty_max": 0
+        },
+        "proposal": {
+          "under_limit": 0,
+          "peak_max_c": 57.40040170887107,
+          "duty_max": 0
+        }
+      },
+      "0.75": {
+        "n": 5,
+        "original": {
+          "under_limit": 0,
+          "peak_max_c": 48.550301281653304,
+          "duty_max": 0
+        },
+        "proposal": {
+          "under_limit": 0,
+          "peak_max_c": 48.550301281653304,
+          "duty_max": 0
+        }
+      },
+      "1.25": {
+        "n": 5,
+        "original": {
+          "under_limit": 0,
+          "peak_max_c": 66.25050213608885,
+          "duty_max": 0
+        },
+        "proposal": {
+          "under_limit": 0,
+          "peak_max_c": 66.25050213608885,
+          "duty_max": 0
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "load": 0.75,
+      "corner": "nominal",
+      "fault": "none",
+      "ohms": 10000,
+      "farads": 1.0000000000000001e-7,
+      "original": {
+        "peak_c": 44.1175320247353,
+        "above_s": 78,
+        "duty": 0.10694444444444444,
+        "changes": 4,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 38.607104348613554,
+        "above_s": 0,
+        "duty": 0.19583333333333333,
+        "changes": 12,
+        "clipped": 0,
+        "meets_ceiling": true
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "nominal",
+      "fault": "stuck",
+      "ohms": 10000,
+      "farads": 1.0000000000000001e-7,
+      "original": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0.5430555555555555,
+        "changes": 1,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0.675,
+        "changes": 1,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "nominal",
+      "fault": "drift",
+      "ohms": 10000,
+      "farads": 1.0000000000000001e-7,
+      "original": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 44.47960612411818,
+        "above_s": 116,
+        "duty": 0.044444444444444446,
+        "changes": 4,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "nominal",
+      "fault": "open",
+      "ohms": 10000,
+      "farads": 1.0000000000000001e-7,
+      "original": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "low-low",
+      "fault": "none",
+      "ohms": 9900,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 44.1175320247353,
+        "above_s": 78,
+        "duty": 0.10694444444444444,
+        "changes": 4,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 38.607104348613554,
+        "above_s": 0,
+        "duty": 0.19583333333333333,
+        "changes": 12,
+        "clipped": 0,
+        "meets_ceiling": true
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "low-low",
+      "fault": "stuck",
+      "ohms": 9900,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0.5430555555555555,
+        "changes": 1,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0.675,
+        "changes": 1,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "low-low",
+      "fault": "drift",
+      "ohms": 9900,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 44.47960612411818,
+        "above_s": 116,
+        "duty": 0.044444444444444446,
+        "changes": 4,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "low-low",
+      "fault": "open",
+      "ohms": 9900,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "low-high",
+      "fault": "none",
+      "ohms": 9900,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 44.1175320247353,
+        "above_s": 78,
+        "duty": 0.10694444444444444,
+        "changes": 4,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 38.607104348613554,
+        "above_s": 0,
+        "duty": 0.19583333333333333,
+        "changes": 12,
+        "clipped": 0,
+        "meets_ceiling": true
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "low-high",
+      "fault": "stuck",
+      "ohms": 9900,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0.5430555555555555,
+        "changes": 1,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0.675,
+        "changes": 1,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "low-high",
+      "fault": "drift",
+      "ohms": 9900,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 44.47960612411818,
+        "above_s": 116,
+        "duty": 0.044444444444444446,
+        "changes": 4,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "low-high",
+      "fault": "open",
+      "ohms": 9900,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "high-low",
+      "fault": "none",
+      "ohms": 10100,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 44.1175320247353,
+        "above_s": 78,
+        "duty": 0.10694444444444444,
+        "changes": 4,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 38.607104348613554,
+        "above_s": 0,
+        "duty": 0.19583333333333333,
+        "changes": 12,
+        "clipped": 0,
+        "meets_ceiling": true
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "high-low",
+      "fault": "stuck",
+      "ohms": 10100,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0.5430555555555555,
+        "changes": 1,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0.675,
+        "changes": 1,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "high-low",
+      "fault": "drift",
+      "ohms": 10100,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 44.47960612411818,
+        "above_s": 116,
+        "duty": 0.044444444444444446,
+        "changes": 4,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "high-low",
+      "fault": "open",
+      "ohms": 10100,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "high-high",
+      "fault": "none",
+      "ohms": 10100,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 44.1175320247353,
+        "above_s": 78,
+        "duty": 0.10694444444444444,
+        "changes": 4,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 38.607104348613554,
+        "above_s": 0,
+        "duty": 0.19583333333333333,
+        "changes": 12,
+        "clipped": 0,
+        "meets_ceiling": true
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "high-high",
+      "fault": "stuck",
+      "ohms": 10100,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0.5430555555555555,
+        "changes": 1,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0.675,
+        "changes": 1,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "high-high",
+      "fault": "drift",
+      "ohms": 10100,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 44.47960612411818,
+        "above_s": 116,
+        "duty": 0.044444444444444446,
+        "changes": 4,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "high-high",
+      "fault": "open",
+      "ohms": 10100,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "wrong-capacitor",
+      "fault": "none",
+      "ohms": 10000,
+      "farads": 0.0000010000000000000002,
+      "original": {
+        "peak_c": 44.1175320247353,
+        "above_s": 78,
+        "duty": 0.10694444444444444,
+        "changes": 4,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 38.607104348613554,
+        "above_s": 0,
+        "duty": 0.19583333333333333,
+        "changes": 12,
+        "clipped": 0,
+        "meets_ceiling": true
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "wrong-capacitor",
+      "fault": "stuck",
+      "ohms": 10000,
+      "farads": 0.0000010000000000000002,
+      "original": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0.5430555555555555,
+        "changes": 1,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0.675,
+        "changes": 1,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "wrong-capacitor",
+      "fault": "drift",
+      "ohms": 10000,
+      "farads": 0.0000010000000000000002,
+      "original": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 44.47960612411818,
+        "above_s": 116,
+        "duty": 0.044444444444444446,
+        "changes": 4,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 0.75,
+      "corner": "wrong-capacitor",
+      "fault": "open",
+      "ohms": 10000,
+      "farads": 0.0000010000000000000002,
+      "original": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 48.550301281653304,
+        "above_s": 116,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1,
+      "corner": "nominal",
+      "fault": "none",
+      "ohms": 10000,
+      "farads": 1.0000000000000001e-7,
+      "original": {
+        "peak_c": 44.36285874388329,
+        "above_s": 74.5,
+        "duty": 0.21805555555555556,
+        "changes": 7,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 38.84624910687666,
+        "above_s": 0,
+        "duty": 0.35138888888888886,
+        "changes": 16,
+        "clipped": 0,
+        "meets_ceiling": true
+      }
+    },
+    {
+      "load": 1,
+      "corner": "nominal",
+      "fault": "stuck",
+      "ohms": 10000,
+      "farads": 1.0000000000000001e-7,
+      "original": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0.6708333333333333,
+        "changes": 1,
+        "clipped": 413,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0.7416666666666667,
+        "changes": 1,
+        "clipped": 413,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1,
+      "corner": "nominal",
+      "fault": "drift",
+      "ohms": 10000,
+      "farads": 1.0000000000000001e-7,
+      "original": {
+        "peak_c": 50.22378184748701,
+        "above_s": 130.75,
+        "duty": 0.08472222222222223,
+        "changes": 4,
+        "clipped": 11,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 44.7422882932059,
+        "above_s": 130.75,
+        "duty": 0.1527777777777778,
+        "changes": 12,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1,
+      "corner": "nominal",
+      "fault": "open",
+      "ohms": 10000,
+      "farads": 1.0000000000000001e-7,
+      "original": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 413,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 413,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1,
+      "corner": "low-low",
+      "fault": "none",
+      "ohms": 9900,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 44.36285874388329,
+        "above_s": 74.5,
+        "duty": 0.21805555555555556,
+        "changes": 7,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 38.84624910687666,
+        "above_s": 0,
+        "duty": 0.35138888888888886,
+        "changes": 16,
+        "clipped": 0,
+        "meets_ceiling": true
+      }
+    },
+    {
+      "load": 1,
+      "corner": "low-low",
+      "fault": "stuck",
+      "ohms": 9900,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0.6708333333333333,
+        "changes": 1,
+        "clipped": 413,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0.7416666666666667,
+        "changes": 1,
+        "clipped": 413,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1,
+      "corner": "low-low",
+      "fault": "drift",
+      "ohms": 9900,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 50.22378184748701,
+        "above_s": 130.75,
+        "duty": 0.08472222222222223,
+        "changes": 4,
+        "clipped": 11,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 44.7422882932059,
+        "above_s": 130.75,
+        "duty": 0.1527777777777778,
+        "changes": 12,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1,
+      "corner": "low-low",
+      "fault": "open",
+      "ohms": 9900,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 413,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 413,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1,
+      "corner": "low-high",
+      "fault": "none",
+      "ohms": 9900,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 44.36285874388329,
+        "above_s": 74.5,
+        "duty": 0.21805555555555556,
+        "changes": 7,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 38.84624910687666,
+        "above_s": 0,
+        "duty": 0.35138888888888886,
+        "changes": 16,
+        "clipped": 0,
+        "meets_ceiling": true
+      }
+    },
+    {
+      "load": 1,
+      "corner": "low-high",
+      "fault": "stuck",
+      "ohms": 9900,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0.6708333333333333,
+        "changes": 1,
+        "clipped": 413,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0.7416666666666667,
+        "changes": 1,
+        "clipped": 413,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1,
+      "corner": "low-high",
+      "fault": "drift",
+      "ohms": 9900,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 50.22378184748701,
+        "above_s": 130.75,
+        "duty": 0.08472222222222223,
+        "changes": 4,
+        "clipped": 11,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 44.7422882932059,
+        "above_s": 130.75,
+        "duty": 0.1527777777777778,
+        "changes": 12,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1,
+      "corner": "low-high",
+      "fault": "open",
+      "ohms": 9900,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 413,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 413,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1,
+      "corner": "high-low",
+      "fault": "none",
+      "ohms": 10100,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 44.36285874388329,
+        "above_s": 74.5,
+        "duty": 0.21805555555555556,
+        "changes": 7,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 38.84624910687666,
+        "above_s": 0,
+        "duty": 0.35138888888888886,
+        "changes": 16,
+        "clipped": 0,
+        "meets_ceiling": true
+      }
+    },
+    {
+      "load": 1,
+      "corner": "high-low",
+      "fault": "stuck",
+      "ohms": 10100,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0.6708333333333333,
+        "changes": 1,
+        "clipped": 413,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0.7416666666666667,
+        "changes": 1,
+        "clipped": 413,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1,
+      "corner": "high-low",
+      "fault": "drift",
+      "ohms": 10100,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 50.22378184748701,
+        "above_s": 130.75,
+        "duty": 0.08472222222222223,
+        "changes": 4,
+        "clipped": 11,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 44.7422882932059,
+        "above_s": 130.75,
+        "duty": 0.1527777777777778,
+        "changes": 12,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1,
+      "corner": "high-low",
+      "fault": "open",
+      "ohms": 10100,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 413,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 413,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1,
+      "corner": "high-high",
+      "fault": "none",
+      "ohms": 10100,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 44.36285874388329,
+        "above_s": 74.5,
+        "duty": 0.21805555555555556,
+        "changes": 7,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 38.84624910687666,
+        "above_s": 0,
+        "duty": 0.35138888888888886,
+        "changes": 16,
+        "clipped": 0,
+        "meets_ceiling": true
+      }
+    },
+    {
+      "load": 1,
+      "corner": "high-high",
+      "fault": "stuck",
+      "ohms": 10100,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0.6708333333333333,
+        "changes": 1,
+        "clipped": 413,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0.7416666666666667,
+        "changes": 1,
+        "clipped": 413,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1,
+      "corner": "high-high",
+      "fault": "drift",
+      "ohms": 10100,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 50.22378184748701,
+        "above_s": 130.75,
+        "duty": 0.08472222222222223,
+        "changes": 4,
+        "clipped": 11,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 44.7422882932059,
+        "above_s": 130.75,
+        "duty": 0.1527777777777778,
+        "changes": 12,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1,
+      "corner": "high-high",
+      "fault": "open",
+      "ohms": 10100,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 413,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 413,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1,
+      "corner": "wrong-capacitor",
+      "fault": "none",
+      "ohms": 10000,
+      "farads": 0.0000010000000000000002,
+      "original": {
+        "peak_c": 44.36285874388329,
+        "above_s": 74.5,
+        "duty": 0.21805555555555556,
+        "changes": 7,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 38.84624910687666,
+        "above_s": 0,
+        "duty": 0.35138888888888886,
+        "changes": 16,
+        "clipped": 0,
+        "meets_ceiling": true
+      }
+    },
+    {
+      "load": 1,
+      "corner": "wrong-capacitor",
+      "fault": "stuck",
+      "ohms": 10000,
+      "farads": 0.0000010000000000000002,
+      "original": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0.6708333333333333,
+        "changes": 1,
+        "clipped": 413,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0.7416666666666667,
+        "changes": 1,
+        "clipped": 413,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1,
+      "corner": "wrong-capacitor",
+      "fault": "drift",
+      "ohms": 10000,
+      "farads": 0.0000010000000000000002,
+      "original": {
+        "peak_c": 50.22378184748701,
+        "above_s": 130.75,
+        "duty": 0.08472222222222223,
+        "changes": 4,
+        "clipped": 11,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 44.7422882932059,
+        "above_s": 130.75,
+        "duty": 0.1527777777777778,
+        "changes": 12,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1,
+      "corner": "wrong-capacitor",
+      "fault": "open",
+      "ohms": 10000,
+      "farads": 0.0000010000000000000002,
+      "original": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 413,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 57.40040170887107,
+        "above_s": 130.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 413,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "nominal",
+      "fault": "none",
+      "ohms": 10000,
+      "farads": 1.0000000000000001e-7,
+      "original": {
+        "peak_c": 44.519663626433804,
+        "above_s": 64,
+        "duty": 0.35833333333333334,
+        "changes": 8,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 39.0408814517731,
+        "above_s": 0,
+        "duty": 0.49027777777777776,
+        "changes": 15,
+        "clipped": 0,
+        "meets_ceiling": true
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "nominal",
+      "fault": "stuck",
+      "ohms": 10000,
+      "farads": 1.0000000000000001e-7,
+      "original": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0.7277777777777777,
+        "changes": 1,
+        "clipped": 482,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0.7763888888888889,
+        "changes": 1,
+        "clipped": 482,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "nominal",
+      "fault": "drift",
+      "ohms": 10000,
+      "farads": 1.0000000000000001e-7,
+      "original": {
+        "peak_c": 50.4278603665074,
+        "above_s": 137.75,
+        "duty": 0.19444444444444445,
+        "changes": 8,
+        "clipped": 25,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 44.90294835909171,
+        "above_s": 137.75,
+        "duty": 0.27361111111111114,
+        "changes": 18,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "nominal",
+      "fault": "open",
+      "ohms": 10000,
+      "farads": 1.0000000000000001e-7,
+      "original": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 482,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 482,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "low-low",
+      "fault": "none",
+      "ohms": 9900,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 44.519663626433804,
+        "above_s": 64,
+        "duty": 0.35833333333333334,
+        "changes": 8,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 39.0408814517731,
+        "above_s": 0,
+        "duty": 0.49027777777777776,
+        "changes": 15,
+        "clipped": 0,
+        "meets_ceiling": true
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "low-low",
+      "fault": "stuck",
+      "ohms": 9900,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0.7277777777777777,
+        "changes": 1,
+        "clipped": 482,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0.7763888888888889,
+        "changes": 1,
+        "clipped": 482,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "low-low",
+      "fault": "drift",
+      "ohms": 9900,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 50.4278603665074,
+        "above_s": 137.75,
+        "duty": 0.19444444444444445,
+        "changes": 8,
+        "clipped": 25,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 44.90294835909171,
+        "above_s": 137.75,
+        "duty": 0.27361111111111114,
+        "changes": 18,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "low-low",
+      "fault": "open",
+      "ohms": 9900,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 482,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 482,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "low-high",
+      "fault": "none",
+      "ohms": 9900,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 44.519663626433804,
+        "above_s": 64,
+        "duty": 0.35833333333333334,
+        "changes": 8,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 39.0408814517731,
+        "above_s": 0,
+        "duty": 0.49027777777777776,
+        "changes": 15,
+        "clipped": 0,
+        "meets_ceiling": true
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "low-high",
+      "fault": "stuck",
+      "ohms": 9900,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0.7277777777777777,
+        "changes": 1,
+        "clipped": 482,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0.7763888888888889,
+        "changes": 1,
+        "clipped": 482,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "low-high",
+      "fault": "drift",
+      "ohms": 9900,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 50.4278603665074,
+        "above_s": 137.75,
+        "duty": 0.19444444444444445,
+        "changes": 8,
+        "clipped": 25,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 44.90294835909171,
+        "above_s": 137.75,
+        "duty": 0.27361111111111114,
+        "changes": 18,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "low-high",
+      "fault": "open",
+      "ohms": 9900,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 482,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 482,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "high-low",
+      "fault": "none",
+      "ohms": 10100,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 44.519663626433804,
+        "above_s": 64,
+        "duty": 0.35833333333333334,
+        "changes": 8,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 39.0408814517731,
+        "above_s": 0,
+        "duty": 0.49027777777777776,
+        "changes": 15,
+        "clipped": 0,
+        "meets_ceiling": true
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "high-low",
+      "fault": "stuck",
+      "ohms": 10100,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0.7277777777777777,
+        "changes": 1,
+        "clipped": 482,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0.7763888888888889,
+        "changes": 1,
+        "clipped": 482,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "high-low",
+      "fault": "drift",
+      "ohms": 10100,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 50.4278603665074,
+        "above_s": 137.75,
+        "duty": 0.19444444444444445,
+        "changes": 8,
+        "clipped": 25,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 44.90294835909171,
+        "above_s": 137.75,
+        "duty": 0.27361111111111114,
+        "changes": 18,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "high-low",
+      "fault": "open",
+      "ohms": 10100,
+      "farads": 9.5e-8,
+      "original": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 482,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 482,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "high-high",
+      "fault": "none",
+      "ohms": 10100,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 44.519663626433804,
+        "above_s": 64,
+        "duty": 0.35833333333333334,
+        "changes": 8,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 39.0408814517731,
+        "above_s": 0,
+        "duty": 0.49027777777777776,
+        "changes": 15,
+        "clipped": 0,
+        "meets_ceiling": true
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "high-high",
+      "fault": "stuck",
+      "ohms": 10100,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0.7277777777777777,
+        "changes": 1,
+        "clipped": 482,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0.7763888888888889,
+        "changes": 1,
+        "clipped": 482,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "high-high",
+      "fault": "drift",
+      "ohms": 10100,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 50.4278603665074,
+        "above_s": 137.75,
+        "duty": 0.19444444444444445,
+        "changes": 8,
+        "clipped": 25,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 44.90294835909171,
+        "above_s": 137.75,
+        "duty": 0.27361111111111114,
+        "changes": 18,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "high-high",
+      "fault": "open",
+      "ohms": 10100,
+      "farads": 1.0500000000000001e-7,
+      "original": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 482,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 482,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "wrong-capacitor",
+      "fault": "none",
+      "ohms": 10000,
+      "farads": 0.0000010000000000000002,
+      "original": {
+        "peak_c": 44.519663626433804,
+        "above_s": 64,
+        "duty": 0.35833333333333334,
+        "changes": 8,
+        "clipped": 0,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 39.0408814517731,
+        "above_s": 0,
+        "duty": 0.49027777777777776,
+        "changes": 15,
+        "clipped": 0,
+        "meets_ceiling": true
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "wrong-capacitor",
+      "fault": "stuck",
+      "ohms": 10000,
+      "farads": 0.0000010000000000000002,
+      "original": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0.7277777777777777,
+        "changes": 1,
+        "clipped": 482,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0.7763888888888889,
+        "changes": 1,
+        "clipped": 482,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "wrong-capacitor",
+      "fault": "drift",
+      "ohms": 10000,
+      "farads": 0.0000010000000000000002,
+      "original": {
+        "peak_c": 50.4278603665074,
+        "above_s": 137.75,
+        "duty": 0.19444444444444445,
+        "changes": 8,
+        "clipped": 25,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 44.90294835909171,
+        "above_s": 137.75,
+        "duty": 0.27361111111111114,
+        "changes": 18,
+        "clipped": 0,
+        "meets_ceiling": false
+      }
+    },
+    {
+      "load": 1.25,
+      "corner": "wrong-capacitor",
+      "fault": "open",
+      "ohms": 10000,
+      "farads": 0.0000010000000000000002,
+      "original": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 482,
+        "meets_ceiling": false
+      },
+      "proposal": {
+        "peak_c": 66.25050213608885,
+        "above_s": 137.75,
+        "duty": 0,
+        "changes": 0,
+        "clipped": 482,
+        "meets_ceiling": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "mode": "real temporary file, simulated picker, synthetic observations",
+  "elapsed_ms": 9936,
+  "final_writer_sequence": 465,
+  "distinct_frames": 1,
+  "reads": 1,
+  "read_p95_ms": 6,
+  "max_io_ms": 0,
+  "redraws": [
+    {
+      "at_ms": 9322,
+      "sequence": 1,
+      "revision": 1,
+      "state": "contact",
+      "verified": false
+    },
+    {
+      "at_ms": 9919,
+      "sequence": 0,
+      "revision": 0,
+      "state": "expired",
+      "verified": false
+    }
+  ],
+  "alert": "Station timed out. The last readings have expired.",
+  "notes": "Failed first wall-clock test. A delayed poll closed an active file after the first contact view. The earlier monitor did not check whether a fresher writer packet was available before closing."
+}

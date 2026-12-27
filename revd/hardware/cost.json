@@ -1,0 +1,23 @@
+{
+  "currency": "USD",
+  "per_stage": {
+    "guide": 39.66,
+    "scope": 32.14,
+    "cold": 39.62,
+    "cutoff": 21.01,
+    "kelvin": 24.52,
+    "safety": 160.0,
+    "existing": 0.0,
+    "optional": 35.0,
+    "basic": 3.5
+  },
+  "tiers": {
+    "software": 0,
+    "stock": 3.5,
+    "guide": 39.66,
+    "with_receiver": 71.8,
+    "engineering_set": 316.95,
+    "with_camera": 351.95
+  },
+  "previous_set": 735.76
+}

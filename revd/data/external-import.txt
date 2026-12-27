@@ -1,0 +1,4 @@
+8 file inputs passed
+11 project layouts, simulations and saves passed
+Seven guided repairs, wrong replacement, stale records, rechecks and session resumption passed
+3D picking, alternatives, drawn designs, goal synthesis, tolerance tuning, controller, lessons, imports and refusals passed.

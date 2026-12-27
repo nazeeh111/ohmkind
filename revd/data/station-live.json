@@ -1,0 +1,197 @@
+{
+  "mode": "real temporary file, simulated picker, synthetic observations",
+  "elapsed_ms": 77242,
+  "final_writer_sequence": 465,
+  "distinct_frames": 423,
+  "reads": 528,
+  "read_p95_ms": 389,
+  "max_io_ms": 374,
+  "last_accepted_wall_ms": 76421,
+  "redraws": [
+    {
+      "at_ms": 2053,
+      "sequence": 1,
+      "revision": 1,
+      "age_ms": 59,
+      "state": "contact",
+      "verified": false
+    },
+    {
+      "at_ms": 8559,
+      "sequence": 42,
+      "revision": 1,
+      "age_ms": 626,
+      "state": "withheld",
+      "verified": false
+    },
+    {
+      "at_ms": 8712,
+      "sequence": 43,
+      "revision": 1,
+      "age_ms": 605,
+      "state": "contact",
+      "verified": false
+    },
+    {
+      "at_ms": 34538,
+      "sequence": 207,
+      "revision": 1,
+      "age_ms": 776,
+      "state": "withheld",
+      "verified": false
+    },
+    {
+      "at_ms": 34597,
+      "sequence": 208,
+      "revision": 1,
+      "age_ms": 665,
+      "state": "contact",
+      "verified": false
+    },
+    {
+      "at_ms": 34699,
+      "sequence": 208,
+      "revision": 1,
+      "age_ms": 776,
+      "state": "withheld",
+      "verified": false
+    },
+    {
+      "at_ms": 34773,
+      "sequence": 209,
+      "revision": 1,
+      "age_ms": 152,
+      "state": "contact",
+      "verified": false
+    },
+    {
+      "at_ms": 45023,
+      "sequence": 274,
+      "revision": 1,
+      "age_ms": 703,
+      "state": "withheld",
+      "verified": false
+    },
+    {
+      "at_ms": 45407,
+      "sequence": 275,
+      "revision": 1,
+      "age_ms": 722,
+      "state": "contact",
+      "verified": false
+    },
+    {
+      "at_ms": 45425,
+      "sequence": 275,
+      "revision": 1,
+      "age_ms": 924,
+      "state": "withheld",
+      "verified": false
+    },
+    {
+      "at_ms": 45582,
+      "sequence": 277,
+      "revision": 1,
+      "age_ms": 207,
+      "state": "contact",
+      "verified": false
+    },
+    {
+      "at_ms": 47831,
+      "sequence": 288,
+      "revision": 1,
+      "age_ms": 857,
+      "state": "withheld",
+      "verified": false
+    },
+    {
+      "at_ms": 48088,
+      "sequence": 290,
+      "revision": 1,
+      "age_ms": 286,
+      "state": "contact",
+      "verified": false
+    },
+    {
+      "at_ms": 49588,
+      "sequence": 301,
+      "revision": 2,
+      "age_ms": 6,
+      "state": "pending",
+      "verified": false
+    },
+    {
+      "at_ms": 52997,
+      "sequence": 326,
+      "revision": 2,
+      "age_ms": 59,
+      "state": "healthy",
+      "verified": true
+    },
+    {
+      "at_ms": 53609,
+      "sequence": 326,
+      "revision": 2,
+      "age_ms": 583,
+      "state": "withheld",
+      "verified": false
+    },
+    {
+      "at_ms": 53740,
+      "sequence": 330,
+      "revision": 2,
+      "age_ms": 7,
+      "state": "healthy",
+      "verified": true
+    },
+    {
+      "at_ms": 61964,
+      "sequence": 375,
+      "revision": 2,
+      "age_ms": 760,
+      "state": "withheld",
+      "verified": false
+    },
+    {
+      "at_ms": 62239,
+      "sequence": 377,
+      "revision": 2,
+      "age_ms": 399,
+      "state": "healthy",
+      "verified": true
+    },
+    {
+      "at_ms": 75712,
+      "sequence": 460,
+      "revision": 2,
+      "age_ms": 764,
+      "state": "withheld",
+      "verified": false
+    },
+    {
+      "at_ms": 75803,
+      "sequence": 462,
+      "revision": 2,
+      "age_ms": 78,
+      "state": "healthy",
+      "verified": true
+    },
+    {
+      "at_ms": 77239,
+      "sequence": 465,
+      "revision": 2,
+      "age_ms": 815,
+      "state": "withheld",
+      "verified": false
+    },
+    {
+      "at_ms": 77242,
+      "sequence": 0,
+      "revision": 0,
+      "age_ms": null,
+      "state": "expired",
+      "verified": false
+    }
+  ],
+  "alert": "Invalid or expired station update."
+}

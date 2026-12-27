@@ -1,0 +1,800 @@
+{
+  "physical": false,
+  "layouts": [
+    {
+      "board": "guide",
+      "alternate": {
+        "R1.1": "C5",
+        "R1.2": "C7",
+        "C1.1": "B7",
+        "C1.2": "B9",
+        "V1.1": "A5",
+        "V1.2": "A9"
+      },
+      "sites": [
+        "B5",
+        "A7",
+        "C9"
+      ],
+      "observed": "* BenchGuide D observed connectivity, revision 7\n* Simulated readings. N numbers are measured conductor groups.\n* Return is the independently reported negative supply terminal.\n* Capacitor type follows the record where supplied, otherwise the declared model. Check physical polarity independently.\nR1 N5 N7 1.000000000000e+4\nC1 N7 0 2.200000000000e-6\nV1 N5 0 1.000000000000e+0\n.end\n"
+    },
+    {
+      "board": "mini",
+      "channel": "B",
+      "map": {
+        "R1.1": "B1",
+        "R1.2": "B7",
+        "C1.1": "D7",
+        "C1.2": "D12",
+        "V1.1": "A1",
+        "V1.2": "A12"
+      },
+      "sites": [
+        "C1",
+        "A7",
+        "B12"
+      ]
+    }
+  ],
+  "repairs": [
+    {
+      "id": "contact",
+      "skin": "guide",
+      "lead": "R1.1",
+      "hole": "C5",
+      "initial": "contact",
+      "occupied": 6,
+      "good": 5,
+      "poor": 1,
+      "dc": null,
+      "signals": false,
+      "attempts": 1,
+      "recheck": {
+        "failed": [],
+        "repeat": [
+          "structure",
+          "identity",
+          "dc",
+          "step",
+          "db",
+          "phase"
+        ],
+        "from": 1,
+        "to": 2,
+        "accepted": true,
+        "before": "contact",
+        "after": "healthy"
+      },
+      "goals": 102,
+      "events": [
+        [
+          "e-reveal",
+          "look"
+        ],
+        [
+          "e-reveal",
+          "signal"
+        ],
+        [
+          "e-reveal",
+          "contact"
+        ],
+        [
+          "e-fix",
+          "apply"
+        ],
+        [
+          "e-recheck",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "capacitance",
+      "skin": "guide",
+      "lead": "C1.1",
+      "hole": "B7",
+      "initial": "capacitance",
+      "occupied": 6,
+      "good": 6,
+      "poor": 0,
+      "dc": true,
+      "signals": true,
+      "attempts": 1,
+      "recheck": {
+        "failed": [
+          "step",
+          "db",
+          "phase"
+        ],
+        "repeat": [
+          "structure",
+          "identity",
+          "dc",
+          "step",
+          "db",
+          "phase"
+        ],
+        "from": 1,
+        "to": 2,
+        "accepted": true,
+        "before": "capacitance",
+        "after": "healthy"
+      },
+      "goals": 102,
+      "events": [
+        [
+          "e-reveal",
+          "signal"
+        ],
+        [
+          "e-fix",
+          "1"
+        ],
+        [
+          "e-recheck",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "wiring",
+      "skin": "guide",
+      "lead": "R1.1",
+      "hole": "A1",
+      "initial": "wiring",
+      "occupied": 6,
+      "good": 6,
+      "poor": 0,
+      "dc": null,
+      "signals": false,
+      "attempts": 1,
+      "recheck": {
+        "failed": [],
+        "repeat": [
+          "structure",
+          "identity",
+          "dc",
+          "step",
+          "db",
+          "phase"
+        ],
+        "from": 1,
+        "to": 2,
+        "accepted": true,
+        "before": "wiring",
+        "after": "healthy"
+      },
+      "goals": 102,
+      "events": [
+        [
+          "e-reveal",
+          "wiring"
+        ],
+        [
+          "e-fix",
+          "apply"
+        ],
+        [
+          "e-recheck",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "polarity",
+      "skin": "guide",
+      "lead": "C1.1",
+      "hole": "B9",
+      "initial": "polarity",
+      "occupied": 6,
+      "good": 6,
+      "poor": 0,
+      "dc": null,
+      "signals": false,
+      "attempts": 1,
+      "recheck": {
+        "failed": [],
+        "repeat": [
+          "structure",
+          "identity",
+          "dc",
+          "step",
+          "db",
+          "phase"
+        ],
+        "from": 1,
+        "to": 2,
+        "accepted": true,
+        "before": "polarity",
+        "after": "healthy"
+      },
+      "goals": 102,
+      "events": [
+        [
+          "e-reveal",
+          "look"
+        ],
+        [
+          "e-fix",
+          "apply"
+        ],
+        [
+          "e-recheck",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "short",
+      "skin": "guide",
+      "lead": "V1.1",
+      "hole": "A5",
+      "initial": "short",
+      "occupied": 6,
+      "good": 6,
+      "poor": 0,
+      "dc": null,
+      "signals": false,
+      "attempts": 1,
+      "recheck": {
+        "failed": [],
+        "repeat": [
+          "structure",
+          "identity",
+          "dc",
+          "step",
+          "db",
+          "phase"
+        ],
+        "from": 1,
+        "to": 2,
+        "accepted": true,
+        "before": "short",
+        "after": "healthy"
+      },
+      "goals": 102,
+      "events": [
+        [
+          "e-reveal",
+          "wiring"
+        ],
+        [
+          "e-fix",
+          "apply"
+        ],
+        [
+          "e-recheck",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "occupancy",
+      "skin": "guide",
+      "lead": "R1.1",
+      "hole": "C5",
+      "initial": "occupancy",
+      "occupied": 5,
+      "good": 5,
+      "poor": 0,
+      "dc": null,
+      "signals": false,
+      "attempts": 1,
+      "recheck": {
+        "failed": [],
+        "repeat": [
+          "structure",
+          "identity",
+          "dc",
+          "step",
+          "db",
+          "phase"
+        ],
+        "from": 1,
+        "to": 2,
+        "accepted": true,
+        "before": "occupancy",
+        "after": "healthy"
+      },
+      "goals": 102,
+      "events": [
+        [
+          "e-reveal",
+          "look"
+        ],
+        [
+          "e-fix",
+          "apply"
+        ],
+        [
+          "e-recheck",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "performance",
+      "skin": "guide",
+      "lead": "R1.1",
+      "hole": "C5",
+      "initial": "performance",
+      "occupied": 6,
+      "good": 6,
+      "poor": 0,
+      "dc": false,
+      "signals": true,
+      "attempts": 1,
+      "recheck": {
+        "failed": [
+          "dc",
+          "db"
+        ],
+        "repeat": [
+          "structure",
+          "identity",
+          "dc",
+          "step",
+          "db",
+          "phase"
+        ],
+        "from": 1,
+        "to": 2,
+        "accepted": true,
+        "before": "performance",
+        "after": "healthy"
+      },
+      "goals": 102,
+      "events": [
+        [
+          "e-reveal",
+          "signal"
+        ],
+        [
+          "e-fix",
+          "apply"
+        ],
+        [
+          "e-recheck",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "contact",
+      "skin": "mini",
+      "lead": "R1.1",
+      "hole": "C1",
+      "initial": "contact",
+      "occupied": 6,
+      "good": 5,
+      "poor": 1,
+      "dc": null,
+      "signals": false,
+      "attempts": 1,
+      "recheck": {
+        "failed": [],
+        "repeat": [
+          "structure",
+          "identity",
+          "dc",
+          "step",
+          "db",
+          "phase"
+        ],
+        "from": 1,
+        "to": 2,
+        "accepted": true,
+        "before": "contact",
+        "after": "healthy"
+      },
+      "goals": 102,
+      "events": [
+        [
+          "e-reveal",
+          "look"
+        ],
+        [
+          "e-reveal",
+          "signal"
+        ],
+        [
+          "e-reveal",
+          "contact"
+        ],
+        [
+          "e-fix",
+          "apply"
+        ],
+        [
+          "e-recheck",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "capacitance",
+      "skin": "mini",
+      "lead": "C1.1",
+      "hole": "B3",
+      "initial": "capacitance",
+      "occupied": 6,
+      "good": 6,
+      "poor": 0,
+      "dc": true,
+      "signals": true,
+      "attempts": 2,
+      "recheck": {
+        "failed": [
+          "step",
+          "db",
+          "phase"
+        ],
+        "repeat": [
+          "structure",
+          "identity",
+          "dc",
+          "step",
+          "db",
+          "phase"
+        ],
+        "from": 1,
+        "to": 3,
+        "accepted": true,
+        "before": "capacitance",
+        "after": "healthy"
+      },
+      "goals": 102,
+      "events": [
+        [
+          "e-reveal",
+          "signal"
+        ],
+        [
+          "e-fix",
+          "0.1"
+        ],
+        [
+          "e-recheck",
+          ""
+        ],
+        [
+          "e-fix",
+          "1"
+        ],
+        [
+          "e-recheck",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "wiring",
+      "skin": "mini",
+      "lead": "R1.1",
+      "hole": "A2",
+      "initial": "wiring",
+      "occupied": 6,
+      "good": 6,
+      "poor": 0,
+      "dc": null,
+      "signals": false,
+      "attempts": 1,
+      "recheck": {
+        "failed": [],
+        "repeat": [
+          "structure",
+          "identity",
+          "dc",
+          "step",
+          "db",
+          "phase"
+        ],
+        "from": 1,
+        "to": 2,
+        "accepted": true,
+        "before": "wiring",
+        "after": "healthy"
+      },
+      "goals": 102,
+      "events": [
+        [
+          "e-reveal",
+          "wiring"
+        ],
+        [
+          "e-fix",
+          "apply"
+        ],
+        [
+          "e-recheck",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "polarity",
+      "skin": "mini",
+      "lead": "C1.1",
+      "hole": "B5",
+      "initial": "polarity",
+      "occupied": 6,
+      "good": 6,
+      "poor": 0,
+      "dc": null,
+      "signals": false,
+      "attempts": 1,
+      "recheck": {
+        "failed": [],
+        "repeat": [
+          "structure",
+          "identity",
+          "dc",
+          "step",
+          "db",
+          "phase"
+        ],
+        "from": 1,
+        "to": 2,
+        "accepted": true,
+        "before": "polarity",
+        "after": "healthy"
+      },
+      "goals": 102,
+      "events": [
+        [
+          "e-reveal",
+          "look"
+        ],
+        [
+          "e-fix",
+          "apply"
+        ],
+        [
+          "e-recheck",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "short",
+      "skin": "mini",
+      "lead": "V1.1",
+      "hole": "A1",
+      "initial": "short",
+      "occupied": 6,
+      "good": 6,
+      "poor": 0,
+      "dc": null,
+      "signals": false,
+      "attempts": 1,
+      "recheck": {
+        "failed": [],
+        "repeat": [
+          "structure",
+          "identity",
+          "dc",
+          "step",
+          "db",
+          "phase"
+        ],
+        "from": 1,
+        "to": 2,
+        "accepted": true,
+        "before": "short",
+        "after": "healthy"
+      },
+      "goals": 102,
+      "events": [
+        [
+          "e-reveal",
+          "wiring"
+        ],
+        [
+          "e-fix",
+          "apply"
+        ],
+        [
+          "e-recheck",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "occupancy",
+      "skin": "mini",
+      "lead": "R1.1",
+      "hole": "C1",
+      "initial": "occupancy",
+      "occupied": 5,
+      "good": 5,
+      "poor": 0,
+      "dc": null,
+      "signals": false,
+      "attempts": 1,
+      "recheck": {
+        "failed": [],
+        "repeat": [
+          "structure",
+          "identity",
+          "dc",
+          "step",
+          "db",
+          "phase"
+        ],
+        "from": 1,
+        "to": 2,
+        "accepted": true,
+        "before": "occupancy",
+        "after": "healthy"
+      },
+      "goals": 102,
+      "events": [
+        [
+          "e-reveal",
+          "look"
+        ],
+        [
+          "e-fix",
+          "apply"
+        ],
+        [
+          "e-recheck",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "performance",
+      "skin": "mini",
+      "lead": "R1.1",
+      "hole": "C1",
+      "initial": "performance",
+      "occupied": 6,
+      "good": 6,
+      "poor": 0,
+      "dc": false,
+      "signals": true,
+      "attempts": 1,
+      "recheck": {
+        "failed": [
+          "dc",
+          "db"
+        ],
+        "repeat": [
+          "structure",
+          "identity",
+          "dc",
+          "step",
+          "db",
+          "phase"
+        ],
+        "from": 1,
+        "to": 2,
+        "accepted": true,
+        "before": "performance",
+        "after": "healthy"
+      },
+      "goals": 102,
+      "events": [
+        [
+          "e-reveal",
+          "signal"
+        ],
+        [
+          "e-fix",
+          "apply"
+        ],
+        [
+          "e-recheck",
+          ""
+        ]
+      ]
+    }
+  ],
+  "noSignal": 10,
+  "fresh": 14,
+  "states": [
+    {
+      "id": "fern",
+      "lanes": [
+        {
+          "input": 0,
+          "parts": 3,
+          "site": "D7"
+        },
+        {
+          "input": 1,
+          "parts": 3,
+          "site": "D7"
+        }
+      ]
+    },
+    {
+      "id": "path",
+      "lanes": [
+        {
+          "input": 0,
+          "parts": 3,
+          "site": "D7"
+        },
+        {
+          "input": 1,
+          "parts": 3,
+          "site": "D7"
+        }
+      ]
+    },
+    {
+      "id": "door",
+      "lanes": [
+        {
+          "input": 0,
+          "parts": 3,
+          "site": "D7"
+        }
+      ]
+    },
+    {
+      "id": "desk",
+      "lanes": [
+        {
+          "input": 0,
+          "parts": 3,
+          "site": "D7"
+        },
+        {
+          "input": 1,
+          "parts": 3,
+          "site": "D7"
+        }
+      ]
+    },
+    {
+      "id": "pool",
+      "lanes": [
+        {
+          "input": 0,
+          "parts": 3,
+          "site": "D7"
+        }
+      ]
+    },
+    {
+      "id": "hush",
+      "lanes": [
+        {
+          "input": 0,
+          "parts": 3,
+          "site": "D7"
+        }
+      ]
+    },
+    {
+      "id": "box",
+      "lanes": [
+        {
+          "input": 0,
+          "parts": 3,
+          "site": "D7"
+        },
+        {
+          "input": 1,
+          "parts": 3,
+          "site": "D7"
+        }
+      ]
+    },
+    {
+      "id": "dusk",
+      "lanes": [
+        {
+          "input": 0,
+          "parts": 3,
+          "site": "D7"
+        }
+      ]
+    }
+  ],
+  "trace": []
+}

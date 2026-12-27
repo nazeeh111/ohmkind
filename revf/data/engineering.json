@@ -1,0 +1,296 @@
+{
+  "physical": false,
+  "nativeCheckRecordedSeparately": true,
+  "logicOnly": true,
+  "examples": [
+    {
+      "id": "box",
+      "peakVoltError": 4.440892098500626e-16,
+      "voltageSamples": 3740,
+      "controllerRows": 10462,
+      "goals": 102,
+      "delayMs": [
+        170,
+        170
+      ],
+      "releaseMs": 30
+    },
+    {
+      "id": "desk",
+      "peakVoltError": 4.440892098500626e-16,
+      "voltageSamples": 3740,
+      "controllerRows": 10462,
+      "goals": 102,
+      "delayMs": [
+        170,
+        170
+      ],
+      "releaseMs": 30
+    },
+    {
+      "id": "door",
+      "peakVoltError": 3.3306690738754696e-16,
+      "voltageSamples": 550,
+      "controllerRows": 9142,
+      "goals": 10,
+      "delayMs": [
+        520,
+        520
+      ],
+      "releaseMs": 20
+    },
+    {
+      "id": "dusk",
+      "peakVoltError": 3.3306690738754696e-16,
+      "voltageSamples": 550,
+      "controllerRows": 9142,
+      "goals": 10,
+      "delayMs": [
+        170,
+        170
+      ],
+      "releaseMs": 30
+    },
+    {
+      "id": "fern",
+      "peakVoltError": 4.440892098500626e-16,
+      "voltageSamples": 3740,
+      "controllerRows": 10462,
+      "goals": 102,
+      "delayMs": [
+        170,
+        170
+      ],
+      "releaseMs": 30
+    },
+    {
+      "id": "hush",
+      "peakVoltError": 3.3306690738754696e-16,
+      "voltageSamples": 550,
+      "controllerRows": 9142,
+      "goals": 10,
+      "delayMs": [
+        170,
+        170
+      ],
+      "releaseMs": 30
+    },
+    {
+      "id": "path",
+      "peakVoltError": 3.885780586188048e-16,
+      "voltageSamples": 3740,
+      "controllerRows": 10462,
+      "goals": 102,
+      "delayMs": [
+        170,
+        170
+      ],
+      "releaseMs": 20
+    },
+    {
+      "id": "pool",
+      "peakVoltError": 3.885780586188048e-16,
+      "voltageSamples": 550,
+      "controllerRows": 9142,
+      "goals": 10,
+      "delayMs": [
+        170,
+        170
+      ],
+      "releaseMs": 30
+    }
+  ],
+  "voltageSamples": 17160,
+  "controllerRows": 78416,
+  "peakVoltError": 4.440892098500626e-16,
+  "decisionMismatches": 0,
+  "goals": 448,
+  "cards": [
+    {
+      "name": "Cool box",
+      "mm": [
+        30.48,
+        27.94
+      ],
+      "parts": 8,
+      "holes": 16,
+      "nets": 5,
+      "strokes": 14,
+      "length_mm": 84.455
+    },
+    {
+      "name": "Desk breeze",
+      "mm": [
+        30.48,
+        27.94
+      ],
+      "parts": 8,
+      "holes": 16,
+      "nets": 5,
+      "strokes": 14,
+      "length_mm": 84.455
+    },
+    {
+      "name": "Door chime",
+      "mm": [
+        30.48,
+        15.24
+      ],
+      "parts": 4,
+      "holes": 8,
+      "nets": 3,
+      "strokes": 5,
+      "length_mm": 38.1
+    },
+    {
+      "name": "Reading light",
+      "mm": [
+        30.48,
+        15.24
+      ],
+      "parts": 4,
+      "holes": 8,
+      "nets": 3,
+      "strokes": 5,
+      "length_mm": 38.1
+    },
+    {
+      "name": "Fern friend",
+      "mm": [
+        30.48,
+        27.94
+      ],
+      "parts": 8,
+      "holes": 16,
+      "nets": 5,
+      "strokes": 14,
+      "length_mm": 84.455
+    },
+    {
+      "name": "Quiet corner",
+      "mm": [
+        30.48,
+        15.24
+      ],
+      "parts": 4,
+      "holes": 8,
+      "nets": 3,
+      "strokes": 5,
+      "length_mm": 38.1
+    },
+    {
+      "name": "Fern friend",
+      "mm": [
+        30.48,
+        27.94
+      ],
+      "parts": 8,
+      "holes": 16,
+      "nets": 5,
+      "strokes": 16,
+      "length_mm": 85.725
+    },
+    {
+      "name": "Fern friend",
+      "mm": [
+        30.48,
+        27.94
+      ],
+      "parts": 8,
+      "holes": 16,
+      "nets": 5,
+      "strokes": 14,
+      "length_mm": 75.565
+    },
+    {
+      "name": "Path light",
+      "mm": [
+        30.48,
+        27.94
+      ],
+      "parts": 8,
+      "holes": 16,
+      "nets": 5,
+      "strokes": 14,
+      "length_mm": 84.455
+    },
+    {
+      "name": "Tank watch",
+      "mm": [
+        30.48,
+        15.24
+      ],
+      "parts": 4,
+      "holes": 8,
+      "nets": 3,
+      "strokes": 5,
+      "length_mm": 38.1
+    },
+    {
+      "name": "Desk breeze",
+      "mm": [
+        35.56,
+        30.48
+      ],
+      "parts": 8,
+      "holes": 16,
+      "nets": 5,
+      "strokes": 14,
+      "length_mm": 102.235
+    }
+  ],
+  "refused": [
+    [
+      "coordinate units",
+      "Incomplete Gerber or wrong unit"
+    ],
+    [
+      "drill size",
+      "XNC header and end"
+    ],
+    [
+      "drill registration",
+      "Drill locations"
+    ],
+    [
+      "small mask",
+      "Flash size mismatch"
+    ],
+    [
+      "wrong stroke size",
+      "Stroke start or size"
+    ],
+    [
+      "Gerber open",
+      "PCB and artwork strokes disagree"
+    ],
+    [
+      "footprint miswire",
+      "PCB net assignment J1.2"
+    ],
+    [
+      "schematic discrepancy",
+      "Schematic has a different netlist"
+    ],
+    [
+      "wrong part count",
+      "BOM count"
+    ],
+    [
+      "copper gap",
+      "Disconnected net A_IN"
+    ],
+    [
+      "bridge",
+      "Open copper island or merged nets"
+    ],
+    [
+      "detached copper",
+      "Open copper island or merged nets"
+    ],
+    [
+      "copper outside",
+      "Copper crosses outline allowance"
+    ]
+  ]
+}

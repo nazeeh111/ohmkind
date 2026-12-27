@@ -1,0 +1,5 @@
+* AC coupling
+V1 in 0 1
+C1 in out 220n ; nonpolar
+R1 out 0 4.7k
+.end

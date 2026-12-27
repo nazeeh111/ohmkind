@@ -1,0 +1,106 @@
+{
+  "format": "BenchGuide-E-1",
+  "selected": "key",
+  "labs": [
+    {
+      "id": "lamp",
+      "tab": "try",
+      "custom": false,
+      "setting": 10,
+      "note": "",
+      "saved": [],
+      "focus": "C",
+      "trial": 0,
+      "at": 0.25,
+      "bits": "0011100011111110",
+      "stress": 1,
+      "limits": null,
+      "source": "V1 in 0 1\nR1 in out 10k\nC1 out 0 10u\n.end",
+      "title": "Night light",
+      "out": "out",
+      "board": {
+        "variant": 0,
+        "surface": "guide",
+        "placed": {},
+        "plan": {
+          "R1.1": "B5",
+          "R1.2": "B7",
+          "C1.1": "D7",
+          "C1.2": "D9",
+          "V1.1": "A5",
+          "V1.2": "A9"
+        },
+        "selection": "R1.1",
+        "revision": 1,
+        "view": {
+          "yaw": -17,
+          "tilt": 49,
+          "zoom": 1.03
+        }
+      },
+      "problem": null
+    },
+    {
+      "id": "key",
+      "tab": "repair",
+      "custom": false,
+      "setting": 150,
+      "note": "",
+      "saved": [],
+      "focus": "C",
+      "trial": 2,
+      "at": 0.5,
+      "bits": "0110111000001110",
+      "stress": 1,
+      "limits": null,
+      "source": "V1 in 0 1.0000000000e+0\nR1 in out 1.0000000000e+4\nC1 out 0 1.5000000000e-7\n.end",
+      "title": "Score button",
+      "out": "out",
+      "board": {
+        "variant": 0,
+        "surface": "guide",
+        "placed": {},
+        "plan": {
+          "R1.1": "B5",
+          "R1.2": "B7",
+          "C1.1": "D7",
+          "C1.2": "D9",
+          "V1.1": "A5",
+          "V1.2": "A9"
+        },
+        "selection": "R1.1",
+        "revision": 2,
+        "view": {
+          "yaw": -17,
+          "tilt": 49,
+          "zoom": 1.03
+        }
+      },
+      "problem": {
+        "name": "capacitance",
+        "events": [
+          [
+            "e-reveal",
+            "signal"
+          ],
+          [
+            "e-fix",
+            "0.1"
+          ],
+          [
+            "e-recheck",
+            ""
+          ],
+          [
+            "e-fix",
+            "1"
+          ],
+          [
+            "e-recheck",
+            ""
+          ]
+        ]
+      }
+    }
+  ]
+}

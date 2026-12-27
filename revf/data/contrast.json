@@ -1,0 +1,651 @@
+{
+  "scope": "Root text at 10.5 px or above over solid untransformed rectangles. Estimates from program SVG. No browser or screen reader.",
+  "views": 242,
+  "sampled_labels": 14200,
+  "flagged": 0,
+  "examples": [],
+  "pairs": [
+    {
+      "foreground": "#005644",
+      "background": "#d9f2e7",
+      "ratio": 7.374,
+      "count": 12
+    },
+    {
+      "foreground": "#006654",
+      "background": "#fafaf7",
+      "ratio": 6.631,
+      "count": 214
+    },
+    {
+      "foreground": "#006654",
+      "background": "#fcfcf6",
+      "ratio": 6.734,
+      "count": 20
+    },
+    {
+      "foreground": "#006859",
+      "background": "#def3e9",
+      "ratio": 5.794,
+      "count": 43
+    },
+    {
+      "foreground": "#006859",
+      "background": "#e3f0e9",
+      "ratio": 5.731,
+      "count": 6
+    },
+    {
+      "foreground": "#006859",
+      "background": "#f1f6f3",
+      "ratio": 6.151,
+      "count": 4
+    },
+    {
+      "foreground": "#006859",
+      "background": "#fafaf7",
+      "ratio": 6.428,
+      "count": 198
+    },
+    {
+      "foreground": "#006859",
+      "background": "#fcfcf6",
+      "ratio": 6.527,
+      "count": 42
+    },
+    {
+      "foreground": "#00685c",
+      "background": "#e2f3ee",
+      "ratio": 5.834,
+      "count": 42
+    },
+    {
+      "foreground": "#00685c",
+      "background": "#fafaf7",
+      "ratio": 6.406,
+      "count": 48
+    },
+    {
+      "foreground": "#00705b",
+      "background": "#def2e9",
+      "ratio": 5.184,
+      "count": 8
+    },
+    {
+      "foreground": "#00705b",
+      "background": "#fafaf7",
+      "ratio": 5.789,
+      "count": 130
+    },
+    {
+      "foreground": "#00705b",
+      "background": "#fbfdf9",
+      "ratio": 5.916,
+      "count": 8
+    },
+    {
+      "foreground": "#00705b",
+      "background": "#ffffff",
+      "ratio": 6.054,
+      "count": 52
+    },
+    {
+      "foreground": "#045c4e",
+      "background": "#ffffff",
+      "ratio": 7.936,
+      "count": 153
+    },
+    {
+      "foreground": "#102b2b",
+      "background": "#5cf3bc",
+      "ratio": 10.696,
+      "count": 56
+    },
+    {
+      "foreground": "#102b2b",
+      "background": "#acb3ff",
+      "ratio": 7.591,
+      "count": 2
+    },
+    {
+      "foreground": "#112b2b",
+      "background": "#fafaf7",
+      "ratio": 14.301,
+      "count": 104
+    },
+    {
+      "foreground": "#113e39",
+      "background": "#f1f6f3",
+      "ratio": 10.845,
+      "count": 105
+    },
+    {
+      "foreground": "#113e39",
+      "background": "#fafaf7",
+      "ratio": 11.333,
+      "count": 57
+    },
+    {
+      "foreground": "#113e39",
+      "background": "#fcfcf6",
+      "ratio": 11.509,
+      "count": 36
+    },
+    {
+      "foreground": "#113e39",
+      "background": "#ffffff",
+      "ratio": 11.851,
+      "count": 48
+    },
+    {
+      "foreground": "#123f36",
+      "background": "#ffffff",
+      "ratio": 11.732,
+      "count": 230
+    },
+    {
+      "foreground": "#172e31",
+      "background": "#f5f8f7",
+      "ratio": 13.355,
+      "count": 80
+    },
+    {
+      "foreground": "#172e31",
+      "background": "#fafaf7",
+      "ratio": 13.647,
+      "count": 215
+    },
+    {
+      "foreground": "#172e31",
+      "background": "#ffffff",
+      "ratio": 14.27,
+      "count": 53
+    },
+    {
+      "foreground": "#172f2e",
+      "background": "#def3e9",
+      "ratio": 12.211,
+      "count": 61
+    },
+    {
+      "foreground": "#172f2e",
+      "background": "#e3f0e9",
+      "ratio": 12.079,
+      "count": 20
+    },
+    {
+      "foreground": "#172f2e",
+      "background": "#f1f6f3",
+      "ratio": 12.962,
+      "count": 386
+    },
+    {
+      "foreground": "#172f2e",
+      "background": "#fafaf7",
+      "ratio": 13.546,
+      "count": 1425
+    },
+    {
+      "foreground": "#172f2e",
+      "background": "#fcfcf6",
+      "ratio": 13.757,
+      "count": 30
+    },
+    {
+      "foreground": "#172f2e",
+      "background": "#fff0d9",
+      "ratio": 12.626,
+      "count": 100
+    },
+    {
+      "foreground": "#182e31",
+      "background": "#f8faf9",
+      "ratio": 13.591,
+      "count": 60
+    },
+    {
+      "foreground": "#182f30",
+      "background": "#e5ebe6",
+      "ratio": 11.664,
+      "count": 154
+    },
+    {
+      "foreground": "#182f30",
+      "background": "#e7efe8",
+      "ratio": 12.035,
+      "count": 26
+    },
+    {
+      "foreground": "#182f30",
+      "background": "#eff1ed",
+      "ratio": 12.415,
+      "count": 116
+    },
+    {
+      "foreground": "#182f30",
+      "background": "#fafaf7",
+      "ratio": 13.495,
+      "count": 248
+    },
+    {
+      "foreground": "#182f30",
+      "background": "#fff0d9",
+      "ratio": 12.578,
+      "count": 18
+    },
+    {
+      "foreground": "#182f30",
+      "background": "#ffffff",
+      "ratio": 14.112,
+      "count": 800
+    },
+    {
+      "foreground": "#2d2117",
+      "background": "#ff8b51",
+      "ratio": 6.757,
+      "count": 50
+    },
+    {
+      "foreground": "#305f99",
+      "background": "#f1f6f3",
+      "ratio": 5.963,
+      "count": 4
+    },
+    {
+      "foreground": "#305f99",
+      "background": "#fafaf7",
+      "ratio": 6.232,
+      "count": 10
+    },
+    {
+      "foreground": "#315d91",
+      "background": "#fafaf7",
+      "ratio": 6.467,
+      "count": 20
+    },
+    {
+      "foreground": "#34534b",
+      "background": "#def2e9",
+      "ratio": 7.237,
+      "count": 16
+    },
+    {
+      "foreground": "#34534b",
+      "background": "#e7efe8",
+      "ratio": 7.207,
+      "count": 32
+    },
+    {
+      "foreground": "#34534b",
+      "background": "#fff0d9",
+      "ratio": 7.533,
+      "count": 18
+    },
+    {
+      "foreground": "#365e53",
+      "background": "#ffffff",
+      "ratio": 7.284,
+      "count": 116
+    },
+    {
+      "foreground": "#445853",
+      "background": "#e6ece8",
+      "ratio": 6.336,
+      "count": 88
+    },
+    {
+      "foreground": "#4857a0",
+      "background": "#fafaf7",
+      "ratio": 6.383,
+      "count": 36
+    },
+    {
+      "foreground": "#4857a0",
+      "background": "#ffffff",
+      "ratio": 6.674,
+      "count": 36
+    },
+    {
+      "foreground": "#485854",
+      "background": "#ffffff",
+      "ratio": 7.501,
+      "count": 1587
+    },
+    {
+      "foreground": "#4a5f5b",
+      "background": "#e8ede8",
+      "ratio": 5.752,
+      "count": 522
+    },
+    {
+      "foreground": "#50605e",
+      "background": "#e5ebe6",
+      "ratio": 5.465,
+      "count": 154
+    },
+    {
+      "foreground": "#50605e",
+      "background": "#eff1ed",
+      "ratio": 5.817,
+      "count": 116
+    },
+    {
+      "foreground": "#50605e",
+      "background": "#fafaf7",
+      "ratio": 6.323,
+      "count": 1271
+    },
+    {
+      "foreground": "#50605e",
+      "background": "#fbfdf9",
+      "ratio": 6.461,
+      "count": 8
+    },
+    {
+      "foreground": "#50605e",
+      "background": "#fcfcf6",
+      "ratio": 6.422,
+      "count": 20
+    },
+    {
+      "foreground": "#50605e",
+      "background": "#ffffff",
+      "ratio": 6.612,
+      "count": 348
+    },
+    {
+      "foreground": "#526866",
+      "background": "#def3e9",
+      "ratio": 5.127,
+      "count": 9
+    },
+    {
+      "foreground": "#526866",
+      "background": "#e3f0e9",
+      "ratio": 5.072,
+      "count": 34
+    },
+    {
+      "foreground": "#526866",
+      "background": "#f1f6f3",
+      "ratio": 5.443,
+      "count": 24
+    },
+    {
+      "foreground": "#526866",
+      "background": "#fafaf7",
+      "ratio": 5.688,
+      "count": 2295
+    },
+    {
+      "foreground": "#526866",
+      "background": "#fcfcf6",
+      "ratio": 5.776,
+      "count": 139
+    },
+    {
+      "foreground": "#526866",
+      "background": "#ffffff",
+      "ratio": 5.948,
+      "count": 66
+    },
+    {
+      "foreground": "#5cf3bc",
+      "background": "#153a34",
+      "ratio": 8.894,
+      "count": 2
+    },
+    {
+      "foreground": "#5cf3bc",
+      "background": "#18332f",
+      "ratio": 9.657,
+      "count": 6
+    },
+    {
+      "foreground": "#5cf3bc",
+      "background": "#235147",
+      "ratio": 6.412,
+      "count": 2
+    },
+    {
+      "foreground": "#5cf3bc",
+      "background": "#264447",
+      "ratio": 7.5,
+      "count": 2
+    },
+    {
+      "foreground": "#854482",
+      "background": "#fafaf7",
+      "ratio": 6.382,
+      "count": 2
+    },
+    {
+      "foreground": "#954119",
+      "background": "#f1f6f3",
+      "ratio": 6.305,
+      "count": 4
+    },
+    {
+      "foreground": "#954119",
+      "background": "#fafaf7",
+      "ratio": 6.588,
+      "count": 56
+    },
+    {
+      "foreground": "#954119",
+      "background": "#fff0d9",
+      "ratio": 6.141,
+      "count": 45
+    },
+    {
+      "foreground": "#9c4519",
+      "background": "#fafaf7",
+      "ratio": 6.125,
+      "count": 28
+    },
+    {
+      "foreground": "#aa3c24",
+      "background": "#e2f3ee",
+      "ratio": 5.409,
+      "count": 2
+    },
+    {
+      "foreground": "#abc3bd",
+      "background": "#18332f",
+      "ratio": 7.257,
+      "count": 10
+    },
+    {
+      "foreground": "#abc9bc",
+      "background": "#183e3a",
+      "ratio": 6.603,
+      "count": 30
+    },
+    {
+      "foreground": "#acb3ff",
+      "background": "#153a34",
+      "ratio": 6.312,
+      "count": 2
+    },
+    {
+      "foreground": "#acb3ff",
+      "background": "#18332f",
+      "ratio": 6.853,
+      "count": 4
+    },
+    {
+      "foreground": "#acb3ff",
+      "background": "#235147",
+      "ratio": 4.551,
+      "count": 2
+    },
+    {
+      "foreground": "#acb3ff",
+      "background": "#264447",
+      "ratio": 5.322,
+      "count": 40
+    },
+    {
+      "foreground": "#b3d3c4",
+      "background": "#183e3a",
+      "ratio": 7.284,
+      "count": 2
+    },
+    {
+      "foreground": "#c4dcd2",
+      "background": "#153a34",
+      "ratio": 8.606,
+      "count": 2
+    },
+    {
+      "foreground": "#cfe1d8",
+      "background": "#152f30",
+      "ratio": 10.407,
+      "count": 406
+    },
+    {
+      "foreground": "#d4e7de",
+      "background": "#152f30",
+      "ratio": 10.994,
+      "count": 28
+    },
+    {
+      "foreground": "#d5e4dd",
+      "background": "#152f30",
+      "ratio": 10.782,
+      "count": 100
+    },
+    {
+      "foreground": "#d6e8df",
+      "background": "#18332f",
+      "ratio": 10.601,
+      "count": 20
+    },
+    {
+      "foreground": "#d6e8df",
+      "background": "#235147",
+      "ratio": 7.039,
+      "count": 4
+    },
+    {
+      "foreground": "#d7e9df",
+      "background": "#152f30",
+      "ratio": 11.214,
+      "count": 24
+    },
+    {
+      "foreground": "#e0f0e7",
+      "background": "#18332f",
+      "ratio": 11.451,
+      "count": 20
+    },
+    {
+      "foreground": "#e0f0e7",
+      "background": "#235147",
+      "ratio": 7.603,
+      "count": 4
+    },
+    {
+      "foreground": "#ede393",
+      "background": "#152f30",
+      "ratio": 10.809,
+      "count": 10
+    },
+    {
+      "foreground": "#eef7eb",
+      "background": "#152f30",
+      "ratio": 12.922,
+      "count": 60
+    },
+    {
+      "foreground": "#f4f4e8",
+      "background": "#152f30",
+      "ratio": 12.795,
+      "count": 4
+    },
+    {
+      "foreground": "#f5f8f0",
+      "background": "#112b2b",
+      "ratio": 13.934,
+      "count": 328
+    },
+    {
+      "foreground": "#f5f8f0",
+      "background": "#152f30",
+      "ratio": 13.211,
+      "count": 208
+    },
+    {
+      "foreground": "#f5f8f0",
+      "background": "#153a34",
+      "ratio": 11.601,
+      "count": 4
+    },
+    {
+      "foreground": "#f8f6ea",
+      "background": "#152f30",
+      "ratio": 13.072,
+      "count": 8
+    },
+    {
+      "foreground": "#f9f8ec",
+      "background": "#152f30",
+      "ratio": 13.277,
+      "count": 20
+    },
+    {
+      "foreground": "#ffba7d",
+      "background": "#152f30",
+      "ratio": 8.488,
+      "count": 4
+    },
+    {
+      "foreground": "#ffca85",
+      "background": "#183e3a",
+      "ratio": 7.847,
+      "count": 2
+    },
+    {
+      "foreground": "#ffd276",
+      "background": "#152f30",
+      "ratio": 9.946,
+      "count": 26
+    },
+    {
+      "foreground": "#fff9e9",
+      "background": "#183e3a",
+      "ratio": 11.168,
+      "count": 24
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#006859",
+      "ratio": 6.721,
+      "count": 70
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#00685c",
+      "ratio": 6.699,
+      "count": 10
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#00705b",
+      "ratio": 6.054,
+      "count": 52
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#152f30",
+      "ratio": 14.178,
+      "count": 58
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#4857a0",
+      "ratio": 6.674,
+      "count": 36
+    }
+  ]
+}

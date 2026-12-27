@@ -1,0 +1,4217 @@
+{
+  "02f882e301f893d1": {
+    "accepted": true,
+    "before": "contact",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "120a9f0e23a2e6f1": {
+    "accepted": true,
+    "before": "capacitance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "step",
+      "db",
+      "phase"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "1291bf8efe17ca70": {
+    "accepted": true,
+    "before": "occupancy",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "1df0c0a2cb84e49c": {
+    "accepted": true,
+    "before": "occupancy",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "20a08cf22559069d": {
+    "accepted": true,
+    "before": "performance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "dc",
+      "step",
+      "db"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "20ade04846066412": {
+    "accepted": true,
+    "before": "polarity",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "2238bd5652909731": {
+    "accepted": true,
+    "before": "polarity",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "242c415a7a836e20": {
+    "accepted": true,
+    "before": "short",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "27f524a8a0a81ac0": {
+    "accepted": true,
+    "before": "short",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "2920df5b48852db4": {
+    "accepted": true,
+    "before": "short",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "31c9f6462a3a14a1": {
+    "accepted": true,
+    "before": "polarity",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "33584f6b7c4dc21b": {
+    "accepted": true,
+    "before": "wiring",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "35753dd540cb9286": {
+    "accepted": true,
+    "before": "performance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "dc",
+      "step",
+      "db"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "3598fd23e339680d": {
+    "accepted": true,
+    "before": "short",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "3a08349ab895082d": {
+    "accepted": true,
+    "before": "performance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "dc",
+      "step",
+      "db"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "3acc04fc03f238b8": {
+    "accepted": true,
+    "before": "short",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "3c1e6a3f0911f301": {
+    "accepted": true,
+    "before": "wiring",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "3d45d184c7d1e058": {
+    "accepted": true,
+    "before": "short",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "3ee5ee3ced487801": {
+    "accepted": true,
+    "before": "performance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "dc",
+      "step",
+      "db"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "4090bf68584749ea": {
+    "accepted": true,
+    "before": "contact",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "433388527b2522c4": {
+    "accepted": true,
+    "before": "short",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "4cec778c24181556": {
+    "accepted": true,
+    "before": "wiring",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "4dbc7dc6410abd56": {
+    "accepted": true,
+    "before": "occupancy",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "4dee992fd8645616": {
+    "accepted": true,
+    "before": "contact",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "4f2f6543afd26622": {
+    "accepted": true,
+    "before": "capacitance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "step",
+      "db",
+      "phase"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "4f6f575446846f8a": {
+    "accepted": true,
+    "before": "capacitance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "step",
+      "db",
+      "phase"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "509b104adbbe73e2": {
+    "accepted": true,
+    "before": "polarity",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "544ee230f63166b5": {
+    "accepted": true,
+    "before": "polarity",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "551284fb4c80b2e4": {
+    "accepted": true,
+    "before": "short",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "57c57d283acaf695": {
+    "accepted": true,
+    "before": "performance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "dc",
+      "step",
+      "db"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "5980455730adc748": {
+    "accepted": true,
+    "before": "contact",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "59a1f8b7b4ef6b09": {
+    "accepted": true,
+    "before": "capacitance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "step",
+      "db",
+      "phase"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "5bd165dc3096d457": {
+    "accepted": true,
+    "before": "occupancy",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "5c310b4327bb6723": {
+    "accepted": true,
+    "before": "polarity",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "5cd0ac656c892c61": {
+    "accepted": true,
+    "before": "contact",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "63f3a8f6ddbd2339": {
+    "accepted": true,
+    "before": "wiring",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "670e277c4bb0d84f": {
+    "accepted": true,
+    "before": "polarity",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "672d2f0b592220e6": {
+    "accepted": true,
+    "before": "occupancy",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "6c3e1920fc7637e3": {
+    "accepted": true,
+    "before": "occupancy",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "71df590bce17e9a4": {
+    "accepted": true,
+    "before": "short",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "7cdced89d4e94ccc": {
+    "accepted": true,
+    "before": "capacitance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "step",
+      "db",
+      "phase"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "7f04ede799de5596": {
+    "accepted": true,
+    "before": "contact",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "82ba08be8742dfc4": {
+    "accepted": true,
+    "before": "contact",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "84ba4f889f08a18a": {
+    "accepted": true,
+    "before": "performance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "dc",
+      "step",
+      "db"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "85ac8146a4c34076": {
+    "accepted": true,
+    "before": "performance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "dc",
+      "step",
+      "db"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "86de2ec0e3dda374": {
+    "accepted": true,
+    "before": "capacitance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "step",
+      "db",
+      "phase"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "8a672c854ec5a01e": {
+    "accepted": true,
+    "before": "capacitance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "step",
+      "db",
+      "phase"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "8de1b9396b445c01": {
+    "accepted": true,
+    "before": "polarity",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "8e077bf51bc01e68": {
+    "accepted": true,
+    "before": "occupancy",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "8fc96e610a56bd45": {
+    "accepted": true,
+    "before": "occupancy",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "91301f5d14dd65f1": {
+    "accepted": true,
+    "before": "wiring",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "923047bdc554271a": {
+    "accepted": true,
+    "before": "wiring",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "9482cc0beb04b9d8": {
+    "accepted": true,
+    "before": "performance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "dc",
+      "step",
+      "db"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "94dd5f10cffe2645": {
+    "accepted": true,
+    "before": "polarity",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "94fb868c12cfd70b": {
+    "accepted": true,
+    "before": "capacitance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "step",
+      "db",
+      "phase"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "9982a79e12c2cffa": {
+    "accepted": true,
+    "before": "wiring",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "99e272b1137b3410": {
+    "accepted": true,
+    "before": "performance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "dc",
+      "step",
+      "db"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "9a7d83139e64b521": {
+    "accepted": true,
+    "before": "contact",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "9c35b2a38525a210": {
+    "accepted": true,
+    "before": "performance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "dc",
+      "step",
+      "db"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "9e9ba4f26ce2d675": {
+    "accepted": true,
+    "before": "polarity",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "9f8630be48783710": {
+    "accepted": true,
+    "before": "contact",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "a2e7f1a495a7a73a": {
+    "accepted": true,
+    "before": "performance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "dc",
+      "step",
+      "db"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "a4aa75850e3b43e0": {
+    "accepted": true,
+    "before": "contact",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "ab50515aecb6d962": {
+    "accepted": true,
+    "before": "contact",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "ae99df38a9129ca6": {
+    "accepted": true,
+    "before": "wiring",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "b114a0c15d8f080c": {
+    "accepted": true,
+    "before": "capacitance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "step",
+      "db",
+      "phase"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "b23ee5f1804d8482": {
+    "accepted": true,
+    "before": "polarity",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "b23f60410f453106": {
+    "accepted": true,
+    "before": "contact",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "b2af54baa54d7206": {
+    "accepted": true,
+    "before": "occupancy",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "b642631ac614ecbc": {
+    "accepted": true,
+    "before": "performance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "dc",
+      "step",
+      "db"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "b77da15fbb35a317": {
+    "accepted": true,
+    "before": "polarity",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "bb32ae21c47a89d6": {
+    "accepted": true,
+    "before": "capacitance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "step",
+      "db",
+      "phase"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "bf82d42f4f56bd46": {
+    "accepted": true,
+    "before": "wiring",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "c41ee3961e99746d": {
+    "accepted": true,
+    "before": "wiring",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "c4f51abfdb177dad": {
+    "accepted": true,
+    "before": "short",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "c58a3aeee310c128": {
+    "accepted": true,
+    "before": "polarity",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "c62727568e451260": {
+    "accepted": true,
+    "before": "capacitance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "step",
+      "db",
+      "phase"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "c6ee51a118a8c05b": {
+    "accepted": true,
+    "before": "capacitance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "step",
+      "db",
+      "phase"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "c8ea7d4255fd8c98": {
+    "accepted": true,
+    "before": "capacitance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "step",
+      "db",
+      "phase"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "ca0421be9fb98930": {
+    "accepted": true,
+    "before": "wiring",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "caf9d7e87fda83d0": {
+    "accepted": true,
+    "before": "occupancy",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "cb29a58860aa900a": {
+    "accepted": true,
+    "before": "short",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "d019c1156ef83925": {
+    "accepted": true,
+    "before": "occupancy",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "d17f7f19f27ae092": {
+    "accepted": true,
+    "before": "wiring",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "d19882b222697297": {
+    "accepted": true,
+    "before": "performance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "dc",
+      "step",
+      "db"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "d55d185fafb4f946": {
+    "accepted": true,
+    "before": "capacitance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "step",
+      "db",
+      "phase"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "d6afcade34ac33df": {
+    "accepted": true,
+    "before": "capacitance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "step",
+      "db",
+      "phase"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "d780492a1f6421d8": {
+    "accepted": true,
+    "before": "contact",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "dc2caae7e1082b57": {
+    "accepted": true,
+    "before": "short",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "dcbf0a85ca85718c": {
+    "accepted": true,
+    "before": "short",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "dddb9f0a2766969e": {
+    "accepted": true,
+    "before": "occupancy",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "dedd7c7e25927f62": {
+    "accepted": true,
+    "before": "performance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "dc",
+      "step",
+      "db"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "e189caa3246aa596": {
+    "accepted": true,
+    "before": "short",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "e2291a93689ae582": {
+    "accepted": true,
+    "before": "wiring",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "e31f316f9ff188c3": {
+    "accepted": true,
+    "before": "polarity",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "e4b987cca4973446": {
+    "accepted": true,
+    "before": "occupancy",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "e75fd155b3110a41": {
+    "accepted": true,
+    "before": "short",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "e7f288dfbc8480c8": {
+    "accepted": true,
+    "before": "occupancy",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "e882b907db8b12d5": {
+    "accepted": true,
+    "before": "wiring",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "e9eee615926d1a58": {
+    "accepted": true,
+    "before": "occupancy",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "eccee377863bf15a": {
+    "accepted": true,
+    "before": "wiring",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "f30e9728b4078c2f": {
+    "accepted": true,
+    "before": "contact",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "f44473284821567b": {
+    "accepted": true,
+    "before": "contact",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "f5d5f2bfbebe6ebc": {
+    "accepted": true,
+    "before": "performance",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [
+      "dc",
+      "step",
+      "db"
+    ],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  },
+  "fe4c0b5ee402c0a2": {
+    "accepted": true,
+    "before": "polarity",
+    "after": "healthy",
+    "repeat": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ],
+    "failed": [],
+    "from": 1,
+    "to": 2,
+    "action": "oracle restore",
+    "recheck": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    }
+  }
+}

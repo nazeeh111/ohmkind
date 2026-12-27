@@ -1,0 +1,7 @@
+* AC band-pass section
+V1 in 0 1
+C1 in mid 470n ; nonpolar
+R1 mid 0 4.7k
+R2 mid out 2.2k
+C2 out 0 22n ; nonpolar
+.end

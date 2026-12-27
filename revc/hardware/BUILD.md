@@ -1,0 +1,103 @@
+# BenchGuide C · Interactive carrier and measurement path
+
+**Status — unpowered engineering design. No manufacturing or bench release.** Use the software replay first. Keep all DUT leads, external sources, stimulus outputs, test excitation, selectors and power wiring disconnected. Do not install the B cutoff link. Do not connect a powered laptop or instrument to a circuit until a separate electrical safety review has qualified the installation. No mains or external energy sources.
+
+## What one illuminated hole means
+
+Each user-facing site represents one keyed lead adapter. A five-site column shares only the main circuit conductor. The indicator, tag and electrical pickup contacts have separate functions. Insertions and removals are inferred from resistor codes in three consecutive frames. An unreadable code gives uncertainty. The instrument tests the adapter contact through separate metal pickups. A lead can be present and still measure poorly.
+
+| Evidence | What it can establish | Remaining uncertainty |
+|---|---|---|
+| Tag ADC ratio | Possible adapter occupancy, identity code and position | Bare wire, incorrect manual assignment, failed tag contacts, extra untagged components |
+| Separate registered optical record | Appearance of a seated object in a marked region | Shadows, occlusion, contact, electrical type and value |
+| Qualified four-terminal record | Resistance across the adapter's main plug-to-spring interface | Joint at the component lead cup, a broken lead above the plug, parallel return paths, pickup faults |
+| Compensated strip-pair survey | Conducting strip groups when all 66 pairs are covered and consistent | Ambiguous paths through components, untested contacts and the origin of an unintended bridge |
+| Inventory, marking and separate impedance evidence | Terminal order, component model and measurable value | Semiconductors, mixed paths, unknown packages and polarity cannot be inferred from a tag alone |
+
+An adapter is a deliberate choice for observability. User assembly can be solderless after the electronics and leads are manufactured. A bare lead in this carrier cannot be tracked reliably. The larger geometry may require insulated flexible extensions or small component carriers and strain relief. The board display is a logical address map. Do not stretch component leads to the illustrated span.
+
+## Files and nominal geometry
+
+Rebuild with `sh revc/check.sh` from the distribution root. The generator uses a 0.635 mm grid, two copper layers and nominal 1.6 mm FR4. Use the archive for CAM inspection and the corresponding pins.csv and placement.svg for assembly review. Never rotate a pin map to match a connector viewed from the underside. Confirm pin 1 and actual contact gender against the component drawings.
+
+| Assembly | Copies | Size in mm | Main exports |
+|---|---:|---:|---|
+| Column | 12 | 34.290 × 152.400 | [Gerbers and drills](column.zip) · [pins](column/pins.csv) · [placement](column/placement.svg) |
+| Coded lead | 20 | 20.320 × 9.525 | [Gerbers and drills](lead.zip) · [pins](lead/pins.csv) · [placement](lead/placement.svg) |
+| Digital hub | 1 | 70.485 × 65.405 | [Gerbers and drills](hub.zip) · [pins](hub/pins.csv) · [placement](hub/placement.svg) |
+| Cold selector | 2 | 160.020 × 135.890 | [Gerbers and drills](selector.zip) · [pins](selector/pins.csv) · [placement](selector/placement.svg) |
+| Clear socket guard | 12 | 27.000 × 51.160 × 3.200 | [STL](socket-guard.stl) · [DXF](socket-guard.dxf) · [parametric source](guard.py) |
+
+The electrical panel spans 411.48 mm before spacing and end supports. Rows A–E are 10.16 mm apart. [Registration drawing](registration.svg) and [labels 1–6](labels-01-06.svg) and [7–12](labels-07-12.svg) are nominal full scale. Confirm the 100 mm ruler. Paper provides neither retention nor insulation. The [316-entry harness list](harness.csv) gives the intended point-to-point destinations. The cold and receive-only destinations are **alternative** looms. Never populate both paths to a live DUT. All JIO, JTEST, hub J2 and selector JA–JF/JZ connections are captive soldered tails. Do not install interchangeable pin headers. The installation needs independently verified keying, guards, insulation and retention.
+
+Gerber coordinates and drills are in mm, with the origin at bottom left and the top side in front. GTL/GBL are copper, GTS/GBS are positive mask openings, GTO marks pin 1, GKO is the outline and DRL is plated Excellon. C uses nominal 1.10 mm component holes with 1.60 mm lands and 0.35 mm vias with 0.80 mm lands. Confirm finished-hole allowance, plating, mask registration and via treatment with the fabricator. The [readback](../data/copper.json) reconstructs the grid, plated links, intended nets and gaps from the exported archives. It does not test component bodies, manufacturer rules, real alignment, leakage, EMI, grounding or solderability. There is no ground plane or guard ring.
+
+## Keyed adapter and guard coupon
+
+At a site, pins 1 and 2 carry the ID resistor and digital return. Pin 3 is mechanically blocked and has no post. Pin 4 carries force high, 5 is the circuit conductor and 6 is sense high. Pins 4–6 join at the adapter above the main contact. P1 mounts on the **underside** of the lead PCB with pin 1 aligned to pin 1 of the column from the top. J1 and the tag resistor are on top. See the [interface contract](CONTRACT.md) and [20-code list](adapter-codes.csv). Match both ends of each coded pair to their physical component and markings separately. The assignments on **Connect board** give the expected kit, not a machine observation of the part.
+
+Candidate geometry is based on the [Samtec SSQ socket family](https://suddendocs.samtec.com/catalog_english/ssw_th.pdf) and a [TSW-106-07-G-S post](https://www.samtec.com/products/tsw-106-07-g-s). Specify a blocked third socket and an omitted third post for procurement review. Confirm exact order codes, tail size and key options before commitment. The 5.842 mm nominal post minus a 1.2 mm roof leaves 4.642 mm insertion, inside the catalog 3.68–6.35 mm interval at nominal stack-up. The aperture is 1.34 mm square. Each socket relief is 15.58 × 2.88 mm. The underside has five 4.56 mm square light pockets. Use a transparent, reviewed insulating material for an optical trial. No material strength or optical isolation is established.
+
+On the top view, align the upper-left tab toward row A. The plate extends 2 mm to the left of each card to block overhanging posts. Reserve clearance at the left end and use a captive keyed retaining rail. The STL origin corresponds to x = −2.0, y = 51.76 mm from the column's top left, with STL +Y toward row A. DXF OPEN passes through, UNDERSIDE is 2 mm deep and PROFILE is the full contour. Specify mm on import. The 0.635 mm nominal gap between adjacent lead boards leaves little margin. Check stack-up with representative unpowered parts and a cutaway before a full order.
+
+The [independent guard reader](../checks/guard.py) checks facet direction, volume, edge adjacency, 25 passages, copper registration, 0.64 mm post corners and four ±0.15 mm registration offsets. Its [results](../data/guard.json) are rigid geometric tests. Prove skewed entry, partial insertion, bent posts, damaged keys, pressure, loose covers, adjacent lead clearance, retention, extraction life, pigtail routing and lamp readability on physical coupons. Never trust this guard as an electrical interlock.
+
+## Digital guidance and tag frames
+
+The [Pico](https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf) mapping is in the harness list. Use the C MicroPython [main loop](../firmware/main.py) and [driver](../firmware/guide.py) together for code review. They have no stimulus, power, relay or cold selection commands. GP10 remains low. The [SN74HC595](https://www.ti.com/lit/ds/symlink/sn74hc595.pdf) chain provides five distinct lamp bits and an active-low tag selector per tile. Each [low-current LED](https://www.kingbrightusa.com/images/catalog/spec/WP710A10LID.pdf) uses 1 kΩ. At most four lamps are commanded. Check current, actual forward voltage, light bleed and thermal behavior under worst-case faults independently.
+
+- The user chooses a port explicitly. The app waits for a version 3 tag-only beacon. It accepts only these guide commands on the controller, for example `BG3 GUIDE 1 B5 B7` and `BG3 DARK 2 - -`, terminated by LF. The first group stays on, the second blinks on an 800 ms cycle. Application cues include selected, paired, corrected and probe sites. Screen text supplies role and polarity.
+- Shift 96 bits far end first with OE blanked, latch, shift a duplicate and verify the echo before showing the pattern. A stale command lease blanks the chain after 1.25 s on a functioning loop. A 2 s processor watchdog is separate. No echo can prove the LED produces light.
+- For each [4051](https://www.ti.com/lit/ds/symlink/cd74hc4051.pdf), slots 0, 2, 3, 5 and 6 are A–E. Slots 1 and 4 fit the divider from 330 Ω and 22 kΩ. Slot 7 independently checks 100 kΩ. Allow 100 µs after an address change, discard one reading and use the median of three. The hub has a 10 kΩ pull-up, 470 Ω ADC resistor and 1 nF capacitor. The tile contributes 1 kΩ plus the switch resistance. Match a single code within ±0.009 of full scale. Ambiguous and duplicated codes cannot establish a complete build.
+- The arithmetic lower bound is 14.592 ms for 26 × 96 bits at 500 kbit/s plus 96 settling intervals. The proposed 20 Hz frame rate leaves 35.408 ms for 384 conversions, interpreter overhead, USB and scheduling. Three frames take roughly 100–150 ms from insertion under ideal scheduling. Host stability expires after 300 ms. File monitoring polls at 100 ms, expires contact evidence after 700 ms and drops a stalled station at 1.5 s. These are design settings. Physical latency is unknown.
+
+## Cold contact and impedance interfaces
+
+The force and sense boards each use seven [4067 multiplexers](https://www.ti.com/lit/ds/symlink/cd74hc4067.pdf) and a [138 decoder](https://www.ti.com/lit/ds/symlink/sn74hc138.pdf). Keep DIS high, no control harness fitted. Separate HI and LO paths can address all 60 adapter contacts and 12 strip returns. Logical addresses Y = 0–4 choose the lead row, H = strip − 1, L = strip − 1. Y = 5 represents a strip-pair measurement with distinct H and L. Reserved switch inputs are unconnected. The [test](../checks/physical.py) enumerates 4,096 control states. It cannot establish break-before-make operation. Future hardware must open both ends first, verify high impedance independently, keep them open while changing and reading back all addresses, reject illegal selections and latch off after any feedback or timing failure.
+
+[Rev B measurement electronics](../../revb/HARDWARE.md) supply the proposed isolated, current-limited dry head and high-impedance receiver. For an already recorded, independently permitted specimen, [kelvin.py](../kelvin.py) reduces paired off/on blocks. Both channels in each block share the same time base. The on and off blocks are sequential. The estimator subtracts offsets and divides the corrected contact signal by the corrected shunt signal. It requires matched calibration, expiry, independent pickup checks, unclipped voltages, a 0.5 ms minimum discard, valid current and at least eight repeats. A conservative interval entirely at or below 1 Ω passes. At or above 2 Ω it is poor. Overlap, excessive residuals or broken pickups remain unknown. The supplied [raw file](../data/kelvin-raw.json) is simulated.
+
+For RLC use separate open, short and known load ratios on each frequency, route and reference range, then a withheld standard. The [complex estimator](../app/impedance.js) requires the check error to be at most 1%, three or more distinct tones spanning 4×, a known passive surrounding network and a unique R, C or L fit inside a 5% estimated spread. It subtracts background admittance and evaluates up to six branches at tolerance corners. A nonlinear network, a dominant alternate path or uncertain resistance in parallel can prevent identification. Corner analysis is an approximation. Compare [impedance measurement practice](https://www.keysight.com/in/en/use-cases/measure-passive-component-impedance.html) and [Digilent's impedance instrument](https://digilent.com/blog/the-impedance-analyzer/). There is no live impedance generator in C.
+
+Use a different profile for voltage scans. [calibrate.py](../../calibrate.py) uses direct and known series-resistor standards to estimate complex input impedance, plus an independent check. [Synthetic standards](../../tests/standards.json) exercise both modes. Repeat per route, frequency, gain, fixture, temperature and serial number. Log raw standards, independent check residuals, validity period and actual loads. Expired or incompatible profiles cannot be reused across modes.
+
+## AD2 and release gates
+
+The [WaveForms SDK](https://digilent.com/reference/_media/reference/software/waveforms/waveforms-sdk/waveformssdk_reference_manual.pdf) receiver opens the selected serial device, configures both AnalogIn channels, reads the clock back, rejects partial or clipped samples and calls OFF and stop on exit. [Acquisition code](../../revb/capture.py) and the [record adapter](../receiver.py) retain separate timestamps, route pairs, a load profile and a design binding. One DC block, one step and seven frequencies are sequential. Two channels within each block are simultaneous. The simulator exercises 18 input reads for nine records. The real instrument and switching timing have not been tested. The software deliberately provides no way to arm the DUT.
+
+1. Review the [AD2 reference manual](https://digilent.com/reference/_media/reference/test-and-measurement/analog-discovery-2/ad2_rm.pdf) and [USB return paths](https://forum.digilent.com/topic/34275-scope-input-connections-are-not-not-grounded/). Differential inputs do not establish isolation. Audit the laptop, Pico, USB shields, chargers, rail returns and every referenced input against absolute and common-mode limits. Do not connect AD2 W1, W2, supplies or DIO. Isolate unused stimuli physically.
+2. Keep B J2 absent and the external fail-low permit unconnected. A future qualified setup needs an isolated ≤2 V supply, independent ≤5 mA hardware limiter, emergency all-pole removal, feedback for welded or stuck devices, overcurrent, brownout, watchdog and manual reset. The 470 Ω resistor and two normally open devices are only part of the intended protection. Leakage, clamps, back-power and the common control path remain concerns.
+3. Before any future continuity, contact or impedance excitation, independently prove all-source isolation, de-energization, discharge and lack of rebound at every strip and across floating storage elements. Check short paths, contacts, terminal assignments, polarity, wiring and part ratings before any subsequent powered operation. A flag in a file is a record of a claim, never permission. Any missing evidence, fault or stale measurement requires inhibition.
+4. The cutoff, selector pair and dedicated looms require safety engineering, testing with sacrificial coupons and independent approval. The C board, firmware and receiver cannot certify isolation, a break interval or a maximum cutoff time. Use the [B validation checklist](../../revb/HARDWARE.md) and the [predeclared targets](../PLAN.md). No physical measurement, safe operation or production yield has been established.
+
+## Cost basis
+
+The [costed BOM](bom.csv) rolls up [per assembly](cost.json) to **USD 735.76** as a one-off engineering allowance. This includes USD 326 for system provisions, including provisional safety hardware, clear guards, flexible extensions, camera, calibration standards and supplies. The estimate assumes an AD2 and laptop are available. These are budgeting values, without supplier quotes, procurement, assembly labor, shipping, tax, fixture certification or study costs. Pin-3 omissions, guard retention and the cup hardware need actual vendor review.
+
+## Optical cross-check and station protocol
+
+Extra resistance in the ID contact can imitate another valid adapter even when the circuit contact is fine. The [sensitivity exercise](../data/tag-sensitivity.json) motivated a second ID channel. Serial-only readings are provisional. Never infer a safe or correct connection just because the expected adapter is visible.
+
+Print the [twenty optical labels](optical-codes.svg) at true size. Each 4.2 mm symbol has an 8 × 8 grid with a white outer ring, a black inner ring and a 4 × 4 data area. Orient the top toward P1 and center it at (10.1, 6.5) mm on top of the lead card. Verify solder clearance, visibility around the lead, proper registration, actual print scale and the 100 mm reference. The plate light and camera must not saturate each other. The [reader](../markers.py) expects a registered, rectified image of the **adapter tops**. Each cell needs at least four pixels. Calibration provides one center x, center y and pitch in pixels per site. A blank reference must be captured at the same exposure, focus, camera position and registration. The model has no automatic perspective, motion or lens correction.
+
+The reader checks contrast, both rings, the exact 16-bit pattern and three consecutive images against a blank. It never corrects an imperfect code to a nearest neighbor. At most one expected code is accepted per site. It reports uncertainty when an image changes without a stable, valid symbol. The [test](../checks/markers.py) reads the actual SVG squares, tests all 60 placements and uses simulated 3840 × 520 crops. A missing label that perfectly resembles the blank remains a blind spot. A swapped component or two identically mislabeled channels can also fool this approach.
+
+To reproduce the visual channel separately, create new filenames from the four compressed fixtures under revc/data. Run from the project root in a clean working copy.
+
+```sh
+gzip -dc revc/data/optical-empty.pgm.gz > empty.pgm
+gzip -dc revc/data/optical-1.pgm.gz > one.pgm
+gzip -dc revc/data/optical-2.pgm.gz > two.pgm
+gzip -dc revc/data/optical-3.pgm.gz > three.pgm
+python3 -B -m revc.markers --seq 21 --revision 7 revc/data/optical-registration.json empty.pgm one.pgm two.pgm three.pgm
+```
+
+Compare the result with [optical-packet.json](../data/optical-packet.json). The [station example](../data/kelvin-station.json) combines this with three independent ADC frames and the reduced B5 Kelvin record. A live integration would need a common acquisition clock, frame registration, a revision counter incremented on every change, verified acquisition timestamps and an independently qualified cold fixture. Those dependencies have only been simulated.
+
+- `python3 -B -m revc.station new-snapshot.json` consumes newline-delimited JSON on standard input. Each line contains a **frame** and optional **optical** and **contact** objects. A producer must stamp the board frame's **revision**. Keep frame sequence and time strictly increasing. This program never starts acquisition or writes to hardware.
+- A contact packet requires three frames from one revision, a matching optical packet and contact samples with that revision. The app cross-checks sequence, all tag addresses, optical words, uncertainty, cold record flags and contact IDs. A mismatch closes the monitor. Physical proof and source authentication are outside the record format.
+- Station files and serial guidance are separate modes. Only the direct serial mode transmits GUIDE and DARK. A station must manage its own indicator connection. A changed tag or expired stream clears old observations. An S prefix in the live diagram identifies the local strip. An N prefix requires a separately supplied complete strip survey. Neither a label nor one Kelvin sample proves the whole graph.
+
+## Prototype qualification order
+
+Build one fully isolated mechanical coupon first. Check reversed, partial and off-by-one insertions before allowing even the tag domain to be commissioned. Once a qualified team has approved the isolated indicator-only fixture, evaluate every lamp and tag, loaded and unloaded, with deliberate contamination, misprinted labels and camera occlusion. Characterize insert-to-observation latency explicitly. Proceed to the separate contact standards only after the independent interlock and discharge requirements above have been physically demonstrated. Characterize the scan path, discharge sensing and all timing per unit. Qualify passive standard networks first. Leave active and multistage hardware comparisons, physical repair verification and human trials pending until these gates are closed.

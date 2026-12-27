@@ -1,0 +1,221 @@
+[
+  {
+    "name": "same times",
+    "rejected": [
+      "import",
+      "restore"
+    ]
+  },
+  {
+    "name": "earlier",
+    "rejected": [
+      "import",
+      "restore"
+    ]
+  },
+  {
+    "name": "same optical",
+    "rejected": [
+      "import",
+      "restore"
+    ]
+  },
+  {
+    "name": "contact ids",
+    "rejected": [
+      "import",
+      "restore"
+    ]
+  },
+  {
+    "name": "other instrument",
+    "rejected": [
+      "import",
+      "restore"
+    ]
+  },
+  {
+    "name": "same id",
+    "rejected": [
+      "import",
+      "restore"
+    ]
+  },
+  {
+    "name": "other origin",
+    "rejected": [
+      "import",
+      "restore"
+    ]
+  },
+  {
+    "name": "two-terminal",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "stale site",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "wrong sequence",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "missing site",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "different fixture",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "missing id",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "source mismatch",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "same contact id",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "clipped reading",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "unknown pickup",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "unqualified residual",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "without sourceRemoved",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "without reboundChecked",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "without discharged",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "without off",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "without isolated",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "without stimuliDisconnected",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "one contact reused",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "extra strip 1",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "extra strip 12",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "1 MΩ source",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "masked by second capacitor",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "omitted branch",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "independent matching sweep",
+    "decision": "healthy",
+    "preflight": "not requested"
+  },
+  {
+    "name": "sweep synthetic injection",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "sweep incorrect reference",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "sweep wrong port",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "sweep different fixture",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "sweep board seq",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "sweep background value",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "sweep threshold understated",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "unknown orientation",
+    "decision": "unknown",
+    "preflight": "refused"
+  },
+  {
+    "name": "bridge with unresolved polarity",
+    "decision": "possible-short",
+    "preflight": "refused"
+  },
+  {
+    "name": "resistor at capacitor",
+    "decision": "identity",
+    "preflight": "refused"
+  }
+]

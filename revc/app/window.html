@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>BenchGuide · Circuit workbench</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#182e31;font:16px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif}
+html{overflow-y:scroll}#app{position:relative;margin:0 auto;max-width:1520px}#image>svg{display:block;max-width:100%;height:auto;user-select:none}
+button,.field{position:absolute;margin:0;padding:0;border:0;background:transparent;outline:0;font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;transition:background .13s ease}
+button:hover{background:rgba(0,100,88,.075);box-shadow:inset 0 0 0 1px #0073694d}
+button:active{background:rgba(0,80,72,.14)}
+button:focus-visible,.field:focus-visible{outline:3px solid #2f66b0;outline-offset:2px;box-shadow:0 0 0 3px white}
+.field{padding:8px 12px;border-radius:8px;resize:none;line-height:1.4}textarea.field{font:14px/1.5 Menlo,Consolas,monospace}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{button{display:none}html{overflow:visible}}
+</style>
+</head>
+<body>
+<main id="app" aria-label="BenchGuide">
+<div id="image"></div><div id="controls"></div>
+</main>
+<p class="sr" id="announce" aria-live="polite"></p>
+<input hidden id="picker" type="file" accept=".asc,.cir,.sp,.spice,.net,.xml,.json,.txt,.kicad_sch">
+<noscript>Enable JavaScript to run the local workbench.</noscript>
+<script>/*BUNDLE*/</script>
+</body></html>

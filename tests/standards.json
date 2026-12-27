@@ -1,0 +1,4 @@
+[
+ {"mode":"rlc","route":"A1/B2","hz":1000,"short":[0,0],"open":[1,0],"load":[0.5,0],"ohms":1000,"check_raw":[0.6666666666666666,0],"check_true":[2000,0],"samples":[[0.5,-0.5],[0.5,0.5],[0.25,0]]},
+ {"mode":"scan","route":"A1","hz":1000,"direct":[0.99,0],"through_R":[0.9,0],"ohms":100000,"source_R":100000,"check_raw":[0.45,0],"check_true":[0.5,0],"samples":[[0.72,-0.09]]}
+]

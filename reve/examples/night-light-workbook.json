@@ -1,0 +1,88 @@
+{
+  "format": "BenchGuide-E-1",
+  "selected": "lamp",
+  "labs": [
+    {
+      "id": "lamp",
+      "tab": "try",
+      "custom": false,
+      "setting": 47,
+      "note": "",
+      "saved": [
+        {
+          "setting": 47,
+          "trial": 1,
+          "at": 0.68,
+          "bits": "0011100011111110",
+          "stress": 1,
+          "note": "The larger part rejected the short shadow and still lit the lamp at nightfall."
+        },
+        {
+          "setting": 10,
+          "trial": 0,
+          "at": 0.25,
+          "bits": "0011100011111110",
+          "stress": 1,
+          "note": "A quick shadow turned the lamp on. I predict that a larger capacitor will hold it off."
+        }
+      ],
+      "focus": "C",
+      "trial": 0,
+      "at": 0.25,
+      "bits": "0011100011111110",
+      "stress": 1,
+      "limits": null,
+      "source": "V1 in 0 1.0000000000e+0\nR1 in out 1.0000000000e+4\nC1 out 0 4.7000000000e-5\n.end",
+      "title": "Night light",
+      "out": "out",
+      "board": {
+        "variant": 0,
+        "surface": "guide",
+        "placed": {
+          "C1.1": "E7",
+          "R1.1": "B5",
+          "R1.2": "B7",
+          "C1.2": "E9",
+          "V1.1": "A5",
+          "V1.2": "A9"
+        },
+        "plan": {
+          "C1.1": "E7",
+          "R1.1": "B5",
+          "R1.2": "B7",
+          "C1.2": "E9",
+          "V1.1": "A5",
+          "V1.2": "A9"
+        },
+        "selection": "V1.2",
+        "revision": 8,
+        "view": {
+          "yaw": -17,
+          "tilt": 49,
+          "zoom": 1.03
+        }
+      },
+      "problem": {
+        "name": "contact",
+        "events": [
+          [
+            "e-reveal",
+            "look"
+          ],
+          [
+            "e-reveal",
+            "contact"
+          ],
+          [
+            "e-fix",
+            "apply"
+          ],
+          [
+            "e-recheck",
+            ""
+          ]
+        ]
+      }
+    }
+  ]
+}

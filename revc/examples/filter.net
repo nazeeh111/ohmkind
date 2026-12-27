@@ -1,0 +1,10 @@
+(export (version "E")
+ (design (source "beginner.kicad_sch"))
+ (components
+  (comp (ref "V1")(value "1V"))
+  (comp (ref "R1")(value "10k"))
+  (comp (ref "C1")(value "100nF")))
+ (nets
+  (net (code "1")(name "/in")(node (ref "V1")(pin "1"))(node (ref "R1")(pin "1")))
+  (net (code "2")(name "/out")(node (ref "C1")(pin "1"))(node (ref "R1")(pin "2")))
+  (net (code "3")(name "GND")(node (ref "V1")(pin "2"))(node (ref "C1")(pin "2")))))

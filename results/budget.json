@@ -1,0 +1,48 @@
+{
+  "scenario": "10 kHz, 100 pF, 1 Mohm, 10.1 kohm series, illustrative only",
+  "loading": [
+    {
+      "source_ohm": 1000,
+      "dc_loss_percent": 1.0978142616951834,
+      "additional_hf_loss_db": 0.020614398025546012,
+      "phase_deg": -3.9458811952603963,
+      "tau_us": 1.0978142616951836,
+      "settle_0p1pct_us": 7.583432261566781,
+      "leakage_at_10nA_mV": 0.11100000000000002,
+      "ron_100ohm_dc_ppm": 98.90218573830482
+    },
+    {
+      "source_ohm": 10000,
+      "dc_loss_percent": 1.970395059307911,
+      "additional_hf_loss_db": 0.06606074144614135,
+      "phase_deg": -7.057510833001125,
+      "tau_us": 1.9703950593079111,
+      "settle_0p1pct_us": 13.611006872614544,
+      "leakage_at_10nA_mV": 0.201,
+      "ron_100ohm_dc_ppm": 98.0296049406921
+    },
+    {
+      "source_ohm": 100000,
+      "dc_loss_percent": 9.918025403116836,
+      "additional_hf_loss_db": 1.4249528908488052,
+      "phase_deg": -31.92983646567466,
+      "tau_us": 9.918025403116838,
+      "settle_0p1pct_us": 68.51129233545927,
+      "leakage_at_10nA_mV": 1.1010000000000002,
+      "ron_100ohm_dc_ppm": 90.08197459688316
+    },
+    {
+      "source_ohm": 1000000,
+      "dc_loss_percent": 50.25123128202577,
+      "additional_hf_loss_db": 10.4016845043429,
+      "phase_deg": -72.42604239292953,
+      "tau_us": 50.25123128202577,
+      "settle_0p1pct_us": 347.1232081637658,
+      "leakage_at_10nA_mV": 10.101,
+      "ron_100ohm_dc_ppm": 49.74876871797423
+    }
+  ],
+  "one_us_skew_deg_10kHz": 3.6,
+  "assumed_charge_1pC_step_mV": 10,
+  "sequential_11_pairs_lower_bound_ms": 874.2800000000001
+}

@@ -1,0 +1,141 @@
+{
+  "scope": "Root text at 10.5 px or above over solid untransformed rectangles. Estimates from program SVG. No browser or screen reader.",
+  "views": 222,
+  "sampled_labels": 10894,
+  "flagged": 0,
+  "examples": [],
+  "pairs": [
+    {
+      "foreground": "#00685c",
+      "background": "#dfeae5",
+      "ratio": 5.435,
+      "count": 81
+    },
+    {
+      "foreground": "#00685c",
+      "background": "#e2f3ee",
+      "ratio": 5.834,
+      "count": 295
+    },
+    {
+      "foreground": "#00685c",
+      "background": "#f5f8f7",
+      "ratio": 6.269,
+      "count": 14
+    },
+    {
+      "foreground": "#00685c",
+      "background": "#ffffff",
+      "ratio": 6.699,
+      "count": 730
+    },
+    {
+      "foreground": "#172e31",
+      "background": "#e2f3ee",
+      "ratio": 12.428,
+      "count": 142
+    },
+    {
+      "foreground": "#172e31",
+      "background": "#edf2f0",
+      "ratio": 12.612,
+      "count": 1251
+    },
+    {
+      "foreground": "#172e31",
+      "background": "#f5f8f7",
+      "ratio": 13.355,
+      "count": 505
+    },
+    {
+      "foreground": "#172e31",
+      "background": "#fff1db",
+      "ratio": 12.814,
+      "count": 122
+    },
+    {
+      "foreground": "#172e31",
+      "background": "#ffffff",
+      "ratio": 14.27,
+      "count": 2787
+    },
+    {
+      "foreground": "#182e31",
+      "background": "#f8faf9",
+      "ratio": 13.591,
+      "count": 26
+    },
+    {
+      "foreground": "#315d91",
+      "background": "#ffffff",
+      "ratio": 6.763,
+      "count": 16
+    },
+    {
+      "foreground": "#526866",
+      "background": "#edf2f0",
+      "ratio": 5.257,
+      "count": 666
+    },
+    {
+      "foreground": "#526866",
+      "background": "#f5f8f7",
+      "ratio": 5.566,
+      "count": 136
+    },
+    {
+      "foreground": "#526866",
+      "background": "#ffffff",
+      "ratio": 5.948,
+      "count": 3662
+    },
+    {
+      "foreground": "#5a6074",
+      "background": "#ffffff",
+      "ratio": 6.25,
+      "count": 6
+    },
+    {
+      "foreground": "#854482",
+      "background": "#ffffff",
+      "ratio": 6.674,
+      "count": 2
+    },
+    {
+      "foreground": "#9c4519",
+      "background": "#e2f3ee",
+      "ratio": 5.578,
+      "count": 2
+    },
+    {
+      "foreground": "#9c4519",
+      "background": "#f5f8f7",
+      "ratio": 5.994,
+      "count": 6
+    },
+    {
+      "foreground": "#9c4519",
+      "background": "#fff1db",
+      "ratio": 5.751,
+      "count": 47
+    },
+    {
+      "foreground": "#9c4519",
+      "background": "#ffffff",
+      "ratio": 6.405,
+      "count": 166
+    },
+    {
+      "foreground": "#aa3c24",
+      "background": "#e2f3ee",
+      "ratio": 5.409,
+      "count": 2
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#00685c",
+      "ratio": 6.699,
+      "count": 230
+    }
+  ]
+}

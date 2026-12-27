@@ -1,0 +1,83 @@
+assembly,refs_per_copy,part_or_allowance,total_quantity,unit_USD,amount_USD
+column,JA JB JC JD JE,Keyed 1x6 contact carrier,60,2.25,135.00
+column,D1 D2 D3 D4 D5,WP710A10LID anode first,60,0.23,13.80
+column,R1 R2 R3 R4 R5,1k,60,0.06,3.60
+column,U1,SN74HC595N,12,0.76,9.12
+column,C1 C2,100n,24,0.12,2.88
+column,U2,CD74HC4051E,12,1.15,13.80
+column,R6,47k,12,0.06,0.72
+column,R7,1k 1%,12,0.06,0.72
+column,R8,330R 0.1%,12,0.3,3.60
+column,R9,22k 0.1%,12,0.3,3.60
+column,R10,100k 0.1%,12,0.3,3.60
+column,PCB,"FR4, 1.6 mm, 2 layer",12,2.4,28.80
+lead,P1,1x6 male pin 3 removed,20,1.1,22.00
+lead,R1,Tag resistor vertical 0.1%,20,0.3,6.00
+lead,J1,Female lead cup,20,0.3,6.00
+lead,PCB,"FR4, 1.6 mm, 2 layer",20,0.45,9.00
+hub,J1,Keyed header x11,1,0.5,0.50
+hub,R1,10k,1,0.06,0.06
+hub,R2 R3 R4 R5 R6,100R,5,0.06,0.30
+hub,R7,10k 0.1%,1,0.3,0.30
+hub,R8,470R,1,0.06,0.06
+hub,C1,1u,1,0.4,0.40
+hub,C2,1n,1,0.12,0.12
+hub,R9 R10 R11 R12 R13 R14,47k,6,0.06,0.36
+hub,PCB,"FR4, 1.6 mm, 2 layer",1,4,4.00
+selector,U1 U2 U3 U4 U5 U6 U7,CD74HC4067E,14,2.8,39.20
+selector,C1 C2 C3 C4 C5 C6 C7 C8,100n,16,0.12,1.92
+selector,R1 R2 R3 R4 R5 R6 R8 R9 R10 R11 R12 R13 R14 R15 R16 R17 R18,47k,34,0.06,2.04
+selector,U8,SN74HC138N,2,0.8,1.60
+selector,JCTRL,Keyed header x14,2,0.5,1.00
+selector,JPROBE,Keyed header x2,2,0.5,1.00
+selector,R7,10k,2,0.06,0.12
+selector,PCB,"FR4, 1.6 mm, 2 layer",2,9,18.00
+system,,Pico USB controller,1,6,6.00
+system,,"Logic trunk, insulation and strain relief",1,18,18.00
+system,,Transparent five-site guard coupon,12,1.5,18.00
+system,,Captive guard rails and enclosure allowance,1,30,30.00
+system,,Insulated component lead extensions,20,0.4,8.00
+system,,Captive cold and run harness allowance,1,48,48.00
+system,,Independent safety chain allowance (unresolved),1,40,40.00
+system,,Isolated current-limited supply allowance,1,65,65.00
+system,,Isolated measurement rails,1,25,25.00
+system,,Calibration standards,1,30,30.00
+system,,Independent inspection camera and jig,1,38,38.00
+system,,AD2 and laptop already available assumption,1,0,0.00
+B scan,J1,2.54 mm header x12,1,0.5,0.50
+B scan,R1 R2 R3 R4 R5 R6 R7 R8 R9 R10 R11 R12 R15,10k,13,0.06,0.78
+B scan,D1 D2 D3 D4 D5 D6 D7 D8 D9 D10 D11 D12 D13 D14 D15 D16 D17 D18 D19 D20 D21 D22 D23 D24,1N4148 anode first,24,0.06,1.44
+B scan,U1 U2,CD74HC4067E,2,2.8,5.60
+B scan,C1 C2 C3,100n,3,0.12,0.36
+B scan,U3,MCP6002-I/P,1,1.5,1.50
+B scan,R13 R14,1k,2,0.06,0.12
+B scan,J2,2.54 mm header x11,1,0.5,0.50
+B scan,J3,2.54 mm header x4,1,0.5,0.50
+B scan,PCB,bare 2 layer FR4,1,9.0,9.00
+B cutoff,J1,2.54 mm header x8,1,0.5,0.50
+B cutoff,R1 R2 R3 R5,10k,4,0.06,0.24
+B cutoff,U1,SN74HC74N,1,0.85,0.85
+B cutoff,C1 C2 C4 C5,100n,4,0.12,0.48
+B cutoff,U2,CD74HC221E,1,1.7,1.70
+B cutoff,C3,1u film 5%,1,1.3,1.30
+B cutoff,R4,390k 1%,1,0.06,0.06
+B cutoff,U3,SN74HC00N,1,0.7,0.70
+B cutoff,U4,SN74HC14N,1,0.8,0.80
+B cutoff,J2 J3,2.54 mm header x2,2,0.5,1.00
+B cutoff,R6 R7,330,2,0.06,0.12
+B cutoff,K1 K2,AQY212EH,2,4.5,9.00
+B cutoff,Q1,2N3904 E-B-C,1,0.15,0.15
+B cutoff,R8,2.2k,1,0.06,0.06
+B cutoff,R9,47k,1,0.06,0.06
+B cutoff,R10,470R 1%,1,0.06,0.06
+B cutoff,J4,2.54 mm header x4,1,0.5,0.50
+B cutoff,PCB,bare 2 layer FR4,1,9.0,9.00
+B kelvin,J1 J2 J3,2.54 mm header x4,3,0.5,1.50
+B kelvin,R1,33k 1%,1,0.06,0.06
+B kelvin,R2,150R 1%,1,0.06,0.06
+B kelvin,R3,100R 0.1%,1,0.4,0.40
+B kelvin,R4 R5 R10 R6 R7 R11,1k,6,0.06,0.36
+B kelvin,U1 U2,INA126P,2,8.5,17.00
+B kelvin,R8 R9,820R 0.1%,2,0.4,0.80
+B kelvin,C1 C2 C3 C4,100n,4,0.12,0.48
+B kelvin,PCB,bare 2 layer FR4,1,9.0,9.00

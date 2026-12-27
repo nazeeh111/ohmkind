@@ -1,0 +1,2877 @@
+{
+  "target": "Simulated decisions, illustrative travel, stationary controls. No display or mechanical performance measurement.",
+  "runs": [
+    {
+      "id": "fern",
+      "actions": [
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93
+      ],
+      "timing": [
+        {
+          "at": 50,
+          "name": "Input",
+          "hint": "First sample of the input change"
+        },
+        {
+          "name": "Rule met",
+          "at": 51,
+          "hint": "The rule becomes true"
+        },
+        {
+          "name": "Request",
+          "at": 66,
+          "hint": "Output request begins"
+        }
+      ],
+      "deadline": 450
+    },
+    {
+      "id": "path",
+      "actions": [
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62,
+        64,
+        66,
+        68,
+        70,
+        72,
+        74,
+        76,
+        78
+      ],
+      "timing": [
+        {
+          "at": 50,
+          "name": "Input",
+          "hint": "First sample of the input change"
+        },
+        {
+          "name": "Rule met",
+          "at": 51,
+          "hint": "The rule becomes true"
+        },
+        {
+          "name": "Request",
+          "at": 66,
+          "hint": "Output request begins"
+        }
+      ],
+      "deadline": 450
+    },
+    {
+      "id": "door",
+      "actions": [
+        50,
+        53,
+        56,
+        59,
+        62,
+        65,
+        68,
+        71,
+        74,
+        77,
+        80,
+        83,
+        86,
+        89,
+        92,
+        95,
+        98,
+        101,
+        104,
+        107,
+        110,
+        113
+      ],
+      "timing": [
+        {
+          "at": 50,
+          "name": "Input",
+          "hint": "First sample of the input change"
+        },
+        {
+          "name": "Rule met",
+          "at": 51,
+          "hint": "The rule becomes true"
+        },
+        {
+          "name": "Request",
+          "at": 101,
+          "hint": "Output request begins"
+        }
+      ],
+      "deadline": 900
+    },
+    {
+      "id": "desk",
+      "actions": [
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112
+      ],
+      "timing": [
+        {
+          "at": 50,
+          "name": "Input",
+          "hint": "First sample of the input change"
+        },
+        {
+          "name": "Rule met",
+          "at": 51,
+          "hint": "The rule becomes true"
+        },
+        {
+          "name": "Request",
+          "at": 66,
+          "hint": "Output request begins"
+        }
+      ],
+      "deadline": 450
+    },
+    {
+      "id": "pool",
+      "actions": [
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93
+      ],
+      "timing": [
+        {
+          "at": 50,
+          "name": "Input",
+          "hint": "First sample of the input change"
+        },
+        {
+          "name": "Rule met",
+          "at": 51,
+          "hint": "The rule becomes true"
+        },
+        {
+          "name": "Request",
+          "at": 66,
+          "hint": "Output request begins"
+        }
+      ],
+      "deadline": 450
+    },
+    {
+      "id": "hush",
+      "actions": [
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62,
+        64,
+        66,
+        68,
+        70,
+        72,
+        74,
+        76,
+        78
+      ],
+      "timing": [
+        {
+          "at": 50,
+          "name": "Input",
+          "hint": "First sample of the input change"
+        },
+        {
+          "name": "Rule met",
+          "at": 51,
+          "hint": "The rule becomes true"
+        },
+        {
+          "name": "Request",
+          "at": 66,
+          "hint": "Output request begins"
+        }
+      ],
+      "deadline": 450
+    },
+    {
+      "id": "box",
+      "actions": [
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62,
+        64,
+        66,
+        68,
+        70,
+        72,
+        74,
+        76,
+        78
+      ],
+      "timing": [
+        {
+          "at": 50,
+          "name": "Input",
+          "hint": "First sample of the input change"
+        },
+        {
+          "name": "Rule met",
+          "at": 51,
+          "hint": "The rule becomes true"
+        },
+        {
+          "name": "Request",
+          "at": 66,
+          "hint": "Output request begins"
+        }
+      ],
+      "deadline": 450
+    },
+    {
+      "id": "dusk",
+      "actions": [
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62,
+        64,
+        66,
+        68,
+        70,
+        72,
+        74,
+        76,
+        78
+      ],
+      "timing": [
+        {
+          "at": 50,
+          "name": "Input",
+          "hint": "First sample of the input change"
+        },
+        {
+          "name": "Rule met",
+          "at": 51,
+          "hint": "The rule becomes true"
+        },
+        {
+          "name": "Request",
+          "at": 66,
+          "hint": "Output request begins"
+        }
+      ],
+      "deadline": 450
+    }
+  ],
+  "adjacent": [
+    {
+      "id": "rise",
+      "i": 49,
+      "ms": 500,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5799914741253304,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0,
+      "travel": 0
+    },
+    {
+      "id": "rise",
+      "i": 50,
+      "ms": 510,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.3754465870731468,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0,
+      "travel": 0
+    },
+    {
+      "id": "rise",
+      "i": 51,
+      "ms": 520,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.24561421772347228,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": true,
+      "on": false,
+      "pose": 0,
+      "travel": 0
+    },
+    {
+      "id": "rise",
+      "i": 52,
+      "ms": 530,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.1632050922640329,
+        0.6299907391361347
+      ],
+      "held": 10,
+      "condition": true,
+      "on": false,
+      "pose": 0,
+      "travel": 0
+    },
+    {
+      "id": "rise",
+      "i": 53,
+      "ms": 540,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.11089715093163018,
+        0.6299907391361347
+      ],
+      "held": 20,
+      "condition": true,
+      "on": false,
+      "pose": 0,
+      "travel": 0
+    },
+    {
+      "id": "rise",
+      "i": 54,
+      "ms": 550,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.07769547925777208,
+        0.6299907391361347
+      ],
+      "held": 30,
+      "condition": true,
+      "on": false,
+      "pose": 0,
+      "travel": 0
+    },
+    {
+      "id": "rise",
+      "i": 55,
+      "ms": 560,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.0566212221973856,
+        0.6299907391361347
+      ],
+      "held": 40,
+      "condition": true,
+      "on": false,
+      "pose": 0,
+      "travel": 0
+    },
+    {
+      "id": "rise",
+      "i": 56,
+      "ms": 570,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.043244657456612656,
+        0.6299907391361347
+      ],
+      "held": 50,
+      "condition": true,
+      "on": false,
+      "pose": 0,
+      "travel": 0
+    },
+    {
+      "id": "rise",
+      "i": 57,
+      "ms": 580,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.03475408605704331,
+        0.6299907391361347
+      ],
+      "held": 60,
+      "condition": true,
+      "on": false,
+      "pose": 0,
+      "travel": 0
+    },
+    {
+      "id": "rise",
+      "i": 58,
+      "ms": 590,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.0293648247565355,
+        0.6299907391361347
+      ],
+      "held": 70,
+      "condition": true,
+      "on": false,
+      "pose": 0,
+      "travel": 0
+    },
+    {
+      "id": "rise",
+      "i": 59,
+      "ms": 600,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.025944072960416766,
+        0.6299907391361347
+      ],
+      "held": 80,
+      "condition": true,
+      "on": false,
+      "pose": 0,
+      "travel": 0
+    },
+    {
+      "id": "rise",
+      "i": 60,
+      "ms": 610,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.023772802688265194,
+        0.6299907391361347
+      ],
+      "held": 90,
+      "condition": true,
+      "on": false,
+      "pose": 0,
+      "travel": 0
+    },
+    {
+      "id": "rise",
+      "i": 61,
+      "ms": 620,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.022394621845072116,
+        0.6299907391361347
+      ],
+      "held": 100,
+      "condition": true,
+      "on": false,
+      "pose": 0,
+      "travel": 0
+    },
+    {
+      "id": "rise",
+      "i": 62,
+      "ms": 630,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.021519842477019404,
+        0.6299907391361347
+      ],
+      "held": 110,
+      "condition": true,
+      "on": false,
+      "pose": 0,
+      "travel": 0
+    },
+    {
+      "id": "rise",
+      "i": 63,
+      "ms": 640,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.020964589553173985,
+        0.6299907391361347
+      ],
+      "held": 120,
+      "condition": true,
+      "on": false,
+      "pose": 0,
+      "travel": 0
+    },
+    {
+      "id": "rise",
+      "i": 64,
+      "ms": 650,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.020612151189058032,
+        0.6299907391361347
+      ],
+      "held": 130,
+      "condition": true,
+      "on": false,
+      "pose": 0,
+      "travel": 0
+    },
+    {
+      "id": "rise",
+      "i": 65,
+      "ms": 660,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.02038844628780242,
+        0.6299907391361347
+      ],
+      "held": 140,
+      "condition": true,
+      "on": false,
+      "pose": 0,
+      "travel": 0
+    },
+    {
+      "id": "rise",
+      "i": 66,
+      "ms": 670,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.02024645299779464,
+        0.6299907391361347
+      ],
+      "held": 150,
+      "condition": true,
+      "on": true,
+      "pose": 0,
+      "travel": 0
+    },
+    {
+      "id": "rise",
+      "i": 67,
+      "ms": 680,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.020156324912562414,
+        0.6299907391361347
+      ],
+      "held": 160,
+      "condition": true,
+      "on": true,
+      "pose": 0.29552,
+      "travel": 0.03693631311376677
+    },
+    {
+      "id": "rise",
+      "i": 68,
+      "ms": 690,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.020099117478695763,
+        0.6299907391361347
+      ],
+      "held": 170,
+      "condition": true,
+      "on": true,
+      "pose": 1,
+      "travel": 0.1219013822495576
+    },
+    {
+      "id": "rise",
+      "i": 69,
+      "ms": 700,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.020062805928514994,
+        0.6299907391361347
+      ],
+      "held": 180,
+      "condition": true,
+      "on": true,
+      "pose": 1.82016,
+      "travel": 0.22751764649286155
+    },
+    {
+      "id": "rise",
+      "i": 70,
+      "ms": 710,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.02003975772328341,
+        0.6299907391361347
+      ],
+      "held": 190,
+      "condition": true,
+      "on": true,
+      "pose": 2.69896,
+      "travel": 0.33737273379315524
+    },
+    {
+      "id": "rise",
+      "i": 71,
+      "ms": 720,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.02002512822490748,
+        0.6299907391361347
+      ],
+      "held": 200,
+      "condition": true,
+      "on": true,
+      "pose": 3.53736,
+      "travel": 0.44217459962892536
+    },
+    {
+      "id": "rise",
+      "i": 72,
+      "ms": 730,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.02001584237290378,
+        0.6299907391361347
+      ],
+      "held": 210,
+      "condition": true,
+      "on": true,
+      "pose": 4.29728,
+      "travel": 0.5371631129795575
+    },
+    {
+      "id": "rise",
+      "i": 73,
+      "ms": 740,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.020009948319312954,
+        0.6299907391361347
+      ],
+      "held": 220,
+      "condition": true,
+      "on": true,
+      "pose": 4.96312,
+      "travel": 0.6203850724157559
+    },
+    {
+      "id": "rise",
+      "i": 74,
+      "ms": 750,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.02000620715827381,
+        0.6299907391361347
+      ],
+      "held": 230,
+      "condition": true,
+      "on": true,
+      "pose": 5.53248,
+      "travel": 0.6915589588159974
+    },
+    {
+      "id": "rise",
+      "i": 75,
+      "ms": 760,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.02000383251309878,
+        0.6299907391361347
+      ],
+      "held": 240,
+      "condition": true,
+      "on": true,
+      "pose": 6,
+      "travel": 0.7513396028629258
+    },
+    {
+      "id": "rise",
+      "i": 76,
+      "ms": 770,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.02000232524312342,
+        0.6299907391361347
+      ],
+      "held": 250,
+      "condition": true,
+      "on": true,
+      "pose": 6.4068,
+      "travel": 0.8008517265285442
+    },
+    {
+      "id": "rise",
+      "i": 77,
+      "ms": 780,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.020001368526388424,
+        0.6299907391361347
+      ],
+      "held": 260,
+      "condition": true,
+      "on": true,
+      "pose": 6.7312,
+      "travel": 0.841402380174668
+    },
+    {
+      "id": "rise",
+      "i": 78,
+      "ms": 790,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.020000761264964806,
+        0.6299907391361347
+      ],
+      "held": 270,
+      "condition": true,
+      "on": true,
+      "pose": 7,
+      "travel": 0.8743108767424542
+    },
+    {
+      "id": "rise",
+      "i": 79,
+      "ms": 800,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.020000375814995,
+        0.6299907391361347
+      ],
+      "held": 280,
+      "condition": true,
+      "on": true,
+      "pose": 7.20648,
+      "travel": 0.9008146339155585
+    },
+    {
+      "id": "rise",
+      "i": 80,
+      "ms": 810,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.020000131156478182,
+        0.6299907391361347
+      ],
+      "held": 290,
+      "condition": true,
+      "on": true,
+      "pose": 7.37616,
+      "travel": 0.9220230005335159
+    },
+    {
+      "id": "rise",
+      "i": 81,
+      "ms": 820,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.01999997586319879,
+        0.6299907391361347
+      ],
+      "held": 300,
+      "condition": true,
+      "on": true,
+      "pose": 7.5112,
+      "travel": 0.9389005190396673
+    },
+    {
+      "id": "rise",
+      "i": 82,
+      "ms": 830,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.019999877293147207,
+        0.6299907391361347
+      ],
+      "held": 310,
+      "condition": true,
+      "on": true,
+      "pose": 7.61816,
+      "travel": 0.9522674671156839
+    },
+    {
+      "id": "rise",
+      "i": 83,
+      "ms": 840,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.019999814727303354,
+        0.6299907391361347
+      ],
+      "held": 320,
+      "condition": true,
+      "on": true,
+      "pose": 7.70448,
+      "travel": 0.9628098459503547
+    },
+    {
+      "id": "rise",
+      "i": 84,
+      "ms": 850,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.01999977501458378,
+        0.6299907391361347
+      ],
+      "held": 330,
+      "condition": true,
+      "on": true,
+      "pose": 7.76872,
+      "travel": 0.971093881967279
+    },
+    {
+      "id": "rise",
+      "i": 85,
+      "ms": 860,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.019999749807537912,
+        0.6299907391361347
+      ],
+      "held": 340,
+      "condition": true,
+      "on": true,
+      "pose": 7.82064,
+      "travel": 0.9775820314349425
+    },
+    {
+      "id": "rise",
+      "i": 86,
+      "ms": 870,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.019999733807748214,
+        0.6299907391361347
+      ],
+      "held": 350,
+      "condition": true,
+      "on": true,
+      "pose": 7.8612,
+      "travel": 0.9826487347633355
+    },
+    {
+      "id": "rise",
+      "i": 87,
+      "ms": 880,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.019999723652124594,
+        0.6299907391361347
+      ],
+      "held": 360,
+      "condition": true,
+      "on": true,
+      "pose": 7.91728,
+      "travel": 0.986594975127689
+    },
+    {
+      "id": "rise",
+      "i": 88,
+      "ms": 890,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.019999717205996675,
+        0.6299907391361347
+      ],
+      "held": 370,
+      "condition": true,
+      "on": true,
+      "pose": 7.91728,
+      "travel": 0.989661202914636
+    },
+    {
+      "id": "rise",
+      "i": 89,
+      "ms": 900,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.019999713114414838,
+        0.6299907391361347
+      ],
+      "held": 380,
+      "condition": true,
+      "on": true,
+      "pose": 7.95104,
+      "travel": 0.9920384951105168
+    },
+    {
+      "id": "rise",
+      "i": 90,
+      "ms": 910,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.019999710517345382,
+        0.6299907391361347
+      ],
+      "held": 390,
+      "condition": true,
+      "on": true,
+      "pose": 7.95104,
+      "travel": 0.9938779963713112
+    },
+    {
+      "id": "drop",
+      "i": 49,
+      "ms": 500,
+      "drive": [
+        0.019999999999999962,
+        0.63
+      ],
+      "filtered": [
+        0.0199997060043217,
+        0.6299907391361347
+      ],
+      "held": 640,
+      "condition": true,
+      "on": true,
+      "pose": 8,
+      "travel": 1
+    },
+    {
+      "id": "drop",
+      "i": 50,
+      "ms": 510,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.2245445930565053,
+        0.6299907391361347
+      ],
+      "held": 650,
+      "condition": true,
+      "on": true,
+      "pose": 8,
+      "travel": 1
+    },
+    {
+      "id": "drop",
+      "i": 51,
+      "ms": 520,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.3543769624061798,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 8,
+      "travel": 1
+    },
+    {
+      "id": "drop",
+      "i": 52,
+      "ms": 530,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.4367860878656192,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 7.70448,
+      "travel": 0.9630636868862332
+    },
+    {
+      "id": "drop",
+      "i": 53,
+      "ms": 540,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.4890940291980219,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 7,
+      "travel": 0.8780986177504424
+    },
+    {
+      "id": "drop",
+      "i": 54,
+      "ms": 550,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.52229570087188,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 6.17984,
+      "travel": 0.7724823535071385
+    },
+    {
+      "id": "drop",
+      "i": 55,
+      "ms": 560,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5433699579322665,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 5.30104,
+      "travel": 0.6626272662068448
+    },
+    {
+      "id": "drop",
+      "i": 56,
+      "ms": 570,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5567465226730394,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 4.46264,
+      "travel": 0.5578254003710746
+    },
+    {
+      "id": "drop",
+      "i": 57,
+      "ms": 580,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5652370940726087,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 3.70272,
+      "travel": 0.4628368870204424
+    },
+    {
+      "id": "drop",
+      "i": 58,
+      "ms": 590,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5706263553731166,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 3.03688,
+      "travel": 0.379614927584244
+    },
+    {
+      "id": "drop",
+      "i": 59,
+      "ms": 600,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5740471071692352,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 2.46752,
+      "travel": 0.30844104118400256
+    },
+    {
+      "id": "drop",
+      "i": 60,
+      "ms": 610,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5762183774413868,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 2,
+      "travel": 0.2486603971370742
+    },
+    {
+      "id": "drop",
+      "i": 61,
+      "ms": 620,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5775965582845799,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 1.5932,
+      "travel": 0.19914827347145583
+    },
+    {
+      "id": "drop",
+      "i": 62,
+      "ms": 630,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5784713376526327,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 1.2688,
+      "travel": 0.15859761982533205
+    },
+    {
+      "id": "drop",
+      "i": 63,
+      "ms": 640,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5790265905764781,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 1,
+      "travel": 0.1256891232575458
+    },
+    {
+      "id": "drop",
+      "i": 64,
+      "ms": 650,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.579379028940594,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0.79352,
+      "travel": 0.09918536608444152
+    },
+    {
+      "id": "drop",
+      "i": 65,
+      "ms": 660,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5796027338418497,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0.62384,
+      "travel": 0.07797699946648409
+    },
+    {
+      "id": "drop",
+      "i": 66,
+      "ms": 670,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5797447271318574,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0.4888,
+      "travel": 0.06109948096033271
+    },
+    {
+      "id": "drop",
+      "i": 67,
+      "ms": 680,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5798348552170897,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0.38184,
+      "travel": 0.047732532884316184
+    },
+    {
+      "id": "drop",
+      "i": 68,
+      "ms": 690,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5798920626509563,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0.29552,
+      "travel": 0.037190154049645395
+    },
+    {
+      "id": "drop",
+      "i": 69,
+      "ms": 700,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5799283742011372,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0.23128,
+      "travel": 0.028906118032721084
+    },
+    {
+      "id": "drop",
+      "i": 70,
+      "ms": 710,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5799514224063688,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0.17936,
+      "travel": 0.022417968565057535
+    },
+    {
+      "id": "drop",
+      "i": 71,
+      "ms": 720,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5799660519047447,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0.1388,
+      "travel": 0.017351265236664516
+    },
+    {
+      "id": "drop",
+      "i": 72,
+      "ms": 730,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5799753377567484,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0.08272,
+      "travel": 0.013405024872311025
+    },
+    {
+      "id": "drop",
+      "i": 73,
+      "ms": 740,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5799812318103392,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0.08272,
+      "travel": 0.010338797085363994
+    },
+    {
+      "id": "drop",
+      "i": 74,
+      "ms": 750,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5799849729713783,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0.04896,
+      "travel": 0.007961504889483238
+    },
+    {
+      "id": "drop",
+      "i": 75,
+      "ms": 760,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5799873476165534,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0.04896,
+      "travel": 0.006122003628688774
+    },
+    {
+      "id": "drop",
+      "i": 76,
+      "ms": 770,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5799888548865287,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0.04896,
+      "travel": 0.004701217146256587
+    },
+    {
+      "id": "drop",
+      "i": 77,
+      "ms": 780,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5799898116032637,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0.04896,
+      "travel": 0.0036056678150221243
+    },
+    {
+      "id": "drop",
+      "i": 78,
+      "ms": 790,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5799904188646873,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0,
+      "travel": 0.0027622061565176874
+    },
+    {
+      "id": "drop",
+      "i": 79,
+      "ms": 800,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5799908043146571,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0,
+      "travel": 0.002113752847281174
+    },
+    {
+      "id": "drop",
+      "i": 80,
+      "ms": 810,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5799910489731739,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0,
+      "travel": 0.0016158823665800442
+    },
+    {
+      "id": "drop",
+      "i": 81,
+      "ms": 820,
+      "drive": [
+        0.5800000000000001,
+        0.63
+      ],
+      "filtered": [
+        0.5799912042664533,
+        0.6299907391361347
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0,
+      "travel": 0.0012340980408667955
+    },
+    {
+      "id": "fan",
+      "i": 64,
+      "ms": 650,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.87937461900542,
+        0
+      ],
+      "held": 130,
+      "condition": true,
+      "on": false,
+      "pose": 0,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 65,
+      "ms": 660,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8795983239066756,
+        0
+      ],
+      "held": 140,
+      "condition": true,
+      "on": false,
+      "pose": 0,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 66,
+      "ms": 670,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8797403171966833,
+        0
+      ],
+      "held": 150,
+      "condition": true,
+      "on": true,
+      "pose": 0,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 67,
+      "ms": 680,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8798304452819157,
+        0
+      ],
+      "held": 160,
+      "condition": true,
+      "on": true,
+      "pose": 0,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 68,
+      "ms": 690,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8798876527157823,
+        0
+      ],
+      "held": 170,
+      "condition": true,
+      "on": true,
+      "pose": 0,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 69,
+      "ms": 700,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799239642659631,
+        0
+      ],
+      "held": 180,
+      "condition": true,
+      "on": true,
+      "pose": 0.25,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 70,
+      "ms": 710,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799470124711947,
+        0
+      ],
+      "held": 190,
+      "condition": true,
+      "on": true,
+      "pose": 0.25,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 71,
+      "ms": 720,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799616419695706,
+        0
+      ],
+      "held": 200,
+      "condition": true,
+      "on": true,
+      "pose": 0.5,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 72,
+      "ms": 730,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799709278215744,
+        0
+      ],
+      "held": 210,
+      "condition": true,
+      "on": true,
+      "pose": 0.5,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 73,
+      "ms": 740,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799768218751652,
+        0
+      ],
+      "held": 220,
+      "condition": true,
+      "on": true,
+      "pose": 0.75,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 74,
+      "ms": 750,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799805630362043,
+        0
+      ],
+      "held": 230,
+      "condition": true,
+      "on": true,
+      "pose": 1,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 75,
+      "ms": 760,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799829376813794,
+        0
+      ],
+      "held": 240,
+      "condition": true,
+      "on": true,
+      "pose": 1,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 76,
+      "ms": 770,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799844449513546,
+        0
+      ],
+      "held": 250,
+      "condition": true,
+      "on": true,
+      "pose": 1.25,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 77,
+      "ms": 780,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799854016680896,
+        0
+      ],
+      "held": 260,
+      "condition": true,
+      "on": true,
+      "pose": 1.5,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 78,
+      "ms": 790,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799860089295132,
+        0
+      ],
+      "held": 270,
+      "condition": true,
+      "on": true,
+      "pose": 1.75,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 79,
+      "ms": 800,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.879986394379483,
+        0
+      ],
+      "held": 280,
+      "condition": true,
+      "on": true,
+      "pose": 2.25,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 80,
+      "ms": 810,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799866390379998,
+        0
+      ],
+      "held": 290,
+      "condition": true,
+      "on": true,
+      "pose": 2.5,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 81,
+      "ms": 820,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799867943312792,
+        0
+      ],
+      "held": 300,
+      "condition": true,
+      "on": true,
+      "pose": 2.75,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 82,
+      "ms": 830,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799868929013308,
+        0
+      ],
+      "held": 310,
+      "condition": true,
+      "on": true,
+      "pose": 3,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 83,
+      "ms": 840,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799869554671748,
+        0
+      ],
+      "held": 320,
+      "condition": true,
+      "on": true,
+      "pose": 3.25,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 84,
+      "ms": 850,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799869951798943,
+        0
+      ],
+      "held": 330,
+      "condition": true,
+      "on": true,
+      "pose": 3.75,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 85,
+      "ms": 860,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799870203869401,
+        0
+      ],
+      "held": 340,
+      "condition": true,
+      "on": true,
+      "pose": 4,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 86,
+      "ms": 870,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799870363867298,
+        0
+      ],
+      "held": 350,
+      "condition": true,
+      "on": true,
+      "pose": 4.25,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 87,
+      "ms": 880,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799870465423535,
+        0
+      ],
+      "held": 360,
+      "condition": true,
+      "on": true,
+      "pose": 4.75,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 88,
+      "ms": 890,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799870529884813,
+        0
+      ],
+      "held": 370,
+      "condition": true,
+      "on": true,
+      "pose": 5,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 89,
+      "ms": 900,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799870570800633,
+        0
+      ],
+      "held": 380,
+      "condition": true,
+      "on": true,
+      "pose": 5.25,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 90,
+      "ms": 910,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799870596771328,
+        0
+      ],
+      "held": 390,
+      "condition": true,
+      "on": true,
+      "pose": 5.75,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 91,
+      "ms": 920,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799870613255831,
+        0
+      ],
+      "held": 400,
+      "condition": true,
+      "on": true,
+      "pose": 6,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 92,
+      "ms": 930,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799870623719119,
+        0
+      ],
+      "held": 410,
+      "condition": true,
+      "on": true,
+      "pose": 6.5,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 93,
+      "ms": 940,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799870630360533,
+        0
+      ],
+      "held": 420,
+      "condition": true,
+      "on": true,
+      "pose": 6.75,
+      "travel": null
+    },
+    {
+      "id": "fan",
+      "i": 94,
+      "ms": 950,
+      "drive": [
+        0.88,
+        0
+      ],
+      "filtered": [
+        0.8799870634576069,
+        0
+      ],
+      "held": 430,
+      "condition": true,
+      "on": true,
+      "pose": 7.25,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 51,
+      "ms": 520,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.5456098077882984,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 7.25,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 52,
+      "ms": 530,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.46320068232885897,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 7.75,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 53,
+      "ms": 540,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.4108927409964562,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 54,
+      "ms": 550,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.3776910693225981,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0.25,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 55,
+      "ms": 560,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.35661681226221165,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 0.75,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 56,
+      "ms": 570,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.3432402475214387,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 1,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 57,
+      "ms": 580,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.33474967612186934,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 1.25,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 58,
+      "ms": 590,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.3293604148213615,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 1.5,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 59,
+      "ms": 600,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.3259396630252428,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 1.75,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 60,
+      "ms": 610,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.32376839275309127,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 2,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 61,
+      "ms": 620,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.32239021190989814,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 2,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 62,
+      "ms": 630,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.32151543254184545,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 2.25,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 63,
+      "ms": 640,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.320960179618,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 2.5,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 64,
+      "ms": 650,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.3206077412538841,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 2.5,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 65,
+      "ms": 660,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.32038403635262847,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 2.75,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 66,
+      "ms": 670,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.32024204306262066,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 2.75,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 67,
+      "ms": 680,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.32015191497738843,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 3,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 68,
+      "ms": 690,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.3200947075435218,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 3,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 69,
+      "ms": 700,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.32005839599334107,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 3.25,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 70,
+      "ms": 710,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.3200353477881095,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 3.25,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 71,
+      "ms": 720,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.32002071828973355,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 3.25,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 72,
+      "ms": 730,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.32001143243772984,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 3.5,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 73,
+      "ms": 740,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.320005538384139,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 3.5,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 74,
+      "ms": 750,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.32000179722309985,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 3.5,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 75,
+      "ms": 760,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.31999942257792485,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 3.5,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 76,
+      "ms": 770,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.31999791530794947,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 3.75,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 77,
+      "ms": 780,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.31999695859121446,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 3.75,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 78,
+      "ms": 790,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.3199963513297908,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 3.75,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 79,
+      "ms": 800,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.319995965879821,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 3.75,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 80,
+      "ms": 810,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.3199957212213042,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 3.75,
+      "travel": null
+    },
+    {
+      "id": "coast",
+      "i": 81,
+      "ms": 820,
+      "drive": [
+        0.31999999999999995,
+        0
+      ],
+      "filtered": [
+        0.3199955659280248,
+        0
+      ],
+      "held": 0,
+      "condition": false,
+      "on": false,
+      "pose": 3.75,
+      "travel": null
+    }
+  ],
+  "ticks": 219
+}

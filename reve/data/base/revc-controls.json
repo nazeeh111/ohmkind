@@ -1,0 +1,107 @@
+{
+  "all": {
+    "n": 120,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 15,
+    "missed_shorts": 0,
+    "p95_ms": 372.68016700000044,
+    "counts": {
+      "contact → contact": 15,
+      "capacitance → capacitance": 15,
+      "occupancy → occupancy": 15,
+      "performance → performance": 15,
+      "polarity → polarity": 15,
+      "short → short": 15,
+      "healthy → healthy": 15,
+      "wiring → wiring": 15
+    }
+  },
+  "passive": {
+    "n": 40,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 5,
+    "missed_shorts": 0,
+    "p95_ms": 239.50175000000036,
+    "counts": {
+      "polarity → polarity": 5,
+      "short → short": 5,
+      "healthy → healthy": 5,
+      "wiring → wiring": 5,
+      "performance → performance": 5,
+      "contact → contact": 5,
+      "capacitance → capacitance": 5,
+      "occupancy → occupancy": 5
+    }
+  },
+  "active": {
+    "n": 40,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 5,
+    "missed_shorts": 0,
+    "p95_ms": 582.3123329999999,
+    "counts": {
+      "capacitance → capacitance": 5,
+      "occupancy → occupancy": 5,
+      "performance → performance": 5,
+      "healthy → healthy": 5,
+      "wiring → wiring": 5,
+      "short → short": 5,
+      "polarity → polarity": 5,
+      "contact → contact": 5
+    }
+  },
+  "multistage": {
+    "n": 40,
+    "accuracy": 1,
+    "coverage": 1,
+    "misses": 0,
+    "false_alarms": 0,
+    "healthy": 5,
+    "missed_shorts": 0,
+    "p95_ms": 438.8465840000008,
+    "counts": {
+      "contact → contact": 5,
+      "occupancy → occupancy": 5,
+      "short → short": 5,
+      "healthy → healthy": 5,
+      "polarity → polarity": 5,
+      "performance → performance": 5,
+      "wiring → wiring": 5,
+      "capacitance → capacitance": 5
+    }
+  },
+  "interventions": 105,
+  "verified": 105,
+  "dc_blind": 15,
+  "rlc": {
+    "R": {
+      "n": 20,
+      "correct": 20,
+      "max_relative_error": 0.00014809296600049038
+    },
+    "C": {
+      "n": 20,
+      "correct": 20,
+      "max_relative_error": 0.0003863372268364529
+    },
+    "L": {
+      "n": 20,
+      "correct": 20,
+      "max_relative_error": 0.00003448316683840602
+    },
+    "ambiguous": {
+      "n": 20,
+      "correct": 20,
+      "max_relative_error": null
+    }
+  }
+}

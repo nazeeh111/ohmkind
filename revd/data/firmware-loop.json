@@ -1,0 +1,480 @@
+{
+  "host": "bundled lampLink",
+  "firmware": "main.py with mock time, pins, stdin and watchdog",
+  "mapping": "guide/pins.csv",
+  "tick_wrap_exercised": true,
+  "sites": [
+    {
+      "hole": "A1",
+      "seq": 1,
+      "lit": [
+        "A1",
+        "A3"
+      ]
+    },
+    {
+      "hole": "B1",
+      "seq": 2,
+      "lit": [
+        "B1",
+        "B3"
+      ]
+    },
+    {
+      "hole": "C1",
+      "seq": 3,
+      "lit": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "hole": "D1",
+      "seq": 4,
+      "lit": [
+        "D1",
+        "D3"
+      ]
+    },
+    {
+      "hole": "E1",
+      "seq": 5,
+      "lit": [
+        "E1",
+        "E3"
+      ]
+    },
+    {
+      "hole": "A2",
+      "seq": 6,
+      "lit": [
+        "A2",
+        "A5"
+      ]
+    },
+    {
+      "hole": "B2",
+      "seq": 7,
+      "lit": [
+        "B2",
+        "B5"
+      ]
+    },
+    {
+      "hole": "C2",
+      "seq": 8,
+      "lit": [
+        "C2",
+        "C5"
+      ]
+    },
+    {
+      "hole": "D2",
+      "seq": 9,
+      "lit": [
+        "D2",
+        "D5"
+      ]
+    },
+    {
+      "hole": "E2",
+      "seq": 10,
+      "lit": [
+        "E2",
+        "E5"
+      ]
+    },
+    {
+      "hole": "A3",
+      "seq": 11,
+      "lit": [
+        "A3",
+        "A6"
+      ]
+    },
+    {
+      "hole": "B3",
+      "seq": 12,
+      "lit": [
+        "B3",
+        "B6"
+      ]
+    },
+    {
+      "hole": "C3",
+      "seq": 13,
+      "lit": [
+        "C3",
+        "C6"
+      ]
+    },
+    {
+      "hole": "D3",
+      "seq": 14,
+      "lit": [
+        "D3",
+        "D6"
+      ]
+    },
+    {
+      "hole": "E3",
+      "seq": 15,
+      "lit": [
+        "E3",
+        "E6"
+      ]
+    },
+    {
+      "hole": "A4",
+      "seq": 16,
+      "lit": [
+        "A4",
+        "A7"
+      ]
+    },
+    {
+      "hole": "B4",
+      "seq": 17,
+      "lit": [
+        "B4",
+        "B7"
+      ]
+    },
+    {
+      "hole": "C4",
+      "seq": 18,
+      "lit": [
+        "C4",
+        "C7"
+      ]
+    },
+    {
+      "hole": "D4",
+      "seq": 19,
+      "lit": [
+        "D4",
+        "D7"
+      ]
+    },
+    {
+      "hole": "E4",
+      "seq": 20,
+      "lit": [
+        "E4",
+        "E7"
+      ]
+    },
+    {
+      "hole": "A5",
+      "seq": 21,
+      "lit": [
+        "A5",
+        "A7"
+      ]
+    },
+    {
+      "hole": "B5",
+      "seq": 22,
+      "lit": [
+        "B5",
+        "B7"
+      ]
+    },
+    {
+      "hole": "C5",
+      "seq": 23,
+      "lit": [
+        "C5",
+        "C7"
+      ]
+    },
+    {
+      "hole": "D5",
+      "seq": 24,
+      "lit": [
+        "D5",
+        "D7"
+      ]
+    },
+    {
+      "hole": "E5",
+      "seq": 25,
+      "lit": [
+        "E5",
+        "E7"
+      ]
+    },
+    {
+      "hole": "A6",
+      "seq": 26,
+      "lit": [
+        "A4",
+        "A6"
+      ]
+    },
+    {
+      "hole": "B6",
+      "seq": 27,
+      "lit": [
+        "B4",
+        "B6"
+      ]
+    },
+    {
+      "hole": "C6",
+      "seq": 28,
+      "lit": [
+        "C4",
+        "C6"
+      ]
+    },
+    {
+      "hole": "D6",
+      "seq": 29,
+      "lit": [
+        "D4",
+        "D6"
+      ]
+    },
+    {
+      "hole": "E6",
+      "seq": 30,
+      "lit": [
+        "E4",
+        "E6"
+      ]
+    },
+    {
+      "hole": "A7",
+      "seq": 31,
+      "lit": [
+        "A5",
+        "A7"
+      ]
+    },
+    {
+      "hole": "B7",
+      "seq": 32,
+      "lit": [
+        "B5",
+        "B7"
+      ]
+    },
+    {
+      "hole": "C7",
+      "seq": 33,
+      "lit": [
+        "C5",
+        "C7"
+      ]
+    },
+    {
+      "hole": "D7",
+      "seq": 34,
+      "lit": [
+        "D5",
+        "D7"
+      ]
+    },
+    {
+      "hole": "E7",
+      "seq": 35,
+      "lit": [
+        "E7"
+      ]
+    },
+    {
+      "hole": "A8",
+      "seq": 36,
+      "lit": [
+        "A8"
+      ]
+    },
+    {
+      "hole": "B8",
+      "seq": 37,
+      "lit": [
+        "B8"
+      ]
+    },
+    {
+      "hole": "C8",
+      "seq": 38,
+      "lit": [
+        "C8"
+      ]
+    },
+    {
+      "hole": "D8",
+      "seq": 39,
+      "lit": [
+        "D8"
+      ]
+    },
+    {
+      "hole": "E8",
+      "seq": 40,
+      "lit": [
+        "E8"
+      ]
+    },
+    {
+      "hole": "A9",
+      "seq": 41,
+      "lit": [
+        "A9"
+      ]
+    },
+    {
+      "hole": "B9",
+      "seq": 42,
+      "lit": [
+        "B9"
+      ]
+    },
+    {
+      "hole": "C9",
+      "seq": 43,
+      "lit": [
+        "C9"
+      ]
+    },
+    {
+      "hole": "D9",
+      "seq": 44,
+      "lit": [
+        "D9"
+      ]
+    },
+    {
+      "hole": "E9",
+      "seq": 45,
+      "lit": [
+        "E9"
+      ]
+    },
+    {
+      "hole": "A10",
+      "seq": 46,
+      "lit": [
+        "A10"
+      ]
+    },
+    {
+      "hole": "B10",
+      "seq": 47,
+      "lit": [
+        "B10"
+      ]
+    },
+    {
+      "hole": "C10",
+      "seq": 48,
+      "lit": [
+        "C10"
+      ]
+    },
+    {
+      "hole": "D10",
+      "seq": 49,
+      "lit": [
+        "D10"
+      ]
+    },
+    {
+      "hole": "E10",
+      "seq": 50,
+      "lit": [
+        "E10"
+      ]
+    },
+    {
+      "hole": "A11",
+      "seq": 51,
+      "lit": [
+        "A11"
+      ]
+    },
+    {
+      "hole": "B11",
+      "seq": 52,
+      "lit": [
+        "B11"
+      ]
+    },
+    {
+      "hole": "C11",
+      "seq": 53,
+      "lit": [
+        "C11"
+      ]
+    },
+    {
+      "hole": "D11",
+      "seq": 54,
+      "lit": [
+        "D11"
+      ]
+    },
+    {
+      "hole": "E11",
+      "seq": 55,
+      "lit": [
+        "E11"
+      ]
+    },
+    {
+      "hole": "A12",
+      "seq": 56,
+      "lit": [
+        "A12"
+      ]
+    },
+    {
+      "hole": "B12",
+      "seq": 57,
+      "lit": [
+        "B12"
+      ]
+    },
+    {
+      "hole": "C12",
+      "seq": 58,
+      "lit": [
+        "C12"
+      ]
+    },
+    {
+      "hole": "D12",
+      "seq": 59,
+      "lit": [
+        "D12"
+      ]
+    },
+    {
+      "hole": "E12",
+      "seq": 60,
+      "lit": [
+        "E12"
+      ]
+    }
+  ],
+  "probe": {
+    "text": "BG4 CUE 61 C5 A7,B9",
+    "tick": 869,
+    "seen": [
+      "C5"
+    ],
+    "active": null,
+    "lines": [
+      "BG4 ACK 61\r\n"
+    ],
+    "feeds": 869,
+    "writes": 2674
+  },
+  "link_commands": 64,
+  "expired_after_1015_ticks": true,
+  "inhibited": true,
+  "wdt_feeds": 1926,
+  "pin_writes": 5238
+}

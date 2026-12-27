@@ -1,0 +1,11 @@
+`revf/PLAN.md` expects the idea or imported circuit, controls, simulation, comparison, and exports to describe one device. Suggestions require a visible diff and explicit acceptance. A changed design needs fresh checks before archive export.
+
+**Verdict — hold acceptance for two high-severity discrepancies.** Packet `c2073f4b7a18058522e64a8ee716b236ed0f7585172f5f7a7a06021e622a8fc3` verified current before and after the checks.
+
+1. **High — a proposal can change behavior without showing the corresponding part edit.** Open `fern.json`. Append `{"control":"A.ohms","value":"10004"}` to `fern-change.json`’s edits in memory and open the proposal. The comparison lists only the 150 → 190 ms wait. Accept, retest and export. The BOM, SPICE and reopened device all contain 10,004 Ω. `review.js` lines 81–83 compare rounded strings from `device.js` lines 98–99. The effect is measurable. At the same 190 ms wait, drive A at 0.11138 V and B at 0.90 V from the first tick. The 10,000 Ω version requests output at 210 ms and the 10,004 Ω version at 220 ms. **Resolution evidence** would be a separate, distinguishable R1 change before acceptance, or rejection of the unsupported precision.
+
+2. **High — the idea reader can drop a sensor and reverse the remaining condition.** In New device, preview “Raise a flag if the soil is dry and light above 50%”. The result is soil ≥ 50% alone. Adding “level” after “light” produces soil ≤ 30% AND light ≥ 50%. At sustained soil 0.10 V and light 0.90 V the first rule stays off and the second turns on. The opposite inputs reverse both results. `review.js` lines 11 and 39–48 miss bare “light” and attach its threshold to soil. The error message’s own example “soil below 30% and light above 50%” also fails. **Resolution evidence** would be identical two-input rules and decisions for both phrasings, or explicit rejection before assigning the threshold.
+
+All eight preset descriptions matched their expected rules. Importing `passive.asc` preserved 100 nF, retired prior checks and passed after retest.
+
+Consulted `Ohmkind.html` through `revf/index.cjs`, `revf/PLAN.md`, `revf/app/{device,projects,handoff,work,review,signal,recording,experience,engineer}.js`, `examples/passive.asc`, and `revf/examples/{fern.json,fern-change.json,fern-sensors.csv}`. Offline in-memory checks only. No edits.

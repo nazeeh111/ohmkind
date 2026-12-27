@@ -1,0 +1,1184 @@
+{
+  "simulated": true,
+  "placements": [
+    {
+      "id": "lamp",
+      "board": "guide",
+      "first": "R1.1",
+      "other": "E2",
+      "probes": [
+        "B2",
+        "A5",
+        "C7"
+      ]
+    },
+    {
+      "id": "lamp",
+      "board": "mini",
+      "first": "R1.1",
+      "other": "E3",
+      "probes": [
+        "B3",
+        "A6",
+        "C8"
+      ]
+    },
+    {
+      "id": "key",
+      "board": "guide",
+      "first": "R1.1",
+      "other": "E2",
+      "probes": [
+        "B2",
+        "A5",
+        "C7"
+      ]
+    },
+    {
+      "id": "key",
+      "board": "mini",
+      "first": "R1.1",
+      "other": "E3",
+      "probes": [
+        "B3",
+        "A6",
+        "C8"
+      ]
+    },
+    {
+      "id": "heat",
+      "board": "guide",
+      "first": "R1.1",
+      "other": "E2",
+      "probes": [
+        "B2",
+        "A5",
+        "C7"
+      ]
+    },
+    {
+      "id": "heat",
+      "board": "mini",
+      "first": "R1.1",
+      "other": "E3",
+      "probes": [
+        "B3",
+        "A6",
+        "C8"
+      ]
+    },
+    {
+      "id": "tank",
+      "board": "guide",
+      "first": "R1.1",
+      "other": "E2",
+      "probes": [
+        "B2",
+        "A5",
+        "C7"
+      ]
+    },
+    {
+      "id": "tank",
+      "board": "mini",
+      "first": "R1.1",
+      "other": "E3",
+      "probes": [
+        "B3",
+        "A6",
+        "C8"
+      ]
+    }
+  ],
+  "faults": [
+    {
+      "id": "lamp",
+      "name": "contact",
+      "test": "contact",
+      "history": [
+        {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "contact",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "lamp",
+      "name": "capacitance",
+      "test": "signal",
+      "history": [
+        {
+          "failed": [
+            "db"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": false,
+          "before": "capacitance",
+          "after": "capacitance"
+        },
+        {
+          "failed": [
+            "db"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 3,
+          "accepted": true,
+          "before": "capacitance",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "lamp",
+      "name": "wiring",
+      "test": "wiring",
+      "history": [
+        {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "wiring",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "lamp",
+      "name": "polarity",
+      "test": "look",
+      "history": [
+        {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "polarity",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "lamp",
+      "name": "short",
+      "test": "wiring",
+      "history": [
+        {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "short",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "lamp",
+      "name": "occupancy",
+      "test": "look",
+      "history": [
+        {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "occupancy",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "lamp",
+      "name": "performance",
+      "test": "signal",
+      "history": [
+        {
+          "failed": [
+            "dc",
+            "db"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "performance",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "key",
+      "name": "contact",
+      "test": "contact",
+      "history": [
+        {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "contact",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "key",
+      "name": "capacitance",
+      "test": "signal",
+      "history": [
+        {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": false,
+          "before": "capacitance",
+          "after": "capacitance"
+        },
+        {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 3,
+          "accepted": true,
+          "before": "capacitance",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "key",
+      "name": "wiring",
+      "test": "wiring",
+      "history": [
+        {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "wiring",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "key",
+      "name": "polarity",
+      "test": "look",
+      "history": [
+        {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "polarity",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "key",
+      "name": "short",
+      "test": "wiring",
+      "history": [
+        {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "short",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "key",
+      "name": "occupancy",
+      "test": "look",
+      "history": [
+        {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "occupancy",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "key",
+      "name": "performance",
+      "test": "signal",
+      "history": [
+        {
+          "failed": [
+            "dc",
+            "step",
+            "db"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "performance",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "heat",
+      "name": "contact",
+      "test": "contact",
+      "history": [
+        {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "contact",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "heat",
+      "name": "capacitance",
+      "test": "signal",
+      "history": [
+        {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": false,
+          "before": "capacitance",
+          "after": "capacitance"
+        },
+        {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 3,
+          "accepted": true,
+          "before": "capacitance",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "heat",
+      "name": "wiring",
+      "test": "wiring",
+      "history": [
+        {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "wiring",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "heat",
+      "name": "polarity",
+      "test": "look",
+      "history": [
+        {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "polarity",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "heat",
+      "name": "short",
+      "test": "wiring",
+      "history": [
+        {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "short",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "heat",
+      "name": "occupancy",
+      "test": "look",
+      "history": [
+        {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "occupancy",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "heat",
+      "name": "performance",
+      "test": "signal",
+      "history": [
+        {
+          "failed": [
+            "dc",
+            "step",
+            "db"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "performance",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "tank",
+      "name": "contact",
+      "test": "contact",
+      "history": [
+        {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "contact",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "tank",
+      "name": "capacitance",
+      "test": "signal",
+      "history": [
+        {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": false,
+          "before": "capacitance",
+          "after": "capacitance"
+        },
+        {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 3,
+          "accepted": true,
+          "before": "capacitance",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "tank",
+      "name": "wiring",
+      "test": "wiring",
+      "history": [
+        {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "wiring",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "tank",
+      "name": "polarity",
+      "test": "look",
+      "history": [
+        {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "polarity",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "tank",
+      "name": "short",
+      "test": "wiring",
+      "history": [
+        {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "short",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "tank",
+      "name": "occupancy",
+      "test": "look",
+      "history": [
+        {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "occupancy",
+          "after": "healthy"
+        }
+      ]
+    },
+    {
+      "id": "tank",
+      "name": "performance",
+      "test": "signal",
+      "history": [
+        {
+          "failed": [
+            "dc",
+            "step",
+            "db"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 1,
+          "to": 2,
+          "accepted": true,
+          "before": "performance",
+          "after": "healthy"
+        }
+      ]
+    }
+  ],
+  "limits": {
+    "lamp": {
+      "defaults": [
+        {
+          "pass": false,
+          "caption": "88 to 98 ms to light",
+          "value": 10
+        },
+        {
+          "pass": false,
+          "caption": "190 to 214 ms to light",
+          "value": 22
+        },
+        {
+          "pass": true,
+          "caption": "406 to 458 ms to light",
+          "value": 47
+        },
+        {
+          "pass": false,
+          "caption": "862 to 972 ms to light",
+          "value": 100
+        }
+      ],
+      "changes": 6
+    },
+    "key": {
+      "defaults": [
+        {
+          "pass": false,
+          "caption": "Extra, late or missing point",
+          "value": 10
+        },
+        {
+          "pass": false,
+          "caption": "Extra, late or missing point",
+          "value": 47
+        },
+        {
+          "pass": true,
+          "caption": "2.9 ms latest · 2.075 ms gap",
+          "value": 150
+        },
+        {
+          "pass": false,
+          "caption": "Extra, late or missing point",
+          "value": 680
+        }
+      ],
+      "changes": 18
+    },
+    "heat": {
+      "defaults": [
+        {
+          "pass": false,
+          "caption": "33.81 °C peak · 88.33% on",
+          "value": 32
+        },
+        {
+          "pass": false,
+          "caption": "36.50 °C peak · 82.08% on",
+          "value": 36
+        },
+        {
+          "pass": true,
+          "caption": "38.49 °C peak · 64.72% on",
+          "value": 38
+        },
+        {
+          "pass": false,
+          "caption": "42.55 °C peak · 39.58% on",
+          "value": 42
+        }
+      ],
+      "changes": 22
+    },
+    "tank": {
+      "defaults": [
+        {
+          "pass": false,
+          "caption": "41.56 cm peak · 27.50 cm low",
+          "value": 40
+        },
+        {
+          "pass": false,
+          "caption": "49.47 cm peak · 35.52 cm low",
+          "value": 48
+        },
+        {
+          "pass": true,
+          "caption": "53.55 cm peak · 39.43 cm low",
+          "value": 52
+        },
+        {
+          "pass": false,
+          "caption": "61.41 cm peak · 47.45 cm low",
+          "value": 60
+        }
+      ],
+      "changes": 20
+    }
+  },
+  "adaptive": [
+    {
+      "id": "lamp",
+      "R": 1000,
+      "values": [
+        100,
+        220,
+        470,
+        1000
+      ],
+      "accepted": [
+        470
+      ]
+    },
+    {
+      "id": "key",
+      "R": 1000,
+      "values": [
+        100,
+        470,
+        1500,
+        6800
+      ],
+      "accepted": [
+        1500
+      ]
+    },
+    {
+      "id": "lamp",
+      "R": 2400,
+      "values": [
+        39,
+        100,
+        180,
+        390
+      ],
+      "accepted": [
+        180
+      ]
+    },
+    {
+      "id": "key",
+      "R": 2400,
+      "values": [
+        39,
+        180,
+        680,
+        2700
+      ],
+      "accepted": [
+        680
+      ]
+    },
+    {
+      "id": "lamp",
+      "R": 4700,
+      "values": [
+        22,
+        47,
+        100,
+        220
+      ],
+      "accepted": [
+        100
+      ]
+    },
+    {
+      "id": "key",
+      "R": 4700,
+      "values": [
+        22,
+        100,
+        330,
+        1500
+      ],
+      "accepted": [
+        330
+      ]
+    },
+    {
+      "id": "lamp",
+      "R": 9100,
+      "values": [
+        12,
+        22,
+        56,
+        120
+      ],
+      "accepted": [
+        56
+      ]
+    },
+    {
+      "id": "key",
+      "R": 9100,
+      "values": [
+        12,
+        56,
+        180,
+        820
+      ],
+      "accepted": [
+        180
+      ]
+    },
+    {
+      "id": "lamp",
+      "R": 10000,
+      "values": [
+        10,
+        22,
+        47,
+        100
+      ],
+      "accepted": [
+        47
+      ]
+    },
+    {
+      "id": "key",
+      "R": 10000,
+      "values": [
+        10,
+        47,
+        150,
+        680
+      ],
+      "accepted": [
+        150
+      ]
+    },
+    {
+      "id": "lamp",
+      "R": 12000,
+      "values": [
+        8.2,
+        18,
+        39,
+        82
+      ],
+      "accepted": [
+        39
+      ]
+    },
+    {
+      "id": "key",
+      "R": 12000,
+      "values": [
+        8.2,
+        39,
+        120,
+        560
+      ],
+      "accepted": [
+        120
+      ]
+    },
+    {
+      "id": "lamp",
+      "R": 24000,
+      "values": [
+        3.9,
+        10,
+        18,
+        39
+      ],
+      "accepted": [
+        18
+      ]
+    },
+    {
+      "id": "key",
+      "R": 24000,
+      "values": [
+        3.9,
+        18,
+        68,
+        270
+      ],
+      "accepted": [
+        68
+      ]
+    },
+    {
+      "id": "lamp",
+      "R": 39000,
+      "values": [
+        2.7,
+        5.6,
+        12,
+        27
+      ],
+      "accepted": [
+        12
+      ]
+    },
+    {
+      "id": "key",
+      "R": 39000,
+      "values": [
+        2.7,
+        12,
+        39,
+        180
+      ],
+      "accepted": [
+        39
+      ]
+    },
+    {
+      "id": "lamp",
+      "R": 100000,
+      "values": [
+        1,
+        2.2,
+        4.7,
+        10
+      ],
+      "accepted": [
+        4.7
+      ]
+    },
+    {
+      "id": "key",
+      "R": 100000,
+      "values": [
+        1,
+        4.7,
+        15,
+        68
+      ],
+      "accepted": [
+        15
+      ]
+    }
+  ]
+}

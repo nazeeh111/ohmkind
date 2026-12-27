@@ -1,0 +1,317 @@
+from,to,role,domain
+C1.JIO.1,Hub.J2.1,DV,logic
+C1.JIO.2,Hub.J2.2,DG,logic
+C1.JIO.3,Hub.J2.3,DI,logic
+C1.JIO.4,C2.JIO.3,DO,logic
+C1.JIO.5,Hub.J2.5,SCK,logic
+C1.JIO.6,Hub.J2.6,LAT,logic
+C1.JIO.7,Hub.J2.7,OE,logic
+C1.JIO.8,Hub.J2.8,A0,logic
+C1.JIO.9,Hub.J2.9,A1,logic
+C1.JIO.10,Hub.J2.10,A2,logic
+C1.JIO.11,Hub.J2.11,BUS,logic
+C1.JTEST.1,force.JA.1,A1,isolated cold only
+C1.JTEST.2,sense.JA.1,A1,isolated cold only
+C1.JTEST.3,force.JB.1,B1,isolated cold only
+C1.JTEST.4,sense.JB.1,B1,isolated cold only
+C1.JTEST.5,force.JC.1,C1,isolated cold only
+C1.JTEST.6,sense.JC.1,C1,isolated cold only
+C1.JTEST.7,force.JD.1,D1,isolated cold only
+C1.JTEST.8,sense.JD.1,D1,isolated cold only
+C1.JTEST.9,force.JE.1,E1,isolated cold only
+C1.JTEST.10,sense.JE.1,E1,isolated cold only
+C1.JTEST.11,force.JF.1,strip 1,isolated cold only
+C1.JTEST.11,force.JZ.1,strip 1,isolated cold only
+C1.JTEST.12,sense.JF.1,strip 1,isolated cold only
+C1.JTEST.12,sense.JZ.1,strip 1,isolated cold only
+C1.JTEST.13,B-scan.J1.1,strip 1,receive only
+C2.JIO.1,Hub.J2.1,DV,logic
+C2.JIO.2,Hub.J2.2,DG,logic
+C2.JIO.4,C3.JIO.3,DO,logic
+C2.JIO.5,Hub.J2.5,SCK,logic
+C2.JIO.6,Hub.J2.6,LAT,logic
+C2.JIO.7,Hub.J2.7,OE,logic
+C2.JIO.8,Hub.J2.8,A0,logic
+C2.JIO.9,Hub.J2.9,A1,logic
+C2.JIO.10,Hub.J2.10,A2,logic
+C2.JIO.11,Hub.J2.11,BUS,logic
+C2.JTEST.1,force.JA.2,A2,isolated cold only
+C2.JTEST.2,sense.JA.2,A2,isolated cold only
+C2.JTEST.3,force.JB.2,B2,isolated cold only
+C2.JTEST.4,sense.JB.2,B2,isolated cold only
+C2.JTEST.5,force.JC.2,C2,isolated cold only
+C2.JTEST.6,sense.JC.2,C2,isolated cold only
+C2.JTEST.7,force.JD.2,D2,isolated cold only
+C2.JTEST.8,sense.JD.2,D2,isolated cold only
+C2.JTEST.9,force.JE.2,E2,isolated cold only
+C2.JTEST.10,sense.JE.2,E2,isolated cold only
+C2.JTEST.11,force.JF.2,strip 2,isolated cold only
+C2.JTEST.11,force.JZ.2,strip 2,isolated cold only
+C2.JTEST.12,sense.JF.2,strip 2,isolated cold only
+C2.JTEST.12,sense.JZ.2,strip 2,isolated cold only
+C2.JTEST.13,B-scan.J1.2,strip 2,receive only
+C3.JIO.1,Hub.J2.1,DV,logic
+C3.JIO.2,Hub.J2.2,DG,logic
+C3.JIO.4,C4.JIO.3,DO,logic
+C3.JIO.5,Hub.J2.5,SCK,logic
+C3.JIO.6,Hub.J2.6,LAT,logic
+C3.JIO.7,Hub.J2.7,OE,logic
+C3.JIO.8,Hub.J2.8,A0,logic
+C3.JIO.9,Hub.J2.9,A1,logic
+C3.JIO.10,Hub.J2.10,A2,logic
+C3.JIO.11,Hub.J2.11,BUS,logic
+C3.JTEST.1,force.JA.3,A3,isolated cold only
+C3.JTEST.2,sense.JA.3,A3,isolated cold only
+C3.JTEST.3,force.JB.3,B3,isolated cold only
+C3.JTEST.4,sense.JB.3,B3,isolated cold only
+C3.JTEST.5,force.JC.3,C3,isolated cold only
+C3.JTEST.6,sense.JC.3,C3,isolated cold only
+C3.JTEST.7,force.JD.3,D3,isolated cold only
+C3.JTEST.8,sense.JD.3,D3,isolated cold only
+C3.JTEST.9,force.JE.3,E3,isolated cold only
+C3.JTEST.10,sense.JE.3,E3,isolated cold only
+C3.JTEST.11,force.JF.3,strip 3,isolated cold only
+C3.JTEST.11,force.JZ.3,strip 3,isolated cold only
+C3.JTEST.12,sense.JF.3,strip 3,isolated cold only
+C3.JTEST.12,sense.JZ.3,strip 3,isolated cold only
+C3.JTEST.13,B-scan.J1.3,strip 3,receive only
+C4.JIO.1,Hub.J2.1,DV,logic
+C4.JIO.2,Hub.J2.2,DG,logic
+C4.JIO.4,C5.JIO.3,DO,logic
+C4.JIO.5,Hub.J2.5,SCK,logic
+C4.JIO.6,Hub.J2.6,LAT,logic
+C4.JIO.7,Hub.J2.7,OE,logic
+C4.JIO.8,Hub.J2.8,A0,logic
+C4.JIO.9,Hub.J2.9,A1,logic
+C4.JIO.10,Hub.J2.10,A2,logic
+C4.JIO.11,Hub.J2.11,BUS,logic
+C4.JTEST.1,force.JA.4,A4,isolated cold only
+C4.JTEST.2,sense.JA.4,A4,isolated cold only
+C4.JTEST.3,force.JB.4,B4,isolated cold only
+C4.JTEST.4,sense.JB.4,B4,isolated cold only
+C4.JTEST.5,force.JC.4,C4,isolated cold only
+C4.JTEST.6,sense.JC.4,C4,isolated cold only
+C4.JTEST.7,force.JD.4,D4,isolated cold only
+C4.JTEST.8,sense.JD.4,D4,isolated cold only
+C4.JTEST.9,force.JE.4,E4,isolated cold only
+C4.JTEST.10,sense.JE.4,E4,isolated cold only
+C4.JTEST.11,force.JF.4,strip 4,isolated cold only
+C4.JTEST.11,force.JZ.4,strip 4,isolated cold only
+C4.JTEST.12,sense.JF.4,strip 4,isolated cold only
+C4.JTEST.12,sense.JZ.4,strip 4,isolated cold only
+C4.JTEST.13,B-scan.J1.4,strip 4,receive only
+C5.JIO.1,Hub.J2.1,DV,logic
+C5.JIO.2,Hub.J2.2,DG,logic
+C5.JIO.4,C6.JIO.3,DO,logic
+C5.JIO.5,Hub.J2.5,SCK,logic
+C5.JIO.6,Hub.J2.6,LAT,logic
+C5.JIO.7,Hub.J2.7,OE,logic
+C5.JIO.8,Hub.J2.8,A0,logic
+C5.JIO.9,Hub.J2.9,A1,logic
+C5.JIO.10,Hub.J2.10,A2,logic
+C5.JIO.11,Hub.J2.11,BUS,logic
+C5.JTEST.1,force.JA.5,A5,isolated cold only
+C5.JTEST.2,sense.JA.5,A5,isolated cold only
+C5.JTEST.3,force.JB.5,B5,isolated cold only
+C5.JTEST.4,sense.JB.5,B5,isolated cold only
+C5.JTEST.5,force.JC.5,C5,isolated cold only
+C5.JTEST.6,sense.JC.5,C5,isolated cold only
+C5.JTEST.7,force.JD.5,D5,isolated cold only
+C5.JTEST.8,sense.JD.5,D5,isolated cold only
+C5.JTEST.9,force.JE.5,E5,isolated cold only
+C5.JTEST.10,sense.JE.5,E5,isolated cold only
+C5.JTEST.11,force.JF.5,strip 5,isolated cold only
+C5.JTEST.11,force.JZ.5,strip 5,isolated cold only
+C5.JTEST.12,sense.JF.5,strip 5,isolated cold only
+C5.JTEST.12,sense.JZ.5,strip 5,isolated cold only
+C5.JTEST.13,B-scan.J1.5,strip 5,receive only
+C6.JIO.1,Hub.J2.1,DV,logic
+C6.JIO.2,Hub.J2.2,DG,logic
+C6.JIO.4,C7.JIO.3,DO,logic
+C6.JIO.5,Hub.J2.5,SCK,logic
+C6.JIO.6,Hub.J2.6,LAT,logic
+C6.JIO.7,Hub.J2.7,OE,logic
+C6.JIO.8,Hub.J2.8,A0,logic
+C6.JIO.9,Hub.J2.9,A1,logic
+C6.JIO.10,Hub.J2.10,A2,logic
+C6.JIO.11,Hub.J2.11,BUS,logic
+C6.JTEST.1,force.JA.6,A6,isolated cold only
+C6.JTEST.2,sense.JA.6,A6,isolated cold only
+C6.JTEST.3,force.JB.6,B6,isolated cold only
+C6.JTEST.4,sense.JB.6,B6,isolated cold only
+C6.JTEST.5,force.JC.6,C6,isolated cold only
+C6.JTEST.6,sense.JC.6,C6,isolated cold only
+C6.JTEST.7,force.JD.6,D6,isolated cold only
+C6.JTEST.8,sense.JD.6,D6,isolated cold only
+C6.JTEST.9,force.JE.6,E6,isolated cold only
+C6.JTEST.10,sense.JE.6,E6,isolated cold only
+C6.JTEST.11,force.JF.6,strip 6,isolated cold only
+C6.JTEST.11,force.JZ.6,strip 6,isolated cold only
+C6.JTEST.12,sense.JF.6,strip 6,isolated cold only
+C6.JTEST.12,sense.JZ.6,strip 6,isolated cold only
+C6.JTEST.13,B-scan.J1.6,strip 6,receive only
+C7.JIO.1,Hub.J2.1,DV,logic
+C7.JIO.2,Hub.J2.2,DG,logic
+C7.JIO.4,C8.JIO.3,DO,logic
+C7.JIO.5,Hub.J2.5,SCK,logic
+C7.JIO.6,Hub.J2.6,LAT,logic
+C7.JIO.7,Hub.J2.7,OE,logic
+C7.JIO.8,Hub.J2.8,A0,logic
+C7.JIO.9,Hub.J2.9,A1,logic
+C7.JIO.10,Hub.J2.10,A2,logic
+C7.JIO.11,Hub.J2.11,BUS,logic
+C7.JTEST.1,force.JA.7,A7,isolated cold only
+C7.JTEST.2,sense.JA.7,A7,isolated cold only
+C7.JTEST.3,force.JB.7,B7,isolated cold only
+C7.JTEST.4,sense.JB.7,B7,isolated cold only
+C7.JTEST.5,force.JC.7,C7,isolated cold only
+C7.JTEST.6,sense.JC.7,C7,isolated cold only
+C7.JTEST.7,force.JD.7,D7,isolated cold only
+C7.JTEST.8,sense.JD.7,D7,isolated cold only
+C7.JTEST.9,force.JE.7,E7,isolated cold only
+C7.JTEST.10,sense.JE.7,E7,isolated cold only
+C7.JTEST.11,force.JF.7,strip 7,isolated cold only
+C7.JTEST.11,force.JZ.7,strip 7,isolated cold only
+C7.JTEST.12,sense.JF.7,strip 7,isolated cold only
+C7.JTEST.12,sense.JZ.7,strip 7,isolated cold only
+C7.JTEST.13,B-scan.J1.7,strip 7,receive only
+C8.JIO.1,Hub.J2.1,DV,logic
+C8.JIO.2,Hub.J2.2,DG,logic
+C8.JIO.4,C9.JIO.3,DO,logic
+C8.JIO.5,Hub.J2.5,SCK,logic
+C8.JIO.6,Hub.J2.6,LAT,logic
+C8.JIO.7,Hub.J2.7,OE,logic
+C8.JIO.8,Hub.J2.8,A0,logic
+C8.JIO.9,Hub.J2.9,A1,logic
+C8.JIO.10,Hub.J2.10,A2,logic
+C8.JIO.11,Hub.J2.11,BUS,logic
+C8.JTEST.1,force.JA.8,A8,isolated cold only
+C8.JTEST.2,sense.JA.8,A8,isolated cold only
+C8.JTEST.3,force.JB.8,B8,isolated cold only
+C8.JTEST.4,sense.JB.8,B8,isolated cold only
+C8.JTEST.5,force.JC.8,C8,isolated cold only
+C8.JTEST.6,sense.JC.8,C8,isolated cold only
+C8.JTEST.7,force.JD.8,D8,isolated cold only
+C8.JTEST.8,sense.JD.8,D8,isolated cold only
+C8.JTEST.9,force.JE.8,E8,isolated cold only
+C8.JTEST.10,sense.JE.8,E8,isolated cold only
+C8.JTEST.11,force.JF.8,strip 8,isolated cold only
+C8.JTEST.11,force.JZ.8,strip 8,isolated cold only
+C8.JTEST.12,sense.JF.8,strip 8,isolated cold only
+C8.JTEST.12,sense.JZ.8,strip 8,isolated cold only
+C8.JTEST.13,B-scan.J1.8,strip 8,receive only
+C9.JIO.1,Hub.J2.1,DV,logic
+C9.JIO.2,Hub.J2.2,DG,logic
+C9.JIO.4,C10.JIO.3,DO,logic
+C9.JIO.5,Hub.J2.5,SCK,logic
+C9.JIO.6,Hub.J2.6,LAT,logic
+C9.JIO.7,Hub.J2.7,OE,logic
+C9.JIO.8,Hub.J2.8,A0,logic
+C9.JIO.9,Hub.J2.9,A1,logic
+C9.JIO.10,Hub.J2.10,A2,logic
+C9.JIO.11,Hub.J2.11,BUS,logic
+C9.JTEST.1,force.JA.9,A9,isolated cold only
+C9.JTEST.2,sense.JA.9,A9,isolated cold only
+C9.JTEST.3,force.JB.9,B9,isolated cold only
+C9.JTEST.4,sense.JB.9,B9,isolated cold only
+C9.JTEST.5,force.JC.9,C9,isolated cold only
+C9.JTEST.6,sense.JC.9,C9,isolated cold only
+C9.JTEST.7,force.JD.9,D9,isolated cold only
+C9.JTEST.8,sense.JD.9,D9,isolated cold only
+C9.JTEST.9,force.JE.9,E9,isolated cold only
+C9.JTEST.10,sense.JE.9,E9,isolated cold only
+C9.JTEST.11,force.JF.9,strip 9,isolated cold only
+C9.JTEST.11,force.JZ.9,strip 9,isolated cold only
+C9.JTEST.12,sense.JF.9,strip 9,isolated cold only
+C9.JTEST.12,sense.JZ.9,strip 9,isolated cold only
+C9.JTEST.13,B-scan.J1.9,strip 9,receive only
+C10.JIO.1,Hub.J2.1,DV,logic
+C10.JIO.2,Hub.J2.2,DG,logic
+C10.JIO.4,C11.JIO.3,DO,logic
+C10.JIO.5,Hub.J2.5,SCK,logic
+C10.JIO.6,Hub.J2.6,LAT,logic
+C10.JIO.7,Hub.J2.7,OE,logic
+C10.JIO.8,Hub.J2.8,A0,logic
+C10.JIO.9,Hub.J2.9,A1,logic
+C10.JIO.10,Hub.J2.10,A2,logic
+C10.JIO.11,Hub.J2.11,BUS,logic
+C10.JTEST.1,force.JA.10,A10,isolated cold only
+C10.JTEST.2,sense.JA.10,A10,isolated cold only
+C10.JTEST.3,force.JB.10,B10,isolated cold only
+C10.JTEST.4,sense.JB.10,B10,isolated cold only
+C10.JTEST.5,force.JC.10,C10,isolated cold only
+C10.JTEST.6,sense.JC.10,C10,isolated cold only
+C10.JTEST.7,force.JD.10,D10,isolated cold only
+C10.JTEST.8,sense.JD.10,D10,isolated cold only
+C10.JTEST.9,force.JE.10,E10,isolated cold only
+C10.JTEST.10,sense.JE.10,E10,isolated cold only
+C10.JTEST.11,force.JF.10,strip 10,isolated cold only
+C10.JTEST.11,force.JZ.10,strip 10,isolated cold only
+C10.JTEST.12,sense.JF.10,strip 10,isolated cold only
+C10.JTEST.12,sense.JZ.10,strip 10,isolated cold only
+C10.JTEST.13,B-scan.J1.10,strip 10,receive only
+C11.JIO.1,Hub.J2.1,DV,logic
+C11.JIO.2,Hub.J2.2,DG,logic
+C11.JIO.4,C12.JIO.3,DO,logic
+C11.JIO.5,Hub.J2.5,SCK,logic
+C11.JIO.6,Hub.J2.6,LAT,logic
+C11.JIO.7,Hub.J2.7,OE,logic
+C11.JIO.8,Hub.J2.8,A0,logic
+C11.JIO.9,Hub.J2.9,A1,logic
+C11.JIO.10,Hub.J2.10,A2,logic
+C11.JIO.11,Hub.J2.11,BUS,logic
+C11.JTEST.1,force.JA.11,A11,isolated cold only
+C11.JTEST.2,sense.JA.11,A11,isolated cold only
+C11.JTEST.3,force.JB.11,B11,isolated cold only
+C11.JTEST.4,sense.JB.11,B11,isolated cold only
+C11.JTEST.5,force.JC.11,C11,isolated cold only
+C11.JTEST.6,sense.JC.11,C11,isolated cold only
+C11.JTEST.7,force.JD.11,D11,isolated cold only
+C11.JTEST.8,sense.JD.11,D11,isolated cold only
+C11.JTEST.9,force.JE.11,E11,isolated cold only
+C11.JTEST.10,sense.JE.11,E11,isolated cold only
+C11.JTEST.11,force.JF.11,strip 11,isolated cold only
+C11.JTEST.11,force.JZ.11,strip 11,isolated cold only
+C11.JTEST.12,sense.JF.11,strip 11,isolated cold only
+C11.JTEST.12,sense.JZ.11,strip 11,isolated cold only
+C11.JTEST.13,B-scan.J1.11,strip 11,receive only
+C12.JIO.1,Hub.J2.1,DV,logic
+C12.JIO.2,Hub.J2.2,DG,logic
+C12.JIO.4,Hub.J2.4,DO,logic
+C12.JIO.5,Hub.J2.5,SCK,logic
+C12.JIO.6,Hub.J2.6,LAT,logic
+C12.JIO.7,Hub.J2.7,OE,logic
+C12.JIO.8,Hub.J2.8,A0,logic
+C12.JIO.9,Hub.J2.9,A1,logic
+C12.JIO.10,Hub.J2.10,A2,logic
+C12.JIO.11,Hub.J2.11,BUS,logic
+C12.JTEST.1,force.JA.12,A12,isolated cold only
+C12.JTEST.2,sense.JA.12,A12,isolated cold only
+C12.JTEST.3,force.JB.12,B12,isolated cold only
+C12.JTEST.4,sense.JB.12,B12,isolated cold only
+C12.JTEST.5,force.JC.12,C12,isolated cold only
+C12.JTEST.6,sense.JC.12,C12,isolated cold only
+C12.JTEST.7,force.JD.12,D12,isolated cold only
+C12.JTEST.8,sense.JD.12,D12,isolated cold only
+C12.JTEST.9,force.JE.12,E12,isolated cold only
+C12.JTEST.10,sense.JE.12,E12,isolated cold only
+C12.JTEST.11,force.JF.12,strip 12,isolated cold only
+C12.JTEST.11,force.JZ.12,strip 12,isolated cold only
+C12.JTEST.12,sense.JF.12,strip 12,isolated cold only
+C12.JTEST.12,sense.JZ.12,strip 12,isolated cold only
+C12.JTEST.13,B-scan.J1.12,strip 12,receive only
+Hub.J1.1,Pico.3V3,guide,logic
+Hub.J1.2,Pico.GND,guide,logic
+Hub.J1.3,Pico.GP19,guide,logic
+Hub.J1.4,Pico.GP18,guide,logic
+Hub.J1.5,Pico.GP17,guide,logic
+Hub.J1.6,Pico.GP20,guide,logic
+Hub.J1.7,Pico.GP12,guide,logic
+Hub.J1.8,Pico.GP13,guide,logic
+Hub.J1.9,Pico.GP14,guide,logic
+Hub.J1.10,Pico.GP26,guide,logic
+Hub.J1.11,Pico.GP16,guide,logic
+force.JPROBE.1,B-Kelvin.J2.1,FH,isolated cold only
+force.JPROBE.2,B-Kelvin.J2.4,FL,isolated cold only
+sense.JPROBE.1,B-Kelvin.J2.2,SH,isolated cold only
+sense.JPROBE.2,B-Kelvin.J2.3,SL,isolated cold only

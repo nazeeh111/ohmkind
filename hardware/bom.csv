@@ -1,0 +1,17 @@
+item,quantity,unit_USD,scope
+102x46 mm 2 layer carrier,1,8.00,carrier
+1x5 2.54mm female socket strip,12,0.45,carrier
+single 2.54mm tap and lamp header pin,25,0.05,carrier
+3mm red through-hole LED,12,0.10,carrier
+1k series LED resistor,12,0.03,harness
+Pico with headers,1,6.00,harness
+harness and insulated jumpers,1,8.00,harness
+CD74HC4067 breakout,2,4.00,proposed scan
+10k input series resistor,24,0.03,proposed scan
+low leakage clamp pair,24,0.60,proposed scan
+100nF bypass capacitor,2,0.10,proposed scan
+10k disable pull-up,2,0.03,proposed scan
+reference standards kit,1,30.00,calibration
+cutoff supervisor relay and protection allowance,1,40.00,unreleased
+current-limited isolated supply allowance,1,65.00,unreleased
+AD2 and laptop assumed on hand,1,0.00,equipment

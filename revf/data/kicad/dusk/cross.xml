@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>./input-card.kicad_sch</source>
+    <date>2026-12-26T15:49:46</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Ohmkind   /   Passive input card</title>
+        <company>Engineering draft. Keep unpowered.</company>
+        <rev/>
+        <date/>
+        <source>input-card.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>2200nF</value>
+      <footprint>Ohmkind:Radial_P2.54</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:Radial_P2.54</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="C1" description=""/>
+      <property name="Sheetname" value="input-card"/>
+      <property name="Sheetfile" value="input-card.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>64bb2000-1010-4000-8000-000000000066</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>Input A</value>
+      <footprint>Ohmkind:Pins_1x02_P2.54</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:Pins_1x02_P2.54</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="J1" description=""/>
+      <property name="Sheetname" value="input-card"/>
+      <property name="Sheetfile" value="input-card.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>64bb2000-1010-4000-8000-000000000064</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>Output A</value>
+      <footprint>Ohmkind:Pins_1x02_P2.54</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:Pins_1x02_P2.54</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="J2" description=""/>
+      <property name="Sheetname" value="input-card"/>
+      <property name="Sheetfile" value="input-card.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>64bb2000-1010-4000-8000-000000000067</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>10000</value>
+      <footprint>Ohmkind:Axial_P10.16</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:Axial_P10.16</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="R1" description=""/>
+      <property name="Sheetname" value="input-card"/>
+      <property name="Sheetfile" value="input-card.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>64bb2000-1010-4000-8000-000000000065</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Ohmkind" part="C1">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">2200nF</field>
+        <field name="Footprint">Ohmkind:Radial_P2.54</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="J1">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Input A</field>
+        <field name="Footprint">Ohmkind:Pins_1x02_P2.54</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="J2">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Output A</field>
+        <field name="Footprint">Ohmkind:Pins_1x02_P2.54</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="R1">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10000</field>
+        <field name="Footprint">Ohmkind:Axial_P10.16</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Ohmkind">
+      <uri>${KIPRJMOD}/Ohmkind.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/A_IN" class="Default">
+      <node ref="J1" pin="1" pintype="passive"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+    </net>
+    <net code="2" name="/A_OUT" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="J2" pin="1" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+    </net>
+    <net code="3" name="/GND" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="J1" pin="2" pintype="passive"/>
+      <node ref="J2" pin="2" pintype="passive"/>
+    </net>
+  </nets>
+</export>

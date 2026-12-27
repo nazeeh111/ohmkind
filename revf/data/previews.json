@@ -1,0 +1,237 @@
+{
+  "method": "Application SVG via AppKit. No browser or hardware.",
+  "sources": {
+    "fern-1440.svg": "b200fda0d1df407b6091f2cb6f88ab5c39a4eb38d4812495dc08ff37a346e582",
+    "fern-390.svg": "a6f8edf5c04c3a7b8249c5ae5f9202fc1dc408cf2e8b8831ac427ec785fc99e3",
+    "finish-1440.svg": "bf0c238bd8d6902dd3de3999cf7a114b2f49f72ab98794e130f5fe2e50c52bad",
+    "inside-1440.svg": "e4b81f4b536c3caebe9709a99db97458bdb69c93e8b425aa3103969dac25fe0b",
+    "inside-390.svg": "00c1d02c52413330635969f6647803602fcb98e46760b8bb1725943e1187354a",
+    "new-1440.svg": "7e5cb4e599e832a8c942f1fa7dd1f1ce4360df811cdf9e63755350d130ae2344",
+    "teach-offer-1440.svg": "83746a77245cddd2dcba4531efd7d536b7aff6da9b3e06b7362af8b8f51f2a86",
+    "teach-offer-390.svg": "d8bf789908507e2bb573cf1f27eaa1a2c7f367ceb4bb41ff3026cd750bf7dba6",
+    "teach-diff-1440.svg": "6a44b7a4f6bd7965286557fcb355803b66c000189412cea35d645509bfb6ae27",
+    "angle-1440.svg": "08698ccfd9123247d403c2e6470fc35f75008b8ab91520426b1ee5167e385800",
+    "circuit-1440.svg": "fc236782df828a749d8dc45299e047150e55e770f2d40119b7c1b6131947fc36",
+    "practice-probes-1440.svg": "620178f286e98d2d20d1f3153e9f0257a2119f049b42d072540aea3de4c7667f",
+    "practice-probes-390.svg": "ac28d61401907ee0edd3f8f46a38d850d21385428660949c4ca5f11dfe23d23b",
+    "repair-success-1440.svg": "7272c0c21ad1deb6b989d3b9629cdedc357d870c5fa4aaaa163b11b544b0c0c6",
+    "probe-1440.svg": "6fa36161d563d761ffec7ff8b239cb700fc01fd69d04b20b7c197eac71a56f79",
+    "stock-1440.svg": "57dd83c17097a8ace931c1db575692eeac6c239fec65d851d81457036f84424d",
+    "ad2-fit-1440.svg": "18d2066059cb725ee034ccabb0d45b323115de669664a66e54cabb5dc6afc5b7",
+    "contact-fixed-1440.svg": "9849f125c365e4faedd7cfc547e4a3fdf37b2954d6c34ddd25d0d5f73c1c3a1e",
+    "contact-fixed-390.svg": "ead2a7757c2685829ea8eb232242f8c125a7813198a42d8abc96e4f0c13ae975",
+    "from-asc-1440.svg": "ebb559221515cee8cb16e95b809c819ea891c5c00c8dcea33cada3cfc4d7fe97",
+    "comparison-1440.svg": "c4d585d98797e92eeabc01787d3380f081d0c174e386dcf95f3a695f371780e8",
+    "shelf-preview-1440.svg": "448d4e5581189815188a3f406faa11304f59c32fbf50cb72add9ba4f4b006bcb",
+    "hello-1440.svg": "ff977dcbd502a8f3b5a3d7801ffc518383f885c98d6abf551782926b59a5c93d",
+    "hello-390.svg": "14efe7080df4a32ecb659d3c0e8abbb6450c8d2cfb0b14fdfc9fed340258b4b8"
+  },
+  "previews": {
+    "studio.png": {
+      "svg": "fern-1440.svg",
+      "pixels": [
+        1440,
+        1045
+      ],
+      "sha256": "5c60946570551321cece9be4b5b24aeec6369074cf5e5de3953b5163f9f1ee83"
+    },
+    "studio-phone.png": {
+      "svg": "fern-390.svg",
+      "pixels": [
+        390,
+        1598
+      ],
+      "sha256": "20d7b1876a411e51e17b41ed2bc61f4c4f82f5c3e9e118575de1ac28be9c75c7"
+    },
+    "raised.png": {
+      "svg": "finish-1440.svg",
+      "pixels": [
+        1440,
+        1045
+      ],
+      "sha256": "118cdcc55e1c7d3caf09d5e56315e7dbf9cfb2d5eaf970f781ff823075c4b990"
+    },
+    "inside.png": {
+      "svg": "inside-1440.svg",
+      "pixels": [
+        1440,
+        1045
+      ],
+      "sha256": "3ccf959ff795dbd81f421275e91d9cc782ef49001f1ac5a1dd4a72ef3d34ffe7"
+    },
+    "inside-phone.png": {
+      "svg": "inside-390.svg",
+      "pixels": [
+        390,
+        1716
+      ],
+      "sha256": "b9e4ec3690d194051a9f87fa38537ecb3827d307f025ca4806a6ce4e98a8b528"
+    },
+    "examples.png": {
+      "svg": "new-1440.svg",
+      "pixels": [
+        1440,
+        1214
+      ],
+      "sha256": "e9fd5b27bd94e8b517d77936a084883d0c9d8ff3538cbfcb2e6a9830e9cc50c1"
+    },
+    "teach.png": {
+      "svg": "teach-offer-1440.svg",
+      "pixels": [
+        1440,
+        1103
+      ],
+      "sha256": "b5f4407abe22fd5306ac24ac2c1cb31cde6191662d8007c36d27041242f557fc"
+    },
+    "teach-phone.png": {
+      "svg": "teach-offer-390.svg",
+      "pixels": [
+        390,
+        1326
+      ],
+      "sha256": "6b19859bd09dfec9747a3d4280125b8e5bfdb3bf74e8d4209a3fe8131c489283"
+    },
+    "compare.png": {
+      "svg": "teach-diff-1440.svg",
+      "pixels": [
+        1440,
+        999
+      ],
+      "sha256": "5b5021007e18c962794cc3ac9cd066f3d4bf5e7575e67f8edc4dd70a687031a4"
+    },
+    "pcb.png": {
+      "svg": "angle-1440.svg",
+      "pixels": [
+        1440,
+        1125
+      ],
+      "sha256": "f319d3f6659d7eb172a0bf7c827f93e1e7841cf3e888ee5785c4ab7f21c28c58"
+    },
+    "circuit.png": {
+      "svg": "circuit-1440.svg",
+      "pixels": [
+        1440,
+        1121
+      ],
+      "sha256": "c4ddca0124a2481928e72efcd0d788a176df78297aebd211515fcb301d9551d1"
+    },
+    "assembly.png": {
+      "svg": "practice-probes-1440.svg",
+      "pixels": [
+        1440,
+        1279
+      ],
+      "sha256": "c6afddca52389a7755abee9553eb6651db2c26a6b296832fdddffe2753d4d6c0"
+    },
+    "assembly-phone.png": {
+      "svg": "practice-probes-390.svg",
+      "pixels": [
+        390,
+        1430
+      ],
+      "sha256": "bec0a27ead21528daf092319d03bb5d816862f76e021c51cd4cd74c4a44d6162"
+    },
+    "repair.png": {
+      "svg": "repair-success-1440.svg",
+      "pixels": [
+        1440,
+        1737
+      ],
+      "sha256": "fd083665dcab982be1135c29556c049d96bd839857057f6f1ac38be135296c48"
+    },
+    "probe.png": {
+      "svg": "probe-1440.svg",
+      "pixels": [
+        1440,
+        1187
+      ],
+      "sha256": "8fbe71a90016f602c30b7af6d68df544d359a3f0be1149b37a22db431a9ac836"
+    },
+    "parts.png": {
+      "svg": "stock-1440.svg",
+      "pixels": [
+        1440,
+        1361
+      ],
+      "sha256": "1abc193b1f93ddfe251b54f649908c72f87fa515b5eccb73c150d13546eee82f"
+    },
+    "scope.png": {
+      "svg": "ad2-fit-1440.svg",
+      "pixels": [
+        1440,
+        1428
+      ],
+      "sha256": "38378d4d71391c364e6aef31ddfe7d3fdeb016eb022e273a7a26fa124670bed8"
+    },
+    "contact.png": {
+      "svg": "contact-fixed-1440.svg",
+      "pixels": [
+        1440,
+        1431
+      ],
+      "sha256": "45a38f5907622f2475b9d941becaf4d8a28d17e11b785c0aa53acdf20a9f28ea"
+    },
+    "contact-phone.png": {
+      "svg": "contact-fixed-390.svg",
+      "pixels": [
+        390,
+        2091
+      ],
+      "sha256": "3d3e29d22d3e91f6eae85c1ddd4c8138c085feba8b9fcbf6264705b9a84aac1e"
+    },
+    "review.png": {
+      "svg": "from-asc-1440.svg",
+      "pixels": [
+        1440,
+        1021
+      ],
+      "sha256": "738729f947de4de20167b82fc52a1165e59a29b704e2aed9c37dbb3807ee05e8"
+    },
+    "timing.png": {
+      "svg": "comparison-1440.svg",
+      "pixels": [
+        1440,
+        962
+      ],
+      "sha256": "72930026c355210a10b545774a0c38f102d085b57bb087512a7d7441df99a044"
+    },
+    "shelf.png": {
+      "svg": "shelf-preview-1440.svg",
+      "pixels": [
+        1440,
+        768
+      ],
+      "sha256": "96dcb917c3cd7c95827ccf206d01c5e3dc0078d413fb2bb88d2cfad9ceae1743"
+    },
+    "intro.png": {
+      "svg": "hello-1440.svg",
+      "pixels": [
+        1440,
+        1490
+      ],
+      "sha256": "035b30a34820d821205b2b23bf01375c41eed8d851abcc89ee42a8a70dc18895"
+    },
+    "intro-phone.png": {
+      "svg": "hello-390.svg",
+      "pixels": [
+        390,
+        1872
+      ],
+      "sha256": "5bdf74fce430c2ff38d7af3544351ce599dffd92eb9e390eb7966abf0c42d171"
+    }
+  },
+  "typography": {
+    "files": 242,
+    "fonts": [
+      "HelveticaNeue",
+      "HelveticaNeue-Bold",
+      "HelveticaNeue-Medium",
+      "Menlo-Bold",
+      "Menlo-Regular"
+    ],
+    "labels": 14186,
+    "messages": []
+  },
+  "desktopSHA256": "4ca7033d08434e028286b40a4c4a9debc0add25519c504dd87dea79a5b031ac2",
+  "welcomeSHA256": "20b298317a500d153c0996de7eba49417283d944a3f1771fac92c19b18091688"
+}

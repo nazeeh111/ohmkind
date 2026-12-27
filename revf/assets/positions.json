@@ -1,0 +1,957 @@
+{
+  "geometry": {
+    "studio.hpp": "d0a88372cc10638b9d559c4bc4d8dc4f1db36d6b8e02bf066479d33549d20f2e",
+    "modules.hpp": "754733fe534ffcc533c74927a9056370e09a53e122b962f5a16d8b93009afa24",
+    "model.cpp": "6c47bc51e03b8bf00e561c6622f582eb32ffaa944fb086e841bdcac3b4d69686",
+    "variants/fern.inc": "1a54f7bc70fccfd9f5b6a7f66eadc3ec53ad93e558c3486f9110793abb88c2d6",
+    "variants/produce.py": "01a9f76656db4bda665e80a6d61c0f57ea7e6598861afba5783e51ddf51fc4c4",
+    "variants/position.py": "95f9be72146440c0df102fde67ded462b0a983dd491c0f80353f0e76f4f4e51d"
+  },
+  "tiles": {
+    "soil": [
+      0,
+      0,
+      736,
+      504,
+      8
+    ],
+    "level": [
+      48,
+      8,
+      624,
+      628,
+      10
+    ],
+    "heat": [
+      104,
+      24,
+      472,
+      596,
+      10
+    ],
+    "motion": [
+      160,
+      32,
+      608,
+      632,
+      6
+    ],
+    "door": [
+      24,
+      40,
+      712,
+      684,
+      8
+    ],
+    "push": [
+      48,
+      140,
+      620,
+      504,
+      4
+    ],
+    "sound": [
+      144,
+      356,
+      384,
+      188,
+      6
+    ],
+    "lamp": [
+      800,
+      0,
+      800,
+      760,
+      1
+    ],
+    "bell": [
+      800,
+      0,
+      800,
+      760,
+      1
+    ]
+  },
+  "images": [
+    {
+      "file": "heat-point-0.jpg",
+      "sha256": "76daa9c17f6505448bda96aa425c4481ae3c00f5262832e9189ca1199ece858f",
+      "png": "faa653bb0300dbf0aacae9079c9a3b51e37897f00e1f8e91da940ca12a277371",
+      "params": [
+        "heat",
+        0,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "heat-point-1.jpg",
+      "sha256": "9c03a9bc061939dc9c70a2208db9e85e9832d6f1dd6f2626da6f5d940cc0a78a",
+      "png": "37cae528cca7eddcda611f08132f2fbad51b3986ab6fa5103593ed7c769ca178",
+      "params": [
+        "heat",
+        1,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "heat-point-2.jpg",
+      "sha256": "bbdb1e9c735c294267a1c8ad845d11328776e62590e0296a23f3ad4f5365d391",
+      "png": "aebab624b19d22413d29d5c8a3b1482a7ed1e1935c504c941a4efe060a333962",
+      "params": [
+        "heat",
+        2,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "heat-point-3.jpg",
+      "sha256": "d5e3dd34397400e486b4236801537017716700f722dc6c13592a10b3d2f96dce",
+      "png": "966f3238871e7b52c16c842f3ab9d7424526b1f9f251d35985d26ce6eafd9f7c",
+      "params": [
+        "heat",
+        3,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "heat-point-4.jpg",
+      "sha256": "0f2c8e43a64deed2a493506a764af91fc41a91ef3e9045c37a9648e0b1b4f48c",
+      "png": "8799c82ec3d4a7fd62a5ce03be768d1c7056ce8b9780d3e4b25927354888cf1b",
+      "params": [
+        "heat",
+        4,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "heat-point-5.jpg",
+      "sha256": "8bf56f24a19c1b4fa11d6cfe91eaa2367aeb047f32fa557a9765a9e1d7afd969",
+      "png": "c4d8d4fd89eabc3267c609e2cc2264bfd61f485d34006eb823908c33232e8abc",
+      "params": [
+        "heat",
+        5,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "heat-point-6.jpg",
+      "sha256": "3e5a90ed5e53c287297ce7484d2002f243afce07aad33ee9eca8222f9267b4aa",
+      "png": "5e3c004d087f763f6309230866d8124b67d03ef2b0e7dadd8fa2551b8e7a4c96",
+      "params": [
+        "heat",
+        6,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "heat-point-7.jpg",
+      "sha256": "63488b60337eeacec9a2d833ba475aa84888dd06874459dd66fae419242e7e45",
+      "png": "3259807fff67917ed61f7c698bf8e344bb57959890f704845726d95184d4f596",
+      "params": [
+        "heat",
+        7,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "heat-point-8.jpg",
+      "sha256": "21a69fbb350e3204205741541d3f6fe4d982974a9d6271e811dfe45aa370278c",
+      "png": "8a22964ce92dcddbfceef853be48b676b46962e85917eacba145e48fcbb53a86",
+      "params": [
+        "heat",
+        8,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "heat-point-9.jpg",
+      "sha256": "d7755171b1b3438797211adf490c01ee4c95d25b5197dec2dea636985b73f4c6",
+      "png": "217d1af11b2042846729cb751d4c258aaee5c54c3626a85b03b527f480c48657",
+      "params": [
+        "heat",
+        9,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "heat-point-10.jpg",
+      "sha256": "f1ba948aa81e4ac1f8d39b4a3142b88fbc1146b273d1f24b3b9338b47624ef5f",
+      "png": "6d7b44d9d3abda17ea7d44eb7cafd0941fc20b0e55c6d20849dae61726761a71",
+      "params": [
+        "heat",
+        10,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "level-point-0.jpg",
+      "sha256": "0592a79b6a63d1fb35d357284e848448ffd71e366b0bebb9b20e7ca1d96e1973",
+      "png": "8ae096a615451a9b917d535101e922c743e3af6186ff37843931e48e3c9cfee3",
+      "params": [
+        "level",
+        0,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "level-point-1.jpg",
+      "sha256": "1a0109a6b323731e915329f541d7801b26f2b2b905c6eb7bdad2be58a8a05e09",
+      "png": "f6c963e6851ff074dc695d5aa8e6153170f6362592277ed9941bb01d9b968011",
+      "params": [
+        "level",
+        1,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "level-point-2.jpg",
+      "sha256": "8ee7345073ccdde70cc83c9a0f1769e28e955e11ee5575f42233da4eb03a3330",
+      "png": "ffd1e3db7da84cf8935485333b5c9d4b2211e63ad6975f1df6647ffbdd2cc1bd",
+      "params": [
+        "level",
+        2,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "level-point-3.jpg",
+      "sha256": "9c124ff2eae6134cd5ab83d8c2ae077fa06baeaa9518f1510c2629b36b836ace",
+      "png": "324141c63956bc207a4b906855de7382b1090c4027e2bfcbb1a9e33a096ee4ba",
+      "params": [
+        "level",
+        3,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "level-point-4.jpg",
+      "sha256": "f36172e7a8327c8c2f0ff7c35da78cb7d894b4eb9eaac92beefda2dd206d12a3",
+      "png": "e05486a434b7698878dc263bf85471a6c63456e50bdca7a5339121f34d983d72",
+      "params": [
+        "level",
+        4,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "level-point-5.jpg",
+      "sha256": "c76bcaee2f7df96fc540ffe4becdb357710fa9a94ffb1671d65b36d4a9aa0178",
+      "png": "7932f7cf8aad70ae618507d5a1465296a753e6aa69ef3e440fa49adeeec7d0f3",
+      "params": [
+        "level",
+        5,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "level-point-6.jpg",
+      "sha256": "8ba1db520befe21024ae0b83d07700f90f6d393f191d352e4f5f244512e2966e",
+      "png": "eb364786dc4ee2b7ae0fa0cdbbcc24f1ab0426a61befc26c3232518db3505e26",
+      "params": [
+        "level",
+        6,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "level-point-7.jpg",
+      "sha256": "5cbb888d255bd6155aebde130b83bae616ee4d2ac9ccc35e418ccb7a1601affb",
+      "png": "e1a6498c08b743f4d2c14fdaab8999845b0aeccd1fbffc2907d8cf8d652694d5",
+      "params": [
+        "level",
+        7,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "level-point-8.jpg",
+      "sha256": "d3993d36f4f169cbef1e5baf359bcf2b40fc8d6a882099f7ad37c6f8441afe0a",
+      "png": "9c65f8d72485047264a8345da8db878194ce36ded439c8841937092372674b05",
+      "params": [
+        "level",
+        8,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "level-point-9.jpg",
+      "sha256": "fa114afa185c6b5e2b400309712c9e359693d42387a2c680e803012fa45b307b",
+      "png": "367d18860c8516b8f806ed40b962b296a819cf3abd1c0df070d3069b71d07fd9",
+      "params": [
+        "level",
+        9,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "level-point-10.jpg",
+      "sha256": "5517eb5fa61350fdfef9323bbf29b6f9b52e7c3182c4e0329e3a1b8ccf05da69",
+      "png": "8776692bfed95866e28addaa867a3cbc084b2fa68dd6dc515c8f5bf766131b1b",
+      "params": [
+        "level",
+        10,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "soil-point-1.jpg",
+      "sha256": "bd33fcd7896bfcafdac1714e227522503f51f8184f8641561645325d15c56292",
+      "png": "48cdbdd6df60c347a15a5c27336c44d88012244563dda003a33d82cd1e313407",
+      "params": [
+        "soil",
+        1,
+        "flag",
+        0,
+        1600,
+        7,
+        2,
+        -1
+      ],
+      "quality": 96
+    },
+    {
+      "file": "soil-point-2.jpg",
+      "sha256": "15fbbab0f8f95f74ad6052f6fe3b51eb498c0d773bff8b7a270b44f5c2a3eecd",
+      "png": "05dcbd1e64fc284f6dc75e3f4cdc9ea342dbcc299905bc19aaceb60cbc27ec3f",
+      "params": [
+        "soil",
+        2,
+        "flag",
+        0,
+        1600,
+        7,
+        2,
+        -1
+      ],
+      "quality": 96
+    },
+    {
+      "file": "soil-point-3.jpg",
+      "sha256": "84f6ef4ef711c12377c2aa891ced29d8ffcb2ea30041516529234691b89fd6c2",
+      "png": "0ffaa9effdcb9d62ca507bb979637626020c986c26a9d3eeff5110f7bcab6009",
+      "params": [
+        "soil",
+        3,
+        "flag",
+        0,
+        1600,
+        7,
+        2,
+        -1
+      ],
+      "quality": 96
+    },
+    {
+      "file": "soil-point-4.jpg",
+      "sha256": "0c112138db1907951d581528547cc977aae5368c924f6a4e8cb4b93c657c6cfd",
+      "png": "8a017d578c41ad7cbffbe61d0a51838e1ddf3b9750db484abc3533a519388959",
+      "params": [
+        "soil",
+        4,
+        "flag",
+        0,
+        1600,
+        7,
+        2,
+        -1
+      ],
+      "quality": 96
+    },
+    {
+      "file": "soil-point-5.jpg",
+      "sha256": "2a6bf31e6c80c2009c603b19ba33bdb2ace2a6ab3e022b6bc5c1ae7d9b1f95a9",
+      "png": "f30b3ff02eae00073c32f99a524a3aeba1b42567bd45915767580dd3aa798fdd",
+      "params": [
+        "soil",
+        5,
+        "flag",
+        0,
+        1600,
+        7,
+        2,
+        -1
+      ],
+      "quality": 96
+    },
+    {
+      "file": "soil-point-6.jpg",
+      "sha256": "1a7a2b74503d3cb105ca13967f6aae66f006de9895162ee396b2a71b22d48565",
+      "png": "d54d4b7d4ce3f0e86471ca792ee25d6ca46e66d7750e44f3d21ee6fb1a34a033",
+      "params": [
+        "soil",
+        6,
+        "flag",
+        0,
+        1600,
+        7,
+        2,
+        -1
+      ],
+      "quality": 96
+    },
+    {
+      "file": "soil-point-7.jpg",
+      "sha256": "91e035332ec9a0eff20c87082d212c244bbf3e840fa113f71cc459c888c6b1c0",
+      "png": "d03e1da9d1b2c95dd95bc8f5636dd421d233f8d8c5f85099aed852fd103040ab",
+      "params": [
+        "soil",
+        7,
+        "flag",
+        0,
+        1600,
+        7,
+        2,
+        -1
+      ],
+      "quality": 96
+    },
+    {
+      "file": "lamp-point-0.jpg",
+      "sha256": "ef4ca70d409c7e9c7e67a1e04a73367d8dee242f5bbda15d224038fa321383e8",
+      "png": "7465f15678780a89af4648c9780e08eb9a6e55a61e8c42067b54ce44a6e9ee40",
+      "params": [
+        "soil",
+        0,
+        "lamp",
+        0,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "lamp-point-1.jpg",
+      "sha256": "a38e6528cf10c8a1be2e6525bb605b17b04fb8f5787508a512e6f55a3c252c83",
+      "png": "c3ad795ab9ca4d38ac99a3ab4cd2feb55fd3226d9a62f0ec7228c2f4f5a07332",
+      "params": [
+        "soil",
+        1,
+        "lamp",
+        1,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "bell-point-0.jpg",
+      "sha256": "acfd16aa1fc18d4b99eecd14e1670b1d8d2b24d4a37751b88e7b6b00c2583108",
+      "png": "ad7f03e4fa44e78145b55222320890e8b8637b6b4f8a3ab87a02ed5d9b947073",
+      "params": [
+        "soil",
+        0,
+        "bell",
+        0,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "bell-point-1.jpg",
+      "sha256": "4017faff2107dfe817c4719cd02d5a892326c7701d01e99a3bd6706c4e8a4820",
+      "png": "4a783c599fe70315a9f67efecfed3e2a1bb1d9098df73bede4b4fc5d86b615f6",
+      "params": [
+        "soil",
+        1,
+        "bell",
+        1,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "door-point-1.jpg",
+      "sha256": "f596d77f3506e457bc83245c59b0341a3faaf3477f30e6e1d7c6843a607bc95b",
+      "png": "580e004f5cf308a99807b2950352ddfbdec28abb0877243bcbfecfa3ca33d42f",
+      "params": [
+        "door",
+        1,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "door-point-2.jpg",
+      "sha256": "beee371c696852a3f9a65511c21844425932622cdbf47075ca22bbab661d9316",
+      "png": "f0b8e98b8b7a3aaaa69d5127e4723c52082960873d815fbb879c4cfd756f76a9",
+      "params": [
+        "door",
+        2,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "door-point-3.jpg",
+      "sha256": "76efa6e7fcecc192c460cca932dab52691cae340bd36c74cd0ac98208efdb3aa",
+      "png": "d96bc4e4caec70b1ea4392270ff14facd40bee7fe713cb0c154d24824dd8083f",
+      "params": [
+        "door",
+        3,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "door-point-4.jpg",
+      "sha256": "bd12084116bdcb6fab9610a23d91d8d653cc2b309f7aaf4b2f759bbb3b965ffc",
+      "png": "ac17f0b36ea408344c5527fe315673f022f1d89490c350fcde3c56173f438c92",
+      "params": [
+        "door",
+        4,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "door-point-5.jpg",
+      "sha256": "4fee9a108cd8fc26edf07a66b7b9dabf2ea7389a5f83b4edcebfb77f7dc561d2",
+      "png": "09ce0b2abd4782453cc3423ce9f71f6a35651b951d5abaf409434c70ed1bd449",
+      "params": [
+        "door",
+        5,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "door-point-6.jpg",
+      "sha256": "274c07c7a680c88cb41b06ded7a10607342b37154af5473c4f0b97a886c2451c",
+      "png": "b48cbef86e31eee9073f262466a33e0f0c9a1f7ac3829eadf06ba1db11e9f1e9",
+      "params": [
+        "door",
+        6,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "door-point-7.jpg",
+      "sha256": "e0d5cd2fc74754927a456bda44f2891294f821a231b7386567b836e93fd6705c",
+      "png": "5ee7da257590044ea5f7ba6f70555e3a3265f30b6de82fa97aebb3ed2af9117e",
+      "params": [
+        "door",
+        7,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "motion-point-1.jpg",
+      "sha256": "093c8df3a3c9f044cb2292b5d07ddecee899616a48607ec2f7d128959fa9153f",
+      "png": "f47ee2a00336fc690b9ca5195ebe28228a59c59ea734bf51a2c86da8ff1bf0b9",
+      "params": [
+        "motion",
+        1,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "motion-point-2.jpg",
+      "sha256": "2fe6257f8a17c2795b4ff01c193979b5f18d32913412c04faa42ab07cd8b8bd0",
+      "png": "9ffb7e7d711be8459a865318ffe383589d84ec41b66e2ebd2afde180aeb50d1a",
+      "params": [
+        "motion",
+        2,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "motion-point-3.jpg",
+      "sha256": "8d78d082ce36a05eace0ebb2043cb312c3de1aeab78ad915c30337232a222702",
+      "png": "74911f534cd99cbb38ab399287816e75f41d2264fcbc51cee60a519e07d47ec3",
+      "params": [
+        "motion",
+        3,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "motion-point-4.jpg",
+      "sha256": "1262c57fb203986936edb8ed504bd5f53b162bf78373156b6af8048b6ee86765",
+      "png": "1d13f969b079df6c4f7b15b17f11695d8663e04e6087b1e591cf08db76473c76",
+      "params": [
+        "motion",
+        4,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "motion-point-5.jpg",
+      "sha256": "f3e22409c2af4c781eb7ef78ed97577bbb72ac395730d7eaea72c42917598e77",
+      "png": "54d637eb0f9bdda5dc98334e511eae1ea997ec26613961cd86afcd02a42cb99b",
+      "params": [
+        "motion",
+        5,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "push-point-1.jpg",
+      "sha256": "d093bed83a104cea39b1d5d5259616edeb66dfae33560d640d6c9df675bba537",
+      "png": "e7752abaca43a08d9ed768f0008d10ff13a61aed6e0cdf5e039cd8ae5b9a20a7",
+      "params": [
+        "push",
+        1,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "push-point-2.jpg",
+      "sha256": "8d4c0b3fa6206c29428276fe992754a790956ee60c41e26013fe88939e3caa7b",
+      "png": "68188e039602bbabc9584c5b09b0cfa344d6b519a979f200fbc0f65c7f1f56d7",
+      "params": [
+        "push",
+        2,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "push-point-3.jpg",
+      "sha256": "6797c07bc999077763a5ec4d93dc8e2d17c93662c83b30652bfcae66f44f29d7",
+      "png": "4578e3102131e1c76489d54f5266de493e25c259b7372597ac5fb0c081b394e7",
+      "params": [
+        "push",
+        3,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "sound-point-0.jpg",
+      "sha256": "e4d8d7c9efa6d54948ad3c57ab654fe82182545c994323eee0d166a86324805d",
+      "png": "0fc8a4e63c0db8f3463b22eb7911c011fe8185bfd19f556f6886209ed1a846bd",
+      "params": [
+        "sound",
+        0,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "sound-point-1.jpg",
+      "sha256": "1e702cfd8fef61178e5e266cc3c328a898863b4a171ff563e35b5a07b22421bf",
+      "png": "a9c26d87fc5bc7cd6c41f633b0ab9b201871ffdecfc839b2ce514f5018679859",
+      "params": [
+        "sound",
+        1,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "sound-point-2.jpg",
+      "sha256": "645f0823ca496184b5285255e9bb075c377f36181dd4c282b0f2c445a8d109c8",
+      "png": "aa5b26536d7f8a282a34cef403aa3f42d0e8af105fee547d1f3c32e27088cd2f",
+      "params": [
+        "sound",
+        2,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "sound-point-3.jpg",
+      "sha256": "1a074db2d8287348e4a7801f09b7f485e6cc32165ab325cf96f8b913b7a8d55a",
+      "png": "505ec0b40d1319f3e8813ab38dff543053b1ab42dcffc02894da0b3f42973733",
+      "params": [
+        "sound",
+        3,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "sound-point-4.jpg",
+      "sha256": "6095e20ade86ffa62076fb11ffd3e86d4f0738e4906cc411abb586832353477c",
+      "png": "023c4aa203e5df9d84c6288933b573a1ed774531c94129a8f2b07654a699fa6d",
+      "params": [
+        "sound",
+        4,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "sound-point-5.jpg",
+      "sha256": "98495af9be9c3dd02d9196a04f8f6e644b2502fc8ac736c3dcdd3054c376d197",
+      "png": "44d81f7a22026f0dd233a8ccd8015436cea2ed0a9125afa02d12677be3bff245",
+      "params": [
+        "sound",
+        5,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "sound-point-6.jpg",
+      "sha256": "0d2d98c23b16047b2ad992c562372c71c0c05f4cef3e2e8d5a32a31b30667e61",
+      "png": "aef1074c8e619b051191c4255e2f503cafbea7c205de19fa5668ecb552ef4514",
+      "params": [
+        "sound",
+        6,
+        "flag",
+        0,
+        1600,
+        6,
+        2,
+        -1
+      ],
+      "quality": 95
+    }
+  ]
+}

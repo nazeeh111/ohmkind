@@ -1,0 +1,8 @@
+* BenchGuide D observed connectivity, revision 8
+* Simulated readings. N numbers are measured conductor groups.
+* Return is the independently reported negative supply terminal.
+* Capacitor type follows the record where supplied, otherwise the declared model. Check physical polarity independently.
+C1 N7 0 9.881516441977e-8
+R1 N9 N7 9.992861241400e+3
+V1 N9 0 1.000000000000e+0
+.end

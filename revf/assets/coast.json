@@ -1,0 +1,530 @@
+{
+  "geometry": {
+    "studio.hpp": "d0a88372cc10638b9d559c4bc4d8dc4f1db36d6b8e02bf066479d33549d20f2e",
+    "modules.hpp": "754733fe534ffcc533c74927a9056370e09a53e122b962f5a16d8b93009afa24",
+    "model.cpp": "6c47bc51e03b8bf00e561c6622f582eb32ffaa944fb086e841bdcac3b4d69686",
+    "variants/produce.py": "01a9f76656db4bda665e80a6d61c0f57ea7e6598861afba5783e51ddf51fc4c4",
+    "variants/coast.py": "7159afc39882722ded2684eb67e0f4ffbd36cb6eae2c8a1e5c3c3fd0d5b33ee1"
+  },
+  "images": [
+    {
+      "file": "coast-0.jpg",
+      "sha256": "34a5e02bb0e5451f282aacf8db10b74087dcf9728325c8f08c6625bb2e865981",
+      "png": "bb78ccecb57ce082f8c1ed861a473fec337c120a13203fdad933d82c47b7d256",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        0,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-1.jpg",
+      "sha256": "d24bd87f721a80a33ea85542b641fa3426001eeddf937c3b10584bbedc3e9425",
+      "png": "4b9999e1f145c11439bcf81b5f920fe8fcabf821aa7760455031c6e58d8da37b",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        1,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-2.jpg",
+      "sha256": "66db5c3c6b824e9f0cf5b68d605f272daffdc8f19755602c58a0a47efd81e584",
+      "png": "3b0da439aaa3e838b170738580fbb7d3618d6b6156bb3c7aba5b23a1bbee7425",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        2,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-3.jpg",
+      "sha256": "66efef622c6b5a9ff7a4f9ffe86d7c7670f2c56b09c8dc0573f701d085331755",
+      "png": "7adb30cc4c7bc931ba0283a17c12ca75302ce6c737d2e753992364a2c1ec3356",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        3,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-4.jpg",
+      "sha256": "0cf7fb6f78027e9f017e945f6c03bbd8cc4e8aa665dfc1e0aea8b82ecbc9edcc",
+      "png": "75aef036d284a06be3b0eee64b05b4161ec141b9a388a0a54ecd0cd3b3b886e0",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        4,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-5.jpg",
+      "sha256": "6b39d12664156aa9503f785764c4bbdc5bfa74fa5919a1490f93ea2547fe5fe6",
+      "png": "d68781bb6ed073ea649d8696bcb75b5b77063a2ed80375b9c59a255d36387797",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        5,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-6.jpg",
+      "sha256": "026b45026a70df4dceb41870fcb705ab98dbd61696a8387a4df7704ad6c78e50",
+      "png": "ff6db859d7f08452efe6aeb5ee009ff627a15251f091328d198b6aae5a1e49bf",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        6,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-7.jpg",
+      "sha256": "cb9e52dac5e1e353b118c6bcaf91b8fdaed45695f42c86846eefe72230d1aaac",
+      "png": "aca5416963dc75c6e28400658561cde8cc5ca1a8827643578fb24efcd95c4770",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        7,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-8.jpg",
+      "sha256": "488e973ea39d7b635158705938057a6990b9a1c38d595237a326353ea67fd5a1",
+      "png": "86bbbfe8eb9becaa145c4140e3ec7ca706224c8dc7c636da12d511cce49c5e87",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        8,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-9.jpg",
+      "sha256": "d85cb52c1d150a5329a3eac54bd4eb1ae4e246d57e78b4a608dc53b4feadd5a7",
+      "png": "2c98c23a13dea8cbe9e03974767215a6a0cdf2b95189ba7bcee53f1c041ab11a",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        9,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-10.jpg",
+      "sha256": "2ab1d6568fe8893cc1813717ab595a05f1f51b5735db12b8c48de71abfdc1c25",
+      "png": "97d40edf7a2b27032cb355bf940c1f8c385495257f6658754525e066211343b8",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        10,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-11.jpg",
+      "sha256": "a1d10b931160c2add2e8c1fb38fb8efcc864dc6357786d64adea9d20471bb936",
+      "png": "7bf10ed2f3d591d2118a3b06b0a9cab0ab03f10de6b833681ae02a59cc393b8b",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        11,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-12.jpg",
+      "sha256": "02eccacef7ff65a051bc43faa1780074c3c9d12098c16ecba0c7bcf15429d3d3",
+      "png": "d2564c5b33258fc176d1d77beab4d070e8c28c51d02e4c1f01bfb0a6dcc53eea",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        12,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-13.jpg",
+      "sha256": "1f9e69ce762d55c740c9874ec43377c3bef90aa70a7907a4d892e2db0add8792",
+      "png": "14dee6a5d4c15cfbfbd96fa8071e3f3078f1d7d0b204145fa755a3be2b5085d7",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        13,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-14.jpg",
+      "sha256": "6f753027815f770004b606df1ced583ab7ab8b20c1fa809e7a020f37dd21bab4",
+      "png": "6410bccf8034aa9a899e44837bc12390100d06edaf3f730276e13de3ca3a03d8",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        14,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-15.jpg",
+      "sha256": "3a727c7fde52eb78b489d3af4c294ca30138f581c0ebdd3ba28e3b94254d33ba",
+      "png": "fd556be027ca82960aff8d77159827bd3ed3904b8de9eced5f2ff6f8491e4211",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        15,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-16.jpg",
+      "sha256": "cb43b58e249efa96b8c880aab812a405d2e1a8120c5e4c56884d2d2dc655a7e6",
+      "png": "41f809075c7264ca8958733833029cfe60610543459d9cdbb980ba19f8fbf6d5",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        16,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-17.jpg",
+      "sha256": "1293da58fd37b09693afd6c4dd05841245795f0bc1061f439475ab4c5193a37b",
+      "png": "a699cec379874f554dd292d04ee9fcb0426c7ae9552b199898715c99afc29ad4",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        17,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-18.jpg",
+      "sha256": "25749888da1059cc1f5aaea35c31f229144b757652120e08dac43679219a43b1",
+      "png": "0d975306169ad0903e2e9a03c98e9c3fa6e6b126b5f730525265e6925d5d562e",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        18,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-19.jpg",
+      "sha256": "979548f0b62660c09439f8c298569374a905784febe1ac467f34c16167e2b0e2",
+      "png": "0cb3fd583882008b26c78c8826f75f15ad8222064c9490a6121efa7ad8228334",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        19,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-20.jpg",
+      "sha256": "b28f09a72471fc295b52ab4f0ba26dd8e4f85610f08152e986d130c4d5e50c23",
+      "png": "460fc05398fdb0bef960e5d2d1a2b814edd5ec00007c22e6cc0a6380180c6415",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        20,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-21.jpg",
+      "sha256": "810cc320cd2ef486d943d994379dbe387f034ae3187891e6058f4cda799e517b",
+      "png": "48ee136507037986ad5940b9867f4bc6384e0013417e391776e41539eaef49b4",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        21,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-22.jpg",
+      "sha256": "f18bd0222534380b0969edc0db5894c33785935b06526f4ded53ba39d79757b0",
+      "png": "7578edc6812c652402d18eeea59fa540e0c30c9870ccb362385ba97ce53cf967",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        22,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-23.jpg",
+      "sha256": "99688cf8d9154d0ef2c7a3039333333a151b296f9a292d28f1f3041b948b9d6f",
+      "png": "a51207926dd415a1fb8bae1c118634e2a3c660f212a2afbd244e5ed486761860",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        23,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-24.jpg",
+      "sha256": "6707f0587fe1a3d37479cd5cb87f65870fa17d32636f5e3ae237c62cb5974942",
+      "png": "9a08d49662c7fb93a80d19dc90898e8d4c33982f8b99cc91a407b925786287da",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        24,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-25.jpg",
+      "sha256": "42ce757a08e2454c995532308bc70a7b81ef4146961d5faeda76446e7c1e7b73",
+      "png": "99427f75b4285b7540fd2efcc3f2a2d6b3ce9c56a38b726dec714c90d54b11e2",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        25,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-26.jpg",
+      "sha256": "a8c18a9add77033f7066c3ec08db3db28189e4f60f1fde9dbcacac6b76b5007d",
+      "png": "db95de1bc69d4270df1849fa13ccfcd0e0d5ca4c5242e3cd331f4b9ede458a7f",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        26,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-27.jpg",
+      "sha256": "0f490fccc7f991b6af55a1d2d56165e50f8cd88107afc78b95cc7fbd48488492",
+      "png": "13c25b0db0736d14a63e72f8b9916a0a99b75f5ffd1f9411379c73043a177d50",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        27,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-28.jpg",
+      "sha256": "a76aa37f0a2dd958c0ff1051b3f076d34c62e9152567a58a78a89e4323b31218",
+      "png": "3791623283fbdff3ec4e91717a470b7293071f027993b01176c4fe9e11f62db0",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        28,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-29.jpg",
+      "sha256": "427f86ef6d7cb5b77029422c33bf3b4fe3038a6414aa2535d2cd8f23941875d0",
+      "png": "63e3b23a27e7a113c345bec60700ab1273284b4ebd30d203d47e12bccdeb5d80",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        29,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-30.jpg",
+      "sha256": "3b786c9b6d472529b07ab06f2efb6f45f774f3037e2d2fbff1cd5ea592745b30",
+      "png": "adcde1cb7874919945877a4d7a0932314a8037774486e0d94cbb042e24bc95cd",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        30,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    },
+    {
+      "file": "coast-31.jpg",
+      "sha256": "ea6cc48c439da82760ffe30d976ccf3b468d17f21dbda24ed8827ee1ada7420c",
+      "png": "6c5dcc5934f312c36f8f1dc95d23a152fc98a3608ce1701dc93fe6f9c7a750c2",
+      "params": [
+        "soil",
+        1,
+        "fan",
+        31,
+        1600,
+        6,
+        2,
+        1
+      ],
+      "quality": 95
+    }
+  ],
+  "crop": [
+    1024,
+    0,
+    576,
+    352
+  ],
+  "rotorSteps": 32
+}

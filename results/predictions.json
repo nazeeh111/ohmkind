@@ -1,0 +1,2582 @@
+{
+ "03d5335e1a49a64d": {
+  "checks": {},
+  "diagnosis": "polarity",
+  "follow_up": {
+   "check": "inspect terminal markings",
+   "hypotheses": [
+    "reversed",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "polarity",
+    "C1"
+   ]
+  ],
+  "ms": 1.0857500019483268,
+  "next": "Keep power disconnected. Inspect C1 and repeat structural checks."
+ },
+ "0a0e9f0f656ce0e0": {
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "diagnosis": "healthy",
+  "follow_up": null,
+  "issues": [],
+  "ms": 2690.988500005915,
+  "next": "All supplied replay checks passed. Physical validation pending."
+ },
+ "0b0045b8f050fc21": {
+  "checks": {},
+  "diagnosis": "contact",
+  "follow_up": {
+   "check": "review independent contact evidence",
+   "hypotheses": [
+    "contact",
+    "normal",
+    "empty"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "contact",
+    "B1"
+   ]
+  ],
+  "ms": 0.3643749951152131,
+  "next": "Keep power disconnected. Inspect B1 and repeat structural checks."
+ },
+ "0bd6b22a87c06d99": {
+  "checks": {},
+  "diagnosis": "occupancy",
+  "follow_up": {
+   "check": "inspect seating",
+   "hypotheses": [
+    "empty",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 1
+  },
+  "issues": [
+   [
+    "occupancy",
+    "B1"
+   ]
+  ],
+  "ms": 0.23258400324266404,
+  "next": "Keep power disconnected. Inspect B1 and repeat structural checks."
+ },
+ "0d4e189322d37053": {
+  "checks": {},
+  "diagnosis": "occupancy",
+  "follow_up": {
+   "check": "inspect seating",
+   "hypotheses": [
+    "empty",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 1
+  },
+  "issues": [
+   [
+    "occupancy",
+    "B10"
+   ]
+  ],
+  "ms": 0.1664589944994077,
+  "next": "Keep power disconnected. Inspect B10 and repeat structural checks."
+ },
+ "10ef021e05f49ff0": {
+  "checks": {},
+  "diagnosis": "polarity",
+  "follow_up": {
+   "check": "inspect terminal markings",
+   "hypotheses": [
+    "reversed",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "polarity",
+    "C1"
+   ]
+  ],
+  "ms": 42.959915997926146,
+  "next": "Keep power disconnected. Inspect C1 and repeat structural checks."
+ },
+ "120decbfb5578f63": {
+  "checks": {
+   "db": {
+    "excess": 2.4457929920216825,
+    "index": 0,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0.2631377675195984,
+    "index": 0,
+    "pass": false
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0.16794186409086653,
+    "index": 59,
+    "pass": false
+   }
+  },
+  "diagnosis": "performance",
+  "follow_up": {
+   "check": "review existing channels",
+   "hypotheses": [
+    "gain",
+    "load",
+    "clipping",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 6
+  },
+  "issues": [],
+  "ms": 0.43358400580473244,
+  "next": "Review the two recorded channels for clipping and gain error before probing again."
+ },
+ "144d24af9ee01f1e": {
+  "checks": {},
+  "diagnosis": "contact",
+  "follow_up": {
+   "check": "review independent contact evidence",
+   "hypotheses": [
+    "contact",
+    "normal",
+    "empty"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "contact",
+    "B1"
+   ]
+  ],
+  "ms": 0.17462500545661896,
+  "next": "Keep power disconnected. Inspect B1 and repeat structural checks."
+ },
+ "19e126a7c6448de7": {
+  "checks": {},
+  "diagnosis": "short",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "bridge",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "short",
+    "V1"
+   ]
+  ],
+  "ms": 31.225583006744273,
+  "next": "Keep power disconnected. Inspect V1 and repeat structural checks."
+ },
+ "1a5d5d5d8620bff5": {
+  "checks": {},
+  "diagnosis": "polarity",
+  "follow_up": {
+   "check": "inspect terminal markings",
+   "hypotheses": [
+    "reversed",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "polarity",
+    "C1"
+   ]
+  ],
+  "ms": 57.498165988363326,
+  "next": "Keep power disconnected. Inspect C1 and repeat structural checks."
+ },
+ "1b434727a38ffafe": {
+  "checks": {
+   "db": {
+    "excess": 18.35171117138627,
+    "index": 6,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 41.71772799837967,
+    "index": 1,
+    "pass": false
+   },
+   "step": {
+    "excess": 0.5196239938233803,
+    "index": 59,
+    "pass": false
+   }
+  },
+  "diagnosis": "capacitance",
+  "follow_up": {
+   "check": "read part code",
+   "hypotheses": [
+    "value",
+    "load",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [],
+  "ms": 280.0382499990519,
+  "next": "Check the marking on C1 first. Confirm off-board before replacement."
+ },
+ "1faf09f1ef87806f": {
+  "checks": {
+   "db": {
+    "excess": 2.119138822415689,
+    "index": 0,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0.28717910174140193,
+    "index": 0,
+    "pass": false
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0.23030402549227458,
+    "index": 59,
+    "pass": false
+   }
+  },
+  "diagnosis": "performance",
+  "follow_up": {
+   "check": "review existing channels",
+   "hypotheses": [
+    "gain",
+    "load",
+    "clipping",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 6
+  },
+  "issues": [],
+  "ms": 1117.7430410025408,
+  "next": "Review the two recorded channels for clipping and gain error before probing again."
+ },
+ "20e50ac4821816c8": {
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "diagnosis": "healthy",
+  "follow_up": null,
+  "issues": [],
+  "ms": 0.4320419975556433,
+  "next": "All supplied replay checks passed. Physical validation pending."
+ },
+ "2109a926aa970dfe": {
+  "checks": {
+   "db": {
+    "excess": 2.557262119497837,
+    "index": 0,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0.2649261830358379,
+    "index": 0,
+    "pass": false
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0.21035721355449077,
+    "index": 59,
+    "pass": false
+   }
+  },
+  "diagnosis": "performance",
+  "follow_up": {
+   "check": "review existing channels",
+   "hypotheses": [
+    "gain",
+    "load",
+    "clipping",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 6
+  },
+  "issues": [],
+  "ms": 598.4614159970079,
+  "next": "Review the two recorded channels for clipping and gain error before probing again."
+ },
+ "24570a72fafb7666": {
+  "checks": {
+   "db": {
+    "excess": 18.87158670899126,
+    "index": 6,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 45.785872609826654,
+    "index": 1,
+    "pass": false
+   },
+   "step": {
+    "excess": 0.7377468730833,
+    "index": 51,
+    "pass": false
+   }
+  },
+  "diagnosis": "capacitance",
+  "follow_up": {
+   "check": "read part code",
+   "hypotheses": [
+    "value",
+    "load",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [],
+  "ms": 18.67466699331999,
+  "next": "Check the marking on C1 first. Confirm off-board before replacement."
+ },
+ "2a1faf4d4a612cca": {
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "diagnosis": "healthy",
+  "follow_up": null,
+  "issues": [],
+  "ms": 7.7695840009255335,
+  "next": "All supplied replay checks passed. Physical validation pending."
+ },
+ "2ca399bc5472382b": {
+  "checks": {
+   "db": {
+    "excess": 2.4479197575109195,
+    "index": 0,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0.2645808064264048,
+    "index": 0,
+    "pass": false
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0.20902182262497382,
+    "index": 59,
+    "pass": false
+   }
+  },
+  "diagnosis": "performance",
+  "follow_up": {
+   "check": "review existing channels",
+   "hypotheses": [
+    "gain",
+    "load",
+    "clipping",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 6
+  },
+  "issues": [],
+  "ms": 12.482082995120436,
+  "next": "Review the two recorded channels for clipping and gain error before probing again."
+ },
+ "2ccdc940a5f94bca": {
+  "checks": {},
+  "diagnosis": "short",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "bridge",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "short",
+    "V1"
+   ]
+  ],
+  "ms": 22.350875005940907,
+  "next": "Keep power disconnected. Inspect V1 and repeat structural checks."
+ },
+ "2d5490df594c83ef": {
+  "checks": {},
+  "diagnosis": "contact",
+  "follow_up": {
+   "check": "review independent contact evidence",
+   "hypotheses": [
+    "contact",
+    "normal",
+    "empty"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "contact",
+    "B1"
+   ]
+  ],
+  "ms": 0.33433298813179135,
+  "next": "Keep power disconnected. Inspect B1 and repeat structural checks."
+ },
+ "2d61b4df46e96c24": {
+  "checks": {
+   "db": {
+    "excess": 2.1909657670111278,
+    "index": 0,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0.2907526869538949,
+    "index": 0,
+    "pass": false
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0.22805429476929695,
+    "index": 59,
+    "pass": false
+   }
+  },
+  "diagnosis": "performance",
+  "follow_up": {
+   "check": "review existing channels",
+   "hypotheses": [
+    "gain",
+    "load",
+    "clipping",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 6
+  },
+  "issues": [],
+  "ms": 0.2945000014733523,
+  "next": "Review the two recorded channels for clipping and gain error before probing again."
+ },
+ "394ad6a91447ee32": {
+  "checks": {
+   "db": {
+    "excess": 19.02214946266399,
+    "index": 5,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 45.701941926613856,
+    "index": 1,
+    "pass": false
+   },
+   "step": {
+    "excess": 0.6187234447393055,
+    "index": 53,
+    "pass": false
+   }
+  },
+  "diagnosis": "capacitance",
+  "follow_up": {
+   "check": "read part code",
+   "hypotheses": [
+    "value",
+    "load",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [],
+  "ms": 110.22645799675956,
+  "next": "Check the marking on C1 first. Confirm off-board before replacement."
+ },
+ "3d94f7db105e8436": {
+  "checks": {
+   "db": {
+    "excess": 18.416601847442948,
+    "index": 6,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 41.27231956905203,
+    "index": 1,
+    "pass": false
+   },
+   "step": {
+    "excess": 0.5202230561764889,
+    "index": 58,
+    "pass": false
+   }
+  },
+  "diagnosis": "capacitance",
+  "follow_up": {
+   "check": "read part code",
+   "hypotheses": [
+    "value",
+    "load",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [],
+  "ms": 27.908375006518327,
+  "next": "Check the marking on C1 first. Confirm off-board before replacement."
+ },
+ "3e6052fe30a27759": {
+  "checks": {},
+  "diagnosis": "occupancy",
+  "follow_up": {
+   "check": "inspect seating",
+   "hypotheses": [
+    "empty",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 1
+  },
+  "issues": [
+   [
+    "occupancy",
+    "B1"
+   ]
+  ],
+  "ms": 3.5094589984510094,
+  "next": "Keep power disconnected. Inspect B1 and repeat structural checks."
+ },
+ "3f9c92d8a62e0de5": {
+  "checks": {
+   "db": {
+    "excess": 2.1553813515034967,
+    "index": 0,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0.2900725109964998,
+    "index": 0,
+    "pass": false
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0.22804806059151173,
+    "index": 58,
+    "pass": false
+   }
+  },
+  "diagnosis": "performance",
+  "follow_up": {
+   "check": "review existing channels",
+   "hypotheses": [
+    "gain",
+    "load",
+    "clipping",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 6
+  },
+  "issues": [],
+  "ms": 4.914040997391567,
+  "next": "Review the two recorded channels for clipping and gain error before probing again."
+ },
+ "3fdc8038223d2687": {
+  "checks": {},
+  "diagnosis": "wiring",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "miswire",
+    "normal",
+    "contact"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "wiring",
+    "pin partition"
+   ]
+  ],
+  "ms": 0.3122080088360235,
+  "next": "Keep power disconnected. Inspect pin partition and repeat structural checks."
+ },
+ "41c332111b6ce6b0": {
+  "checks": {},
+  "diagnosis": "polarity",
+  "follow_up": {
+   "check": "inspect terminal markings",
+   "hypotheses": [
+    "reversed",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "polarity",
+    "C1"
+   ]
+  ],
+  "ms": 0.22849999368190765,
+  "next": "Keep power disconnected. Inspect C1 and repeat structural checks."
+ },
+ "424014fc81bf69f0": {
+  "checks": {},
+  "diagnosis": "occupancy",
+  "follow_up": {
+   "check": "inspect seating",
+   "hypotheses": [
+    "empty",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 1
+  },
+  "issues": [
+   [
+    "occupancy",
+    "B1"
+   ]
+  ],
+  "ms": 5.827375003718771,
+  "next": "Keep power disconnected. Inspect B1 and repeat structural checks."
+ },
+ "44f05ac7e0c825d9": {
+  "checks": {},
+  "diagnosis": "wiring",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "miswire",
+    "normal",
+    "contact"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "wiring",
+    "pin partition"
+   ]
+  ],
+  "ms": 10.673416996723972,
+  "next": "Keep power disconnected. Inspect pin partition and repeat structural checks."
+ },
+ "46b1fb1069df6c15": {
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "diagnosis": "healthy",
+  "follow_up": null,
+  "issues": [],
+  "ms": 0.3195000026607886,
+  "next": "All supplied replay checks passed. Physical validation pending."
+ },
+ "479210abfe21aaad": {
+  "checks": {},
+  "diagnosis": "polarity",
+  "follow_up": {
+   "check": "inspect terminal markings",
+   "hypotheses": [
+    "reversed",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "polarity",
+    "C1"
+   ]
+  ],
+  "ms": 0.15954200353007764,
+  "next": "Keep power disconnected. Inspect C1 and repeat structural checks."
+ },
+ "4a4e48bb619707c7": {
+  "checks": {
+   "db": {
+    "excess": 18.4705486782085,
+    "index": 6,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 41.68221488502141,
+    "index": 1,
+    "pass": false
+   },
+   "step": {
+    "excess": 0.5237304089903181,
+    "index": 59,
+    "pass": false
+   }
+  },
+  "diagnosis": "capacitance",
+  "follow_up": {
+   "check": "read part code",
+   "hypotheses": [
+    "value",
+    "load",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [],
+  "ms": 0.22924999939277768,
+  "next": "Check the marking on C1 first. Confirm off-board before replacement."
+ },
+ "4f223107b27b3ffb": {
+  "checks": {},
+  "diagnosis": "wiring",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "miswire",
+    "normal",
+    "contact"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "wiring",
+    "pin partition"
+   ]
+  ],
+  "ms": 0.16079199849627912,
+  "next": "Keep power disconnected. Inspect pin partition and repeat structural checks."
+ },
+ "4f2503322662e59c": {
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "diagnosis": "healthy",
+  "follow_up": null,
+  "issues": [],
+  "ms": 11.55895899864845,
+  "next": "All supplied replay checks passed. Physical validation pending."
+ },
+ "5520c91b0299e5c6": {
+  "checks": {},
+  "diagnosis": "contact",
+  "follow_up": {
+   "check": "review independent contact evidence",
+   "hypotheses": [
+    "contact",
+    "normal",
+    "empty"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "contact",
+    "B11"
+   ]
+  ],
+  "ms": 0.2686670050024986,
+  "next": "Keep power disconnected. Inspect B11 and repeat structural checks."
+ },
+ "5ab3772acb34eab3": {
+  "checks": {},
+  "diagnosis": "occupancy",
+  "follow_up": {
+   "check": "inspect seating",
+   "hypotheses": [
+    "empty",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 1
+  },
+  "issues": [
+   [
+    "occupancy",
+    "B1"
+   ]
+  ],
+  "ms": 0.15762500697746873,
+  "next": "Keep power disconnected. Inspect B1 and repeat structural checks."
+ },
+ "5b66240c09245da7": {
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "diagnosis": "healthy",
+  "follow_up": null,
+  "issues": [],
+  "ms": 0.1813749986467883,
+  "next": "All supplied replay checks passed. Physical validation pending."
+ },
+ "5cbea4f0a4763b23": {
+  "checks": {},
+  "diagnosis": "wiring",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "miswire",
+    "normal",
+    "contact"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "wiring",
+    "pin partition"
+   ]
+  ],
+  "ms": 30.299999998533167,
+  "next": "Keep power disconnected. Inspect pin partition and repeat structural checks."
+ },
+ "642074c2b126332f": {
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "diagnosis": "healthy",
+  "follow_up": null,
+  "issues": [],
+  "ms": 17.979750002268702,
+  "next": "All supplied replay checks passed. Physical validation pending."
+ },
+ "6471dcf12d0ab5a5": {
+  "checks": {},
+  "diagnosis": "occupancy",
+  "follow_up": {
+   "check": "inspect seating",
+   "hypotheses": [
+    "empty",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 1
+  },
+  "issues": [
+   [
+    "occupancy",
+    "B10"
+   ]
+  ],
+  "ms": 32.61549999297131,
+  "next": "Keep power disconnected. Inspect B10 and repeat structural checks."
+ },
+ "656bf1ee95418101": {
+  "checks": {},
+  "diagnosis": "polarity",
+  "follow_up": {
+   "check": "inspect terminal markings",
+   "hypotheses": [
+    "reversed",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "polarity",
+    "C1"
+   ]
+  ],
+  "ms": 56.34183299844153,
+  "next": "Keep power disconnected. Inspect C1 and repeat structural checks."
+ },
+ "669ebecba6c53452": {
+  "checks": {},
+  "diagnosis": "occupancy",
+  "follow_up": {
+   "check": "inspect seating",
+   "hypotheses": [
+    "empty",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 1
+  },
+  "issues": [
+   [
+    "occupancy",
+    "B1"
+   ]
+  ],
+  "ms": 14.378332998603582,
+  "next": "Keep power disconnected. Inspect B1 and repeat structural checks."
+ },
+ "6b08994a39e3cc98": {
+  "checks": {},
+  "diagnosis": "wiring",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "miswire",
+    "normal",
+    "contact"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "wiring",
+    "pin partition"
+   ]
+  ],
+  "ms": 92.06983300100546,
+  "next": "Keep power disconnected. Inspect pin partition and repeat structural checks."
+ },
+ "6bf379e8cc0441df": {
+  "checks": {},
+  "diagnosis": "contact",
+  "follow_up": {
+   "check": "review independent contact evidence",
+   "hypotheses": [
+    "contact",
+    "normal",
+    "empty"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "contact",
+    "B5"
+   ]
+  ],
+  "ms": 7.166166993556544,
+  "next": "Keep power disconnected. Inspect B5 and repeat structural checks."
+ },
+ "6ec7b2412f6f9339": {
+  "checks": {},
+  "diagnosis": "polarity",
+  "follow_up": {
+   "check": "inspect terminal markings",
+   "hypotheses": [
+    "reversed",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "polarity",
+    "C1"
+   ]
+  ],
+  "ms": 4.87395899835974,
+  "next": "Keep power disconnected. Inspect C1 and repeat structural checks."
+ },
+ "6f6e50e34e08f965": {
+  "checks": {},
+  "diagnosis": "occupancy",
+  "follow_up": {
+   "check": "inspect seating",
+   "hypotheses": [
+    "empty",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 1
+  },
+  "issues": [
+   [
+    "occupancy",
+    "B10"
+   ]
+  ],
+  "ms": 12.488583000958897,
+  "next": "Keep power disconnected. Inspect B10 and repeat structural checks."
+ },
+ "71034b0677728283": {
+  "checks": {
+   "db": {
+    "excess": 18.364956484152472,
+    "index": 6,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 41.63115656060177,
+    "index": 1,
+    "pass": false
+   },
+   "step": {
+    "excess": 0.5226891026733703,
+    "index": 59,
+    "pass": false
+   }
+  },
+  "diagnosis": "capacitance",
+  "follow_up": {
+   "check": "read part code",
+   "hypotheses": [
+    "value",
+    "load",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [],
+  "ms": 0.4059170023538172,
+  "next": "Check the marking on C1 first. Confirm off-board before replacement."
+ },
+ "718d1f209bada024": {
+  "checks": {},
+  "diagnosis": "wiring",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "miswire",
+    "normal",
+    "contact"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "wiring",
+    "pin partition"
+   ]
+  ],
+  "ms": 0.3002920129802078,
+  "next": "Keep power disconnected. Inspect pin partition and repeat structural checks."
+ },
+ "74408c415961143a": {
+  "checks": {},
+  "diagnosis": "occupancy",
+  "follow_up": {
+   "check": "inspect seating",
+   "hypotheses": [
+    "empty",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 1
+  },
+  "issues": [
+   [
+    "occupancy",
+    "B1"
+   ]
+  ],
+  "ms": 0.22537499899044633,
+  "next": "Keep power disconnected. Inspect B1 and repeat structural checks."
+ },
+ "75912ae96658fe78": {
+  "checks": {},
+  "diagnosis": "polarity",
+  "follow_up": {
+   "check": "inspect terminal markings",
+   "hypotheses": [
+    "reversed",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "polarity",
+    "C1"
+   ]
+  ],
+  "ms": 0.16849998792167753,
+  "next": "Keep power disconnected. Inspect C1 and repeat structural checks."
+ },
+ "75a1cec065d93b09": {
+  "checks": {},
+  "diagnosis": "contact",
+  "follow_up": {
+   "check": "review independent contact evidence",
+   "hypotheses": [
+    "contact",
+    "normal",
+    "empty"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "contact",
+    "B1"
+   ]
+  ],
+  "ms": 0.22320800053421408,
+  "next": "Keep power disconnected. Inspect B1 and repeat structural checks."
+ },
+ "792beb6933ea9142": {
+  "checks": {
+   "db": {
+    "excess": 18.794888051215757,
+    "index": 5,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 45.717337346233435,
+    "index": 1,
+    "pass": false
+   },
+   "step": {
+    "excess": 0.736343030275348,
+    "index": 54,
+    "pass": false
+   }
+  },
+  "diagnosis": "capacitance",
+  "follow_up": {
+   "check": "read part code",
+   "hypotheses": [
+    "value",
+    "load",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [],
+  "ms": 0.37266699655447155,
+  "next": "Check the marking on C1 first. Confirm off-board before replacement."
+ },
+ "7a411a28b6ffde21": {
+  "checks": {},
+  "diagnosis": "short",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "bridge",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "short",
+    "V1"
+   ]
+  ],
+  "ms": 0.2030829928116873,
+  "next": "Keep power disconnected. Inspect V1 and repeat structural checks."
+ },
+ "7bcc69095f1c1cd0": {
+  "checks": {},
+  "diagnosis": "occupancy",
+  "follow_up": {
+   "check": "inspect seating",
+   "hypotheses": [
+    "empty",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 1
+  },
+  "issues": [
+   [
+    "occupancy",
+    "B9"
+   ]
+  ],
+  "ms": 0.2057919919025153,
+  "next": "Keep power disconnected. Inspect B9 and repeat structural checks."
+ },
+ "821aa8a973c4ba1d": {
+  "checks": {},
+  "diagnosis": "wiring",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "miswire",
+    "normal",
+    "contact"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "wiring",
+    "pin partition"
+   ]
+  ],
+  "ms": 0.1847079984145239,
+  "next": "Keep power disconnected. Inspect pin partition and repeat structural checks."
+ },
+ "82dae5a44255385f": {
+  "checks": {},
+  "diagnosis": "wiring",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "miswire",
+    "normal",
+    "contact"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "wiring",
+    "pin partition"
+   ]
+  ],
+  "ms": 0.19999999494757503,
+  "next": "Keep power disconnected. Inspect pin partition and repeat structural checks."
+ },
+ "85b82ba72b634549": {
+  "checks": {},
+  "diagnosis": "wiring",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "miswire",
+    "normal",
+    "contact"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "wiring",
+    "pin partition"
+   ]
+  ],
+  "ms": 0.1531669986434281,
+  "next": "Keep power disconnected. Inspect pin partition and repeat structural checks."
+ },
+ "888f0387c5674a05": {
+  "checks": {},
+  "diagnosis": "short",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "bridge",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "short",
+    "V1"
+   ]
+  ],
+  "ms": 0.13791599485557526,
+  "next": "Keep power disconnected. Inspect V1 and repeat structural checks."
+ },
+ "89a1123fdb5bfeb0": {
+  "checks": {},
+  "diagnosis": "contact",
+  "follow_up": {
+   "check": "review independent contact evidence",
+   "hypotheses": [
+    "contact",
+    "normal",
+    "empty"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "contact",
+    "B1"
+   ]
+  ],
+  "ms": 0.24162500631064177,
+  "next": "Keep power disconnected. Inspect B1 and repeat structural checks."
+ },
+ "8a0f89e05a3dcbce": {
+  "checks": {
+   "db": {
+    "excess": 2.209690060574725,
+    "index": 1,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0.28942291712585955,
+    "index": 0,
+    "pass": false
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0.2291352978596296,
+    "index": 59,
+    "pass": false
+   }
+  },
+  "diagnosis": "performance",
+  "follow_up": {
+   "check": "review existing channels",
+   "hypotheses": [
+    "gain",
+    "load",
+    "clipping",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 6
+  },
+  "issues": [],
+  "ms": 0.3991249977843836,
+  "next": "Review the two recorded channels for clipping and gain error before probing again."
+ },
+ "8b3246d433e142c2": {
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "diagnosis": "healthy",
+  "follow_up": null,
+  "issues": [],
+  "ms": 0.29241600714158267,
+  "next": "All supplied replay checks passed. Physical validation pending."
+ },
+ "8df00446ed207d67": {
+  "checks": {},
+  "diagnosis": "short",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "bridge",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "short",
+    "V1"
+   ]
+  ],
+  "ms": 0.21574999846052378,
+  "next": "Keep power disconnected. Inspect V1 and repeat structural checks."
+ },
+ "8f9eab1d22758af3": {
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "diagnosis": "healthy",
+  "follow_up": null,
+  "issues": [],
+  "ms": 0.44275000982452184,
+  "next": "All supplied replay checks passed. Physical validation pending."
+ },
+ "913196888a0c8b64": {
+  "checks": {},
+  "diagnosis": "occupancy",
+  "follow_up": {
+   "check": "inspect seating",
+   "hypotheses": [
+    "empty",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 1
+  },
+  "issues": [
+   [
+    "occupancy",
+    "B1"
+   ]
+  ],
+  "ms": 0.29562501003965735,
+  "next": "Keep power disconnected. Inspect B1 and repeat structural checks."
+ },
+ "9182b95497cd4268": {
+  "checks": {},
+  "diagnosis": "short",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "bridge",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "short",
+    "V1"
+   ]
+  ],
+  "ms": 0.46874998952262104,
+  "next": "Keep power disconnected. Inspect V1 and repeat structural checks."
+ },
+ "9689513277809926": {
+  "checks": {},
+  "diagnosis": "short",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "bridge",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "short",
+    "V1"
+   ]
+  ],
+  "ms": 0.21433400979731232,
+  "next": "Keep power disconnected. Inspect V1 and repeat structural checks."
+ },
+ "96f273fbd27f8f21": {
+  "checks": {},
+  "diagnosis": "short",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "bridge",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "short",
+    "V1"
+   ]
+  ],
+  "ms": 0.1690420031081885,
+  "next": "Keep power disconnected. Inspect V1 and repeat structural checks."
+ },
+ "9d9acf2b6907dbaa": {
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "diagnosis": "healthy",
+  "follow_up": null,
+  "issues": [],
+  "ms": 0.23137500102166086,
+  "next": "All supplied replay checks passed. Physical validation pending."
+ },
+ "a06a91dfe298d026": {
+  "checks": {},
+  "diagnosis": "contact",
+  "follow_up": {
+   "check": "review independent contact evidence",
+   "hypotheses": [
+    "contact",
+    "normal",
+    "empty"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "contact",
+    "B1"
+   ]
+  ],
+  "ms": 0.2094999945256859,
+  "next": "Keep power disconnected. Inspect B1 and repeat structural checks."
+ },
+ "a926277bcaedad77": {
+  "checks": {},
+  "diagnosis": "contact",
+  "follow_up": {
+   "check": "review independent contact evidence",
+   "hypotheses": [
+    "contact",
+    "normal",
+    "empty"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "contact",
+    "B1"
+   ]
+  ],
+  "ms": 0.17883299733512104,
+  "next": "Keep power disconnected. Inspect B1 and repeat structural checks."
+ },
+ "a9c060707b4a66b9": {
+  "checks": {},
+  "diagnosis": "short",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "bridge",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "short",
+    "V1"
+   ]
+  ],
+  "ms": 0.15754200285300612,
+  "next": "Keep power disconnected. Inspect V1 and repeat structural checks."
+ },
+ "acd69d960a3d6629": {
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "diagnosis": "healthy",
+  "follow_up": null,
+  "issues": [],
+  "ms": 0.22600000374950469,
+  "next": "All supplied replay checks passed. Physical validation pending."
+ },
+ "aead2a1c240620f5": {
+  "checks": {
+   "db": {
+    "excess": 18.883424530295237,
+    "index": 6,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 45.828931519814844,
+    "index": 1,
+    "pass": false
+   },
+   "step": {
+    "excess": 0.7389208308905848,
+    "index": 50,
+    "pass": false
+   }
+  },
+  "diagnosis": "capacitance",
+  "follow_up": {
+   "check": "read part code",
+   "hypotheses": [
+    "value",
+    "load",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [],
+  "ms": 0.21337499492801726,
+  "next": "Check the marking on C1 first. Confirm off-board before replacement."
+ },
+ "b63ff1edcc74114b": {
+  "checks": {},
+  "diagnosis": "polarity",
+  "follow_up": {
+   "check": "inspect terminal markings",
+   "hypotheses": [
+    "reversed",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "polarity",
+    "C1"
+   ]
+  ],
+  "ms": 0.18016599642578512,
+  "next": "Keep power disconnected. Inspect C1 and repeat structural checks."
+ },
+ "b7a4ae5dc9a89bab": {
+  "checks": {
+   "db": {
+    "excess": 2.4744648117539048,
+    "index": 0,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0.26495538254191175,
+    "index": 0,
+    "pass": false
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0.2069959699156435,
+    "index": 58,
+    "pass": false
+   }
+  },
+  "diagnosis": "performance",
+  "follow_up": {
+   "check": "review existing channels",
+   "hypotheses": [
+    "gain",
+    "load",
+    "clipping",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 6
+  },
+  "issues": [],
+  "ms": 0.2367919951211661,
+  "next": "Review the two recorded channels for clipping and gain error before probing again."
+ },
+ "b8ad86ac8edcc143": {
+  "checks": {},
+  "diagnosis": "contact",
+  "follow_up": {
+   "check": "review independent contact evidence",
+   "hypotheses": [
+    "contact",
+    "normal",
+    "empty"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "contact",
+    "B1"
+   ]
+  ],
+  "ms": 0.14770800771657377,
+  "next": "Keep power disconnected. Inspect B1 and repeat structural checks."
+ },
+ "c39de3feb1d1ab6d": {
+  "checks": {
+   "db": {
+    "excess": 18.966825734004395,
+    "index": 6,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 45.4401015162223,
+    "index": 1,
+    "pass": false
+   },
+   "step": {
+    "excess": 0.6177781030743652,
+    "index": 50,
+    "pass": false
+   }
+  },
+  "diagnosis": "capacitance",
+  "follow_up": {
+   "check": "read part code",
+   "hypotheses": [
+    "value",
+    "load",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [],
+  "ms": 0.267458992311731,
+  "next": "Check the marking on C1 first. Confirm off-board before replacement."
+ },
+ "c8a65606b58fed1b": {
+  "checks": {
+   "db": {
+    "excess": 2.4854629238016654,
+    "index": 0,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0.2625333316284938,
+    "index": 0,
+    "pass": false
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0.166679531111125,
+    "index": 58,
+    "pass": false
+   }
+  },
+  "diagnosis": "performance",
+  "follow_up": {
+   "check": "review existing channels",
+   "hypotheses": [
+    "gain",
+    "load",
+    "clipping",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 6
+  },
+  "issues": [],
+  "ms": 0.2321250067325309,
+  "next": "Review the two recorded channels for clipping and gain error before probing again."
+ },
+ "ca52dff0bf887a86": {
+  "checks": {},
+  "diagnosis": "polarity",
+  "follow_up": {
+   "check": "inspect terminal markings",
+   "hypotheses": [
+    "reversed",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "polarity",
+    "C1"
+   ]
+  ],
+  "ms": 0.1615410001249984,
+  "next": "Keep power disconnected. Inspect C1 and repeat structural checks."
+ },
+ "cea9d4dea8760279": {
+  "checks": {},
+  "diagnosis": "polarity",
+  "follow_up": {
+   "check": "inspect terminal markings",
+   "hypotheses": [
+    "reversed",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "polarity",
+    "C1"
+   ]
+  ],
+  "ms": 0.1551669993204996,
+  "next": "Keep power disconnected. Inspect C1 and repeat structural checks."
+ },
+ "d4d607f078ff74b2": {
+  "checks": {},
+  "diagnosis": "polarity",
+  "follow_up": {
+   "check": "inspect terminal markings",
+   "hypotheses": [
+    "reversed",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "polarity",
+    "C1"
+   ]
+  ],
+  "ms": 0.17595800454728305,
+  "next": "Keep power disconnected. Inspect C1 and repeat structural checks."
+ },
+ "d7a2ada89834f69c": {
+  "checks": {
+   "db": {
+    "excess": 19.001726179984132,
+    "index": 5,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 45.65949603886661,
+    "index": 1,
+    "pass": false
+   },
+   "step": {
+    "excess": 0.6181210353199221,
+    "index": 52,
+    "pass": false
+   }
+  },
+  "diagnosis": "capacitance",
+  "follow_up": {
+   "check": "read part code",
+   "hypotheses": [
+    "value",
+    "load",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [],
+  "ms": 0.21570900571532547,
+  "next": "Check the marking on C1 first. Confirm off-board before replacement."
+ },
+ "d944dc5260f0a9d7": {
+  "checks": {},
+  "diagnosis": "occupancy",
+  "follow_up": {
+   "check": "inspect seating",
+   "hypotheses": [
+    "empty",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 1
+  },
+  "issues": [
+   [
+    "occupancy",
+    "B4"
+   ]
+  ],
+  "ms": 0.13845899957232177,
+  "next": "Keep power disconnected. Inspect B4 and repeat structural checks."
+ },
+ "d94cd8e383799d36": {
+  "checks": {
+   "db": {
+    "excess": 19.035640923163193,
+    "index": 6,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 45.544938789667796,
+    "index": 1,
+    "pass": false
+   },
+   "step": {
+    "excess": 0.6186519000763706,
+    "index": 53,
+    "pass": false
+   }
+  },
+  "diagnosis": "capacitance",
+  "follow_up": {
+   "check": "read part code",
+   "hypotheses": [
+    "value",
+    "load",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [],
+  "ms": 0.24850000045262277,
+  "next": "Check the marking on C1 first. Confirm off-board before replacement."
+ },
+ "d95f2015ea64da38": {
+  "checks": {
+   "db": {
+    "excess": 2.5423175856217552,
+    "index": 1,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0.26322458255221726,
+    "index": 0,
+    "pass": false
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0.2078961190208668,
+    "index": 59,
+    "pass": false
+   }
+  },
+  "diagnosis": "performance",
+  "follow_up": {
+   "check": "review existing channels",
+   "hypotheses": [
+    "gain",
+    "load",
+    "clipping",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 6
+  },
+  "issues": [],
+  "ms": 0.22524999803863466,
+  "next": "Review the two recorded channels for clipping and gain error before probing again."
+ },
+ "db31cf9dc7197c63": {
+  "checks": {
+   "db": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   }
+  },
+  "diagnosis": "healthy",
+  "follow_up": null,
+  "issues": [],
+  "ms": 0.203417002921924,
+  "next": "All supplied replay checks passed. Physical validation pending."
+ },
+ "dbc669b9867ef892": {
+  "checks": {},
+  "diagnosis": "short",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "bridge",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "short",
+    "V1"
+   ]
+  ],
+  "ms": 0.16991600568871945,
+  "next": "Keep power disconnected. Inspect V1 and repeat structural checks."
+ },
+ "dd891ed9e5827a8c": {
+  "checks": {},
+  "diagnosis": "contact",
+  "follow_up": {
+   "check": "review independent contact evidence",
+   "hypotheses": [
+    "contact",
+    "normal",
+    "empty"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "contact",
+    "B9"
+   ]
+  ],
+  "ms": 0.1345830096397549,
+  "next": "Keep power disconnected. Inspect B9 and repeat structural checks."
+ },
+ "de25191a05d78d14": {
+  "checks": {
+   "db": {
+    "excess": 2.5305153773484728,
+    "index": 0,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0.26316208465336133,
+    "index": 0,
+    "pass": false
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0.16704936576127105,
+    "index": 59,
+    "pass": false
+   }
+  },
+  "diagnosis": "performance",
+  "follow_up": {
+   "check": "review existing channels",
+   "hypotheses": [
+    "gain",
+    "load",
+    "clipping",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 6
+  },
+  "issues": [],
+  "ms": 0.1995839993469417,
+  "next": "Review the two recorded channels for clipping and gain error before probing again."
+ },
+ "dedfb5d7a33dda67": {
+  "checks": {
+   "db": {
+    "excess": 2.5161426985472053,
+    "index": 0,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0.2640635496562733,
+    "index": 0,
+    "pass": false
+   },
+   "phase": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "step": {
+    "excess": 0.16534128892511313,
+    "index": 58,
+    "pass": false
+   }
+  },
+  "diagnosis": "performance",
+  "follow_up": {
+   "check": "review existing channels",
+   "hypotheses": [
+    "gain",
+    "load",
+    "clipping",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 6
+  },
+  "issues": [],
+  "ms": 0.1896250032586977,
+  "next": "Review the two recorded channels for clipping and gain error before probing again."
+ },
+ "e34bdbeb3163d087": {
+  "checks": {},
+  "diagnosis": "short",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "bridge",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "short",
+    "V1"
+   ]
+  ],
+  "ms": 0.14091600314714015,
+  "next": "Keep power disconnected. Inspect V1 and repeat structural checks."
+ },
+ "e3e256bdbe3fc587": {
+  "checks": {
+   "db": {
+    "excess": 18.872551837333624,
+    "index": 5,
+    "pass": false
+   },
+   "dc": {
+    "excess": 0,
+    "index": 0,
+    "pass": true
+   },
+   "phase": {
+    "excess": 45.79971407454373,
+    "index": 1,
+    "pass": false
+   },
+   "step": {
+    "excess": 0.7398685515946968,
+    "index": 54,
+    "pass": false
+   }
+  },
+  "diagnosis": "capacitance",
+  "follow_up": {
+   "check": "read part code",
+   "hypotheses": [
+    "value",
+    "load",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [],
+  "ms": 0.18812499183695763,
+  "next": "Check the marking on C1 first. Confirm off-board before replacement."
+ },
+ "e5cbe921ef93b233": {
+  "checks": {},
+  "diagnosis": "wiring",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "miswire",
+    "normal",
+    "contact"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "wiring",
+    "pin partition"
+   ]
+  ],
+  "ms": 0.16487498942296952,
+  "next": "Keep power disconnected. Inspect pin partition and repeat structural checks."
+ },
+ "e6b969a4f361fec7": {
+  "checks": {},
+  "diagnosis": "short",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "bridge",
+    "miswire",
+    "normal"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "short",
+    "V1"
+   ]
+  ],
+  "ms": 0.1303329918300733,
+  "next": "Keep power disconnected. Inspect V1 and repeat structural checks."
+ },
+ "f77d941a75a1e6e1": {
+  "checks": {},
+  "diagnosis": "wiring",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "miswire",
+    "normal",
+    "contact"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "wiring",
+    "pin partition"
+   ]
+  ],
+  "ms": 0.1367499935440719,
+  "next": "Keep power disconnected. Inspect pin partition and repeat structural checks."
+ },
+ "f8d0449be59dbdcb": {
+  "checks": {},
+  "diagnosis": "contact",
+  "follow_up": {
+   "check": "review independent contact evidence",
+   "hypotheses": [
+    "contact",
+    "normal",
+    "empty"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 3
+  },
+  "issues": [
+   [
+    "contact",
+    "B1"
+   ]
+  ],
+  "ms": 0.12791699555236846,
+  "next": "Keep power disconnected. Inspect B1 and repeat structural checks."
+ },
+ "faa7c0f31f6ab944": {
+  "checks": {},
+  "diagnosis": "wiring",
+  "follow_up": {
+   "check": "trace endpoints visually",
+   "hypotheses": [
+    "miswire",
+    "normal",
+    "contact"
+   ],
+   "requires_stimulus": false,
+   "separated_pairs": 2
+  },
+  "issues": [
+   [
+    "wiring",
+    "pin partition"
+   ]
+  ],
+  "ms": 0.14999999257270247,
+  "next": "Keep power disconnected. Inspect pin partition and repeat structural checks."
+ }
+}

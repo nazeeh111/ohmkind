@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:; base-uri 'none'; form-action 'none'">
+<title>BenchGuide · Circuit studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172f36;background:#f3f5f4;font:16px/1.45 'Helvetica Neue',Helvetica,Arial,sans-serif}
+html{overflow-y:scroll}#app{position:relative;max-width:1640px;margin:0 auto}
+#image>svg{display:block;max-width:100%;height:auto;user-select:none}
+button,.field,#viewfinder{position:absolute;display:block;padding:0;margin:0;border:0;background:transparent;outline:none;color:inherit;font:inherit}
+button{cursor:pointer;touch-action:manipulation;transition:box-shadow .14s,background .14s}
+button:hover{box-shadow:inset 0 0 0 1px #04645940;background:#08736910}
+button:active{background:#08736923}
+button[data-key=orbit]{cursor:grab;touch-action:none}
+button[data-key=orbit]:active{cursor:grabbing}
+button[data-key=orbit]:hover{box-shadow:none;background:transparent}
+button[data-key=values]{cursor:ew-resize;touch-action:pan-y}
+button[data-key=cursor]{cursor:crosshair;touch-action:pan-y}
+button:focus-visible,.field:focus-visible{outline:3px solid #2864ba;outline-offset:2px;box-shadow:0 0 0 2px white}
+.field{line-height:1.5;padding:7px 11px;border-radius:7px;resize:none;font:15px 'Helvetica Neue',Helvetica,Arial,sans-serif}
+textarea.field{font:14px/1.5 Menlo,Consolas,monospace}
+.sr{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}
+#viewfinder{border-radius:8px;object-fit:contain}
+#overlay{position:absolute;pointer-events:none}
+#overlay svg{display:block;width:100%;height:100%}
+.jump{position:absolute;left:-5000px;top:8px;z-index:4;background:white;padding:.7em}
+.jump:focus{left:8px}
+#app.reader{padding:1.2rem;max-width:57rem;line-height:1.6;color:#122730;background:white}
+#app.reader #image{display:none}
+#app.reader #controls{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+#app.reader button,#app.reader .field{position:static!important;width:auto!important;height:auto!important;border:1px solid #5b7875;background:#eff5f4;color:#0c4542;font-size:1.05rem;padding:.6rem .9rem;border-radius:.5rem}
+#app.reader textarea.field{min-height:12rem;width:100%!important}
+#app.reader input.field{width:100%!important}
+#app.reader label{width:100%}
+#app.reader button[aria-pressed="true"],#app.reader button[aria-current="page"]{background:#006b62;color:white;border-color:#006b62}
+#app.reader button:focus-visible,#app.reader .field:focus-visible{outline:3px solid #2864ba;outline-offset:3px}
+.field::placeholder{color:#53676b;opacity:1}
+@media(max-width:700px){.field,textarea.field{font-size:16px}}
+#readerInfo{overflow-wrap:anywhere}
+#readerInfo table{border-collapse:collapse;width:100%;font-size:clamp(.82rem,1.9vw,1rem)}
+#readerInfo td,#readerInfo th{border:1px solid #a3b9b7;padding:.3em;text-align:left}
+#readerInfo details{margin:.75rem 0;overflow:auto}
+#readerInfo summary{cursor:pointer;color:#085950;font-weight:600}
+#readerInfo h1{line-height:1.2}
+#readerInfo h3{margin:.8rem 0 .2rem}
+@media(forced-colors:active){button:focus-visible{outline:4px solid Highlight}}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{html{overflow:visible}button{display:none}}
+</style></head>
+<body><a class="jump" id="jump" href="#heading">Use text view</a><main id="app" aria-label="BenchGuide"><div id="readerInfo" class="sr"></div><div aria-hidden="true" id="image"></div><video id="viewfinder" playsinline muted hidden></video><div id="overlay" aria-hidden="true" hidden></div><div id="controls"></div></main>
+<div class="sr" id="announce" aria-live="polite"></div>
+<input id="picker" type="file" hidden accept=".asc,.cir,.sp,.spice,.net,.xml,.json,.txt,.kicad_sch,.vcd">
+<noscript>Enable JavaScript for the local circuit studio.</noscript>
+<script>/*BUNDLE*/</script></body></html>
