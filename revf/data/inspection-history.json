@@ -1,0 +1,235 @@
+{
+  "physical": false,
+  "files": [
+    "inspection-6.json",
+    "recheck-7.json",
+    "inspection-7.json",
+    "recheck-8.json",
+    "inspection-8.json"
+  ],
+  "states": [
+    {
+      "name": "Poor contact",
+      "revision": 6,
+      "finding": "contact",
+      "current": true,
+      "signal": false,
+      "accepted": false,
+      "revisions": [
+        6
+      ]
+    },
+    {
+      "name": "Board edit after 6",
+      "revision": 7,
+      "current": false,
+      "signal": false,
+      "accepted": false,
+      "revisions": []
+    },
+    {
+      "name": "Reopened pending 7",
+      "revision": 7,
+      "current": false,
+      "signal": false,
+      "accepted": false,
+      "revisions": []
+    },
+    {
+      "name": "Contact restored, slow response",
+      "revision": 7,
+      "finding": "performance",
+      "current": true,
+      "signal": true,
+      "accepted": false,
+      "revisions": [
+        6,
+        7
+      ]
+    },
+    {
+      "name": "Reopened inspection 7",
+      "revision": 7,
+      "finding": "performance",
+      "current": true,
+      "signal": true,
+      "accepted": false,
+      "revisions": [
+        6,
+        7
+      ]
+    },
+    {
+      "name": "Board edit after 7",
+      "revision": 8,
+      "current": false,
+      "signal": false,
+      "accepted": false,
+      "revisions": []
+    },
+    {
+      "name": "Reopened pending 8",
+      "revision": 8,
+      "current": false,
+      "signal": false,
+      "accepted": false,
+      "revisions": []
+    },
+    {
+      "name": "Separate three-record example",
+      "revision": 8,
+      "finding": "healthy",
+      "current": true,
+      "signal": true,
+      "accepted": true,
+      "revisions": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "name": "Returned to pending file",
+      "revision": 8,
+      "current": false,
+      "signal": false,
+      "accepted": false,
+      "revisions": []
+    },
+    {
+      "name": "Full functional check",
+      "revision": 8,
+      "finding": "healthy",
+      "current": true,
+      "signal": true,
+      "accepted": true,
+      "revisions": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "name": "Reopened accepted file",
+      "revision": 8,
+      "finding": "healthy",
+      "current": true,
+      "signal": true,
+      "accepted": true,
+      "revisions": [
+        6,
+        7,
+        8
+      ]
+    }
+  ],
+  "refused": [
+    {
+      "label": "View expired history 6",
+      "reason": "Use a current record with a previous inspection."
+    },
+    {
+      "label": "Use demo in place of file 6",
+      "reason": "A real bench needs a fresh independent file."
+    },
+    {
+      "label": "Export old report 6",
+      "reason": "The board changed. Save the pending recheck while waiting for new evidence."
+    },
+    {
+      "label": "Resubmit prior file 6",
+      "reason": "These readings predate your edit. Keep the circuit disconnected."
+    },
+    {
+      "label": "View expired history 7",
+      "reason": "Use a current record with a previous inspection."
+    },
+    {
+      "label": "Use demo in place of file 7",
+      "reason": "A real bench needs a fresh independent file."
+    },
+    {
+      "label": "Export old report 7",
+      "reason": "The board changed. Save the pending recheck while waiting for new evidence."
+    },
+    {
+      "label": "Resubmit prior file 7",
+      "reason": "These readings predate your edit. Keep the circuit disconnected."
+    },
+    {
+      "label": "Skip back two revisions",
+      "reason": "These readings predate your edit. Keep the circuit disconnected."
+    },
+    {
+      "label": "Jump to unknown revision",
+      "reason": "Choose a revision from this history."
+    }
+  ],
+  "noncomparable": [
+    "serial",
+    "pair",
+    "profile",
+    "timing",
+    "fixture",
+    "origin",
+    "series",
+    "rin",
+    "cin",
+    "stray"
+  ],
+  "inspections": [
+    {
+      "rev": 6,
+      "code": "contact",
+      "title": "Poor contact",
+      "results": [
+        "—",
+        "—",
+        "—",
+        "—"
+      ],
+      "point": "—",
+      "signal": false,
+      "contact": "R1.1 at E9 · poor · 18.5 Ω ± 250 mΩ",
+      "verdict": "No usable signal trace",
+      "current": false
+    },
+    {
+      "rev": 7,
+      "code": "performance",
+      "title": "Response outside range",
+      "results": [
+        "Pass",
+        "Fail",
+        "Fail",
+        "Fail"
+      ],
+      "point": "0.096 V",
+      "signal": true,
+      "contact": "6 of 6 good",
+      "verdict": "3 of 4 signal checks failed",
+      "current": false
+    },
+    {
+      "rev": 8,
+      "code": "healthy",
+      "title": "All checks pass",
+      "results": [
+        "Pass",
+        "Pass",
+        "Pass",
+        "Pass"
+      ],
+      "point": "0.637 V",
+      "signal": true,
+      "contact": "6 of 6 good",
+      "verdict": "All four signal checks pass",
+      "current": true
+    }
+  ],
+  "firstFailure": 6,
+  "compared": [
+    7,
+    8
+  ]
+}

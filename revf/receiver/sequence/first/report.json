@@ -1,0 +1,2468 @@
+{
+  "contact": 12,
+  "blocked": 16,
+  "repaired": 16,
+  "controls": 8,
+  "refused": 52,
+  "cases": {
+    "active-1": {
+      "restored": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "R1.2",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "unknown",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "unknown"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.7110669837191884,
+          "dcV": 1.149992554200167
+        }
+      ],
+      "large": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "R1.2",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "unknown",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "unknown"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.29111704082481626,
+          "dcV": 1.149992554200167
+        }
+      ],
+      "parallel": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "R1.2",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "unknown",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "unknown"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.2911170408248261,
+          "dcV": 1.149992554200167
+        }
+      ]
+    },
+    "active-2": {
+      "restored": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "C1.1",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "unknown",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "unknown"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.7845703298748272,
+          "dcV": 1.2999705809112798
+        }
+      ],
+      "large": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "C1.1",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "unknown",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "unknown"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.3178328895513462,
+          "dcV": 1.2999705809112798
+        }
+      ],
+      "parallel": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "C1.1",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "unknown",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "unknown"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.3178328895513446,
+          "dcV": 1.2999705809112798
+        }
+      ]
+    },
+    "active-3": {
+      "restored": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "C1.2",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "unknown",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "unknown"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.8002190521167044,
+          "dcV": 1.2499858876229102
+        }
+      ],
+      "large": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "C1.2",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "unknown",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "unknown"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.33297503519970706,
+          "dcV": 1.2499858876229102
+        }
+      ],
+      "parallel": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "C1.2",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "unknown",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "unknown"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.33297503519969074,
+          "dcV": 1.2499858876229102
+        }
+      ]
+    },
+    "active-4": {
+      "restored": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "R1.1",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "unknown",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "unknown"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.6666312557764988,
+          "dcV": 1.0799718447527165
+        }
+      ],
+      "large": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "R1.1",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "unknown",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "unknown"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.2727267406153737,
+          "dcV": 1.0799718447527165
+        }
+      ],
+      "parallel": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "R1.1",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "unknown",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "unknown"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.2727267406154018,
+          "dcV": 1.0799718447527165
+        }
+      ]
+    },
+    "multistage-1": {
+      "restored": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "R1.2",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.4517011978983627,
+          "dcV": 0.9999850193646467
+        }
+      ],
+      "large": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "R1.2",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "performance",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "performance"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.1912258929706188,
+          "dcV": 0.9999850193646467
+        },
+        {
+          "rev": 3,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 3,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.4517011978983627,
+          "dcV": 0.9999850193646467
+        }
+      ],
+      "parallel": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "R1.2",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "performance",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "performance"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.19122589297062076,
+          "dcV": 0.9999850193646467
+        },
+        {
+          "rev": 3,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 3,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.4517011978983627,
+          "dcV": 0.9999850193646467
+        }
+      ]
+    },
+    "multistage-2": {
+      "restored": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "C1.1",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.3739817696397076,
+          "dcV": 0.9999802801477862
+        }
+      ],
+      "large": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "C1.1",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "performance",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "performance"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.16373776911538812,
+          "dcV": 0.9999802801477862
+        },
+        {
+          "rev": 3,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 3,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.3739817696397076,
+          "dcV": 0.9999802801477862
+        }
+      ],
+      "parallel": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "C1.1",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "performance",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "performance"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.16373776911540402,
+          "dcV": 0.9999802801477862
+        },
+        {
+          "rev": 3,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 3,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.3739817696397076,
+          "dcV": 0.9999802801477862
+        }
+      ]
+    },
+    "multistage-3": {
+      "restored": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "C1.2",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.3627293861912704,
+          "dcV": 0.9999781823896684
+        }
+      ],
+      "large": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "C1.2",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "performance",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "performance"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.1759923896582559,
+          "dcV": 0.9999781823896684
+        },
+        {
+          "rev": 3,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 3,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.3627293861912704,
+          "dcV": 0.9999781823896684
+        }
+      ],
+      "parallel": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "C1.2",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "performance",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "performance"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.1759923896582646,
+          "dcV": 0.9999781823896684
+        },
+        {
+          "rev": 3,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 3,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.3627293861912704,
+          "dcV": 0.9999781823896684
+        }
+      ]
+    },
+    "multistage-4": {
+      "restored": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "R1.1",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.41319041336247697,
+          "dcV": 0.9999717429999747
+        }
+      ],
+      "large": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "R1.1",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "performance",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "performance"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.1876655540429135,
+          "dcV": 0.9999717429999747
+        },
+        {
+          "rev": 3,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 3,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.41319041336247697,
+          "dcV": 0.9999717429999747
+        }
+      ],
+      "parallel": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 9,
+          "pin": "R1.1",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "performance",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "performance"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.18766555404292967,
+          "dcV": 0.9999717429999747
+        },
+        {
+          "rev": 3,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 10,
+          "good": 10,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 3,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.41319041336247697,
+          "dcV": 0.9999717429999747
+        }
+      ]
+    },
+    "passive-1": {
+      "restored": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 6,
+          "good": 5,
+          "pin": "R1.2",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 6,
+          "good": 6,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.6191218300603146,
+          "dcV": 0.9999884084610405
+        }
+      ],
+      "large": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 6,
+          "good": 5,
+          "pin": "R1.2",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "performance",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 6,
+          "good": 6,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "performance"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.25362138690695585,
+          "dcV": 0.9999884084610405
+        },
+        {
+          "rev": 3,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 6,
+          "good": 6,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 3,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.6191218300603146,
+          "dcV": 0.9999884084610405
+        }
+      ],
+      "parallel": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 6,
+          "good": 5,
+          "pin": "R1.2",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "performance",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 6,
+          "good": 6,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "performance"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.25362138690690694,
+          "dcV": 0.9999884084610405
+        },
+        {
+          "rev": 3,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 6,
+          "good": 6,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 3,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.6191218300603146,
+          "dcV": 0.9999884084610405
+        }
+      ]
+    },
+    "passive-2": {
+      "restored": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 6,
+          "good": 5,
+          "pin": "C1.1",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 6,
+          "good": 6,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.6056460342822648,
+          "dcV": 0.9999908698976827
+        }
+      ],
+      "large": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 6,
+          "good": 5,
+          "pin": "C1.1",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "performance",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 6,
+          "good": 6,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "performance"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.24571786880295785,
+          "dcV": 0.9999908698976827
+        },
+        {
+          "rev": 3,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 6,
+          "good": 6,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 3,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.6056460342822648,
+          "dcV": 0.9999908698976827
+        }
+      ],
+      "parallel": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 6,
+          "good": 5,
+          "pin": "C1.1",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "performance",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 6,
+          "good": 6,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "performance"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.24571786880291024,
+          "dcV": 0.9999908698976827
+        },
+        {
+          "rev": 3,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 6,
+          "good": 6,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 3,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.6056460342822648,
+          "dcV": 0.9999908698976827
+        }
+      ]
+    },
+    "passive-3": {
+      "restored": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 6,
+          "good": 5,
+          "pin": "C1.2",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 6,
+          "good": 6,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.6409402104607671,
+          "dcV": 0.999985797970352
+        }
+      ],
+      "large": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 6,
+          "good": 5,
+          "pin": "C1.2",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "performance",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 6,
+          "good": 6,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "performance"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.266855446816535,
+          "dcV": 0.999985797970352
+        },
+        {
+          "rev": 3,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 6,
+          "good": 6,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 3,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.6409402104607671,
+          "dcV": 0.999985797970352
+        }
+      ],
+      "parallel": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 6,
+          "good": 5,
+          "pin": "C1.2",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "performance",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 6,
+          "good": 6,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "performance"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.2668554468165098,
+          "dcV": 0.999985797970352
+        },
+        {
+          "rev": 3,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 6,
+          "good": 6,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 3,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.6409402104607671,
+          "dcV": 0.999985797970352
+        }
+      ]
+    },
+    "passive-4": {
+      "restored": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 6,
+          "good": 5,
+          "pin": "R1.1",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 6,
+          "good": 6,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.6227636873959699,
+          "dcV": 0.9999866517985103
+        }
+      ],
+      "large": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 6,
+          "good": 5,
+          "pin": "R1.1",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "performance",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 6,
+          "good": 6,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "performance"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.25580318203677416,
+          "dcV": 0.9999866517985103
+        },
+        {
+          "rev": 3,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 6,
+          "good": 6,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 3,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.6227636873959699,
+          "dcV": 0.9999866517985103
+        }
+      ],
+      "parallel": [
+        {
+          "rev": 1,
+          "finding": "contact",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 6,
+          "good": 5,
+          "pin": "R1.1",
+          "timed": false,
+          "trace": null,
+          "checks": {},
+          "step1msV": null,
+          "dcV": null
+        },
+        {
+          "rev": 2,
+          "finding": "performance",
+          "origin": "simulated",
+          "accepted": false,
+          "occupied": 6,
+          "good": 6,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 2,
+            "accepted": false,
+            "before": "contact",
+            "after": "performance"
+          },
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "step1msV": 0.2558031820368047,
+          "dcV": 0.9999866517985103
+        },
+        {
+          "rev": 3,
+          "finding": "healthy",
+          "origin": "simulated",
+          "accepted": true,
+          "occupied": 6,
+          "good": 6,
+          "pin": null,
+          "timed": true,
+          "trace": {
+            "failed": [],
+            "repeat": [
+              "structure",
+              "identity",
+              "dc",
+              "step",
+              "db",
+              "phase"
+            ],
+            "from": 1,
+            "to": 3,
+            "accepted": true,
+            "before": "contact",
+            "after": "healthy"
+          },
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "step1msV": 0.6227636873959699,
+          "dcV": 0.9999866517985103
+        }
+      ]
+    }
+  },
+  "errors": [
+    {
+      "id": "active-1",
+      "model": "restored",
+      "message": "The expression evaluated to a falsy value:\n\n  assert(mid.accepted&&mid.finding==='healthy'&&mid.trace.from===1)\n",
+      "stage": 2
+    },
+    {
+      "id": "active-1",
+      "model": "large",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'unknown'\n- 'performance'\n",
+      "stage": 2
+    },
+    {
+      "id": "active-1",
+      "model": "parallel",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'unknown'\n- 'performance'\n",
+      "stage": 2
+    },
+    {
+      "id": "active-2",
+      "model": "restored",
+      "message": "The expression evaluated to a falsy value:\n\n  assert(mid.accepted&&mid.finding==='healthy'&&mid.trace.from===1)\n",
+      "stage": 2
+    },
+    {
+      "id": "active-2",
+      "model": "large",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'unknown'\n- 'performance'\n",
+      "stage": 2
+    },
+    {
+      "id": "active-2",
+      "model": "parallel",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'unknown'\n- 'performance'\n",
+      "stage": 2
+    },
+    {
+      "id": "active-3",
+      "model": "restored",
+      "message": "The expression evaluated to a falsy value:\n\n  assert(mid.accepted&&mid.finding==='healthy'&&mid.trace.from===1)\n",
+      "stage": 2
+    },
+    {
+      "id": "active-3",
+      "model": "large",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'unknown'\n- 'performance'\n",
+      "stage": 2
+    },
+    {
+      "id": "active-3",
+      "model": "parallel",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'unknown'\n- 'performance'\n",
+      "stage": 2
+    },
+    {
+      "id": "active-4",
+      "model": "restored",
+      "message": "The expression evaluated to a falsy value:\n\n  assert(mid.accepted&&mid.finding==='healthy'&&mid.trace.from===1)\n",
+      "stage": 2
+    },
+    {
+      "id": "active-4",
+      "model": "large",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'unknown'\n- 'performance'\n",
+      "stage": 2
+    },
+    {
+      "id": "active-4",
+      "model": "parallel",
+      "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'unknown'\n- 'performance'\n",
+      "stage": 2
+    }
+  ],
+  "method": "Known-answer software integration with synthetic contact evidence and native ngspice. No device or human study.",
+  "observations": "9658eb3bde89a8c31e4c07aa0efd45e1821ae9c73712a1f7d97279841336a8c1",
+  "ngspice": "45.2",
+  "maxDifference": {
+    "dc": 0,
+    "step": 3.12194714524594e-13,
+    "db": 7.105427357601002e-15,
+    "phase": 2.842170943040401e-14
+  },
+  "points": 216864,
+  "plan": "c6366768bd8fb618387c266c0e57a0f7681d52e60283d864b87c8108d0f8a843",
+  "program": "8a7df1fd4ba8373584d0a47df51b2e4230412b81f1c6963fd3352282e1ac5d69",
+  "files": {
+    "measurements.json": "ee04ffbfda131f6d035205dbfb5e0920720336946ce09c9e00d79b85c77b47e4",
+    "adaptive.f64le.gz": "7eac23e91c7b5b1062877451e63c771e5403507230008c63b760158424dd04ab"
+  },
+  "passed": false
+}

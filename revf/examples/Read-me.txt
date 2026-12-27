@@ -1,0 +1,45 @@
+OHMKIND   /   EXAMPLES
+
+Open Ohmkind.html first. Choose Open at the top and select a file from this folder.
+Review it before continuing. All the readings in the kit are simulated. Leave
+circuit boards and instruments disconnected.
+
+JUST EXPLORING
+Use Learn on a wide screen or Tools > Guided experiments. A brief shadow is a
+good first experiment. The workbook Ohmkind-Lab.html lets you guess the answer
+first. Save your work before closing the tab.
+
+WHEN SHOULD THE FLAG DROP?
+Open fern-timing.json, then Open all 3 projects. The versions are paused at
+2.22 seconds. Switch projects with the name in the top bar. Compare the flag in
+Timer only and Matched timing. Under Tools > Replay a sensor CSV, look at the
+Wanted and Model tracks. A fit to this sequence can miss on another one.
+
+Open fern-timing-change.json from a fresh Fern friend to see the proposed
+resistors and timer. Keep as a new revision applies the change. Run tests again.
+The latest proposal matches this input. It missed an edge by 10 ms in 154 of 425
+additional timing checks.
+
+Try fern-sensors.csv on a fresh Fern friend to fit just the wait. Open
+fern-shadow.json to compare one shadow with the original signal.
+
+ONE REPAIR CAN REVEAL ANOTHER
+Open repair-filter.json, repair-buffer.json or repair-ladder.json.
+Choose Inspect this record, then History. Start on revision 1 and follow the
+lead that was visible but had a poor connection. Which test still failed on
+revision 2? The buffer is a mathematical model without an instrument capture.
+
+To practice making the repairs, open inspection-6.json. Inspect this record.
+Choose The board changed, then supply before.json. The steady voltage looks
+right. Check the step at 1 ms. Declare the next edit, then supply after.json.
+A fresh inspection is required each time. Select History or save a report.
+You can also open Ohmkind-Trace.html to move through both responses.
+
+FROM A DESIGN
+passive.asc is an LTspice drawing. filter.net is a KiCad netlist.
+active.cir and multistage.cir are SPICE files. Review model warnings before
+exploring the planned layout. An imported design tells you what belongs on the
+board. It cannot tell you what is actually connected.
+
+The full engineering download contains the source, scripts and study records.
+Find them in the private repository at github.com/nazeeh111/ohmkind.

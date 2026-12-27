@@ -1,0 +1,6 @@
+(footprint "PTH_1" (version 20240108) (generator "Ohmkind") (layer "F.Cu")
+ (property "Reference" "REF**" (at 0 -1 0) (layer "F.Fab") (effects (font (size 0.75 0.75) (thickness 0.12))))
+ (property "Value" "PTH_1" (at 0 1 0) (layer "F.Fab") (effects (font (size 0.75 0.75) (thickness 0.12))))
+ (pad "1" thru_hole circle (at 0 -1.27) (size 1.65 1.65) (drill 1) (layers "*.Cu" "*.Mask"))
+ (pad "2" thru_hole circle (at 0 1.27) (size 1.65 1.65) (drill 1) (layers "*.Cu" "*.Mask"))
+)

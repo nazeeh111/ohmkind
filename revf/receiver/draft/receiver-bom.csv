@@ -1,0 +1,20 @@
+stage,refs_per_card,part,qty,unit_USD,extended_USD,basis
+lead,J1 J2 J3 J4 J5 J6 J7 J8 J9 J10 J11 J12,Dock pair scope,12,0.12,1.44,estimate
+lead,RI1 RI2 RI3 RI4 RI5 RI6 RI7 RI8 RI9 RI10 RI11 RI12,4.7k 1%,12,0.04,0.48,estimate
+lead,D1 D2 D3 D4 D5 D6 D7 D8 D9 D10 D11 D12,BAV199,12,0.14,1.68,estimate
+lead,RO1 RO2 RO3 RO4 RO5 RO6 RO7 RO8 RO9 RO10 RO11 RO12,330R,12,0.04,0.48,estimate
+lead,U1 U2 U3,TLV9064IDR,3,1.96,5.88,https://www.digikey.com/en/product-highlight/t/texas-instruments/tlv906x-10-mhz-rrio-cmos-operational-amplifiers
+lead,C1 C2 C3 CM4 CM5,100n,5,0.04,0.20,estimate
+lead,U4 U5,CD74HC4067M96,2,1.95,3.90,estimate
+lead,RJ1 RJ2,470R,2,0.04,0.08,estimate
+lead,JC1 JS1,Captive solder pads,2,0.45,0.90,estimate
+lead,RE1,10k,1,0.04,0.04,estimate
+lead,RP1 RP2 RP3 RP4 RP5 RP6 RP7 RP8,47k,8,0.04,0.32,estimate
+lead,CB1,1u,1,0.04,0.04,estimate
+lead,PCB,"FR4 2-layer 1.6 mm, 76.2 × 57.785 mm",1,5.00,5.00,estimate
+lead,,Second independent Pico for inhibited routing logic,1,5.00,5.00,estimate
+lead,,Shielded short AD2 loom and receiver standoffs,1,4.20,4.20,estimate
+lead,,Logic power and captive leads allowance,1,2.50,2.50,estimate
+lead,RF1 RF2 RF3 RF4 RF5 RF6 RF7 RF8 RF9 RF10 RF11 RF12,100R 1%,12,0.04,0.48,engineering allowance
+lead,RG1 RG2 RG3 RG4 RG5 RG6 RG7 RG8 RG9 RG10 RG11 RG12,3.30k 1%,12,0.04,0.48,engineering allowance
+lead,CF1 CF2 CF3 CF4 CF5 CF6 CF7 CF8 CF9 CF10 CF11 CF12,3.3n C0G 5%,12,0.12,1.44,engineering allowance

@@ -1,0 +1,30 @@
+{
+  "sha256": "658d3415058151109fc5aa0054baf7625b87365f4147e1a6d131fb7de92dbb02",
+  "modes": [
+    "step",
+    "db",
+    "phase"
+  ],
+  "widths": [
+    266,
+    274,
+    319,
+    355,
+    379,
+    380,
+    429,
+    475,
+    476,
+    539,
+    540,
+    654,
+    812,
+    908,
+    1190
+  ],
+  "plotted": 2220,
+  "csvRows": 75,
+  "issues": 0,
+  "browser": false,
+  "hardware": false
+}

@@ -1,0 +1,4598 @@
+{
+  "087811a0bbc4b603403c": {
+    "initial": "short",
+    "changes": [
+      {
+        "revision": 131,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 130,
+          "to": 131,
+          "accepted": true,
+          "before": "short",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "d0d49856863b05139edd": {
+    "initial": "short",
+    "changes": [
+      {
+        "revision": 202,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 201,
+          "to": 202,
+          "accepted": true,
+          "before": "short",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "59200e027c4457f6a2f0": {
+    "initial": "capacitance",
+    "changes": [
+      {
+        "revision": 206,
+        "decision": "capacitance",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 205,
+          "to": 206,
+          "accepted": false,
+          "before": "capacitance",
+          "after": "capacitance"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": false,
+            "excess": 0.1823630719396786,
+            "index": 24
+          },
+          "db": {
+            "pass": false,
+            "excess": 4.123660002416145,
+            "index": 5
+          },
+          "phase": {
+            "pass": false,
+            "excess": 10.428168834074881,
+            "index": 2
+          }
+        }
+      },
+      {
+        "revision": 207,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 205,
+          "to": 207,
+          "accepted": true,
+          "before": "capacitance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "9198242e8008cb3f8812": {
+    "initial": "polarity",
+    "changes": [
+      {
+        "revision": 157,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 156,
+          "to": 157,
+          "accepted": true,
+          "before": "polarity",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "88adc322bd4bde995f7b": {
+    "initial": "performance",
+    "changes": [
+      {
+        "revision": 223,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "dc",
+            "step",
+            "db"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 222,
+          "to": 223,
+          "accepted": true,
+          "before": "performance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "efef8015519d42bea66a": {
+    "initial": "short",
+    "changes": [
+      {
+        "revision": 27,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 26,
+          "to": 27,
+          "accepted": true,
+          "before": "short",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "12bb2745ba90050220cd": {
+    "initial": "contact",
+    "changes": [
+      {
+        "revision": 241,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 240,
+          "to": 241,
+          "accepted": true,
+          "before": "contact",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "6db9b14b173c586cf488": {
+    "initial": "contact",
+    "changes": [
+      {
+        "revision": 101,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 100,
+          "to": 101,
+          "accepted": true,
+          "before": "contact",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "f00e31921ba5afdf60a2": {
+    "initial": "occupancy",
+    "changes": [
+      {
+        "revision": 51,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 50,
+          "to": 51,
+          "accepted": true,
+          "before": "occupancy",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "8469bcccb9603ad88fa2": {
+    "initial": "capacitance",
+    "changes": [
+      {
+        "revision": 215,
+        "decision": "capacitance",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 214,
+          "to": 215,
+          "accepted": false,
+          "before": "capacitance",
+          "after": "capacitance"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": false,
+            "excess": 0.14435510093462034,
+            "index": 26
+          },
+          "db": {
+            "pass": false,
+            "excess": 4.142494883518687,
+            "index": 6
+          },
+          "phase": {
+            "pass": false,
+            "excess": 10.003480894761537,
+            "index": 2
+          }
+        }
+      },
+      {
+        "revision": 216,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 214,
+          "to": 216,
+          "accepted": true,
+          "before": "capacitance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "e46abcf52c48fdb11673": {
+    "initial": "occupancy",
+    "changes": [
+      {
+        "revision": 122,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 121,
+          "to": 122,
+          "accepted": true,
+          "before": "occupancy",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "e981d15d3211cc25f583": {
+    "initial": "contact",
+    "changes": [
+      {
+        "revision": 29,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 28,
+          "to": 29,
+          "accepted": true,
+          "before": "contact",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "527e38c3d828c4a4dbc2": {
+    "initial": "occupancy",
+    "changes": [
+      {
+        "revision": 12,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 11,
+          "to": 12,
+          "accepted": true,
+          "before": "occupancy",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "1a4d192de3dec3f65ab7": {
+    "initial": "occupancy",
+    "changes": [
+      {
+        "revision": 51,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 50,
+          "to": 51,
+          "accepted": true,
+          "before": "occupancy",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "bf4a451c17e63b1b7af6": {
+    "initial": "occupancy",
+    "changes": [
+      {
+        "revision": 291,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 290,
+          "to": 291,
+          "accepted": true,
+          "before": "occupancy",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "693b780ba386fc9d8b18": {
+    "initial": "short",
+    "changes": [
+      {
+        "revision": 156,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 155,
+          "to": 156,
+          "accepted": true,
+          "before": "short",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "f3392944e35c3787e74a": {
+    "initial": "wiring",
+    "changes": [
+      {
+        "revision": 222,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 221,
+          "to": 222,
+          "accepted": true,
+          "before": "wiring",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "be02edff006f84ae8dbb": {
+    "initial": "wiring",
+    "changes": [
+      {
+        "revision": 60,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 59,
+          "to": 60,
+          "accepted": true,
+          "before": "wiring",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "89f2ba896c1282cf5105": {
+    "initial": "capacitance",
+    "changes": [
+      {
+        "revision": 263,
+        "decision": "capacitance",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 262,
+          "to": 263,
+          "accepted": false,
+          "before": "capacitance",
+          "after": "capacitance"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": false,
+            "excess": 0.1768770967597565,
+            "index": 25
+          },
+          "db": {
+            "pass": false,
+            "excess": 3.8322234196993534,
+            "index": 5
+          },
+          "phase": {
+            "pass": false,
+            "excess": 9.583301260914027,
+            "index": 2
+          }
+        }
+      },
+      {
+        "revision": 264,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 262,
+          "to": 264,
+          "accepted": true,
+          "before": "capacitance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "2afb642ff10587a55099": {
+    "initial": "short",
+    "changes": [
+      {
+        "revision": 268,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 267,
+          "to": 268,
+          "accepted": true,
+          "before": "short",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "fa3bb7ddfaef87423093": {
+    "initial": "wiring",
+    "changes": [
+      {
+        "revision": 236,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 235,
+          "to": 236,
+          "accepted": true,
+          "before": "wiring",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "5abe53a7ed0eec0cdae9": {
+    "initial": "short",
+    "changes": [
+      {
+        "revision": 180,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 179,
+          "to": 180,
+          "accepted": true,
+          "before": "short",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "95b339846ab7dda794ae": {
+    "initial": "contact",
+    "changes": [
+      {
+        "revision": 189,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 188,
+          "to": 189,
+          "accepted": true,
+          "before": "contact",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "703711ea0f6887be1f4c": {
+    "initial": "polarity",
+    "changes": [
+      {
+        "revision": 57,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 56,
+          "to": 57,
+          "accepted": true,
+          "before": "polarity",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "ee9bff524d6a957fa8b2": {
+    "initial": "contact",
+    "changes": [
+      {
+        "revision": 18,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 17,
+          "to": 18,
+          "accepted": true,
+          "before": "contact",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "3073b5f9f739acebde4c": {
+    "initial": "polarity",
+    "changes": [
+      {
+        "revision": 293,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 292,
+          "to": 293,
+          "accepted": true,
+          "before": "polarity",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "317db4a7f5539f6eb787": {
+    "initial": "occupancy",
+    "changes": [
+      {
+        "revision": 269,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 268,
+          "to": 269,
+          "accepted": true,
+          "before": "occupancy",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "9997f844c65bdc61eef3": {
+    "initial": "wiring",
+    "changes": [
+      {
+        "revision": 260,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 259,
+          "to": 260,
+          "accepted": true,
+          "before": "wiring",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "985acfc657cfd53020c3": {
+    "initial": "wiring",
+    "changes": [
+      {
+        "revision": 38,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 37,
+          "to": 38,
+          "accepted": true,
+          "before": "wiring",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "1eddc19a38ced8f632ba": {
+    "initial": "wiring",
+    "changes": [
+      {
+        "revision": 164,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 163,
+          "to": 164,
+          "accepted": true,
+          "before": "wiring",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "08cda7bb4e180b7f1810": {
+    "initial": "wiring",
+    "changes": [
+      {
+        "revision": 248,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 247,
+          "to": 248,
+          "accepted": true,
+          "before": "wiring",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "6a4982e5d57a91f528f1": {
+    "initial": "short",
+    "changes": [
+      {
+        "revision": 193,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 192,
+          "to": 193,
+          "accepted": true,
+          "before": "short",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "e381739dab8760fd2801": {
+    "initial": "wiring",
+    "changes": [
+      {
+        "revision": 51,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 50,
+          "to": 51,
+          "accepted": true,
+          "before": "wiring",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "7ff3c4574f581b5484ff": {
+    "initial": "polarity",
+    "changes": [
+      {
+        "revision": 286,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 285,
+          "to": 286,
+          "accepted": true,
+          "before": "polarity",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "d65c361ee9b9c2a8ef6f": {
+    "initial": "polarity",
+    "changes": [
+      {
+        "revision": 119,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 118,
+          "to": 119,
+          "accepted": true,
+          "before": "polarity",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "a20dc60961b2095dbe28": {
+    "initial": "performance",
+    "changes": [
+      {
+        "revision": 252,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "dc",
+            "step",
+            "db"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 251,
+          "to": 252,
+          "accepted": true,
+          "before": "performance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "e4ff8285e9f1dfcd5238": {
+    "initial": "performance",
+    "changes": [
+      {
+        "revision": 262,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "dc",
+            "step",
+            "db"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 261,
+          "to": 262,
+          "accepted": true,
+          "before": "performance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "b588d2fc2651c514432a": {
+    "initial": "contact",
+    "changes": [
+      {
+        "revision": 8,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 7,
+          "to": 8,
+          "accepted": true,
+          "before": "contact",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "8dc3b55f7c99fedae92c": {
+    "initial": "short",
+    "changes": [
+      {
+        "revision": 27,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 26,
+          "to": 27,
+          "accepted": true,
+          "before": "short",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "1a995db1ffb4289b8b3c": {
+    "initial": "polarity",
+    "changes": [
+      {
+        "revision": 12,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 11,
+          "to": 12,
+          "accepted": true,
+          "before": "polarity",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "9dd42d4c8a3a451b6fe9": {
+    "initial": "polarity",
+    "changes": [
+      {
+        "revision": 152,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 151,
+          "to": 152,
+          "accepted": true,
+          "before": "polarity",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "6a33faea0eed603bc343": {
+    "initial": "performance",
+    "changes": [
+      {
+        "revision": 281,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "dc",
+            "step",
+            "db"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 280,
+          "to": 281,
+          "accepted": true,
+          "before": "performance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "a88b818d22b6973d4736": {
+    "initial": "performance",
+    "changes": [
+      {
+        "revision": 114,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "dc",
+            "step",
+            "db"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 113,
+          "to": 114,
+          "accepted": true,
+          "before": "performance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "b971f22caba36f862565": {
+    "initial": "contact",
+    "changes": [
+      {
+        "revision": 77,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 76,
+          "to": 77,
+          "accepted": true,
+          "before": "contact",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "7322bfd928bdefa3707d": {
+    "initial": "short",
+    "changes": [
+      {
+        "revision": 181,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 180,
+          "to": 181,
+          "accepted": true,
+          "before": "short",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "44f8088f89b51faf7b11": {
+    "initial": "short",
+    "changes": [
+      {
+        "revision": 48,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 47,
+          "to": 48,
+          "accepted": true,
+          "before": "short",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "ce24a291f1ab74fdd8e1": {
+    "initial": "performance",
+    "changes": [
+      {
+        "revision": 161,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "dc",
+            "step",
+            "db"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 160,
+          "to": 161,
+          "accepted": true,
+          "before": "performance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "eee593e74e9e79a8e3bc": {
+    "initial": "contact",
+    "changes": [
+      {
+        "revision": 187,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 186,
+          "to": 187,
+          "accepted": true,
+          "before": "contact",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "c3d464009d7c54bca370": {
+    "initial": "contact",
+    "changes": [
+      {
+        "revision": 84,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 83,
+          "to": 84,
+          "accepted": true,
+          "before": "contact",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "d159d87ed61c3976211a": {
+    "initial": "wiring",
+    "changes": [
+      {
+        "revision": 291,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 290,
+          "to": 291,
+          "accepted": true,
+          "before": "wiring",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "c597a83377597478d4c9": {
+    "initial": "performance",
+    "changes": [
+      {
+        "revision": 199,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "dc",
+            "step",
+            "db"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 198,
+          "to": 199,
+          "accepted": true,
+          "before": "performance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "7c3cd5b9eac5213cf9c2": {
+    "initial": "polarity",
+    "changes": [
+      {
+        "revision": 125,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 124,
+          "to": 125,
+          "accepted": true,
+          "before": "polarity",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "4dfffd3927c7b34c7842": {
+    "initial": "occupancy",
+    "changes": [
+      {
+        "revision": 203,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 202,
+          "to": 203,
+          "accepted": true,
+          "before": "occupancy",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "0f73d28c71a95e7ab4ba": {
+    "initial": "performance",
+    "changes": [
+      {
+        "revision": 65,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "dc",
+            "step",
+            "db"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 64,
+          "to": 65,
+          "accepted": true,
+          "before": "performance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "32c7731e9dd6a6f2dc70": {
+    "initial": "capacitance",
+    "changes": [
+      {
+        "revision": 80,
+        "decision": "capacitance",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 79,
+          "to": 80,
+          "accepted": false,
+          "before": "capacitance",
+          "after": "capacitance"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": false,
+            "excess": 0.1352950551776908,
+            "index": 30
+          },
+          "db": {
+            "pass": false,
+            "excess": 3.8540760890281973,
+            "index": 6
+          },
+          "phase": {
+            "pass": false,
+            "excess": 9.402856976707199,
+            "index": 2
+          }
+        }
+      },
+      {
+        "revision": 81,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 79,
+          "to": 81,
+          "accepted": true,
+          "before": "capacitance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "1e3b06b74fbc4d56f873": {
+    "initial": "polarity",
+    "changes": [
+      {
+        "revision": 150,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 149,
+          "to": 150,
+          "accepted": true,
+          "before": "polarity",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "28e611df915707ed0034": {
+    "initial": "contact",
+    "changes": [
+      {
+        "revision": 71,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 70,
+          "to": 71,
+          "accepted": true,
+          "before": "contact",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "0fd304d616bf8d59b9fe": {
+    "initial": "capacitance",
+    "changes": [
+      {
+        "revision": 11,
+        "decision": "capacitance",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 10,
+          "to": 11,
+          "accepted": false,
+          "before": "capacitance",
+          "after": "capacitance"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": false,
+            "excess": 0.147190077298049,
+            "index": 25
+          },
+          "db": {
+            "pass": false,
+            "excess": 4.031563284475929,
+            "index": 6
+          },
+          "phase": {
+            "pass": false,
+            "excess": 10.044400015635688,
+            "index": 2
+          }
+        }
+      },
+      {
+        "revision": 12,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 10,
+          "to": 12,
+          "accepted": true,
+          "before": "capacitance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "6f298200ee9269a42f6b": {
+    "initial": "contact",
+    "changes": [
+      {
+        "revision": 89,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 88,
+          "to": 89,
+          "accepted": true,
+          "before": "contact",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "6d56e352dd67fb294f4e": {
+    "initial": "occupancy",
+    "changes": [
+      {
+        "revision": 246,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 245,
+          "to": 246,
+          "accepted": true,
+          "before": "occupancy",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "0a99afa34dc9120c3aad": {
+    "initial": "performance",
+    "changes": [
+      {
+        "revision": 128,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "dc",
+            "step",
+            "db"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 127,
+          "to": 128,
+          "accepted": true,
+          "before": "performance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "b2aacfc0f8e1dccc8192": {
+    "initial": "contact",
+    "changes": [
+      {
+        "revision": 159,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 158,
+          "to": 159,
+          "accepted": true,
+          "before": "contact",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "15957633224871f4f5d6": {
+    "initial": "polarity",
+    "changes": [
+      {
+        "revision": 170,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 169,
+          "to": 170,
+          "accepted": true,
+          "before": "polarity",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "f804f8b2a1b6d6b18d45": {
+    "initial": "polarity",
+    "changes": [
+      {
+        "revision": 95,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 94,
+          "to": 95,
+          "accepted": true,
+          "before": "polarity",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "67f7003d0be4fb4acd2e": {
+    "initial": "occupancy",
+    "changes": [
+      {
+        "revision": 155,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 154,
+          "to": 155,
+          "accepted": true,
+          "before": "occupancy",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "9beb6fbf3075243652b9": {
+    "initial": "capacitance",
+    "changes": [
+      {
+        "revision": 269,
+        "decision": "capacitance",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 268,
+          "to": 269,
+          "accepted": false,
+          "before": "capacitance",
+          "after": "capacitance"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": false,
+            "excess": 0.14275857556685323,
+            "index": 27
+          },
+          "db": {
+            "pass": false,
+            "excess": 4.117421097007021,
+            "index": 5
+          },
+          "phase": {
+            "pass": false,
+            "excess": 9.78889690155927,
+            "index": 2
+          }
+        }
+      },
+      {
+        "revision": 270,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 268,
+          "to": 270,
+          "accepted": true,
+          "before": "capacitance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "749362268d64f803783a": {
+    "initial": "capacitance",
+    "changes": [
+      {
+        "revision": 156,
+        "decision": "capacitance",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 155,
+          "to": 156,
+          "accepted": false,
+          "before": "capacitance",
+          "after": "capacitance"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": false,
+            "excess": 0.08248331948035237,
+            "index": 46
+          },
+          "db": {
+            "pass": false,
+            "excess": 3.6988262183116234,
+            "index": 6
+          },
+          "phase": {
+            "pass": false,
+            "excess": 5.4560998281708635,
+            "index": 2
+          }
+        }
+      },
+      {
+        "revision": 157,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 155,
+          "to": 157,
+          "accepted": true,
+          "before": "capacitance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "f230b8462dbf3568f7a5": {
+    "initial": "short",
+    "changes": [
+      {
+        "revision": 267,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 266,
+          "to": 267,
+          "accepted": true,
+          "before": "short",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "5841af3a7682624cd393": {
+    "initial": "wiring",
+    "changes": [
+      {
+        "revision": 276,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 275,
+          "to": 276,
+          "accepted": true,
+          "before": "wiring",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "5ede1150bbf6a02102e1": {
+    "initial": "wiring",
+    "changes": [
+      {
+        "revision": 80,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 79,
+          "to": 80,
+          "accepted": true,
+          "before": "wiring",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "edaa3f7b4818e07bfb6c": {
+    "initial": "polarity",
+    "changes": [
+      {
+        "revision": 41,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 40,
+          "to": 41,
+          "accepted": true,
+          "before": "polarity",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "39a5043b9db9a57df1a7": {
+    "initial": "occupancy",
+    "changes": [
+      {
+        "revision": 45,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 44,
+          "to": 45,
+          "accepted": true,
+          "before": "occupancy",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "8e05b97a1aaf93ad3e7d": {
+    "initial": "performance",
+    "changes": [
+      {
+        "revision": 72,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "dc",
+            "step",
+            "db"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 71,
+          "to": 72,
+          "accepted": true,
+          "before": "performance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "f71ba4bef29742e439f1": {
+    "initial": "performance",
+    "changes": [
+      {
+        "revision": 47,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "dc",
+            "step",
+            "db"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 46,
+          "to": 47,
+          "accepted": true,
+          "before": "performance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "df6f2fd35dcbe069772e": {
+    "initial": "capacitance",
+    "changes": [
+      {
+        "revision": 106,
+        "decision": "capacitance",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 105,
+          "to": 106,
+          "accepted": false,
+          "before": "capacitance",
+          "after": "capacitance"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": false,
+            "excess": 0.05435084214323149,
+            "index": 49
+          },
+          "db": {
+            "pass": false,
+            "excess": 3.5145021008636945,
+            "index": 6
+          },
+          "phase": {
+            "pass": false,
+            "excess": 3.1588500122260257,
+            "index": 2
+          }
+        }
+      },
+      {
+        "revision": 107,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 105,
+          "to": 107,
+          "accepted": true,
+          "before": "capacitance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "b8288e432b4fdb259fcc": {
+    "initial": "capacitance",
+    "changes": [
+      {
+        "revision": 51,
+        "decision": "capacitance",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 50,
+          "to": 51,
+          "accepted": false,
+          "before": "capacitance",
+          "after": "capacitance"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": false,
+            "excess": 0.10581535119038843,
+            "index": 37
+          },
+          "db": {
+            "pass": false,
+            "excess": 3.713230200793312,
+            "index": 6
+          },
+          "phase": {
+            "pass": false,
+            "excess": 7.387065212540847,
+            "index": 2
+          }
+        }
+      },
+      {
+        "revision": 52,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 50,
+          "to": 52,
+          "accepted": true,
+          "before": "capacitance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "9aa3babe394367c831a9": {
+    "initial": "performance",
+    "changes": [
+      {
+        "revision": 103,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "dc",
+            "step",
+            "db"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 102,
+          "to": 103,
+          "accepted": true,
+          "before": "performance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "2a5cdb2b6c329c76b466": {
+    "initial": "wiring",
+    "changes": [
+      {
+        "revision": 15,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 14,
+          "to": 15,
+          "accepted": true,
+          "before": "wiring",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "df3f4e3f41b0859bf5d1": {
+    "initial": "occupancy",
+    "changes": [
+      {
+        "revision": 173,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 172,
+          "to": 173,
+          "accepted": true,
+          "before": "occupancy",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "5d6ac635e7fa3b0ba6a7": {
+    "initial": "capacitance",
+    "changes": [
+      {
+        "revision": 278,
+        "decision": "capacitance",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 277,
+          "to": 278,
+          "accepted": false,
+          "before": "capacitance",
+          "after": "capacitance"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": false,
+            "excess": 0.16140727445050074,
+            "index": 26
+          },
+          "db": {
+            "pass": false,
+            "excess": 4.054424115827892,
+            "index": 6
+          },
+          "phase": {
+            "pass": false,
+            "excess": 10.367347038284606,
+            "index": 2
+          }
+        }
+      },
+      {
+        "revision": 279,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 277,
+          "to": 279,
+          "accepted": true,
+          "before": "capacitance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "d2ab4e1083e3012d34f2": {
+    "initial": "short",
+    "changes": [
+      {
+        "revision": 131,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 130,
+          "to": 131,
+          "accepted": true,
+          "before": "short",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "54ea4444c2284ea7144b": {
+    "initial": "occupancy",
+    "changes": [
+      {
+        "revision": 92,
+        "decision": "healthy",
+        "result": {
+          "failed": [],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 91,
+          "to": 92,
+          "accepted": true,
+          "before": "occupancy",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "e5db6f72ec717031fdcf": {
+    "initial": "capacitance",
+    "changes": [
+      {
+        "revision": 255,
+        "decision": "capacitance",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 254,
+          "to": 255,
+          "accepted": false,
+          "before": "capacitance",
+          "after": "capacitance"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": false,
+            "excess": 0.07974119837411076,
+            "index": 44
+          },
+          "db": {
+            "pass": false,
+            "excess": 3.6175830808922314,
+            "index": 6
+          },
+          "phase": {
+            "pass": false,
+            "excess": 5.355409946895293,
+            "index": 2
+          }
+        }
+      },
+      {
+        "revision": 256,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 254,
+          "to": 256,
+          "accepted": true,
+          "before": "capacitance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  },
+  "b996025a51d02f05d81d": {
+    "initial": "capacitance",
+    "changes": [
+      {
+        "revision": 54,
+        "decision": "capacitance",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 53,
+          "to": 54,
+          "accepted": false,
+          "before": "capacitance",
+          "after": "capacitance"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": false,
+            "excess": 0.1406227396909686,
+            "index": 29
+          },
+          "db": {
+            "pass": false,
+            "excess": 4.0363232392192,
+            "index": 6
+          },
+          "phase": {
+            "pass": false,
+            "excess": 9.582694049468387,
+            "index": 2
+          }
+        }
+      },
+      {
+        "revision": 55,
+        "decision": "healthy",
+        "result": {
+          "failed": [
+            "step",
+            "db",
+            "phase"
+          ],
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "from": 53,
+          "to": 55,
+          "accepted": true,
+          "before": "capacitance",
+          "after": "healthy"
+        },
+        "checks": {
+          "dc": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "step": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "db": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          },
+          "phase": {
+            "pass": true,
+            "excess": 0,
+            "index": 0
+          }
+        }
+      }
+    ]
+  }
+}

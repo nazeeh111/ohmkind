@@ -1,6 +1,8 @@
 function summaryF(f){
  if(f.page==='welcome'&&f.demo)return 'Ohmkind. Give your idea a circuit. '+promiseF(f.demo.d)+' '+currentlyF(f.demo.d,pointNowF(f.demo))
  const d=f.d,row=pointNowF(f)
+ if(f.page==='receiver')return receiverWordsF(receiverInfoF(f).item).slice(0,2).join('. ')
+ if(f.page==='experiment')return trialNoteF(experimentF(f)).join('. ')
  if(f.page==='check'&&checkedF(f))return (f.checked.pass?'Simulated checks passed. ':'Review needed. ')+failReasonF(f.checked.logic)
  if(f.page==='teach'){
     const q=lessonF(f),j=q.state.focus
@@ -34,9 +36,11 @@ function readerF(s,v){
  }
  if(['home','insight'].includes(f.page))out+='<h2>First transition</h2>'+sequenceReadingF(f)
  if(f.page==='home'&&f.inside)out+=livePathReaderF(f,table,p)
+ if(f.page==='experiment')out+=changeReadF(f,p,table)
  if(f.page==='teach')out+=lessonReaderF(f,p,table)
  if(f.page==='practice')out+=labReadingF(f)
  if(f.page==='debug')out+=challengeReadingF(f)
+ if(f.page==='receiver')out+=receiverTextF(f,p,table)
  if(f.page==='probe')out+=probeReaderF(f,p,table)
  if(f.page==='records')out+=receiptReadingF(s,table,p)
  if(f.page==='example'&&checkedF(f)){
@@ -51,6 +55,7 @@ function readerF(s,v){
  return out
 }
 function workKeyF(s,id,k){
+ if(id==='cursor'&&s.e.product.page==='experiment')return experimentKeyF(s.e.product,k)
  if(s.e.product.page==='example'&&id==='cursor'&&checkedF(s.e.product))return caseKeyF(s,k)
  if(id.startsWith('sensor:'))return slideKeyF(s,id,k)
  if(s.e.product.page==='debug'&&id==='orbit'){

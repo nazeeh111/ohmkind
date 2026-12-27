@@ -1,0 +1,209 @@
+{
+  "pads": 319,
+  "mounts": 4,
+  "plated_pads": 39,
+  "vias": 94,
+  "nets": 107,
+  "steps": 5858,
+  "clearance_mm": 0.20323,
+  "edge_mm": 2.985,
+  "tightest": [
+    "G",
+    "LC9"
+  ],
+  "input_path_mm": [
+    20.955,
+    21.59,
+    21.59,
+    20.955,
+    20.955,
+    21.59,
+    21.59,
+    20.955,
+    20.955,
+    21.59,
+    21.59,
+    20.955
+  ],
+  "library_land_patterns": 9,
+  "budget": {
+    "increment_usd": 2.4,
+    "receiver_usd": 34.54,
+    "with_guide_usd": 74.2,
+    "engineering_set_usd": 319.35,
+    "quote": false
+  },
+  "strips": [
+    {
+      "strip": 1,
+      "input_mm": 20.955,
+      "feedback_mm": 6.0325,
+      "feedback_vias": 0,
+      "buffer_output_mm": 13.6525
+    },
+    {
+      "strip": 2,
+      "input_mm": 21.59,
+      "feedback_mm": 6.0325,
+      "feedback_vias": 0,
+      "buffer_output_mm": 6.0325
+    },
+    {
+      "strip": 3,
+      "input_mm": 21.59,
+      "feedback_mm": 6.0325,
+      "feedback_vias": 0,
+      "buffer_output_mm": 6.0325
+    },
+    {
+      "strip": 4,
+      "input_mm": 20.955,
+      "feedback_mm": 6.0325,
+      "feedback_vias": 0,
+      "buffer_output_mm": 13.6525
+    },
+    {
+      "strip": 5,
+      "input_mm": 20.955,
+      "feedback_mm": 6.0325,
+      "feedback_vias": 0,
+      "buffer_output_mm": 13.6525
+    },
+    {
+      "strip": 6,
+      "input_mm": 21.59,
+      "feedback_mm": 6.0325,
+      "feedback_vias": 0,
+      "buffer_output_mm": 6.0325
+    },
+    {
+      "strip": 7,
+      "input_mm": 21.59,
+      "feedback_mm": 6.0325,
+      "feedback_vias": 0,
+      "buffer_output_mm": 9.525
+    },
+    {
+      "strip": 8,
+      "input_mm": 20.955,
+      "feedback_mm": 6.0325,
+      "feedback_vias": 0,
+      "buffer_output_mm": 13.6525
+    },
+    {
+      "strip": 9,
+      "input_mm": 20.955,
+      "feedback_mm": 6.0325,
+      "feedback_vias": 0,
+      "buffer_output_mm": 13.6525
+    },
+    {
+      "strip": 10,
+      "input_mm": 21.59,
+      "feedback_mm": 6.0325,
+      "feedback_vias": 0,
+      "buffer_output_mm": 6.0325
+    },
+    {
+      "strip": 11,
+      "input_mm": 21.59,
+      "feedback_mm": 6.0325,
+      "feedback_vias": 0,
+      "buffer_output_mm": 9.525
+    },
+    {
+      "strip": 12,
+      "input_mm": 20.955,
+      "feedback_mm": 6.0325,
+      "feedback_vias": 0,
+      "buffer_output_mm": 13.6525
+    }
+  ],
+  "exchange": {
+    "broken_feedback_refused": true,
+    "severed_tracks": 19,
+    "readback": {
+      "pads": 319,
+      "mounts": 4,
+      "plated_pads": 39,
+      "vias": 94,
+      "nets": 107,
+      "steps": 5858,
+      "clearance_mm": 0.20323,
+      "edge_mm": 2.985,
+      "tightest": [
+        "G",
+        "LC9"
+      ],
+      "input_path_mm": [
+        20.955,
+        21.59,
+        21.59,
+        20.955,
+        20.955,
+        21.59,
+        21.59,
+        20.955,
+        20.955,
+        21.59,
+        21.59,
+        20.955
+      ]
+    }
+  },
+  "cad": {
+    "version": "10.0.8",
+    "erc": 0,
+    "violations": 0,
+    "unconnected": 0,
+    "parity": 0,
+    "schematic_parity": true,
+    "board_sha256": "df6622405420c7600a065b40e0627d28ae578aad3a9e45131b9b0891e1d484ac",
+    "sheet_sha256": "6137ac56a1afadca048d95cd4c7198c43df09d43a4eea1c04f0cdcdbcf5f3388",
+    "injected_width_error_found": true,
+    "value_mismatch_found": true,
+    "plotted_segments": 297,
+    "terminals": 319,
+    "unused": 20,
+    "nets": 107,
+    "values": 108
+  },
+  "files": {
+    "drc.json": "ebb0e5633433c21058229a9bcc1dc18f3a70f9b4ddbe9586206b5cd75229c851",
+    "erc.json": "92a6fd8f273cc1137ab8961ae9cd86ded8f1b44319ba50fa64b9080c9b81a259",
+    "lead/Ohmkind.kicad_sym": "f5d50309b6e49a62d79216f2721e0ba39adfc23ea31b44b5d2db3c3bc5c8a4e3",
+    "lead/Ohmkind.pretty/0603_1.kicad_mod": "336453920dad23710cc03205f0b7ae28082da62c36813de89a4b72fcc4f26ff0",
+    "lead/Ohmkind.pretty/0603_2.kicad_mod": "f4d9972f9f4a86542d7a8c555438716513fc1ffc489fd294b7572c3b881eda5b",
+    "lead/Ohmkind.pretty/Mount_1.kicad_mod": "c1d0c6d73beb1d2164cb252f5db807dff8d1a3af0fdf92c264a3ade7741e8640",
+    "lead/Ohmkind.pretty/PTH_1.kicad_mod": "0c25180e092cfee3c2dc78c113859bd77d3c100ab7f20bcaefd136b807b47bc9",
+    "lead/Ohmkind.pretty/PTH_2.kicad_mod": "ad551a81c750323ce96b4b6ae7d52a36c82a03b9a853f6797b1e93eaae4893fe",
+    "lead/Ohmkind.pretty/PTH_3.kicad_mod": "be733eb4fcb0338e6787a7656ce7d3993fb31c83c93ba662dcd2fe6aba793059",
+    "lead/Ohmkind.pretty/SOIC-14_1.kicad_mod": "01e90eb181a239ca416f101d2eb528ed3c4ae55b60d8eafd3376325ced5a519a",
+    "lead/Ohmkind.pretty/SOIC-24_1.kicad_mod": "0bbedc1ce481c54a17e95f62dee57430c3ed152a511f18319154773ff4dbf171",
+    "lead/Ohmkind.pretty/SOT23_1.kicad_mod": "18f1667c0106ee691b5d0513d977e1d3ecad3bb6ec539696712cc901aa0c8346",
+    "lead/design.json": "c5e865f0262752d3257399011141563907bd160bafa578ce83aedf44ffbb8caf",
+    "lead/fp-lib-table": "fda005454392bc977ea9c5a3beab84ed43dbf3805989f93b5aa772ddbb40c37c",
+    "lead/lead-NPTH.drl": "187f43c11402e6cfb2c091675dd32bdd6034209f157f8f90484eb87fd2824027",
+    "lead/lead-PTH.drl": "d8cd56455680f0d39f33fb363e36478d04886ae9c49e115b7314612e677ddfe0",
+    "lead/lead.GBL": "56b686a5fd5c81b2ae92b97aa41a8e580dd8849046dcf576097cc685f9f6ab8c",
+    "lead/lead.GBS": "25b2941a99b6654e92ccee6cda8dada330e01d97402f224eaee8fb14c0f6d94c",
+    "lead/lead.GKO": "8f85af6515d2cc944a1f431139d99899732c22635567f547f189f235cca78cb8",
+    "lead/lead.GTL": "3340207dd11522f40cefcbb92aa086e26c702faf9b47a114d529e76e07a93660",
+    "lead/lead.GTO": "fb2d4b74572d71b17a1cf199d1c98efda97779ce78017096435ba4bd9482683b",
+    "lead/lead.GTP": "49a303b4b8383396726134036329cbed6a3abf957ab197922b367a9f917541d2",
+    "lead/lead.GTS": "0849a59eba71cfc02a1a55db6ce6e3ca830568ab1ee4c686f4fe6258f37343fb",
+    "lead/lead.kicad_pcb": "df6622405420c7600a065b40e0627d28ae578aad3a9e45131b9b0891e1d484ac",
+    "lead/lead.kicad_pro": "87cab58a7d447fcb2ce24403a969054e9196ec7dad6c4bbd87398763686910a2",
+    "lead/lead.kicad_sch": "6137ac56a1afadca048d95cd4c7198c43df09d43a4eea1c04f0cdcdbcf5f3388",
+    "lead/parts.csv": "d08113ca6aa8b19167dc7dda86056935dd7b777deaa41327529f453e748e55c6",
+    "lead/pins.csv": "11e4eafb2652017f7a211075859ddefaa583318aaf60a36d92a1f5b217f82b74",
+    "lead/placement.svg": "6c12ee9b21984ece35fe10fe9999f8f5c185c2fa66b3382cdfe9f8b5e9baa120",
+    "lead/sym-lib-table": "c6ce87385a073dc95b999ac53e29cda5a52bcc4c1f140899d03060e4eaed44ff",
+    "lead-cam.zip": "c8c7005f8947b2bba64cb09ab7120087e1dc9cd5a40cb8d5ce65028ff719bab3",
+    "lead.order": "5268ea5c31aa83efdcaa801009f4e2d0252fbd23bf05b5d8df4451e8e2e77514",
+    "negative.json": "7a0f7709da8e0475c4d21e746871f6957f7446d66e799231b98560d21b8fd5cc",
+    "nets.xml": "a478efffa8b0d1e31aef91935c9fd39dd380d2e7f1a39bd31db74e45dd2903f6",
+    "receiver-bom.csv": "35577e8fe34a24a2c35540afbb7b99c0db2bc28846d87d5a333a6951a7badc28",
+    "schematic.svg": "4c992a386e311c36c6354a5a8139a6b8655f5e262db3b4c4bd6eaeb778e69e38"
+  }
+}

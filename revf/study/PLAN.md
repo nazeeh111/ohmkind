@@ -1,0 +1,17 @@
+# Follow-up diagnostic study
+
+Read the [original thresholds](../../revd/PLAN.md) before running. This follow-up is a new draw from known synthetic circuit families and a changed set of fault locations. It tests software behavior. No participant, energized circuit, instrument or independently organized prospective study.
+
+## Protocol fixed before generation
+
+Freeze the installed studio and this plan. Choose a new random seed once and record it. The generator may use it and the grader may inspect it. The classifier receives only opaque case IDs, the source circuit, the unordered observation and available synthetic waveforms. Keep targets, seed, fixture-generating helper, labels, second attempts and repairs outside that folder. Run all first verdicts before opening the answer keys. Hash the blind records and first verdicts. A later discovery is a regression finding, never a retroactive first hit. Changing the implementation requires a separate replay. The implementer knows the generator and scoring rules.
+
+**96 primary cases** cover passive, ideal active and two-stage circuits. In each family use four different new nominal component combinations. For each combination run independent draws of healthy, missing lead, displaced conductor, poor contact, reversed capacitor, direct supply short, incorrect capacitance and reduced gain. Use randomized sites, placements, instrument loads, component deviations and waveform noise. Include lead positions other than R1.1. Add association and evidence checks in which no signal can be presumed healthy. The geometric and waveform generation routines come from the earlier simulation, with no calls to the app.
+
+Retain the original goals of at least 90% accuracy and 95% decisive coverage per family, at most 5% false alarms on healthy inputs, zero missed direct shorts, and 95th percentile first analysis under 2 s on this host. Use the nearest-rank percentile. Count every wrong classification and abstained fault as a miss. Report withheld decisions separately. An abstention on a healthy input still reduces accuracy and coverage. Record contact localization separately, the number of wrong capacitors passing DC and failing gain and step, and hardware access as zero.
+
+Use independent later observations of the same specimen for all 84 primary faults. First apply a different wrong capacitor to each capacitance case, then restore the design. All other cases get one restoration. Count all synthetic attempts rather than estimating labor. An accepted repair needs later fresh structure, identity and all four response checks, including checks that failed before. Any accepted wrong capacitor fails the study.
+
+**18 separate controls** test unsettled occupancy, absent contact evidence, disabled discharge evidence, missing identity, a mismatched capture revision and a reused frame sequence. No control may earn a healthy conclusion or an accepted repair. A refusal is valid for these controls. They are outside the primary diagnostic denominator. Preserve both raw inputs and outcomes.
+
+**Limitations.** The simulator supplies part associations and component measurements. It uses one fault at a time and completed contact fixtures. An actual bench would also need to establish association, calibration, intervention type, a valid timebase, real contact sensing, discharge and protection. The separate [human protocol](../../revc/human.py) requires real participants for comparison.

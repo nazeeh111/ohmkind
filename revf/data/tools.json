@@ -106,6 +106,36 @@
       "id": 19,
       "protocolError": null,
       "refused": false
+    },
+    {
+      "id": 20,
+      "protocolError": null,
+      "refused": false
+    },
+    {
+      "id": 21,
+      "protocolError": null,
+      "refused": false
+    },
+    {
+      "id": 22,
+      "protocolError": null,
+      "refused": false
+    },
+    {
+      "id": 23,
+      "protocolError": null,
+      "refused": true
+    },
+    {
+      "id": 24,
+      "protocolError": null,
+      "refused": true
+    },
+    {
+      "id": 25,
+      "protocolError": null,
+      "refused": true
     }
   ],
   "cli": [
@@ -166,6 +196,42 @@
       "exit": 0
     },
     {
+      "name": "experiment",
+      "exit": 0
+    },
+    {
+      "name": "pair",
+      "exit": 0
+    },
+    {
+      "name": "receiver",
+      "exit": 0
+    },
+    {
+      "name": "experiment",
+      "exit": 0
+    },
+    {
+      "name": "experiment",
+      "exit": 0
+    },
+    {
+      "name": "pair",
+      "exit": 2
+    },
+    {
+      "name": "pair",
+      "exit": 2
+    },
+    {
+      "name": "pair",
+      "exit": 2
+    },
+    {
+      "name": "receiver",
+      "exit": 2
+    },
+    {
       "name": "export",
       "exit": 0
     },
@@ -195,6 +261,9 @@
     }
   ],
   "denied": [
+    "powered receiver",
+    "wrong timescale",
+    "truncated change",
     "power",
     "hold",
     "B.threshold",

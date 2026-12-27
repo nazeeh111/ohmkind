@@ -1,0 +1,800 @@
+{
+  "087811a0bbc4b603403c": {
+    "family": "active",
+    "kind": "short",
+    "pin": null,
+    "primary": true,
+    "variant": 3
+  },
+  "d0d49856863b05139edd": {
+    "family": "passive",
+    "kind": "short",
+    "pin": null,
+    "primary": true,
+    "variant": 2
+  },
+  "59200e027c4457f6a2f0": {
+    "family": "active",
+    "kind": "capacitance",
+    "pin": null,
+    "primary": true,
+    "variant": 2
+  },
+  "9198242e8008cb3f8812": {
+    "family": "multistage",
+    "kind": "polarity",
+    "pin": null,
+    "primary": true,
+    "variant": 0
+  },
+  "88adc322bd4bde995f7b": {
+    "family": "passive",
+    "kind": "performance",
+    "pin": null,
+    "primary": true,
+    "variant": 1
+  },
+  "efef8015519d42bea66a": {
+    "family": "multistage",
+    "kind": "short",
+    "pin": null,
+    "primary": true,
+    "variant": 0
+  },
+  "12bb2745ba90050220cd": {
+    "family": "active",
+    "kind": "contact",
+    "pin": "R1.2",
+    "primary": true,
+    "variant": 0
+  },
+  "6db9b14b173c586cf488": {
+    "family": "passive",
+    "kind": "contact",
+    "pin": "C1.2",
+    "primary": true,
+    "variant": 2
+  },
+  "f00e31921ba5afdf60a2": {
+    "family": "passive",
+    "kind": "occupancy",
+    "pin": "R1.1",
+    "primary": true,
+    "variant": 3
+  },
+  "2d492216b1f57c7e9ab9": {
+    "family": "multistage",
+    "kind": "old-frame",
+    "pin": null,
+    "primary": false,
+    "variant": 1
+  },
+  "8469bcccb9603ad88fa2": {
+    "family": "passive",
+    "kind": "capacitance",
+    "pin": null,
+    "primary": true,
+    "variant": 3
+  },
+  "e46abcf52c48fdb11673": {
+    "family": "active",
+    "kind": "occupancy",
+    "pin": "R1.1",
+    "primary": true,
+    "variant": 3
+  },
+  "e981d15d3211cc25f583": {
+    "family": "active",
+    "kind": "contact",
+    "pin": "C1.2",
+    "primary": true,
+    "variant": 2
+  },
+  "ddaf1172af72811d4fed": {
+    "family": "passive",
+    "kind": "unprobed",
+    "pin": null,
+    "primary": false,
+    "variant": 1
+  },
+  "527e38c3d828c4a4dbc2": {
+    "family": "active",
+    "kind": "occupancy",
+    "pin": "R1.2",
+    "primary": true,
+    "variant": 0
+  },
+  "1a4d192de3dec3f65ab7": {
+    "family": "passive",
+    "kind": "occupancy",
+    "pin": "C1.1",
+    "primary": true,
+    "variant": 1
+  },
+  "b6712d029d84491312f3": {
+    "family": "passive",
+    "kind": "old-frame",
+    "pin": null,
+    "primary": false,
+    "variant": 1
+  },
+  "bf4a451c17e63b1b7af6": {
+    "family": "passive",
+    "kind": "occupancy",
+    "pin": "C1.2",
+    "primary": true,
+    "variant": 2
+  },
+  "495eb60870ce3f6b3473": {
+    "family": "passive",
+    "kind": "charged",
+    "pin": null,
+    "primary": false,
+    "variant": 2
+  },
+  "693b780ba386fc9d8b18": {
+    "family": "passive",
+    "kind": "short",
+    "pin": null,
+    "primary": true,
+    "variant": 1
+  },
+  "c6bf02d1417e29d1850f": {
+    "family": "multistage",
+    "kind": "unprobed",
+    "pin": null,
+    "primary": false,
+    "variant": 1
+  },
+  "f3392944e35c3787e74a": {
+    "family": "passive",
+    "kind": "wiring",
+    "pin": "R1.1",
+    "primary": true,
+    "variant": 3
+  },
+  "be02edff006f84ae8dbb": {
+    "family": "active",
+    "kind": "wiring",
+    "pin": "R1.2",
+    "primary": true,
+    "variant": 0
+  },
+  "89f2ba896c1282cf5105": {
+    "family": "active",
+    "kind": "capacitance",
+    "pin": null,
+    "primary": true,
+    "variant": 1
+  },
+  "2afb642ff10587a55099": {
+    "family": "passive",
+    "kind": "short",
+    "pin": null,
+    "primary": true,
+    "variant": 3
+  },
+  "fa3bb7ddfaef87423093": {
+    "family": "passive",
+    "kind": "wiring",
+    "pin": "C1.1",
+    "primary": true,
+    "variant": 1
+  },
+  "5abe53a7ed0eec0cdae9": {
+    "family": "active",
+    "kind": "short",
+    "pin": null,
+    "primary": true,
+    "variant": 1
+  },
+  "95b339846ab7dda794ae": {
+    "family": "multistage",
+    "kind": "contact",
+    "pin": "C1.1",
+    "primary": true,
+    "variant": 1
+  },
+  "703711ea0f6887be1f4c": {
+    "family": "passive",
+    "kind": "polarity",
+    "pin": null,
+    "primary": true,
+    "variant": 0
+  },
+  "ee9bff524d6a957fa8b2": {
+    "family": "active",
+    "kind": "contact",
+    "pin": "C1.1",
+    "primary": true,
+    "variant": 1
+  },
+  "3073b5f9f739acebde4c": {
+    "family": "active",
+    "kind": "polarity",
+    "pin": null,
+    "primary": true,
+    "variant": 0
+  },
+  "317db4a7f5539f6eb787": {
+    "family": "multistage",
+    "kind": "occupancy",
+    "pin": "R1.2",
+    "primary": true,
+    "variant": 0
+  },
+  "9997f844c65bdc61eef3": {
+    "family": "multistage",
+    "kind": "wiring",
+    "pin": "C1.1",
+    "primary": true,
+    "variant": 1
+  },
+  "985acfc657cfd53020c3": {
+    "family": "multistage",
+    "kind": "wiring",
+    "pin": "C1.2",
+    "primary": true,
+    "variant": 2
+  },
+  "1eddc19a38ced8f632ba": {
+    "family": "passive",
+    "kind": "wiring",
+    "pin": "R1.2",
+    "primary": true,
+    "variant": 0
+  },
+  "08cda7bb4e180b7f1810": {
+    "family": "active",
+    "kind": "wiring",
+    "pin": "C1.1",
+    "primary": true,
+    "variant": 1
+  },
+  "95e948ff925f9799e419": {
+    "family": "active",
+    "kind": "healthy",
+    "pin": null,
+    "primary": true,
+    "variant": 0
+  },
+  "6a4982e5d57a91f528f1": {
+    "family": "active",
+    "kind": "short",
+    "pin": null,
+    "primary": true,
+    "variant": 0
+  },
+  "e381739dab8760fd2801": {
+    "family": "active",
+    "kind": "wiring",
+    "pin": "C1.2",
+    "primary": true,
+    "variant": 2
+  },
+  "7ff3c4574f581b5484ff": {
+    "family": "active",
+    "kind": "polarity",
+    "pin": null,
+    "primary": true,
+    "variant": 2
+  },
+  "d65c361ee9b9c2a8ef6f": {
+    "family": "active",
+    "kind": "polarity",
+    "pin": null,
+    "primary": true,
+    "variant": 1
+  },
+  "becaa3568f36207d7aa6": {
+    "family": "multistage",
+    "kind": "healthy",
+    "pin": null,
+    "primary": true,
+    "variant": 2
+  },
+  "3fcefae1c2c73564eb0c": {
+    "family": "passive",
+    "kind": "missing-identity",
+    "pin": null,
+    "primary": false,
+    "variant": 3
+  },
+  "a20dc60961b2095dbe28": {
+    "family": "multistage",
+    "kind": "performance",
+    "pin": null,
+    "primary": true,
+    "variant": 0
+  },
+  "40dac6d39b9e97e66a5a": {
+    "family": "active",
+    "kind": "unprobed",
+    "pin": null,
+    "primary": false,
+    "variant": 1
+  },
+  "c71587967d86d5cddb80": {
+    "family": "passive",
+    "kind": "old-capture",
+    "pin": null,
+    "primary": false,
+    "variant": 0
+  },
+  "fdbc014da2dc868d149b": {
+    "family": "passive",
+    "kind": "healthy",
+    "pin": null,
+    "primary": true,
+    "variant": 3
+  },
+  "e4ff8285e9f1dfcd5238": {
+    "family": "multistage",
+    "kind": "performance",
+    "pin": null,
+    "primary": true,
+    "variant": 3
+  },
+  "b588d2fc2651c514432a": {
+    "family": "multistage",
+    "kind": "contact",
+    "pin": "R1.2",
+    "primary": true,
+    "variant": 0
+  },
+  "8dc3b55f7c99fedae92c": {
+    "family": "multistage",
+    "kind": "short",
+    "pin": null,
+    "primary": true,
+    "variant": 3
+  },
+  "445d6d470b994727c854": {
+    "family": "active",
+    "kind": "healthy",
+    "pin": null,
+    "primary": true,
+    "variant": 1
+  },
+  "1a995db1ffb4289b8b3c": {
+    "family": "passive",
+    "kind": "polarity",
+    "pin": null,
+    "primary": true,
+    "variant": 2
+  },
+  "9dd42d4c8a3a451b6fe9": {
+    "family": "multistage",
+    "kind": "polarity",
+    "pin": null,
+    "primary": true,
+    "variant": 3
+  },
+  "6a33faea0eed603bc343": {
+    "family": "multistage",
+    "kind": "performance",
+    "pin": null,
+    "primary": true,
+    "variant": 1
+  },
+  "a88b818d22b6973d4736": {
+    "family": "passive",
+    "kind": "performance",
+    "pin": null,
+    "primary": true,
+    "variant": 3
+  },
+  "b971f22caba36f862565": {
+    "family": "passive",
+    "kind": "contact",
+    "pin": "R1.1",
+    "primary": true,
+    "variant": 3
+  },
+  "7322bfd928bdefa3707d": {
+    "family": "multistage",
+    "kind": "short",
+    "pin": null,
+    "primary": true,
+    "variant": 1
+  },
+  "b26f42bce58a6954a1b8": {
+    "family": "multistage",
+    "kind": "charged",
+    "pin": null,
+    "primary": false,
+    "variant": 2
+  },
+  "44f8088f89b51faf7b11": {
+    "family": "passive",
+    "kind": "short",
+    "pin": null,
+    "primary": true,
+    "variant": 0
+  },
+  "01841bd37c4246c08ed1": {
+    "family": "active",
+    "kind": "missing-identity",
+    "pin": null,
+    "primary": false,
+    "variant": 3
+  },
+  "ce24a291f1ab74fdd8e1": {
+    "family": "active",
+    "kind": "performance",
+    "pin": null,
+    "primary": true,
+    "variant": 1
+  },
+  "e74e1d4203aa5b19023c": {
+    "family": "active",
+    "kind": "old-capture",
+    "pin": null,
+    "primary": false,
+    "variant": 0
+  },
+  "eee593e74e9e79a8e3bc": {
+    "family": "passive",
+    "kind": "contact",
+    "pin": "C1.1",
+    "primary": true,
+    "variant": 1
+  },
+  "415f78e4640b198727a7": {
+    "family": "active",
+    "kind": "unsettled",
+    "pin": null,
+    "primary": false,
+    "variant": 0
+  },
+  "c3d464009d7c54bca370": {
+    "family": "passive",
+    "kind": "contact",
+    "pin": "R1.2",
+    "primary": true,
+    "variant": 0
+  },
+  "d0485b7bf0d1a4b7cec8": {
+    "family": "active",
+    "kind": "healthy",
+    "pin": null,
+    "primary": true,
+    "variant": 2
+  },
+  "d159d87ed61c3976211a": {
+    "family": "active",
+    "kind": "wiring",
+    "pin": "R1.1",
+    "primary": true,
+    "variant": 3
+  },
+  "c597a83377597478d4c9": {
+    "family": "multistage",
+    "kind": "performance",
+    "pin": null,
+    "primary": true,
+    "variant": 2
+  },
+  "6150f478af6606322398": {
+    "family": "passive",
+    "kind": "healthy",
+    "pin": null,
+    "primary": true,
+    "variant": 2
+  },
+  "7c3cd5b9eac5213cf9c2": {
+    "family": "multistage",
+    "kind": "polarity",
+    "pin": null,
+    "primary": true,
+    "variant": 2
+  },
+  "4dfffd3927c7b34c7842": {
+    "family": "multistage",
+    "kind": "occupancy",
+    "pin": "C1.2",
+    "primary": true,
+    "variant": 2
+  },
+  "27e3ff3703463c588408": {
+    "family": "multistage",
+    "kind": "unsettled",
+    "pin": null,
+    "primary": false,
+    "variant": 0
+  },
+  "0f4b83301469170e588d": {
+    "family": "multistage",
+    "kind": "missing-identity",
+    "pin": null,
+    "primary": false,
+    "variant": 3
+  },
+  "0f73d28c71a95e7ab4ba": {
+    "family": "active",
+    "kind": "performance",
+    "pin": null,
+    "primary": true,
+    "variant": 3
+  },
+  "32c7731e9dd6a6f2dc70": {
+    "family": "passive",
+    "kind": "capacitance",
+    "pin": null,
+    "primary": true,
+    "variant": 1
+  },
+  "0af2a97a0fc9ebbaf3a8": {
+    "family": "multistage",
+    "kind": "healthy",
+    "pin": null,
+    "primary": true,
+    "variant": 0
+  },
+  "1e3b06b74fbc4d56f873": {
+    "family": "multistage",
+    "kind": "polarity",
+    "pin": null,
+    "primary": true,
+    "variant": 1
+  },
+  "28e611df915707ed0034": {
+    "family": "multistage",
+    "kind": "contact",
+    "pin": "R1.1",
+    "primary": true,
+    "variant": 3
+  },
+  "0fd304d616bf8d59b9fe": {
+    "family": "active",
+    "kind": "capacitance",
+    "pin": null,
+    "primary": true,
+    "variant": 3
+  },
+  "c13bab5dd01e166573a1": {
+    "family": "active",
+    "kind": "charged",
+    "pin": null,
+    "primary": false,
+    "variant": 2
+  },
+  "6f298200ee9269a42f6b": {
+    "family": "active",
+    "kind": "contact",
+    "pin": "R1.1",
+    "primary": true,
+    "variant": 3
+  },
+  "8f7b8db9e7d24cf6f3d8": {
+    "family": "active",
+    "kind": "healthy",
+    "pin": null,
+    "primary": true,
+    "variant": 3
+  },
+  "62d30cae49f46e47bc62": {
+    "family": "multistage",
+    "kind": "healthy",
+    "pin": null,
+    "primary": true,
+    "variant": 1
+  },
+  "6d56e352dd67fb294f4e": {
+    "family": "multistage",
+    "kind": "occupancy",
+    "pin": "C1.1",
+    "primary": true,
+    "variant": 1
+  },
+  "0a99afa34dc9120c3aad": {
+    "family": "active",
+    "kind": "performance",
+    "pin": null,
+    "primary": true,
+    "variant": 2
+  },
+  "b2aacfc0f8e1dccc8192": {
+    "family": "multistage",
+    "kind": "contact",
+    "pin": "C1.2",
+    "primary": true,
+    "variant": 2
+  },
+  "15957633224871f4f5d6": {
+    "family": "active",
+    "kind": "polarity",
+    "pin": null,
+    "primary": true,
+    "variant": 3
+  },
+  "f804f8b2a1b6d6b18d45": {
+    "family": "passive",
+    "kind": "polarity",
+    "pin": null,
+    "primary": true,
+    "variant": 3
+  },
+  "9d10b881b66a96cc4cdb": {
+    "family": "multistage",
+    "kind": "healthy",
+    "pin": null,
+    "primary": true,
+    "variant": 3
+  },
+  "67f7003d0be4fb4acd2e": {
+    "family": "active",
+    "kind": "occupancy",
+    "pin": "C1.1",
+    "primary": true,
+    "variant": 1
+  },
+  "9beb6fbf3075243652b9": {
+    "family": "passive",
+    "kind": "capacitance",
+    "pin": null,
+    "primary": true,
+    "variant": 0
+  },
+  "bc5068b57d5c775be95e": {
+    "family": "multistage",
+    "kind": "old-capture",
+    "pin": null,
+    "primary": false,
+    "variant": 0
+  },
+  "749362268d64f803783a": {
+    "family": "multistage",
+    "kind": "capacitance",
+    "pin": null,
+    "primary": true,
+    "variant": 1
+  },
+  "f230b8462dbf3568f7a5": {
+    "family": "active",
+    "kind": "short",
+    "pin": null,
+    "primary": true,
+    "variant": 2
+  },
+  "539db7d8cdc644be386f": {
+    "family": "passive",
+    "kind": "healthy",
+    "pin": null,
+    "primary": true,
+    "variant": 1
+  },
+  "5841af3a7682624cd393": {
+    "family": "passive",
+    "kind": "wiring",
+    "pin": "C1.2",
+    "primary": true,
+    "variant": 2
+  },
+  "47cae95e442d87571efc": {
+    "family": "passive",
+    "kind": "unsettled",
+    "pin": null,
+    "primary": false,
+    "variant": 0
+  },
+  "5ede1150bbf6a02102e1": {
+    "family": "multistage",
+    "kind": "wiring",
+    "pin": "R1.1",
+    "primary": true,
+    "variant": 3
+  },
+  "edaa3f7b4818e07bfb6c": {
+    "family": "passive",
+    "kind": "polarity",
+    "pin": null,
+    "primary": true,
+    "variant": 1
+  },
+  "39a5043b9db9a57df1a7": {
+    "family": "active",
+    "kind": "occupancy",
+    "pin": "C1.2",
+    "primary": true,
+    "variant": 2
+  },
+  "8e05b97a1aaf93ad3e7d": {
+    "family": "active",
+    "kind": "performance",
+    "pin": null,
+    "primary": true,
+    "variant": 0
+  },
+  "f71ba4bef29742e439f1": {
+    "family": "passive",
+    "kind": "performance",
+    "pin": null,
+    "primary": true,
+    "variant": 0
+  },
+  "df6f2fd35dcbe069772e": {
+    "family": "multistage",
+    "kind": "capacitance",
+    "pin": null,
+    "primary": true,
+    "variant": 2
+  },
+  "b8288e432b4fdb259fcc": {
+    "family": "multistage",
+    "kind": "capacitance",
+    "pin": null,
+    "primary": true,
+    "variant": 0
+  },
+  "9aa3babe394367c831a9": {
+    "family": "passive",
+    "kind": "performance",
+    "pin": null,
+    "primary": true,
+    "variant": 2
+  },
+  "20e64a74d06ac37af1eb": {
+    "family": "active",
+    "kind": "old-frame",
+    "pin": null,
+    "primary": false,
+    "variant": 1
+  },
+  "2a5cdb2b6c329c76b466": {
+    "family": "multistage",
+    "kind": "wiring",
+    "pin": "R1.2",
+    "primary": true,
+    "variant": 0
+  },
+  "d5e17e7e6ff009e056cf": {
+    "family": "passive",
+    "kind": "healthy",
+    "pin": null,
+    "primary": true,
+    "variant": 0
+  },
+  "df3f4e3f41b0859bf5d1": {
+    "family": "multistage",
+    "kind": "occupancy",
+    "pin": "R1.1",
+    "primary": true,
+    "variant": 3
+  },
+  "5d6ac635e7fa3b0ba6a7": {
+    "family": "active",
+    "kind": "capacitance",
+    "pin": null,
+    "primary": true,
+    "variant": 0
+  },
+  "d2ab4e1083e3012d34f2": {
+    "family": "multistage",
+    "kind": "short",
+    "pin": null,
+    "primary": true,
+    "variant": 2
+  },
+  "54ea4444c2284ea7144b": {
+    "family": "passive",
+    "kind": "occupancy",
+    "pin": "R1.2",
+    "primary": true,
+    "variant": 0
+  },
+  "e5db6f72ec717031fdcf": {
+    "family": "multistage",
+    "kind": "capacitance",
+    "pin": null,
+    "primary": true,
+    "variant": 3
+  },
+  "b996025a51d02f05d81d": {
+    "family": "passive",
+    "kind": "capacitance",
+    "pin": null,
+    "primary": true,
+    "variant": 2
+  }
+}

@@ -1,0 +1,1442 @@
+{
+  "denied": [
+    {
+      "name": "no stimulus change fern pulse",
+      "failure": "Change an input first."
+    },
+    {
+      "name": "no stimulus change path pulse",
+      "failure": "Change an input first."
+    },
+    {
+      "name": "no stimulus change door pulse",
+      "failure": "Change an input first."
+    },
+    {
+      "name": "no stimulus change desk pulse",
+      "failure": "Change an input first."
+    },
+    {
+      "name": "no stimulus change pool pulse",
+      "failure": "Change an input first."
+    },
+    {
+      "name": "no stimulus change hush pulse",
+      "failure": "Change an input first."
+    },
+    {
+      "name": "no stimulus change box pulse",
+      "failure": "Change an input first."
+    },
+    {
+      "name": "no stimulus change dusk pulse",
+      "failure": "Change an input first."
+    },
+    {
+      "name": "no stimulus change same",
+      "failure": "Change an input first."
+    },
+    {
+      "name": "f-alt:lane:7",
+      "failure": "Select one of the inputs."
+    },
+    {
+      "name": "f-alt:level:8",
+      "failure": "Choose an input value."
+    },
+    {
+      "name": "f-alt:unknown",
+      "failure": "Choose a listed experiment control."
+    },
+    {
+      "name": "f-alt:duration:-1",
+      "failure": "Choose a supported duration."
+    },
+    {
+      "name": "f-alt:focus:bad",
+      "failure": "That event did not occur in this comparison."
+    },
+    {
+      "name": "invalid cursor",
+      "failure": "Choose a point on the comparison."
+    },
+    {
+      "name": "no time left",
+      "failure": "Choose a sample before 4 s so there is time for a change."
+    },
+    {
+      "name": "shelf full",
+      "failure": "Your shelf is full. Save both runs in a file to keep them together."
+    },
+    {
+      "name": "detached experiment",
+      "failure": "Open an experiment first."
+    },
+    {
+      "name": "time zero",
+      "failure": "Signal steps must advance and stay within the simulated range."
+    },
+    {
+      "name": "invalid early marker",
+      "failure": "Check the fields in this manual signal. Use the current Ohmkind format."
+    },
+    {
+      "name": "wrong start type",
+      "failure": "Check the first input time and starting condition."
+    },
+    {
+      "name": "bad edge",
+      "failure": "Signal steps must advance and stay within the simulated range."
+    },
+    {
+      "name": "claimed result",
+      "failure": "Check the fields in this saved view. Use the current Ohmkind format."
+    },
+    {
+      "name": "out of bounds",
+      "failure": "Signal steps must advance and stay within the simulated range."
+    }
+  ],
+  "chronology": {
+    "transitions": {
+      "original": [
+        520,
+        670
+      ],
+      "changed": [
+        520,
+        540,
+        640,
+        790
+      ]
+    },
+    "shadow": 100,
+    "shortest": 160,
+    "below": 150,
+    "tiny": 20
+  },
+  "hardware": false,
+  "browser": false,
+  "restored": 132,
+  "invariant": 37228,
+  "samples": 82400,
+  "controllerTicks": 52800,
+  "shortest": 29,
+  "holdsChecked": 851,
+  "peak_V": 1.1102230246251565e-15,
+  "cases": [
+    {
+      "name": "shadow",
+      "count": 10,
+      "cut": 51,
+      "lane": 1,
+      "diff": {
+        "input": 52,
+        "gate": 53,
+        "output": 66,
+        "apart": 12
+      },
+      "search": null,
+      "words": [
+        "Flag request starts 120 ms later",
+        "Original at 670 ms. Changed at 790 ms. The 150 ms wait restarts at 640 ms."
+      ],
+      "peak_V": 1.6653345369377348e-16,
+      "change_V": 0.06999999999999995
+    },
+    {
+      "name": "threshold",
+      "count": 16,
+      "cut": 155,
+      "lane": 0,
+      "diff": {
+        "input": 156,
+        "gate": 157,
+        "output": 172,
+        "apart": 1
+      },
+      "search": {
+        "shortest": 16
+      },
+      "words": [
+        "Flag requested for 10 ms",
+        "The request starts at 1.73 s and ends at 1.74 s. The flag barely has time to move."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.019999999999999962
+    },
+    {
+      "name": "one-short",
+      "count": 15,
+      "cut": 155,
+      "lane": 0,
+      "diff": {
+        "input": 156,
+        "gate": 157,
+        "output": -1,
+        "apart": 0
+      },
+      "search": {
+        "shortest": 16
+      },
+      "words": [
+        "Different rule, same output",
+        "The rule differs at 1.58 s. The wait keeps both requests the same through 4 s."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.019999999999999962
+    },
+    {
+      "name": "tiny",
+      "count": 2,
+      "cut": 51,
+      "lane": 1,
+      "diff": {
+        "input": 52,
+        "gate": 53,
+        "output": 66,
+        "apart": 3
+      },
+      "search": {
+        "shortest": 2
+      },
+      "words": [
+        "Flag request starts 30 ms later",
+        "Original at 670 ms. Changed at 700 ms. The 150 ms wait restarts at 550 ms."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.06999999999999995
+    },
+    {
+      "name": "fern basic",
+      "count": 16,
+      "cut": 155,
+      "lane": 0,
+      "diff": {
+        "input": 156,
+        "gate": 157,
+        "output": 172,
+        "apart": 1
+      },
+      "search": {
+        "shortest": 16
+      },
+      "words": [
+        "Flag requested for 10 ms",
+        "The request starts at 1.73 s and ends at 1.74 s. The flag barely has time to move."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.019999999999999962
+    },
+    {
+      "name": "fern steady",
+      "count": 50,
+      "cut": 20,
+      "lane": 0,
+      "diff": {
+        "input": 21,
+        "gate": 22,
+        "output": 37,
+        "apart": 29
+      },
+      "search": null,
+      "words": [
+        "Flag request starts 290 ms earlier",
+        "Original at 670 ms. Changed at 380 ms."
+      ],
+      "peak_V": 1.6653345369377348e-16,
+      "change_V": 0.019999999999999962
+    },
+    {
+      "name": "fern final",
+      "count": 1,
+      "cut": 398,
+      "lane": 0,
+      "diff": {
+        "input": 399,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": {
+        "shortest": null
+      },
+      "words": [
+        "Same output",
+        "The filtered readings never made a different decision. Try holding this level longer."
+      ],
+      "peak_V": 1.6653345369377348e-16,
+      "change_V": 0.5800000000000001
+    },
+    {
+      "name": "fern pulse",
+      "count": 340,
+      "cut": 59,
+      "lane": 1,
+      "diff": {
+        "input": -1,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": null,
+      "words": [
+        "The inputs match",
+        "That level was already present for the whole interval. Try the other level."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.06999999999999995
+    },
+    {
+      "name": "fern sweep",
+      "count": 2,
+      "cut": 205,
+      "lane": 0,
+      "diff": {
+        "input": 206,
+        "gate": 207,
+        "output": 207,
+        "apart": 16
+      },
+      "search": {
+        "shortest": 2
+      },
+      "words": [
+        "Flag request ends 690 ms earlier",
+        "Original at 2.77 s. Changed at 2.08 s."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.5800000000000001
+    },
+    {
+      "name": "fern draw",
+      "count": 10,
+      "cut": 155,
+      "lane": 0,
+      "diff": {
+        "input": 156,
+        "gate": 157,
+        "output": -1,
+        "apart": 0
+      },
+      "search": null,
+      "words": [
+        "Different rule, same output",
+        "The rule differs at 1.58 s. The wait keeps both requests the same through 4 s."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.019999999999999962
+    },
+    {
+      "name": "fern csv",
+      "count": 10,
+      "cut": 96,
+      "lane": 0,
+      "diff": {
+        "input": 97,
+        "gate": 98,
+        "output": 98,
+        "apart": 25
+      },
+      "search": null,
+      "words": [
+        "Flag request ends 1.23 s earlier",
+        "Original at 2.22 s. Changed at 990 ms."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.5800000000000001
+    },
+    {
+      "name": "path basic",
+      "count": 16,
+      "cut": 155,
+      "lane": 0,
+      "diff": {
+        "input": 156,
+        "gate": 157,
+        "output": 172,
+        "apart": 1
+      },
+      "search": {
+        "shortest": 16
+      },
+      "words": [
+        "Lamp requested for 10 ms",
+        "The request starts at 1.73 s and ends at 1.74 s. The original stays off."
+      ],
+      "peak_V": 1.6653345369377348e-16,
+      "change_V": 1
+    },
+    {
+      "name": "path steady",
+      "count": 50,
+      "cut": 20,
+      "lane": 0,
+      "diff": {
+        "input": 21,
+        "gate": 22,
+        "output": 37,
+        "apart": 29
+      },
+      "search": null,
+      "words": [
+        "Lamp request starts 290 ms earlier",
+        "Original at 670 ms. Changed at 380 ms."
+      ],
+      "peak_V": 1.6653345369377348e-16,
+      "change_V": 1
+    },
+    {
+      "name": "path final",
+      "count": 1,
+      "cut": 398,
+      "lane": 0,
+      "diff": {
+        "input": 399,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": {
+        "shortest": null
+      },
+      "words": [
+        "Same output",
+        "The filtered readings never made a different decision. Try holding this level longer."
+      ],
+      "peak_V": 1.6653345369377348e-16,
+      "change_V": 0
+    },
+    {
+      "name": "path pulse",
+      "count": 340,
+      "cut": 59,
+      "lane": 1,
+      "diff": {
+        "input": -1,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": null,
+      "words": [
+        "The inputs match",
+        "That level was already present for the whole interval. Try the other level."
+      ],
+      "peak_V": 1.6653345369377348e-16,
+      "change_V": 0.63
+    },
+    {
+      "name": "path sweep",
+      "count": 2,
+      "cut": 205,
+      "lane": 0,
+      "diff": {
+        "input": 206,
+        "gate": 207,
+        "output": 207,
+        "apart": 16
+      },
+      "search": {
+        "shortest": 2
+      },
+      "words": [
+        "Lamp request ends 690 ms earlier",
+        "Original at 2.77 s. Changed at 2.08 s."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0
+    },
+    {
+      "name": "path draw",
+      "count": 10,
+      "cut": 155,
+      "lane": 0,
+      "diff": {
+        "input": 156,
+        "gate": 157,
+        "output": -1,
+        "apart": 0
+      },
+      "search": null,
+      "words": [
+        "Different rule, same output",
+        "The rule differs at 1.58 s. The wait keeps both requests the same through 4 s."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 1
+    },
+    {
+      "name": "path csv",
+      "count": 10,
+      "cut": 96,
+      "lane": 0,
+      "diff": {
+        "input": 97,
+        "gate": 98,
+        "output": 98,
+        "apart": 25
+      },
+      "search": null,
+      "words": [
+        "Lamp request ends 1.23 s earlier",
+        "Original at 2.22 s. Changed at 990 ms."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0
+    },
+    {
+      "name": "door basic",
+      "count": 51,
+      "cut": 155,
+      "lane": 0,
+      "diff": {
+        "input": 156,
+        "gate": 157,
+        "output": 207,
+        "apart": 1
+      },
+      "search": {
+        "shortest": 51
+      },
+      "words": [
+        "Chime requested for 10 ms",
+        "The request starts at 2.08 s and ends at 2.09 s. The original stays off."
+      ],
+      "peak_V": 1.6653345369377348e-16,
+      "change_V": 1
+    },
+    {
+      "name": "door steady",
+      "count": 50,
+      "cut": 20,
+      "lane": 0,
+      "diff": {
+        "input": 21,
+        "gate": 22,
+        "output": 72,
+        "apart": 29
+      },
+      "search": null,
+      "words": [
+        "Chime request starts 290 ms earlier",
+        "Original at 1.02 s. Changed at 730 ms."
+      ],
+      "peak_V": 1.6653345369377348e-16,
+      "change_V": 1
+    },
+    {
+      "name": "door final",
+      "count": 1,
+      "cut": 398,
+      "lane": 0,
+      "diff": {
+        "input": 399,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": {
+        "shortest": null
+      },
+      "words": [
+        "Same output",
+        "The filtered readings never made a different decision. Try holding this level longer."
+      ],
+      "peak_V": 1.6653345369377348e-16,
+      "change_V": 0
+    },
+    {
+      "name": "door pulse",
+      "count": 340,
+      "cut": 59,
+      "lane": 0,
+      "diff": {
+        "input": -1,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": null,
+      "words": [
+        "The inputs match",
+        "That level was already present for the whole interval. Try the other level."
+      ],
+      "peak_V": 1.6653345369377348e-16,
+      "change_V": 0
+    },
+    {
+      "name": "door sweep",
+      "count": 2,
+      "cut": 205,
+      "lane": 0,
+      "diff": {
+        "input": 206,
+        "gate": 207,
+        "output": 207,
+        "apart": 51
+      },
+      "search": {
+        "shortest": 2
+      },
+      "words": [
+        "Chime request ends 690 ms earlier",
+        "Original at 2.77 s. Changed at 2.08 s."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0
+    },
+    {
+      "name": "door draw",
+      "count": 10,
+      "cut": 155,
+      "lane": 0,
+      "diff": {
+        "input": 156,
+        "gate": 157,
+        "output": -1,
+        "apart": 0
+      },
+      "search": null,
+      "words": [
+        "Different rule, same output",
+        "The rule differs at 1.58 s. The wait keeps both requests the same through 4 s."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 1
+    },
+    {
+      "name": "door csv",
+      "count": 10,
+      "cut": 100,
+      "lane": 0,
+      "diff": {
+        "input": 101,
+        "gate": 102,
+        "output": 131,
+        "apart": 31
+      },
+      "search": null,
+      "words": [
+        "Chime request starts 310 ms later",
+        "Original at 1.32 s. Changed at 1.63 s. The 500 ms wait restarts at 1.13 s."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0
+    },
+    {
+      "name": "desk basic",
+      "count": 16,
+      "cut": 155,
+      "lane": 0,
+      "diff": {
+        "input": 156,
+        "gate": 157,
+        "output": 172,
+        "apart": 1
+      },
+      "search": {
+        "shortest": 16
+      },
+      "words": [
+        "Fan requested for 10 ms",
+        "The request starts at 1.73 s and ends at 1.74 s. The original stays off."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.88
+    },
+    {
+      "name": "desk steady",
+      "count": 50,
+      "cut": 20,
+      "lane": 0,
+      "diff": {
+        "input": 21,
+        "gate": 22,
+        "output": 37,
+        "apart": 29
+      },
+      "search": null,
+      "words": [
+        "Fan request starts 290 ms earlier",
+        "Original at 670 ms. Changed at 380 ms."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.88
+    },
+    {
+      "name": "desk final",
+      "count": 1,
+      "cut": 398,
+      "lane": 0,
+      "diff": {
+        "input": 399,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": {
+        "shortest": null
+      },
+      "words": [
+        "Same output",
+        "The filtered readings never made a different decision. Try holding this level longer."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.31999999999999995
+    },
+    {
+      "name": "desk pulse",
+      "count": 340,
+      "cut": 59,
+      "lane": 0,
+      "diff": {
+        "input": -1,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": null,
+      "words": [
+        "The inputs match",
+        "That level was already present for the whole interval. Try the other level."
+      ],
+      "peak_V": 1.6653345369377348e-16,
+      "change_V": 0.31999999999999995
+    },
+    {
+      "name": "desk sweep",
+      "count": 50,
+      "cut": 205,
+      "lane": 0,
+      "diff": {
+        "input": 206,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": {
+        "shortest": null
+      },
+      "words": [
+        "Same output",
+        "The heat condition changed, but the other input kept the combined rule the same."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.31999999999999995
+    },
+    {
+      "name": "desk draw",
+      "count": 10,
+      "cut": 155,
+      "lane": 0,
+      "diff": {
+        "input": 156,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": null,
+      "words": [
+        "Same output",
+        "The heat condition changed, but the other input kept the combined rule the same."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.88
+    },
+    {
+      "name": "desk csv",
+      "count": 10,
+      "cut": 96,
+      "lane": 0,
+      "diff": {
+        "input": 97,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": null,
+      "words": [
+        "Same output",
+        "The heat condition changed, but the other input kept the combined rule the same."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.31999999999999995
+    },
+    {
+      "name": "pool basic",
+      "count": 16,
+      "cut": 155,
+      "lane": 0,
+      "diff": {
+        "input": 156,
+        "gate": 157,
+        "output": 172,
+        "apart": 1
+      },
+      "search": {
+        "shortest": 16
+      },
+      "words": [
+        "Flag requested for 10 ms",
+        "The request starts at 1.73 s and ends at 1.74 s. The flag barely has time to move."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.98
+    },
+    {
+      "name": "pool steady",
+      "count": 50,
+      "cut": 20,
+      "lane": 0,
+      "diff": {
+        "input": 21,
+        "gate": 22,
+        "output": 37,
+        "apart": 29
+      },
+      "search": null,
+      "words": [
+        "Flag request starts 290 ms earlier",
+        "Original at 670 ms. Changed at 380 ms."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.98
+    },
+    {
+      "name": "pool final",
+      "count": 1,
+      "cut": 398,
+      "lane": 0,
+      "diff": {
+        "input": 399,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": {
+        "shortest": null
+      },
+      "words": [
+        "Same output",
+        "The filtered readings never made a different decision. Try holding this level longer."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.41999999999999993
+    },
+    {
+      "name": "pool pulse",
+      "count": 340,
+      "cut": 59,
+      "lane": 0,
+      "diff": {
+        "input": -1,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": null,
+      "words": [
+        "The inputs match",
+        "That level was already present for the whole interval. Try the other level."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.41999999999999993
+    },
+    {
+      "name": "pool sweep",
+      "count": 2,
+      "cut": 205,
+      "lane": 0,
+      "diff": {
+        "input": 206,
+        "gate": 207,
+        "output": 207,
+        "apart": 16
+      },
+      "search": {
+        "shortest": 2
+      },
+      "words": [
+        "Flag request ends 690 ms earlier",
+        "Original at 2.77 s. Changed at 2.08 s."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.41999999999999993
+    },
+    {
+      "name": "pool draw",
+      "count": 10,
+      "cut": 155,
+      "lane": 0,
+      "diff": {
+        "input": 156,
+        "gate": 157,
+        "output": -1,
+        "apart": 0
+      },
+      "search": null,
+      "words": [
+        "Different rule, same output",
+        "The rule differs at 1.58 s. The wait keeps both requests the same through 4 s."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.98
+    },
+    {
+      "name": "pool csv",
+      "count": 10,
+      "cut": 96,
+      "lane": 0,
+      "diff": {
+        "input": 97,
+        "gate": 98,
+        "output": 98,
+        "apart": 25
+      },
+      "search": null,
+      "words": [
+        "Flag request ends 1.23 s earlier",
+        "Original at 2.22 s. Changed at 990 ms."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.41999999999999993
+    },
+    {
+      "name": "hush basic",
+      "count": 16,
+      "cut": 155,
+      "lane": 0,
+      "diff": {
+        "input": 156,
+        "gate": 157,
+        "output": 172,
+        "apart": 1
+      },
+      "search": {
+        "shortest": 16
+      },
+      "words": [
+        "Lamp requested for 10 ms",
+        "The request starts at 1.73 s and ends at 1.74 s. The original stays off."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.88
+    },
+    {
+      "name": "hush steady",
+      "count": 50,
+      "cut": 20,
+      "lane": 0,
+      "diff": {
+        "input": 21,
+        "gate": 22,
+        "output": 37,
+        "apart": 29
+      },
+      "search": null,
+      "words": [
+        "Lamp request starts 290 ms earlier",
+        "Original at 670 ms. Changed at 380 ms."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.88
+    },
+    {
+      "name": "hush final",
+      "count": 1,
+      "cut": 398,
+      "lane": 0,
+      "diff": {
+        "input": 399,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": {
+        "shortest": null
+      },
+      "words": [
+        "Same output",
+        "The filtered readings never made a different decision. Try holding this level longer."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.31999999999999995
+    },
+    {
+      "name": "hush pulse",
+      "count": 340,
+      "cut": 59,
+      "lane": 0,
+      "diff": {
+        "input": -1,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": null,
+      "words": [
+        "The inputs match",
+        "That level was already present for the whole interval. Try the other level."
+      ],
+      "peak_V": 1.1102230246251565e-16,
+      "change_V": 0.31999999999999995
+    },
+    {
+      "name": "hush sweep",
+      "count": 2,
+      "cut": 205,
+      "lane": 0,
+      "diff": {
+        "input": 206,
+        "gate": 207,
+        "output": 207,
+        "apart": 16
+      },
+      "search": {
+        "shortest": 2
+      },
+      "words": [
+        "Lamp request ends 690 ms earlier",
+        "Original at 2.77 s. Changed at 2.08 s."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.31999999999999995
+    },
+    {
+      "name": "hush draw",
+      "count": 10,
+      "cut": 155,
+      "lane": 0,
+      "diff": {
+        "input": 156,
+        "gate": 157,
+        "output": -1,
+        "apart": 0
+      },
+      "search": null,
+      "words": [
+        "Different rule, same output",
+        "The rule differs at 1.58 s. The wait keeps both requests the same through 4 s."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.88
+    },
+    {
+      "name": "hush csv",
+      "count": 10,
+      "cut": 96,
+      "lane": 0,
+      "diff": {
+        "input": 97,
+        "gate": 98,
+        "output": 98,
+        "apart": 25
+      },
+      "search": null,
+      "words": [
+        "Lamp request ends 1.23 s earlier",
+        "Original at 2.22 s. Changed at 990 ms."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.31999999999999995
+    },
+    {
+      "name": "box basic",
+      "count": 16,
+      "cut": 155,
+      "lane": 0,
+      "diff": {
+        "input": 156,
+        "gate": 157,
+        "output": 172,
+        "apart": 1
+      },
+      "search": {
+        "shortest": 16
+      },
+      "words": [
+        "Chime requested for 10 ms",
+        "The request starts at 1.73 s and ends at 1.74 s. The original stays off."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.88
+    },
+    {
+      "name": "box steady",
+      "count": 50,
+      "cut": 20,
+      "lane": 0,
+      "diff": {
+        "input": 21,
+        "gate": 22,
+        "output": 37,
+        "apart": 29
+      },
+      "search": null,
+      "words": [
+        "Chime request starts 290 ms earlier",
+        "Original at 670 ms. Changed at 380 ms."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.88
+    },
+    {
+      "name": "box final",
+      "count": 1,
+      "cut": 398,
+      "lane": 0,
+      "diff": {
+        "input": 399,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": {
+        "shortest": null
+      },
+      "words": [
+        "Same output",
+        "The filtered readings never made a different decision. Try holding this level longer."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.31999999999999995
+    },
+    {
+      "name": "box pulse",
+      "count": 340,
+      "cut": 59,
+      "lane": 0,
+      "diff": {
+        "input": -1,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": null,
+      "words": [
+        "The inputs match",
+        "That level was already present for the whole interval. Try the other level."
+      ],
+      "peak_V": 1.6653345369377348e-16,
+      "change_V": 0.31999999999999995
+    },
+    {
+      "name": "box sweep",
+      "count": 50,
+      "cut": 205,
+      "lane": 0,
+      "diff": {
+        "input": 206,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": {
+        "shortest": null
+      },
+      "words": [
+        "Same output",
+        "The heat condition changed, but the other input kept the combined rule the same."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.31999999999999995
+    },
+    {
+      "name": "box draw",
+      "count": 10,
+      "cut": 155,
+      "lane": 0,
+      "diff": {
+        "input": 156,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": null,
+      "words": [
+        "Same output",
+        "The heat condition changed, but the other input kept the combined rule the same."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.88
+    },
+    {
+      "name": "box csv",
+      "count": 10,
+      "cut": 96,
+      "lane": 0,
+      "diff": {
+        "input": 97,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": null,
+      "words": [
+        "Same output",
+        "The heat condition changed, but the other input kept the combined rule the same."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.31999999999999995
+    },
+    {
+      "name": "dusk basic",
+      "count": 16,
+      "cut": 155,
+      "lane": 0,
+      "diff": {
+        "input": 156,
+        "gate": 157,
+        "output": 172,
+        "apart": 1
+      },
+      "search": {
+        "shortest": 16
+      },
+      "words": [
+        "Lamp requested for 10 ms",
+        "The request starts at 1.73 s and ends at 1.74 s. The original stays off."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.06999999999999995
+    },
+    {
+      "name": "dusk steady",
+      "count": 50,
+      "cut": 20,
+      "lane": 0,
+      "diff": {
+        "input": 21,
+        "gate": 22,
+        "output": 37,
+        "apart": 29
+      },
+      "search": null,
+      "words": [
+        "Lamp request starts 290 ms earlier",
+        "Original at 670 ms. Changed at 380 ms."
+      ],
+      "peak_V": 1.6653345369377348e-16,
+      "change_V": 0.06999999999999995
+    },
+    {
+      "name": "dusk final",
+      "count": 1,
+      "cut": 398,
+      "lane": 0,
+      "diff": {
+        "input": 399,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": {
+        "shortest": null
+      },
+      "words": [
+        "Same output",
+        "The filtered readings never made a different decision. Try holding this level longer."
+      ],
+      "peak_V": 1.6653345369377348e-16,
+      "change_V": 0.63
+    },
+    {
+      "name": "dusk pulse",
+      "count": 340,
+      "cut": 59,
+      "lane": 0,
+      "diff": {
+        "input": -1,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": null,
+      "words": [
+        "The inputs match",
+        "That level was already present for the whole interval. Try the other level."
+      ],
+      "peak_V": 1.6653345369377348e-16,
+      "change_V": 0.63
+    },
+    {
+      "name": "dusk sweep",
+      "count": 2,
+      "cut": 205,
+      "lane": 0,
+      "diff": {
+        "input": 206,
+        "gate": 207,
+        "output": 207,
+        "apart": 16
+      },
+      "search": {
+        "shortest": 2
+      },
+      "words": [
+        "Lamp request ends 690 ms earlier",
+        "Original at 2.77 s. Changed at 2.08 s."
+      ],
+      "peak_V": 1.6653345369377348e-16,
+      "change_V": 0.63
+    },
+    {
+      "name": "dusk draw",
+      "count": 10,
+      "cut": 155,
+      "lane": 0,
+      "diff": {
+        "input": 156,
+        "gate": 157,
+        "output": -1,
+        "apart": 0
+      },
+      "search": null,
+      "words": [
+        "Different rule, same output",
+        "The rule differs at 1.58 s. The wait keeps both requests the same through 4 s."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.06999999999999995
+    },
+    {
+      "name": "dusk csv",
+      "count": 10,
+      "cut": 96,
+      "lane": 0,
+      "diff": {
+        "input": 97,
+        "gate": 98,
+        "output": 98,
+        "apart": 25
+      },
+      "search": null,
+      "words": [
+        "Lamp request ends 1.23 s earlier",
+        "Original at 2.22 s. Changed at 990 ms."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0.63
+    },
+    {
+      "name": "repeated",
+      "count": 10,
+      "cut": 59,
+      "lane": 1,
+      "diff": {
+        "input": 60,
+        "gate": 61,
+        "output": 66,
+        "apart": 20
+      },
+      "search": null,
+      "words": [
+        "Fan request starts 200 ms later",
+        "Original at 670 ms. Changed at 870 ms. The 150 ms wait restarts at 720 ms."
+      ],
+      "peak_V": 2.220446049250313e-16,
+      "change_V": 0
+    },
+    {
+      "name": "steady high gate",
+      "count": 10,
+      "cut": 40,
+      "lane": 1,
+      "diff": {
+        "input": 41,
+        "gate": 42,
+        "output": 42,
+        "apart": 9
+      },
+      "search": null,
+      "words": [
+        "Flag request ends 90 ms earlier",
+        "Original at 520 ms. Changed at 430 ms."
+      ],
+      "peak_V": 1.6653345369377348e-16,
+      "change_V": 0.06999999999999995
+    },
+    {
+      "name": "custom limits",
+      "count": 244,
+      "cut": 155,
+      "lane": 0,
+      "diff": {
+        "input": 156,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": {
+        "shortest": null
+      },
+      "words": [
+        "Same output",
+        "The filtered readings never made a different decision. Try holding this level longer."
+      ],
+      "peak_V": 1.1102230246251565e-15,
+      "change_V": 0.88
+    },
+    {
+      "name": "close edge",
+      "count": 2,
+      "cut": 397,
+      "lane": 0,
+      "diff": {
+        "input": 398,
+        "gate": 399,
+        "output": -1,
+        "apart": 0
+      },
+      "search": {
+        "shortest": null
+      },
+      "words": [
+        "Different rule, same output",
+        "The rule differs at 4 s. The wait keeps both requests the same through 4 s."
+      ],
+      "peak_V": 1.6653345369377348e-16,
+      "change_V": 1
+    },
+    {
+      "name": "same",
+      "count": 50,
+      "cut": 155,
+      "lane": 0,
+      "diff": {
+        "input": -1,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": null,
+      "words": [
+        "The inputs match",
+        "That level was already present for the whole interval. Try the other level."
+      ],
+      "peak_V": 1.6653345369377348e-16,
+      "change_V": 0.5800000000000001
+    },
+    {
+      "name": "precision",
+      "count": 50,
+      "cut": 64,
+      "lane": 0,
+      "diff": {
+        "input": 65,
+        "gate": -1,
+        "output": -1,
+        "apart": 0
+      },
+      "search": null,
+      "words": [
+        "Same output",
+        "The filtered readings never made a different decision. Try holding this level longer."
+      ],
+      "peak_V": 3.3306690738754696e-16,
+      "change_V": 0.019999999999999962
+    }
+  ],
+  "rawSha256": "d87c9b0502cae4469f88843fbc83ce0e404893441f5436975f4829acac1d731b"
+}

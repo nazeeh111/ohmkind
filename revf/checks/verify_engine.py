@@ -12,7 +12,7 @@ from card import unpack,inspect,adverse,require
 root=Path(__file__).resolve().parents[2]
 
 
-def lane(l,c):
+def lane(l,c,steady=None):
     """Integrate both voltage states with a 2x2 matrix exponential."""
     r=l['r']*(1+c[0]*.01)
     cap=l['c']*1e-9*(1+c[1]*.10)+1.8e-12
@@ -34,7 +34,7 @@ def lane(l,c):
         initial=int(l['side']=='low')
     else:
         initial=min(.99,level+.28) if l['side']=='low' else max(.01,level-.28)
-    x,y=ratio(initial)
+    x,y=ratio(initial if steady is None else steady)
     def advance(u):
         nonlocal x,y
         xx,yy=ratio(u)

@@ -1,39 +1,84 @@
 {
   "method": "Application SVG via AppKit. No browser or hardware.",
   "sources": {
-    "fern-1440.svg": "b200fda0d1df407b6091f2cb6f88ab5c39a4eb38d4812495dc08ff37a346e582",
-    "fern-390.svg": "a6f8edf5c04c3a7b8249c5ae5f9202fc1dc408cf2e8b8831ac427ec785fc99e3",
-    "finish-1440.svg": "bf0c238bd8d6902dd3de3999cf7a114b2f49f72ab98794e130f5fe2e50c52bad",
-    "inside-1440.svg": "e4b81f4b536c3caebe9709a99db97458bdb69c93e8b425aa3103969dac25fe0b",
-    "inside-390.svg": "00c1d02c52413330635969f6647803602fcb98e46760b8bb1725943e1187354a",
-    "new-1440.svg": "7e5cb4e599e832a8c942f1fa7dd1f1ce4360df811cdf9e63755350d130ae2344",
-    "teach-offer-1440.svg": "83746a77245cddd2dcba4531efd7d536b7aff6da9b3e06b7362af8b8f51f2a86",
+    "case-history-1440.svg": "1bb0e2331a81ebb19666dff3d0e62586ae98527fe023b0af069423c1983ad549",
+    "case-review-1440.svg": "210412df7eaeb1de652c4c0dd685b329145eadd962f43ef08b8abc187c7356d0",
+    "case-review-390.svg": "bb4ef086d7bcc3a97af634bfffb7acebbb41a5bdc0f3ad74eb956e7fd973a11e",
+    "fern-1440.svg": "11b3933d209c6fe49c617d8e4015e59096b7dc64182e74a097402e58469da595",
+    "fern-390.svg": "aac96d9b1e8ac2a874d79c2a968cd437f6d28026dc91f33ffc1f10213509886e",
+    "finish-1440.svg": "ed1fca7c908da4fc51759227e68abb5b3de05a1db0f771fbba83b09ca0a0cac3",
+    "inside-1440.svg": "d6c6068d55cf64181ee41a8e0e9a9b5437f2fd6b40f16939a28e324eb3cfdad3",
+    "inside-390.svg": "b1d77f9c8f6dca13818af2113f91b18e6608260ff9da78cc3d917384618be297",
+    "new-1440.svg": "4b095c4d3284fba3ff6c76fcd74aca59011a45686f49f1b010fe8b9cfcced219",
+    "teach-offer-1440.svg": "aacfdc2b22653267efa4aba8ec1d99634bc70a54015b73d9de597272195f2f58",
     "teach-offer-390.svg": "d8bf789908507e2bb573cf1f27eaa1a2c7f367ceb4bb41ff3026cd750bf7dba6",
-    "teach-diff-1440.svg": "6a44b7a4f6bd7965286557fcb355803b66c000189412cea35d645509bfb6ae27",
-    "angle-1440.svg": "08698ccfd9123247d403c2e6470fc35f75008b8ab91520426b1ee5167e385800",
-    "circuit-1440.svg": "fc236782df828a749d8dc45299e047150e55e770f2d40119b7c1b6131947fc36",
-    "practice-probes-1440.svg": "620178f286e98d2d20d1f3153e9f0257a2119f049b42d072540aea3de4c7667f",
+    "teach-diff-1440.svg": "b8f74cf6a208433891408e9c0c17054ded3377c5c95bda4d0207c89c1a0f9030",
+    "angle-1440.svg": "2a9f13eb2076b928497ea8e64441fc733c68d8044f7822e7508f2d06729c3fd3",
+    "circuit-1440.svg": "17ddf5fe51304e542be6854d7855272e66e2c34cb695d43bca8755e40e5fcfe5",
+    "practice-probes-1440.svg": "5629ea935f66d00b73d1165e91cbf5df500db16efd04796c6d62de4a14c79b11",
     "practice-probes-390.svg": "ac28d61401907ee0edd3f8f46a38d850d21385428660949c4ca5f11dfe23d23b",
-    "repair-success-1440.svg": "7272c0c21ad1deb6b989d3b9629cdedc357d870c5fa4aaaa163b11b544b0c0c6",
-    "probe-1440.svg": "6fa36161d563d761ffec7ff8b239cb700fc01fd69d04b20b7c197eac71a56f79",
-    "stock-1440.svg": "57dd83c17097a8ace931c1db575692eeac6c239fec65d851d81457036f84424d",
-    "ad2-fit-1440.svg": "18d2066059cb725ee034ccabb0d45b323115de669664a66e54cabb5dc6afc5b7",
-    "contact-fixed-1440.svg": "9849f125c365e4faedd7cfc547e4a3fdf37b2954d6c34ddd25d0d5f73c1c3a1e",
-    "contact-fixed-390.svg": "ead2a7757c2685829ea8eb232242f8c125a7813198a42d8abc96e4f0c13ae975",
-    "from-asc-1440.svg": "ebb559221515cee8cb16e95b809c819ea891c5c00c8dcea33cada3cfc4d7fe97",
-    "comparison-1440.svg": "c4d585d98797e92eeabc01787d3380f081d0c174e386dcf95f3a695f371780e8",
-    "shelf-preview-1440.svg": "448d4e5581189815188a3f406faa11304f59c32fbf50cb72add9ba4f4b006bcb",
+    "repair-success-1440.svg": "8e3919325fc2ca893178e2611ef60a6987f9577da8f640accb5a6ba6fa70533e",
+    "probe-1440.svg": "413ee085db54a19dbfde24c40dd75fea422280596d3988f78024f7982d1133b1",
+    "stock-1440.svg": "edb09d884c3ae48f655348a8cf7a66eaf2c9b7d5aae0e9cf2517a2e13c6a06a3",
+    "ad2-fit-1440.svg": "f3315738de7081ff3cd90519686b03747626af3ee8a908b00c3ef52228d76321",
+    "contact-fixed-1440.svg": "e6d9405cd20fc5f766f5ec433ee3d538b532b8bc1850f3d78090e42d85b6b17d",
+    "contact-fixed-390.svg": "9ed0d5648b3b430cebfd79ac66b42d81c81f1026eef310f7cfe649465dafeee1",
+    "from-asc-1440.svg": "9d4df7f9691917b51943e8220502e1a641b1d1e6414d7fc19e85e2ff4d84d140",
+    "receiver-1440.svg": "754f7b686f046a56206e3a4cd68064b7543be14cac8b86de670f026057320838",
+    "receiver-masked-1440.svg": "3ae3ce02e27011705d8a951edf2f0be1653e4b923c31ea8292dad96bfeb80932",
+    "receiver-board-1440.svg": "2b482b69da734fc0fce86bd1f4ae0cd9fd52f8a5e8ff60dd3657db1bd263fc2a",
+    "fit-home-1440.svg": "c35a727b85fabf6a35658edba00748e9fc5425047f8c9189bf9a4cccb5a1e4a5",
+    "fit-arrived-1440.svg": "7df19cfcb86e067727fc973b9eab71f818ec0e45fd33e257a8c13ff9c513046a",
+    "fit-inside-1440.svg": "37e24e60045b2ba000fde102841d8e18e68b80b05d15bc61fdfbcbdd6e3e0b2f",
+    "experiment-shadow-1440.svg": "373d92edc5eb146ffef1d9d684ee9d4a94584c8aaaca136655633d957416f21b",
+    "experiment-shadow-390.svg": "c5ef097531528a64ed03f7b478d4f3f1bcf60251f09f0638a3577224c836731f",
+    "experiment-hold-1440.svg": "5c3a7fa2b0d7a4a5c480a27a4720d71c6b8e2557e2444c87532df367e212dd1f",
+    "experiment-hold-390.svg": "369320ee1b1bcc5fc5d79a321bc61e3d1ca99f7b344c85a13a23afe4544bb375",
+    "comparison-1440.svg": "2e95317269f02da60e4b1d364660340adc1f7ee223ccbfc6a70288133d4c038e",
+    "shelf-preview-1440.svg": "8d6d2d33c857336fbca493f160f9c884e390abc83eaa604f69f3e21e6d36c6c3",
     "hello-1440.svg": "ff977dcbd502a8f3b5a3d7801ffc518383f885c98d6abf551782926b59a5c93d",
-    "hello-390.svg": "14efe7080df4a32ecb659d3c0e8abbb6450c8d2cfb0b14fdfc9fed340258b4b8"
+    "hello-390.svg": "14efe7080df4a32ecb659d3c0e8abbb6450c8d2cfb0b14fdfc9fed340258b4b8",
+    "help-1440.svg": "3c78d93964dd34825e643759e706888db1d48363148c3f8adbe6f8250c8aff0a",
+    "help-390.svg": "73bab72c15d11cc14a1d317cee08fdd9d93bd9a092e8745d922b42992132b5e6",
+    "lesson-shadow-1-1440.svg": "6dbbf2ed4adacab93c5f410b7004575e6d30e19f847cfdbfeb7f15f8ecf7a646",
+    "lesson-shadow-1-390.svg": "4c18983dc8961c921851afc4d3780e08ace21ba39c5c4c4e0bfc816ce33f4549",
+    "lesson-placement-1-1440.svg": "9e1f86b36f7472a14888c6d7daaf08a5861a09de14c306c2015b2b4bf4b82058",
+    "lesson-placement-1-390.svg": "1b8d456bf0f6bffcaee7979c9f0cada00be99993b9f5ceff9f660b42025b1956",
+    "lesson-repair-4-1440.svg": "dd7b50afe33e6630c69c0c2a1bc304862c4a196070a4409f47e8930957548f21",
+    "lesson-repair-6-1440.svg": "84a3104dd25682fd6b013bf91414d4d067bd150d27516d573361ca93d15ca515"
   },
   "previews": {
+    "sequence.png": {
+      "svg": "case-history-1440.svg",
+      "pixels": [
+        1440,
+        1350
+      ],
+      "sha256": "47f317f0db4241385455137ba9ff3f38a12404865631719e977cb5f95c48dc1b"
+    },
+    "sequence-review.png": {
+      "svg": "case-review-1440.svg",
+      "pixels": [
+        1440,
+        1350
+      ],
+      "sha256": "402d005cb62c07f79cb1f4de597419226f08be8296b4302787c63eaff826942a"
+    },
+    "sequence-review-phone.png": {
+      "svg": "case-review-390.svg",
+      "pixels": [
+        390,
+        2279
+      ],
+      "sha256": "f5cf29813af5309f0bf4fdd43b53bc06f5a891d0a70bea0507d0f69c03c98df4"
+    },
     "studio.png": {
       "svg": "fern-1440.svg",
       "pixels": [
         1440,
         1045
       ],
-      "sha256": "5c60946570551321cece9be4b5b24aeec6369074cf5e5de3953b5163f9f1ee83"
+      "sha256": "10878466a9576a231ef28b62afebd0a41cc8bc4e0c8b11f5b561b94243e8458f"
     },
     "studio-phone.png": {
       "svg": "fern-390.svg",
@@ -41,7 +86,7 @@
         390,
         1598
       ],
-      "sha256": "20d7b1876a411e51e17b41ed2bc61f4c4f82f5c3e9e118575de1ac28be9c75c7"
+      "sha256": "0bf2f6c8ad082ef034f39ab9d0d64cffd86d8abea01d39ad827331a41e84d8c8"
     },
     "raised.png": {
       "svg": "finish-1440.svg",
@@ -49,7 +94,7 @@
         1440,
         1045
       ],
-      "sha256": "118cdcc55e1c7d3caf09d5e56315e7dbf9cfb2d5eaf970f781ff823075c4b990"
+      "sha256": "5b58b54241a65b7efc2dfdc01d08d87480bebd924cf860d1815c8567a6ebb387"
     },
     "inside.png": {
       "svg": "inside-1440.svg",
@@ -57,7 +102,7 @@
         1440,
         1045
       ],
-      "sha256": "3ccf959ff795dbd81f421275e91d9cc782ef49001f1ac5a1dd4a72ef3d34ffe7"
+      "sha256": "285acf1b06f31db584d1494d9fb7f9171f79c494656e980df66cfb756e4c1e4c"
     },
     "inside-phone.png": {
       "svg": "inside-390.svg",
@@ -65,7 +110,7 @@
         390,
         1716
       ],
-      "sha256": "b9e4ec3690d194051a9f87fa38537ecb3827d307f025ca4806a6ce4e98a8b528"
+      "sha256": "52a879ddd189192cd707f0df0b8b3b1b9af68e60297d5ad5f9e16942145043c4"
     },
     "examples.png": {
       "svg": "new-1440.svg",
@@ -73,7 +118,7 @@
         1440,
         1214
       ],
-      "sha256": "e9fd5b27bd94e8b517d77936a084883d0c9d8ff3538cbfcb2e6a9830e9cc50c1"
+      "sha256": "0190dffa093071544d28abf6cfbf215ebb89f977977119619586f81dd7c01dc8"
     },
     "teach.png": {
       "svg": "teach-offer-1440.svg",
@@ -81,7 +126,7 @@
         1440,
         1103
       ],
-      "sha256": "b5f4407abe22fd5306ac24ac2c1cb31cde6191662d8007c36d27041242f557fc"
+      "sha256": "7e99cd69d33689515d6071e415f70af4cc63a99ddd547d9f18072d3200f2868e"
     },
     "teach-phone.png": {
       "svg": "teach-offer-390.svg",
@@ -97,7 +142,7 @@
         1440,
         999
       ],
-      "sha256": "5b5021007e18c962794cc3ac9cd066f3d4bf5e7575e67f8edc4dd70a687031a4"
+      "sha256": "40de6bf9e60cd4aed39cf04798733f54db1fa97d040233c92d41a451ce8e4dd2"
     },
     "pcb.png": {
       "svg": "angle-1440.svg",
@@ -105,7 +150,7 @@
         1440,
         1125
       ],
-      "sha256": "f319d3f6659d7eb172a0bf7c827f93e1e7841cf3e888ee5785c4ab7f21c28c58"
+      "sha256": "31be89d2c991b0c57edfb1c94e7c3f5c9d28b302dd40d25917764d2a88b5aff3"
     },
     "circuit.png": {
       "svg": "circuit-1440.svg",
@@ -113,7 +158,7 @@
         1440,
         1121
       ],
-      "sha256": "c4ddca0124a2481928e72efcd0d788a176df78297aebd211515fcb301d9551d1"
+      "sha256": "6c5248a883ed942b02e1b7f27ab277377089f3c39cba72da44969618f196d9c6"
     },
     "assembly.png": {
       "svg": "practice-probes-1440.svg",
@@ -121,7 +166,7 @@
         1440,
         1279
       ],
-      "sha256": "c6afddca52389a7755abee9553eb6651db2c26a6b296832fdddffe2753d4d6c0"
+      "sha256": "719b8523ec4dad5e210bb53927e3c823166a6b63dbf14c189bc842380b4d5d13"
     },
     "assembly-phone.png": {
       "svg": "practice-probes-390.svg",
@@ -137,7 +182,7 @@
         1440,
         1737
       ],
-      "sha256": "fd083665dcab982be1135c29556c049d96bd839857057f6f1ac38be135296c48"
+      "sha256": "01105459de75f09a65af2955d3a2789904220592581a33d78d92a9bc5a95e11f"
     },
     "probe.png": {
       "svg": "probe-1440.svg",
@@ -145,7 +190,7 @@
         1440,
         1187
       ],
-      "sha256": "8fbe71a90016f602c30b7af6d68df544d359a3f0be1149b37a22db431a9ac836"
+      "sha256": "4d040242f718e123d7897b65c31c8dae186afa67be722446b60f34bd34a780ab"
     },
     "parts.png": {
       "svg": "stock-1440.svg",
@@ -153,7 +198,7 @@
         1440,
         1361
       ],
-      "sha256": "1abc193b1f93ddfe251b54f649908c72f87fa515b5eccb73c150d13546eee82f"
+      "sha256": "e3956e924a71755a0c5e42ae830d00555fb871dd310604cb524ff204752b3045"
     },
     "scope.png": {
       "svg": "ad2-fit-1440.svg",
@@ -161,23 +206,23 @@
         1440,
         1428
       ],
-      "sha256": "38378d4d71391c364e6aef31ddfe7d3fdeb016eb022e273a7a26fa124670bed8"
+      "sha256": "a6ad08e57a77975a2afe42e56e869379f4478257ef6fbae105a32646f555a2be"
     },
     "contact.png": {
       "svg": "contact-fixed-1440.svg",
       "pixels": [
         1440,
-        1431
+        1441
       ],
-      "sha256": "45a38f5907622f2475b9d941becaf4d8a28d17e11b785c0aa53acdf20a9f28ea"
+      "sha256": "132b13286552e476ce96ea160c6f7cfd291f1bab9a7d168c85d7d335812e4bc8"
     },
     "contact-phone.png": {
       "svg": "contact-fixed-390.svg",
       "pixels": [
         390,
-        2091
+        2101
       ],
-      "sha256": "3d3e29d22d3e91f6eae85c1ddd4c8138c085feba8b9fcbf6264705b9a84aac1e"
+      "sha256": "edbd0601c397d4345d7cd5a00b7d37a7d16a86c75312029ed8179e475e8b90a6"
     },
     "review.png": {
       "svg": "from-asc-1440.svg",
@@ -185,7 +230,87 @@
         1440,
         1021
       ],
-      "sha256": "738729f947de4de20167b82fc52a1165e59a29b704e2aed9c37dbb3807ee05e8"
+      "sha256": "92a4ca5af23d2a5d4ff3ee9774ef3eecda06726b09470f439f2e3dfbbd9f1697"
+    },
+    "receiver.png": {
+      "svg": "receiver-1440.svg",
+      "pixels": [
+        1440,
+        1003
+      ],
+      "sha256": "7a7f9eedc8b0ddd3bd1e9a46d815999234137e1f09227ef5592aa99350cea57d"
+    },
+    "tap.png": {
+      "svg": "receiver-masked-1440.svg",
+      "pixels": [
+        1440,
+        1003
+      ],
+      "sha256": "98cd7d39499299dd74aa4a78dceaae4b5b57648f90982529dd8798a027c571d3"
+    },
+    "receiver-board.png": {
+      "svg": "receiver-board-1440.svg",
+      "pixels": [
+        1440,
+        1211
+      ],
+      "sha256": "5f21968bc0db7f71ebd32118904f4642ea325fef463d202ecde1d9537f0beb6c"
+    },
+    "desk.png": {
+      "svg": "fit-home-1440.svg",
+      "pixels": [
+        1440,
+        878
+      ],
+      "sha256": "3a2b0b738b3c409e19692671613cc0cace5e304c35daeae21a4ba5d8dda52392"
+    },
+    "desk-flag.png": {
+      "svg": "fit-arrived-1440.svg",
+      "pixels": [
+        1440,
+        878
+      ],
+      "sha256": "4db0091a094b5fa4fd91b8c00b06ce3c07470102de40e785d35800e1adcf210f"
+    },
+    "desk-path.png": {
+      "svg": "fit-inside-1440.svg",
+      "pixels": [
+        1440,
+        788
+      ],
+      "sha256": "5460dfb73256e287779a1e24a31f93dc608fcd4becc55ac128616251e0b1d62e"
+    },
+    "what-if.png": {
+      "svg": "experiment-shadow-1440.svg",
+      "pixels": [
+        1440,
+        1121
+      ],
+      "sha256": "263ea5f98a9de8d9c0a3d03cad5cfc07411f45837fd73771096c21cd965a150a"
+    },
+    "what-if-phone.png": {
+      "svg": "experiment-shadow-390.svg",
+      "pixels": [
+        390,
+        2121
+      ],
+      "sha256": "3bb3ae583d8cf3bbfb33bbab7fee63e9de73fc698c00f2920e6769cc27a2b608"
+    },
+    "threshold.png": {
+      "svg": "experiment-hold-1440.svg",
+      "pixels": [
+        1440,
+        1150
+      ],
+      "sha256": "8f9fa7ad41aba19ce1d1d9c89bccddfe215e95256486e8d1136ecbf1ded379fe"
+    },
+    "threshold-phone.png": {
+      "svg": "experiment-hold-390.svg",
+      "pixels": [
+        390,
+        2227
+      ],
+      "sha256": "ad683deb6923de091f5c09e9b3d51343a31805e9dd8a4fb4209f2dd8079b124c"
     },
     "timing.png": {
       "svg": "comparison-1440.svg",
@@ -193,7 +318,7 @@
         1440,
         962
       ],
-      "sha256": "72930026c355210a10b545774a0c38f102d085b57bb087512a7d7441df99a044"
+      "sha256": "c12da93a8fa0b68555b76c2d8d5325f7c142c6e4442c40891b200782ecd7ae27"
     },
     "shelf.png": {
       "svg": "shelf-preview-1440.svg",
@@ -201,7 +326,7 @@
         1440,
         768
       ],
-      "sha256": "96dcb917c3cd7c95827ccf206d01c5e3dc0078d413fb2bb88d2cfad9ceae1743"
+      "sha256": "749fdae86edefd8e57afc4cc07bd8f3ff57d9d18bfbebf38d1c5de737d1891da"
     },
     "intro.png": {
       "svg": "hello-1440.svg",
@@ -218,10 +343,74 @@
         1872
       ],
       "sha256": "5bdf74fce430c2ff38d7af3544351ce599dffd92eb9e390eb7966abf0c42d171"
+    },
+    "guides.png": {
+      "svg": "help-1440.svg",
+      "pixels": [
+        1440,
+        1332
+      ],
+      "sha256": "63df979787e040d1b92f2a38d68ccf5e3ed879018cbad3609524758d099fc11f"
+    },
+    "guides-phone.png": {
+      "svg": "help-390.svg",
+      "pixels": [
+        390,
+        2707
+      ],
+      "sha256": "6006b771dff24ee8d8c6991311d0fb6772f25b3da3ea09c517f648e0b9fc9051"
+    },
+    "guided-shadow.png": {
+      "svg": "lesson-shadow-1-1440.svg",
+      "pixels": [
+        1440,
+        1120
+      ],
+      "sha256": "326c623e4e318873c9bdc3ecdd23a0180e7625101705acaadde85ec14a895291"
+    },
+    "guided-shadow-phone.png": {
+      "svg": "lesson-shadow-1-390.svg",
+      "pixels": [
+        390,
+        2159
+      ],
+      "sha256": "03ad5f6cf31de4e0c7d308e2517765ad54ec2fec821cb6697bd314cd087702a5"
+    },
+    "guided-assembly.png": {
+      "svg": "lesson-placement-1-1440.svg",
+      "pixels": [
+        1440,
+        1082
+      ],
+      "sha256": "58ca7bfc0e79f39d7235ee0db9490ab47b8cde0aae9500ff59a2e4cc0e1085ca"
+    },
+    "guided-assembly-phone.png": {
+      "svg": "lesson-placement-1-390.svg",
+      "pixels": [
+        390,
+        1770
+      ],
+      "sha256": "fd8ae61f398661842425174523d3bb86f785853a73eb4043bf302c3654c23873"
+    },
+    "guided-repair.png": {
+      "svg": "lesson-repair-4-1440.svg",
+      "pixels": [
+        1440,
+        1689
+      ],
+      "sha256": "3b59e395339736c1a8f22e8747f858d04f8b63cf8bd2b0b6f5e902a9be292af8"
+    },
+    "guided-finish.png": {
+      "svg": "lesson-repair-6-1440.svg",
+      "pixels": [
+        1440,
+        1720
+      ],
+      "sha256": "29ba575b1ff4cc6bedf89300371c4b08eb49049a8f6c7d1234948de92441d30e"
     }
   },
   "typography": {
-    "files": 242,
+    "files": 380,
     "fonts": [
       "HelveticaNeue",
       "HelveticaNeue-Bold",
@@ -229,9 +418,9 @@
       "Menlo-Bold",
       "Menlo-Regular"
     ],
-    "labels": 14186,
+    "labels": 24464,
     "messages": []
   },
-  "desktopSHA256": "4ca7033d08434e028286b40a4c4a9debc0add25519c504dd87dea79a5b031ac2",
-  "welcomeSHA256": "20b298317a500d153c0996de7eba49417283d944a3f1771fac92c19b18091688"
+  "desktopSHA256": "8a7df1fd4ba8373584d0a47df51b2e4230412b81f1c6963fd3352282e1ac5d69",
+  "welcomeSHA256": "c69990c4c146bef33714e82015efdd05a3577fabcef6727a91aedbd9f2c6eb5a"
 }

@@ -83,7 +83,7 @@ Object.assign(glyphs,{
 })
 function navRailF(g,f,z,reader){
  const {x,w,iw,top,mobile,wide}=z,t=shellG,right=x+iw
- const chrome=mobile?54:62,cy=chrome/2
+ const chrome=mobile?54:z.fit?50:62,cy=chrome/2
  const stamp='Open my projects'
  if(mobile){
     buttonF(g,5,cy-22,44,'f-page:more','','quiet','menuE','Find a tool or project')
@@ -120,7 +120,7 @@ function navRailF(g,f,z,reader){
  }
  g.line(0,chrome,w,chrome,'#e7ebe6')
  const labels=['Device','Rule','Circuit','PCB','Code','Tests']
- const secondary={probe:'circuit',stock:'circuit',practice:'lab',debug:'lab',records:'lab',example:'check',tune:'rule',inputs:'rule',teach:'rule',timeline:'home',insight:'home',replay:'home'}
+ const secondary={receiver:'circuit',experiment:'home',probe:'circuit',stock:'circuit',practice:'lab',debug:'lab',records:'lab',example:'check',tune:'rule',inputs:'rule',teach:'rule',timeline:'home',insight:'home',replay:'home'}
  const area=secondary[f.page]||f.page
  const nav=navF.slice(0,6).map(([id,label,icon],i)=>[id,labels[i],i?icon:'homeG'])
  if(wide)nav.push(['lab','BenchGuide','pinF'],['labs','Labs','labF'],['agent','Review','agentF'])
@@ -149,18 +149,19 @@ function navRailF(g,f,z,reader){
        g.circle(right-264,y+h/2,4,'#00715e')
        g.label(right-252,y+h/2+5,'Simulation',14,'#365e53',500)
     }
-    if(f.page==='check')buttonF(g,right-142,y+3,142,'f-page:files','Project files','quiet','save')
-    else buttonF(g,right-142,y+3,142,'f-test',checkedF(f)?f.checked.pass?'Retest':'Review tests':'Run tests','quiet','testsF')
+    if(f.page==='check')buttonF(g,right-142,y+(z.fit?1:3),142,'f-page:files','Project files','quiet','save')
+    else buttonF(g,right-142,y+(z.fit?1:3),142,'f-test',checkedF(f)?f.checked.pass?'Retest':'Review tests':'Run tests','quiet','testsF')
  }
 }
 function topF(g,f,z){
  const t=shellG,x=z.x,w=z.iw,tab=tabsF.includes(f.page),small=z.mobile
- let y=z.top+(small?6:16)
+ let y=z.top+(small?6:z.fit?10:16)
+ if(f.page==='experiment')return experimentTitleF(g,f,z,y)
  if(f.page==='home'&&z.split)return y
  const back=tab?'':f.page==='more'?'Close':'Back'
  if(!tab){
    buttonF(g,x-5,y,88,'f-back',back,'quiet','leftF')
-   const art=f.page==='records'?'File viewer':['debug','practice'].includes(f.page)?'Board practice':'Project rev '+f.rev
+   const art=f.page==='receiver'||f.page==='probe'?'Simulation only':f.page==='records'?'File viewer':['debug','practice'].includes(f.page)?'Board practice':'Project rev '+f.rev
    g.label(x+w,y+27,art,13,t.muted,450,'end')
    return teeF(g,x,y+47,w,pagesF[f.page],small?23:28,590,t.text)-7
  }
@@ -197,7 +198,7 @@ function deskFootF(g,z,f,y,s){
     buttonF(g,z.x+2*n,y+6,n,'reader',s.reader?'Graphics':'Text view','quiet',n>=105?'textE':'')
     return y+61
  }
- const yy=Math.max(704,y)
+ const yy=z.fit?y:Math.max(704,y)
  g.line(z.x,yy,z.x+z.iw,yy,t.border)
  g.label(z.x,yy+32,'No hardware connected',13,t.muted,450)
  buttonF(g,z.x+z.iw-246,yy+4,114,'f-page:help','Guide','quiet','helpE')

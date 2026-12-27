@@ -1,0 +1,4556 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>./lead.kicad_sch</source>
+    <date>2026-12-27T03:35:26</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Phase lead receiver</title>
+        <company>Ohmkind   /   Keep unpowered</company>
+        <rev>D study</rev>
+        <date/>
+        <source>lead.kicad_sch</source>
+        <comment number="1" value=""/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>100n</value>
+      <footprint>Ohmkind:0603_2</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="C1" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4d08ef03-bda8-5a73-bfe5-7fb703b4d9b0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>100n</value>
+      <footprint>Ohmkind:0603_2</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="C2" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>57e7cb98-df48-550a-b395-60448b1e4e1e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>100n</value>
+      <footprint>Ohmkind:0603_2</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="C3" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6603f17d-a849-5e8f-8946-fab309a813e2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="CB1">
+      <value>1u</value>
+      <footprint>Ohmkind:0603_2</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="CB1" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>54fe0e5e-01d2-54fd-8a3a-e08f52fbf29a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="CF1">
+      <value>3.3n C0G 5%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="CF1" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>35dbc54f-3384-550f-b6da-e9214fbcfe7c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="CF2">
+      <value>3.3n C0G 5%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="CF2" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e9f6f6eb-e6ba-5061-a967-09c9887b6d23</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="CF3">
+      <value>3.3n C0G 5%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="CF3" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c567a419-db20-575c-95fc-6975d56e47c5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="CF4">
+      <value>3.3n C0G 5%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="CF4" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3f567fd3-4e27-5a02-b18b-15714cb89616</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="CF5">
+      <value>3.3n C0G 5%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="CF5" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>811aa6f1-c417-59b7-8a75-c175d6cda9e1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="CF6">
+      <value>3.3n C0G 5%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="CF6" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6e5734e8-02fa-5f12-a7c2-7aab88a9c7c3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="CF7">
+      <value>3.3n C0G 5%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="CF7" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bd0d3d2f-9955-5203-8ea3-62cf48b7c0bd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="CF8">
+      <value>3.3n C0G 5%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="CF8" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>220e52f2-8b0d-5464-ae02-ceac739fb3d4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="CF9">
+      <value>3.3n C0G 5%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="CF9" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>933fe962-fc92-5850-aacf-f2688195f98c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="CF10">
+      <value>3.3n C0G 5%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="CF10" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e4abfa95-7239-5c47-8f92-b458c0ea4c91</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="CF11">
+      <value>3.3n C0G 5%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="CF11" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1ada6097-4d43-5be5-a704-ca3eb930fcf0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="CF12">
+      <value>3.3n C0G 5%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="CF12" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0c48d9b3-4519-5be9-8105-b7513fe18fcd</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="CM4">
+      <value>100n</value>
+      <footprint>Ohmkind:0603_2</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="CM4" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3efe8dbd-0262-5860-8809-d9b1f15f7bb9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="CM5">
+      <value>100n</value>
+      <footprint>Ohmkind:0603_2</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="CM5" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>89cc9e67-ef3b-543b-a9ea-d3a19ea19e01</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D1">
+      <value>BAV199</value>
+      <footprint>Ohmkind:SOT23_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="D1" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5036d45c-2e1f-5ab3-ae9b-fec5b73acd68</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D2">
+      <value>BAV199</value>
+      <footprint>Ohmkind:SOT23_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="D2" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>743a2ce1-c0d4-5c0f-80e0-074dd34836d0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D3">
+      <value>BAV199</value>
+      <footprint>Ohmkind:SOT23_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="D3" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f2d2b378-b873-50d4-a277-845489073760</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D4">
+      <value>BAV199</value>
+      <footprint>Ohmkind:SOT23_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="D4" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>682344af-0737-5bb3-b622-37a2ef5e52e6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D5">
+      <value>BAV199</value>
+      <footprint>Ohmkind:SOT23_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="D5" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a88647a2-04bd-545f-8c77-1a9d5f7926bf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D6">
+      <value>BAV199</value>
+      <footprint>Ohmkind:SOT23_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="D6" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7786c2e4-6bb9-54b1-8090-a5793b2a5ee4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D7">
+      <value>BAV199</value>
+      <footprint>Ohmkind:SOT23_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="D7" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1956bce9-13d2-56f2-8ceb-de389fbdec03</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D8">
+      <value>BAV199</value>
+      <footprint>Ohmkind:SOT23_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="D8" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>aaf9272b-7a87-5a7b-a213-4585d4fbe702</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D9">
+      <value>BAV199</value>
+      <footprint>Ohmkind:SOT23_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="D9" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8f77feb8-8039-5f2b-b3b4-cb66978aba24</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D10">
+      <value>BAV199</value>
+      <footprint>Ohmkind:SOT23_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="D10" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7ba7142f-8c74-5a3c-837e-dd13028791a5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D11">
+      <value>BAV199</value>
+      <footprint>Ohmkind:SOT23_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="D11" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7512ec8c-ae0e-5d6e-ab14-43234a56cf24</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D12">
+      <value>BAV199</value>
+      <footprint>Ohmkind:SOT23_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="D12" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dd299442-9388-5565-a161-89d75cdba5f1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>Dock pair scope</value>
+      <footprint>Ohmkind:PTH_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="J1" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>311c242c-7cb6-5b66-b1b9-62abf776e2f7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J2">
+      <value>Dock pair scope</value>
+      <footprint>Ohmkind:PTH_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="J2" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>db99837d-43a2-5d22-b060-397e66801ac7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J3">
+      <value>Dock pair scope</value>
+      <footprint>Ohmkind:PTH_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="J3" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>833ca228-f1d4-5b5f-8507-56fa8db8e098</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J4">
+      <value>Dock pair scope</value>
+      <footprint>Ohmkind:PTH_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="J4" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>72e76df9-5d17-5abe-9fea-ca9f23eb7172</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J5">
+      <value>Dock pair scope</value>
+      <footprint>Ohmkind:PTH_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="J5" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>98a9a77d-83b5-50c8-ae6c-848933c56be0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J6">
+      <value>Dock pair scope</value>
+      <footprint>Ohmkind:PTH_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="J6" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bcf2477c-083c-501d-ac23-a5dc88f53b41</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J7">
+      <value>Dock pair scope</value>
+      <footprint>Ohmkind:PTH_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="J7" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cd6a1774-2758-56fe-ba44-2d67a6ac86e9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J8">
+      <value>Dock pair scope</value>
+      <footprint>Ohmkind:PTH_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="J8" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dc487a3c-f3c6-5de3-b600-96be1e065a2b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J9">
+      <value>Dock pair scope</value>
+      <footprint>Ohmkind:PTH_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="J9" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2612c4e1-36b7-5be0-a69a-055a63567638</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J10">
+      <value>Dock pair scope</value>
+      <footprint>Ohmkind:PTH_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="J10" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a86a0d49-f0a9-5074-b09d-ab5a6775ec10</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J11">
+      <value>Dock pair scope</value>
+      <footprint>Ohmkind:PTH_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="J11" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bba0f347-9079-5b0c-95a5-e5454dd6c9ba</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J12">
+      <value>Dock pair scope</value>
+      <footprint>Ohmkind:PTH_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="J12" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ab026d67-6b3d-55d3-8b12-ebf520c2d317</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="JC1">
+      <value>Captive solder pads</value>
+      <footprint>Ohmkind:PTH_2</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:PTH_2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="JC1" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>59b405ce-f90e-51f0-b71c-99ff49c93b88</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="JS1">
+      <value>Captive solder pads</value>
+      <footprint>Ohmkind:PTH_3</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:PTH_3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="JS1" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>399f18be-6392-5124-b95b-47991b5c57b8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RE1">
+      <value>10k</value>
+      <footprint>Ohmkind:0603_2</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RE1" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d6f330f1-e749-5d8d-bc94-39aec1567b34</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RF1">
+      <value>100R 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RF1" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>758d312a-61b2-53d8-b434-57fa609aa9ee</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RF2">
+      <value>100R 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RF2" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f89d9438-db3e-5b5f-9412-fe0908c9b0ae</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RF3">
+      <value>100R 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RF3" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>65db0ef6-faec-5aa9-b379-1d99cdbda833</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RF4">
+      <value>100R 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RF4" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7014be6e-ba1b-5ab3-b554-72bdb47270e4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RF5">
+      <value>100R 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RF5" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>efe30f3e-f174-58d5-ba29-d0fc0739b752</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RF6">
+      <value>100R 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RF6" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2114fdc6-180c-5498-a094-d1db25831ed7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RF7">
+      <value>100R 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RF7" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>491ab66b-81be-5aaf-b8a9-90d6af662f91</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RF8">
+      <value>100R 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RF8" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6336fa53-13b5-5aa5-8d96-8b2c02469dd7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RF9">
+      <value>100R 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RF9" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6a332fa8-b942-507b-8411-e50b35abcee3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RF10">
+      <value>100R 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RF10" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2fb1b00d-c033-51b7-9f44-52df878267dc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RF11">
+      <value>100R 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RF11" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5320c9c7-b8db-5f39-baa2-fb1a8f9ffa34</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RF12">
+      <value>100R 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RF12" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e023ca81-5dec-5be2-bace-24dda142bb25</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RG1">
+      <value>3.30k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RG1" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>43348729-f1e6-5922-9a80-769c75ca4f34</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RG2">
+      <value>3.30k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RG2" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>275b3b2f-79d7-55b7-b1bd-69a03825d8f2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RG3">
+      <value>3.30k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RG3" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>dd2e9c2b-9498-5049-b041-7e28bbc9686d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RG4">
+      <value>3.30k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RG4" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2a61e621-f24d-5e56-bedd-b6715e2f82ad</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RG5">
+      <value>3.30k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RG5" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>97a63156-2e58-593c-922f-d55131fca518</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RG6">
+      <value>3.30k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RG6" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8a7bd610-d738-52fc-ba47-b58f4396296d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RG7">
+      <value>3.30k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RG7" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>09cddad1-95b4-53a6-b494-01873827a9b1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RG8">
+      <value>3.30k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RG8" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>38ddf749-ad39-5f8e-a645-cfe597714896</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RG9">
+      <value>3.30k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RG9" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>21494916-e545-52d0-90f8-592e334f1e40</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RG10">
+      <value>3.30k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RG10" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1e8d3489-b3bb-5f65-8e4f-277de30b0190</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RG11">
+      <value>3.30k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RG11" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0566e374-3f0c-5ef5-a9a9-1f4e1999e3e1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RG12">
+      <value>3.30k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RG12" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>90dbc9b5-f4e9-5f90-865f-1081f6bc0cf9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RI1">
+      <value>4.7k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RI1" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ce2b708d-11ce-5279-90d6-c2d32e88c226</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RI2">
+      <value>4.7k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RI2" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1b198dc4-17b2-5571-a76f-92430a265219</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RI3">
+      <value>4.7k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RI3" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>efd00627-2dd7-5265-93b4-f192fc14965f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RI4">
+      <value>4.7k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RI4" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5da61277-2442-5dfe-b8d4-09a9511e20cb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RI5">
+      <value>4.7k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RI5" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>27e88b81-6592-570a-9086-bab3aafa7122</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RI6">
+      <value>4.7k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RI6" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>17a32f0f-bad0-51c2-851d-b63556bf6fe8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RI7">
+      <value>4.7k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RI7" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2e06b2b2-6324-51a1-b784-128fe8f5e9d8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RI8">
+      <value>4.7k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RI8" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>753a0d7a-20c6-51a2-9d75-f9a7e3432868</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RI9">
+      <value>4.7k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RI9" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2590cefb-f343-5d94-b773-428e98a02990</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RI10">
+      <value>4.7k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RI10" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7dee030c-1f7d-5b41-af47-6bb7dc800677</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RI11">
+      <value>4.7k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RI11" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>32f26ff9-9290-568e-be84-4436e765f3cf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RI12">
+      <value>4.7k 1%</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RI12" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ca778c27-655b-5ab5-af5f-e27171c27233</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RJ1">
+      <value>470R</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RJ1" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ff8340f9-1527-59a9-8b68-da041baeb52e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RJ2">
+      <value>470R</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RJ2" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>69513b2b-a4bd-5ac1-a6f5-9236ad59464e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RO1">
+      <value>330R</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RO1" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c0673f3b-e5f3-55ce-9423-8f78e45a106b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RO2">
+      <value>330R</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RO2" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3dedf6e8-cb85-590f-9e19-a2c4f6867191</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RO3">
+      <value>330R</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RO3" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9e42b490-6624-58b3-b976-0afebb18c2a8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RO4">
+      <value>330R</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RO4" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>76ea688b-981e-51c4-b8f1-cde3892f0e23</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RO5">
+      <value>330R</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RO5" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ae20f03c-b747-508b-b98e-02e3404a56e7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RO6">
+      <value>330R</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RO6" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fdbd9086-0eb4-5c87-a1b6-db90c43301a4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RO7">
+      <value>330R</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RO7" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6511f765-b865-5613-a592-511682e7706d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RO8">
+      <value>330R</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RO8" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>25d24fb9-80ba-503a-a90e-2839673ecbc4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RO9">
+      <value>330R</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RO9" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>69af0596-6b74-55d6-a751-8807a85bc7c6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RO10">
+      <value>330R</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RO10" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>04b6ff30-7dfb-545d-afab-5ff544a93944</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RO11">
+      <value>330R</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RO11" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ee216fa5-d7e9-5be5-8ac6-01ba1b4ec24a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RO12">
+      <value>330R</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RO12" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5990acba-e808-5551-9d42-bea00522d2da</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RP1">
+      <value>47k</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RP1" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e225108b-b065-5c47-b876-90cd7afa4619</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RP2">
+      <value>47k</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RP2" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e571dd34-65ce-522e-9fe1-ba2b28413614</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RP3">
+      <value>47k</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RP3" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>abf2e860-a124-50f6-9ab9-f13e0ce51db6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RP4">
+      <value>47k</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RP4" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ed031ec9-2dd4-555f-9d86-63b3d10aecc9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RP5">
+      <value>47k</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RP5" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d3715c29-d17e-558b-8f26-d835924ada00</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RP6">
+      <value>47k</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RP6" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4582d896-83fa-504b-8eda-2932ed6591e5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RP7">
+      <value>47k</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RP7" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b6063bf6-0564-5c22-a8ba-c03052d45bd5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="RP8">
+      <value>47k</value>
+      <footprint>Ohmkind:0603_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="RP8" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3d0fe7ec-5c01-56de-a2e2-0770fde40eb4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>TLV9064IDR</value>
+      <footprint>Ohmkind:SOIC-14_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:SOIC-14_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="U1" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ace4c237-0bb4-5984-80f6-2ff5f1b75ebb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="4"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="10"/>
+            <pin num="9"/>
+            <pin num="11"/>
+            <pin num="14"/>
+            <pin num="1"/>
+            <pin num="7"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>TLV9064IDR</value>
+      <footprint>Ohmkind:SOIC-14_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:SOIC-14_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="U2" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>de31643e-b662-5ed4-a06f-36b461eff869</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="4"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="10"/>
+            <pin num="9"/>
+            <pin num="11"/>
+            <pin num="14"/>
+            <pin num="1"/>
+            <pin num="7"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>TLV9064IDR</value>
+      <footprint>Ohmkind:SOIC-14_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:SOIC-14_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="U3" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>05a886aa-034d-52a5-8f69-78e08c7a4085</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="4"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="10"/>
+            <pin num="9"/>
+            <pin num="11"/>
+            <pin num="14"/>
+            <pin num="1"/>
+            <pin num="7"/>
+            <pin num="8"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U4">
+      <value>CD74HC4067M96</value>
+      <footprint>Ohmkind:SOIC-24_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:SOIC-24_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="U4" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c94a8570-c13d-5a18-838d-0a6cf1c8ee45</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="9"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="6"/>
+            <pin num="5"/>
+            <pin num="4"/>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="23"/>
+            <pin num="22"/>
+            <pin num="21"/>
+            <pin num="20"/>
+            <pin num="19"/>
+            <pin num="18"/>
+            <pin num="17"/>
+            <pin num="16"/>
+            <pin num="1"/>
+            <pin num="24"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="14"/>
+            <pin num="13"/>
+            <pin num="15"/>
+            <pin num="12"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U5">
+      <value>CD74HC4067M96</value>
+      <footprint>Ohmkind:SOIC-24_1</footprint>
+      <fields>
+        <field name="Footprint">Ohmkind:SOIC-24_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Ohmkind" part="U5" description=""/>
+      <property name="Sheetname" value="lead"/>
+      <property name="Sheetfile" value="lead.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>aff310e2-1a90-568e-b551-a27e81cd3479</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="9"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="6"/>
+            <pin num="5"/>
+            <pin num="4"/>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="23"/>
+            <pin num="22"/>
+            <pin num="21"/>
+            <pin num="20"/>
+            <pin num="19"/>
+            <pin num="18"/>
+            <pin num="17"/>
+            <pin num="16"/>
+            <pin num="1"/>
+            <pin num="24"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="14"/>
+            <pin num="13"/>
+            <pin num="15"/>
+            <pin num="12"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Ohmkind" part="C1">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Ohmkind:0603_2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="C2">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Ohmkind:0603_2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="C3">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Ohmkind:0603_2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="CB1">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">1u</field>
+        <field name="Footprint">Ohmkind:0603_2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="CF1">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">3.3n C0G 5%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="CF10">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">3.3n C0G 5%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="CF11">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">3.3n C0G 5%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="CF12">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">3.3n C0G 5%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="CF2">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">3.3n C0G 5%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="CF3">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">3.3n C0G 5%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="CF4">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">3.3n C0G 5%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="CF5">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">3.3n C0G 5%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="CF6">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">3.3n C0G 5%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="CF7">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">3.3n C0G 5%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="CF8">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">3.3n C0G 5%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="CF9">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">3.3n C0G 5%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="CM4">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Ohmkind:0603_2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="CM5">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">100n</field>
+        <field name="Footprint">Ohmkind:0603_2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="D1">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">BAV199</field>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="D10">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">BAV199</field>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="D11">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">BAV199</field>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="D12">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">BAV199</field>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="D2">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">BAV199</field>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="D3">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">BAV199</field>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="D4">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">BAV199</field>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="D5">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">BAV199</field>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="D6">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">BAV199</field>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="D7">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">BAV199</field>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="D8">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">BAV199</field>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="D9">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">BAV199</field>
+        <field name="Footprint">Ohmkind:SOT23_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+        <pin num="3" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="J1">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Dock pair scope</field>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="J10">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Dock pair scope</field>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="J11">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Dock pair scope</field>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="J12">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Dock pair scope</field>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="J2">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Dock pair scope</field>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="J3">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Dock pair scope</field>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="J4">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Dock pair scope</field>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="J5">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Dock pair scope</field>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="J6">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Dock pair scope</field>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="J7">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Dock pair scope</field>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="J8">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Dock pair scope</field>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="J9">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Dock pair scope</field>
+        <field name="Footprint">Ohmkind:PTH_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="JC1">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Captive solder pads</field>
+        <field name="Footprint">Ohmkind:PTH_2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="V" type="power_out"/>
+        <pin num="2" name="G" type="power_out"/>
+        <pin num="3" name="DIS" type="output"/>
+        <pin num="4" name="A0" type="output"/>
+        <pin num="5" name="A1" type="output"/>
+        <pin num="6" name="A2" type="output"/>
+        <pin num="7" name="A3" type="output"/>
+        <pin num="8" name="B0" type="output"/>
+        <pin num="9" name="B1" type="output"/>
+        <pin num="10" name="B2" type="output"/>
+        <pin num="11" name="B3" type="output"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="JS1">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Captive solder pads</field>
+        <field name="Footprint">Ohmkind:PTH_3</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="CH1" type="passive"/>
+        <pin num="2" name="G" type="passive"/>
+        <pin num="3" name="CH2" type="passive"/>
+        <pin num="4" name="G" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RE1">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">10k</field>
+        <field name="Footprint">Ohmkind:0603_2</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RF1">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">100R 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RF10">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">100R 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RF11">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">100R 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RF12">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">100R 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RF2">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">100R 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RF3">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">100R 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RF4">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">100R 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RF5">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">100R 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RF6">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">100R 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RF7">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">100R 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RF8">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">100R 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RF9">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">100R 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RG1">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">3.30k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RG10">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">3.30k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RG11">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">3.30k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RG12">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">3.30k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RG2">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">3.30k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RG3">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">3.30k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RG4">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">3.30k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RG5">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">3.30k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RG6">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">3.30k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RG7">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">3.30k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RG8">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">3.30k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RG9">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">3.30k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RI1">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">4.7k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RI10">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">4.7k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RI11">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">4.7k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RI12">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">4.7k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RI2">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">4.7k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RI3">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">4.7k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RI4">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">4.7k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RI5">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">4.7k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RI6">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">4.7k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RI7">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">4.7k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RI8">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">4.7k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RI9">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">4.7k 1%</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RJ1">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">470R</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RJ2">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">470R</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RO1">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">330R</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RO10">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">330R</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RO11">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">330R</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RO12">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">330R</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RO2">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">330R</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RO3">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">330R</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RO4">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">330R</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RO5">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">330R</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RO6">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">330R</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RO7">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">330R</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RO8">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">330R</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RO9">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">330R</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RP1">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">47k</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RP2">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">47k</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RP3">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">47k</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RP4">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">47k</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RP5">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">47k</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RP6">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">47k</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RP7">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">47k</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="RP8">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">47k</field>
+        <field name="Footprint">Ohmkind:0603_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="U1">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TLV9064IDR</field>
+        <field name="Footprint">Ohmkind:SOIC-14_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="output"/>
+        <pin num="2" name="" type="input"/>
+        <pin num="3" name="" type="input"/>
+        <pin num="4" name="" type="passive"/>
+        <pin num="5" name="" type="input"/>
+        <pin num="6" name="" type="input"/>
+        <pin num="7" name="" type="output"/>
+        <pin num="8" name="" type="output"/>
+        <pin num="9" name="" type="input"/>
+        <pin num="10" name="" type="input"/>
+        <pin num="11" name="" type="passive"/>
+        <pin num="12" name="" type="input"/>
+        <pin num="13" name="" type="input"/>
+        <pin num="14" name="" type="output"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="U2">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TLV9064IDR</field>
+        <field name="Footprint">Ohmkind:SOIC-14_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="output"/>
+        <pin num="2" name="" type="input"/>
+        <pin num="3" name="" type="input"/>
+        <pin num="4" name="" type="passive"/>
+        <pin num="5" name="" type="input"/>
+        <pin num="6" name="" type="input"/>
+        <pin num="7" name="" type="output"/>
+        <pin num="8" name="" type="output"/>
+        <pin num="9" name="" type="input"/>
+        <pin num="10" name="" type="input"/>
+        <pin num="11" name="" type="passive"/>
+        <pin num="12" name="" type="input"/>
+        <pin num="13" name="" type="input"/>
+        <pin num="14" name="" type="output"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="U3">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TLV9064IDR</field>
+        <field name="Footprint">Ohmkind:SOIC-14_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="output"/>
+        <pin num="2" name="" type="input"/>
+        <pin num="3" name="" type="input"/>
+        <pin num="4" name="" type="passive"/>
+        <pin num="5" name="" type="input"/>
+        <pin num="6" name="" type="input"/>
+        <pin num="7" name="" type="output"/>
+        <pin num="8" name="" type="output"/>
+        <pin num="9" name="" type="input"/>
+        <pin num="10" name="" type="input"/>
+        <pin num="11" name="" type="passive"/>
+        <pin num="12" name="" type="input"/>
+        <pin num="13" name="" type="input"/>
+        <pin num="14" name="" type="output"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="U4">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">CD74HC4067M96</field>
+        <field name="Footprint">Ohmkind:SOIC-24_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="COM" type="passive"/>
+        <pin num="2" name="I7" type="passive"/>
+        <pin num="3" name="I6" type="passive"/>
+        <pin num="4" name="I5" type="passive"/>
+        <pin num="5" name="I4" type="passive"/>
+        <pin num="6" name="I3" type="passive"/>
+        <pin num="7" name="I2" type="passive"/>
+        <pin num="8" name="I1" type="passive"/>
+        <pin num="9" name="I0" type="passive"/>
+        <pin num="10" name="S0" type="input"/>
+        <pin num="11" name="S1" type="input"/>
+        <pin num="12" name="GND" type="power_in"/>
+        <pin num="13" name="S3" type="input"/>
+        <pin num="14" name="S2" type="input"/>
+        <pin num="15" name="DIS" type="input"/>
+        <pin num="16" name="I15" type="passive"/>
+        <pin num="17" name="I14" type="passive"/>
+        <pin num="18" name="I13" type="passive"/>
+        <pin num="19" name="I12" type="passive"/>
+        <pin num="20" name="I11" type="passive"/>
+        <pin num="21" name="I10" type="passive"/>
+        <pin num="22" name="I9" type="passive"/>
+        <pin num="23" name="I8" type="passive"/>
+        <pin num="24" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Ohmkind" part="U5">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">CD74HC4067M96</field>
+        <field name="Footprint">Ohmkind:SOIC-24_1</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="COM" type="passive"/>
+        <pin num="2" name="I7" type="passive"/>
+        <pin num="3" name="I6" type="passive"/>
+        <pin num="4" name="I5" type="passive"/>
+        <pin num="5" name="I4" type="passive"/>
+        <pin num="6" name="I3" type="passive"/>
+        <pin num="7" name="I2" type="passive"/>
+        <pin num="8" name="I1" type="passive"/>
+        <pin num="9" name="I0" type="passive"/>
+        <pin num="10" name="S0" type="input"/>
+        <pin num="11" name="S1" type="input"/>
+        <pin num="12" name="GND" type="power_in"/>
+        <pin num="13" name="S3" type="input"/>
+        <pin num="14" name="S2" type="input"/>
+        <pin num="15" name="DIS" type="input"/>
+        <pin num="16" name="I15" type="passive"/>
+        <pin num="17" name="I14" type="passive"/>
+        <pin num="18" name="I13" type="passive"/>
+        <pin num="19" name="I12" type="passive"/>
+        <pin num="20" name="I11" type="passive"/>
+        <pin num="21" name="I10" type="passive"/>
+        <pin num="22" name="I9" type="passive"/>
+        <pin num="23" name="I8" type="passive"/>
+        <pin num="24" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Ohmkind">
+      <uri>${KIPRJMOD}/Ohmkind.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/A0" class="Default">
+      <node ref="JC1" pin="4" pinfunction="A0_4" pintype="output"/>
+      <node ref="RP1" pin="1" pintype="passive"/>
+      <node ref="U4" pin="10" pinfunction="S0_10" pintype="input"/>
+    </net>
+    <net code="2" name="/A1" class="Default">
+      <node ref="JC1" pin="5" pinfunction="A1_5" pintype="output"/>
+      <node ref="RP2" pin="1" pintype="passive"/>
+      <node ref="U4" pin="11" pinfunction="S1_11" pintype="input"/>
+    </net>
+    <net code="3" name="/A2" class="Default">
+      <node ref="JC1" pin="6" pinfunction="A2_6" pintype="output"/>
+      <node ref="RP3" pin="1" pintype="passive"/>
+      <node ref="U4" pin="14" pinfunction="S2_14" pintype="input"/>
+    </net>
+    <net code="4" name="/A3" class="Default">
+      <node ref="JC1" pin="7" pinfunction="A3_7" pintype="output"/>
+      <node ref="RP4" pin="1" pintype="passive"/>
+      <node ref="U4" pin="13" pinfunction="S3_13" pintype="input"/>
+    </net>
+    <net code="5" name="/B0" class="Default">
+      <node ref="JC1" pin="8" pinfunction="B0_8" pintype="output"/>
+      <node ref="RP5" pin="1" pintype="passive"/>
+      <node ref="U5" pin="10" pinfunction="S0_10" pintype="input"/>
+    </net>
+    <net code="6" name="/B1" class="Default">
+      <node ref="JC1" pin="9" pinfunction="B1_9" pintype="output"/>
+      <node ref="RP6" pin="1" pintype="passive"/>
+      <node ref="U5" pin="11" pinfunction="S1_11" pintype="input"/>
+    </net>
+    <net code="7" name="/B2" class="Default">
+      <node ref="JC1" pin="10" pinfunction="B2_10" pintype="output"/>
+      <node ref="RP7" pin="1" pintype="passive"/>
+      <node ref="U5" pin="14" pinfunction="S2_14" pintype="input"/>
+    </net>
+    <net code="8" name="/B3" class="Default">
+      <node ref="JC1" pin="11" pinfunction="B3_11" pintype="output"/>
+      <node ref="RP8" pin="1" pintype="passive"/>
+      <node ref="U5" pin="13" pinfunction="S3_13" pintype="input"/>
+    </net>
+    <net code="9" name="/BUF1" class="Default">
+      <node ref="RF1" pin="1" pintype="passive"/>
+      <node ref="RO1" pin="1" pintype="passive"/>
+      <node ref="U1" pin="14" pintype="output"/>
+    </net>
+    <net code="10" name="/BUF2" class="Default">
+      <node ref="RF2" pin="2" pintype="passive"/>
+      <node ref="RO2" pin="1" pintype="passive"/>
+      <node ref="U1" pin="1" pintype="output"/>
+    </net>
+    <net code="11" name="/BUF3" class="Default">
+      <node ref="RF3" pin="2" pintype="passive"/>
+      <node ref="RO3" pin="1" pintype="passive"/>
+      <node ref="U1" pin="7" pintype="output"/>
+    </net>
+    <net code="12" name="/BUF4" class="Default">
+      <node ref="RF4" pin="1" pintype="passive"/>
+      <node ref="RO4" pin="1" pintype="passive"/>
+      <node ref="U1" pin="8" pintype="output"/>
+    </net>
+    <net code="13" name="/BUF5" class="Default">
+      <node ref="RF5" pin="1" pintype="passive"/>
+      <node ref="RO5" pin="1" pintype="passive"/>
+      <node ref="U2" pin="14" pintype="output"/>
+    </net>
+    <net code="14" name="/BUF6" class="Default">
+      <node ref="RF6" pin="2" pintype="passive"/>
+      <node ref="RO6" pin="1" pintype="passive"/>
+      <node ref="U2" pin="1" pintype="output"/>
+    </net>
+    <net code="15" name="/BUF7" class="Default">
+      <node ref="RF7" pin="2" pintype="passive"/>
+      <node ref="RO7" pin="1" pintype="passive"/>
+      <node ref="U2" pin="7" pintype="output"/>
+    </net>
+    <net code="16" name="/BUF8" class="Default">
+      <node ref="RF8" pin="1" pintype="passive"/>
+      <node ref="RO8" pin="1" pintype="passive"/>
+      <node ref="U2" pin="8" pintype="output"/>
+    </net>
+    <net code="17" name="/BUF9" class="Default">
+      <node ref="RF9" pin="1" pintype="passive"/>
+      <node ref="RO9" pin="1" pintype="passive"/>
+      <node ref="U3" pin="14" pintype="output"/>
+    </net>
+    <net code="18" name="/BUF10" class="Default">
+      <node ref="RF10" pin="2" pintype="passive"/>
+      <node ref="RO10" pin="1" pintype="passive"/>
+      <node ref="U3" pin="1" pintype="output"/>
+    </net>
+    <net code="19" name="/BUF11" class="Default">
+      <node ref="RF11" pin="2" pintype="passive"/>
+      <node ref="RO11" pin="1" pintype="passive"/>
+      <node ref="U3" pin="7" pintype="output"/>
+    </net>
+    <net code="20" name="/BUF12" class="Default">
+      <node ref="RF12" pin="1" pintype="passive"/>
+      <node ref="RO12" pin="1" pintype="passive"/>
+      <node ref="U3" pin="8" pintype="output"/>
+    </net>
+    <net code="21" name="/CH1" class="Default">
+      <node ref="JS1" pin="1" pinfunction="CH1_1" pintype="passive"/>
+      <node ref="RJ1" pin="2" pintype="passive"/>
+    </net>
+    <net code="22" name="/CH2" class="Default">
+      <node ref="JS1" pin="3" pinfunction="CH2_3" pintype="passive"/>
+      <node ref="RJ2" pin="2" pintype="passive"/>
+    </net>
+    <net code="23" name="/DIS" class="Default">
+      <node ref="JC1" pin="3" pinfunction="DIS_3" pintype="output"/>
+      <node ref="RE1" pin="1" pintype="passive"/>
+      <node ref="U4" pin="15" pinfunction="DIS_15" pintype="input"/>
+      <node ref="U5" pin="15" pinfunction="DIS_15" pintype="input"/>
+    </net>
+    <net code="24" name="/FB1" class="Default">
+      <node ref="RF1" pin="2" pintype="passive"/>
+      <node ref="RG1" pin="2" pintype="passive"/>
+      <node ref="U1" pin="13" pintype="input"/>
+    </net>
+    <net code="25" name="/FB2" class="Default">
+      <node ref="RF2" pin="1" pintype="passive"/>
+      <node ref="RG2" pin="1" pintype="passive"/>
+      <node ref="U1" pin="2" pintype="input"/>
+    </net>
+    <net code="26" name="/FB3" class="Default">
+      <node ref="RF3" pin="1" pintype="passive"/>
+      <node ref="RG3" pin="1" pintype="passive"/>
+      <node ref="U1" pin="6" pintype="input"/>
+    </net>
+    <net code="27" name="/FB4" class="Default">
+      <node ref="RF4" pin="2" pintype="passive"/>
+      <node ref="RG4" pin="2" pintype="passive"/>
+      <node ref="U1" pin="9" pintype="input"/>
+    </net>
+    <net code="28" name="/FB5" class="Default">
+      <node ref="RF5" pin="2" pintype="passive"/>
+      <node ref="RG5" pin="2" pintype="passive"/>
+      <node ref="U2" pin="13" pintype="input"/>
+    </net>
+    <net code="29" name="/FB6" class="Default">
+      <node ref="RF6" pin="1" pintype="passive"/>
+      <node ref="RG6" pin="1" pintype="passive"/>
+      <node ref="U2" pin="2" pintype="input"/>
+    </net>
+    <net code="30" name="/FB7" class="Default">
+      <node ref="RF7" pin="1" pintype="passive"/>
+      <node ref="RG7" pin="1" pintype="passive"/>
+      <node ref="U2" pin="6" pintype="input"/>
+    </net>
+    <net code="31" name="/FB8" class="Default">
+      <node ref="RF8" pin="2" pintype="passive"/>
+      <node ref="RG8" pin="2" pintype="passive"/>
+      <node ref="U2" pin="9" pintype="input"/>
+    </net>
+    <net code="32" name="/FB9" class="Default">
+      <node ref="RF9" pin="2" pintype="passive"/>
+      <node ref="RG9" pin="2" pintype="passive"/>
+      <node ref="U3" pin="13" pintype="input"/>
+    </net>
+    <net code="33" name="/FB10" class="Default">
+      <node ref="RF10" pin="1" pintype="passive"/>
+      <node ref="RG10" pin="1" pintype="passive"/>
+      <node ref="U3" pin="2" pintype="input"/>
+    </net>
+    <net code="34" name="/FB11" class="Default">
+      <node ref="RF11" pin="1" pintype="passive"/>
+      <node ref="RG11" pin="1" pintype="passive"/>
+      <node ref="U3" pin="6" pintype="input"/>
+    </net>
+    <net code="35" name="/FB12" class="Default">
+      <node ref="RF12" pin="2" pintype="passive"/>
+      <node ref="RG12" pin="2" pintype="passive"/>
+      <node ref="U3" pin="9" pintype="input"/>
+    </net>
+    <net code="36" name="/G" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="CB1" pin="2" pintype="passive"/>
+      <node ref="CF1" pin="2" pintype="passive"/>
+      <node ref="CF10" pin="1" pintype="passive"/>
+      <node ref="CF11" pin="1" pintype="passive"/>
+      <node ref="CF12" pin="2" pintype="passive"/>
+      <node ref="CF2" pin="1" pintype="passive"/>
+      <node ref="CF3" pin="1" pintype="passive"/>
+      <node ref="CF4" pin="2" pintype="passive"/>
+      <node ref="CF5" pin="2" pintype="passive"/>
+      <node ref="CF6" pin="1" pintype="passive"/>
+      <node ref="CF7" pin="1" pintype="passive"/>
+      <node ref="CF8" pin="2" pintype="passive"/>
+      <node ref="CF9" pin="2" pintype="passive"/>
+      <node ref="CM4" pin="2" pintype="passive"/>
+      <node ref="CM5" pin="2" pintype="passive"/>
+      <node ref="D1" pin="1" pintype="passive"/>
+      <node ref="D10" pin="1" pintype="passive"/>
+      <node ref="D11" pin="1" pintype="passive"/>
+      <node ref="D12" pin="1" pintype="passive"/>
+      <node ref="D2" pin="1" pintype="passive"/>
+      <node ref="D3" pin="1" pintype="passive"/>
+      <node ref="D4" pin="1" pintype="passive"/>
+      <node ref="D5" pin="1" pintype="passive"/>
+      <node ref="D6" pin="1" pintype="passive"/>
+      <node ref="D7" pin="1" pintype="passive"/>
+      <node ref="D8" pin="1" pintype="passive"/>
+      <node ref="D9" pin="1" pintype="passive"/>
+      <node ref="JC1" pin="2" pinfunction="G_2" pintype="power_out"/>
+      <node ref="JS1" pin="2" pinfunction="G_2" pintype="passive"/>
+      <node ref="JS1" pin="4" pinfunction="G_4" pintype="passive"/>
+      <node ref="RP1" pin="2" pintype="passive"/>
+      <node ref="RP2" pin="2" pintype="passive"/>
+      <node ref="RP3" pin="2" pintype="passive"/>
+      <node ref="RP4" pin="2" pintype="passive"/>
+      <node ref="RP5" pin="2" pintype="passive"/>
+      <node ref="RP6" pin="2" pintype="passive"/>
+      <node ref="RP7" pin="2" pintype="passive"/>
+      <node ref="RP8" pin="2" pintype="passive"/>
+      <node ref="U1" pin="11" pintype="passive"/>
+      <node ref="U2" pin="11" pintype="passive"/>
+      <node ref="U3" pin="11" pintype="passive"/>
+      <node ref="U4" pin="12" pinfunction="GND_12" pintype="power_in"/>
+      <node ref="U5" pin="12" pinfunction="GND_12" pintype="power_in"/>
+    </net>
+    <net code="37" name="/IN1" class="Default">
+      <node ref="D1" pin="3" pintype="passive"/>
+      <node ref="RI1" pin="2" pintype="passive"/>
+      <node ref="U1" pin="12" pintype="input"/>
+    </net>
+    <net code="38" name="/IN2" class="Default">
+      <node ref="D2" pin="3" pintype="passive"/>
+      <node ref="RI2" pin="2" pintype="passive"/>
+      <node ref="U1" pin="3" pintype="input"/>
+    </net>
+    <net code="39" name="/IN3" class="Default">
+      <node ref="D3" pin="3" pintype="passive"/>
+      <node ref="RI3" pin="2" pintype="passive"/>
+      <node ref="U1" pin="5" pintype="input"/>
+    </net>
+    <net code="40" name="/IN4" class="Default">
+      <node ref="D4" pin="3" pintype="passive"/>
+      <node ref="RI4" pin="2" pintype="passive"/>
+      <node ref="U1" pin="10" pintype="input"/>
+    </net>
+    <net code="41" name="/IN5" class="Default">
+      <node ref="D5" pin="3" pintype="passive"/>
+      <node ref="RI5" pin="2" pintype="passive"/>
+      <node ref="U2" pin="12" pintype="input"/>
+    </net>
+    <net code="42" name="/IN6" class="Default">
+      <node ref="D6" pin="3" pintype="passive"/>
+      <node ref="RI6" pin="2" pintype="passive"/>
+      <node ref="U2" pin="3" pintype="input"/>
+    </net>
+    <net code="43" name="/IN7" class="Default">
+      <node ref="D7" pin="3" pintype="passive"/>
+      <node ref="RI7" pin="2" pintype="passive"/>
+      <node ref="U2" pin="5" pintype="input"/>
+    </net>
+    <net code="44" name="/IN8" class="Default">
+      <node ref="D8" pin="3" pintype="passive"/>
+      <node ref="RI8" pin="2" pintype="passive"/>
+      <node ref="U2" pin="10" pintype="input"/>
+    </net>
+    <net code="45" name="/IN9" class="Default">
+      <node ref="D9" pin="3" pintype="passive"/>
+      <node ref="RI9" pin="2" pintype="passive"/>
+      <node ref="U3" pin="12" pintype="input"/>
+    </net>
+    <net code="46" name="/IN10" class="Default">
+      <node ref="D10" pin="3" pintype="passive"/>
+      <node ref="RI10" pin="2" pintype="passive"/>
+      <node ref="U3" pin="3" pintype="input"/>
+    </net>
+    <net code="47" name="/IN11" class="Default">
+      <node ref="D11" pin="3" pintype="passive"/>
+      <node ref="RI11" pin="2" pintype="passive"/>
+      <node ref="U3" pin="5" pintype="input"/>
+    </net>
+    <net code="48" name="/IN12" class="Default">
+      <node ref="D12" pin="3" pintype="passive"/>
+      <node ref="RI12" pin="2" pintype="passive"/>
+      <node ref="U3" pin="10" pintype="input"/>
+    </net>
+    <net code="49" name="/LC1" class="Default">
+      <node ref="CF1" pin="1" pintype="passive"/>
+      <node ref="RG1" pin="1" pintype="passive"/>
+    </net>
+    <net code="50" name="/LC2" class="Default">
+      <node ref="CF2" pin="2" pintype="passive"/>
+      <node ref="RG2" pin="2" pintype="passive"/>
+    </net>
+    <net code="51" name="/LC3" class="Default">
+      <node ref="CF3" pin="2" pintype="passive"/>
+      <node ref="RG3" pin="2" pintype="passive"/>
+    </net>
+    <net code="52" name="/LC4" class="Default">
+      <node ref="CF4" pin="1" pintype="passive"/>
+      <node ref="RG4" pin="1" pintype="passive"/>
+    </net>
+    <net code="53" name="/LC5" class="Default">
+      <node ref="CF5" pin="1" pintype="passive"/>
+      <node ref="RG5" pin="1" pintype="passive"/>
+    </net>
+    <net code="54" name="/LC6" class="Default">
+      <node ref="CF6" pin="2" pintype="passive"/>
+      <node ref="RG6" pin="2" pintype="passive"/>
+    </net>
+    <net code="55" name="/LC7" class="Default">
+      <node ref="CF7" pin="2" pintype="passive"/>
+      <node ref="RG7" pin="2" pintype="passive"/>
+    </net>
+    <net code="56" name="/LC8" class="Default">
+      <node ref="CF8" pin="1" pintype="passive"/>
+      <node ref="RG8" pin="1" pintype="passive"/>
+    </net>
+    <net code="57" name="/LC9" class="Default">
+      <node ref="CF9" pin="1" pintype="passive"/>
+      <node ref="RG9" pin="1" pintype="passive"/>
+    </net>
+    <net code="58" name="/LC10" class="Default">
+      <node ref="CF10" pin="2" pintype="passive"/>
+      <node ref="RG10" pin="2" pintype="passive"/>
+    </net>
+    <net code="59" name="/LC11" class="Default">
+      <node ref="CF11" pin="2" pintype="passive"/>
+      <node ref="RG11" pin="2" pintype="passive"/>
+    </net>
+    <net code="60" name="/LC12" class="Default">
+      <node ref="CF12" pin="1" pintype="passive"/>
+      <node ref="RG12" pin="1" pintype="passive"/>
+    </net>
+    <net code="61" name="/OMA" class="Default">
+      <node ref="RJ1" pin="1" pintype="passive"/>
+      <node ref="U4" pin="1" pinfunction="COM_1" pintype="passive"/>
+    </net>
+    <net code="62" name="/OMB" class="Default">
+      <node ref="RJ2" pin="1" pintype="passive"/>
+      <node ref="U5" pin="1" pinfunction="COM_1" pintype="passive"/>
+    </net>
+    <net code="63" name="/P1" class="Default">
+      <node ref="RO1" pin="2" pintype="passive"/>
+      <node ref="U4" pin="9" pinfunction="I0_9" pintype="passive"/>
+      <node ref="U5" pin="9" pinfunction="I0_9" pintype="passive"/>
+    </net>
+    <net code="64" name="/P2" class="Default">
+      <node ref="RO2" pin="2" pintype="passive"/>
+      <node ref="U4" pin="8" pinfunction="I1_8" pintype="passive"/>
+      <node ref="U5" pin="8" pinfunction="I1_8" pintype="passive"/>
+    </net>
+    <net code="65" name="/P3" class="Default">
+      <node ref="RO3" pin="2" pintype="passive"/>
+      <node ref="U4" pin="7" pinfunction="I2_7" pintype="passive"/>
+      <node ref="U5" pin="7" pinfunction="I2_7" pintype="passive"/>
+    </net>
+    <net code="66" name="/P4" class="Default">
+      <node ref="RO4" pin="2" pintype="passive"/>
+      <node ref="U4" pin="6" pinfunction="I3_6" pintype="passive"/>
+      <node ref="U5" pin="6" pinfunction="I3_6" pintype="passive"/>
+    </net>
+    <net code="67" name="/P5" class="Default">
+      <node ref="RO5" pin="2" pintype="passive"/>
+      <node ref="U4" pin="5" pinfunction="I4_5" pintype="passive"/>
+      <node ref="U5" pin="5" pinfunction="I4_5" pintype="passive"/>
+    </net>
+    <net code="68" name="/P6" class="Default">
+      <node ref="RO6" pin="2" pintype="passive"/>
+      <node ref="U4" pin="4" pinfunction="I5_4" pintype="passive"/>
+      <node ref="U5" pin="4" pinfunction="I5_4" pintype="passive"/>
+    </net>
+    <net code="69" name="/P7" class="Default">
+      <node ref="RO7" pin="2" pintype="passive"/>
+      <node ref="U4" pin="3" pinfunction="I6_3" pintype="passive"/>
+      <node ref="U5" pin="3" pinfunction="I6_3" pintype="passive"/>
+    </net>
+    <net code="70" name="/P8" class="Default">
+      <node ref="RO8" pin="2" pintype="passive"/>
+      <node ref="U4" pin="2" pinfunction="I7_2" pintype="passive"/>
+      <node ref="U5" pin="2" pinfunction="I7_2" pintype="passive"/>
+    </net>
+    <net code="71" name="/P9" class="Default">
+      <node ref="RO9" pin="2" pintype="passive"/>
+      <node ref="U4" pin="23" pinfunction="I8_23" pintype="passive"/>
+      <node ref="U5" pin="23" pinfunction="I8_23" pintype="passive"/>
+    </net>
+    <net code="72" name="/P10" class="Default">
+      <node ref="RO10" pin="2" pintype="passive"/>
+      <node ref="U4" pin="22" pinfunction="I9_22" pintype="passive"/>
+      <node ref="U5" pin="22" pinfunction="I9_22" pintype="passive"/>
+    </net>
+    <net code="73" name="/P11" class="Default">
+      <node ref="RO11" pin="2" pintype="passive"/>
+      <node ref="U4" pin="21" pinfunction="I10_21" pintype="passive"/>
+      <node ref="U5" pin="21" pinfunction="I10_21" pintype="passive"/>
+    </net>
+    <net code="74" name="/P12" class="Default">
+      <node ref="RO12" pin="2" pintype="passive"/>
+      <node ref="U4" pin="20" pinfunction="I11_20" pintype="passive"/>
+      <node ref="U5" pin="20" pinfunction="I11_20" pintype="passive"/>
+    </net>
+    <net code="75" name="/T1" class="Default">
+      <node ref="J1" pin="1" pintype="passive"/>
+      <node ref="RI1" pin="1" pintype="passive"/>
+    </net>
+    <net code="76" name="/T2" class="Default">
+      <node ref="J2" pin="1" pintype="passive"/>
+      <node ref="RI2" pin="1" pintype="passive"/>
+    </net>
+    <net code="77" name="/T3" class="Default">
+      <node ref="J3" pin="1" pintype="passive"/>
+      <node ref="RI3" pin="1" pintype="passive"/>
+    </net>
+    <net code="78" name="/T4" class="Default">
+      <node ref="J4" pin="1" pintype="passive"/>
+      <node ref="RI4" pin="1" pintype="passive"/>
+    </net>
+    <net code="79" name="/T5" class="Default">
+      <node ref="J5" pin="1" pintype="passive"/>
+      <node ref="RI5" pin="1" pintype="passive"/>
+    </net>
+    <net code="80" name="/T6" class="Default">
+      <node ref="J6" pin="1" pintype="passive"/>
+      <node ref="RI6" pin="1" pintype="passive"/>
+    </net>
+    <net code="81" name="/T7" class="Default">
+      <node ref="J7" pin="1" pintype="passive"/>
+      <node ref="RI7" pin="1" pintype="passive"/>
+    </net>
+    <net code="82" name="/T8" class="Default">
+      <node ref="J8" pin="1" pintype="passive"/>
+      <node ref="RI8" pin="1" pintype="passive"/>
+    </net>
+    <net code="83" name="/T9" class="Default">
+      <node ref="J9" pin="1" pintype="passive"/>
+      <node ref="RI9" pin="1" pintype="passive"/>
+    </net>
+    <net code="84" name="/T10" class="Default">
+      <node ref="J10" pin="1" pintype="passive"/>
+      <node ref="RI10" pin="1" pintype="passive"/>
+    </net>
+    <net code="85" name="/T11" class="Default">
+      <node ref="J11" pin="1" pintype="passive"/>
+      <node ref="RI11" pin="1" pintype="passive"/>
+    </net>
+    <net code="86" name="/T12" class="Default">
+      <node ref="J12" pin="1" pintype="passive"/>
+      <node ref="RI12" pin="1" pintype="passive"/>
+    </net>
+    <net code="87" name="/V" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="CB1" pin="1" pintype="passive"/>
+      <node ref="CM4" pin="1" pintype="passive"/>
+      <node ref="CM5" pin="1" pintype="passive"/>
+      <node ref="D1" pin="2" pintype="passive"/>
+      <node ref="D10" pin="2" pintype="passive"/>
+      <node ref="D11" pin="2" pintype="passive"/>
+      <node ref="D12" pin="2" pintype="passive"/>
+      <node ref="D2" pin="2" pintype="passive"/>
+      <node ref="D3" pin="2" pintype="passive"/>
+      <node ref="D4" pin="2" pintype="passive"/>
+      <node ref="D5" pin="2" pintype="passive"/>
+      <node ref="D6" pin="2" pintype="passive"/>
+      <node ref="D7" pin="2" pintype="passive"/>
+      <node ref="D8" pin="2" pintype="passive"/>
+      <node ref="D9" pin="2" pintype="passive"/>
+      <node ref="JC1" pin="1" pinfunction="V_1" pintype="power_out"/>
+      <node ref="RE1" pin="2" pintype="passive"/>
+      <node ref="U1" pin="4" pintype="passive"/>
+      <node ref="U2" pin="4" pintype="passive"/>
+      <node ref="U3" pin="4" pintype="passive"/>
+      <node ref="U4" pin="24" pinfunction="VCC_24" pintype="power_in"/>
+      <node ref="U5" pin="24" pinfunction="VCC_24" pintype="power_in"/>
+    </net>
+    <net code="88" name="unconnected-(J1-Pad2)" class="Default">
+      <node ref="J1" pin="2" pintype="passive+no_connect"/>
+    </net>
+    <net code="89" name="unconnected-(J2-Pad2)" class="Default">
+      <node ref="J2" pin="2" pintype="passive+no_connect"/>
+    </net>
+    <net code="90" name="unconnected-(J3-Pad2)" class="Default">
+      <node ref="J3" pin="2" pintype="passive+no_connect"/>
+    </net>
+    <net code="91" name="unconnected-(J4-Pad2)" class="Default">
+      <node ref="J4" pin="2" pintype="passive+no_connect"/>
+    </net>
+    <net code="92" name="unconnected-(J5-Pad2)" class="Default">
+      <node ref="J5" pin="2" pintype="passive+no_connect"/>
+    </net>
+    <net code="93" name="unconnected-(J6-Pad2)" class="Default">
+      <node ref="J6" pin="2" pintype="passive+no_connect"/>
+    </net>
+    <net code="94" name="unconnected-(J7-Pad2)" class="Default">
+      <node ref="J7" pin="2" pintype="passive+no_connect"/>
+    </net>
+    <net code="95" name="unconnected-(J8-Pad2)" class="Default">
+      <node ref="J8" pin="2" pintype="passive+no_connect"/>
+    </net>
+    <net code="96" name="unconnected-(J9-Pad2)" class="Default">
+      <node ref="J9" pin="2" pintype="passive+no_connect"/>
+    </net>
+    <net code="97" name="unconnected-(J10-Pad2)" class="Default">
+      <node ref="J10" pin="2" pintype="passive+no_connect"/>
+    </net>
+    <net code="98" name="unconnected-(J11-Pad2)" class="Default">
+      <node ref="J11" pin="2" pintype="passive+no_connect"/>
+    </net>
+    <net code="99" name="unconnected-(J12-Pad2)" class="Default">
+      <node ref="J12" pin="2" pintype="passive+no_connect"/>
+    </net>
+    <net code="100" name="unconnected-(U4-I12-Pad19)" class="Default">
+      <node ref="U4" pin="19" pinfunction="I12_19" pintype="passive+no_connect"/>
+    </net>
+    <net code="101" name="unconnected-(U4-I13-Pad18)" class="Default">
+      <node ref="U4" pin="18" pinfunction="I13_18" pintype="passive+no_connect"/>
+    </net>
+    <net code="102" name="unconnected-(U4-I14-Pad17)" class="Default">
+      <node ref="U4" pin="17" pinfunction="I14_17" pintype="passive+no_connect"/>
+    </net>
+    <net code="103" name="unconnected-(U4-I15-Pad16)" class="Default">
+      <node ref="U4" pin="16" pinfunction="I15_16" pintype="passive+no_connect"/>
+    </net>
+    <net code="104" name="unconnected-(U5-I12-Pad19)" class="Default">
+      <node ref="U5" pin="19" pinfunction="I12_19" pintype="passive+no_connect"/>
+    </net>
+    <net code="105" name="unconnected-(U5-I13-Pad18)" class="Default">
+      <node ref="U5" pin="18" pinfunction="I13_18" pintype="passive+no_connect"/>
+    </net>
+    <net code="106" name="unconnected-(U5-I14-Pad17)" class="Default">
+      <node ref="U5" pin="17" pinfunction="I14_17" pintype="passive+no_connect"/>
+    </net>
+    <net code="107" name="unconnected-(U5-I15-Pad16)" class="Default">
+      <node ref="U5" pin="16" pinfunction="I15_16" pintype="passive+no_connect"/>
+    </net>
+  </nets>
+</export>

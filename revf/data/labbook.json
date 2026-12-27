@@ -1,7 +1,8 @@
 {
-  "sha256": "01b19fabd02057542d19694f33181ea35b6ed3d5e5a9e5eb88ddd9194cb11478",
-  "questions": 5,
-  "choices": 12,
-  "figures": 5,
+  "sha256": "ad045077c4132aeacc2aa2c81f90a204bafff81d1a0dd91271ebbf3eb2201874",
+  "questions": 7,
+  "choices": 17,
+  "figures": 7,
+  "guides": 9,
   "browser": false
 }

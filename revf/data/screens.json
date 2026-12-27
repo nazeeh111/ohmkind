@@ -1,20 +1,20 @@
 {
-  "total": 5208,
-  "items": 160001,
-  "labels": 347361,
-  "transformed": 45956,
-  "count": 121,
+  "total": 6604,
+  "items": 213610,
+  "labels": 469687,
+  "transformed": 56324,
+  "count": 190,
   "states": [
     {
       "name": "fern",
       "views": {
         "390": {
           "h": 1598,
-          "controls": 48
+          "controls": 49
         },
         "1440": {
           "h": 1045,
-          "controls": 51
+          "controls": 54
         }
       }
     },
@@ -23,11 +23,11 @@
       "views": {
         "390": {
           "h": 1598,
-          "controls": 48
+          "controls": 49
         },
         "1440": {
           "h": 1045,
-          "controls": 51
+          "controls": 54
         }
       }
     },
@@ -36,11 +36,11 @@
       "views": {
         "390": {
           "h": 1556,
-          "controls": 47
+          "controls": 48
         },
         "1440": {
           "h": 1045,
-          "controls": 50
+          "controls": 53
         }
       }
     },
@@ -49,11 +49,11 @@
       "views": {
         "390": {
           "h": 1556,
-          "controls": 47
+          "controls": 48
         },
         "1440": {
           "h": 1045,
-          "controls": 50
+          "controls": 53
         }
       }
     },
@@ -62,11 +62,11 @@
       "views": {
         "390": {
           "h": 1407,
-          "controls": 42
+          "controls": 43
         },
         "1440": {
           "h": 1045,
-          "controls": 46
+          "controls": 49
         }
       }
     },
@@ -75,11 +75,11 @@
       "views": {
         "390": {
           "h": 1407,
-          "controls": 42
+          "controls": 43
         },
         "1440": {
           "h": 1045,
-          "controls": 46
+          "controls": 49
         }
       }
     },
@@ -88,11 +88,11 @@
       "views": {
         "390": {
           "h": 1556,
-          "controls": 47
+          "controls": 48
         },
         "1440": {
           "h": 1045,
-          "controls": 50
+          "controls": 53
         }
       }
     },
@@ -101,11 +101,11 @@
       "views": {
         "390": {
           "h": 1556,
-          "controls": 47
+          "controls": 48
         },
         "1440": {
           "h": 1045,
-          "controls": 50
+          "controls": 53
         }
       }
     },
@@ -114,11 +114,11 @@
       "views": {
         "390": {
           "h": 1449,
-          "controls": 43
+          "controls": 44
         },
         "1440": {
           "h": 1045,
-          "controls": 47
+          "controls": 50
         }
       }
     },
@@ -127,11 +127,11 @@
       "views": {
         "390": {
           "h": 1449,
-          "controls": 43
+          "controls": 44
         },
         "1440": {
           "h": 1045,
-          "controls": 47
+          "controls": 50
         }
       }
     },
@@ -140,11 +140,11 @@
       "views": {
         "390": {
           "h": 1449,
-          "controls": 43
+          "controls": 44
         },
         "1440": {
           "h": 1045,
-          "controls": 47
+          "controls": 50
         }
       }
     },
@@ -153,11 +153,11 @@
       "views": {
         "390": {
           "h": 1449,
-          "controls": 43
+          "controls": 44
         },
         "1440": {
           "h": 1045,
-          "controls": 47
+          "controls": 50
         }
       }
     },
@@ -166,11 +166,11 @@
       "views": {
         "390": {
           "h": 1556,
-          "controls": 47
+          "controls": 48
         },
         "1440": {
           "h": 1045,
-          "controls": 50
+          "controls": 53
         }
       }
     },
@@ -179,11 +179,11 @@
       "views": {
         "390": {
           "h": 1556,
-          "controls": 47
+          "controls": 48
         },
         "1440": {
           "h": 1045,
-          "controls": 50
+          "controls": 53
         }
       }
     },
@@ -192,11 +192,11 @@
       "views": {
         "390": {
           "h": 1449,
-          "controls": 43
+          "controls": 44
         },
         "1440": {
           "h": 1045,
-          "controls": 47
+          "controls": 50
         }
       }
     },
@@ -205,11 +205,11 @@
       "views": {
         "390": {
           "h": 1449,
-          "controls": 43
+          "controls": 44
         },
         "1440": {
           "h": 1045,
-          "controls": 47
+          "controls": 50
         }
       }
     },
@@ -222,7 +222,7 @@
         },
         "1440": {
           "h": 1090,
-          "controls": 44
+          "controls": 45
         }
       }
     },
@@ -235,7 +235,7 @@
         },
         "1440": {
           "h": 1121,
-          "controls": 37
+          "controls": 38
         }
       }
     },
@@ -248,7 +248,7 @@
         },
         "1440": {
           "h": 1125,
-          "controls": 44
+          "controls": 45
         }
       }
     },
@@ -261,7 +261,7 @@
         },
         "1440": {
           "h": 959,
-          "controls": 25
+          "controls": 26
         }
       }
     },
@@ -274,7 +274,7 @@
         },
         "1440": {
           "h": 768,
-          "controls": 22
+          "controls": 23
         }
       }
     },
@@ -287,7 +287,7 @@
         },
         "1440": {
           "h": 1214,
-          "controls": 30
+          "controls": 31
         }
       }
     },
@@ -300,7 +300,7 @@
         },
         "1440": {
           "h": 768,
-          "controls": 24
+          "controls": 25
         }
       }
     },
@@ -313,7 +313,7 @@
         },
         "1440": {
           "h": 1034,
-          "controls": 28
+          "controls": 29
         }
       }
     },
@@ -326,7 +326,7 @@
         },
         "1440": {
           "h": 1055,
-          "controls": 29
+          "controls": 30
         }
       }
     },
@@ -334,12 +334,12 @@
       "name": "more",
       "views": {
         "390": {
-          "h": 1920,
-          "controls": 43
+          "h": 2030,
+          "controls": 45
         },
         "1440": {
-          "h": 1011,
-          "controls": 47
+          "h": 1066,
+          "controls": 50
         }
       }
     },
@@ -352,7 +352,7 @@
         },
         "1440": {
           "h": 768,
-          "controls": 57
+          "controls": 58
         }
       }
     },
@@ -365,7 +365,7 @@
         },
         "1440": {
           "h": 1175,
-          "controls": 31
+          "controls": 32
         }
       }
     },
@@ -378,7 +378,7 @@
         },
         "1440": {
           "h": 775,
-          "controls": 22
+          "controls": 23
         }
       }
     },
@@ -386,12 +386,12 @@
       "name": "help",
       "views": {
         "390": {
-          "h": 1405,
-          "controls": 19
+          "h": 2707,
+          "controls": 28
         },
         "1440": {
-          "h": 837,
-          "controls": 23
+          "h": 1332,
+          "controls": 33
         }
       }
     },
@@ -404,7 +404,7 @@
         },
         "1440": {
           "h": 1105,
-          "controls": 33
+          "controls": 34
         }
       }
     },
@@ -417,7 +417,7 @@
         },
         "1440": {
           "h": 768,
-          "controls": 24
+          "controls": 25
         }
       }
     },
@@ -430,7 +430,7 @@
         },
         "1440": {
           "h": 768,
-          "controls": 27
+          "controls": 28
         }
       }
     },
@@ -443,7 +443,7 @@
         },
         "1440": {
           "h": 1194,
-          "controls": 30
+          "controls": 31
         }
       }
     },
@@ -456,7 +456,7 @@
         },
         "1440": {
           "h": 1214,
-          "controls": 30
+          "controls": 31
         }
       }
     },
@@ -469,7 +469,7 @@
         },
         "1440": {
           "h": 768,
-          "controls": 23
+          "controls": 24
         }
       }
     },
@@ -482,7 +482,7 @@
         },
         "1440": {
           "h": 768,
-          "controls": 21
+          "controls": 22
         }
       }
     },
@@ -495,7 +495,7 @@
         },
         "1440": {
           "h": 1323,
-          "controls": 42
+          "controls": 43
         }
       }
     },
@@ -508,7 +508,7 @@
         },
         "1440": {
           "h": 1099,
-          "controls": 97
+          "controls": 98
         }
       }
     },
@@ -521,7 +521,7 @@
         },
         "1440": {
           "h": 1279,
-          "controls": 42
+          "controls": 43
         }
       }
     },
@@ -534,7 +534,7 @@
         },
         "1440": {
           "h": 1279,
-          "controls": 34
+          "controls": 35
         }
       }
     },
@@ -547,7 +547,7 @@
         },
         "1440": {
           "h": 1371,
-          "controls": 43
+          "controls": 44
         }
       }
     },
@@ -556,11 +556,11 @@
       "views": {
         "390": {
           "h": 1598,
-          "controls": 48
+          "controls": 49
         },
         "1440": {
           "h": 1045,
-          "controls": 51
+          "controls": 54
         }
       }
     },
@@ -573,7 +573,7 @@
         },
         "1440": {
           "h": 768,
-          "controls": 22
+          "controls": 23
         }
       }
     },
@@ -586,7 +586,7 @@
         },
         "1440": {
           "h": 1070,
-          "controls": 27
+          "controls": 28
         }
       }
     },
@@ -599,7 +599,7 @@
         },
         "1440": {
           "h": 1021,
-          "controls": 23
+          "controls": 24
         }
       }
     },
@@ -612,7 +612,7 @@
         },
         "1440": {
           "h": 1089,
-          "controls": 20
+          "controls": 21
         }
       }
     },
@@ -625,7 +625,7 @@
         },
         "1440": {
           "h": 1021,
-          "controls": 21
+          "controls": 22
         }
       }
     },
@@ -638,7 +638,7 @@
         },
         "1440": {
           "h": 927,
-          "controls": 26
+          "controls": 27
         }
       }
     },
@@ -651,7 +651,7 @@
         },
         "1440": {
           "h": 1103,
-          "controls": 27
+          "controls": 28
         }
       }
     },
@@ -664,7 +664,7 @@
         },
         "1440": {
           "h": 1103,
-          "controls": 27
+          "controls": 28
         }
       }
     },
@@ -677,7 +677,7 @@
         },
         "1440": {
           "h": 1103,
-          "controls": 29
+          "controls": 30
         }
       }
     },
@@ -690,7 +690,7 @@
         },
         "1440": {
           "h": 1103,
-          "controls": 28
+          "controls": 29
         }
       }
     },
@@ -703,7 +703,7 @@
         },
         "1440": {
           "h": 1103,
-          "controls": 29
+          "controls": 30
         }
       }
     },
@@ -716,7 +716,7 @@
         },
         "1440": {
           "h": 999,
-          "controls": 21
+          "controls": 22
         }
       }
     },
@@ -725,11 +725,11 @@
       "views": {
         "390": {
           "h": 1716,
-          "controls": 50
+          "controls": 51
         },
         "1440": {
           "h": 1045,
-          "controls": 53
+          "controls": 56
         }
       }
     },
@@ -738,11 +738,11 @@
       "views": {
         "390": {
           "h": 1716,
-          "controls": 50
+          "controls": 51
         },
         "1440": {
           "h": 1045,
-          "controls": 53
+          "controls": 56
         }
       }
     },
@@ -750,12 +750,12 @@
       "name": "probe",
       "views": {
         "390": {
-          "h": 2006,
-          "controls": 30
+          "h": 2067,
+          "controls": 31
         },
         "1440": {
           "h": 1187,
-          "controls": 34
+          "controls": 36
         }
       }
     },
@@ -763,12 +763,12 @@
       "name": "probe-filter",
       "views": {
         "390": {
-          "h": 2134,
-          "controls": 33
+          "h": 2195,
+          "controls": 34
         },
         "1440": {
           "h": 1237,
-          "controls": 37
+          "controls": 39
         }
       }
     },
@@ -776,12 +776,12 @@
       "name": "probe-unknown",
       "views": {
         "390": {
-          "h": 1614,
-          "controls": 27
+          "h": 1675,
+          "controls": 28
         },
         "1440": {
-          "h": 1025,
-          "controls": 31
+          "h": 1086,
+          "controls": 33
         }
       }
     },
@@ -789,12 +789,12 @@
       "name": "probe-tied",
       "views": {
         "390": {
-          "h": 1966,
-          "controls": 30
+          "h": 2027,
+          "controls": 31
         },
         "1440": {
           "h": 1167,
-          "controls": 34
+          "controls": 36
         }
       }
     },
@@ -802,12 +802,12 @@
       "name": "probe-margin",
       "views": {
         "390": {
-          "h": 2036,
-          "controls": 31
+          "h": 2097,
+          "controls": 32
         },
         "1440": {
           "h": 1217,
-          "controls": 35
+          "controls": 37
         }
       }
     },
@@ -815,12 +815,12 @@
       "name": "probe-okay",
       "views": {
         "390": {
-          "h": 1986,
-          "controls": 30
+          "h": 2047,
+          "controls": 31
         },
         "1440": {
           "h": 1167,
-          "controls": 34
+          "controls": 36
         }
       }
     },
@@ -833,7 +833,7 @@
         },
         "1440": {
           "h": 1361,
-          "controls": 36
+          "controls": 37
         }
       }
     },
@@ -846,7 +846,7 @@
         },
         "1440": {
           "h": 1361,
-          "controls": 36
+          "controls": 37
         }
       }
     },
@@ -859,7 +859,7 @@
         },
         "1440": {
           "h": 768,
-          "controls": 21
+          "controls": 22
         }
       }
     },
@@ -872,7 +872,7 @@
         },
         "1440": {
           "h": 1079,
-          "controls": 30
+          "controls": 31
         }
       }
     },
@@ -885,7 +885,7 @@
         },
         "1440": {
           "h": 1410,
-          "controls": 36
+          "controls": 37
         }
       }
     },
@@ -893,12 +893,12 @@
       "name": "ad2-view",
       "views": {
         "390": {
-          "h": 2228,
-          "controls": 31
+          "h": 2232,
+          "controls": 32
         },
         "1440": {
           "h": 1337,
-          "controls": 35
+          "controls": 37
         }
       }
     },
@@ -906,12 +906,12 @@
       "name": "ad2-fit",
       "views": {
         "390": {
-          "h": 2359,
-          "controls": 31
+          "h": 2363,
+          "controls": 32
         },
         "1440": {
           "h": 1428,
-          "controls": 35
+          "controls": 37
         }
       }
     },
@@ -919,12 +919,12 @@
       "name": "ad2-pending",
       "views": {
         "390": {
-          "h": 1146,
-          "controls": 20
+          "h": 1150,
+          "controls": 21
         },
         "1440": {
-          "h": 843,
-          "controls": 24
+          "h": 847,
+          "controls": 26
         }
       }
     },
@@ -932,12 +932,12 @@
       "name": "ad2-repaired",
       "views": {
         "390": {
-          "h": 2146,
-          "controls": 30
+          "h": 2190,
+          "controls": 32
         },
         "1440": {
-          "h": 1326,
-          "controls": 34
+          "h": 1370,
+          "controls": 37
         }
       }
     },
@@ -945,12 +945,12 @@
       "name": "ad2-nets",
       "views": {
         "390": {
-          "h": 1824,
-          "controls": 25
+          "h": 1828,
+          "controls": 26
         },
         "1440": {
-          "h": 1242,
-          "controls": 29
+          "h": 1246,
+          "controls": 31
         }
       }
     },
@@ -958,12 +958,12 @@
       "name": "contact-view",
       "views": {
         "390": {
-          "h": 1618,
-          "controls": 29
+          "h": 1622,
+          "controls": 30
         },
         "1440": {
           "h": 1253,
-          "controls": 33
+          "controls": 35
         }
       }
     },
@@ -971,12 +971,12 @@
       "name": "contact-fixed",
       "views": {
         "390": {
-          "h": 2091,
-          "controls": 30
+          "h": 2101,
+          "controls": 32
         },
         "1440": {
-          "h": 1431,
-          "controls": 34
+          "h": 1441,
+          "controls": 37
         }
       }
     },
@@ -984,12 +984,12 @@
       "name": "contact-nets",
       "views": {
         "390": {
-          "h": 1459,
-          "controls": 23
+          "h": 1463,
+          "controls": 24
         },
         "1440": {
-          "h": 976,
-          "controls": 27
+          "h": 980,
+          "controls": 29
         }
       }
     },
@@ -1002,7 +1002,7 @@
         },
         "1440": {
           "h": 863,
-          "controls": 30
+          "controls": 31
         }
       }
     },
@@ -1015,7 +1015,7 @@
         },
         "1440": {
           "h": 927,
-          "controls": 26
+          "controls": 27
         }
       }
     },
@@ -1028,7 +1028,7 @@
         },
         "1440": {
           "h": 1157,
-          "controls": 22
+          "controls": 23
         }
       }
     },
@@ -1041,7 +1041,7 @@
         },
         "1440": {
           "h": 1706,
-          "controls": 29
+          "controls": 30
         }
       }
     },
@@ -1054,7 +1054,7 @@
         },
         "1440": {
           "h": 967,
-          "controls": 22
+          "controls": 23
         }
       }
     },
@@ -1067,7 +1067,7 @@
         },
         "1440": {
           "h": 1706,
-          "controls": 29
+          "controls": 30
         }
       }
     },
@@ -1080,7 +1080,7 @@
         },
         "1440": {
           "h": 1737,
-          "controls": 29
+          "controls": 30
         }
       }
     },
@@ -1093,7 +1093,7 @@
         },
         "1440": {
           "h": 1157,
-          "controls": 22
+          "controls": 23
         }
       }
     },
@@ -1102,11 +1102,11 @@
       "views": {
         "390": {
           "h": 1598,
-          "controls": 48
+          "controls": 49
         },
         "1440": {
           "h": 1045,
-          "controls": 51
+          "controls": 54
         }
       }
     },
@@ -1115,11 +1115,11 @@
       "views": {
         "390": {
           "h": 1598,
-          "controls": 48
+          "controls": 49
         },
         "1440": {
           "h": 1045,
-          "controls": 51
+          "controls": 54
         }
       }
     },
@@ -1128,11 +1128,11 @@
       "views": {
         "390": {
           "h": 1598,
-          "controls": 48
+          "controls": 49
         },
         "1440": {
           "h": 1045,
-          "controls": 51
+          "controls": 54
         }
       }
     },
@@ -1141,11 +1141,11 @@
       "views": {
         "390": {
           "h": 1598,
-          "controls": 48
+          "controls": 49
         },
         "1440": {
           "h": 1045,
-          "controls": 51
+          "controls": 54
         }
       }
     },
@@ -1223,7 +1223,7 @@
         },
         "1440": {
           "h": 768,
-          "controls": 22
+          "controls": 23
         }
       }
     },
@@ -1236,7 +1236,7 @@
         },
         "1440": {
           "h": 1014,
-          "controls": 27
+          "controls": 28
         }
       }
     },
@@ -1249,7 +1249,7 @@
         },
         "1440": {
           "h": 768,
-          "controls": 21
+          "controls": 22
         }
       }
     },
@@ -1258,11 +1258,11 @@
       "views": {
         "390": {
           "h": 1598,
-          "controls": 48
+          "controls": 49
         },
         "1440": {
           "h": 1045,
-          "controls": 51
+          "controls": 54
         }
       }
     },
@@ -1275,7 +1275,7 @@
         },
         "1440": {
           "h": 807,
-          "controls": 58
+          "controls": 59
         }
       }
     },
@@ -1284,11 +1284,11 @@
       "views": {
         "390": {
           "h": 1598,
-          "controls": 48
+          "controls": 49
         },
         "1440": {
           "h": 1045,
-          "controls": 51
+          "controls": 54
         }
       }
     },
@@ -1301,7 +1301,7 @@
         },
         "1440": {
           "h": 1125,
-          "controls": 44
+          "controls": 45
         }
       }
     },
@@ -1314,7 +1314,7 @@
         },
         "1440": {
           "h": 1077,
-          "controls": 42
+          "controls": 43
         }
       }
     },
@@ -1322,12 +1322,12 @@
       "name": "resize",
       "views": {
         "390": {
-          "h": 1343,
-          "controls": 17
+          "h": 1697,
+          "controls": 41
         },
         "1440": {
-          "h": 944,
-          "controls": 21
+          "h": 1125,
+          "controls": 45
         }
       }
     },
@@ -1340,7 +1340,7 @@
         },
         "1440": {
           "h": 1125,
-          "controls": 41
+          "controls": 42
         }
       }
     },
@@ -1353,7 +1353,7 @@
         },
         "1440": {
           "h": 1221,
-          "controls": 37
+          "controls": 38
         }
       }
     },
@@ -1366,7 +1366,7 @@
         },
         "1440": {
           "h": 956,
-          "controls": 21
+          "controls": 22
         }
       }
     },
@@ -1379,7 +1379,7 @@
         },
         "1440": {
           "h": 1090,
-          "controls": 45
+          "controls": 46
         }
       }
     },
@@ -1392,7 +1392,7 @@
         },
         "1440": {
           "h": 965,
-          "controls": 26
+          "controls": 27
         }
       }
     },
@@ -1405,7 +1405,7 @@
         },
         "1440": {
           "h": 1279,
-          "controls": 35
+          "controls": 36
         }
       }
     },
@@ -1418,7 +1418,7 @@
         },
         "1440": {
           "h": 1279,
-          "controls": 33
+          "controls": 34
         }
       }
     },
@@ -1431,7 +1431,7 @@
         },
         "1440": {
           "h": 1075,
-          "controls": 29
+          "controls": 30
         }
       }
     },
@@ -1444,7 +1444,7 @@
         },
         "1440": {
           "h": 1194,
-          "controls": 27
+          "controls": 28
         }
       }
     },
@@ -1457,7 +1457,7 @@
         },
         "1440": {
           "h": 1279,
-          "controls": 36
+          "controls": 37
         }
       }
     },
@@ -1470,7 +1470,7 @@
         },
         "1440": {
           "h": 962,
-          "controls": 22
+          "controls": 23
         }
       }
     },
@@ -1483,7 +1483,7 @@
         },
         "1440": {
           "h": 830,
-          "controls": 24
+          "controls": 25
         }
       }
     },
@@ -1496,7 +1496,7 @@
         },
         "1440": {
           "h": 795,
-          "controls": 27
+          "controls": 28
         }
       }
     },
@@ -1509,7 +1509,7 @@
         },
         "1440": {
           "h": 784,
-          "controls": 25
+          "controls": 26
         }
       }
     },
@@ -1522,7 +1522,7 @@
         },
         "1440": {
           "h": 1070,
-          "controls": 38
+          "controls": 39
         }
       }
     },
@@ -1535,7 +1535,7 @@
         },
         "1440": {
           "h": 1021,
-          "controls": 21
+          "controls": 22
         }
       }
     },
@@ -1548,7 +1548,7 @@
         },
         "1440": {
           "h": 953,
-          "controls": 26
+          "controls": 27
         }
       }
     },
@@ -1561,7 +1561,904 @@
         },
         "1440": {
           "h": 956,
+          "controls": 22
+        }
+      }
+    },
+    {
+      "name": "fit-home",
+      "views": {
+        "390": {
+          "h": 1598,
+          "controls": 49
+        },
+        "1440": {
+          "h": 878,
+          "controls": 51
+        }
+      }
+    },
+    {
+      "name": "fit-arrived",
+      "views": {
+        "390": {
+          "h": 1598,
+          "controls": 49
+        },
+        "1440": {
+          "h": 878,
+          "controls": 51
+        }
+      }
+    },
+    {
+      "name": "fit-inside",
+      "views": {
+        "390": {
+          "h": 1716,
+          "controls": 51
+        },
+        "1440": {
+          "h": 788,
+          "controls": 53
+        }
+      }
+    },
+    {
+      "name": "experiment-default",
+      "views": {
+        "390": {
+          "h": 2182,
+          "controls": 40
+        },
+        "1440": {
+          "h": 1150,
+          "controls": 45
+        }
+      }
+    },
+    {
+      "name": "experiment-shadow",
+      "views": {
+        "390": {
+          "h": 2121,
+          "controls": 39
+        },
+        "1440": {
+          "h": 1121,
+          "controls": 44
+        }
+      }
+    },
+    {
+      "name": "experiment-hold",
+      "views": {
+        "390": {
+          "h": 2227,
+          "controls": 40
+        },
+        "1440": {
+          "h": 1150,
+          "controls": 45
+        }
+      }
+    },
+    {
+      "name": "experiment-below",
+      "views": {
+        "390": {
+          "h": 2147,
+          "controls": 38
+        },
+        "1440": {
+          "h": 1148,
+          "controls": 43
+        }
+      }
+    },
+    {
+      "name": "experiment-step",
+      "views": {
+        "390": {
+          "h": 2121,
+          "controls": 39
+        },
+        "1440": {
+          "h": 1121,
+          "controls": 44
+        }
+      }
+    },
+    {
+      "name": "experiment-same",
+      "views": {
+        "390": {
+          "h": 1925,
+          "controls": 34
+        },
+        "1440": {
+          "h": 1121,
+          "controls": 39
+        }
+      }
+    },
+    {
+      "name": "experiment-copy",
+      "views": {
+        "390": {
+          "h": 1675,
+          "controls": 50
+        },
+        "1440": {
+          "h": 878,
+          "controls": 52
+        }
+      }
+    },
+    {
+      "name": "experiment-end",
+      "views": {
+        "390": {
+          "h": 2037,
+          "controls": 32
+        },
+        "1440": {
+          "h": 1182,
+          "controls": 37
+        }
+      }
+    },
+    {
+      "name": "receiver",
+      "views": {
+        "390": {
+          "h": 1765,
+          "controls": 28
+        },
+        "1440": {
+          "h": 1003,
+          "controls": 33
+        }
+      }
+    },
+    {
+      "name": "receiver-masked",
+      "views": {
+        "390": {
+          "h": 1725,
+          "controls": 28
+        },
+        "1440": {
+          "h": 1003,
+          "controls": 33
+        }
+      }
+    },
+    {
+      "name": "receiver-load",
+      "views": {
+        "390": {
+          "h": 1725,
+          "controls": 28
+        },
+        "1440": {
+          "h": 1003,
+          "controls": 33
+        }
+      }
+    },
+    {
+      "name": "receiver-board",
+      "views": {
+        "390": {
+          "h": 1695,
+          "controls": 34
+        },
+        "1440": {
+          "h": 1211,
+          "controls": 39
+        }
+      }
+    },
+    {
+      "name": "receiver-end",
+      "views": {
+        "390": {
+          "h": 1695,
+          "controls": 34
+        },
+        "1440": {
+          "h": 1211,
+          "controls": 39
+        }
+      }
+    },
+    {
+      "name": "lesson-timer-0",
+      "views": {
+        "390": {
+          "h": 1636,
+          "controls": 40
+        },
+        "1440": {
+          "h": 836,
+          "controls": 36
+        }
+      }
+    },
+    {
+      "name": "lesson-timer-1",
+      "views": {
+        "390": {
+          "h": 1636,
+          "controls": 41
+        },
+        "1440": {
+          "h": 836,
+          "controls": 37
+        }
+      }
+    },
+    {
+      "name": "lesson-timer-2",
+      "views": {
+        "390": {
+          "h": 1636,
+          "controls": 41
+        },
+        "1440": {
+          "h": 836,
+          "controls": 37
+        }
+      }
+    },
+    {
+      "name": "lesson-timer-3",
+      "views": {
+        "390": {
+          "h": 1754,
+          "controls": 43
+        },
+        "1440": {
+          "h": 836,
+          "controls": 39
+        }
+      }
+    },
+    {
+      "name": "lesson-timer-4",
+      "views": {
+        "390": {
+          "h": 1754,
+          "controls": 43
+        },
+        "1440": {
+          "h": 836,
+          "controls": 39
+        }
+      }
+    },
+    {
+      "name": "lesson-shadow-0",
+      "views": {
+        "390": {
+          "h": 2159,
+          "controls": 30
+        },
+        "1440": {
+          "h": 1120,
+          "controls": 29
+        }
+      }
+    },
+    {
+      "name": "lesson-shadow-1",
+      "views": {
+        "390": {
+          "h": 2159,
+          "controls": 31
+        },
+        "1440": {
+          "h": 1120,
+          "controls": 30
+        }
+      }
+    },
+    {
+      "name": "lesson-shadow-2",
+      "views": {
+        "390": {
+          "h": 2159,
+          "controls": 31
+        },
+        "1440": {
+          "h": 1120,
+          "controls": 30
+        }
+      }
+    },
+    {
+      "name": "lesson-shadow-3",
+      "views": {
+        "390": {
+          "h": 2159,
+          "controls": 31
+        },
+        "1440": {
+          "h": 1120,
+          "controls": 30
+        }
+      }
+    },
+    {
+      "name": "lesson-shadow-4",
+      "views": {
+        "390": {
+          "h": 2159,
+          "controls": 31
+        },
+        "1440": {
+          "h": 1120,
+          "controls": 30
+        }
+      }
+    },
+    {
+      "name": "lesson-response-0",
+      "views": {
+        "390": {
+          "h": 2270,
+          "controls": 23
+        },
+        "1440": {
+          "h": 1320,
+          "controls": 22
+        }
+      }
+    },
+    {
+      "name": "lesson-response-1",
+      "views": {
+        "390": {
+          "h": 2401,
+          "controls": 24
+        },
+        "1440": {
+          "h": 1411,
+          "controls": 23
+        }
+      }
+    },
+    {
+      "name": "lesson-response-2",
+      "views": {
+        "390": {
+          "h": 2401,
+          "controls": 24
+        },
+        "1440": {
+          "h": 1411,
+          "controls": 23
+        }
+      }
+    },
+    {
+      "name": "lesson-response-3",
+      "views": {
+        "390": {
+          "h": 1188,
+          "controls": 13
+        },
+        "1440": {
+          "h": 830,
+          "controls": 12
+        }
+      }
+    },
+    {
+      "name": "lesson-response-4",
+      "views": {
+        "390": {
+          "h": 2228,
+          "controls": 24
+        },
+        "1440": {
+          "h": 1353,
+          "controls": 23
+        }
+      }
+    },
+    {
+      "name": "lesson-response-5",
+      "views": {
+        "390": {
+          "h": 2228,
+          "controls": 24
+        },
+        "1440": {
+          "h": 1353,
+          "controls": 23
+        }
+      }
+    },
+    {
+      "name": "lesson-contact-0",
+      "views": {
+        "390": {
+          "h": 1660,
           "controls": 21
+        },
+        "1440": {
+          "h": 1236,
+          "controls": 20
+        }
+      }
+    },
+    {
+      "name": "lesson-contact-1",
+      "views": {
+        "390": {
+          "h": 1137,
+          "controls": 13
+        },
+        "1440": {
+          "h": 830,
+          "controls": 12
+        }
+      }
+    },
+    {
+      "name": "lesson-contact-2",
+      "views": {
+        "390": {
+          "h": 2139,
+          "controls": 24
+        },
+        "1440": {
+          "h": 1424,
+          "controls": 23
+        }
+      }
+    },
+    {
+      "name": "lesson-probe-0",
+      "views": {
+        "390": {
+          "h": 2105,
+          "controls": 22
+        },
+        "1440": {
+          "h": 1170,
+          "controls": 21
+        }
+      }
+    },
+    {
+      "name": "lesson-probe-1",
+      "views": {
+        "390": {
+          "h": 2085,
+          "controls": 23
+        },
+        "1440": {
+          "h": 1150,
+          "controls": 22
+        }
+      }
+    },
+    {
+      "name": "lesson-probe-2",
+      "views": {
+        "390": {
+          "h": 2135,
+          "controls": 24
+        },
+        "1440": {
+          "h": 1200,
+          "controls": 23
+        }
+      }
+    },
+    {
+      "name": "lesson-probe-3",
+      "views": {
+        "390": {
+          "h": 2085,
+          "controls": 24
+        },
+        "1440": {
+          "h": 1150,
+          "controls": 23
+        }
+      }
+    },
+    {
+      "name": "lesson-mask-0",
+      "views": {
+        "390": {
+          "h": 1803,
+          "controls": 19
+        },
+        "1440": {
+          "h": 986,
+          "controls": 18
+        }
+      }
+    },
+    {
+      "name": "lesson-mask-1",
+      "views": {
+        "390": {
+          "h": 1783,
+          "controls": 20
+        },
+        "1440": {
+          "h": 986,
+          "controls": 19
+        }
+      }
+    },
+    {
+      "name": "lesson-mask-2",
+      "views": {
+        "390": {
+          "h": 1763,
+          "controls": 20
+        },
+        "1440": {
+          "h": 986,
+          "controls": 19
+        }
+      }
+    },
+    {
+      "name": "lesson-mask-3",
+      "views": {
+        "390": {
+          "h": 1733,
+          "controls": 26
+        },
+        "1440": {
+          "h": 1194,
+          "controls": 25
+        }
+      }
+    },
+    {
+      "name": "lesson-mask-4",
+      "views": {
+        "390": {
+          "h": 1733,
+          "controls": 26
+        },
+        "1440": {
+          "h": 1194,
+          "controls": 25
+        }
+      }
+    },
+    {
+      "name": "lesson-rule-0",
+      "views": {
+        "390": {
+          "h": 1334,
+          "controls": 14
+        },
+        "1440": {
+          "h": 1086,
+          "controls": 13
+        }
+      }
+    },
+    {
+      "name": "lesson-rule-1",
+      "views": {
+        "390": {
+          "h": 1313,
+          "controls": 15
+        },
+        "1440": {
+          "h": 1086,
+          "controls": 14
+        }
+      }
+    },
+    {
+      "name": "lesson-rule-2",
+      "views": {
+        "390": {
+          "h": 1313,
+          "controls": 15
+        },
+        "1440": {
+          "h": 1086,
+          "controls": 14
+        }
+      }
+    },
+    {
+      "name": "lesson-rule-3",
+      "views": {
+        "390": {
+          "h": 1334,
+          "controls": 15
+        },
+        "1440": {
+          "h": 1086,
+          "controls": 14
+        }
+      }
+    },
+    {
+      "name": "lesson-rule-4",
+      "views": {
+        "390": {
+          "h": 1354,
+          "controls": 16
+        },
+        "1440": {
+          "h": 1086,
+          "controls": 15
+        }
+      }
+    },
+    {
+      "name": "lesson-placement-0",
+      "views": {
+        "390": {
+          "h": 1730,
+          "controls": 29
+        },
+        "1440": {
+          "h": 1306,
+          "controls": 28
+        }
+      }
+    },
+    {
+      "name": "lesson-placement-1",
+      "views": {
+        "390": {
+          "h": 1770,
+          "controls": 57
+        },
+        "1440": {
+          "h": 1082,
+          "controls": 84
+        }
+      }
+    },
+    {
+      "name": "lesson-placement-2",
+      "views": {
+        "390": {
+          "h": 1770,
+          "controls": 58
+        },
+        "1440": {
+          "h": 1082,
+          "controls": 85
+        }
+      }
+    },
+    {
+      "name": "lesson-placement-3",
+      "views": {
+        "390": {
+          "h": 1747,
+          "controls": 57
+        },
+        "1440": {
+          "h": 1046,
+          "controls": 84
+        }
+      }
+    },
+    {
+      "name": "lesson-placement-4",
+      "views": {
+        "390": {
+          "h": 1747,
+          "controls": 57
+        },
+        "1440": {
+          "h": 1046,
+          "controls": 84
+        }
+      }
+    },
+    {
+      "name": "lesson-placement-5",
+      "views": {
+        "390": {
+          "h": 1508,
+          "controls": 19
+        },
+        "1440": {
+          "h": 1038,
+          "controls": 16
+        }
+      }
+    },
+    {
+      "name": "lesson-repair-0",
+      "views": {
+        "390": {
+          "h": 1318,
+          "controls": 13
+        },
+        "1440": {
+          "h": 882,
+          "controls": 12
+        }
+      }
+    },
+    {
+      "name": "lesson-repair-1",
+      "views": {
+        "390": {
+          "h": 1983,
+          "controls": 17
+        },
+        "1440": {
+          "h": 1689,
+          "controls": 16
+        }
+      }
+    },
+    {
+      "name": "lesson-repair-2",
+      "views": {
+        "390": {
+          "h": 1983,
+          "controls": 17
+        },
+        "1440": {
+          "h": 1689,
+          "controls": 16
+        }
+      }
+    },
+    {
+      "name": "lesson-repair-3",
+      "views": {
+        "390": {
+          "h": 1104,
+          "controls": 10
+        },
+        "1440": {
+          "h": 950,
+          "controls": 9
+        }
+      }
+    },
+    {
+      "name": "lesson-repair-4",
+      "views": {
+        "390": {
+          "h": 2050,
+          "controls": 17
+        },
+        "1440": {
+          "h": 1689,
+          "controls": 16
+        }
+      }
+    },
+    {
+      "name": "lesson-repair-5",
+      "views": {
+        "390": {
+          "h": 1104,
+          "controls": 10
+        },
+        "1440": {
+          "h": 950,
+          "controls": 9
+        }
+      }
+    },
+    {
+      "name": "lesson-repair-6",
+      "views": {
+        "390": {
+          "h": 2011,
+          "controls": 17
+        },
+        "1440": {
+          "h": 1720,
+          "controls": 16
+        }
+      }
+    },
+    {
+      "name": "case-first",
+      "views": {
+        "390": {
+          "h": 1622,
+          "controls": 30
+        },
+        "1440": {
+          "h": 1253,
+          "controls": 35
+        }
+      }
+    },
+    {
+      "name": "case-pending",
+      "views": {
+        "390": {
+          "h": 1099,
+          "controls": 21
+        },
+        "1440": {
+          "h": 847,
+          "controls": 26
+        }
+      }
+    },
+    {
+      "name": "case-hidden",
+      "views": {
+        "390": {
+          "h": 2558,
+          "controls": 33
+        },
+        "1440": {
+          "h": 1441,
+          "controls": 38
+        }
+      }
+    },
+    {
+      "name": "case-history",
+      "views": {
+        "390": {
+          "h": 2279,
+          "controls": 30
+        },
+        "1440": {
+          "h": 1350,
+          "controls": 35
+        }
+      }
+    },
+    {
+      "name": "case-early",
+      "views": {
+        "390": {
+          "h": 1982,
+          "controls": 30
+        },
+        "1440": {
+          "h": 1350,
+          "controls": 35
+        }
+      }
+    },
+    {
+      "name": "case-review",
+      "views": {
+        "390": {
+          "h": 2279,
+          "controls": 30
+        },
+        "1440": {
+          "h": 1350,
+          "controls": 35
+        }
+      }
+    },
+    {
+      "name": "case-final",
+      "views": {
+        "390": {
+          "h": 2190,
+          "controls": 32
+        },
+        "1440": {
+          "h": 1350,
+          "controls": 37
         }
       }
     },
@@ -1570,11 +2467,11 @@
       "views": {
         "390": {
           "h": 1612,
-          "controls": 48
+          "controls": 49
         },
         "1440": {
           "h": 1045,
-          "controls": 52
+          "controls": 55
         }
       }
     }
@@ -1594,6 +2491,7 @@
     "e-recheck",
     "e-reveal",
     "f-adapt",
+    "f-alt",
     "f-apply",
     "f-back",
     "f-bit",
@@ -1622,6 +2520,7 @@
     "f-input",
     "f-inspect-file",
     "f-layer",
+    "f-lead",
     "f-lock",
     "f-logic",
     "f-look",
@@ -1653,6 +2552,7 @@
     "f-reset-series",
     "f-resume",
     "f-revert",
+    "f-revision",
     "f-route",
     "f-sample",
     "f-save-shelf",
@@ -1672,6 +2572,7 @@
     "f-test",
     "f-threshold",
     "f-trail",
+    "f-try",
     "f-turn",
     "f-undo",
     "f-use",
@@ -1680,6 +2581,7 @@
     "f-world",
     "f-zoom",
     "file-open",
+    "guide-link",
     "hole",
     "ideaF",
     "nameF",
@@ -1694,6 +2596,7 @@
     "shelfRF",
     "textF",
     "view",
+    "walk",
     "xdeadline",
     "xnoise",
     "xrelease",

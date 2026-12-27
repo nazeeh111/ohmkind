@@ -39,7 +39,7 @@
     "node revd/checks/evaluate.cjs grade"
   ],
   "source": {
-    "Ohmkind.html": "4ca7033d08434e028286b40a4c4a9debc0add25519c504dd87dea79a5b031ac2",
+    "Ohmkind.html": "8a7df1fd4ba8373584d0a47df51b2e4230412b81f1c6963fd3352282e1ac5d69",
     "revd/data/challenge.json.gz": "3944f3a911847f3095e96e66c2a78a59a42537661107388266fef43269ee7346",
     "revd/data/sweeps.json.gz": "b33a4101eada5a3087a0a0376463d7054dc66e3355df59de835bea5f89444cf8"
   }

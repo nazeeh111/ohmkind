@@ -10,11 +10,14 @@ import subprocess
 import tempfile
 
 base=Path(__file__).resolve().parents[1]
-subjects={'studio':'fern','raised':'finish','inside':'inside','examples':'new','teach':'teach-offer',
+subjects={'sequence':'case-history','sequence-review':'case-review','studio':'fern','raised':'finish','inside':'inside','examples':'new','teach':'teach-offer',
           'compare':'teach-diff','pcb':'angle','circuit':'circuit','assembly':'practice-probes','repair':'repair-success',
           'probe':'probe','parts':'stock','scope':'ad2-fit','contact':'contact-fixed','review':'from-asc',
-          'timing':'comparison','shelf':'shelf-preview','intro':'hello'}
-mobile={'studio','intro','inside','assembly','teach','contact'}
+          'receiver':'receiver','tap':'receiver-masked','receiver-board':'receiver-board',
+          'desk':'fit-home','desk-flag':'fit-arrived','desk-path':'fit-inside','what-if':'experiment-shadow',
+          'threshold':'experiment-hold','timing':'comparison','shelf':'shelf-preview','intro':'hello','guides':'help','guided-shadow':'lesson-shadow-1','guided-assembly':'lesson-placement-1',
+          'guided-repair':'lesson-repair-4','guided-finish':'lesson-repair-6'}
+mobile={'sequence-review','guided-assembly','guided-shadow','guides','what-if','threshold','studio','intro','inside','assembly','teach','contact'}
 
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()

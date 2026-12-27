@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-%%HASH%%'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>One volt, two responses · Ohmkind</title>
+<style>
+:root{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16px;color-scheme:light;--ink:#142f2d;--green:#006352;--quiet:#455d59;--edge:#d3dfd7;--warm:#9d3c1a;--paper:#fafaf6;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:1480px;line-height:1.5;padding:0 clamp(16px,4.4vw,68px)}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+a,button,summary{cursor:pointer}
+button,a.link,.key{border:0;background:transparent;font:inherit;font-weight:550;min-height:44px;color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:7px 15px;text-decoration:none;border-radius:8px}
+button:hover,a.link:hover{background:#dcebe2}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #1d59a7;outline-offset:3px}
+.mast,nav,.title,.action,.names,.axis,.links,.picks,.brand{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.mast{border-bottom:1px solid var(--edge);padding:16px 0}
+.brand{font-size:23px;font-weight:700;letter-spacing:-1px;text-decoration:none;color:#143e38;gap:10px}
+.brand svg{width:35px;height:35px}
+nav{justify-content:flex-end;gap:8px}
+a.primary{background:var(--ink);color:#fff}
+a.primary:hover{background:#086051}
+.sim{font-family:Menlo,monospace;font-size:13px;color:#455f59}
+.sim:before{content:"";display:inline-block;background:#0f745e;width:8px;height:8px;border-radius:50%;margin-right:10px}
+.title{margin:clamp(22px,3.2vw,46px) 0 25px;align-items:flex-start}
+h1,h2,h3{margin:0;letter-spacing:-.04em;font-weight:620;line-height:1.12}
+h1{font-size:clamp(34px,3.55vw,54px);text-wrap:balance}
+h2{font-size:clamp(23px,2.4vw,32px)}
+h3{font-size:21px;margin-bottom:8px}
+p{margin:0;color:var(--quiet)}
+.title p{margin:10px 0 0;max-width:64ch;font-size:clamp(16px,1.3vw,20px);text-wrap:pretty}
+.reference{font-size:13px;white-space:nowrap;text-align:right;padding-top:6px;color:var(--quiet)}
+.code,.reference,.number,.stamp,.time,.numeric,td{font-variant-numeric:tabular-nums;font-family:Menlo,Consolas,monospace}
+.scope{display:grid;grid-template-columns:minmax(0,1.93fr) minmax(323px,1fr);gap:clamp(24px,3vw,50px);align-items:start}
+.scope>*,.more>*{min-width:0}
+.action{margin-bottom:12px;flex-wrap:wrap;gap:10px}
+.picks{background:#e6ece6;gap:4px;border-radius:9px;padding:2px}
+.picks button{color:#435b56;font-size:15px}
+.picks [aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 3px #13382e23}
+.toggle{color:#155c4c;font-size:15px;background:#e4efe7;gap:9px;padding:6px 11px}
+.toggle[aria-pressed=true]{background:#006352;color:#fff}
+.toggle svg{width:17px}
+.figure{border-radius:16px;background:#102e31;padding:clamp(12px,1.3vw,20px);color:#fff}
+.chart svg{display:block;width:100%;height:auto;overflow:visible;cursor:crosshair;touch-action:pan-y}
+.names{justify-content:flex-start;gap:5px 20px;font-size:14px;font-weight:550;flex-wrap:wrap;padding-bottom:12px}
+.names span{display:flex;align-items:center;gap:7px}
+.names i{display:block;width:20px;border-bottom:3px solid #68f6cd}
+.names .before{border-bottom:3px dashed #ffb477}
+.names .band{height:12px;width:17px;border-radius:2px;border:1px solid #b3bfee;background:#516187}
+.axis{border-top:1px solid #42605f;margin-top:9px;gap:12px;padding-top:9px}
+.axis button{background:#24474a;color:white;width:44px;padding:2px;flex-shrink:0;font-size:20px}
+.axis button:not(:disabled):hover{background:#31595c}
+.axis input{flex:1;min-width:0;height:44px;accent-color:#7ef2cc;cursor:ew-resize;margin:0}
+.time{min-width:84px;text-align:center;font-size:16px;font-weight:600}
+.hint{font-size:14px;line-height:1.45;margin:12px 0 0}
+.readings{border-left:1px solid var(--edge);padding-left:clamp(20px,2.4vw,36px)}
+.readings h2{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:23px;border-bottom:1px solid var(--edge);padding:10px 0 18px}
+.stamp{font-size:17px;letter-spacing:-.04em;color:#305951}
+.reading{padding:15px 0 17px;border-bottom:1px solid var(--edge)}
+.reading>div,.limits{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.reading .label{font-size:16px;font-weight:550}
+.number{display:block;font-size:clamp(26px,2.4vw,37px);font-weight:600;letter-spacing:-.055em;line-height:1.2;padding:6px 0}
+.reading .meta{font-size:14px;color:var(--quiet)}
+.flag{font-size:13px;font-weight:600;color:var(--warm)}
+.good{color:var(--green)}
+.limits{padding:13px 0 14px;font-size:14px;color:var(--quiet)}
+.numeric{font-size:13px}
+.interpret{font-size:15px;color:#163d36;background:#e6f1e9;padding:14px 16px;border-left:3px solid #15775d}
+.more{margin-top:clamp(32px,4vw,58px);padding:28px 0 24px;border-block:1px solid var(--edge);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.17fr);gap:clamp(28px,5vw,72px)}
+.more h2{margin-bottom:15px}
+.more p{max-width:59ch;line-height:1.5;margin-bottom:12px}
+table{width:100%;border-spacing:0;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+caption{text-align:left;color:var(--quiet);font-size:14px;padding-bottom:8px}
+th,td{padding:10px 9px;border-bottom:1px solid var(--edge);text-align:right;white-space:nowrap}
+th{font-weight:570}
+th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:1px}
+thead{font-size:14px;color:var(--quiet)}
+td{font-size:14px}
+.checks td{font-family:inherit}
+details{padding:8px 0 6px;border-bottom:1px solid var(--edge)}
+summary{font-size:17px;min-height:48px;line-height:24px;padding:13px 0;font-weight:560}
+.scroll{overflow:auto;max-height:414px}
+.method{max-width:78ch;margin:5px 0 16px;line-height:1.6}
+.links{padding:23px 0 32px;gap:16px;flex-wrap:wrap}
+.links p{max-width:76ch;font-size:14px}
+.links a{min-height:44px;display:inline-flex;align-items:center;font-weight:560}
+.print{display:none}
+[hidden]{display:none!important}
+@media(max-width:952px){.reference{display:none}.scope{grid-template-columns:minmax(0,1fr)}.readings{padding:0;border:0;display:grid;grid-template-columns:1fr 1fr;gap:0 25px}.readings h2,.interpret,.limits{grid-column:1/-1}.more{grid-template-columns:minmax(0,1fr)}.title p{font-size:17px}}
+@media(max-width:648px){.mast{padding:10px 0}.mast .help,.sim{display:none}.brand{font-size:21px}.brand svg{width:30px;height:30px}.primary{font-size:14px}.title{margin:26px 0 20px}.title p{font-size:16px}.action{gap:7px}.picks,.toggle{width:100%}.picks button{flex:1;padding:6px 8px}.figure{border-radius:10px;padding:12px 9px}.names{font-size:13px;gap:7px 12px}.axis{gap:7px}.time{min-width:69px;font-size:14px}.readings{gap:0 14px}.readings h2{font-size:20px}.number{font-size:clamp(20px,5vw,25px)}.reading .label{font-size:15px}.flag{font-size:12px}.reading .meta,.limits{font-size:13px}.title h1{letter-spacing:-.046em}.checks *{font-size:13px}.checks th,.checks td{padding:10px 3px}.more{gap:13px;padding-top:23px}.more p{font-size:15px}.links{gap:8px}}
+@media(max-width:385px){.brand{font-size:18px;gap:6px}.mast,nav{gap:5px}a.primary{padding:5px 9px;font-size:14px}.number{font-size:18px}.reading .label{width:100%}.axis button{width:44px}.names i{width:15px}}
+@media print{.action,.axis,nav,.hint,.links a,details{display:none}.print{display:block}.figure{print-color-adjust:exact;-webkit-print-color-adjust:exact}.readings,.more{break-inside:avoid}body{padding:0}h1{font-size:29px}.title{margin-top:15px}.mast{padding:4px}.more{margin-top:18px}.more p{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="mast">
+<a class="brand" href="Ohmkind.html">%%MARK%%Ohmkind</a>
+<span class="sim">Simulation only</span>
+<nav aria-label="More examples"><a class="link help" href="Ohmkind-Lab.html#response">Lab book</a><a class="link primary" href="Ohmkind.html#try-response">Replay repair <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main>
+<div class="title"><div><h1>One volt, two responses.</h1>
+<p>The simulated circuits settle at the same voltage. Look at the first millisecond to see which one charges too slowly.</p></div>
+<div class="reference">FILTER 01 &nbsp;/&nbsp; R1 + C1<br>SDK replay · rev 7 → 8</div></div>
+<noscript><p>Turn on JavaScript to inspect these simulated traces. The check results and sample tables are available below.</p></noscript>
+<div class="scope">
+<section aria-label="Inspect the recorded data">
+<div class="action">
+<div role="group" aria-label="Response" class="picks">
+<button id="step" aria-pressed="true">Step</button><button id="db" aria-pressed="false">Gain</button><button id="phase" aria-pressed="false">Phase</button>
+</div>
+<button id="delta" class="toggle" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 5h5l3 10h10M1 15h4m4-9h9m-6-4 3 3-3 3M12 12l3 3-3 3"/></svg>Difference from ngspice</button>
+</div>
+<div class="figure">
+<div class="names"><span><i class="before"></i>Before</span><span><i></i>After</span><span id="band"><i class="band"></i>Design range</span></div>
+<div class="chart" id="chart">%%GRAPH%%</div>
+<div class="axis"><button aria-label="Previous sample" id="prev">←</button>
+<input type="range" id="cursor" aria-label="Sample" min="0" max="59" value="19" step="1">
+<output class="time" id="time" for="cursor">1 ms</output><button aria-label="Next sample" id="next">→</button></div>
+</div>
+<p class="hint" id="hint">Select a point or use the arrows. Values between the dots are connected for clarity.</p>
+</section>
+<section class="readings" aria-label="Cursor readings">
+<h2><span id="quantity">Step response</span><span id="at" class="stamp">1 ms</span></h2>
+%%READOUT%%
+<div class="limits"><span id="rangeLabel">Design range</span> <span class="numeric" id="range">%%RANGE%%</span></div>
+<p class="interpret" id="meaning">%%MEANING%%</p>
+</section>
+</div>
+<p id="announce" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></p>
+<div class="more">
+<section><h2>Did the repair work?</h2><p>The first filter behaved as though it had ten times the planned capacitance. Replacing it brought every simulated check back inside the design range.</p>
+<p>A second capacitor in parallel can produce the same curve. The trace tells you what to inspect. To identify the part, you also need its markings and connections.</p></section>
+<section aria-label="All acceptance checks" class="scroll"><table class="checks"><caption>All samples for each check, including tolerances</caption><thead><tr><th>Check</th><th>Before</th><th>After</th></tr></thead>
+<tbody>%%CHECKS%%</tbody></table></section>
+</div>
+<details><summary>See all 75 readings per circuit</summary>
+<div class="scroll" role="region" aria-label="All signal readings" tabindex="0">%%TABLE%%</div></details>
+<details><summary>What do the two simulations tell me?</summary>
+<p class="method">The solid and dashed lines come from two simulated WaveForms SDK captures. The blue band is the design range calculated by ngspice %%VERSION%% using the nominal design, four tolerance combinations and the same probe loads. The bounds include a check allowance.</p>
+<p class="method">For a separate comparison, ngspice uses the component values of each simulated circuit. Difference from ngspice subtracts this prediction from the SDK replay. A small residual means the models agree about this particular circuit. The circuit can still fail its design check.</p>
+<p class="method">The design uses 10 kΩ and 100 nF with 1% and 5% tolerances. Each probe path includes 4.707 kΩ series resistance, 799.24 MΩ input resistance and 8.38 pF at the input, plus 1.98 pF at the tap. The step spans 3 ms in 50 µs samples. Each sample pair is simultaneous. DC, step and the seven frequencies use separate acquisition blocks. These examples do not include a physical instrument.</p></details>
+</main>
+<footer class="links"><p>Simulated evidence only. Keep hardware disconnected and unpowered.</p><a id="save" href="%%CSV%%" download="Ohmkind-filter-comparison.csv">Save all readings as CSV &nbsp; ↓</a></footer>
+<script>%%CODE%%</script>
+</body>
+</html>

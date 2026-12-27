@@ -1,8 +1,8 @@
 Build both pages from pinned inputs
-Ohmkind 13952415 bytes, sha256 4ca7033d08434e028286b40a4c4a9debc0add25519c504dd87dea79a5b031ac2
+Ohmkind 14062436 bytes, sha256 8a7df1fd4ba8373584d0a47df51b2e4230412b81f1c6963fd3352282e1ac5d69
 
 Local routes and empty study
-8 routes matched app bytes. Human protocol has all six counterbalanced orders and zero observations.
+15 routes matched app bytes. Human protocol has all six counterbalanced orders and zero observations.
 
 Recreate the eight projects and three board variations
 Built 8 starter archives plus 3 layout variations from the offline application.
@@ -17,6 +17,34 @@ hush 9142 controller rows, peak voltage difference 3.3306690738754696e-16
 path 10462 controller rows, peak voltage difference 3.885780586188048e-16
 pool 9142 controller rows, peak voltage difference 3.885780586188048e-16
 Engineering replay {"physical": false, "nativeCheckRecordedSeparately": true, "logicOnly": true, "voltageSamples": 17160, "controllerRows": 78416, "peakVoltError": 4.440892098500626e-16, "decisionMismatches": 0, "goals": 448}
+
+Run local KiCad against newly generated files
+Read fern
+Verified fern 16 terminals, 26 visible wires
+Read box
+Verified box 16 terminals, 26 visible wires
+Read desk
+Verified desk 16 terminals, 26 visible wires
+Read door
+Verified door 8 terminals, 13 visible wires
+Read dusk
+Verified dusk 8 terminals, 13 visible wires
+Read hush
+Verified hush 8 terminals, 13 visible wires
+Read moved
+Verified moved 16 terminals, 26 visible wires
+Read optimized
+Verified optimized 16 terminals, 26 visible wires
+Read path
+Verified path 16 terminals, 26 visible wires
+Read pool
+Verified pool 8 terminals, 13 visible wires
+Read wide
+Verified wide 16 terminals, 26 visible wires
+Rejected open ['unconnected_items']
+Rejected mismatch ['net_conflict']
+Rejected floating ['isolated_pin_label', 'pin_not_connected']
+Native KiCad 10.0.8 passed 11 passive designs and rejected 4 deliberate changes.
 
 Bind issued KiCad reports to 99 source files
 Re-read saved KiCad 10.0.8 reports. 11 boards, 99 matching source files, 144 pins, 234 visible segments and four detected controls.
@@ -49,6 +77,9 @@ Device journeys passed. 26 refusals, eight truth tables, timeline, repair guards
 Separate bench observations and repair reports
 10 bench states including two independent files, expired evidence, six refusals, two complete repair examples, no cross-project evidence transfer.
 
+Three inspections, two edits and saved rechecks
+11 states, 5 file opens, 10 refusals, 10 comparison guards. Original failure 6, adjacent response 7 to 8.
+
 Alternate placement, localization and recheck
 Virtual boards passed. Alternate maps, spare probes, shelf round trip, isolated channels, 14 repaired fixtures, 10 with signals held back, failed goals kept distinct.
 
@@ -62,7 +93,7 @@ Recalculate each individual test
 Replayed 448 starter cases plus three independent edits with 34 failing cases and 85050 CSV rows in total.
 
 CLI and stdio tools
-21 stdio replies, 21 CLI runs, 12 refusals. No model access or device actions.
+27 stdio replies, 30 CLI runs, 15 refusals. No model access or device actions.
 
 Filter shelf and independent half-power roots
 Verified all four frequency presets, custom choices and nine input refusals. {'rankedRows': 332, 'uniquePairs': 84, 'halfPowerRoots': 420, 'maxRelativeError': 1.1102230246251565e-15}
@@ -70,6 +101,66 @@ Verified all four frequency presets, custom choices and nine input refusals. {'r
 Nodal probe audit and synthetic paired-reference trials
 Probe study. Original D still refuses: outside loading window
 {'points': 896, 'worst': 1.1298253999036945e-13, 'decisions': {'within': 253, 'shared': 448, 'relative': 2, 'loading': 1, 'small': 192}} 672 {'admitted': 648, 'refused': 24} {'absolute_deg': 5.374579304460939, 'relative_deg': 4.538721032632132, 'relative_db': 0.042299461759454225, 'residual_deg': 0.10828210143513473, 'residual_db': 0.017287681593252127} 17 controls.
+
+Regenerate frequency and step study
+AC/DC {'raw_db': 0.08216588931686768, 'raw_deg': 4.243729059460579, 'node_db': 0.02630313781386618, 'node_deg': 4.202955072068935, 'crosscheck': 4.662936950476927e-15, 'dc_mv': 11.409139804840704} [{'extra': 0, 'original': -4.658695958895408, 'node': -3.8448490725500317, 'with_lead': -3.8581215895994596, 'gain_db': 0.0350407766257842}, {'extra': 1, 'original': -5.01680195841431, 'node': -4.202955072068935, 'with_lead': -4.216227589118361, 'gain_db': 0.031221823661667765}, {'extra': 2, 'original': -5.374579304460946, 'node': -4.560732418115569, 'with_lead': -4.574004935164997, 'gain_db': 0.02706570395471316}, {'extra': 3, 'original': -5.732000588578681, 'node': -4.918153702233306, 'with_lead': -4.931426219282733, 'gain_db': 0.02257338786723408}, {'extra': 4, 'original': -6.0890385676696495, 'node': -5.275191681324273, 'with_lead': -5.288464198373699, 'gain_db': 0.01774592181936315}, {'extra': 5, 'original': -6.445666176092742, 'node': -5.631819289747367, 'with_lead': -5.645091806796794, 'gain_db': 0.012584427484133739}]
+Cancellation check {'extra_pf': 3.5, 'skew_ns': -40.0, 'node_deg': -5.0967223008092635, 'raw_deg': -4.821994817858688, 'admitted': False}
+Step 32 peak over one 0.02822885888023574 aligned max error 0.0032803770305152025 convergence 2.4745055680064354e-06
+
+Linear SPICE circuit readback
+Linear AC readback matched all seven tones. 6.394212381160443e-15 Substituting 33 pF produced -5.0049 degrees.
+
+Read back the receiver draft and reject a missing path
+Receiver draft read back. Protected paths, local parts, CAM geometry, broken feedback refusal and KiCad bindings agree.
+
+Compare receiver readings and copper against the app
+Matched 168 outputs and 5858 copper steps. Error below 3.5722875616455264e-14
+
+Short screen key controls
+13 of 13 cover signal, controls and timing without scroll.
+1024x640 +0 1100x650 +0 1200x660 +0 1280x640 +0 1280x720 +0 1280x800 +0 1366x650 +0 1366x768 +0 1440x720 +0 1440x810 +0 1440x900 +0 1536x768 +0 1600x900 +0
+
+Reproduce the independent comparison worksheet
+Offline trace worksheet 66808 bytes. 658d3415058151109fc5aa0054baf7625b87365f4147e1a6d131fb7de92dbb02
+
+Comparison gestures, points and CSV
+Checked 2220 cursor positions, exact data, six plots, resizing, gesture cancellation and 75 CSV rows.
+
+Read back raw ngspice outputs and repeat loaded checks
+ngspice 45.2 {'networks': 192, 'native_points': 12288, 'with_skew': 24576, 'max_complex_difference': 3.651261756862309e-12, 'max_dc_difference': 2.3314683517128287e-15, 'max_phase_deg': 4.243729059460534, 'max_gain_db': 0.08216588931686578}
+{'issued': {'node_deg': -4.202955072068895, 'read_deg': -4.216227589118321, 'difference': 4.677967399747455e-15}, 'wrong-CF1': {'node_deg': -4.202955072068895, 'read_deg': -5.004922671975845, 'difference': 4.677416715506405e-15}, 'masked': {'node_deg': -5.0967223008092155, 'read_deg': -4.821994817858642, 'difference': 5.662139045175268e-15}}
+{'corners': 32, 'issued_samples': 50016, 'issued_final': 0.9967196229722969, 'issued_peak': 1.0118149707842474, 'overshoot': 0.028228830616773726, 'aligned_error': 0.0032803770305106505, 'aligned_difference': 1.959871620549336e-08, 'early_difference': 0.003034183890010478}
+Waveforms 41 samples 2130720
+{'before': {'modes': {'dc': True, 'step': False, 'db': False, 'phase': False}, 'residuals': {'dc': 8.256834090369924e-05, 'step': 0.00018034127554003576, 'db': 0.026124440039595243, 'phase': 0.17581069726497844}, 'simulated_1ms': 0.09630696229625624, 'sdk_1ms': 0.09624389256505168, 'simulated_dc': 0.9999816077244653, 'sdk_dc': 0.9998990393835616}, 'after': {'modes': {'dc': True, 'step': True, 'db': True, 'phase': True}, 'residuals': {'dc': 8.256834090369924e-05, 'step': 0.0001973531696984887, 'db': 0.0076571018256288426, 'phase': 0.005216453580089819}, 'simulated_1ms': 0.6367075646667343, 'sdk_1ms': 0.6368478677838356, 'simulated_dc': 0.9999816077244653, 'sdk_dc': 0.9998990393835616}}
+
+Workbook and live exercise routes
+{'sha256': 'ad045077c4132aeacc2aa2c81f90a204bafff81d1a0dd91271ebbf3eb2201874', 'questions': 7, 'choices': 17, 'figures': 7, 'guides': 9, 'browser': False}
+
+Guided simulation entry and exit
+Nine guide links, 37 transitions, independent original session, direct placement, resize, previous, replay, Escape, text view, drop, and an unknown fragment checked.
+
+Independent exercise and control comparisons
+320 all guide outcomes agree
+390 all guide outcomes agree
+800 all guide outcomes agree
+1024 all guide outcomes agree
+1440 all guide outcomes agree
+185 observed transitions across 45 guided simulations. Previous step, reader, fresh links, free exploration and refusals verified.
+
+Compare diagnostic decisions before and after guides
+Recorded 114 first verdicts.
+Replayed the possible repairs of 84 specimens.
+114 decisions, 84 complete repair histories agree. Replay p95 473.009 ms. Timing and other targets passed? True
+
+Original and changed sequences with independent replay
+Replayed 66 experiments and 132 complete paired runs. Refused 24 invalid actions or files.
+66 pairs matched, 82400 voltage samples, max difference 1.1102230246251565e-15 V. 29 searches and 851 individual durations checked.
+
+Two-dimensional layout coverage
+{"layouts":1698,"issues":[],"counts":0,"farEdge":0,"above":1200,"labels":152181,"controls":78681}
+
+Simulated controls · experiment
+Compact view, height transition, sliders, paired signals, focus, markers, export, text view, copy and phone reload passed.
 
 Simulated controls · general
 Mounted packaged product passed. Idea, control, test, comparison, import, proposal, downloads, board, history, expired reading and AD2 replay. Downloads 6
@@ -114,14 +205,16 @@ Generate four motion contact sheets
 
 
 Layout and projected type
-5208 layouts over 121 states and 160001 controls. 0 issues and 0 ellipses.
+6604 layouts over 190 states and 213610 controls. 0 issues and 0 ellipses.
 First issues []
 
 Sample flat text contrast
 {
-  "scope": "Root text at 10.5 px or above over solid untransformed rectangles. Estimates from program SVG. No browser or screen reader.",
-  "views": 242,
-  "sampled_labels": 14200,
+  "scope": "One sample per root text label at 10.5 px or above over solid rectangles and disks. No gradients, outlines, nested groups, photos or browser.",
+  "views": 380,
+  "sampled_labels": 24464,
+  "disks": 117,
+  "controls": 4,
   "flagged": 0,
   "examples": [],
   "pairs": [
@@ -129,13 +222,19 @@ Sample flat text contrast
       "foreground": "#005644",
       "background": "#d9f2e7",
       "ratio": 7.374,
-      "count": 12
+      "count": 20
+    },
+    {
+      "foreground": "#005d4f",
+      "background": "#d7f1e6",
+      "ratio": 6.576,
+      "count": 90
     },
     {
       "foreground": "#006654",
       "background": "#fafaf7",
       "ratio": 6.631,
-      "count": 214
+      "count": 345
     },
     {
       "foreground": "#006654",
@@ -144,16 +243,40 @@ Sample flat text contrast
       "count": 20
     },
     {
+      "foreground": "#006654",
+      "background": "#ffffff",
+      "ratio": 6.934,
+      "count": 139
+    },
+    {
+      "foreground": "#006755",
+      "background": "#fafaf7",
+      "ratio": 6.539,
+      "count": 138
+    },
+    {
       "foreground": "#006859",
       "background": "#def3e9",
       "ratio": 5.794,
-      "count": 43
+      "count": 112
     },
     {
       "foreground": "#006859",
       "background": "#e3f0e9",
       "ratio": 5.731,
-      "count": 6
+      "count": 8
+    },
+    {
+      "foreground": "#006859",
+      "background": "#e3f3eb",
+      "ratio": 5.853,
+      "count": 2
+    },
+    {
+      "foreground": "#006859",
+      "background": "#f0f4ee",
+      "ratio": 6.043,
+      "count": 56
     },
     {
       "foreground": "#006859",
@@ -165,7 +288,7 @@ Sample flat text contrast
       "foreground": "#006859",
       "background": "#fafaf7",
       "ratio": 6.428,
-      "count": 198
+      "count": 346
     },
     {
       "foreground": "#006859",
@@ -174,52 +297,76 @@ Sample flat text contrast
       "count": 42
     },
     {
+      "foreground": "#006859",
+      "background": "#ffffff",
+      "ratio": 6.721,
+      "count": 14
+    },
+    {
       "foreground": "#00685c",
       "background": "#e2f3ee",
       "ratio": 5.834,
-      "count": 42
+      "count": 101
     },
     {
       "foreground": "#00685c",
       "background": "#fafaf7",
       "ratio": 6.406,
-      "count": 48
+      "count": 104
+    },
+    {
+      "foreground": "#00705b",
+      "background": "#daf1e7",
+      "ratio": 5.108,
+      "count": 2
     },
     {
       "foreground": "#00705b",
       "background": "#def2e9",
       "ratio": 5.184,
-      "count": 8
+      "count": 10
     },
     {
       "foreground": "#00705b",
       "background": "#fafaf7",
       "ratio": 5.789,
-      "count": 130
+      "count": 216
     },
     {
       "foreground": "#00705b",
       "background": "#fbfdf9",
       "ratio": 5.916,
-      "count": 8
+      "count": 14
     },
     {
       "foreground": "#00705b",
       "background": "#ffffff",
       "ratio": 6.054,
-      "count": 52
+      "count": 76
+    },
+    {
+      "foreground": "#035f50",
+      "background": "#e5ede7",
+      "ratio": 6.384,
+      "count": 13
+    },
+    {
+      "foreground": "#035f50",
+      "background": "#ffffff",
+      "ratio": 7.618,
+      "count": 5
     },
     {
       "foreground": "#045c4e",
       "background": "#ffffff",
       "ratio": 7.936,
-      "count": 153
+      "count": 194
     },
     {
       "foreground": "#102b2b",
       "background": "#5cf3bc",
       "ratio": 10.696,
-      "count": 56
+      "count": 74
     },
     {
       "foreground": "#102b2b",
@@ -231,19 +378,19 @@ Sample flat text contrast
       "foreground": "#112b2b",
       "background": "#fafaf7",
       "ratio": 14.301,
-      "count": 104
+      "count": 140
     },
     {
       "foreground": "#113e39",
       "background": "#f1f6f3",
       "ratio": 10.845,
-      "count": 105
+      "count": 151
     },
     {
       "foreground": "#113e39",
       "background": "#fafaf7",
       "ratio": 11.333,
-      "count": 57
+      "count": 53
     },
     {
       "foreground": "#113e39",
@@ -261,49 +408,73 @@ Sample flat text contrast
       "foreground": "#123f36",
       "background": "#ffffff",
       "ratio": 11.732,
-      "count": 230
+      "count": 478
     },
     {
       "foreground": "#172e31",
       "background": "#f5f8f7",
       "ratio": 13.355,
-      "count": 80
+      "count": 180
     },
     {
       "foreground": "#172e31",
       "background": "#fafaf7",
       "ratio": 13.647,
-      "count": 215
+      "count": 647
     },
     {
       "foreground": "#172e31",
       "background": "#ffffff",
       "ratio": 14.27,
-      "count": 53
+      "count": 122
     },
     {
       "foreground": "#172f2e",
       "background": "#def3e9",
       "ratio": 12.211,
-      "count": 61
+      "count": 139
     },
     {
       "foreground": "#172f2e",
       "background": "#e3f0e9",
       "ratio": 12.079,
-      "count": 20
+      "count": 40
+    },
+    {
+      "foreground": "#172f2e",
+      "background": "#e3f3eb",
+      "ratio": 12.335,
+      "count": 2
+    },
+    {
+      "foreground": "#172f2e",
+      "background": "#e5ece6",
+      "ratio": 11.786,
+      "count": 66
+    },
+    {
+      "foreground": "#172f2e",
+      "background": "#f0f4ee",
+      "ratio": 12.735,
+      "count": 56
     },
     {
       "foreground": "#172f2e",
       "background": "#f1f6f3",
       "ratio": 12.962,
-      "count": 386
+      "count": 520
     },
     {
       "foreground": "#172f2e",
       "background": "#fafaf7",
       "ratio": 13.546,
-      "count": 1425
+      "count": 2414
+    },
+    {
+      "foreground": "#172f2e",
+      "background": "#fcf0e0",
+      "ratio": 12.6,
+      "count": 4
     },
     {
       "foreground": "#172f2e",
@@ -315,7 +486,13 @@ Sample flat text contrast
       "foreground": "#172f2e",
       "background": "#fff0d9",
       "ratio": 12.626,
-      "count": 100
+      "count": 193
+    },
+    {
+      "foreground": "#172f2e",
+      "background": "#ffffff",
+      "ratio": 14.165,
+      "count": 12
     },
     {
       "foreground": "#182e31",
@@ -327,43 +504,55 @@ Sample flat text contrast
       "foreground": "#182f30",
       "background": "#e5ebe6",
       "ratio": 11.664,
-      "count": 154
+      "count": 175
+    },
+    {
+      "foreground": "#182f30",
+      "background": "#e5ede7",
+      "ratio": 11.826,
+      "count": 21
+    },
+    {
+      "foreground": "#182f30",
+      "background": "#e7ede8",
+      "ratio": 11.879,
+      "count": 9
     },
     {
       "foreground": "#182f30",
       "background": "#e7efe8",
       "ratio": 12.035,
-      "count": 26
+      "count": 30
     },
     {
       "foreground": "#182f30",
       "background": "#eff1ed",
       "ratio": 12.415,
-      "count": 116
+      "count": 139
     },
     {
       "foreground": "#182f30",
       "background": "#fafaf7",
       "ratio": 13.495,
-      "count": 248
+      "count": 400
     },
     {
       "foreground": "#182f30",
       "background": "#fff0d9",
       "ratio": 12.578,
-      "count": 18
+      "count": 21
     },
     {
       "foreground": "#182f30",
       "background": "#ffffff",
       "ratio": 14.112,
-      "count": 800
+      "count": 1102
     },
     {
       "foreground": "#2d2117",
       "background": "#ff8b51",
       "ratio": 6.757,
-      "count": 50
+      "count": 161
     },
     {
       "foreground": "#305f99",
@@ -381,85 +570,115 @@ Sample flat text contrast
       "foreground": "#315d91",
       "background": "#fafaf7",
       "ratio": 6.467,
-      "count": 20
+      "count": 50
+    },
+    {
+      "foreground": "#324d46",
+      "background": "#daf1e7",
+      "ratio": 7.752,
+      "count": 4
+    },
+    {
+      "foreground": "#324d46",
+      "background": "#e6eee6",
+      "ratio": 7.76,
+      "count": 8
+    },
+    {
+      "foreground": "#324d46",
+      "background": "#fff0d9",
+      "ratio": 8.189,
+      "count": 3
     },
     {
       "foreground": "#34534b",
       "background": "#def2e9",
       "ratio": 7.237,
-      "count": 16
+      "count": 20
     },
     {
       "foreground": "#34534b",
       "background": "#e7efe8",
       "ratio": 7.207,
-      "count": 32
+      "count": 40
     },
     {
       "foreground": "#34534b",
       "background": "#fff0d9",
       "ratio": 7.533,
-      "count": 18
+      "count": 21
+    },
+    {
+      "foreground": "#34594f",
+      "background": "#e6eee6",
+      "ratio": 6.599,
+      "count": 4
     },
     {
       "foreground": "#365e53",
       "background": "#ffffff",
       "ratio": 7.284,
-      "count": 116
+      "count": 139
     },
     {
       "foreground": "#445853",
       "background": "#e6ece8",
       "ratio": 6.336,
-      "count": 88
+      "count": 124
+    },
+    {
+      "foreground": "#475b88",
+      "background": "#fafaf7",
+      "ratio": 6.437,
+      "count": 192
     },
     {
       "foreground": "#4857a0",
       "background": "#fafaf7",
       "ratio": 6.383,
-      "count": 36
+      "count": 54
     },
     {
       "foreground": "#4857a0",
       "background": "#ffffff",
       "ratio": 6.674,
-      "count": 36
+      "count": 54
     },
     {
       "foreground": "#485854",
       "background": "#ffffff",
       "ratio": 7.501,
-      "count": 1587
+      "count": 1891
     },
     {
       "foreground": "#4a5f5b",
       "background": "#e8ede8",
       "ratio": 5.752,
-      "count": 522
+      "count": 1104
     },
     {
       "foreground": "#50605e",
       "background": "#e5ebe6",
       "ratio": 5.465,
-      "count": 154
+      "count": 175
     },
     {
       "foreground": "#50605e",
       "background": "#eff1ed",
       "ratio": 5.817,
-      "count": 116
+      "count": 139
     },
     {
       "foreground": "#50605e",
       "background": "#fafaf7",
       "ratio": 6.323,
-      "count": 1271
+      "count": 2042
     },
     {
       "foreground": "#50605e",
       "background": "#fbfdf9",
       "ratio": 6.461,
-      "count": 8
+      "count": 14
     },
     {
       "foreground": "#50605e",
@@ -471,19 +690,31 @@ Sample flat text contrast
       "foreground": "#50605e",
       "background": "#ffffff",
       "ratio": 6.612,
-      "count": 348
+      "count": 417
     },
     {
       "foreground": "#526866",
       "background": "#def3e9",
       "ratio": 5.127,
-      "count": 9
+      "count": 48
     },
     {
       "foreground": "#526866",
       "background": "#e3f0e9",
       "ratio": 5.072,
-      "count": 34
+      "count": 72
+    },
+    {
+      "foreground": "#526866",
+      "background": "#e5ece6",
+      "ratio": 4.949,
+      "count": 66
+    },
+    {
+      "foreground": "#526866",
+      "background": "#f0f4ee",
+      "ratio": 5.347,
+      "count": 67
     },
     {
       "foreground": "#526866",
@@ -495,7 +726,7 @@ Sample flat text contrast
       "foreground": "#526866",
       "background": "#fafaf7",
       "ratio": 5.688,
-      "count": 2295
+      "count": 4385
     },
     {
       "foreground": "#526866",
@@ -507,25 +738,31 @@ Sample flat text contrast
       "foreground": "#526866",
       "background": "#ffffff",
       "ratio": 5.948,
-      "count": 66
+      "count": 72
+    },
+    {
+      "foreground": "#5cf3bc",
+      "background": "#152f30",
+      "ratio": 10.128,
+      "count": 12
     },
     {
       "foreground": "#5cf3bc",
       "background": "#153a34",
       "ratio": 8.894,
-      "count": 2
+      "count": 8
     },
     {
       "foreground": "#5cf3bc",
       "background": "#18332f",
       "ratio": 9.657,
-      "count": 6
+      "count": 24
     },
     {
       "foreground": "#5cf3bc",
       "background": "#235147",
       "ratio": 6.412,
-      "count": 2
+      "count": 8
     },
     {
       "foreground": "#5cf3bc",
@@ -534,10 +771,28 @@ Sample flat text contrast
       "count": 2
     },
     {
+      "foreground": "#6fedc0",
+      "background": "#123332",
+      "ratio": 9.416,
+      "count": 8
+    },
+    {
+      "foreground": "#70efbf",
+      "background": "#152f30",
+      "ratio": 9.984,
+      "count": 24
+    },
+    {
+      "foreground": "#85440c",
+      "background": "#fff0d9",
+      "ratio": 6.615,
+      "count": 3
+    },
+    {
       "foreground": "#854482",
       "background": "#fafaf7",
       "ratio": 6.382,
-      "count": 2
+      "count": 8
     },
     {
       "foreground": "#954119",
@@ -549,37 +804,67 @@ Sample flat text contrast
       "foreground": "#954119",
       "background": "#fafaf7",
       "ratio": 6.588,
-      "count": 56
+      "count": 92
+    },
+    {
+      "foreground": "#954119",
+      "background": "#fcf0e0",
+      "ratio": 6.128,
+      "count": 4
     },
     {
       "foreground": "#954119",
       "background": "#fff0d9",
       "ratio": 6.141,
-      "count": 45
+      "count": 91
+    },
+    {
+      "foreground": "#954119",
+      "background": "#ffffff",
+      "ratio": 6.89,
+      "count": 16
     },
     {
       "foreground": "#9c4519",
       "background": "#fafaf7",
       "ratio": 6.125,
-      "count": 28
+      "count": 60
+    },
+    {
+      "foreground": "#a34419",
+      "background": "#e5ede7",
+      "ratio": 5.179,
+      "count": 8
+    },
+    {
+      "foreground": "#a34419",
+      "background": "#ffffff",
+      "ratio": 6.18,
+      "count": 1
     },
     {
       "foreground": "#aa3c24",
       "background": "#e2f3ee",
       "ratio": 5.409,
-      "count": 2
+      "count": 6
     },
     {
       "foreground": "#abc3bd",
       "background": "#18332f",
       "ratio": 7.257,
-      "count": 10
+      "count": 14
     },
     {
       "foreground": "#abc9bc",
       "background": "#183e3a",
       "ratio": 6.603,
       "count": 30
+    },
+    {
+      "foreground": "#acb3ff",
+      "background": "#152f30",
+      "ratio": 7.188,
+      "count": 4
     },
     {
       "foreground": "#acb3ff",
@@ -603,7 +888,7 @@ Sample flat text contrast
       "foreground": "#acb3ff",
       "background": "#264447",
       "ratio": 5.322,
-      "count": 40
+      "count": 58
     },
     {
       "foreground": "#b3d3c4",
@@ -612,16 +897,40 @@ Sample flat text contrast
       "count": 2
     },
     {
+      "foreground": "#b9e9dc",
+      "background": "#075644",
+      "ratio": 6.499,
+      "count": 18
+    },
+    {
+      "foreground": "#b9e9dc",
+      "background": "#153d3b",
+      "ratio": 8.937,
+      "count": 74
+    },
+    {
+      "foreground": "#bac8ff",
+      "background": "#152f30",
+      "ratio": 8.637,
+      "count": 24
+    },
+    {
       "foreground": "#c4dcd2",
       "background": "#153a34",
       "ratio": 8.606,
-      "count": 2
+      "count": 5
+    },
+    {
+      "foreground": "#cce1d8",
+      "background": "#152f30",
+      "ratio": 10.349,
+      "count": 72
     },
     {
       "foreground": "#cfe1d8",
       "background": "#152f30",
       "ratio": 10.407,
-      "count": 406
+      "count": 532
     },
     {
       "foreground": "#d4e7de",
@@ -633,19 +942,19 @@ Sample flat text contrast
       "foreground": "#d5e4dd",
       "background": "#152f30",
       "ratio": 10.782,
-      "count": 100
+      "count": 136
     },
     {
       "foreground": "#d6e8df",
       "background": "#18332f",
       "ratio": 10.601,
-      "count": 20
+      "count": 50
     },
     {
       "foreground": "#d6e8df",
       "background": "#235147",
       "ratio": 7.039,
-      "count": 4
+      "count": 10
     },
     {
       "foreground": "#d7e9df",
@@ -654,28 +963,46 @@ Sample flat text contrast
       "count": 24
     },
     {
+      "foreground": "#dbede3",
+      "background": "#152f30",
+      "ratio": 11.636,
+      "count": 24
+    },
+    {
+      "foreground": "#def0e7",
+      "background": "#152f30",
+      "ratio": 11.966,
+      "count": 96
+    },
+    {
       "foreground": "#e0f0e7",
       "background": "#18332f",
       "ratio": 11.451,
-      "count": 20
+      "count": 50
     },
     {
       "foreground": "#e0f0e7",
       "background": "#235147",
       "ratio": 7.603,
-      "count": 4
+      "count": 10
+    },
+    {
+      "foreground": "#e2f6ef",
+      "background": "#123332",
+      "ratio": 12.077,
+      "count": 20
     },
     {
       "foreground": "#ede393",
       "background": "#152f30",
       "ratio": 10.809,
-      "count": 10
+      "count": 18
     },
     {
       "foreground": "#eef7eb",
       "background": "#152f30",
       "ratio": 12.922,
-      "count": 60
+      "count": 108
     },
     {
       "foreground": "#f4f4e8",
@@ -685,21 +1012,33 @@ Sample flat text contrast
     },
     {
       "foreground": "#f5f8f0",
+      "background": "#075644",
+      "ratio": 8.074,
+      "count": 9
+    },
+    {
+      "foreground": "#f5f8f0",
       "background": "#112b2b",
       "ratio": 13.934,
-      "count": 328
+      "count": 433
     },
     {
       "foreground": "#f5f8f0",
       "background": "#152f30",
       "ratio": 13.211,
-      "count": 208
+      "count": 368
     },
     {
       "foreground": "#f5f8f0",
       "background": "#153a34",
       "ratio": 11.601,
-      "count": 4
+      "count": 10
+    },
+    {
+      "foreground": "#f5f8f0",
+      "background": "#153d3b",
+      "ratio": 11.102,
+      "count": 37
     },
     {
       "foreground": "#f8f6ea",
@@ -711,7 +1050,13 @@ Sample flat text contrast
       "foreground": "#f9f8ec",
       "background": "#152f30",
       "ratio": 13.277,
-      "count": 20
+      "count": 36
+    },
+    {
+      "foreground": "#ffb37f",
+      "background": "#152f30",
+      "ratio": 8.106,
+      "count": 22
     },
     {
       "foreground": "#ffba7d",
@@ -726,10 +1071,22 @@ Sample flat text contrast
       "count": 2
     },
     {
+      "foreground": "#ffce82",
+      "background": "#123332",
+      "ratio": 9.32,
+      "count": 8
+    },
+    {
       "foreground": "#ffd276",
       "background": "#152f30",
       "ratio": 9.946,
-      "count": 26
+      "count": 76
+    },
+    {
+      "foreground": "#ffd276",
+      "background": "#18332f",
+      "ratio": 9.484,
+      "count": 8
     },
     {
       "foreground": "#fff9e9",
@@ -741,31 +1098,67 @@ Sample flat text contrast
       "foreground": "#ffffff",
       "background": "#006859",
       "ratio": 6.721,
-      "count": 70
+      "count": 86
     },
     {
       "foreground": "#ffffff",
       "background": "#00685c",
       "ratio": 6.699,
-      "count": 10
+      "count": 22
     },
     {
       "foreground": "#ffffff",
       "background": "#00705b",
       "ratio": 6.054,
-      "count": 52
+      "count": 70
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#035f50",
+      "ratio": 7.618,
+      "count": 18
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#075644",
+      "ratio": 8.665,
+      "count": 45
     },
     {
       "foreground": "#ffffff",
       "background": "#152f30",
       "ratio": 14.178,
-      "count": 58
+      "count": 76
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#153d3b",
+      "ratio": 11.915,
+      "count": 183
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#35544e",
+      "ratio": 8.302,
+      "count": 56
     },
     {
       "foreground": "#ffffff",
       "background": "#4857a0",
       "ratio": 6.674,
-      "count": 36
+      "count": 54
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#954119",
+      "ratio": 6.89,
+      "count": 4
+    },
+    {
+      "foreground": "#ffffff",
+      "background": "#a34419",
+      "ratio": 6.18,
+      "count": 9
     }
   ]
 }
@@ -894,5 +1287,5 @@ node revd/checks/evaluate.cjs grade
     }
   }
 }
-Recognition time p95 in ms 643.0005
+Recognition time p95 in ms 428.0628
 37 inherited check groups passed.

@@ -10,10 +10,15 @@ let total=0,items=0,labels=0,transformed=0
 const issues=[],ellipses=[],actions=new Set(),states=[]
 const test=(name,s,partial=false)=>{
  const record={name,views:{}}
- const widths=!partial||fast?sizes:[320,390,710,840,1100,1365,1440,1640]
+ const widths=!partial||fast?sizes:[320,390,710,799,800,840,1100,1180,1365,1440,1640]
  for(let width of widths){
    const v=a.renderScreen(s,width,true),list=v.buttons.concat(v.fields)
    const fail=(...msg)=>issues.push([name,width,...msg])
+   const lesson=a.guideReadF(s.e.product)
+   if(lesson&&!lesson.done){
+      if(!v.buttons.some(b=>b.id===lesson.target&&b.label.startsWith('Current step.')))fail('Missing guided control',lesson.target)
+      if(!v.buttons.some(b=>b.id==='walk:next'))fail('Missing duplicate action')
+   }
    if(/\bNaN\b|\bundefined\b|\bInfinity\b/.test(v.svg))fail('invalid numeric or string')
    for(let q of v.svg.matchAll(/ (?:x|y|width|height|r|rx|ry|cx|cy|stroke-width)="([^"]+)"/g))if(!Number.isFinite(Number(q[1])))fail('SVG coordinate',q[0])
    const reading=a.renderA11y(s,v)
@@ -178,6 +183,51 @@ step(q,'f-back');a.assignField(q,'textF','D9 in out MISSING_MODEL');a.handle(q,'
 assert(q.alert);test('error',q)
 a.assignField(q,'textF',JSON.stringify(a.projectF(a.createF('desk').e.product)))
 step(q,'f-open');test('project',q)
+const savedView=(name,height,...actions)=>{
+ const s=a.createF()
+ s.screenHeight=height
+ test(name,step(s,...actions))
+}
+savedView('fit-home',810)
+savedView('fit-arrived',810,'f-hot:0')
+savedView('fit-inside',720,'f-hot:0','f-mark:1','f-look')
+savedView('experiment-default',768,'f-try')
+savedView('experiment-shadow',768,'f-hot:0','f-mark:1','f-try','f-alt:duration:10')
+savedView('experiment-hold',768,'f-try','f-alt:find')
+savedView('experiment-below',840,'f-try','f-alt:find','f-alt:duration:prev')
+savedView('experiment-step',768,'f-hot:0','f-mark:1','f-try','f-alt:duration:10','f-alt:story:1')
+savedView('experiment-same',760,'f-try','f-alt:level:1')
+savedView('experiment-copy',810,'f-try','f-alt:keep')
+const tiny=a.createF('door')
+step(tiny,'f-hot:0')
+a.action(tiny,'cursor',1)
+step(tiny,'f-try','f-alt:find')
+test('experiment-end',tiny)
+savedView('receiver',750,'f-page:probe','f-page:receiver')
+savedView('receiver-masked',750,'f-page:receiver','f-lead:case:1','f-lead:bar:0')
+savedView('receiver-load',750,'f-page:receiver','f-lead:case:2','f-lead:bar:1')
+savedView('receiver-board',750,'f-page:receiver','f-lead:view:board')
+savedView('receiver-end',750,'f-page:receiver','f-lead:case:2','f-lead:tone:0','f-lead:view:board','f-lead:strip:12')
+for(const [id,path] of Object.entries(a.liveGuidesF)){
+ const s=a.createF()
+ s.screenHeight=768
+ assert(a.startGuideF(s,'#try-'+id))
+ for(let i=0;i<=path.steps.length;i++){
+    const step=a.guideReadF(s.e.product)
+    assert.equal(step.at,i)
+    test('lesson-'+id+'-'+i,s,true)
+    if(!step.done)a.action(s,'walk:next')
+ }
+}
+const chain=a.createF()
+a.openCaseF(chain)
+test('case-first',chain,true)
+test('case-pending',step(chain,'f-survey:edit'),true)
+test('case-hidden',step(chain,'f-survey:fresh','f-fit-evidence'),true)
+test('case-history',step(chain,'f-survey:edit','f-survey:fresh'),true)
+test('case-early',step(chain,'f-revision:6'),true)
+test('case-review',step(chain,'f-revision:7'),true)
+test('case-final',step(chain,'f-record-view:signals'),true)
 const long=a.createF()
 step(long,'f-page:rule');a.assignField(long,'nameF','Night lights for a long garden path')
 step(long,'f-name','f-page:home');test('long-name',long)

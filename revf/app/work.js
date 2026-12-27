@@ -1,6 +1,6 @@
 // The product studio uses the same renderer and input handlers as the labs.
 // Keep its state in the workspace that survives Studio project switches.
-const pagesF={teach:'Teach by example',probe:'Probe lab',stock:'Match a filter',records:'Bench records',example:'Test replay',debug:'Find and fix a fault',practice:'Build on a breadboard',welcome:'Welcome',replay:'Replay a signal',home:'Device',rule:'Rule',circuit:'Circuit',card:'PCB',code:'Controller',check:'Tests',new:'New device',shelf:'My projects',open:'Open',files:'Project files',more:'All tools',trial:'Compare',timeline:'Make a test',insight:'Why did it change?',agent:'Design review',help:'Quick guide',inputs:'Choose a sensor',lab:'BenchGuide',tune:'Test goals',load:'Review file'}
+const pagesF={receiver:'Compare receivers',experiment:'What if?',teach:'Teach by example',probe:'Probe lab',stock:'Match a filter',records:'Bench records',example:'Test replay',debug:'Find and fix a fault',practice:'Build on a breadboard',welcome:'Welcome',replay:'Replay a signal',home:'Device',rule:'Rule',circuit:'Circuit',card:'PCB',code:'Controller',check:'Tests',new:'New device',shelf:'My projects',open:'Open',files:'Project files',more:'All tools',trial:'Compare',timeline:'Make a test',insight:'Why did it change?',agent:'Design review',help:'Quick guide',inputs:'Choose a sensor',lab:'BenchGuide',tune:'Test goals',load:'Review file'}
 const tabsF=['home','rule','circuit','card','code','check']
 function makeWorkF(d=presetF()){
  validDeviceF(d)
@@ -36,6 +36,7 @@ function goF(f,page,undo=false){
  if(!undo&&page!==f.page)f.prior=[...f.prior.slice(-8),f.page]
  f.page=page;f.epoch++
  if(page==='replay'&&f.csv)f.mode='recorded'
+ if(page==='experiment'&&!undo)startExperimentF(f)
  if(page==='rule')f.fieldName=f.d.name
  if(page==='records'&&!undo)f.recordSource=''
  if(page==='more'&&!undo)f.query=''
@@ -215,12 +216,14 @@ function onActionF(s,id,arg){
  if(!['f-play','f-hot','f-switch'].includes(k))pauseF(f)
  if(f.page==='welcome'&&!['f-demo-start','f-demo-toggle'].includes(k))pauseF(introF(s))
  try{
+   if(k==='f-try'||k==='f-alt'||k==='cursor'&&f.page==='experiment')return trialCommandsF(s,id,arg)
    if(k==='cursor'&&f.page==='probe'){
       requireBG(finite(arg)&&probeSetF(f).row,'Choose a supported source.')
       probeDeskF(f).tone=clip(Math.round(arg*(tones.length-1)),0,tones.length-1)
       return
    }
    if(k==='f-show')return lessonActionF(f,id)
+   if(k==='f-lead')return receiverActionF(f,id)
    if(k==='f-meter')return probeActionF(f,id)
    if(['f-target','f-standard','f-rank','f-pair','f-preview-pair'].includes(k))return stockActionF(f,id)
    if(k==='f-inspect-file'||f.page==='records'&&['f-series','f-record-view','f-fit-evidence','f-survey','f-reset-series','e-bpin','e-bpoint','e-bmode','e-bsave'].includes(k))return recordActionsF(s,id)
@@ -235,6 +238,10 @@ function onActionF(s,id,arg){
      case 'f-page':goF(f,v);return
      case 'f-back':backF(f);return
      case 'f-look':f.inside=!f.inside;return
+     case 'f-size':{
+        const fitted=!s.fullDesk&&(s.fitDesk||s.screenHeight>0&&s.screenHeight<1080)
+        s.fullDesk=!!fitted;s.fitDesk=!fitted;return
+     }
      case 'f-walk':enterToolsF(s,v);return
      case 'f-fit':case 'f-sample':case 'f-record':case 'f-template':case 'f-difference':return recordingActionF(f,k)
      case 'f-download':return downloadF(f,v)

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://schemas.kicad.org/drc.v1.json",
+  "coordinate_units": "mm",
+  "ignored_checks": [
+    {
+      "description": "Footprint has no courtyard defined",
+      "key": "missing_courtyard"
+    },
+    {
+      "description": "Track endpoint not centered on via",
+      "key": "track_not_centered_on_via"
+    },
+    {
+      "description": "Tuning profile track geometries",
+      "key": "tuning_profile_track_geometries"
+    },
+    {
+      "description": "Footprint doesn't match symbol's footprint filters",
+      "key": "footprint_filters_mismatch"
+    },
+    {
+      "description": "Footprint component type doesn't match footprint pads",
+      "key": "footprint_type_mismatch"
+    }
+  ],
+  "included_severities": [
+    "error",
+    "warning"
+  ],
+  "kicad_version": "10.0.8",
+  "schematic_parity": [
+    {
+      "description": "Value (RI1) doesn't match symbol value (470k 1%)",
+      "items": [
+        {
+          "description": "Footprint RI1",
+          "pos": {
+            "x": 7.62,
+            "y": 9.525
+          },
+          "uuid": "1a07b47c-5fc1-50fc-b7ce-4710eb5daa43"
+        }
+      ],
+      "severity": "warning",
+      "type": "footprint_symbol_mismatch"
+    }
+  ],
+  "source": "lead.kicad_pcb",
+  "unconnected_items": [],
+  "violations": [
+    {
+      "description": "Track width (board setup constraints min width 0.2000 mm; actual 0.0800 mm)",
+      "items": [
+        {
+          "description": "Track [/A2] on F.Cu, length 0.3175 mm",
+          "pos": {
+            "x": 33.655,
+            "y": 52.3875
+          },
+          "uuid": "7dd57ece-f84e-5283-a617-342eaff54f7a"
+        }
+      ],
+      "severity": "error",
+      "type": "track_width"
+    }
+  ]
+}

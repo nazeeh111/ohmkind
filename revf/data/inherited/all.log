@@ -301,7 +301,7 @@ node revd/checks/screens.cjs <scratch>/studio
 {
   "scope": "Root text at 10.5 px or above over solid untransformed rectangles. Estimates from program SVG. No browser or screen reader.",
   "views": 278,
-  "sampled_labels": 19058,
+  "sampled_labels": 19057,
   "flagged": 0,
   "examples": [],
   "pairs": [
@@ -525,7 +525,7 @@ node revd/checks/screens.cjs <scratch>/studio
       "foreground": "#566d73",
       "background": "#ffffff",
       "ratio": 5.482,
-      "count": 5180
+      "count": 5179
     },
     {
       "foreground": "#9ec4db",
@@ -724,9 +724,9 @@ node revd/checks/evaluate.cjs grade
     "false_alarms": 0,
     "healthy": 18,
     "missed_shorts": 0,
-    "p50_ms": 5.1049,
-    "p95_ms": 643.0005,
-    "max_ms": 1011.9452,
+    "p50_ms": 2.3843,
+    "p95_ms": 428.0628,
+    "max_ms": 757.8702,
     "counts": {
       "short → short": 18,
       "capacitance → capacitance": 18,
@@ -747,9 +747,9 @@ node revd/checks/evaluate.cjs grade
     "false_alarms": 0,
     "healthy": 6,
     "missed_shorts": 0,
-    "p50_ms": 3.7319,
-    "p95_ms": 439.8216,
-    "max_ms": 711.6038,
+    "p50_ms": 1.4012,
+    "p95_ms": 534.8165,
+    "max_ms": 757.8702,
     "counts": {
       "performance → performance": 6,
       "occupancy → occupancy": 6,
@@ -770,9 +770,9 @@ node revd/checks/evaluate.cjs grade
     "false_alarms": 0,
     "healthy": 6,
     "missed_shorts": 0,
-    "p50_ms": 5.6158,
-    "p95_ms": 531.9069,
-    "max_ms": 857.634,
+    "p50_ms": 3.6831,
+    "p95_ms": 428.0628,
+    "max_ms": 537.7801,
     "counts": {
       "short → short": 6,
       "capacitance → capacitance": 6,
@@ -793,9 +793,9 @@ node revd/checks/evaluate.cjs grade
     "false_alarms": 0,
     "healthy": 6,
     "missed_shorts": 0,
-    "p50_ms": 14.3069,
-    "p95_ms": 812.4213,
-    "max_ms": 1011.9452,
+    "p50_ms": 2.8703,
+    "p95_ms": 318.7255,
+    "max_ms": 668.8409,
     "counts": {
       "capacitance → capacitance": 6,
       "performance → performance": 6,

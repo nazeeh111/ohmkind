@@ -4,7 +4,7 @@
 
 Can a plant ask for water only when the sun is out? Let the soil dry. Dim the light. Follow the signal from a tiny probe to the moment a flag rises.
 
-[Try it offline](../../Meet-Ohmkind.html) · [Open the studio](../../Ohmkind.html) · [Play the silent tour](../../Ohmkind-Tour.html)
+[Try it offline](../../Meet-Ohmkind.html) · [Open the studio](../../Ohmkind.html) · [Play the silent tour](../../Ohmkind-Tour.html) · [Try a guided experiment](../../Ohmkind-Lab.html)
 
 ![Ohmkind with Fern friend](social.svg.png)
 
@@ -24,9 +24,11 @@ A first-time maker with a question. A teacher who wants students to predict an o
 
 ## Short announcement draft
 
-What would you build if the circuit could show you why it behaved that way?
+How can a 100 millisecond shadow make a flag 120 milliseconds late?
 
-Try Fern friend in Ohmkind. Change the light, watch the flag and trace the exact moment a sensor becomes a decision. Then teach your own rule, test it and take home controller logic and a draft input board.
+In Ohmkind, you can watch it happen twice. Run the same plant sensor with and without the shadow. Pause when the timer resets, follow the signal into the circuit and change the rule yourself.
+
+Nine hands-on guides take you from a first sensor to a repair that looks right until you test it. Work offline. Take home the design, controller logic and an editable input card.
 
 The simulation runs offline. The hardware is experimental and remains unverified.
 

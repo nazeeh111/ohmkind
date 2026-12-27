@@ -1,7 +1,7 @@
 {
   "scope": "Root text at 10.5 px or above over solid untransformed rectangles. Estimates from program SVG. No browser or screen reader.",
   "views": 278,
-  "sampled_labels": 19058,
+  "sampled_labels": 19057,
   "flagged": 0,
   "examples": [],
   "pairs": [
@@ -225,7 +225,7 @@
       "foreground": "#566d73",
       "background": "#ffffff",
       "ratio": 5.482,
-      "count": 5180
+      "count": 5179
     },
     {
       "foreground": "#9ec4db",

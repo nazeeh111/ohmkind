@@ -77,6 +77,10 @@ button[data-key^="sensor:"]{cursor:ew-resize;touch-action:pan-y}
 #app:not(.reader) button[data-key^="f-hot:"]:hover{background:#74b8ac0b;box-shadow:inset 0 0 0 1px #193b3714}
 #app:not(.reader) button[data-key^="sensor:"]:active{background:#04655509}
 #app button[data-key^="sensor:"]:focus-visible{outline:3px solid #2f69a1;outline-offset:2px}
+#app:not(.reader) a.guide-link{display:block;position:absolute;cursor:pointer;border-radius:8px}
+#app:not(.reader) a.guide-link:hover{box-shadow:inset 0 0 0 1px #035f50;background:#00997710}
+#app a.guide-link:focus-visible{outline:3px solid #15479a;outline-offset:2px}
+#app.reader a.guide-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;color:#075247}
 </style></head>
 <body><svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs id="ohm-photo-defs"></defs></svg><a class="jump" id="jump" href="#heading">Use text view</a><main id="app" aria-label="Ohmkind"><div id="readerInfo" class="sr"></div><div aria-hidden="true" id="image"></div><video id="viewfinder" playsinline muted hidden></video><div id="overlay" aria-hidden="true" hidden></div><div id="controls"></div></main>
 <div class="sr" id="announce" aria-live="polite"></div>
@@ -8764,7 +8768,7 @@ function benchTraceE(w,mode,index){
  requireBG(raw&&r?.samples&&w.evidence?.capture,'No usable response on this revision.')
  const values=r.samples[mode],ref=r.model.nominal[mode],bounds=r.model.bounds[mode],unit=mode==='step'?'V':mode==='db'?'dB':'°'
  const at=mode==='step'?ref.map((v,i)=>(i+1)*r.model.dt):r.model.freq
- const before=w.observed.findLast(v=>v.revision<w.rev&&v.capture&&v.revision===w.trace?.from)
+ const before=earlierSurveyF(w)
  let previous=null
  if(before&&w.trace?.accepted&&comparableCaptureF(w,before)){
     const history=diagnosisD(w.d,before)
@@ -9493,7 +9497,7 @@ function benchPaperE(s){
     out+=h2('Equivalent capacitance')+p(fit.status==='equivalent'?si(fit.estimate,'F')+' based on '+fit.rows.length+' frequency samples. Peak error against 60 separate step samples '+si(fit.peakError,'V')+'. '+fit.explanation+' This is a single-resistor low-pass fit with one shunt capacitor and the stated input load. All seven gains and phases are checked, including tones omitted from fitting. Fit quality cannot establish component identity or calibration.':fit.reason)
  }
  if(z.history?.length){
-    out+=h2('Rechecks')+table(['Revisions','Finding','Failed signals','Repeated','Outcome'],z.history.map(t=>[t.from+' to '+t.to,t.before,t.failed.join(', ')||'Structure or identity',t.repeat.join(', '),t.accepted?'Passed in record':'Incomplete']))
+    out+=h2('Rechecks')+table(['Revisions','First finding','New finding','Initial signals','Repeated','Outcome'],z.history.map(t=>[t.from+' to '+t.to,t.before,t.after,t.failed.join(', ')||'No failed signal recorded',t.repeat.join(', '),t.accepted?'Passed in record':'Incomplete']))
  }
  return out+'</body></html>'
 }
@@ -10141,6 +10145,8 @@ function rememberViewE(s){
 }
 function pointE(s,id,x,y){
  if(activeF(s)&&id.startsWith('sensor:')){
+    const track=s.slidersF?.[Number(id.split(':')[1])]
+    if(track)return clip((x-track.x)/track.w,0,1)
     const z=frameF(s.workWidthF||1080)
     return clip((x-z.rx-1)/(z.side-2),0,1)
  }
@@ -10210,7 +10216,7 @@ function chooseTrialE(l,test){
 }
 function actionE(s,id,arg){
  if(id==='f-return')return returnProductF(s)
- if(activeF(s))return onActionF(s,id,arg)
+ if(activeF(s))return guideActionF(s,id,arg)
  s.note=s.alert=''
  try{
  const e=s.e,l=currentE(s),[key,v,extra]=id.split(':'),m=storiesE[l.id]
@@ -10282,7 +10288,7 @@ function actionE(s,id,arg){
 }
 
 function summaryE(s){
- if(activeF(s))return summaryF(s.e.product)
+ if(activeF(s))return guideSpokenF(s.e.product)||summaryF(s.e.product)
  const e=s.e,l=currentE(s),m=storiesE[l.id],which=titleE(s)
  if(e.menu==='bench')return s.w.d.name+'. '+benchStatusE(s)+'. '+benchE(s).tab+'. '+benchMessageE(s).slice(0,2).join('. ')
  if(e.menu==='moment')return readingE(l)+'. '+momentE(l).rows.map(q=>q[1]).join(' ')
@@ -11503,7 +11509,7 @@ function downloadF(f,id){
 
 // The product studio uses the same renderer and input handlers as the labs.
 // Keep its state in the workspace that survives Studio project switches.
-const pagesF={teach:'Teach by example',probe:'Probe lab',stock:'Match a filter',records:'Bench records',example:'Test replay',debug:'Find and fix a fault',practice:'Build on a breadboard',welcome:'Welcome',replay:'Replay a signal',home:'Device',rule:'Rule',circuit:'Circuit',card:'PCB',code:'Controller',check:'Tests',new:'New device',shelf:'My projects',open:'Open',files:'Project files',more:'All tools',trial:'Compare',timeline:'Make a test',insight:'Why did it change?',agent:'Design review',help:'Quick guide',inputs:'Choose a sensor',lab:'BenchGuide',tune:'Test goals',load:'Review file'}
+const pagesF={receiver:'Compare receivers',experiment:'What if?',teach:'Teach by example',probe:'Probe lab',stock:'Match a filter',records:'Bench records',example:'Test replay',debug:'Find and fix a fault',practice:'Build on a breadboard',welcome:'Welcome',replay:'Replay a signal',home:'Device',rule:'Rule',circuit:'Circuit',card:'PCB',code:'Controller',check:'Tests',new:'New device',shelf:'My projects',open:'Open',files:'Project files',more:'All tools',trial:'Compare',timeline:'Make a test',insight:'Why did it change?',agent:'Design review',help:'Guided experiments',inputs:'Choose a sensor',lab:'BenchGuide',tune:'Test goals',load:'Review file'}
 const tabsF=['home','rule','circuit','card','code','check']
 function makeWorkF(d=presetF()){
  validDeviceF(d)
@@ -11539,6 +11545,7 @@ function goF(f,page,undo=false){
  if(!undo&&page!==f.page)f.prior=[...f.prior.slice(-8),f.page]
  f.page=page;f.epoch++
  if(page==='replay'&&f.csv)f.mode='recorded'
+ if(page==='experiment'&&!undo)startExperimentF(f)
  if(page==='rule')f.fieldName=f.d.name
  if(page==='records'&&!undo)f.recordSource=''
  if(page==='more'&&!undo)f.query=''
@@ -11718,15 +11725,17 @@ function onActionF(s,id,arg){
  if(!['f-play','f-hot','f-switch'].includes(k))pauseF(f)
  if(f.page==='welcome'&&!['f-demo-start','f-demo-toggle'].includes(k))pauseF(introF(s))
  try{
+   if(k==='f-try'||k==='f-alt'||k==='cursor'&&f.page==='experiment')return trialCommandsF(s,id,arg)
    if(k==='cursor'&&f.page==='probe'){
       requireBG(finite(arg)&&probeSetF(f).row,'Choose a supported source.')
       probeDeskF(f).tone=clip(Math.round(arg*(tones.length-1)),0,tones.length-1)
       return
    }
    if(k==='f-show')return lessonActionF(f,id)
+   if(k==='f-lead')return receiverActionF(f,id)
    if(k==='f-meter')return probeActionF(f,id)
    if(['f-target','f-standard','f-rank','f-pair','f-preview-pair'].includes(k))return stockActionF(f,id)
-   if(k==='f-inspect-file'||f.page==='records'&&['f-series','f-record-view','f-fit-evidence','f-survey','f-reset-series','e-bpin','e-bpoint','e-bmode','e-bsave'].includes(k))return recordActionsF(s,id)
+   if(k==='f-inspect-file'||f.page==='records'&&['f-series','f-record-view','f-revision','f-fit-evidence','f-survey','f-reset-series','e-bpin','e-bpoint','e-bmode','e-bsave'].includes(k))return recordActionsF(s,id)
    if(['f-cases','f-case','f-near','f-event','f-case-save'].includes(k)||f.page==='example'&&k==='cursor')return caseActionF(s,id,arg)
    if(k==='f-fault'||f.page==='debug'&&['e-reveal','e-fix','e-recheck','e-bpoint','orbit','f-probe','f-other','f-trail','f-find'].includes(k))return challengeActionF(s,id)
    if(f.page==='practice'&&['e-board','orbit','hole','pin','bank','yaw','view','zoom','e-bench'].includes(k))
@@ -11738,6 +11747,10 @@ function onActionF(s,id,arg){
      case 'f-page':goF(f,v);return
      case 'f-back':backF(f);return
      case 'f-look':f.inside=!f.inside;return
+     case 'f-size':{
+        const fitted=!s.fullDesk&&(s.fitDesk||s.screenHeight>0&&s.screenHeight<1080)
+        s.fullDesk=!!fitted;s.fitDesk=!fitted;return
+     }
      case 'f-walk':enterToolsF(s,v);return
      case 'f-fit':case 'f-sample':case 'f-record':case 'f-template':case 'f-difference':return recordingActionF(f,k)
      case 'f-download':return downloadF(f,v)
@@ -12004,9 +12017,12 @@ function renderF(s,width,sim=false){
  if(s.e.product.page==='welcome')return welcomeF(s,width,sim)
  s.workWidthF=width
  const z=frameF(width),g=new Canvas(z.w),f=s.e.product,t=toneF
+ fitDeskF(s,z)
+ s.slidersF=[]
  s.margin=z.x;s.view=f.view;s.scopeRegion=s.valueRegion=s.gridRegion=s.sceneRegion=s.cameraBox=null
  s.cursor=f.at/399;s.count=400;s.cursorText=timeF((f.at+1)*tickF)
- navRailF(g,f,z,s.reader)
+ if(f.guide)guideBandF(g,s,z)
+ else navRailF(g,f,z,s.reader)
  let y=topF(g,f,z)
  if(s.alert||s.note){
    const str=s.alert||s.note,n=wrap(str,z.iw-59,14).length,h=Math.max(48,23+20*n)
@@ -12015,10 +12031,11 @@ function renderF(s,width,sim=false){
    buttonF(g,z.x+z.iw-44,y+(h-44)/2,44,'dismiss','','quiet','close','Dismiss message')
    y+=h+14
  }
- const render=({teach:teachPageF,probe:probePageF,stock:stockPageF,records:recordsPageF,example:casePageF,debug:debugPageF,practice:assemblyF,replay:replayPageF,home:homeF,rule:rulesF,card:cardPageF,circuit:circuitPageF,check:checksF,code:controllerPageF,
+ const render=({receiver:receiverPageF,experiment:experimentPageF,teach:teachPageF,probe:probePageF,stock:stockPageF,records:recordsPageF,example:casePageF,debug:debugPageF,practice:assemblyF,replay:replayPageF,home:homeF,rule:rulesF,card:cardPageF,circuit:circuitPageF,check:checksF,code:controllerPageF,
     new:newPageF,shelf:shelfF,trial:trialF,open:openPageF,files:savePageF,timeline:patternPageF,insight:insightF,agent:agentPageF,inputs:sensorsF,lab:labPageF,more:pickerF,help:helpF,tune:limitsF,load:loadF})[f.page]
  const bottom=deskFootF(g,z,f,render(g,s,z,y)+15,s)
- const h=Math.ceil(Math.max(z.wide?768:545,bottom+9)),body=g.body
+ if(f.guide)markStepF(g,s)
+ const h=Math.ceil(Math.max(z.fit?0:z.wide?768:545,bottom+9)),body=g.body
  g.body='';deskBaseF(g,z,h);g.add(body)
  return {w:z.w,h,svg:g.svg(h,sim),buttons:g.buttons,texts:g.texts,fields:g.fields}
 }
@@ -12877,6 +12894,7 @@ function agentPageF(g,s,z,y){
  })
 }
 const destinationsF=[
+ ['help','Guided experiments','pathK','keyboard shortcuts help tutorial beginner guide start learn lessons hands on practice'],
  ['home','Try the device','homeG','play simulate waveform sensor levels input output flag light fan chime'],
  ['new','New device','plusF','start create example gallery idea template plant door motion temperature water soil'],
  ['open','Open a file','folder','file import netlist ltspice asc kicad spice project json circuitjs csv'],
@@ -12885,7 +12903,9 @@ const destinationsF=[
  ['rule','Edit a rule','ruleF','change sensor timing hold logic and or threshold actuator alarm'],
  ['circuit','Follow a signal','schematicF','diagram circuit schematic resistor capacitor resistance capacitance filter rc current voltage scope'],
  ['teach','Teach by example','pathK','teach examples train rule demonstrate truth table conditions input outputs and or'],
+ ['experiment','What if?','forkG','compare changing a sensor at the cursor shortest hold input shadow timing change different outcome experiment'],
  ['probe','Probe lab','scope','loading measure source impedance reference probe calibration accuracy phase high z measurement scope'],
+ ['receiver','Compare receivers','pcbF','buffer delay node high impedance receiver hidden error measurement loading phase'],
  ['stock','Compare parts I have','compareE','spares substitute replace compare parts drawer cutoff filter resistance capacitance frequency'],
  ['card','Lay out the PCB','pcbF','board route traces 3d lift copper pin header move layout footprints'],
  ['code','Read controller code','codeF','adc counts programming cpp c++ firmware controller'],
@@ -12902,7 +12922,7 @@ const destinationsF=[
  ['labs','Learning labs','labF','lessons examples basics beginner experiment learn study'],
  ['studio','Advanced Studio','studio','advanced editor schematic systems logic analyzer trace vcd'],
  ['agent','Design review','agentF','review proposal agent mcp model assistant simulation'],
- ['help','Quick guide','helpE','keyboard shortcuts help tutorial beginner guide start']
+
 ]
 function destIdF(key){return ['tester','studio','labs'].includes(key)?'f-walk:'+key:'f-page:'+key}
 function matchesF(search){
@@ -12935,6 +12955,7 @@ function pickerF(g,s,z,y){
  return actionButtonF(g,z.x,y+9,z.iw,'reader',s.reader?'Show graphics':'Use text view','normal','textE')
 }
 function helpF(g,s,z,y){
+ y=guideListF(g,z,y)+14
  const t=toneF
  return splitF(g,z,y,(x,y,w)=>{
     y=titleBarF(g,x,y,w,'Make a device react')
@@ -13115,6 +13136,8 @@ function replayPageF(g,s,z,y){
 function summaryF(f){
  if(f.page==='welcome'&&f.demo)return 'Ohmkind. Give your idea a circuit. '+promiseF(f.demo.d)+' '+currentlyF(f.demo.d,pointNowF(f.demo))
  const d=f.d,row=pointNowF(f)
+ if(f.page==='receiver')return receiverWordsF(receiverInfoF(f).item).slice(0,2).join('. ')
+ if(f.page==='experiment')return trialNoteF(experimentF(f)).join('. ')
  if(f.page==='check'&&checkedF(f))return (f.checked.pass?'Simulated checks passed. ':'Review needed. ')+failReasonF(f.checked.logic)
  if(f.page==='teach'){
     const q=lessonF(f),j=q.state.focus
@@ -13131,6 +13154,7 @@ function readerF(s,v){
    rows.map(arr=>'<tr>'+arr.map((k,i)=>i?'<td>'+esc(k)+'</td>':'<th scope="row">'+esc(k)+'</th>').join('')+'</tr>').join('')+'</tbody></table></section>'
  if(f.page==='welcome')return '<h1 id="heading" tabindex="-1">Ohmkind</h1>'+p(summaryF(f))+p('Try a device in a virtual environment, check its behavior, and take an editable input card and controller logic with you. All examples are simulated.')
  let out='<h1 id="heading" tabindex="-1">'+esc(f.page==='home'?d.name:pagesF[f.page])+'</h1>'
+ if(f.guide)out+=p(guideSpokenF(f))
  if(s.alert||s.note)out+=p(s.alert||s.note)
  if(f.page==='records')out+=p('Read-only viewer. Records are separate from device tests and never authorize power.')
  else out+=p('Local simulation. Revision '+f.rev+'. No hardware output.')+p(summaryF(f))
@@ -13148,9 +13172,11 @@ function readerF(s,v){
  }
  if(['home','insight'].includes(f.page))out+='<h2>First transition</h2>'+sequenceReadingF(f)
  if(f.page==='home'&&f.inside)out+=livePathReaderF(f,table,p)
+ if(f.page==='experiment')out+=changeReadF(f,p,table)
  if(f.page==='teach')out+=lessonReaderF(f,p,table)
  if(f.page==='practice')out+=labReadingF(f)
  if(f.page==='debug')out+=challengeReadingF(f)
+ if(f.page==='receiver')out+=receiverTextF(f,p,table)
  if(f.page==='probe')out+=probeReaderF(f,p,table)
  if(f.page==='records')out+=receiptReadingF(s,table,p)
  if(f.page==='example'&&checkedF(f)){
@@ -13165,6 +13191,7 @@ function readerF(s,v){
  return out
 }
 function workKeyF(s,id,k){
+ if(id==='cursor'&&s.e.product.page==='experiment')return experimentKeyF(s.e.product,k)
  if(s.e.product.page==='example'&&id==='cursor'&&checkedF(s.e.product))return caseKeyF(s,k)
  if(id.startsWith('sensor:'))return slideKeyF(s,id,k)
  if(s.e.product.page==='debug'&&id==='orbit'){
@@ -13197,6 +13224,7 @@ function workKeyF(s,id,k){
  return false
 }
 function shortcutF(s,key,e){
+ if(s.e.product.guide&&e.key==='Escape')return 'walk:leave'
  const f=s.e.product
  if(e.key==='Escape'&&key==='field:searchF'&&f.query)return 'f-reset-query'
  if(e.key==='Escape')return s.alert||s.note?'dismiss':f.page==='home'?'f-page:more':'f-back'
@@ -13501,13 +13529,13 @@ function timelineMarkF(g,cx,cy,label,color,filled){
  g.rect(cx-10,cy-10,20,20,filled?color:'#264447',6,color,1.4)
  g.mid(cx,cy,label,12,filled?'#102b2b':color,600)
 }
-function darkTraceF(g,s,x,top,w,compact=false){
+function darkTraceF(g,s,x,top,w,compact=false,packed=0){
  const f=s.e.product,t=shellG,d=f.d,rows=traceForF(f),r=pointNowF(f),slim=w<508,small=w<373
  let [from,to]=focusSpanF(f,rows)
- const a=x+14,h=compact?85:slim?86:104,py=top+54,px=x+(small?37:48),dx=w-(px-x)-(small?14:23)
+ const a=x+14,h=packed?packed-103:compact?85:slim?86:104,py=top+(packed?49:54),px=x+(small?37:48),dx=w-(px-x)-(small?14:23)
  const tx=i=>px+dx*(i-from)/(to-from),ty=v=>py+(1-clip(v,0,1))*h
  const time=i=>(rows[i].ms/1000).toFixed(2)+' s'
- const endY=py+h,bottom=endY+79
+ const endY=py+h,bottom=packed?top+packed:endY+79
  g.rect(x,top,w,bottom-top,t.stage,12)
  const traces=d.lanes.map((l,i)=>({c:i?t.lavender:t.mint,name:inputsF[l.id].short,i}))
  const zone=slim?Math.min(w/(d.lanes.length+1),145):Math.min((w-153)/d.lanes.length,204)
@@ -13571,16 +13599,20 @@ function darkTraceF(g,s,x,top,w,compact=false){
     for(const {i,c} of traces)g.circle(cx,ty(r.volts[i]),i===f.lane?5:3.2,'#132d2d',c,2.2)
  }
  for(let j=0;j<=4;j++){
-    const i=from+Math.round(j*(to-from)/4),label=j===0&&!from?'10 ms':f.zoom?time(i):j+' s'
+    const i=f.zoom?from+25*j:j?j*100-1:0,label=j===0&&!from?'10 ms':f.zoom?time(i):j+' s'
     if(small&&j%2)continue
     g.label(tx(i),endY+35,label,small?11:12,'#cfe1d8',500,j===0?'start':j===4?'end':'middle',true)
  }
  const outName=outputsF[d.output].title
- const by=endY+60
- g.line(x+15,by,x+32,by,t.sun,4);g.label(x+39,by+5,outName+' request',13,t.chalk,510)
+ const by=packed?top+23:endY+60
+ const legend=packed?x+zone*traces.length:x+15
+ g.line(legend,by,legend+17,by,t.sun,4);g.label(legend+24,by+5,outName+' request',13,t.chalk,510)
  const step=hasWait&&request.name==='Request'?timeF((request.at-gate.at)*tickF)+' wait':hasWait?'Wait interrupted':(d.wait?timeF(d.wait)+' set':'No wait')
- g.rect(x+w-31-widthOf(step,13,true),by-7,13,14,'#415a50',2,'#bbd5c6')
- g.label(x+w-11,by+5,step,13,'#d5e4dd',500,'end')
+ const waitEdge=packed?ax:x+w
+ if(!packed||waitEdge-legend>=widthOf(step,13,true)+widthOf(outName+' request',13,true)+78){
+    g.rect(waitEdge-31-widthOf(step,13,true),by-7,13,14,'#415a50',2,'#bbd5c6')
+    g.label(waitEdge-11,by+5,step,13,'#d5e4dd',500,'end')
+ }
  s.cursorText=timeF(r.ms)+'. '+inputsF[d.lanes[f.lane].id].title+', '+r.volts[f.lane].toFixed(3)+' V. '+currentlyF(d,r)
  s.scopeRegion={x:px,y:py,w:dx,h,from,to}
  g.hit(x,top+46,w,bottom-top-46,'cursor','Move along the recorded time. '+s.cursorText,8)
@@ -13697,6 +13729,7 @@ function modeKeyF(g,f,x,y,w){
  pressE(g,inside)
 }
 function homeF(g,s,z,y){
+ if(z.fit)return compactDeskF(g,s,z,y)
  const f=s.e.product,d=f.d,r=pointNowF(f),t=shellG
  let left=y,x=z.x,w=z.main
  const h=f.inside?Math.max(w<610?290:342,w*.475):w*.475
@@ -13712,13 +13745,17 @@ function homeF(g,s,z,y){
  }
  const inline=w>=607
  if(inline){
-    const ww=w>730?164:135
-    left=transportF(g,s,x,left,w-ww-17)
-    modeKeyF(g,f,x+w-ww,left-44,ww)
+    const ww=w>730?164:135,extra=z.canFit?49:0
+    left=transportF(g,s,x,left,w-ww-17-extra)
+    modeKeyF(g,f,x+w-ww-extra,left-44,ww)
+    if(extra)fitButtonF(g,x+w-44,left-44,false)
  }else left=transportF(g,s,x,left,w)
  left+=7
  if(!inline){
-    modeKeyF(g,f,x,left,w)
+    const share=z.split?0:Math.floor((w-6)/2)
+    modeKeyF(g,f,x,left,w-(z.canFit?48:0)-(share?share+6:0))
+    if(share)compareKeyF(g,x+w-share,left,share)
+    if(z.canFit)fitButtonF(g,x+w-44,left,false)
     left+=50
  }
  left=darkTraceF(g,s,x,left,w,true)+6
@@ -13737,7 +13774,11 @@ function homeF(g,s,z,y){
  right=settingRowF(g,rx,right,rw,f)
  right=tabsBarF(g,rx,right+2,rw,[['f-page:rule','Edit rule','edit'],['f-page:insight','See why','infoF']])
  if(!z.split)right=actionButtonF(g,rx,right+9,rw,'f-test','Run tests','main','testsF')
- right=actionButtonF(g,rx,right+6,rw,'f-page:circuit','Trace input '+addressF(f.lane),'link','schematicF')
+ if(z.split||inline){
+    const b=Math.min(153,rw*.43)
+    compareKeyF(g,rx+rw-b,right+6,b)
+    right=actionButtonF(g,rx,right+6,rw-b-6,'f-page:circuit','Trace input '+addressF(f.lane),'link','schematicF','',44)
+ }else right=actionButtonF(g,rx,right+6,rw,'f-page:circuit','Trace input '+addressF(f.lane),'link','schematicF')
  if(z.split)g.line(z.rx-z.gutter/2,y,z.rx-z.gutter/2,Math.max(left,right),t.border)
  return Math.max(left,right)
 }
@@ -13870,7 +13911,7 @@ Object.assign(glyphs,{
 })
 function navRailF(g,f,z,reader){
  const {x,w,iw,top,mobile,wide}=z,t=shellG,right=x+iw
- const chrome=mobile?54:62,cy=chrome/2
+ const chrome=mobile?54:z.fit?50:62,cy=chrome/2
  const stamp='Open my projects'
  if(mobile){
     buttonF(g,5,cy-22,44,'f-page:more','','quiet','menuE','Find a tool or project')
@@ -13895,6 +13936,10 @@ function navRailF(g,f,z,reader){
        g.label(next+122,cy+5,combo,13,t.muted,500,'end')
        g.hit(next,cy-22,138,44,'f-page:more','Find a tool · Command K or Control K',7)
     }
+    if(w>=1180){
+       next-=113
+       buttonF(g,next,cy-22,106,'f-page:help','Learn','link','pathK','Learn with a guided experiment')
+    }
     if(f.past.length){
        next-=48
        buttonF(g,next,cy-22,44,'f-undo','','quiet','undoF','Undo the last design edit')
@@ -13907,7 +13952,7 @@ function navRailF(g,f,z,reader){
  }
  g.line(0,chrome,w,chrome,'#e7ebe6')
  const labels=['Device','Rule','Circuit','PCB','Code','Tests']
- const secondary={probe:'circuit',stock:'circuit',practice:'lab',debug:'lab',records:'lab',example:'check',tune:'rule',inputs:'rule',teach:'rule',timeline:'home',insight:'home',replay:'home'}
+ const secondary={receiver:'circuit',experiment:'home',probe:'circuit',stock:'circuit',practice:'lab',debug:'lab',records:'lab',example:'check',tune:'rule',inputs:'rule',teach:'rule',timeline:'home',insight:'home',replay:'home'}
  const area=secondary[f.page]||f.page
  const nav=navF.slice(0,6).map(([id,label,icon],i)=>[id,labels[i],i?icon:'homeG'])
  if(wide)nav.push(['lab','BenchGuide','pinF'],['labs','Labs','labF'],['agent','Review','agentF'])
@@ -13936,18 +13981,19 @@ function navRailF(g,f,z,reader){
        g.circle(right-264,y+h/2,4,'#00715e')
        g.label(right-252,y+h/2+5,'Simulation',14,'#365e53',500)
     }
-    if(f.page==='check')buttonF(g,right-142,y+3,142,'f-page:files','Project files','quiet','save')
-    else buttonF(g,right-142,y+3,142,'f-test',checkedF(f)?f.checked.pass?'Retest':'Review tests':'Run tests','quiet','testsF')
+    if(f.page==='check')buttonF(g,right-142,y+(z.fit?1:3),142,'f-page:files','Project files','quiet','save')
+    else buttonF(g,right-142,y+(z.fit?1:3),142,'f-test',checkedF(f)?f.checked.pass?'Retest':'Review tests':'Run tests','quiet','testsF')
  }
 }
 function topF(g,f,z){
  const t=shellG,x=z.x,w=z.iw,tab=tabsF.includes(f.page),small=z.mobile
- let y=z.top+(small?6:16)
+ let y=z.top+(small?6:z.fit?10:16)
+ if(f.page==='experiment')return experimentTitleF(g,f,z,y)
  if(f.page==='home'&&z.split)return y
  const back=tab?'':f.page==='more'?'Close':'Back'
  if(!tab){
    buttonF(g,x-5,y,88,'f-back',back,'quiet','leftF')
-   const art=f.page==='records'?'File viewer':['debug','practice'].includes(f.page)?'Board practice':'Project rev '+f.rev
+   const art=f.page==='receiver'||f.page==='probe'?'Simulation only':f.page==='records'?'File viewer':['debug','practice'].includes(f.page)?'Board practice':'Project rev '+f.rev
    g.label(x+w,y+27,art,13,t.muted,450,'end')
    return teeF(g,x,y+47,w,pagesF[f.page],small?23:28,590,t.text)-7
  }
@@ -13984,7 +14030,7 @@ function deskFootF(g,z,f,y,s){
     buttonF(g,z.x+2*n,y+6,n,'reader',s.reader?'Graphics':'Text view','quiet',n>=105?'textE':'')
     return y+61
  }
- const yy=Math.max(704,y)
+ const yy=z.fit?y:Math.max(704,y)
  g.line(z.x,yy,z.x+z.iw,yy,t.border)
  g.label(z.x,yy+32,'No hardware connected',13,t.muted,450)
  buttonF(g,z.x+z.iw-246,yy+4,114,'f-page:help','Guide','quiet','helpE')
@@ -14720,8 +14766,8 @@ function casePageF(g,s,z,y){
  })
 }
 
-// A studio view onto the reviewed E observation machine. The two example
-// histories have their own stores. Neither is installed over a person's bench.
+// A studio view onto the reviewed E observation machine. The example
+// histories and the two-fault case have their own stores. Neither is installed over a person's bench.
 const examplesBySessionF=new WeakMap()
 function hasSurveyF(s){
  return !!(s.e.used&&(s.w.waitingE||reportedE(s.w)))
@@ -14733,10 +14779,11 @@ function recordSourceF(s){
  if(!examplesBySessionF.has(s.e))examplesBySessionF.set(s.e,{})
  const sessions=examplesBySessionF.get(s.e)
  const k=f.recordSource
- requireBG(['ad2','contact'].includes(k),'Select an example or a saved bench.')
+ requireBG(['ad2','contact','case'].includes(k),'Select an example or a saved bench.')
  if(!sessions[k]){
     const u=createE()
-    replayE(u,k)
+    if(k==='case')beginCaseF(u)
+    else replayE(u,k)
     sessions[k]=u
  }
  return sessions[k]
@@ -14754,16 +14801,22 @@ function recordActionsF(s,id){
  }
  requireBG(f.page==='records','Open Bench records first.')
  if(k==='f-series'){
-    requireBG(['bench','ad2','contact'].includes(v)&&(v!=='bench'||hasSurveyF(s)),'Open a recorded project before choosing this tab.')
+    requireBG(['bench','ad2','contact','case'].includes(v)&&(v!=='bench'||hasSurveyF(s)),'Open a recorded project before choosing this tab.')
     f.recordSource=v;f.recordView='';f.epoch++
     return
  }
  if(k==='f-record-view'){
-    requireBG(['pins','signals','nets'].includes(v),'Select an observation view.')
+    requireBG(['pins','signals','nets','history'].includes(v),'Select an observation view.')
+    if(v==='history')requireBG(inspectionListF(recordSourceF(s).w).length>1,'Use a current record with a previous inspection.')
     f.recordView=v
     return
  }
  const u=recordSourceF(s),w=u.w,b=benchE(u),facts=benchFactsE(w)
+ if(k==='f-revision'){
+    requireBG(f.recordView==='history'&&inspectionListF(w).some(q=>String(q.rev)===v),'Choose a revision from this history.')
+    b.reviewRev=Number(v)
+    return
+ }
  if(k==='f-fit-evidence'){
     requireBG(facts.signals&&equivalentShuntE(w).status==='equivalent','This response does not support a single RC estimate.')
     b.hypothesis=!b.hypothesis
@@ -14779,8 +14832,10 @@ function recordActionsF(s,id){
        requireBG(w.readOnly&&facts.current&&(!facts.accepted||u===s),'Select current evidence first.')
        markEditE(u);f.epoch++
     }else if(v==='fresh'){
-       requireBG(u!==s&&b.demo&&b.pending,'A real bench needs a fresh independent file.')
-       followDemoE(u);f.recordView='signals';f.epoch++
+       requireBG(u!==s&&b.pending,'A real bench needs a fresh independent file.')
+       if(f.recordSource==='case')nextCaseF(u)
+       else followDemoE(u)
+       f.recordView=u.w.observed.length>=3?'history':'signals';f.epoch++
     }else throw Error('Choose a supported observation step.')
     return
  }
@@ -14802,22 +14857,33 @@ function readNextF(s,bytes,name){
 }
 function recordTabsF(g,s,x,y,w){
  const f=s.e.product
- const choices=[['f-series:ad2','AD2 demo'],['f-series:contact','Contact demo']]
- if(hasSurveyF(s))choices.unshift(['f-series:bench','My bench'])
+ const short=w<(hasSurveyF(s)?468:344)
+ const choices=[['f-series:ad2',short?'AD2':'AD2 demo','','AD2 demo'],['f-series:contact',short?'Contact':'Contact demo','','Contact demo'],['f-series:case','Two faults','','Two faults on one board']]
+ if(hasSurveyF(s))choices.unshift(['f-series:bench',short?'Mine':'My bench','','My bench'])
  return tabsBarF(g,x,y,w,choices,'f-series:'+f.recordSource)+13
 }
-function receiptCopiesF(g,s,u,x,y,w){
- const b=benchE(u),info=benchFactsE(u.w),t=toneF
+function receiptActionF(g,s,u,x,y,w){
+ const b=benchE(u),info=benchFactsE(u.w)
  if(b.pending){
     if(u!==s)y=actionButtonF(g,x,y,w,'f-survey:fresh','Replay the new inspection','main','testsF')
     else y=actionButtonF(g,x,y,w,'file-open','Choose a fresh inspection','main','folder')
-    return actionButtonF(g,x,y+6,w,'e-bsave:pending','Save pending recheck','normal','save')
+    return y+8
  }
  if(!info.current)return actionButtonF(g,x,y,w,'f-page:open','Open a bench record','main','folder')
- if(u===s&&u.w.readOnly)y=actionButtonF(g,x,y,w,'f-survey:edit','The board changed','main','edit')
- else if(u!==s&&!info.accepted)y=actionButtonF(g,x,y,w,'f-survey:edit','Replay the board edit','main','edit')
- if(info.accepted)y=actionButtonF(g,x,y,w,'e-bsave:sheet','Save repair report','main','save')
- else y=actionButtonF(g,x,y+6,w,'e-bsave:sheet','Save inspection report','normal','save')
+ if(u===s&&u.w.readOnly&&!info.accepted)return actionButtonF(g,x,y,w,'f-survey:edit','The board changed','main','edit')+8
+ if(u!==s&&!info.accepted){
+    const move=s.e.product.recordSource==='case'?(u.w.rev===6?'Replay reseating R1':'Replay the second repair'):'Replay the board edit'
+    return actionButtonF(g,x,y,w,'f-survey:edit',move,'main','edit')+8
+ }
+ if(info.accepted)return actionButtonF(g,x,y,w,'e-bsave:sheet','Save repair report','main','save')+8
+ return y
+}
+function receiptCopiesF(g,s,u,x,y,w){
+ const info=benchFactsE(u.w)
+ if(benchE(u).pending)return actionButtonF(g,x,y,w,'e-bsave:pending','Save pending recheck','normal','save')
+ if(!info.current)return y
+ if(info.accepted&&u===s&&u.w.readOnly)y=actionButtonF(g,x,y,w,'f-survey:edit','The board changed','normal','edit')
+ if(!info.accepted)y=actionButtonF(g,x,y,w,'e-bsave:sheet','Save inspection report','normal','save')
  y=actionButtonF(g,x,y+4,w,'e-bsave:project','Save this bench','normal','folder')
  if(info.netlist)y=actionButtonF(g,x,y+4,w,'e-bsave:observed','Save as-built SPICE','link','save')
  if(u!==s&&info.accepted)y=actionButtonF(g,x,y,w,'f-reset-series','Restart this example','link','undoF')
@@ -14828,13 +14894,16 @@ function receiptCopiesF(g,s,u,x,y,w){
 function earlierSurveyF(z){
  const now=reportedE(z),link=z.trace
  if(!now||!link||link.to!==z.rev||!(link.from<link.to))return null
- const raw=z.observed.findLast(r=>r.revision===link.from)
- return raw&&raw.origin===now.origin&&raw.fixture===now.fixture?raw:null
+ // The recheck decision follows the original failure. A before/after plot
+ // compares neighboring inspections, without skipping an inconclusive row.
+ const first=z.observed.find(r=>r.revision===link.from),raw=z.observed.at(-2)
+ return first&&raw&&first.revision<=raw.revision&&raw.revision<now.revision&&
+   [first,raw].every(r=>r.origin===now.origin&&r.fixture===now.fixture)?raw:null
 }
 function comparableCaptureF(z,raw){
  const current=reportedE(z)
  if(!raw||!current?.capture||!raw.capture||raw!==earlierSurveyF(z))return false
- if(raw.capture.profile!==current.capture.profile||raw.dt!==current.dt)return false
+ if(raw.capture.profile!==current.capture.profile||raw.dt!==current.dt||raw.capture.serial!==current.capture.serial)return false
  if(JSON.stringify(raw.capture.pair)!==JSON.stringify(current.capture.pair))return false
  return ['series','rin','cin','stray'].every(k=>finite(current.load?.[k])&&current.load[k]===raw.load?.[k])
 }
@@ -14856,19 +14925,21 @@ function repairDeltaF(z){
     const a=leadRecordF(before,k),b=leadRecordF(now,k)
     if(a!==b)rows.push([k,a,b])
  }
- const message=!before.samples?'No earlier response was available. The recheck uses fresh samples.':
+ const message=!before.samples?'No earlier response was available on revision '+raw.revision+'. The recheck uses fresh samples.':
     !comparableCaptureF(z,raw)?'Load, route or sampling changed. Earlier signals stay separate.':
     z.trace.accepted?'The two responses share a load and sampling grid.':'The attempted change still needs a successful recheck.'
- return {rows,message,from:raw.revision,to:z.rev}
+ const paired=!!(z.trace.accepted&&before.samples&&now.samples&&comparableCaptureF(z,raw))
+ return {rows,message,from:raw.revision,to:z.rev,step:paired?[before.samples.step[19],now.samples.step[19]]:null}
 }
 function historyNoteF(z,h2,p,table){
- const q=repairDeltaF(z)
- if(!q)return ''
- return h2('Before edit · revision '+q.from+' to '+q.to)+p(q.message)+(q.rows.length?table(['Lead','Before edit','Fresh inspection'],q.rows):'')
+ const q=repairDeltaF(z),rows=inspectionListF(z)
+ const trail=rows.length<2?'':h2('Inspection history')+p('Previous inspections explain what changed. Only the current revision can verify a repair.')+table(historyColumnsF,rows.map(historyFieldsF))
+ if(!q)return trail
+ return trail+h2('Before edit · revision '+q.from+' to '+q.to)+p(q.message)+(q.rows.length?table(['Lead','Before edit','Fresh inspection'],q.rows):'')
 }
 function receiptSummaryF(g,u,x,y,w){
  const z=u.w,t=toneF,i=benchFactsE(z)
- y=titleBarF(g,x,y,w,'Evidence','Rev '+z.rev)
+ y=titleBarF(g,x,y,w,'Current evidence','Rev '+z.rev)
  if(!i.current)return teeF(g,x,y,w,'No observations apply to this revision. A plan alone cannot verify any of these checks.',15,440,t.muted)
  const rows=[
     ['Visible positions',i.occupied+' of '+i.n],
@@ -14892,6 +14963,7 @@ function receiptSummaryF(g,u,x,y,w){
        y=teeF(g,x,y,w,'Before · '+lead+' at '+old,15,530,t.amber)+4
        y=teeF(g,x,y,w,'Now · '+lead+' at '+current,15,530,t.ink)+9
     }
+    if(delta.step)y=statLineF(g,x,y,w,'Step at 1 ms',delta.step.map(v=>v.toFixed(3)+' V').join(' → '),t.teal)
     y=teeF(g,x,y,w,delta.message,14,440,t.muted)
  }
  return y
@@ -14923,9 +14995,11 @@ function recordDetailsF(g,s,u,x,y,w){
     return noteF(g,x,y,w,'Keep power disconnected','Use a verified measurement setup for any physical work. This viewer accepts files only.')
  }
  const items=[['f-record-view:pins','Leads'],['f-record-view:nets','Nets']]
+ if(z.observed?.length>=2)items.push(['f-record-view:history','History'])
  if(i.signals)items.unshift(['f-record-view:signals','Signals'])
  const show=items.some(([key])=>key==='f-record-view:'+f.recordView)?'f-record-view:'+f.recordView:items[0][0]
  y=tabsBarF(g,x,y,w,items,show)+14
+ if(show==='f-record-view:history')return drawHistoryF(g,u,x,y,w)
  if(show==='f-record-view:nets')return netComparisonF(g,z,x,y,w)
  if(show==='f-record-view:pins'){
     const n=g.buttons.length
@@ -14959,8 +15033,11 @@ function recordsPageF(g,s,z,y){
  const origin=u!==s?'Simulated example':info.current?info.origin==='simulated'?'Imported simulation':'External record':'Pending recheck'
  y=recordTabsF(g,s,z.x,y,Math.min(z.iw,570))
  y=titleBarF(g,z.x,y,z.iw,u.w.d.name,origin)+6
- const [title,body,state]=benchMessageE(u)
- const intro=(x,y,w)=>noteF(g,x,y,w,title,body,state==='warn'?'bad':state==='ok'?'ok':'plain')+10
+ const [title,body,state]=caseMessageF(s,u)
+ const intro=(x,y,w)=>{
+    y=noteF(g,x,y,w,title,body,state==='warn'?'bad':state==='ok'?'ok':'plain')+8
+    return receiptActionF(g,s,u,x,y,w)+4
+ }
  const controls=(x,y,w)=>{
     y=receiptCopiesF(g,s,u,x,y,w)
     y=actionButtonF(g,x,y+6,w,'f-page:open','Open another record','link','folder')
@@ -14981,10 +15058,11 @@ function recordsPageF(g,s,z,y){
 }
 function receiptReadingF(s,table,p){
  const u=recordSourceF(s),z=u.w,i=benchFactsE(z)
- const [title,why]=benchMessageE(u)
+ const [title,why]=caseMessageF(s,u)
  let out=p(z.d.name+'. Board revision '+z.rev+'. '+title+'. '+why)
  if(!i.current)return out
  out+=p('Origin '+i.origin+'. '+i.occupied+' occupied, '+i.good+' good contacts, '+i.poor+' poor. '+i.identities+' known parts.')
+ if(z.observed?.length>=2)out+=table('Inspection history',historyColumnsF,inspectionListF(z).map(historyFieldsF))
  out+=table('Conductor groups',['Lead','Plan','Observed'],z.plan.keys.map(k=>[k,printableNet(netAtE(z,k)),i.netlist?'N'+z.report.graph.nodes[k]:'Unresolved']))
  const delta=repairDeltaF(z)
  if(delta){
@@ -15318,6 +15396,7 @@ function probePageF(g,s,z,y){
     y=tabsBarF(g,x,y,w,[['f-meter:taps:1','One strip'],['f-meter:taps:2','Two strips']],'f-meter:taps:'+o.taps)+6
     y=teeF(g,x,y+4,w,'A lead or connector can add capacitance. Try switching between 0 and 1 pF at 100 kΩ and 10 kHz.',14,430,t.muted)+6
     y=ruleLineF(g,x,y,w)
+    y=actionButtonF(g,x,y,w,'f-page:receiver','Compare two receivers','soft','compareK')+11
     y=titleBarF(g,x,y,w,'How a reference helps')
     y=teeF(g,x,y,w,probeExplainF(),14,430,t.muted,10)+10
     if(q)y=actionButtonF(g,x,y,w,'f-meter:save','Save model as CSV','normal','save')
@@ -15713,7 +15792,8 @@ function snapshotPracticeF(entry){
 }
 function snapshotManualF(m){
  if(!m)return null
- return {before:m.before,edges:m.edges||[{at:50,drive:m.after}],angle:m.angle??null}
+ const edges=m.edges||[{at:50,drive:m.after}]
+ return {before:m.before,edges,angle:m.angle??null,...(edges[0].at<50?{early:true}:{})}
 }
 function snapshotProjectF(p){
  return {project:p.doc,lane:p.lane,ref:p.ref,at:p.at,mode:p.mode,inside:!!p.inside,states:p.states,prior:p.start??null,
@@ -15730,17 +15810,18 @@ function shelfFileF(f){
 }
 function rebuildDriveF(record,lanes){
  if(record===null)return null
- checkKeysF(record,['before','edges','angle'],'manual signal')
+ const early=record?.early===true
+ checkKeysF(record,early?['before','edges','angle','early']:['before','edges','angle'],'manual signal')
  const levels=v=>Array.isArray(v)&&v.length===lanes&&v.every(n=>finite(n)&&n>=0&&n<=1)
- requireBG(levels(record.before)&&Array.isArray(record.edges)&&record.edges.length>=1&&record.edges.length<=350&&
+ requireBG(levels(record.before)&&Array.isArray(record.edges)&&record.edges.length>=1&&record.edges.length<=(early?399:350)&&
        (record.angle===null||finite(record.angle)&&record.angle>=0&&record.angle<1),'Invalid starting signal.')
- let previous=49
+ let previous=early?0:49
  for(let p of record.edges){
     checkKeysF(p,['at','drive'],'signal step')
     requireBG(integerF(p.at,previous+1,399)&&levels(p.drive),'Signal steps must advance and stay within the simulated range.')
     previous=p.at
  }
- requireBG(record.edges[0].at===50,'The first manual step must start after 500 ms.')
+ requireBG(early?record.edges[0].at<50:record.edges[0].at===50,'Check the first input time and starting condition.')
  return {...copyF(record),after:record.edges.at(-1).drive.slice()}
 }
 function rebuildPracticeF(f,i,state){
@@ -15823,8 +15904,1293 @@ function folderPreviewF(g,f,z,y,projects){
  })
 }
 
+// Make the object, its controls and its signal fit on a short screen together.
+// Actual height comes from the window. Unknown sizes use the full-size layout.
+function fitDeskF(s,z){
+ const f=s.e.product,h=s.screenHeight
+ if(z.w<980||s.reader)return
+ if(f.page==='experiment'&&finite(h)&&h>0&&h<1080){
+    z.fit=true;z.top=96;z.height=h
+    z.main=Math.round(clip(z.iw*.629,465,z.iw-355-z.gutter))
+    z.rx=z.x+z.main+z.gutter;z.side=z.iw-z.main-z.gutter
+    return
+ }
+ if(f.page!=='home')return
+ z.canFit=true
+ if(s.fullDesk||!finite(h)||h<=0||h>=1080&&!s.fitDesk)return
+ z.fit=true
+ z.top=96
+ z.height=clip(Math.floor(h),592,1080)
+ z.gutter=z.w<1200?24:32
+ const floor=Math.max(470,z.iw*.44),cap=Math.min(z.iw-422-z.gutter,z.iw*.618)
+ z.main=Math.round(clip((z.height-353)/.475,floor,cap))
+ z.side=z.iw-z.main-z.gutter
+ z.rx=z.x+z.main+z.gutter
+}
+function fitButtonF(g,x,y,fit){
+ buttonF(g,x,y,44,'f-size','','quiet',fit?'expandK':'fitG',fit?'Larger device view':'Fit the device and signal on one screen')
+}
+function compareKeyF(g,x,y,w){
+ buttonF(g,x,y,w,'f-try',w>=174?'What if I change it?':'What if?','soft','forkG','Try changing one input at the cursor and compare both signals')
+}
+Object.assign(glyphs,{
+ fitG:'M3 7h4V3m10 0v4h4M3 17h4v4m10 0v-4h4M10 12h4',
+ forkG:'M5 19v-7c0-4 2-6 6-6h9m-4-4 4 4-4 4M5 18c0-3 2-5 5-5 4 0 3 6 8 6h2m-4-4 4 4-4 4'
+})
+function deskMessageF(g,f,x,y,w,h){
+ const r=pointNowF(f),msg=explainedReadyF(f.d,r),t=shellG
+ const action=quickCauseF(f),manual=f.mode==='hands'
+ const accent=r.on?t.inputA:r.met?'#85440c':'#34594f'
+ const b=Math.min(182,Math.max(w*.34,150)),cx=x+24
+ const title=msg.title,body=w-b-65
+ const extra=h>=79&&wrap(msg.detail,body-4,13).length<=2
+ const cy=extra?y+24:y+h/2,sz=widthOf(title,17,true)<body?17:15
+ g.rect(x,y,w,h,r.on?'#daf1e7':r.met?'#fff0d9':'#e6eee6',10)
+ g.circle(cx,cy,13,'#ffffff',accent,1.4)
+ if(r.met&&!r.on&&r.held>0&&f.d.wait>0){
+    const p=r.held/f.d.wait,a=p*Math.PI*2
+    g.path('M'+cx+' '+(cy-13)+'a13 13 0 '+(p>.5?1:0)+' 1 '+(13*Math.sin(a))+' '+(13*(1-Math.cos(a))),accent,3)
+ }
+ g.icon(r.on?'tickF':r.met?'clockF':'infoG',cx,cy,16,accent)
+ g.label(x+45,cy+5.5,title,sz,accent,600)
+ if(extra)g.para(x+45,y+46,body,msg.detail,13,17,'#324d46',2,440)
+ g.icon('nextF',x+w-b-13,cy,15,accent)
+ g.hit(x,y,w-b-3,h,'f-page:insight',title+'. '+msg.detail+' Explain this moment.',9)
+ buttonF(g,x+w-b,y+(h-46)/2,b-7,manual?action.id:'f-page:insight',manual?action.label:'See why',manual?'orange':'normal',manual?'arrowF':'infoF','',46)
+}
+function shortWaitF(g,f,x,y,w){
+ const d=f.d,t=shellG,button=Math.min(205,Math.floor(w*.337))
+ const left=x+(w>=556?142:49),lw=Math.min(185,w-button-(left-x)-14)
+ g.label(x,y+27,w>=556?'Wait before acting':'Wait',14,t.muted,520)
+ g.rect(left,y+2,lw,40,'#e7ede8',8)
+ if(d.wait)buttonF(g,left,y,44,'f-wait:-1','','normal','minusF','Decrease the wait')
+ if(d.wait<2000)buttonF(g,left+lw-44,y,44,'f-wait:1','','normal','plusF','Increase the wait')
+ g.mid(left+lw/2,y+22,timeF(d.wait),15,t.text,620,true)
+ compareKeyF(g,x+w-button,y,button)
+}
+function momentsDeskF(g,f,x,y,w,h){
+ const d=f.d,rows=traceForF(f),clock=firstTimingF(rows),t=shellG
+ const step=(h-12)/3
+ g.rect(x,y,w,h,'#e5ede7',11)
+ const sx=x+25
+ for(const [i,m] of clock.entries()){
+    const u=y+6+i*step,cy=u+step/2,c=i===2?'#a34419':'#035f50'
+    const chosen=f.at===m.at
+    if(chosen)g.rect(x+6,u+1,w-12,step-2,'#ffffff',7,'#7da999')
+    const title=m.value&&i===2?'Output':i===2&&m.name==='Request'?outputsF[d.output].title+' on':m.name
+    const value=m.value||timeF(rows[m.at].ms)
+    const slot=w-90-widthOf(value,14,true,!m.value)
+    g.circle(sx,cy,10,c)
+    g.mid(sx,cy,String(i+1),12,'#ffffff',610)
+    g.label(x+45,cy+5,title,widthOf(title,14,true)<=slot?14:12,chosen?t.inputA:t.text,560)
+    g.label(x+w-31,cy+5,value,14,c,600,'end',!m.value)
+    g.icon('nextF',x+w-17,cy,14,c)
+    g.hit(x+5,u,w-10,step,'f-mark:'+i,m.hint+'. '+timeF(rows[m.at].ms)+(m.value?', '+m.value:'')+'. Jump to this sample.',7)
+    pressE(g,chosen)
+    if(i<2&&!chosen&&clock[i+1].at!==f.at)g.line(x+16,u+step,x+w-16,u+step,'#c7d5cc')
+ }
+}
+function compactDeskF(g,s,z,y){
+ const f=s.e.product,d=f.d,r=pointNowF(f),t=shellG
+ const {x,rx,main,side,iw}=z
+ const picture=main*.475
+ const nameSize=side>=500?23:21
+ const text=promiseF(d),desc=wrap(text,side-4,14)
+ const nameH=wrap(d.name,side-104,nameSize,true).length*26
+ const titleH=Math.max(nameH+desc.length*18+9,54)
+ const space=Math.floor(Math.max(279,picture,f.inside?286:0,titleH+234))
+ const room=space-titleH-125-44
+ const statusH=clip(room-20,50,83),pad=(room-statusH)/3
+ const h=space+50,top=y+space+6
+ const ph=f.inside?space:picture
+ const py=y+(space-ph)/2
+ if(f.inside)insideF(g,f,x,py,main,ph)
+ else{
+    sceneF(g,d,r,x,py,main,ph,f.lane,true)
+    productHitsF(g,f,x,py,main,ph)
+ }
+ const tools=main>=702?157:133
+ transportF(g,s,x,top,main-tools-62)
+ modeKeyF(g,f,x+main-tools-47,top,tools)
+ fitButtonF(g,x+main-44,top,true)
+ if(z.w<1230&&widthOf(d.name,nameSize,true)+218<side){
+    const u=rx+widthOf(d.name,nameSize,true)+22
+    g.circle(u,y+nameSize-5,3.5,t.inputA)
+    g.label(u+10,y+nameSize,'Simulation',13,t.inputA,530)
+ }
+ g.para(rx,y+nameSize,side-100,d.name,nameSize,26,t.text,6,610)
+ buttonF(g,rx+side-95,y-5,95,'f-page:rule','Edit rule','quiet','edit','Edit the rule, timing or name')
+ g.para(rx,y+nameH+16,side,text,14,18,t.muted,6,430)
+ const stateY=y+titleH
+ deskMessageF(g,f,rx,stateY,side,statusH)
+ let controls=stateY+statusH+pad
+ const gap=24,both=d.lanes.length===2,cw=both?(side-gap)/2:side
+ if(both)g.line(rx+side/2,controls+9,rx+side/2,controls+116,t.border)
+ for(let [i,l] of d.lanes.entries()){
+    const u=rx+i*(cw+gap),binary=!!inputsF[l.id].binary
+    channelLineF(g,f,u,controls,cw,i)
+    if(binary){
+       g.label(u,controls+108,l.side==='low'?inputsF[l.id].low:inputsF[l.id].high,13,t.muted,500)
+       g.label(u+cw,controls+108,r.gates[i]?'Met':'Waiting',13,r.gates[i]?t.inputA:t.muted,550,'end')
+    }
+    if(!binary)s.slidersF[i]={x:u+1,w:cw-2}
+ }
+ shortWaitF(g,f,rx,y+space-44,side)
+ scopeModesF(g,f,rx,top,side)
+ const bottom=y+h+11,mw=clip(Math.round(iw*.219),246,315),tw=iw-mw-14
+ const th=Math.floor(clip(z.height-bottom-10,154,257))
+ darkTraceF(g,s,x,bottom,tw,true,th)
+ momentsDeskF(g,f,x+iw-mw,bottom,mw,th)
+ return bottom+th
+}
+
+// A different input after an exact sample. The original is always left alone.
+// Recreate the whole history so the RC state, release threshold, elapsed ticks
+// and illustrative motion at the cursor are inherited without interpolation.
+function historyStartF(f){
+ if(f.mode!=='hands')return null
+ if(f.manual)return {before:f.manual.before,angle:f.manual.angle}
+ if(f.start)return {before:f.d.lanes.map((l,i)=>sourceF(l,f.start[i]))}
+ return null
+}
+function otherLevelF(q){
+ const l=q.d.lanes[q.lane]
+ return +!highLevelF(l,q.rows[q.cut].drive[q.lane])
+}
+function alternativeRowsF(q,count,draw=true){
+ const {d,rows,lane,cut,origin,high}=q
+ requireBG(integerF(lane,0,d.lanes.length-1)&&integerF(cut,0,398)&&integerF(count,1,399-cut)&&[0,1].includes(high),'Choose an input and a time within the trace.')
+ const l=d.lanes[lane],drive=sourceF(l,(l.side==='high')===!!high)
+ const next=simulationF(d,400,(i,j)=>i===lane&&j>cut&&j<=cut+count?drive:rows[j].drive[i],[],true,origin?.before)
+ return draw?motionF(d,next,origin):next
+}
+function changedMarksF(a,b){
+ const first=fn=>a.findIndex((r,j)=>fn(r,b[j]))
+ const input=first((r,s)=>r.drive.some((v,i)=>v!==s.drive[i]))
+ const gate=first((r,s)=>r.met!==s.met)
+ const output=first((r,s)=>r.on!==s.on)
+ const apart=a.reduce((n,r,i)=>n+Number(r.on!==b[i].on),0)
+ return {input,gate,output,apart}
+}
+function refreshExperimentF(q,keep=false){
+ q.count=clip(q.count,1,399-q.cut)
+ q.other=alternativeRowsF(q,q.count)
+ q.diff=changedMarksF(q.rows,q.other)
+ const {input,gate,output}=q.diff
+ requireBG([input,gate,output].every(i=>i===-1||i>q.cut),'The two runs disagree before the selected change.')
+ if(!keep){
+    // Show both mechanisms during an actual disagreement if there is one.
+    const at=output>=0?output:gate>=0?gate:input>=0?input:q.cut
+    const same=(r,j)=>j>at&&(output>=0?r.on===q.other[j].on:gate>=0?r.met===q.other[j].met:r.drive[q.lane]===q.other[j].drive[q.lane])
+    const stop=q.rows.findIndex(same)
+    q.at=Math.min(stop>=0?stop-1:399,at+25,q.diff.input<0?q.cut:399)
+    resetTrialZoomF(q)
+ }
+}
+function startExperimentF(f){
+ const d=f.d,rows=traceForF(f),cut=Math.min(398,f.at)
+ const l=d.lanes.findIndex(m=>m.id==='light')
+ const lane=l>=0&&rows[cut].met&&!rows[cut].on?l:f.lane
+ const q={d,rows,lane,cut,origin:historyStartF(f),sourceAt:f.at,count:50,zoom:false,search:null}
+ q.high=otherLevelF(q)
+ refreshExperimentF(q)
+ return f.experiment=q
+}
+function experimentF(f){
+ const q=f.experiment
+ return q&&q.d===f.d&&q.rows===traceForF(f)?q:startExperimentF(f)
+}
+function shortestHoldF(q){
+ // Do not assume that a longer hold will help on a changing source.
+ // The other channel is independent, so reuse its gates. Reintegrate the
+ // affected analog state from its own initial condition for every duration.
+ const {d,rows,lane,cut,origin,high}=q,l=d.lanes[lane],limit=boundsF(l)
+ const value=sourceF(l,(l.side==='high')===!!high)
+ const second=d.lanes.length===2,all=d.logic==='all'
+ const last=rows[cut],elapsed=last.met?last.held/tickF+1:0
+ for(let n=1;n<=399-cut;n++){
+    const solve=filterF(l,[0,0],origin?.before[lane])
+    let active=last.gates[lane],ticks=elapsed
+    for(let j=0;j<=cut;j++)solve(rows[j].drive[lane])
+    for(let j=cut+1;j<400;j++){
+       const sample=rows[j]
+       const v=solve(j<=cut+n?value:sample.drive[lane])
+       active=switchF(limit,active,clip(Math.round(v*4095),0,4095))
+       const other=sample.gates[1-lane]
+       const met=second?all?active&&other:active||other:active
+       ticks=met?ticks+1:0
+       if((met&&(ticks-1)*tickF>=d.wait)!==sample.on)return n
+    }
+ }
+ return null
+}
+function setTrialTimeF(q,k){
+ q.at=clip(Math.round(k),0,399)
+ const start=clip(q.center-50,0,299)
+ if(q.at<start||q.at>start+100)q.center=q.at
+}
+function resetTrialZoomF(q){
+ const end=Math.max(q.at,q.cut+q.count,q.diff.output,q.diff.gate)
+ q.zoom=end-q.cut<=80&&q.count<=50
+ q.center=Math.round((end+q.cut)/2)
+}
+function trialStepsF(q){
+ const {rows,other,cut,d,diff}=q
+ const i=diff.gate
+ const start=i>=0?i:cut+1
+ const changed=[]
+ for(let j=start;j<400;j++){
+    const a=other[j],b=other[j-1]
+    if(a.met!==b.met||a.on!==b.on)changed.push(j)
+ }
+ const stop=changed.find(j=>!other[j].met&&rows[j].met)
+ const recovered=changed.find(j=>j>stop&&other[j].met)
+ const fire=changed.find(j=>j>=recovered&&other[j].on)
+ const unit=d.lanes[q.lane]
+ if(stop!=null&&recovered!=null&&fire!=null&&fire-recovered===d.wait/tickF&&d.wait>0&&
+    fire>=diff.output&&diff.output>=0&&other[stop-1].met&&rows[stop-1].met&&
+    other[stop].gates[q.lane]!==rows[stop].gates[q.lane]&&
+    !other.slice(stop,recovered).some(r=>r.met)){
+    return [
+       [stop,'Wait resets',inputsF[unit.id].title+' leaves the active range.'],
+       [recovered,'Wait restarts','The rule is true again. A full '+timeF(d.wait)+' wait begins.'],
+       [fire,'Request starts','The rule stayed true for the whole wait.']
+    ]
+ }
+ const events=[[cut,'Same history','Both runs agree through this sample.']]
+ if(diff.input>=0)events.push([diff.input,'Input changes','First different reading from the source.'])
+ if(i>=0)events.push([i,'Rule differs','The rule gives two different answers.'])
+ if(diff.output>=0)events.push([diff.output,'Output differs','First difference in the two controller requests.'])
+ return events
+}
+function trialNoteF(q){
+ const {d,rows,other,diff}=q,t=outputsF[d.output].title
+ const time=j=>timeF(rows[j].ms)
+ const l=d.lanes[q.lane],unit=inputsF[l.id]
+ const first=a=>a.findIndex((r,i)=>i>q.cut&&r.on!==a[i-1].on)
+ const i=first(rows),j=first(other),verb=r=>r.on?'on':'off'
+ const at=diff.output
+ if(diff.input<0)return ['The inputs match','That level was already present for the whole interval. Try the other level.']
+ if(at<0){
+    if(diff.gate<0){
+       const hidden=rows.some((r,k)=>r.gates[q.lane]!==other[k].gates[q.lane])
+       if(hidden)return ['Same output','The '+unit.short.toLowerCase()+' condition changed, but the other input kept the combined rule the same.']
+       return ['Same output','The filtered readings never made a different decision. Try holding this level longer.']
+    }
+    return ['Different rule, same output','The rule differs at '+time(diff.gate)+'. The wait keeps both requests the same through 4 s.']
+ }
+ if(i>=0&&j>=0&&i!==j&&Math.min(i,j)===at&&rows[i].on===other[j].on){
+    const delay=j>i?'later':'earlier'
+    const start=other[j].on?' starts ':' ends '
+    const ordered=trialStepsF(q)
+    const reset=ordered[0][1]==='Wait resets'&&ordered[2][0]===j?' The '+timeF(d.wait)+' wait restarts at '+time(ordered[1][0])+'.':''
+    return [t+' request'+start+timeF(Math.abs(j-i)*10)+' '+delay,
+       'Original at '+time(i)+'. Changed at '+time(j)+'.'+reset]
+ }
+ if(rows[q.cut].on===other[q.cut].on&&(i<0||j<0)){
+    const was=rows[q.cut].on,ends=other.findIndex((r,k)=>k>j&&!r.on)
+    if(j>=0&&other[j].on&&ends>j){
+       const duration=(ends-j)*tickF
+       return [t+' requested for '+timeF(duration),'The request starts at '+time(j)+' and ends at '+time(ends)+'.'+(d.output==='flag'&&duration<100?' The flag barely has time to move.':' The original stays off.')]
+    }
+    const v=j<0?'stays '+(was?'on':'off'):'turns '+verb(other[j])
+    const why=j<0?'Only the original':'Only the changed run'
+    return [t+' request '+v,why+' switches at '+time(at)+'. The other request stays the same through 4 s.']
+ }
+ return ['Different at '+time(at),'At that sample the original asks for the '+t.toLowerCase()+' to be '+verb(rows[at])+'. With the change it is '+verb(other[at])+'.']
+}
+function trialDescriptorF(q){
+ const i=q.lane,l=q.d.lanes[i],u=inputsF[l.id],level=q.high?u.high:u.low
+ const start=q.rows[q.cut].ms,end=q.rows[q.cut+q.count].ms,drive=q.other[q.cut+1].drive[i]
+ return {start,end,level,source:unitF(l,drive),name:u.title,delay:end-start}
+}
+function searchWordsF(q){
+ if(!q.search)return ''
+ const n=q.search.shortest
+ if(n===null)return 'No hold changes the output in the time left. Try the other level or an earlier start.'
+ return timeF(n*tickF)+' is the shortest hold that changes a request here. '+(n>1?timeF((n-1)*tickF)+' leaves all requests unchanged.':'This is one sample.')
+}
+function plainVoltageF(v){
+ // Parse the generated CSV without losing any of the original IEEE-754 inputs.
+ const [mantissa,exp]=String(v).split('e-')
+ if(!exp)return mantissa
+ return '0.'+'0'.repeat(+exp-1)+mantissa.replace('.','')
+}
+function runCopyF(q,changed){
+ const rows=changed?q.other:q.rows,d=copyF(q.d)
+ if(changed)d.name=cleanTextF(('Test · '+d.name).slice(0,36).replace(/[\ud800-\udbff]$/,'').trim(),36,'project name')
+ const f=makeWorkF(d)
+ f.lane=q.lane;f.ref='R'+(q.lane+1)
+ if(q.origin){
+    const before=q.origin.before.slice(),edges=[]
+    const early=rows.findIndex((r,i)=>i>0&&i<50&&r.drive.some((v,k)=>v!==before[k]))
+    const from=early<0?50:early
+    for(let i=from;i<rows.length;i++){
+       const drive=rows[i].drive
+       if(i===from||drive.some((v,k)=>v!==rows[i-1].drive[k]))edges.push({at:i,drive:drive.slice()})
+    }
+    f.manual={before,after:rows.at(-1).drive.slice(),angle:q.origin.angle??null,edges}
+    f.states=d.lanes.map((l,i)=>+((l.side==='high')===highLevelF(l,f.manual.after[i])))
+ }else{
+    const changes=rows.filter((r,i)=>i===0||r.drive.some((v,l)=>v!==rows[i-1].drive[l]))
+    if(changes.length===1)changes.push(rows.at(-1))
+    const text=[csvColumnsF(d),...changes.map(r=>[r.ms,...r.drive.map(plainVoltageF)].join(','))].join('\n')+'\n'
+    loadDriveF(f,text,'Experiment inputs')
+    f.page='home';f.prior=[]
+ }
+ f.at=q.at
+ requireBG(JSON.stringify(traceForF(f))===JSON.stringify(rows),'The saved inputs cannot reproduce this run exactly.')
+ return f
+}
+function exportRunsF(q){
+ // No other shelf contents, personal note, desired-output labels or bench
+ // observations are included. Each run must replay before either is offered.
+ const newer=runCopyF(q,true),initial=runCopyF(q,false)
+ newer.scratch=[rememberF(initial)]
+ const file=shelfFileF(newer)
+ const [a,b]=reviewFolderF(JSON.parse(file.body)).projects
+ requireBG(JSON.stringify(traceForF(a))===JSON.stringify(q.other)&&JSON.stringify(traceForF(b))===JSON.stringify(q.rows),'Could not verify the saved pair.')
+ file.filename='ohmkind-experiment.json'
+ return file
+}
+function trialCommandsF(s,id,arg){
+ const f=s.e.product,[k,verb,key]=id.split(':')
+ if(k==='f-try'){
+    goF(f,'experiment');return
+ }
+ requireBG(f.page==='experiment','Open an experiment first.')
+ const q=experimentF(f)
+ if(k==='cursor'){
+    requireBG(finite(arg),'Choose a point on the comparison.')
+    setTrialTimeF(q,arg*399);return
+ }
+ if(verb==='focus'){
+    const v={cut:q.cut,returned:q.cut+q.count,changed:q.diff.output,first:q.diff.input,rule:q.diff.gate,latest:q.sourceAt}
+    requireBG(Object.hasOwn(v,key)&&v[key]>=0,'That event did not occur in this comparison.')
+    setTrialTimeF(q,v[key]);return
+ }
+ if(verb==='inspect'){
+    requireBG(['-10','10','-1','1'].includes(key),'Choose a step.')
+    setTrialTimeF(q,q.at+Number(key));return
+ }
+ if(verb==='story'){
+    const story=trialStepsF(q)
+    requireBG(String(+key)===key&&story[+key],'Choose an existing step.')
+    setTrialTimeF(q,story[+key][0]);return
+ }
+ if(verb==='scale'){q.center=q.at;q.zoom=!q.zoom;return}
+ if(verb==='reset'){startExperimentF(f);return}
+ if(verb==='save')return exportRunsF(q)
+ if(verb==='keep'){
+    requireBG(q.diff.input>=0,'Change an input first.')
+    requireBG(f.scratch.length<8,'Your shelf is full. Save both runs in a file to keep them together.')
+    const next=runCopyF(q,true)
+    next.scratch=[...f.scratch,rememberF(f)]
+    next.epoch=f.epoch+1;s.e.product=next
+    s.note='Opened a new simulation. The original is in My projects. Run fresh tests.'
+    return
+ }
+ if(verb==='start'){
+    requireBG(q.at<399,'Choose a sample before 4 s so there is time for a change.')
+    q.cut=q.at
+ }else if(verb==='lane'){
+    requireBG(['0','1'].includes(key)&&q.d.lanes[+key],'Select one of the inputs.')
+    if(q.lane===+key)return
+    q.lane=+key;q.high=otherLevelF(q)
+ }else if(verb==='level'){
+    requireBG(['0','1'].includes(key),'Choose an input value.')
+    if(q.high===+key)return
+    q.high=+key
+ }else if(verb==='duration'){
+    requireBG(['10','50','end','prev','next'].includes(key),'Choose a supported duration.')
+    q.count=key==='prev'?q.count-1:key==='next'?q.count+1:key==='end'?399-q.cut:Number(key)
+    refreshExperimentF(q);return
+ }else if(verb==='find'){
+    if(!q.search)q.search={shortest:shortestHoldF(q)}
+    if(q.search.shortest!==null)q.count=q.search.shortest
+    refreshExperimentF(q);return
+ }else throw Error('Choose a listed experiment control.')
+ q.search=null
+ refreshExperimentF(q)
+}
+function experimentKeyF(f,k){
+ const q=experimentF(f)
+ if(!['Home','End','ArrowRight','ArrowLeft','ArrowUp','ArrowDown','PageUp','PageDown'].includes(k))return false
+ const step=k.startsWith('Page')?25:1
+ q.at=clip(k==='Home'?0:k==='End'?399:q.at+(['ArrowLeft','ArrowDown','PageDown'].includes(k)?-step:step),0,399)
+ return true
+}
+
+// Two runs, one cursor. Both images, the analog curves, the two command
+// tracks and the accessibility table are derived from the same two arrays.
+const runColorsF=[{ink:'#475b88',line:'#bac8ff',paper:'#e5eafa',name:'Original'},
+ {ink:'#006755',line:'#70efbf',paper:'#d5f4e7',name:'Changed'}]
+function compareSceneF(g,q,x,y,w){
+ const gap=w<540?7:16,half=(w-gap)/2,small=w<503,h=half*.475
+ for(let [i,seq] of [q.rows,q.other].entries()){
+    const u=x+i*(half+gap),r=seq[q.at],c=runColorsF[i]
+    const title=small?(r.on?'On':'Off'):(r.on?'Requested':r.met?'Wait '+timeF(q.d.wait-r.held):'Off')
+    g.line(u+1,y+15,u+17,y+15,c.ink,3,i?'':'4 4')
+    g.label(u+24,y+20,c.name,small?13:15,c.ink,600)
+    g.label(u+half-1,y+20,title,small?13:14,toneF.ink,550,'end')
+    sceneF(g,q.d,r,u,y+31,half,h,q.lane)
+ }
+ return y+31+h
+}
+function changeChartF(g,s,q,x,y,w){
+ const small=w<485,t=shellG,cut=q.cut,end=cut+q.count
+ const from=q.zoom?clip(q.center-50,0,299):0,to=from+(q.zoom?100:399)
+ const px=x+(small?37:49),span=w-(px-x)-(small?16:25)
+ const h=small?76:s.screenHeight&&s.screenHeight<810?74:101,b=y+48,ticks=b+h
+ const X=k=>px+span*(k-from)/(to-from),Y=v=>b+h*(1-v)
+ const x1=X(clip(cut,from,to)),x2=X(clip(end,from,to))
+ const L=q.lane,meta=inputsF[q.d.lanes[L].id],domain=[q.rows,q.other]
+ const ordinate=seq=>seq[q.at].volts[L].toFixed(3)+' V'
+ const height=h+157
+ g.rect(x,y,w,height,t.stage,12)
+ const title=small?addressF(L):addressF(L)+'  '+meta.short
+ g.label(x+14,y+28,title,small?13:14,t.chalk,600)
+ const offset=small?37:Math.max(113,widthOf(title,14,true)+36)
+ for(let [i,seq] of domain.entries()){
+    const u=x+offset+i*(small?88:115),c=runColorsF[i].line
+    g.line(u,y+23,u+14,y+23,c,2.8,i?'':'4 3')
+    g.label(u+20,y+28,ordinate(seq),small?12:14,c,600,'start',true)
+ }
+ const button=small?75:110
+ buttonF(g,x+w-button-4,y+1,button,'f-alt:scale',q.zoom?'Full time':'Zoom','glass',small?'':'sliders')
+ if(x1<x2){
+    g.rect(x1,b-3,x2-x1,h+6,'#425044')
+    g.line(x1,b-3,x1,ticks+3,t.sun,1.5)
+    g.line(x2,b-3,x2,ticks+3,t.sun,1.4,'3 4')
+ }
+ for(let i=0;i<=16;i++)g.line(px+span*i/16,b,px+span*i/16,ticks,i%4?'#304b49':'#4a6664',.8)
+ for(let k of [0,.5,1]){
+    g.line(px,Y(k),px+span,Y(k),'#496662',.9)
+    g.label(px-6,Y(k)+4,k===1?'1 V':String(k),12,'#cce1d8',510,'end',true)
+ }
+ const threshold=q.d.lanes[L].trip/meta.max
+ g.line(px,Y(threshold),px+span,Y(threshold),'#a8c7bf',1,'2 4')
+ for(let i=1;i>=0;i--){
+    const seq=domain[i],c=runColorsF[i]
+    let points=''
+    for(let j=from;j<=to;j++)points+=(j===from?'M':'L')+X(j).toFixed(2)+' '+Y(seq[j].volts[L]).toFixed(2)
+    g.path(points,c.line,i?2.8:1.85,'none',i?'':'6 4')
+ }
+ const start=ticks+43
+ // Use the same time transform for both physical quantities. The rows use
+ // short line samples as keys, leaving all plot space available to the data.
+ for(let [i,seq] of domain.entries()){
+    const c=runColorsF[i],cy=start+21*i
+    g.rect(px,cy-5,span,10,'#2b4746',3)
+    g.line(px-25,cy,px-7,cy,c.line,2.3,i?'':'4 3')
+    let at=-1
+    for(let j=from;j<=to+1;j++){
+       if(j<=to&&seq[j].on){
+          if(at<0)at=j
+       }else if(at>=0){
+          const a=X(at),r=Math.min(px+span,X(j))
+          g.rect(Math.min(px+span-2,a),cy-5,Math.max(2,r-a),10,c.line,2)
+          at=-1
+       }
+    }
+ }
+ for(let i=0;i<=4;i++){
+    if(small&&i%2)continue
+    const k=q.zoom?from+25*i:i?100*i-1:0
+    const label=timeF(q.rows[k].ms)
+    g.label(X(k),ticks+23,label,12,'#def0e7',500,i===0?'start':i===4?'end':'middle',true)
+ }
+ const cursor=X(q.at)
+ g.line(cursor,b-3,cursor,ticks+4,'#ffffff',1.2)
+ g.line(cursor,start-11,cursor,start+30,'#ffffff',1.2)
+ for(let [i,seq] of domain.entries())g.circle(cursor,Y(seq[q.at].volts[L]),i?3.4:5.4,t.stage,runColorsF[i].line,1.8)
+ const bottom=y+height
+ g.label(x+13,bottom-12,outputsF[q.d.output].title+' requests',12,t.chalk,510)
+ const marker=small?'Change':('Change   '+timeF(q.rows[cut].ms)+' to '+timeF(q.rows[end].ms))
+ g.label(x+w-14,bottom-12,marker,12,t.sun,510,'end')
+ const readings=domain.map((seq,i)=>runColorsF[i].name+' '+ordinate(seq)+', request '+(seq[q.at].on?'on':'off')).join('. ')
+ s.count=400;s.cursor=q.at/399;s.cursorText=timeF(q.rows[q.at].ms)+'. '+meta.title+'. '+readings+'.'
+ s.scopeRegion={x:px,y:b,w:span,h,from,to}
+ g.hit(x,y+45,w,height-45,'cursor','Compare at one time. '+s.cursorText,8)
+ return bottom
+}
+function eventRailF(g,q,x,y,w){
+ const small=w<528
+ const jumps=[['cut','Start',q.cut],['rule','Rule differs',q.diff.gate],['changed','Output differs',q.diff.output]]
+ const size=w/3
+ g.rect(x,y,w,58,'#e5ece6',9)
+ for(let [j,[k,title,at]] of jumps.entries()){
+   const u=x+size*j,on=at===q.at
+   if(j)g.line(u,y+8,u,y+50,'#c5d1c9')
+   if(on)g.rect(u+4,y+3,size-8,52,'#ffffff',7,'#86aba0')
+   g.mid(u+size/2,y+17,title,small?12:14,toneF.muted,500)
+   g.mid(u+size/2,y+39,at===-1?'Never':timeF(q.rows[at].ms),small?13:15,on?toneF.teal:toneF.ink,600,at>=0)
+   if(at>=0){
+      g.hit(u,y,size,58,'f-alt:focus:'+k,title+'. Jump to '+timeF(q.rows[at].ms),8)
+      pressE(g,on)
+   }
+ }
+ return y+58
+}
+function sampleBarF(g,q,x,y,w){
+ const space=w>=463?178:136,remaining=w-space-8
+ buttonF(g,x,y,44,'f-alt:inspect:-1','','normal','leftF','Previous 10 ms')
+ buttonF(g,x+remaining-44,y,44,'f-alt:inspect:1','','normal','nextF','Next 10 ms')
+ const time=timeF(q.rows[q.at].ms)
+ g.mid(x+remaining/2,y+22,time,w<440?13:16,toneF.ink,600,true)
+ buttonF(g,x+w-space,y,space,'f-alt:start',w<463?'Start here':'Start change here','normal',w<463?'':'forkG','Begin the change just after '+time)
+ return y+44
+}
+function experimentInputsF(g,q,x,y,w){
+ const d=q.d,t=toneF,meta=trialDescriptorF(q),l=d.lanes[q.lane],device=inputsF[l.id]
+ const heading=d.lanes.length===2?'Change one input':meta.name
+ y=titleBarF(g,x,y,w,heading,'After '+timeF(meta.start))
+ if(d.lanes.length===2)y=tabsBarF(g,x,y,w,d.lanes.map((v,i)=>['f-alt:lane:'+i,addressF(i)+' · '+inputsF[v.id].short]),'f-alt:lane:'+q.lane)+5
+ y=tabsBarF(g,x,y,w,[['f-alt:level:0',device.low],['f-alt:level:1',device.high]],'f-alt:level:'+q.high)+8
+ const value=q.other[q.cut+1].drive[q.lane]
+ y=teeF(g,x,y,w,'Set '+meta.name.toLowerCase()+' to '+meta.source+' ('+value.toFixed(3)+' V), then follow the original input again.',14,430,t.muted)+9
+ const span=w-96
+ buttonF(g,x,y,44,'f-alt:duration:prev','','normal','minusF','Shorten the change by 10 ms')
+ g.mid(x+48+span/2,y+22,'Hold for '+timeF(meta.delay),15,t.ink,600)
+ buttonF(g,x+w-44,y,44,'f-alt:duration:next','','normal','plusF','Extend the change by 10 ms')
+ y+=48
+ const end=q.count===399-q.cut
+ const active=end?'end':[10,50].includes(q.count)?String(q.count):''
+ const choices=[['10','100 ms'],['50','500 ms'],['end','To end']].filter(([k])=>k==='end'||+k<399-q.cut)
+ y=tabsBarF(g,x,y,w,choices.map(([k,text])=>['f-alt:duration:'+k,text]),'f-alt:duration:'+active)+10
+ y=actionButtonF(g,x,y,w,'f-alt:find','Find the shortest change','normal','searchK','Try every duration in 10 ms steps until a request changes',46)
+ if(q.search)y=noteF(g,x,y+9,w,'Shortest hold in this simulation',searchWordsF(q))+5
+ else y=teeF(g,x,y+4,w,'Try 10 ms steps until an output request changes within these four seconds.',14,420,t.muted)+3
+ return y
+}
+function trialInspectorF(g,q,x,y,w){
+ const t=toneF,r=q.rows[q.at],c=q.other[q.at],l=q.lane
+ const precision=r.adc[l]!==c.adc[l]&&r.volts[l].toFixed(3)===c.volts[l].toFixed(3)?5:3
+ const data=[['Sensor',p=>unitF(q.d.lanes[l],p.drive[l])],['Filtered',p=>p.volts[l].toFixed(precision)+' V'],
+    ['Digital value',p=>String(p.adc[l])],['Rule',p=>p.met?'Met':'Unmet'],['Wait',p=>!p.met?'Reset':p.on?'Done':timeF(p.held)],['Request',p=>p.on?'On':'Off']]
+ y=titleBarF(g,x,y,w,'At the cursor',timeF(r.ms))
+ const two=x+w,one=x+w*.63
+ g.label(x,y+18,inputsF[q.d.lanes[l].id].short,13,t.muted,500)
+ for(let [i,u] of [one,two].entries())g.label(u,y+18,runColorsF[i].name,13,runColorsF[i].ink,600,'end')
+ y+=29
+ for(let [label,fn] of data){
+    const a=fn(r),b=fn(c)
+    g.line(x,y,x+w,y,t.rule)
+    g.label(x,y+21,label,14,t.muted,450)
+    g.label(one,y+21,a,14,runColorsF[0].ink,550,'end',true)
+    g.label(two,y+21,b,14,a===b?t.ink:runColorsF[1].ink,600,'end',true)
+    y+=31
+ }
+ return y
+}
+function changeReadF(f,p,table){
+ const q=experimentF(f),m=trialDescriptorF(q),l=q.lane,n=trialNoteF(q)
+ const sample=[q.rows[q.at],q.other[q.at]]
+ const when=i=>i<0?'Never':timeF(q.rows[i].ms)
+ return p(n.join('. '))+p('Change '+m.name+' to '+m.level+' at '+m.source+' for '+timeF(m.delay)+' after '+timeF(m.start)+'. The original run remains available.')+
+   table('Comparison at '+timeF(sample[0].ms),['Run','Source','Filtered','Digital value','Rule','Request'],sample.map((v,i)=>[runColorsF[i].name,unitF(q.d.lanes[l],v.drive[l]),v.volts[l].toFixed(4)+' V',v.adc[l],v.met?'Met':'Unmet',v.on?'On':'Off']))+
+   p('First input difference '+when(q.diff.input)+'. First rule difference '+when(q.diff.gate)+'. First output difference '+when(q.diff.output)+'.')+
+   table('Step through it',['Time','What changed','Why'],trialStepsF(q).map(([j,title,text])=>[timeF(q.rows[j].ms),title,text]))+
+   p(searchWordsF(q))+p('These four seconds use nominal parts. The 10 ms interval is the model clock. New projects must be tested. Saving both runs includes the device and the two complete input signals.')
+}
+function experimentPageF(g,s,z,y){
+ const f=s.e.product,q=experimentF(f),t=toneF
+ const compact=!z.split
+ return splitF(g,z,y,(x,y,w)=>{
+    y=compareSceneF(g,q,x,y,w)+9
+    y=sampleBarF(g,q,x,y,w)+7
+    y=changeChartF(g,s,q,x,y,w)+7
+    y=eventRailF(g,q,x,y,w)+12
+    if(compact)y=experimentInputsF(g,q,x,ruleLineF(g,x,y,w,10),w)
+    y=ruleLineF(g,x,y,w,12)
+    if(w>=680){
+       const cw=Math.round(.45*w),cx=x+w-cw
+       const left=trialInspectorF(g,q,x,y,w-cw-24)
+       return Math.max(left,trialStoryF(g,q,cx,titleBarF(g,cx,y,cw,'Step through it'),cw))
+    }
+    y=trialStoryF(g,q,x,titleBarF(g,x,y,w,'Step through it'),w)
+    return trialInspectorF(g,q,x,ruleLineF(g,x,y,w,12),w)
+ },(x,y,w)=>{
+    if(!compact)y=experimentInputsF(g,q,x,y,w)
+    y=ruleLineF(g,x,y,w,14)
+    y=titleBarF(g,x,y,w,'Keep the result')
+    if(f.scratch.length<8&&q.diff.input>=0)y=actionButtonF(g,x,y,w,'f-alt:keep','Try it on a copy','main','deviceF')+5
+    else if(f.scratch.length===8)y=teeF(g,x,y,w,'The shelf is full. Save the pair to keep both runs.',14,420,t.muted)+6
+    y=actionButtonF(g,x,y,w,'f-alt:save','Save both runs','normal','save')+4
+    y=actionButtonF(g,x,y,w,'f-alt:reset','Reset experiment','link','undoF')+9
+    return teeF(g,x,y,w,'The file contains the design and both input sequences. Choose Open to reload the two projects. Only nominal parts are used. This experiment does not count as a device test.',14,420,t.muted,9)
+ })
+}
+function trialStoryF(g,q,x,y,w){
+ const t=toneF
+ const rows=trialStepsF(q)
+ for(const [i,[index,title,detail]] of rows.entries()){
+    const width=w-87,lines=wrap(detail,width-4,14).length
+    const h=37+19*lines,active=index===q.at
+    g.rect(x,y,w,h,active?t.mint:'#f0f4ee',9)
+    g.circle(x+20,y+21,10,active?t.teal:'#35544e')
+    g.mid(x+20,y+21,String(i+1),12,'#ffffff',600)
+    g.label(x+39,y+25,title,15,t.ink,600)
+    g.label(x+w-26,y+25,timeF(q.rows[index].ms),14,t.teal,600,'end',true)
+    g.icon('nextF',x+w-14,y+20,13,t.teal)
+    g.para(x+39,y+45,width,detail,14,19,t.muted,lines+1,440)
+    g.hit(x,y,w,h,'f-alt:story:'+i,title+' at '+timeF(q.rows[index].ms)+'. '+detail+' Jump to this sample.',9)
+    pressE(g,active)
+    y+=h+5
+ }
+ return y
+}
+function experimentTitleF(g,f,z,y){
+ const t=shellG,q=experimentF(f),small=z.iw<740
+ const [title,words]=trialNoteF(q)
+ const m=trialDescriptorF(q),msg=m.level+' for '+timeF(m.delay)+' after '+timeF(m.start)
+ const pad=z.x,w=z.iw
+ buttonF(g,pad-4,y,small?71:79,'f-back','Back','quiet','leftF')
+ if(small){
+    g.label(pad+76,y+28,'What if?',19,t.text,600)
+    g.label(pad+w,y+27,'Simulation',13,t.inputA,550,'end')
+    y+=44
+    const n=wrap(title,w-4,19,true).length
+    g.para(pad,y+19,w,title,19,24,t.text,n+1,600)
+    y+=n*24+3
+    const lines=wrap(words,w-4,14).length
+    g.para(pad,y+14,w,words,14,19,t.muted,lines+1,440)
+    y+=lines*19+5
+    g.label(pad,y+15,addressF(q.lane)+'   /   '+msg,13,t.inputA,570)
+    return y+23
+ }
+ g.line(pad+88,y+6,pad+88,y+37,t.border,1.2)
+ const left=pad+107
+ const amount=w>=935?24:21
+ const info='What if?   /   '+m.name+'   /   '+msg
+ g.label(left,y+29,title,amount,t.text,610)
+ const room=w-133-widthOf(title,amount,true)
+ const full=widthOf(info,14,true)<room
+ g.label(pad+w,y+28,full?info:'Simulation',14,t.inputA,540,'end')
+ const lines=wrap(words,w-111,15).length
+ g.para(left,y+53,w-107,words,15,20,t.muted,lines+1,440)
+ return y+43+lines*20
+}
+
+// This lab never supplies a calibration or permits a physical operation.
+// Angles are signed in the export. The plotted quantities are magnitudes.
+const draftReceiverF={"pads":[[24,12,"J1",5.19685,5.19685,1,3.14961,"T1"],[24,20,"J1",5.19685,5.19685,2,3.14961,"NC_S1"],[40,12,"J2",5.19685,5.19685,1,3.14961,"T2"],[40,20,"J2",5.19685,5.19685,2,3.14961,"NC_S2"],[56,12,"J3",5.19685,5.19685,1,3.14961,"T3"],[56,20,"J3",5.19685,5.19685,2,3.14961,"NC_S3"],[72,12,"J4",5.19685,5.19685,1,3.14961,"T4"],[72,20,"J4",5.19685,5.19685,2,3.14961,"NC_S4"],[88,12,"J5",5.19685,5.19685,1,3.14961,"T5"],[88,20,"J5",5.19685,5.19685,2,3.14961,"NC_S5"],[104,12,"J6",5.19685,5.19685,1,3.14961,"T6"],[104,20,"J6",5.19685,5.19685,2,3.14961,"NC_S6"],[120,12,"J7",5.19685,5.19685,1,3.14961,"T7"],[120,20,"J7",5.19685,5.19685,2,3.14961,"NC_S7"],[136,12,"J8",5.19685,5.19685,1,3.14961,"T8"],[136,20,"J8",5.19685,5.19685,2,3.14961,"NC_S8"],[152,12,"J9",5.19685,5.19685,1,3.14961,"T9"],[152,20,"J9",5.19685,5.19685,2,3.14961,"NC_S9"],[168,12,"J10",5.19685,5.19685,1,3.14961,"T10"],[168,20,"J10",5.19685,5.19685,2,3.14961,"NC_S10"],[184,12,"J11",5.19685,5.19685,1,3.14961,"T11"],[184,20,"J11",5.19685,5.19685,2,3.14961,"NC_S11"],[200,12,"J12",5.19685,5.19685,1,3.14961,"T12"],[200,20,"J12",5.19685,5.19685,2,3.14961,"NC_S12"],[24,27,"RI1",2.96063,2.64567,1,0.0,"T1"],[24,33,"RI1",2.96063,2.64567,2,0.0,"IN1"],[21,47,"D1",3.14961,3.62205,1,0.0,"G"],[27,47,"D1",3.14961,3.62205,2,0.0,"V"],[24,41,"D1",3.14961,3.62205,3,0.0,"IN1"],[24,83,"RO1",2.96063,2.64567,1,0.0,"BUF1"],[24,89,"RO1",2.96063,2.64567,2,0.0,"P1"],[40,27,"RI2",2.96063,2.64567,1,0.0,"T2"],[40,33,"RI2",2.96063,2.64567,2,0.0,"IN2"],[37,47,"D2",3.14961,3.62205,1,0.0,"G"],[43,47,"D2",3.14961,3.62205,2,0.0,"V"],[40,41,"D2",3.14961,3.62205,3,0.0,"IN2"],[40,83,"RO2",2.96063,2.64567,1,0.0,"BUF2"],[40,89,"RO2",2.96063,2.64567,2,0.0,"P2"],[56,27,"RI3",2.96063,2.64567,1,0.0,"T3"],[56,33,"RI3",2.96063,2.64567,2,0.0,"IN3"],[53,47,"D3",3.14961,3.62205,1,0.0,"G"],[59,47,"D3",3.14961,3.62205,2,0.0,"V"],[56,41,"D3",3.14961,3.62205,3,0.0,"IN3"],[56,83,"RO3",2.96063,2.64567,1,0.0,"BUF3"],[56,89,"RO3",2.96063,2.64567,2,0.0,"P3"],[72,27,"RI4",2.96063,2.64567,1,0.0,"T4"],[72,33,"RI4",2.96063,2.64567,2,0.0,"IN4"],[69,47,"D4",3.14961,3.62205,1,0.0,"G"],[75,47,"D4",3.14961,3.62205,2,0.0,"V"],[72,41,"D4",3.14961,3.62205,3,0.0,"IN4"],[72,83,"RO4",2.96063,2.64567,1,0.0,"BUF4"],[72,89,"RO4",2.96063,2.64567,2,0.0,"P4"],[88,27,"RI5",2.96063,2.64567,1,0.0,"T5"],[88,33,"RI5",2.96063,2.64567,2,0.0,"IN5"],[85,47,"D5",3.14961,3.62205,1,0.0,"G"],[91,47,"D5",3.14961,3.62205,2,0.0,"V"],[88,41,"D5",3.14961,3.62205,3,0.0,"IN5"],[88,83,"RO5",2.96063,2.64567,1,0.0,"BUF5"],[88,89,"RO5",2.96063,2.64567,2,0.0,"P5"],[104,27,"RI6",2.96063,2.64567,1,0.0,"T6"],[104,33,"RI6",2.96063,2.64567,2,0.0,"IN6"],[101,47,"D6",3.14961,3.62205,1,0.0,"G"],[107,47,"D6",3.14961,3.62205,2,0.0,"V"],[104,41,"D6",3.14961,3.62205,3,0.0,"IN6"],[104,83,"RO6",2.96063,2.64567,1,0.0,"BUF6"],[104,89,"RO6",2.96063,2.64567,2,0.0,"P6"],[120,27,"RI7",2.96063,2.64567,1,0.0,"T7"],[120,33,"RI7",2.96063,2.64567,2,0.0,"IN7"],[117,47,"D7",3.14961,3.62205,1,0.0,"G"],[123,47,"D7",3.14961,3.62205,2,0.0,"V"],[120,41,"D7",3.14961,3.62205,3,0.0,"IN7"],[120,83,"RO7",2.96063,2.64567,1,0.0,"BUF7"],[120,89,"RO7",2.96063,2.64567,2,0.0,"P7"],[136,27,"RI8",2.96063,2.64567,1,0.0,"T8"],[136,33,"RI8",2.96063,2.64567,2,0.0,"IN8"],[133,47,"D8",3.14961,3.62205,1,0.0,"G"],[139,47,"D8",3.14961,3.62205,2,0.0,"V"],[136,41,"D8",3.14961,3.62205,3,0.0,"IN8"],[136,83,"RO8",2.96063,2.64567,1,0.0,"BUF8"],[136,89,"RO8",2.96063,2.64567,2,0.0,"P8"],[152,27,"RI9",2.96063,2.64567,1,0.0,"T9"],[152,33,"RI9",2.96063,2.64567,2,0.0,"IN9"],[149,47,"D9",3.14961,3.62205,1,0.0,"G"],[155,47,"D9",3.14961,3.62205,2,0.0,"V"],[152,41,"D9",3.14961,3.62205,3,0.0,"IN9"],[152,83,"RO9",2.96063,2.64567,1,0.0,"BUF9"],[152,89,"RO9",2.96063,2.64567,2,0.0,"P9"],[168,27,"RI10",2.96063,2.64567,1,0.0,"T10"],[168,33,"RI10",2.96063,2.64567,2,0.0,"IN10"],[165,47,"D10",3.14961,3.62205,1,0.0,"G"],[171,47,"D10",3.14961,3.62205,2,0.0,"V"],[168,41,"D10",3.14961,3.62205,3,0.0,"IN10"],[168,83,"RO10",2.96063,2.64567,1,0.0,"BUF10"],[168,89,"RO10",2.96063,2.64567,2,0.0,"P10"],[184,27,"RI11",2.96063,2.64567,1,0.0,"T11"],[184,33,"RI11",2.96063,2.64567,2,0.0,"IN11"],[181,47,"D11",3.14961,3.62205,1,0.0,"G"],[187,47,"D11",3.14961,3.62205,2,0.0,"V"],[184,41,"D11",3.14961,3.62205,3,0.0,"IN11"],[184,83,"RO11",2.96063,2.64567,1,0.0,"BUF11"],[184,89,"RO11",2.96063,2.64567,2,0.0,"P11"],[200,27,"RI12",2.96063,2.64567,1,0.0,"T12"],[200,33,"RI12",2.96063,2.64567,2,0.0,"IN12"],[197,47,"D12",3.14961,3.62205,1,0.0,"G"],[203,47,"D12",3.14961,3.62205,2,0.0,"V"],[200,41,"D12",3.14961,3.62205,3,0.0,"IN12"],[200,83,"RO12",2.96063,2.64567,1,0.0,"BUF12"],[200,89,"RO12",2.96063,2.64567,2,0.0,"P12"],[36,74,"U1",1.88976,5.10236,1,0.0,"BUF2"],[40,74,"U1",1.88976,5.10236,2,0.0,"FB2"],[44,74,"U1",1.88976,5.10236,3,0.0,"IN2"],[48,74,"U1",1.88976,5.10236,4,0.0,"V"],[52,74,"U1",1.88976,5.10236,5,0.0,"IN3"],[56,74,"U1",1.88976,5.10236,6,0.0,"FB3"],[60,74,"U1",1.88976,5.10236,7,0.0,"BUF3"],[60,56,"U1",1.88976,5.10236,8,0.0,"BUF4"],[56,56,"U1",1.88976,5.10236,9,0.0,"FB4"],[52,56,"U1",1.88976,5.10236,10,0.0,"IN4"],[48,56,"U1",1.88976,5.10236,11,0.0,"G"],[44,56,"U1",1.88976,5.10236,12,0.0,"IN1"],[40,56,"U1",1.88976,5.10236,13,0.0,"FB1"],[36,56,"U1",1.88976,5.10236,14,0.0,"BUF1"],[45,83,"C1",2.64567,2.96063,1,0.0,"V"],[51,83,"C1",2.64567,2.96063,2,0.0,"G"],[100,74,"U2",1.88976,5.10236,1,0.0,"BUF6"],[104,74,"U2",1.88976,5.10236,2,0.0,"FB6"],[108,74,"U2",1.88976,5.10236,3,0.0,"IN6"],[112,74,"U2",1.88976,5.10236,4,0.0,"V"],[116,74,"U2",1.88976,5.10236,5,0.0,"IN7"],[120,74,"U2",1.88976,5.10236,6,0.0,"FB7"],[124,74,"U2",1.88976,5.10236,7,0.0,"BUF7"],[124,56,"U2",1.88976,5.10236,8,0.0,"BUF8"],[120,56,"U2",1.88976,5.10236,9,0.0,"FB8"],[116,56,"U2",1.88976,5.10236,10,0.0,"IN8"],[112,56,"U2",1.88976,5.10236,11,0.0,"G"],[108,56,"U2",1.88976,5.10236,12,0.0,"IN5"],[104,56,"U2",1.88976,5.10236,13,0.0,"FB5"],[100,56,"U2",1.88976,5.10236,14,0.0,"BUF5"],[109,83,"C2",2.64567,2.96063,1,0.0,"V"],[115,83,"C2",2.64567,2.96063,2,0.0,"G"],[164,74,"U3",1.88976,5.10236,1,0.0,"BUF10"],[168,74,"U3",1.88976,5.10236,2,0.0,"FB10"],[172,74,"U3",1.88976,5.10236,3,0.0,"IN10"],[176,74,"U3",1.88976,5.10236,4,0.0,"V"],[180,74,"U3",1.88976,5.10236,5,0.0,"IN11"],[184,74,"U3",1.88976,5.10236,6,0.0,"FB11"],[188,74,"U3",1.88976,5.10236,7,0.0,"BUF11"],[188,56,"U3",1.88976,5.10236,8,0.0,"BUF12"],[184,56,"U3",1.88976,5.10236,9,0.0,"FB12"],[180,56,"U3",1.88976,5.10236,10,0.0,"IN12"],[176,56,"U3",1.88976,5.10236,11,0.0,"G"],[172,56,"U3",1.88976,5.10236,12,0.0,"IN9"],[168,56,"U3",1.88976,5.10236,13,0.0,"FB9"],[164,56,"U3",1.88976,5.10236,14,0.0,"BUF9"],[173,83,"C3",2.64567,2.96063,1,0.0,"V"],[179,83,"C3",2.64567,2.96063,2,0.0,"G"],[35,98,"U4",5.10236,1.88976,1,0.0,"OMA"],[35,102,"U4",5.10236,1.88976,2,0.0,"P8"],[35,106,"U4",5.10236,1.88976,3,0.0,"P7"],[35,110,"U4",5.10236,1.88976,4,0.0,"P6"],[35,114,"U4",5.10236,1.88976,5,0.0,"P5"],[35,118,"U4",5.10236,1.88976,6,0.0,"P4"],[35,122,"U4",5.10236,1.88976,7,0.0,"P3"],[35,126,"U4",5.10236,1.88976,8,0.0,"P2"],[35,130,"U4",5.10236,1.88976,9,0.0,"P1"],[35,134,"U4",5.10236,1.88976,10,0.0,"A0"],[35,138,"U4",5.10236,1.88976,11,0.0,"A1"],[35,142,"U4",5.10236,1.88976,12,0.0,"G"],[65,142,"U4",5.10236,1.88976,13,0.0,"A3"],[65,138,"U4",5.10236,1.88976,14,0.0,"A2"],[65,134,"U4",5.10236,1.88976,15,0.0,"DIS"],[65,130,"U4",5.10236,1.88976,16,0.0,"NC4_15"],[65,126,"U4",5.10236,1.88976,17,0.0,"NC4_14"],[65,122,"U4",5.10236,1.88976,18,0.0,"NC4_13"],[65,118,"U4",5.10236,1.88976,19,0.0,"NC4_12"],[65,114,"U4",5.10236,1.88976,20,0.0,"P12"],[65,110,"U4",5.10236,1.88976,21,0.0,"P11"],[65,106,"U4",5.10236,1.88976,22,0.0,"P10"],[65,102,"U4",5.10236,1.88976,23,0.0,"P9"],[65,98,"U4",5.10236,1.88976,24,0.0,"V"],[61,93,"CM4",2.64567,2.96063,1,0.0,"V"],[67,93,"CM4",2.64567,2.96063,2,0.0,"G"],[25,95,"RJ1",2.96063,2.64567,1,0.0,"OMA"],[25,101,"RJ1",2.96063,2.64567,2,0.0,"CH1"],[153,98,"U5",5.10236,1.88976,1,0.0,"OMB"],[153,102,"U5",5.10236,1.88976,2,0.0,"P8"],[153,106,"U5",5.10236,1.88976,3,0.0,"P7"],[153,110,"U5",5.10236,1.88976,4,0.0,"P6"],[153,114,"U5",5.10236,1.88976,5,0.0,"P5"],[153,118,"U5",5.10236,1.88976,6,0.0,"P4"],[153,122,"U5",5.10236,1.88976,7,0.0,"P3"],[153,126,"U5",5.10236,1.88976,8,0.0,"P2"],[153,130,"U5",5.10236,1.88976,9,0.0,"P1"],[153,134,"U5",5.10236,1.88976,10,0.0,"B0"],[153,138,"U5",5.10236,1.88976,11,0.0,"B1"],[153,142,"U5",5.10236,1.88976,12,0.0,"G"],[183,142,"U5",5.10236,1.88976,13,0.0,"B3"],[183,138,"U5",5.10236,1.88976,14,0.0,"B2"],[183,134,"U5",5.10236,1.88976,15,0.0,"DIS"],[183,130,"U5",5.10236,1.88976,16,0.0,"NC5_15"],[183,126,"U5",5.10236,1.88976,17,0.0,"NC5_14"],[183,122,"U5",5.10236,1.88976,18,0.0,"NC5_13"],[183,118,"U5",5.10236,1.88976,19,0.0,"NC5_12"],[183,114,"U5",5.10236,1.88976,20,0.0,"P12"],[183,110,"U5",5.10236,1.88976,21,0.0,"P11"],[183,106,"U5",5.10236,1.88976,22,0.0,"P10"],[183,102,"U5",5.10236,1.88976,23,0.0,"P9"],[183,98,"U5",5.10236,1.88976,24,0.0,"V"],[179,93,"CM5",2.64567,2.96063,1,0.0,"V"],[185,93,"CM5",2.64567,2.96063,2,0.0,"G"],[143,95,"RJ2",2.96063,2.64567,1,0.0,"OMB"],[143,101,"RJ2",2.96063,2.64567,2,0.0,"CH2"],[66,165,"JC1",5.19685,5.19685,1,3.14961,"V"],[74,165,"JC1",5.19685,5.19685,2,3.14961,"G"],[82,165,"JC1",5.19685,5.19685,3,3.14961,"DIS"],[90,165,"JC1",5.19685,5.19685,4,3.14961,"A0"],[98,165,"JC1",5.19685,5.19685,5,3.14961,"A1"],[106,165,"JC1",5.19685,5.19685,6,3.14961,"A2"],[114,165,"JC1",5.19685,5.19685,7,3.14961,"A3"],[122,165,"JC1",5.19685,5.19685,8,3.14961,"B0"],[130,165,"JC1",5.19685,5.19685,9,3.14961,"B1"],[138,165,"JC1",5.19685,5.19685,10,3.14961,"B2"],[146,165,"JC1",5.19685,5.19685,11,3.14961,"B3"],[79,153,"RE1",2.64567,2.96063,1,0.0,"DIS"],[85,153,"RE1",2.64567,2.96063,2,0.0,"V"],[90,148,"RP1",2.96063,2.64567,1,0.0,"A0"],[90,154,"RP1",2.96063,2.64567,2,0.0,"G"],[98,148,"RP2",2.96063,2.64567,1,0.0,"A1"],[98,154,"RP2",2.96063,2.64567,2,0.0,"G"],[106,148,"RP3",2.96063,2.64567,1,0.0,"A2"],[106,154,"RP3",2.96063,2.64567,2,0.0,"G"],[114,148,"RP4",2.96063,2.64567,1,0.0,"A3"],[114,154,"RP4",2.96063,2.64567,2,0.0,"G"],[122,148,"RP5",2.96063,2.64567,1,0.0,"B0"],[122,154,"RP5",2.96063,2.64567,2,0.0,"G"],[130,148,"RP6",2.96063,2.64567,1,0.0,"B1"],[130,154,"RP6",2.96063,2.64567,2,0.0,"G"],[138,148,"RP7",2.96063,2.64567,1,0.0,"B2"],[138,154,"RP7",2.96063,2.64567,2,0.0,"G"],[146,148,"RP8",2.96063,2.64567,1,0.0,"B3"],[146,154,"RP8",2.96063,2.64567,2,0.0,"G"],[62,153,"CB1",2.64567,2.96063,1,0.0,"V"],[68,153,"CB1",2.64567,2.96063,2,0.0,"G"],[165,165,"JS1",5.19685,5.19685,1,3.14961,"CH1"],[173,165,"JS1",5.19685,5.19685,2,3.14961,"G"],[181,165,"JS1",5.19685,5.19685,3,3.14961,"CH2"],[189,165,"JS1",5.19685,5.19685,4,3.14961,"G"],[30,70,"RF2",2.96063,2.64567,1,0.0,"FB2"],[30,76,"RF2",2.96063,2.64567,2,0.0,"BUF2"],[25,70,"RG2",2.96063,2.64567,1,0.0,"FB2"],[25,76,"RG2",2.96063,2.64567,2,0.0,"LC2"],[20,70,"CF2",2.96063,2.64567,1,0.0,"G"],[20,76,"CF2",2.96063,2.64567,2,0.0,"LC2"],[66,70,"RF3",2.96063,2.64567,1,0.0,"FB3"],[66,76,"RF3",2.96063,2.64567,2,0.0,"BUF3"],[71,70,"RG3",2.96063,2.64567,1,0.0,"FB3"],[71,76,"RG3",2.96063,2.64567,2,0.0,"LC3"],[76,70,"CF3",2.96063,2.64567,1,0.0,"G"],[76,76,"CF3",2.96063,2.64567,2,0.0,"LC3"],[66,54,"RF4",2.96063,2.64567,1,0.0,"BUF4"],[66,60,"RF4",2.96063,2.64567,2,0.0,"FB4"],[71,54,"RG4",2.96063,2.64567,1,0.0,"LC4"],[71,60,"RG4",2.96063,2.64567,2,0.0,"FB4"],[76,54,"CF4",2.96063,2.64567,1,0.0,"LC4"],[76,60,"CF4",2.96063,2.64567,2,0.0,"G"],[30,54,"RF1",2.96063,2.64567,1,0.0,"BUF1"],[30,60,"RF1",2.96063,2.64567,2,0.0,"FB1"],[25,54,"RG1",2.96063,2.64567,1,0.0,"LC1"],[25,60,"RG1",2.96063,2.64567,2,0.0,"FB1"],[20,54,"CF1",2.96063,2.64567,1,0.0,"LC1"],[20,60,"CF1",2.96063,2.64567,2,0.0,"G"],[94,70,"RF6",2.96063,2.64567,1,0.0,"FB6"],[94,76,"RF6",2.96063,2.64567,2,0.0,"BUF6"],[89,70,"RG6",2.96063,2.64567,1,0.0,"FB6"],[89,76,"RG6",2.96063,2.64567,2,0.0,"LC6"],[84,70,"CF6",2.96063,2.64567,1,0.0,"G"],[84,76,"CF6",2.96063,2.64567,2,0.0,"LC6"],[130,70,"RF7",2.96063,2.64567,1,0.0,"FB7"],[130,76,"RF7",2.96063,2.64567,2,0.0,"BUF7"],[135,70,"RG7",2.96063,2.64567,1,0.0,"FB7"],[135,76,"RG7",2.96063,2.64567,2,0.0,"LC7"],[140,70,"CF7",2.96063,2.64567,1,0.0,"G"],[140,76,"CF7",2.96063,2.64567,2,0.0,"LC7"],[130,54,"RF8",2.96063,2.64567,1,0.0,"BUF8"],[130,60,"RF8",2.96063,2.64567,2,0.0,"FB8"],[135,54,"RG8",2.96063,2.64567,1,0.0,"LC8"],[135,60,"RG8",2.96063,2.64567,2,0.0,"FB8"],[140,54,"CF8",2.96063,2.64567,1,0.0,"LC8"],[140,60,"CF8",2.96063,2.64567,2,0.0,"G"],[94,54,"RF5",2.96063,2.64567,1,0.0,"BUF5"],[94,60,"RF5",2.96063,2.64567,2,0.0,"FB5"],[89,54,"RG5",2.96063,2.64567,1,0.0,"LC5"],[89,60,"RG5",2.96063,2.64567,2,0.0,"FB5"],[84,54,"CF5",2.96063,2.64567,1,0.0,"LC5"],[84,60,"CF5",2.96063,2.64567,2,0.0,"G"],[158,70,"RF10",2.96063,2.64567,1,0.0,"FB10"],[158,76,"RF10",2.96063,2.64567,2,0.0,"BUF10"],[153,70,"RG10",2.96063,2.64567,1,0.0,"FB10"],[153,76,"RG10",2.96063,2.64567,2,0.0,"LC10"],[148,70,"CF10",2.96063,2.64567,1,0.0,"G"],[148,76,"CF10",2.96063,2.64567,2,0.0,"LC10"],[194,70,"RF11",2.96063,2.64567,1,0.0,"FB11"],[194,76,"RF11",2.96063,2.64567,2,0.0,"BUF11"],[199,70,"RG11",2.96063,2.64567,1,0.0,"FB11"],[199,76,"RG11",2.96063,2.64567,2,0.0,"LC11"],[204,70,"CF11",2.96063,2.64567,1,0.0,"G"],[204,76,"CF11",2.96063,2.64567,2,0.0,"LC11"],[194,54,"RF12",2.96063,2.64567,1,0.0,"BUF12"],[194,60,"RF12",2.96063,2.64567,2,0.0,"FB12"],[199,54,"RG12",2.96063,2.64567,1,0.0,"LC12"],[199,60,"RG12",2.96063,2.64567,2,0.0,"FB12"],[204,54,"CF12",2.96063,2.64567,1,0.0,"LC12"],[204,60,"CF12",2.96063,2.64567,2,0.0,"G"],[158,54,"RF9",2.96063,2.64567,1,0.0,"BUF9"],[158,60,"RF9",2.96063,2.64567,2,0.0,"FB9"],[153,54,"RG9",2.96063,2.64567,1,0.0,"LC9"],[153,60,"RG9",2.96063,2.64567,2,0.0,"FB9"],[148,54,"CF9",2.96063,2.64567,1,0.0,"LC9"],[148,60,"CF9",2.96063,2.64567,2,0.0,"G"]],"parts":[["J1",24.0,16.0,"PTH",0],["J2",40.0,16.0,"PTH",0],["J3",56.0,16.0,"PTH",0],["J4",72.0,16.0,"PTH",0],["J5",88.0,16.0,"PTH",0],["J6",104.0,16.0,"PTH",0],["J7",120.0,16.0,"PTH",0],["J8",136.0,16.0,"PTH",0],["J9",152.0,16.0,"PTH",0],["J10",168.0,16.0,"PTH",0],["J11",184.0,16.0,"PTH",0],["J12",200.0,16.0,"PTH",0],["RI1",24.0,30.0,"0603",1],["D1",24.0,45.0,"SOT23",0],["RO1",24.0,86.0,"0603",1],["RI2",40.0,30.0,"0603",1],["D2",40.0,45.0,"SOT23",0],["RO2",40.0,86.0,"0603",1],["RI3",56.0,30.0,"0603",1],["D3",56.0,45.0,"SOT23",0],["RO3",56.0,86.0,"0603",1],["RI4",72.0,30.0,"0603",1],["D4",72.0,45.0,"SOT23",0],["RO4",72.0,86.0,"0603",1],["RI5",88.0,30.0,"0603",1],["D5",88.0,45.0,"SOT23",0],["RO5",88.0,86.0,"0603",1],["RI6",104.0,30.0,"0603",1],["D6",104.0,45.0,"SOT23",0],["RO6",104.0,86.0,"0603",1],["RI7",120.0,30.0,"0603",1],["D7",120.0,45.0,"SOT23",0],["RO7",120.0,86.0,"0603",1],["RI8",136.0,30.0,"0603",1],["D8",136.0,45.0,"SOT23",0],["RO8",136.0,86.0,"0603",1],["RI9",152.0,30.0,"0603",1],["D9",152.0,45.0,"SOT23",0],["RO9",152.0,86.0,"0603",1],["RI10",168.0,30.0,"0603",1],["D10",168.0,45.0,"SOT23",0],["RO10",168.0,86.0,"0603",1],["RI11",184.0,30.0,"0603",1],["D11",184.0,45.0,"SOT23",0],["RO11",184.0,86.0,"0603",1],["RI12",200.0,30.0,"0603",1],["D12",200.0,45.0,"SOT23",0],["RO12",200.0,86.0,"0603",1],["U1",48.0,65.0,"SOIC-14",1],["C1",48.0,83.0,"0603",0],["U2",112.0,65.0,"SOIC-14",1],["C2",112.0,83.0,"0603",0],["U3",176.0,65.0,"SOIC-14",1],["C3",176.0,83.0,"0603",0],["U4",50.0,120.0,"SOIC-24",0],["CM4",64.0,93.0,"0603",0],["RJ1",25.0,98.0,"0603",1],["U5",168.0,120.0,"SOIC-24",0],["CM5",182.0,93.0,"0603",0],["RJ2",143.0,98.0,"0603",1],["JC1",106.0,165.0,"PTH",0],["RE1",82.0,153.0,"0603",0],["RP1",90.0,151.0,"0603",1],["RP2",98.0,151.0,"0603",1],["RP3",106.0,151.0,"0603",1],["RP4",114.0,151.0,"0603",1],["RP5",122.0,151.0,"0603",1],["RP6",130.0,151.0,"0603",1],["RP7",138.0,151.0,"0603",1],["RP8",146.0,151.0,"0603",1],["CB1",65.0,153.0,"0603",0],["JS1",177.0,165.0,"PTH",0],["RF2",30.0,73.0,"0603",1],["RG2",25.0,73.0,"0603",1],["CF2",20.0,73.0,"0603",1],["RF3",66.0,73.0,"0603",1],["RG3",71.0,73.0,"0603",1],["CF3",76.0,73.0,"0603",1],["RF4",66.0,57.0,"0603",1],["RG4",71.0,57.0,"0603",1],["CF4",76.0,57.0,"0603",1],["RF1",30.0,57.0,"0603",1],["RG1",25.0,57.0,"0603",1],["CF1",20.0,57.0,"0603",1],["RF6",94.0,73.0,"0603",1],["RG6",89.0,73.0,"0603",1],["CF6",84.0,73.0,"0603",1],["RF7",130.0,73.0,"0603",1],["RG7",135.0,73.0,"0603",1],["CF7",140.0,73.0,"0603",1],["RF8",130.0,57.0,"0603",1],["RG8",135.0,57.0,"0603",1],["CF8",140.0,57.0,"0603",1],["RF5",94.0,57.0,"0603",1],["RG5",89.0,57.0,"0603",1],["CF5",84.0,57.0,"0603",1],["RF10",158.0,73.0,"0603",1],["RG10",153.0,73.0,"0603",1],["CF10",148.0,73.0,"0603",1],["RF11",194.0,73.0,"0603",1],["RG11",199.0,73.0,"0603",1],["CF11",204.0,73.0,"0603",1],["RF12",194.0,57.0,"0603",1],["RG12",199.0,57.0,"0603",1],["CF12",204.0,57.0,"0603",1],["RF9",158.0,57.0,"0603",1],["RG9",153.0,57.0,"0603",1],["CF9",148.0,57.0,"0603",1]],"vias":[[145,47],[145,52],[110,52],[110,44],[50,52],[50,44],[106,157],[111,157],[74,153],[40,142],[33,41],[33,52],[191,41],[191,52],[63,41],[63,52],[97,41],[97,52],[127,41],[127,52],[161,41],[161,52],[172,41],[172,65],[180,41],[180,61],[44,41],[44,61],[52,41],[52,69],[108,41],[108,61],[116,41],[116,61],[186,78],[192,79],[184,86],[122,78],[124,82],[28,83],[28,57],[196,83],[196,57],[68,83],[68,57],[92,83],[92,57],[132,83],[132,57],[156,83],[156,57],[130,151],[146,151],[122,151],[114,151],[76,142],[138,151],[178,138],[90,151],[42,144],[64,148],[98,151],[40,138],[69,140],[147,101],[40,102],[70,98],[124,89],[124,106],[40,106],[126,92],[126,110],[40,110],[180,89],[187,108],[128,94],[128,114],[42,104],[72,94],[130,96],[130,118],[44,100],[64,95],[82,153],[103,144],[40,122],[70,122],[52,89],[40,126],[70,126],[196,89],[187,112],[40,130],[70,130]],"holes":[[10,10],[230,10],[10,172],[230,172]],"segments":[["A2",0,"M106 165L109 165L109 151L106 151L106 148M65 138L101 138L101 148L106 148"],["V",0,"M66 165L65 165L65 153L62 153M85 153L85 156L65 156M65 98L61 98L61 144L62 144L62 153M61 93L61 98M45 83L45 93L61 93M48 74L48 83L45 83M43 47L46 47L46 74L48 74M59 47L59 50L46 50M75 47L75 50L59 50M91 47L91 50L75 50M107 47L107 50L91 50M123 47L123 50L107 50M139 47L139 50L123 50M155 47L155 50L139 50M171 47L171 50L155 50M187 47L187 50L171 50M203 47L203 50L187 50M27 47L27 50L46 50M176 74L178 74L178 50M173 83L174 83L174 74L176 74M179 93L176 93L176 83L174 83M183 98L182 98L182 93L179 93M112 74L114 74L114 50M109 83L110 83L110 74L112 74"],["G",0,"M140 60L148 60M148 70L148 60M140 70L148 70M176 56L176 63L148 63M149 47L145 47M145 52L145 60M133 47L133 44L142 44L142 47L145 47M117 47L117 44L133 44M101 47L101 44L117 44M85 47L85 44L101 44M69 47L69 44L85 44M53 47L53 44L69 44M37 47L37 44L53 44M21 47L21 44L37 44M20 60L17 60L17 51L21 51L21 47M20 70L20 60M165 47L165 44L152 44L152 47L149 47M181 47L181 44L165 44M197 47L197 44L181 44M204 60L207 60L207 44L197 44M204 70L204 60M112 56L112 52L110 52M48 56L48 52L50 52M51 83L50 83L50 56L48 56M67 93L67 86L53 86L53 83L51 83M76 70L76 67L50 67M76 60L76 67M84 70L76 70M84 60L76 60M179 83L179 80L190 80L190 73L202 73L202 70L204 70M185 93L187 93L187 80M115 83L115 80L126 80L126 73L138 73L138 70L140 70M189 165L189 93L187 93M173 165L173 161L189 161M146 154L146 161L173 161M138 154L146 154M130 154L138 154M122 154L130 154M114 154L122 154M153 142L153 154L146 154M106 154L106 157M111 157L111 154L114 154M98 154L106 154M90 154L98 154M74 165L74 161L88 161L88 154L90 154M68 153L74 153M35 142L40 142"],["G",1,"M145 47L145 52M110 52L110 44M50 52L50 44M106 157L111 157M74 153L74 165M40 142L74 142L74 153"],["T1",0,"M24 12L28 12L28 24L24 24L24 27"],["T10",0,"M168 12L172 12L172 24L168 24L168 27"],["T11",0,"M184 12L188 12L188 24L184 24L184 27"],["T12",0,"M200 12L204 12L204 24L200 24L200 27"],["T2",0,"M40 12L44 12L44 24L40 24L40 27"],["T3",0,"M56 12L60 12L60 24L56 24L56 27"],["T4",0,"M72 12L76 12L76 24L72 24L72 27"],["T5",0,"M88 12L92 12L92 24L88 24L88 27"],["T6",0,"M104 12L108 12L108 24L104 24L104 27"],["T7",0,"M120 12L124 12L124 24L120 24L120 27"],["T8",0,"M136 12L140 12L140 24L136 24L136 27"],["T9",0,"M152 12L156 12L156 24L152 24L152 27"],["IN1",0,"M24 41L33 41M33 52L42 52L42 56L44 56M24 33L24 41"],["IN1",1,"M33 41L33 52"],["IN12",0,"M200 41L191 41M191 52L182 52L182 56L180 56M200 33L200 41"],["IN12",1,"M191 41L191 52"],["IN4",0,"M72 41L63 41M63 52L54 52L54 56L52 56M72 33L72 41"],["IN4",1,"M63 41L63 52"],["IN5",0,"M88 41L97 41M97 52L106 52L106 56L108 56M88 33L88 41"],["IN5",1,"M97 41L97 52"],["IN8",0,"M136 41L127 41M127 52L118 52L118 56L116 56M136 33L136 41"],["IN8",1,"M127 41L127 52"],["IN9",0,"M152 41L161 41M161 52L170 52L170 56L172 56M152 33L152 41"],["IN9",1,"M161 41L161 52"],["IN10",0,"M168 41L172 41M172 65L172 74M168 33L168 41"],["IN10",1,"M172 41L172 65"],["IN11",0,"M184 41L180 41M180 61L180 74M184 33L184 41"],["IN11",1,"M180 41L180 61"],["IN2",0,"M40 41L44 41M44 61L44 74M40 33L40 41"],["IN2",1,"M44 41L44 61"],["IN3",0,"M56 41L52 41M52 69L52 74M56 33L56 41"],["IN3",1,"M52 41L52 69"],["IN6",0,"M104 41L108 41M108 61L108 74M104 33L104 41"],["IN6",1,"M108 41L108 61"],["IN7",0,"M120 41L116 41M116 61L116 74M120 33L120 41"],["IN7",1,"M116 41L116 61"],["LC1",0,"M25 54L20 54"],["LC10",0,"M153 76L148 76"],["LC11",0,"M199 76L204 76"],["LC12",0,"M199 54L204 54"],["LC2",0,"M25 76L20 76"],["LC3",0,"M71 76L76 76"],["LC4",0,"M71 54L76 54"],["LC5",0,"M89 54L84 54"],["LC6",0,"M89 76L84 76"],["LC7",0,"M135 76L140 76"],["LC8",0,"M135 54L140 54"],["LC9",0,"M153 54L148 54"],["OMA",0,"M35 98L35 95L25 95"],["OMB",0,"M153 98L153 95L143 95"],["BUF10",0,"M164 74L164 76L158 76M168 83L166 83L166 76L164 76"],["BUF11",0,"M188 74L188 78L186 78M192 79L192 76L194 76M184 83L184 86"],["BUF11",1,"M186 78L186 79L192 79M184 86L186 86L186 79"],["BUF2",0,"M36 74L36 76L30 76M40 83L38 83L38 76L36 76"],["BUF3",0,"M60 74L60 76L66 76M56 83L58 83L58 76L60 76"],["BUF6",0,"M100 74L100 76L94 76M104 83L102 83L102 76L100 76"],["BUF7",0,"M120 83L128 83L128 76L130 76M124 74L124 78L122 78M124 82L124 83"],["BUF7",1,"M122 78L124 78L124 82"],["FB1",0,"M30 60L25 60M40 56L40 60L30 60"],["FB10",0,"M158 70L153 70M168 74L168 70L158 70"],["FB11",0,"M194 70L199 70M184 74L184 70L194 70"],["FB12",0,"M194 60L199 60M184 56L184 60L194 60"],["FB2",0,"M30 70L25 70M40 74L40 70L30 70"],["FB3",0,"M66 70L71 70M56 74L56 70L66 70"],["FB4",0,"M66 60L71 60M56 56L56 60L66 60"],["FB5",0,"M94 60L89 60M104 56L104 60L94 60"],["FB6",0,"M94 70L89 70M104 74L104 70L94 70"],["FB7",0,"M130 70L135 70M120 74L120 70L130 70"],["FB8",0,"M130 60L135 60M120 56L120 60L130 60"],["FB9",0,"M158 60L153 60M168 56L168 60L158 60"],["BUF1",0,"M36 56L36 54L30 54M24 83L28 83M28 57L28 54L30 54"],["BUF1",1,"M28 83L28 57"],["BUF12",0,"M188 56L188 54L194 54M200 83L196 83M196 57L196 54L194 54"],["BUF12",1,"M196 83L196 57"],["BUF4",0,"M60 56L60 54L66 54M72 83L68 83M68 57L68 54L66 54"],["BUF4",1,"M68 83L68 57"],["BUF5",0,"M100 56L100 54L94 54M88 83L92 83M92 57L92 54L94 54"],["BUF5",1,"M92 83L92 57"],["BUF8",0,"M124 56L124 54L130 54M136 83L132 83M132 57L132 54L130 54"],["BUF8",1,"M132 83L132 57"],["BUF9",0,"M164 56L164 54L158 54M152 83L156 83M156 57L156 54L158 54"],["BUF9",1,"M156 83L156 57"],["B1",1,"M130 165L130 151"],["B1",0,"M130 151L130 148M153 138L135 138L135 148L130 148"],["B3",1,"M146 165L146 151"],["B3",0,"M146 151L146 148M183 142L183 140L149 140L149 148L146 148"],["B0",1,"M122 165L122 151"],["B0",0,"M122 151L122 148M153 134L127 134L127 148L122 148"],["A3",1,"M114 165L114 151M76 142L114 142L114 151"],["A3",0,"M114 151L114 148M65 142L76 142"],["B2",1,"M138 165L138 151M178 138L138 138L138 151"],["B2",0,"M138 151L138 148M183 138L178 138"],["A0",1,"M90 165L90 151M42 144L64 144L64 148"],["A0",0,"M90 151L90 148M35 134L42 134L42 144M64 148L90 148"],["A1",1,"M98 165L98 151M40 138L69 138L69 140"],["A1",0,"M98 151L98 148M35 138L40 138M69 140L93 140L93 148L98 148"],["CH2",0,"M143 101L147 101"],["CH2",1,"M147 101L181 101L181 165"],["P8",0,"M136 89L136 98L149 98L149 102L153 102M35 102L40 102M70 98L136 98"],["P8",1,"M40 102L70 102L70 98"],["P9",0,"M152 89L157 89L157 102L183 102M65 102L65 104L157 104L157 102"],["P10",0,"M168 89L168 100L187 100L187 104L183 104L183 106M65 106L65 108L157 108L157 106L183 106"],["P7",0,"M120 89L124 89M124 106L153 106M35 106L40 106"],["P7",1,"M124 89L124 106M40 106L124 106"],["P6",0,"M104 89L104 92L126 92M126 110L153 110M35 110L40 110"],["P6",1,"M126 92L126 110M40 110L126 110"],["P11",0,"M184 89L180 89M187 108L183 108L183 110M65 110L65 112L157 112L157 110L183 110"],["P11",1,"M180 89L187 89L187 108"],["P5",0,"M88 89L88 94L128 94M128 114L153 114M35 114L42 114L42 104M72 94L88 94"],["P5",1,"M128 94L128 114M42 104L72 104L72 94"],["P4",0,"M72 89L70 89L70 96L130 96M130 118L153 118M35 118L44 118L44 100M64 95L64 96L70 96"],["P4",1,"M130 96L130 118M44 100L64 100L64 95"],["DIS",1,"M82 165L82 153M103 144L82 144L82 153"],["DIS",0,"M82 153L79 153M65 134L103 134L103 144M183 134L183 132L125 132L125 134L103 134"],["P3",0,"M35 122L40 122M70 122L153 122M56 89L52 89"],["P3",1,"M40 122L70 122M52 89L38 89L38 112L40 112L40 122"],["P2",0,"M35 126L40 126M70 126L153 126M40 89L40 95L46 95L46 124L40 124L40 126"],["P2",1,"M40 126L70 126"],["P12",0,"M200 89L196 89M187 112L187 114L183 114M65 114L65 116L157 116L157 114L183 114"],["P12",1,"M196 89L196 110L187 110L187 112"],["P1",0,"M35 130L40 130M70 130L153 130M24 89L22 89L22 130L35 130"],["P1",1,"M40 130L70 130"],["CH1",0,"M25 101L25 128L44 128L44 169L150 169L150 165L165 165"]]}
+const receiverCasesF=[
+ ['One lead',1,40,'A single tap has one extra picofarad. The comparison is at the upper edge of the proposed study.'],
+ ['Hidden error',3.5,-40,'More capacitance and the opposite channel skew can make the instrument hide a larger change at the node.'],
+ ['Heavy load',5,40,'This larger capacitance lies outside the design study. A downstream circuit cannot undo the loading.']
+]
+function leadStudyF(index,hz){
+ requireBG(integerF(index,0,2)&&tones.includes(hz),'Choose a receiver example and frequency.')
+ const [,extra,skew]=receiverCasesF[index],p=KIT.scan.envelope_point
+ const w=2*Math.PI*hz,u=hz/p.gbw
+ const load=[1/p.rin,w*p.input_pf*1e-12]
+ const after=times(load,inv([1+p.guard*load[0],p.guard*load[1]]))
+ const H=inv([1+1e5*after[0],1e5*(after[1]+w*(p.tap_pf+extra)*1e-12)])
+ const arg=z=>180/Math.PI*Math.atan2(z[1],z[0])
+ const mag=z=>20*Math.log10(mod(z))
+ const node={phase:arg(H),db:mag(H)},chain=metersD(0,hz).now
+ const old={phase:node.phase+chain.phase-360*hz*1e-9*(skew-p.skew_ns),db:node.db+chain.db}
+ const network=([rf,rg,c])=>{
+    const beta=times([1,w*rg*c],inv([1,w*(rf+rg)*c]))
+    const ratio=times([1,u],inv([beta[0],beta[1]+u]))
+    return {db:old.db+mag(ratio),phase:old.phase+arg(ratio)}
+ }
+ const lead=network([100,3300,3.3e-9])
+ const ends=[]
+ for(let x of [.99,1.01])for(let y of [.99,1.01])for(let z of [.95,1.05])ends.push(network([x*100,y*3300,z*3.3e-9]))
+ const worst={phase:Math.max(...ends.map(q=>Math.abs(q.phase))),db:Math.max(...ends.map(q=>Math.abs(q.db)))}
+ const ok=q=>Math.abs(q.phase)<=5&&Math.abs(q.db)<=.5
+ const reason=!ok(node)?ok(lead)?'masked':'loading':extra>1?'outside':!ok(worst)?'receiver':ok(old)?'both':'improved'
+ return {old,node,lead,worst,hz,extra,skew,reason,hardware:false,permit:false}
+}
+function receiverInfoF(f){
+ const v=f.receiver||(f.receiver={index:0,tone:6,which:2,stage:'timing',strip:1})
+ return {v,item:leadStudyF(v.index,tones[v.tone])}
+}
+function receiverWordsF(q){
+ if(q.reason==='masked')return ['The instrument hides a problem','The new reading looks close enough, but the circuit itself shifts by '+lossF(q.node.phase,'°')+'. Reject this example.','bad']
+ if(q.reason==='loading')return ['The tap changes the circuit','The signal has already changed at the contact. A later correction cannot put it back.','bad']
+ if(q.reason==='outside')return ['Outside the tested load','The angles are smaller at this frequency. This example still exceeds the 1 pF extra load in the design study.','bad']
+ if(q.reason==='receiver')return ['Outside the model limits','At least one of the feedback combinations misses the target.','bad']
+ if(q.reason==='improved')return ['The new model stays below 5°','The added feedback offsets some delay. It leaves the original node disturbance in place. Both boards need physical tests.','ok']
+ return ['Both models are inside the band','At this tone the original receiver and the new design both fit the example. This is a calculation only.']
+}
+function receiverActionF(f,id){
+ requireBG(f.page==='receiver','Open the receiver comparison first.')
+ const [,key,val]=id.split(':'),{v}=receiverInfoF(f),n=+val
+ if(key==='view'&&['timing','board'].includes(val)){v.stage=val;return}
+ if(key==='case'&&integerF(n,0,2)&&String(n)===val){v.index=n;v.tone=6;return}
+ if(key==='tone'&&integerF(n,0,6)&&String(n)===val){v.tone=n;return}
+ if(key==='bar'&&integerF(n,0,2)&&String(n)===val){v.which=n;return}
+ if(key==='strip'&&integerF(n,1,12)&&String(n)===val){v.strip=n;return}
+ if(key==='save'){
+    const csv=['simulation_only,case,source_ohm,taps,extra_pf,skew_ns,hz,node_deg,original_deg,proposed_deg,worst_abs_deg,node_db,original_db,proposed_db,worst_abs_db,reason,hardware_qualified']
+    for(let i=0;i<3;i++)for(let hz of tones){
+       const a=leadStudyF(i,hz)
+       csv.push([true,receiverCasesF[i][0],100000,1,a.extra,a.skew,a.hz,a.node.phase,a.old.phase,a.lead.phase,a.worst.phase,a.node.db,a.old.db,a.lead.db,a.worst.db,a.reason,false].join(','))
+    }
+    return {filename:'receiver-design-study.csv',mime:'text/csv',body:csv.join('\n')+'\n'}
+ }
+ throw Error('Choose a listed receiver control.')
+}
+const phaseLabelsF=['At the circuit','Original receiver','New receiver']
+function phaseFactsF(item){
+ return [
+    ['Input loading','A 100 kΩ source has to charge the added capacitance. This error exists before either receiver reads it.'],
+    ['Original path','The input guard, buffer, switch, instrument load and sample timing add to the error at the circuit.'],
+    ['Proposed feedback','Three passive parts per strip change the buffer response. In the model they shift the reading by '+lossF(item.lead.phase-item.old.phase,'°')+' toward a phase lead.']
+ ]
+}
+function phaseBarsF(g,x,y,w,z){
+ const {v,item}=z,t=shellG,px=x+17,span=w-34,bar=60,head=39
+ g.rect(x,y,w,head+3*bar+31,t.stage,12)
+ g.label(px,y+24,'Phase error',15,t.chalk,560)
+ g.label(x+w-16,y+24,si(item.hz,'Hz'),15,t.sun,600,'end',true)
+ const tx=x=>px+x*span/7
+ for(let i=0;i<=7;i++)g.line(tx(i),y+head,tx(i),y+head+bar*3,i===5?'#ffd69a':'#385351',i===5?1.6:1,i===5?'4 3':'')
+ for(let [i,point] of [item.node,item.old,item.lead].entries()){
+    const u=y+head+bar*i,active=i===v.which,bad=Math.abs(point.phase)>5
+    const c=bad?'#ffb37f':[t.lavender,'#dbe6de',t.mint][i]
+    g.label(px,u+21,phaseLabelsF[i],14,t.chalk,530)
+    g.label(px+span,u+21,lossF(point.phase,'°'),15,c,610,'end',true)
+    g.rect(px,u+33,span,9,'#294747',3)
+    const value=Math.abs(point.phase),at=tx(value)
+    g.rect(px,u+33,Math.max(1,at-px),9,c,3)
+    g.line(tx(5),u+30,tx(5),u+46,'#fff3cb',1.8)
+    g.circle(at,u+37.5,active?6:4,t.stage,c,active?3:2)
+    g.hit(x,u,w,bar,'f-lead:bar:'+i,'Explain '+phaseLabelsF[i]+', '+lossF(point.phase,'°'))
+    pressE(g,active)
+ }
+ for(let i of [0,5,7])g.label(tx(i),y+head+3*bar+16,i===5?'5° limit':i+'°',12,i===5?t.sun:'#dbede3',500,i===5?'middle':i?'end':'start')
+ y+=head+3*bar+37
+ y=tabsBarF(g,x,y,w,[['f-lead:bar:0','Circuit'],['f-lead:bar:1','Original'],['f-lead:bar:2','New']],'f-lead:bar:'+v.which)
+ const [headText,explanation]=phaseFactsF(item)[v.which]
+ y=titleBarF(g,x,y+9,w,headText)
+ return teeF(g,x,y,w,explanation,14,430,toneF.muted,6)
+}
+function drawLeadBoardF(g,x,y,w,selected){
+ const mat=draftReceiverF,k=Math.min(w/256,2.76),bw=k*240,bh=k*182
+ const mx=x+(w-bw)/2,my=y+10
+ const px=u=>mx+u*k,py=v=>my+v*k
+ const chosen=new Set(['T','IN','FB','P','BUF','LC'].map(u=>u+selected))
+ g.rect(x,y,w,bh+26,'#e8ede7',10)
+ g.rect(mx+1,my+4,bw,bh,'#a1b3a9',4)
+ g.rect(mx,my,bw,bh,'#14574f',4,'#143d39',1)
+ groupE(g,mx,my,0,k)
+ for(let face of [1,0]){
+    const paths=mat.segments.filter(([n,side])=>side===face)
+    g.path(paths.map(t=>t[2]).join(''),face?'#275f5c':'#3e8577',.65)
+    for(const [n,side,points] of paths)if(chosen.has(n))g.path(points,face?'#72e8e8':'#ffce69',1.35)
+ }
+ for(let [a,b] of mat.vias)g.circle(a,b,.85,'#15433e','#77a394',.45)
+ for(let [a,b] of mat.holes)g.circle(a,b,4.25,'#dbe4d9','#a8cbb6',.7)
+ for(const [u,v,p,w,h,pin,drill,hot] of mat.pads){
+    const on=chosen.has(hot)
+    if(drill)g.circle(u,v,w/2,on?'#ffe8a5':'#d6cba0','#282f2c',.55)
+    else g.rect(u-w/2,v-h/2,w,h,on?'#ffde8a':'#c2d3c9',.35)
+    if(drill)g.circle(u,v,drill/2,'#112b27')
+ }
+ for(const [ref,u,v,size,ver] of mat.parts){
+    if(size==='PTH')continue
+    const chip=size.startsWith('SOIC')
+    const isSelected=(chip&&+ref.slice(1)===Math.ceil(selected/4))||!chip&&['RF','RG','CF','D','RI','RO'].some(prefix=>ref===prefix+selected)
+    const gold='#ffc069'
+    const cap=ref.startsWith('C')
+    const width=chip?(ver?27.3:24):size==='SOT23'?7.6:ver?2.9:6.2
+    const height=chip?(ver?12:48.5):size==='SOT23'?5.4:ver?6.2:2.9
+    if(isSelected)g.rect(u-width/2-1.8,v-height/2-1.8,width+3.6,height+3.6,'none',1.2,gold,.86)
+    g.rect(u-width/2,v-height/2+.4,width,height,'#0c362f',.7)
+    g.rect(u-width/2,v-height/2,width,height,cap?'#b58348':'#172626',.6,'#4f655e',.23)
+    if(chip){
+       if(k>=1.96)g.mid(u,v,ref,5.8,'#e3efe5',520,true)
+       g.circle(u-width/2+2.25,v+(ver?1:-1)*(height/2-2.25),1,'#c3d5c9')
+    }else if(size==='0603'&&!cap){
+       g.rect(u-(ver?1.38:.47),v-(ver?.47:1.38),ver?2.76:.94,ver?.94:2.76,isSelected?gold:'#6b7f79',.14)
+    }
+ }
+ endE(g)
+ const ix=24+(selected-1)*16
+ g.circle(px(ix),py(12),4.4*k,'none','#ffc15a',2.2)
+ g.line(px(ix),py(9),px(ix),py(3),'#ffc15a',2.2)
+ return my+bh+24
+}
+function boardStageF(g,x,y,w,v){
+ y=titleBarF(g,x,y,w,'Receiver draft','Top view')
+ const count=w<550?6:12,hits=Array.from({length:12},(_,i)=>['f-lead:strip:'+(i+1),String(i+1),'','Show strip '+(i+1)])
+ for(let i=0;i<12;i+=count)y=tabsBarF(g,x,y,w,hits.slice(i,i+count),'f-lead:strip:'+v.strip)+3
+ y=drawLeadBoardF(g,x,y+6,w,v.strip)
+ const i=v.strip
+ y=titleBarF(g,x,y,w,'Strip '+i,'Buffer U'+Math.ceil(i/4))
+ y=teeF(g,x,y,w,'Gold outlines follow this input and its local amplifier. The two larger chips below select buffered signals for the instrument.',14,430,toneF.muted)+9
+ for(let [name,value] of [['Input guard','RI'+i+'   4.7 kΩ'],['Feedback','RF'+i+'   100 Ω'],['To the capacitor','RG'+i+'   3.3 kΩ'],['To the return','CF'+i+'   3.3 nF']])y=statLineF(g,x,y,w,name,value)
+ return y
+}
+function receiverPageF(g,s,z,y){
+ const f=s.e.product,{v,item}=receiverInfoF(f),t=toneF
+ const left=(x,y,w)=>{
+    y=tabsBarF(g,x,y,w,[['f-lead:view:timing','Compare errors','scope'],['f-lead:view:board','Inspect board','pcbF']],'f-lead:view:'+v.stage)+14
+    if(v.stage==='board')return boardStageF(g,x,y,w,v)
+    y=noteF(g,x,y,w,...receiverWordsF(item))+14
+    y=phaseBarsF(g,x,y,w,{v,item})+10
+    y=ruleLineF(g,x,y,w,7)
+    y=statLineF(g,x,y,w,'Original gain error',lossF(item.old.db,' dB'))
+    y=statLineF(g,x,y,w,'New gain error',lossF(item.lead.db,' dB'))
+    y=statLineF(g,x,y,w,'Largest phase error',lossF(item.worst.phase,'°'))
+    return teeF(g,x,y+6,w,'The largest value covers eight combinations of the new part tolerances. The study uses a 5° phase limit and a 0.5 dB gain limit.',14,420,t.muted)
+ }
+ const right=(x,y,w)=>{
+    y=titleBarF(g,x,y,w,'Try a case','100 kΩ source')
+    for(let [i,[name,pf,skew]] of receiverCasesF.entries()){
+       y=listChoiceF(g,x,y,w,'f-lead:case:'+i,name,'+'+pf+' pF at tap · '+(skew<0?'−':'+')+Math.abs(skew)+' ns skew','nextF',i===v.index)
+    }
+    y=teeF(g,x,y+10,w,receiverCasesF[v.index][3],14,420,t.muted,7)+7
+    y=stepperF(g,x,y,w,'Frequency',si(item.hz,'Hz'),v.tone?'f-lead:tone:'+(v.tone-1):'',v.tone<6?'f-lead:tone:'+(v.tone+1):'')
+    y=ruleLineF(g,x,y,w,8)
+    y=titleBarF(g,x,y,w,'What changed?','+$2.40 estimate')
+    y=teeF(g,x,y,w,'Two resistors and a capacitor on each strip adjust the timing of the buffer. The input guard and switch remain. A probe can still change a weak signal.',14,430,t.muted,8)+7
+    y=actionButtonF(g,x,y,w,'f-lead:save','Save all 21 comparisons','normal','save')
+    return teeF(g,x,y+8,w,'Simulated only. Keep the boards disconnected. This design cannot change an earlier calibration or authorize power.',14,430,t.muted,7)
+ }
+ return splitF(g,z,y+3,left,right)
+}
+function receiverTextF(f,p,table){
+ const {v,item}=receiverInfoF(f),i=v.strip
+ return p('Simulated single channel at 100 kΩ, '+si(item.hz,'Hz')+'. '+receiverCasesF[v.index][3])+
+ p(receiverWordsF(item).slice(0,2).join('. '))+
+ table('Errors at the cursor',['Point','Phase','Gain'],[item.node,item.old,item.lead].map((o,k)=>[phaseLabelsF[k],lossF(o.phase,'°'),lossF(o.db,' dB')]))+
+ p(phaseFactsF(item)[v.which].join('. '))+p('Across the eight part combinations the largest absolute receiver error is '+lossF(item.worst.phase,'°')+' and '+lossF(item.worst.db,' dB')+'.')+
+ p('Receiver strip '+i+' uses buffer U'+Math.ceil(i/4)+'. RI'+i+' guards the input. RF'+i+' is 100 Ω in feedback. RG'+i+' of 3.3 kΩ is in series with CF'+i+' of 3.3 nF to return. No physical calibration or safety qualification.')
+}
+
+// A replay starts in a separate session. A real or imported project never gets
+// this shortcut, even when its title or revision numbers happen to be the same.
+const caseStartF={"source":"Version 4\nSHEET 1 880 680\nWIRE 64 80 240 80\nWIRE 240 160 240 208\nWIRE 64 160 64 272\nWIRE 64 272 240 272\nFLAG 64 272 0\nFLAG 64 80 in\nFLAG 240 208 out\nSYMBOL voltage 64 64 R0\nSYMATTR InstName V1\nSYMATTR Value 1\nSYMBOL res 224 64 R0\nSYMATTR InstName R1\nSYMATTR Value 10k\nSYMBOL polcap 224 208 R0\nSYMATTR InstName C1\nSYMATTR Value 100n\n","raw":{"origin":"simulated","fixture":"ordinary leads, independent simulation","revision":6,"frames":[{"ms":7200,"seq":18,"scores":[0.027389105699132676,0.1617915261142264,0.011913377965849301,0.1491065323296476,0.049357948838408224,0.18002265008052473,0.07570769959153667,0.16432829714916827,0.14815858555828357,0.16054404724003443,0.22941802878943893,0.050859828848749164,0.19463846504751425,0.1512389332665981,0.21426615466997437,0.009260782260231557,0.04954191530339725,0.0811300761653343,0.05275780613770056,0.17637988268334856,0.033802295840857595,0.07655312362536648,0.01900383687427215,0.9203520680045862,0.79273643015977,0.18582178521880505,0.12204605010884377,0.19119638489470495,0.1711047263814548,0.010998293752364557,0.03297801745877985,0.1517080131529244,0.8602426913419711,0.04300000230817009,0.9953712683939071,0.0455526452766687,0.15391764551259524,0.15013877011450594,0.12555141116613971,0.05744301427627398,0.13085094784770054,0.9425672807157781,0.1593346558096226,0.17165116450221993,0.7836360157234784,0.225219188235954,0.010106906985509312,0.14156236376811,0.06669647159558419,0.12126018115148722,0.02016088129170777,0.09847424339302646,0.07307525311625376,0.18029287716514744,0.1268290051297384,0.1104410824315854,0.12501325124762352,0.015329350375438807,0.06653825925641467,0.08488217978636552],"revision":6},{"ms":7250,"seq":19,"scores":[0.12525790266816014,0.2135492179715658,0.09999111382910593,0.09705821119393658,0.08639963467031227,0.18537790267417723,0.005565527724839219,0.09417570003661496,0.011238788690531817,0.21977370202322977,0.0958582923496308,0.04356314989071211,0.1790146831694502,0.02539093173248643,0.21697867965619708,0.20406915563610725,0.10825618679712487,0.015563647795908523,0.12922823190422988,0.1966276112376374,0.0044224126399633355,0.09577179595819443,0.028659429922026042,0.8779518634607952,0.9390911961345386,0.20217520531624308,0.19905683092578608,0.16817725170775877,0.2219171950770608,0.19092139087332258,0.11876109195213364,0.1515921275674854,0.8540729160734958,0.1402117602822998,0.8491353370893034,0.016446506563875297,0.02847211632476107,0.09005246524753281,0.0012191826256127104,0.1498448449639703,0.04525724093256978,0.8487144924519403,0.16864359539721221,0.12398644332732597,0.8048610600229431,0.06241094621154103,0.01987321488468973,0.017794015296201206,0.10197096262133441,0.04400802922973614,0.025667277032288098,0.11205105837987295,0.04404982467792886,0.09768898409684006,0.20635832565651738,0.12806896427329542,0.12074806869179107,0.09424022452353654,0.21044269085663336,0.17560891444109042],"revision":6},{"ms":7300,"seq":20,"scores":[0.1636853035317685,0.03383139353531239,0.12435481915630528,0.026567083494853656,0.02807610043893203,0.12505548701821173,0.1653513795922694,0.01622376415331748,0.029421335839345614,0.1839352168180019,0.18838075799612286,0.029156974138795116,0.2262645276595054,0.1936586842669012,0.14059792763547885,0.07116433574137244,0.22284895282644926,0.19189373315006159,0.12533403449407618,0.20599238743583304,0.22571610336897702,0.006713014663102325,0.1476263891042305,0.9188230434661203,0.7758734707753432,0.09013970248779625,0.09171128787398604,0.03693495621853047,0.2118050738520159,0.12825292774586117,0.14846368296472448,0.13017342465286144,0.9302650912972523,0.034258376107038,0.829407657042095,0.1295969810008196,0.027247692432002552,0.2018697825151071,0.11208229003583722,0.1967739246154775,0.19762891735620736,0.9287040932085902,0.14709271263439105,0.05926445376671439,0.9618946668466418,0.2109348566886865,0.11458742082936117,0.19452419941409277,0.05964116879807703,0.12492231132102609,0.18404705576825092,0.05408171003713039,0.10640464940593657,0.08450131706605958,0.1071131006809645,0.1986139866786117,0.1576385968651057,0.02841077715705698,0.10458669921322342,0.028384103518404306],"revision":6}],"contacts":{"B9":{"origin":"simulated","fixture":"ordinary leads, independent simulation","hole":"B9","pickup":"split","boardSeq":20,"id":"6/B9","reference_ok":true,"pickup_ok":true,"residual_uv":2,"samples":[[0.20831806489817153,-0.007783099074426129,0.01715048951913133,-0.008165415231073694],[0.17272705317212952,-0.01100362391630275,-0.018418804642960147,-0.011416717456447553],[0.19550085422605956,0.0050851419036346095,0.004327104871410182,0.004697793387824965],[0.18394200006683822,-0.010590319246908182,-0.007175142787981197,-0.011015194066530435],[0.18441857761342395,0.013654367906050919,-0.00675071024969371,0.013244466626615572],[0.17805682167133807,0.010045163484476441,-0.013090278649428458,0.009603321121751524],[0.2060947304788111,0.00022380697601798635,0.01495181085429374,-0.00018919867679636354],[0.20433910444478925,0.011298907605687603,0.013158560275375816,0.010909071543705906],[0.19625700131951973,-3.704832088557734e-05,0.005038987764453551,-0.000447293908326693],[0.2019812710801031,-0.002300859475409089,0.01081209688293805,-0.0026736634495524297],[0.18197120092244196,-0.019130569566157968,-0.009264722448967175,-0.019551153493818356],[0.17815900772965354,-0.010579009915729612,-0.013051929639036907,-0.011005141373736285]],"revision":6},"E5":{"origin":"simulated","fixture":"ordinary leads, independent simulation","hole":"E5","pickup":"split","boardSeq":20,"id":"6/E5","reference_ok":true,"pickup_ok":true,"residual_uv":2,"samples":[[0.17720252227772726,0.0027721999271478515,-0.010644169586953498,0.0021291593968148226],[0.19071997209340266,0.007637067944840538,0.0028233332390185106,0.00699103904139637],[0.19383737946428461,-0.005755505988446514,0.005969542861070171,-0.006372863848596748],[0.1771138282897466,0.01096471661479576,-0.010756529796648642,0.01032033512457851],[0.18610691402640692,-0.0063580844048563,-0.0017381887340048863,-0.00696076981191943],[0.19551245254257274,-0.012359111282552794,0.007700913743872974,-0.012964571522362682],[0.18461941557967537,0.011928854268477193,-0.003243024987607708,0.011272303121997142],[0.18197681563923312,-0.009086965101947567,-0.005881479859581887,-0.00970673645958828],[0.18489993135592275,-0.005672557269989543,-0.0029826576021818596,-0.006314826334846067],[0.2038280623157792,-0.004145479607830059,0.015987170604899435,-0.004743200842246704],[0.17566936969543023,0.0008262171648143887,-0.012196800297269932,0.0002178233987463335],[0.20348387761712058,0.0037663807046796833,0.015630305656634497,0.0031527162166219737]],"revision":6},"E9":{"origin":"simulated","fixture":"ordinary leads, independent simulation","hole":"E9","pickup":"split","boardSeq":20,"id":"6/E9","reference_ok":true,"pickup_ok":true,"residual_uv":2,"samples":[[0.20901694812220367,0.04408463442598053,0.008809370317195121,0.007047274075697909],[0.2033146804482488,0.04528859057062119,0.00308274138374514,0.008217630254773695],[0.19068758350298093,0.04800779785989242,-0.009535221146998101,0.010961341858111377],[0.20411019993426543,0.03358356265661014,0.0039176421181654625,-0.0034870891275632226],[0.20878001262878632,0.05330563449719497,0.0085339093003962,0.01624437338355628],[0.21978619090772233,0.04079052597846471,0.019577049673537638,0.0037110164911793586],[0.1814442534253238,0.036743001327267655,-0.01881890053852079,-0.00028206172133164037],[0.20795098989127214,0.039120592323566135,0.007636715238610075,0.002049450055241514],[0.18169624313828964,0.05274039803887404,-0.01850887364517644,0.015673554871329095],[0.2167475204441227,0.023456893344625876,0.0165461062325462,-0.013607494399759168],[0.19394462262835788,0.0407354449906573,-0.0062499816064580885,0.003685698149188555],[0.20176138089673862,0.02380100672351432,0.0016122291150890804,-0.01325314618126646]],"revision":6},"E7":{"origin":"simulated","fixture":"ordinary leads, independent simulation","hole":"E7","pickup":"split","boardSeq":20,"id":"6/E7","reference_ok":true,"pickup_ok":true,"residual_uv":2,"samples":[[0.14529297162943713,-0.010226234987452117,-0.01772420419915697,-0.010788632291234043],[0.17918077490327744,0.019852676965126246,0.01620744606602816,0.019288668618178965],[0.1486440485820091,0.007578215069596422,-0.014424544162613016,0.007028110613199787],[0.1808919913627381,0.002433885740083487,0.01791533055996179,0.0018529952416391944],[0.1651229582963925,0.01418414510898297,0.0021243117833892287,0.013623210720056653],[0.14573202046629843,-0.01720252730190521,-0.01731279364380464,-0.01775946279346062],[0.14334808673606617,0.015622001356336342,-0.01973359962568729,0.015023325359454349],[0.17866756252731675,-0.01351037946174911,0.015697241660139544,-0.014063493223947093],[0.16800487620107538,0.011371783334770187,0.00503633040149486,0.01079698594242362],[0.15374043593725,-0.0004695545178899308,-0.009285528716362249,-0.0010014295899095915],[0.15414058248461004,-0.008132401990258768,-0.008894565334459075,-0.008681598133839143],[0.18054676589934512,0.0029534348498616355,0.01758010540421304,0.0023578451418921273]],"revision":6},"C7":{"origin":"simulated","fixture":"ordinary leads, independent simulation","hole":"C7","pickup":"split","boardSeq":20,"id":"6/C7","reference_ok":true,"pickup_ok":true,"residual_uv":2,"samples":[[0.2042247333510203,-0.004067565750750723,-0.00944525574489644,-0.0047711113520195175],[0.20890187861775983,0.0015796587705800898,-0.004737428545677647,0.0009113996890101686],[0.1971694507886806,0.01547570007770596,-0.016531533875348847,0.014810105460465291],[0.19815184660691448,-0.011132962082415529,-0.01555789502516304,-0.011780032085346987],[0.2212491676510335,0.013632252280823338,0.007546150677570456,0.012959231860394344],[0.2251780388799484,0.017997377124014023,0.011471589607389279,0.017318158172393103],[0.19503546334988792,0.015808843406346355,-0.018623759168894083,0.015165983562755631],[0.20252724203798209,-0.019096720050225335,-0.011155316651967095,-0.01977816677975282],[0.2227448888404503,0.014545843903656581,0.009060219893133218,0.013858944317034393],[0.20358430622116647,-0.0022473662996652186,-0.010175423715295243,-0.0029425563028476],[0.20286998865903536,-0.01371684074415487,-0.010869876619575392,-0.014385289870400837],[0.20091778612035907,0.0017760433069838257,-0.012769577039192407,0.00109566700353508]],"revision":6},"D5":{"origin":"simulated","fixture":"ordinary leads, independent simulation","hole":"D5","pickup":"split","boardSeq":20,"id":"6/D5","reference_ok":true,"pickup_ok":true,"residual_uv":2,"samples":[[0.2123437262568471,0.014862722023883092,-0.011926560782725209,0.014494927815938499],[0.21115172184019668,-0.008786469131363939,-0.013151668481370199,-0.009155161353220467],[0.23744266112518664,-0.0029595351379019656,0.013228440512804866,-0.0033354631947040865],[0.23119771277861925,-0.00846991924941458,0.006954819741984034,-0.008862353604281163],[0.2306290474885953,-0.010320317619037386,0.006360265083726457,-0.010692411904483317],[0.21692377718612554,0.012692239772435245,-0.007300914761514225,0.012310324307032824],[0.2372075379118655,-0.003401367355273726,0.01296446263403844,-0.0037415649496668965],[0.23974329082257312,-0.010172440644339706,0.015527587152934886,-0.010563744044766574],[0.22349179632363741,0.007524951618970816,-0.0007540768790807659,0.007154238286418348],[0.2203304608203393,0.014475152087056785,-0.003922386185693766,0.014109692810097715],[0.23825107649650093,-0.015843314336835602,0.013978341652598567,-0.0161916867374416],[0.21326892831285493,0.013115493898484876,-0.011017825796209212,0.01273762744349188]],"revision":6}},"load":{"rin":799244069.1769623,"cin":8.379366808681798e-12,"series":4707.326268376878,"stray":1.983092860120687e-12},"bodies":[{"ref":"C1","kind":"C","ends":["C7","D5"],"value":9.881516441976609e-08,"orientation":true,"revision":6,"source":"simulation"},{"ref":"R1","kind":"R","ends":["E9","E7"],"value":9992.861241399747,"orientation":true,"revision":6,"source":"simulation"},{"ref":"V1","kind":"V","ends":["B9","E5"],"value":1.0,"orientation":true,"revision":6,"source":"simulation"}],"cold":{"revision":6,"isolated":true,"off":true,"discharged":true,"reboundChecked":true,"sourceRemoved":true,"stimuliDisconnected":true},"dt":5e-05,"pairs":{"revision":6,"ohms":{"1-2":2998024.610976635,"1-3":4201784.443623059,"1-4":8439035.351618616,"1-5":228221.77821569087,"1-6":4581023.093578052,"1-7":7944171.2132095825,"1-8":8055844.951063917,"1-9":4994895.876302975,"1-10":3902399.615040488,"1-11":9204239.94622792,"1-12":3264936.7096329927,"2-3":4258134.382615332,"2-4":937766.0995945678,"2-5":1134803.2542177553,"2-6":3285052.1846913747,"2-7":3890966.98934584,"2-8":4605983.194645861,"2-9":6503847.446382411,"2-10":1914823.0427326993,"2-11":4498854.90726557,"2-12":7742386.836385522,"3-4":1809436.809508284,"3-5":3763364.8610678897,"3-6":5292827.694477189,"3-7":6616831.334567949,"3-8":7863022.341220274,"3-9":5166084.43654283,"3-10":923209.0781050286,"3-11":2835422.377457358,"3-12":6702300.190625504,"4-5":9032568.057277175,"4-6":3438561.266111458,"4-7":5997622.150780286,"4-8":8988946.393366847,"4-9":2386985.7682055845,"4-10":9776212.783443214,"4-11":5881454.261616574,"4-12":2668659.4915459347,"5-6":5132731.14079373,"5-7":2936411.0571867567,"5-8":6810921.584025595,"5-9":3715770.5936842025,"5-10":5513733.965355323,"5-11":2923359.3808739353,"5-12":4217041.062217837,"6-7":1789358.1013959579,"6-8":6856750.929014707,"6-9":7516163.311679258,"6-10":1971616.93179778,"6-11":2252471.6468573287,"6-12":6715704.591082871,"7-8":4891727.373565919,"7-9":314899.90236992465,"7-10":6883859.59321776,"7-11":4441109.196753833,"7-12":8416382.674393214,"8-9":3868763.5435082098,"8-10":824699.1563601433,"8-11":1342631.9426269715,"8-12":871084.3475473913,"9-10":6128642.372379149,"9-11":1318118.6907843698,"9-12":6745974.584194644,"10-11":6401292.092336418,"10-12":6905554.654052344,"11-12":4908673.005461231},"compensated":true}},"format":"BenchGuide-D-survey","title":"Filter 01 \u00b7 Simulation","out":"out"}
+function beginCaseF(s){
+ const stage=initial()
+ openFileD(stage,JSON.stringify(caseStartF),'inspection-6.json')
+ startBenchE(s,stage,'evidence')
+}
+function nextCaseF(s){
+ const b=benchE(s)
+ requireBG(b.pending&&s.w.waitingE,'Declare the change before taking new readings.')
+ const rev=b.pending.rev,doc=rev===6?recordingsE.before:rev===7?recordingsE.after:null
+ requireBG(doc&&doc.raw.revision===s.w.rev,'No later inspection is available for this example.')
+ addSurveyE(s,JSON.stringify(doc))
+}
+function openCaseF(s){
+ const f=s.e.product
+ goF(f,'records')
+ f.recordSource='case'
+ f.recordView='pins'
+}
+function caseMessageF(s,u){
+ if(s.e.product.recordSource!=='case'||s===u)return benchMessageE(u)
+ const i=benchFactsE(u.w)
+ if(!i.current)return benchMessageE(u)
+ if(i.finding==='contact')return ['One lead is not making contact','R1 is visible at E9, but the connection is poor. Check the lead before looking for a waveform.','warn']
+ if(i.finding==='performance')return ['Contact fixed, signal still too slow','DC passes. Inspect the step at 1 ms and compare the estimated curve. A larger capacitor or a parallel path could explain the delay.','warn']
+ if(i.accepted)return ['Both faults cleared in simulation','E9 makes contact and all four signal checks pass. Choose revision 7 to see what the first repair missed.','ok']
+ return benchMessageE(u)
+}
+const historyColumnsF=['Revision','Finding','Contact evidence','DC','Step','Gain','Phase','At 1 ms']
+const historyLabelsF={contact:'Poor contact',capacitance:'Wrong capacitance',identity:'Part mismatch',occupancy:'Missing lead',wiring:'Wiring mismatch',
+    polarity:'Reversed part',performance:'Response outside range',healthy:'All checks pass',unknown:'Uncertain evidence',stale:'Expired evidence',
+    short:'Supply short','possible-short':'Possible short'}
+const historyModesF=['dc','step','db','phase']
+function historyFieldsF(r){return [String(r.rev),r.title,r.contact,...r.results,r.point]}
+const readHistoryF=new WeakMap()
+function inspectionListF(z){
+ const now=reportedE(z)
+ if(!now)return []
+ // Read-only survey objects are replaced on import. Never mutate the current
+ // cursor, pin selection, checks or netlist when looking at earlier evidence.
+ const memo=readHistoryF.get(z)
+ if(memo?.now===now&&memo.report===z.report&&memo.rows.length===z.observed.length)return memo.rows
+ const rows=z.observed.map(raw=>{
+    const r=raw===now?z.report:diagnosisD(z.d,raw).r
+    const checks=r.checks||{}
+    const signal=!!(r.samples&&historyModesF.every(k=>checks[k]&&Array.isArray(r.samples[k])))
+    const results=historyModesF.map(k=>!signal?'—':checks[k].pass?'Pass':'Fail')
+    const contacts=Object.entries(r.graph.status||{})
+    const good=contacts.filter(([,q])=>q.state==='good').length
+    const poor=contacts.find(([,q])=>q.state==='poor')
+    const info=poor?poor[0]+' at '+leadRecordF(r,poor[0]):good+' of '+z.plan.keys.length+' good'
+    const title=historyLabelsF[r.finding]||'Review record'
+    const point=signal?r.samples.step[19].toFixed(3)+' V':'—'
+    const status=results.filter(v=>v==='Fail').length
+    const verdict=signal?(status?status+' of 4 signal checks failed':'All four signal checks pass'):'No usable signal trace'
+    return {rev:raw.revision,code:r.finding,title,results,point,signal,contact:info,verdict,
+        current:raw===now,scope:signal?{dc:r.samples.dc[0],step:r.samples.step.slice()}:null}
+ })
+ if(z.readOnly)readHistoryF.set(z,{now,report:z.report,rows})
+ return rows
+}
+function historyPairF(z,rows,selected){
+ const previous=rows.at(-2),current=rows.at(-1)
+ return z.trace?.accepted&&previous?.signal&&current?.signal&&
+    (selected===previous||selected===current)&&comparableCaptureF(z,z.observed.at(-2))?
+    [previous,current]:[selected]
+}
+function historyChartF(g,rows,selected,x,y,w){
+ const ink='#e2f6ef',mint='#6fedc0',gold='#ffce82',shade='#305554'
+ const at=19,values=rows.flatMap(row=>row.scope.step)
+ const low=Math.min(0,...values),high=Math.max(.001,...values)
+ const h=156+24*rows.length,x0=x+16,x1=x+w-16,y0=y+46+24*rows.length,y1=y+h-28
+ const X=i=>x0+(x1-x0)*i/(selected.scope.step.length-1)
+ const Y=v=>y1-(y1-y0)*(v-low)/(high-low)
+ g.rect(x,y,w,h,'#123332',11)
+ g.label(x0,y+24,'Step response',15,ink,600)
+ g.label(x1,y+24,'At 1 ms',13,ink,500,'end')
+ for(let j=0;j<6;j++)g.line(X((selected.scope.step.length-1)*j/5),y0,X((selected.scope.step.length-1)*j/5),y1,shade,1)
+ for(let j=0;j<=2;j++)g.line(x0,y0+(y1-y0)*j/2,x1,y0+(y1-y0)*j/2,shade,1)
+ g.line(X(at),y0-2,X(at),y1+1,'#b4d0c8',1.4)
+ rows.forEach((row,i)=>{
+    const old=rows.length===2&&i===0,active=selected===row
+    const stroke=old?gold:mint,pattern=old?'5 4':'',yy=y+49+i*24
+    g.path('M'+x0+' '+(yy-5)+'h21',stroke,2.6,'none',pattern)
+    g.label(x0+29,yy,'Rev '+row.rev+(active?' · selected':''),13,stroke,active?600:470)
+    g.label(x1,yy,row.point,14,stroke,580,'end',true)
+    const series=row.scope.step
+    g.path(series.map((v,j)=>(j?'L':'M')+X(j)+' '+Y(v)).join(''),stroke,active?2.8:2.1,'none',pattern)
+    g.circle(X(at),Y(series[at]),active?5:3.5,active?stroke:'#123332',active?'#123332':stroke,2)
+ })
+ g.label(x0,y+h-9,'50 µs',12,ink,500,'start',true)
+ g.label(X(at),y+h-9,'1 ms',12,ink,550,'middle',true)
+ g.label(x1,y+h-9,'3 ms',12,ink,500,'end',true)
+ return y+h
+}
+function drawHistoryF(g,u,x,y,w){
+ const z=u.w,t=toneF,b=benchE(u),rows=inspectionListF(z)
+ const selected=rows.find(v=>v.rev===b.reviewRev)||rows.at(-1)
+ y=titleBarF(g,x,y,w,'Inspection history',rows.length+' records')
+ y=teeF(g,x,y,w,'Select a revision to review its evidence. Only revision '+z.rev+' describes the current board.',14,440,t.muted)+12
+ for(let [idx,row] of rows.entries()){
+    const active=selected===row,ok=row.code==='healthy'
+    const tone=ok?t.teal:t.amber
+    const left=x+41,content=w-50
+    const caption='Revision '+row.rev+(row.current?'  ·  Current':'')
+    const n=wrap(row.title,content-41,16,true).length
+    const k=wrap(caption,content-41,13,true).length
+    const height=31+k*18+n*21
+    if(idx+1<rows.length)g.line(x+15,y+23,x+15,y+height+28,t.edge,1.75)
+    g.circle(x+15,y+23,13,active?tone:t.base,tone,1.6)
+    g.mid(x+15,y+23,String(idx+1),12,active?'#ffffff':tone,550)
+    g.rect(left-4,y,w-38,height-5,active?ok?'#e3f3eb':'#fcf0e0':'#ffffff',11,active?tone:t.edge,1)
+    g.para(left+10,y+19,content-34,caption,13,18,tone,k+1,550)
+    g.para(left+10,y+24+k*18,content-34,row.title,16,21,t.ink,n+1,590)
+    g.icon(active?'downF':'nextF',x+w-20,y+height/2-2,18,tone)
+    g.hit(left-4,y,w-38,height-5,'f-revision:'+row.rev,caption+'. '+row.title+'. '+row.verdict,10)
+    pressE(g,active)
+    y+=height+3
+ }
+ y+=9
+ y=titleBarF(g,x,y,w,'Revision '+selected.rev,selected.current?'Current inspection':'Earlier inspection')
+ y=teeF(g,x,y,w,'Contact · '+selected.contact,15,500,t.ink)+10
+ if(!selected.signal){
+    return noteF(g,x,y,w,'No usable waveform','The signal checks are unavailable on this revision. They do not count as passes.')
+ }
+ const names=['DC','Step','Gain','Phase']
+ for(let i=0;i<4;i++){
+    const span=w/4,ok=selected.results[i]==='Pass'
+    const at=x+span*i
+    g.rect(at+1,y,span-2,56,ok?t.mint:t.ochre,7)
+    g.mid(at+span/2,y+17,names[i],13,t.ink,500)
+    g.mid(at+span/2,y+38,selected.results[i],14,ok?t.teal:t.amber,600)
+ }
+ const pair=historyPairF(z,rows,selected)
+ y=historyChartF(g,pair,selected,x,y+67,w)
+ y=statLineF(g,x,y+5,w,'Steady voltage',selected.scope.dc.toFixed(4)+' V')
+ if(pair.length===2){
+    const other=pair[0],last=pair[1]
+    const message=other.results[0]==='Pass'&&other.results[1]==='Fail'&&last.results[1]==='Pass'?
+       'Both steady readings pass. The dashed curve misses the step check. The solid curve passes on the same scale.':
+       'Both traces use the same input load, probe pair, sampling grid and voltage scale.'
+    y=teeF(g,x,y+1,w,message,14,430,t.muted)+4
+ }else y=teeF(g,x,y+1,w,'Only this inspection is shown. The vertical scale fits its own trace.',14,430,t.muted)+4
+ return y
+}
+
+// Guided exercises use fresh, local examples. Names in this table are the
+// only values accepted from the URL. No file, command or value is decoded.
+const liveGuidesF=Object.freeze({
+ timer:{
+   title:'Raise the flag',icon:'clockF',setup:[],
+   steps:[
+    ['f-hot:0','Let soil dry','The plant is damp. Make it dry while the light stays bright.'],
+    ['f-mark:1','Rule met','The first dry reading is at 510 ms. Find when the filter catches up.'],
+    ['f-look','See inside','The wait starts at 520 ms. Follow the soil signal through the device.'],
+    ['f-mark:2','Output','The controller reads 1,006 out of 4,095. Jump to its first flag request.']
+   ],
+   end:'The request begins at 670 ms. The flag still needs time to move.'
+ },
+ shadow:{
+   title:'A brief shadow',icon:'moonG',setup:['f-hot:0','f-mark:1','f-try'],
+   steps:[
+    ['f-alt:duration:10','100 ms','The wait starts at 520 ms. Shorten the shadow from 500 to 100 ms.'],
+    ['f-alt:story:0','Wait resets','The flag request moved. Jump to the first change in the rule.'],
+    ['f-alt:story:1','Wait restarts','At 540 ms it gets too dark. When does the filter recover?'],
+    ['f-alt:story:2','Request starts','The rule holds again at 640 ms. Count a fresh 150 ms from there.']
+   ],
+   end:'The request moved from 670 to 790 ms. A 100 ms shadow cost 120 ms.'
+ },
+ response:{
+   title:'One volt hides a fault',icon:'pulseG',setup:['f-page:records','f-series:ad2'],
+   steps:[
+    ['f-fit-evidence','Fit the curve','DC looks fine. At 1 ms the output is only 0.096 V. Try a slower curve.'],
+    ['e-bmode:db','Gain','A fit can suggest extra capacitance. Check the gain for another clue.'],
+    ['f-survey:edit','Replay edit','The filter loses too much signal. Replay the simulated repair.'],
+    ['f-survey:fresh','New inspection','The previous readings have expired. Inspect the changed board.'],
+    ['e-bmode:phase','Phase','Now the output is 0.637 V at 1 ms. Compare the phase as well.']
+   ],
+   end:'The fresh checks agree. A curve by itself cannot identify a bad part.'
+ },
+ contact:{
+   title:'Same hole, new contact',icon:'pinF',setup:['f-page:records','f-series:contact'],
+   steps:[
+    ['f-survey:edit','Replay edit','B5 is occupied, but the contact measures 12.4 Ω. Replay reseating R1.'],
+    ['f-survey:fresh','New inspection','The old reading expired. A fresh inspection must check contact again.']
+   ],
+   end:'R1 is still at B5. The reading fell to 0.234 Ω. Occupancy alone missed it.'
+ },
+ probe:{
+   title:'The probe changes it',icon:'probe',setup:['f-page:probe'],
+   steps:[
+    ['f-meter:extra:0','0 pF','At 10 kHz the probe adds phase error. Remove the extra capacitance.'],
+    ['f-meter:extra:5','5 pF','Now try another lead. Add 5 pF and watch the shift at the circuit.'],
+    ['f-meter:hint:5','Try 3 kHz','The shift exceeds 5°. Try a lower frequency in this simulation.']
+   ],
+   end:'A different frequency changes the loading. It cannot recover the 10 kHz result.'
+ },
+ mask:{
+   title:'A misleading reading',icon:'pulseG',setup:['f-page:receiver'],
+   steps:[
+    ['f-lead:case:1','Hidden error','The new receiver looks promising. Try extra loading and a timing offset.'],
+    ['f-lead:bar:0','At the circuit','The display shows 4.822° of error. Check the circuit before trusting it.'],
+    ['f-lead:view:board','Inspect board','The circuit shifted by 5.097°. Trace the signal through the draft board.'],
+    ['f-lead:strip:6','Strip 6','Select the sixth input. Follow its copper to the amplifier.']
+   ],
+   end:'A better display can hide an error at the tap. This result stays withheld.'
+ },
+ rule:{
+   title:'A rule that will not fit',icon:'ruleF',setup:['f-page:teach'],
+   steps:[
+    ['f-show:answer:0','Off','Start with dry soil in the dark. We want the flag down.'],
+    ['f-show:answer:1','On','For damp soil in the dark, we want the flag up.'],
+    ['f-show:answer:1','On','Dry soil in bright light should also raise the flag.'],
+    ['f-show:answer:0','Off','Only one candidate is left. Ask for the flag down in damp, bright conditions.']
+   ],
+   end:'No single AND or OR fits these four examples. The design is unchanged.'
+ },
+ placement:{
+   title:'Another hole works',icon:'pinF',setup:['f-page:practice'],
+   steps:[
+    ['e-board:map','Holes','R1 starts at B5 in the plan. Open the hole map to try a different spot.'],
+    ['hole:C5','Use C5','Try C5 instead of the suggested B5. Both sockets share strip 5.'],
+    ['e-board:assemble','Place all','The other pins still fit. Fill the remaining holes in the simulation.'],
+    ['e-board:inspect','Check my build','The drawing is a plan. Inspect the assembled circuit separately.'],
+    ['e-board:probes','Probe points','The connections match. Find three unused sockets for the probes.']
+   ],
+   end:'The alternate layout works. The probes avoid all six occupied sockets.'
+ },
+ repair:{
+   title:'Catch a wrong repair',icon:'wrench',setup:['f-page:debug','f-fault:capacitance'],
+   steps:[
+    ['f-find','Find a check','The voltage settles correctly. Look for a more revealing check.'],
+    ['f-probe:db','Gain','The output rises too slowly. Compare gain across frequencies.'],
+    ['e-fix:0.1','Try 220 nF','Try a deliberately wrong part in this simulation. Watch the old readings.'],
+    ['e-recheck','Repeat checks','The readings expired. Did the replacement really fix the filter?'],
+    ['e-fix:1','Try 2.2 µF','That capacitor failed the recheck. Now try the planned value.'],
+    ['e-recheck','Repeat checks','Changing the part is only half the repair. Repeat all six checks.']
+   ],
+   end:'All six rechecks passed. The failed attempt stays in the repair trace.'
+ }
+})
+
+function guideReadF(f){
+ const q=f.guide
+ if(!q||!Object.hasOwn(liveGuidesF,q.name))return null
+ const path=liveGuidesF[q.name],n=path.steps.length
+ const step=path.steps[q.at]
+ return {path,name:q.name,at:q.at,n,done:!step,target:step?.[0],label:step?.[1]||'Explore',words:step?.[2]||path.end,
+    count:step?'Step '+(q.at+1)+' of '+n:'Completed'}
+}
+function guideSpokenF(f){
+ const g=guideReadF(f)
+ return g?g.path.title+'. '+g.count+'. '+g.words+(g.done?'':' Choose '+g.label+'.'):''
+}
+function guideExampleF(s,name,at=0){
+ const path=liveGuidesF[name]
+ requireBG(Object.hasOwn(liveGuidesF,name)&&Number.isInteger(at)&&at>=0&&at<=path.steps.length,'Unknown guided exercise.')
+ const previous=s.e.product
+ const f=makeWorkF(presetF('fern'))
+ // Only a new tab or the same, unedited practice session can enter here.
+ f.epoch=previous.epoch+1
+ s.e.product=f
+ examplesBySessionF.delete(s.e)
+ s.note=s.alert=''
+ for(let k of [...path.setup,...path.steps.slice(0,at).map(row=>row[0])]){
+    onActionF(s,k)
+    pauseF(f)
+ }
+ f.guide={name,at}
+ holdViewE(s)
+}
+function startGuideF(s,fragment){
+ if(typeof fragment!=='string'||!fragment.startsWith('#try-'))return false
+ const name=fragment.slice(5)
+ if(!Object.hasOwn(liveGuidesF,name))return false
+ guideExampleF(s,name)
+ return true
+}
+function leaveGuideF(s){
+ const f=s.e.product
+ if(!f.guide)return
+ delete f.guide
+ f.epoch++
+}
+function guideActionF(s,id,arg){
+ const f=s.e.product,g=guideReadF(f)
+ if(!g)return onActionF(s,id,arg)
+ if(id==='reader'||id==='dismiss'||id==='f-size')return onActionF(s,id,arg)
+ if(id==='walk:leave'){leaveGuideF(s);return}
+ if(id==='walk:previous')return guideExampleF(s,g.name,Math.max(0,g.at-1))
+ if(id==='walk:restart')return guideExampleF(s,g.name)
+ if(!g.done&&(id===g.target||id==='walk:next')){
+    const value=onActionF(s,g.target)
+    if(!s.alert){
+       pauseF(f)
+       f.guide.at++
+       f.epoch++
+    }
+    return value
+ }
+ // Free exploration always keeps the displayed circuit. Once it changes,
+ // the prepared path cannot overwrite an edit or congratulate a stale result.
+ leaveGuideF(s)
+ return onActionF(s,id,arg)
+}
+function guideBandF(g,s,z){
+ const a=guideReadF(s.e.product),t=shellG
+ const {w,x,iw}=z,r=w-x,small=w<800,compact=w<530
+ const color=a.done?'#075644':'#153d3b'
+ const pad=small?0:Math.min(290,Math.max(241,iw*.215))
+ const targetW=small?0:Math.min(196,Math.max(151,iw*.15))
+ const infoX=x+pad,infoW=small?iw:iw-pad-targetW-113
+ const size=w>=1190?17:15,lines=wrap(a.words,infoW-5,size,true).length
+ const h=small?(compact?93:94)+21*lines:Math.max(91,42+23*lines)
+ z.top=h+4
+ g.rect(0,0,w,h,color)
+ if(small){
+   g.label(x,27,a.path.title, w<360?15:17,'#ffffff',630)
+   g.label(r,27,a.count,13,'#b9e9dc',560,'end')
+   g.para(x,51,iw,a.words,size,21,'#ffffff',lines+1,460)
+   const by=h-48,prev=a.at?51:0
+   if(a.at)buttonF(g,x,by,44,'walk:previous','','dark','leftF','Previous step')
+   const end=compact?75:110
+   buttonF(g,r-end,by,end,a.done?'walk:restart':'walk:leave',a.done?'Replay':'Explore','glass','',a.done?'Repeat this exercise':'Move to free exploration')
+   buttonF(g,x+prev,by,iw-end-prev,a.done?'walk:leave':'walk:next',a.label,'orange',iw>318?'arrowF':'')
+ }else{
+   g.icon(a.done?'tickF':a.path.icon,x+17,h/2,24,'#9af3d3')
+   g.label(x+40,h/2-7,a.path.title,15,'#ffffff',560)
+   g.label(x+40,h/2+16,a.count+'  ·  Simulation',13,'#b9e9dc',540)
+   g.line(infoX-20,17,infoX-20,h-17,'#51706b')
+   g.para(infoX,h/2+size*.34-(lines-1)*11.5,infoW,a.words,size,23,'#ffffff',lines+1,480)
+   const cx=r-targetW-49,by=h/2-23
+   if(a.at)buttonF(g,cx-52,by,44,'walk:previous','','dark','leftF','Previous step',46)
+   buttonF(g,cx,by,targetW,a.done?'walk:leave':'walk:next',a.label,'orange','arrowF',a.done?'Explore the example freely':'Do this step. '+a.label,46)
+   buttonF(g,r-44,by,44,a.done?'walk:restart':'walk:leave','','glass',a.done?'undoF':'close',a.done?'Repeat this exercise':'Close the guide and keep exploring',46)
+ }
+ g.rect(0,h,w,4,'#c6d7d2')
+ g.rect(0,h,w*(a.done?1:a.at/a.n),4,'#07816d')
+}
+function markStepF(g,s){
+ const a=guideReadF(s.e.product)
+ if(!a||a.done)return
+ const key=g.buttons.filter(b=>b.id===a.target).sort((p,q)=>p.w*p.h-q.w*q.h)[0]
+ if(!key)return
+ const {x,y,w,h}=key
+ key.label='Current step. '+key.label
+ const radius=Math.min(11,key.r||7)
+ g.rect(x+1,y+1,w-2,h-2,'none',radius,'#ffffff',5)
+ g.rect(x+1,y+1,w-2,h-2,'none',radius,'#b34312',2.6)
+}
+// The pictures are actual local signals, artwork and placement geometry.
+function guideGraphF(g,x,y,w,h){
+ const s=createF()
+ goF(s.e.product,'records')
+ const u=recordSourceF(s)
+ const before=u.w.report.samples.step
+ recordActionsF(s,'f-survey:edit')
+ recordActionsF(s,'f-survey:fresh')
+ const after=u.w.report.samples.step
+ const t=shellG,ox=x+16,oy=y+34,dx=w-32,dy=h-61
+ const X=i=>ox+dx*i/(after.length-1),Y=value=>oy+dy*(1-value)
+ g.rect(x,y,w,h,t.stage,10)
+ for(let j=0;j<7;j++)g.line(ox+dx*j/6,oy,ox+dx*j/6,oy+dy,'#345654')
+ for(let j=0;j<=4;j++)g.line(ox,oy+dy*j/4,ox+dx,oy+dy*j/4,'#345654')
+ g.label(ox,y+22,'Voltage step',13,t.chalk,500)
+ g.label(x+w-16,y+22,'1 ms',13,t.chalk,500,'end',true)
+ g.line(X(19),oy-4,X(19),oy+dy+3,'#eaf3ed',1.35)
+ for(let [values,col,name,left,dash] of [[before,t.sun,'Before',ox,'5 4'],[after,t.mint,'After',ox+96,'']]){
+    const pts=values.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join('')
+    g.path(pts,col,2.4,'none',dash)
+    g.circle(X(19),Y(values[19]),4,t.stage,col,2.6)
+    g.line(left,y+h-14,left+16,y+h-14,col,2.4,dash)
+    g.label(left+23,y+h-10,name,13,col,500)
+ }
+}
+function guideArtF(g,i,x,y,w,h){
+ const f=makeWorkF(presetF())
+ if(i===0){
+    respondF(f,0,1,false)
+    sceneF(g,f.d,traceForF(f)[150],x,y,w,h)
+ }else if(i===1){
+    const u=currentE(practiceF(f)).s
+    u.w.placed={...u.w.plan.map}
+    u.view={yaw:-13,tilt:54,zoom:.934}
+    const n=g.buttons.length
+    g.rect(x,y,w,h,'#e0ebe3',12)
+    modelView(g,u,x+1,y+1,w-2,h-2,'build')
+    g.buttons.length=n
+ }else guideGraphF(g,x,y,w,h)
+}
+function guideListF(g,z,y){
+ const t=toneF,wide=z.iw>=878,gap=z.iw>=1120?28:18
+ const span=wide?(z.iw-2*gap)/3:z.iw,side=!wide&&span>=610
+ const ww=side?Math.min(380,span*.48):span
+ const h=ww*.475
+ y=teeF(g,z.x,y,z.iw,'Each guide opens a fresh simulation in a new tab. Use the orange button or follow the outline. Explore freely at any time.',15,430,t.muted)+14
+ const groups=[
+   ['Explore a device','timer','shadow','rule'],
+   ['Build and repair','placement','contact','repair'],
+   ['Read the signal','response','probe','mask']
+ ]
+ let bottom=y
+ for(let [i,[label,...items]] of groups.entries()){
+   const x=z.x+(wide?i*(span+gap):0)
+   const at=side?x+ww+gap:x, width=side?span-ww-gap:span
+   let b=side?y:y+h+13
+   guideArtF(g,i,x,y+(side?Math.max(0,(202-h)/2):0),ww,h)
+   g.label(at+1,b+21,label,19,t.ink,580)
+   b+=33
+   for(const id of items){
+      const path=liveGuidesF[id]
+      listChoiceF(g,at,b,width,'guide-link:'+id,path.title,'',path.icon)
+      g.buttons.at(-1).label=path.title+'. '+path.steps.length+' steps. Opens in a new tab.'
+      g.line(at,b+50,at+width,b+50,t.rule)
+      b+=54
+   }
+   bottom=Math.max(b,y+h)
+   if(!wide)y=bottom+21
+ }
+ return bottom+14
+}
+
 function mountD(){
  const s=createF(),byId=id=>document.getElementById(id)
+ if(window.location?.hash==='#case-01')openCaseF(s)
+ else startGuideF(s,window.location?.hash)
  const root=byId('app'),imageBox=byId('image'),controls=byId('controls'),picker=byId('picker'),video=byId('viewfinder')
  const reader=byId('readerInfo'),say=txt=>{byId('announce').textContent=txt}
  bootArtworkF()
@@ -15847,7 +17213,7 @@ function mountD(){
       const focus=document.activeElement,prior=focus?.dataset?.key,ordinal=focus?.dataset?.idx||0
       const oldCursor=focus?.selectionStart,sel=focus?.selectionEnd,scroll=focus?.scrollTop
       root.className=s.reader?'reader':''
-      view=renderScreen(s,s.reader?1080:root.clientWidth)
+      s.screenHeight=window.innerHeight;view=renderScreen(s,s.reader?1080:root.clientWidth)
       reader.className=s.reader?'':'sr'
       if(!quiet||s.reader)reader.innerHTML=renderA11y(s,view)
       if(!s.reader)imageBox.innerHTML=view.svg
@@ -15867,7 +17233,8 @@ function mountD(){
            position(typing,item)
            continue
         }
-        const el=document.createElement(field?(item.kind==='textarea'?'textarea':'input'):'button')
+        const guideLink=key.startsWith('guide-link:')&&Object.hasOwn(liveGuidesF,key.slice(11))
+        const el=document.createElement(field?(item.kind==='textarea'?'textarea':'input'):guideLink?'a':'button')
         const idx=counts[key]||0;counts[key]=idx+1
         el.dataset.key=key;el.dataset.idx=String(idx)
  if(item.roving!==undefined){el.tabIndex=item.roving?0:-1;el.setAttribute('aria-keyshortcuts','ArrowUp ArrowRight ArrowDown ArrowLeft Home End')}
@@ -15904,7 +17271,12 @@ function mountD(){
              label.htmlFor=el.id;label.textContent=item.label;list.appendChild(label)
            }
         }else{
-           el.type='button'
+           if(guideLink){
+             el.className='guide-link'
+             el.href='#try-'+key.slice(11)
+             el.target='_blank'
+             el.rel='noopener noreferrer'
+           }else el.type='button'
            if(s.reader)el.textContent=item.label
            if(typeof item.pressed==='boolean'){
              el.setAttribute('aria-pressed',String(item.pressed))
@@ -15998,6 +17370,7 @@ function mountD(){
     const files=e.dataTransfer.files
     if(files.length!==1){s.alert='Drop one project, circuit or data file at a time.';paint();return}
     const f=s.e.product
+    leaveGuideF(s)
     if(f.page!=='open'){
        if(f.page==='records'&&recordSourceF(s)===s&&s.w.waitingE)return readChosen(files[0])
        goF(f,'open');paint();window.scrollTo(0,0)
@@ -16120,9 +17493,9 @@ function mountD(){
    if(keyMove(s,key,e.key)){e.preventDefault();paint()}
  })
  byId('jump').onclick=e=>{e.preventDefault();if(!s.reader)dispatch('reader');else byId('heading')?.focus()}
- let width=root.clientWidth
+ let width=root.clientWidth,screenHeightF=window.innerHeight
  window.addEventListener('resize',()=>{
-    if(width!==root.clientWidth){width=root.clientWidth;drag=null;paint()}
+    if(width!==root.clientWidth||screenHeightF!==window.innerHeight){width=root.clientWidth;screenHeightF=window.innerHeight;drag=null;clearGestureF(s);paint()}
  })
  const closeAll=()=>{drag=null;pauseE(s);camera.stop();feed.close();guide.close();s.playing=false;s.tourPlaying=false}
  window.addEventListener('pagehide',closeAll)

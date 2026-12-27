@@ -1,0 +1,2 @@
+(footprint "Mount_1" (version 20240108) (generator "Ohmkind") (layer "F.Cu") (pad "" np_thru_hole circle (at 0 0) (size 2.7 2.7) (drill 2.7) (layers "*.Cu" "*.Mask"))
+)

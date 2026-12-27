@@ -84,6 +84,8 @@ function renderF(s,width,sim=false){
  if(s.e.product.page==='welcome')return welcomeF(s,width,sim)
  s.workWidthF=width
  const z=frameF(width),g=new Canvas(z.w),f=s.e.product,t=toneF
+ fitDeskF(s,z)
+ s.slidersF=[]
  s.margin=z.x;s.view=f.view;s.scopeRegion=s.valueRegion=s.gridRegion=s.sceneRegion=s.cameraBox=null
  s.cursor=f.at/399;s.count=400;s.cursorText=timeF((f.at+1)*tickF)
  navRailF(g,f,z,s.reader)
@@ -95,10 +97,10 @@ function renderF(s,width,sim=false){
    buttonF(g,z.x+z.iw-44,y+(h-44)/2,44,'dismiss','','quiet','close','Dismiss message')
    y+=h+14
  }
- const render=({teach:teachPageF,probe:probePageF,stock:stockPageF,records:recordsPageF,example:casePageF,debug:debugPageF,practice:assemblyF,replay:replayPageF,home:homeF,rule:rulesF,card:cardPageF,circuit:circuitPageF,check:checksF,code:controllerPageF,
+ const render=({receiver:receiverPageF,experiment:experimentPageF,teach:teachPageF,probe:probePageF,stock:stockPageF,records:recordsPageF,example:casePageF,debug:debugPageF,practice:assemblyF,replay:replayPageF,home:homeF,rule:rulesF,card:cardPageF,circuit:circuitPageF,check:checksF,code:controllerPageF,
     new:newPageF,shelf:shelfF,trial:trialF,open:openPageF,files:savePageF,timeline:patternPageF,insight:insightF,agent:agentPageF,inputs:sensorsF,lab:labPageF,more:pickerF,help:helpF,tune:limitsF,load:loadF})[f.page]
  const bottom=deskFootF(g,z,f,render(g,s,z,y)+15,s)
- const h=Math.ceil(Math.max(z.wide?768:545,bottom+9)),body=g.body
+ const h=Math.ceil(Math.max(z.fit?0:z.wide?768:545,bottom+9)),body=g.body
  g.body='';deskBaseF(g,z,h);g.add(body)
  return {w:z.w,h,svg:g.svg(h,sim),buttons:g.buttons,texts:g.texts,fields:g.fields}
 }

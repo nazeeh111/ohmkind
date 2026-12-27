@@ -1,0 +1,4 @@
+(sym_lib_table
+ (version 7)
+ (lib (name "Ohmkind")(type "KiCad")(uri "${KIPRJMOD}/Ohmkind.kicad_sym")(options "")(descr "Proposed receiver symbols"))
+)

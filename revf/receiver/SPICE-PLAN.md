@@ -1,0 +1,11 @@
+# External simulation cross-check
+
+The first dry run loaded the shared library and the two exported receiver decks. It established that ngspice 45.2 returned 301 AC points and 50,016 transient points. The calculations and earlier simulator results are already known. The following comparison is a numerical regression on the same linear models.
+
+1. Start with the [AC](lead-ac.cir) and [pulse](lead-step.cir) files as issued. Compare the native frequency grid with the analytic model and report the trace dimensions. Clock skew belongs to sampling. Apply it to the output after solving the electrical network.
+2. Compare the two complex voltages across all 24,576 previously stored frequency conditions. Use the same RC corners, source impedances and tap allowances. Compare the DC transfer, excluding the separate leakage and offset budget. Target a maximum absolute difference of 0.000001 in complex voltage per volt.
+3. Compare each of the 32 transient cases every 50 µs from 50 to 250 µs. The exported 1 ns edge differs from the reference solver's ideal step. Target 0.25 mV per volt agreement at the aligned samples. Report earlier differences separately. Require both the 5% aligned full-scale bound and the 5% early overshoot bound. Store the raw adaptive waveforms.
+4. Repeat the 33 pF substitution and the extra 3.5 pF stress example with opposite skew. The first must exceed 5° at the receiver. The second must exceed 5° at the circuit with a receiver error below 5°. No cancellation can authorize a measurement.
+5. Independently reconstruct the loaded passive filter in the two supplied WaveForms simulations. The hidden capacitance ratio of ten comes from the [fixture](../../reve/checks/sdk_pair.py). Do not fit to recorded outputs. Compare DC, all 60 step samples and complex response at the seven exact tones. Include a parallel path with equivalent total capacitance. Apply the original 1% resistor and 5% capacitor corners, with 20 mV DC, 50 mV step, 0.5 dB and 5° allowances. Expect a DC pass and dynamic failures before repair and a pass on every mode after repair. Report residuals even if below the allowances.
+
+All results are simulations. These tests establish no electrical safety, transfer calibration, op-amp stability or physical behavior. No live device is accessed.

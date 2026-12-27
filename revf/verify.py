@@ -40,7 +40,10 @@ def verify_review():
             if last is not None:ensure(paths<=last,'A prior reviewed file was dropped')
             last=paths
             if not ids:
-                ensure({'Ohmkind.html','Meet-Ohmkind.html','Ohmkind-Tour.html','Ohmkind-Lab.html','revf/PLAN.md','revf/PROBE-PLAN.md','revf/data/all.json','revf/RESULTS.md','revf/reviews/visual-response.md'}<=paths,'Review set incomplete')
+                ensure({'Ohmkind.html','Meet-Ohmkind.html','Ohmkind-Tour.html','Ohmkind-Lab.html','Ohmkind-Trace.html','revf/receiver/SPICE-PLAN.md','revf/receiver/native/readback.json','revf/data/trace.json','revf/PLAN.md','revf/PROBE-PLAN.md','revf/data/all.json','revf/RESULTS.md','revf/reviews/visual-response.md',
+                        'First-circuits.pdf','revf/reviews/followup.md','revf/study/PLAN.md','revf/receiver/PLAN.md','revf/study/first-run/results.json','revf/app/experiment.js',
+                        'revf/checks/tune.py','revf/tune.cjs','revf/examples/fern-timing.json','revf/data/timing.json','revf/distribute.py','revf/checks/starter.cjs','revf/receiver/sequence/report.json','revf/receiver/sequence/first/report.json',
+                        'revf/app/history.js','revf/data/inspection-history.json','revf/checks/history.cjs','revf/app/guide.js','revf/data/guides.json','revf/study/replay.json','revf/receiver/draft/record.json','revf/receiver/draft/lead/lead.kicad_pcb','revf/receiver/draft/lead/lead.kicad_sch'}<=paths,'Review set incomplete')
         ids.add(current)
         current=directory.get('parent')
     ensure(first in ids and len(ids)>=2,'No review ancestry')
@@ -57,7 +60,7 @@ def pictures():
     preview=data('previews')
     for k,name in [('desktopSHA256','Ohmkind.html'),('welcomeSHA256','Meet-Ohmkind.html')]:
         ensure(preview[k]==digest(root/name),'Screens were drawn from a different application')
-    ensure(len(preview['previews'])==24,'Incomplete set of previews')
+    ensure(len(preview['previews'])==45 and {'sequence.png','sequence-review.png','sequence-review-phone.png','guides.png','guides-phone.png','guided-assembly-phone.png','guided-shadow.png','guided-repair.png','guided-finish.png','desk.png','what-if.png','what-if-phone.png','threshold.png','receiver.png','receiver-board.png','tap.png'}<=set(preview['previews']),'Incomplete set of previews')
     for file,info in preview['previews'].items():
         path=here/'preview'/file
         ensure(path.parent==here/'preview' and path.suffix=='.png' and digest(path)==info['sha256'],'Preview changed')
@@ -72,25 +75,130 @@ def pictures():
     ensure(all({'ticks':f['ticks'],'rgba':f['rgba']}==r for f,r in zip(shots.values(),frames)),'Tour frame mismatch')
 
 
+def check_sequence(stamp):
+    folder=here/'receiver/sequence'
+    result=json.loads((folder/'report.json').read_text())
+    ensure(result['program']==stamp and result['plan']==digest(folder.parent/'SEQUENCE-PLAN.md'),'Wrong electrical replay')
+    ensure(result['passed'] and len(result['cases'])==12 and not result['errors'],'Electrical replay failed')
+    ensure(result['receiverWithheld']==result['contact']==result['controls']==12,'Fault or receiver control missing')
+    ensure(result['blocked']==result['repaired']==24 and result['refused']==60,'Recheck count changed')
+    ensure(set(result['files'])=={'adaptive.f64le.gz','measurements.json'},'Missing solver outputs')
+    for f,sha in result['files'].items():ensure(digest(folder/f)==sha,'Changed raw solve '+f)
+    ensure(digest(folder/'first/report.json')==result['firstReport']=='43dc329403227bfa55f89d6d0554daf4e60991da1c423edd031d666e3cf3faec','Original failure report changed')
+    for n,key in [('inputs.json.gz','observations'),('first/inputs.json.gz','initialInputs')]:
+        ensure(hashlib.sha256(gzip.decompress((folder/n).read_bytes())).hexdigest()==result[key],'Incorrect inputs '+n)
+    for p in result['cases'].values():
+        for branch in ['large','parallel']:
+            start,mid,final=p[branch]
+            ensure(start['finding']=='contact' and start['step1msV'] is None and not start['accepted'],'Premature waveform')
+            ensure(mid['checks']['dc'] and not mid['checks']['step'] and not mid['accepted'],'Missed slow response')
+            ensure(final['accepted'] and final['trace']['from']==1 and final['trace']['to']==3,'First failure lost')
+
+
+def recent(stamp):
+    check_sequence(stamp)
+    training=data('timing')
+    search=data('timing-search')
+    ensure(training['program']==stamp and training['plan']==digest(here/'TUNING-PLAN.md'),'Timing evidence from a different version')
+    ensure(training['training']==digest(here/'examples/fern-sensors.csv'),'Training sequence changed')
+    ensure(search['designs']==16281 and search['matching']==4 and search['selected']['passed'] and search['selected']['exact']==17,'Changed design search')
+    ensure([training[q]['exact'] for q in ['original','delay','selected']]==[0,180,271] and training['selected']['withinOneTick']==425,'Held-out comparison changed')
+    ensure(sum(training[k]['compiledRows'] for k in ['original','delay','selected'])==530400,'Controller replay incomplete')
+    snapshots=json.loads((here/'examples/fern-timing.json').read_text())['projects']
+    ensure([q['at'] for q in snapshots]==[221]*3 and all(q['csv']==(here/'examples/fern-sensors.csv').read_text() for q in snapshots),'Reopened recording changed')
+    history=data('inspection-history')
+    ensure(not history['physical'] and history['firstFailure']==6 and history['compared']==[7,8],'Mistaken comparison or verification')
+    ensure(len(history['refused'])>=10 and len(history['noncomparable'])==10 and len(history['files'])==5,'Insufficient evidence checks')
+    ensure([v['code'] for v in history['inspections']]==['contact','performance','healthy'],'Inspection history incomplete')
+    ensure([v['point'] for v in history['inspections']]==['—','0.096 V','0.637 V'],'Earlier signal incorrectly inferred')
+    ensure(history['inspections'][1]['results']==['Pass','Fail','Fail','Fail'] and history['inspections'][2]['results']==['Pass']*4,'Response diagnosis changed')
+    ensure([v['current'] for v in history['inspections']]==[False,False,True] and history['states'][-1]['accepted'],'Lost current inspection')
+    previous=data('viewport-before')
+    after=data('viewport-after')
+    ensure(previous['sha']=='4ca7033d08434e028286b40a4c4a9debc0add25519c504dd87dea79a5b031ac2' and after['sha']==stamp,'Viewport comparison changed')
+    sizes=lambda d:[(r['width'],r['height']) for r in d['cases']]
+    ensure(sizes(previous)==sizes(after) and len(set(sizes(after)))==13,'Inconsistent laptop sizes')
+    for snapshot,visible in [(previous,0),(after,13)]:
+        ensure(snapshot['above']==visible and sum(max(v['area'].values())<=v['height'] for v in snapshot['cases'])==visible,'Viewport comparison changed')
+    small=data('short-screens')
+    ensure(small['layouts']>=1698 and small['aboveFold']==1200 and small['targets']>=77000 and not small['issues'],'Laptop and tablet views')
+    book=data('labbook')
+    ensure(book['questions']==7 and book['choices']==17 and book['figures']==7 and book['guides']==9 and not book['browser'],'New exercises')
+    lessons=data('guides')
+    ensure(lessons['sha']==stamp and not lessons['browser'] and not lessons['hardware'],'Other application in guided exercise report')
+    ensure(len(lessons['runs'])==45 and len(lessons['refused'])>=11 and lessons['checks']==185,'Incomplete guide checks')
+    for width in (320,390,800,1024,1440):
+        rows={k['id']:k['rows'] for k in lessons['runs'] if k['width']==width}
+        ensure(len(rows)==9 and sum(len(m)-1 for m in rows.values())==37,'Guided step count')
+        ensure(rows['shadow'][-1]['time']==790 and rows['timer'][-1]['time']==670,'Guided event changed')
+        ensure(rows['placement'][-1]['pins']['R1.1']=='C5' and len(set(rows['placement'][-1]['probes']))==3,'Guided placement changed')
+        ensure(rows['contact'][1]['expired'] and rows['contact'][-1]['hole']=='B5','Guided record changed')
+        ensure(not rows['repair'][4]['accepted'] and rows['repair'][-1]['accepted'] and len(rows['repair'][-1]['tests'])==6,'Guided recheck changed')
+    trials=data('experiments')
+    ensure(trials['rawSha256']==hashlib.sha256(gzip.decompress((here/'data/experiments.json.gz').read_bytes())).hexdigest(),'Raw sample record')
+    ensure(len(trials['cases'])==66 and trials['restored']==132 and trials['peak_V']<.00025 and trials['samples']==82400,'Trial signal replay')
+    ensure(trials['shortest']==29 and trials['holdsChecked']>=800 and len(trials['denied'])>=20,'Hold controls')
+    ensure(trials['chronology']=={'transitions':{'original':[520,670],'changed':[520,540,640,790]},'shadow':100,'shortest':160,'below':150,'tiny':20},'Illustration does not match experiment')
+    ensure(not trials['hardware'] and not trials['browser'] and len(json.loads((here/'examples/fern-shadow.json').read_text())['projects'])==2,'Opening the pair')
+    tools=data('tools')
+    ensure(len(tools['cli'])>=30 and len(tools['stdio'])>=27 and len(tools['denied'])>=15 and tools['modelCalls']==0 and not tools['hardware'],'Tool checks')
+    from revf.study.grade import score
+    second=here/'study/first-run'
+    report=score(second)
+    ensure(report==json.loads((second/'results.json').read_text()) and report['first_program'] and report['passed'],'Study changed')
+    ensure(report['dc_blind']==12 and report['contact_localized']==12 and not report['errors'],'Location or hidden failures')
+    ensure(len(report['controls'])==18 and all(q['decision'] in ['stale','unknown','withheld'] for q in report['controls']),'Inconclusive controls')
+    replay=json.loads((here/'study/replay.json').read_text())
+    rerun=replay['result']
+    ensure(replay['current']==rerun['bundle']==stamp and replay['original']==report['bundle'] and not rerun['first_program'],'Incorrect replay program')
+    ensure(replay['sameVerdicts']==len(replay['times_ms'])==114 and replay['sameRepairHistories']==84,'Replay coverage')
+    ensure(rerun['interventions']==report['interventions'] and rerun['controls']==report['controls'] and not rerun['errors'],'Replay classifications')
+    for path in ('blind/observations.json.gz','scoring/followups.json.gz','scoring/key.json','scoring/rechecks.json'):
+        ensure(rerun['digests'][path]==report['digests'][path],'Changed observations or attempts')
+    # These imports contain only project code and read the packaged evidence.
+    receiver=here/'receiver'
+    sys.path.insert(0,str(receiver))
+    from boards_lead import check_saved
+    check_saved(receiver/'draft')
+    from readback import audit as audit_spice
+    cross=audit_spice(receiver/'native')
+    ensure(cross['frequency']['with_skew']==24576 and cross['samples']==2130720 and cross['waveforms']==41,'Independent SPICE coverage changed')
+    graph=data('trace')
+    ensure(graph['sha256']==digest(root/'Ohmkind-Trace.html') and graph['plotted']==2220 and graph['csvRows']==75 and not graph['issues'],'Trace worksheet changed')
+    read=lambda name:json.loads((receiver/(name+'.json')).read_text())
+    evidence=read('summary')
+    ensure(evidence['raw_sha256']==hashlib.sha256(gzip.decompress((receiver/'responses.json.gz').read_bytes())).hexdigest(),'Receiver response data changed')
+    ensure(evidence['ac']==24576 and evidence['independent']==2688 and evidence['stepCases']==32 and not evidence['hardware'] and not evidence['authorizes'],'Receiver study coverage')
+    ensure(evidence['worst']['crosscheck']<1e-8 and evidence['worst']['raw_deg']<4.5 and evidence['worst']['dc_mv']<20 and evidence['max_aligned']<.05 and evidence['early_overshoot']<.05,'Receiver model margins')
+    trap=evidence['witness']
+    ensure(abs(trap['node_deg'])>5>abs(trap['raw_deg']) and trap['admitted'] is False,'Cancellation example')
+    need=read('display')
+    ensure(need['comparisons']==168 and len(need['rows'])==21 and need['matching_copper_steps']==5858 and need['max_abs_numerical_error']<1e-8,'Display or copper changed')
+    ensure(all(not q['hardware'] and not q['permit'] for q in need['rows']) and any(q['reason']=='masked' for q in need['rows']),'Unexpected authorization')
+    check=read('netlist')
+    ensure(digest(receiver/'lead-ac.cir')==check['ac_sha256'] and abs(check['wrong_33pf_deg'])>5 and check['max_complex_error']<1e-8 and not check['external_spice'],'AC deck changed')
+
+
 def release():
     verify_prior()
     pictures()
     from revf.checks.labbook import verify as check_lessons
     ensure(check_lessons()==data('labbook'),'Lab book differs')
     stamp=digest(root/'Ohmkind.html')
+    recent(stamp)
     package=data('all')
     ensure(package['suite']=='all' and not package['hardware'] and not package['browser'] and not package['participants'],'Unsupported validation scope')
-    ensure(package['groups']==len(set(package['passed']))>=37,'Missing release checks')
+    ensure(package['groups']==len(set(package['passed']))>=55,'Missing release checks')
     for name,h in package['bundles'].items():ensure(digest(root/name)==h,'Tested bundle differs '+name)
     session=data('session')
     ensure(len(session['refused'])==15 and session['checks'] is session['surveys'] is False,'Session proof changed')
     examples=data('examples')
     ensure(len(examples['answers'])==90 and len(examples['models'])==10 and sum(p['count'] for p in examples['traces'])==4800,'Example checks missing')
     ui=data('screens')
-    ensure(ui['count']==len(ui['states'])>=121 and ui['total']>=5000 and ui['items']>=150000 and not ui['issues'] and not ui['ellipses'],'Layout coverage changed')
+    ensure(ui['count']==len(ui['states'])>=190 and ui['total']>=5000 and ui['items']>=150000 and not ui['issues'] and not ui['ellipses'],'Layout coverage changed')
     typ=data('previews')['typography']
-    ensure(not typ['messages'] and typ['files']==ui['count']*2 and typ['labels']>=14000,'Inconsistent typography review')
-    ensure(data('contrast')['views']==typ['files'] and data('contrast')['flagged']==0,'Contrast check changed')
+    ensure(not typ['messages'] and typ['files']==ui['count']*2 and typ['labels']>=23000,'Inconsistent typography review')
+    ensure(data('contrast')['views']==typ['files'] and data('contrast')['flagged']==0 and data('contrast')['disks']>=90 and data('contrast')['controls']==4,'Contrast check changed')
     frames=data('frames')
     ensure(len(frames['adjacent'])==137 and len(frames['runs'])==8 and frames['ticks']>0,'Animation tests missing')
     engine=data('engineering')

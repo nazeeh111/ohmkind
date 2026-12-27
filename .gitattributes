@@ -1,0 +1,10 @@
+# Offline evidence binds exact bytes across operating systems.
+* -text
+*.zip binary
+*.gz binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.html linguist-generated
+/revf/data/** linguist-generated
+/revf/preview/** linguist-generated

@@ -138,6 +138,7 @@ function probePageF(g,s,z,y){
     y=tabsBarF(g,x,y,w,[['f-meter:taps:1','One strip'],['f-meter:taps:2','Two strips']],'f-meter:taps:'+o.taps)+6
     y=teeF(g,x,y+4,w,'A lead or connector can add capacitance. Try switching between 0 and 1 pF at 100 kΩ and 10 kHz.',14,430,t.muted)+6
     y=ruleLineF(g,x,y,w)
+    y=actionButtonF(g,x,y,w,'f-page:receiver','Compare two receivers','soft','compareK')+11
     y=titleBarF(g,x,y,w,'How a reference helps')
     y=teeF(g,x,y,w,probeExplainF(),14,430,t.muted,10)+10
     if(q)y=actionButtonF(g,x,y,w,'f-meter:save','Save model as CSV','normal','save')

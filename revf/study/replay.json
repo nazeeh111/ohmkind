@@ -1,0 +1,404 @@
+{
+  "scope": "Replay of existing synthetic records, not a new cohort. Analysis time only.",
+  "original": "1e8433d02aff42991dd6ee720642bda5a04708a3a8dd462a0651290ab4934e73",
+  "current": "8a7df1fd4ba8373584d0a47df51b2e4230412b81f1c6963fd3352282e1ac5d69",
+  "sameVerdicts": 114,
+  "sameRepairHistories": 84,
+  "comparison": "every field except elapsed milliseconds in first decisions, every repair field",
+  "times_ms": {
+    "087811a0bbc4b603403c": 8.8084,
+    "d0d49856863b05139edd": 2.2078,
+    "59200e027c4457f6a2f0": 20.2711,
+    "9198242e8008cb3f8812": 4.6913,
+    "88adc322bd4bde995f7b": 3.8336,
+    "efef8015519d42bea66a": 0.4354,
+    "12bb2745ba90050220cd": 0.8137,
+    "6db9b14b173c586cf488": 0.752,
+    "f00e31921ba5afdf60a2": 0.5752,
+    "2d492216b1f57c7e9ab9": 0.473,
+    "8469bcccb9603ad88fa2": 3.9763,
+    "e46abcf52c48fdb11673": 0.7911,
+    "e981d15d3211cc25f583": 0.64,
+    "ddaf1172af72811d4fed": 0.5971,
+    "527e38c3d828c4a4dbc2": 0.8209,
+    "1a4d192de3dec3f65ab7": 1.2361,
+    "b6712d029d84491312f3": 0.3576,
+    "bf4a451c17e63b1b7af6": 0.5692,
+    "495eb60870ce3f6b3473": 0.4715,
+    "693b780ba386fc9d8b18": 1.0608,
+    "c6bf02d1417e29d1850f": 0.68,
+    "f3392944e35c3787e74a": 0.8831,
+    "be02edff006f84ae8dbb": 1.2154,
+    "89f2ba896c1282cf5105": 6.3407,
+    "2afb642ff10587a55099": 1.0714,
+    "fa3bb7ddfaef87423093": 0.3791,
+    "5abe53a7ed0eec0cdae9": 0.284,
+    "95b339846ab7dda794ae": 0.3199,
+    "703711ea0f6887be1f4c": 0.2885,
+    "ee9bff524d6a957fa8b2": 0.2329,
+    "3073b5f9f739acebde4c": 0.5978,
+    "317db4a7f5539f6eb787": 0.5104,
+    "9997f844c65bdc61eef3": 0.6897,
+    "985acfc657cfd53020c3": 0.894,
+    "1eddc19a38ced8f632ba": 0.5732,
+    "08cda7bb4e180b7f1810": 0.7134,
+    "95e948ff925f9799e419": 6.0508,
+    "6a4982e5d57a91f528f1": 0.5995,
+    "e381739dab8760fd2801": 373.5305,
+    "7ff3c4574f581b5484ff": 0.5377,
+    "d65c361ee9b9c2a8ef6f": 0.3614,
+    "becaa3568f36207d7aa6": 501.5653,
+    "3fcefae1c2c73564eb0c": 1.447,
+    "a20dc60961b2095dbe28": 5.7137,
+    "40dac6d39b9e97e66a5a": 1.9357,
+    "c71587967d86d5cddb80": 2.099,
+    "fdbc014da2dc868d149b": 437.6435,
+    "e4ff8285e9f1dfcd5238": 37.5059,
+    "b588d2fc2651c514432a": 30.0382,
+    "8dc3b55f7c99fedae92c": 110.9744,
+    "445d6d470b994727c854": 209.8129,
+    "1a995db1ffb4289b8b3c": 1.7594,
+    "9dd42d4c8a3a451b6fe9": 15.8565,
+    "6a33faea0eed603bc343": 206.7744,
+    "a88b818d22b6973d4736": 319.0008,
+    "b971f22caba36f862565": 0.6213,
+    "7322bfd928bdefa3707d": 1.1265,
+    "b26f42bce58a6954a1b8": 101.4147,
+    "44f8088f89b51faf7b11": 0.5007,
+    "01841bd37c4246c08ed1": 3.1438,
+    "ce24a291f1ab74fdd8e1": 542.7748,
+    "e74e1d4203aa5b19023c": 76.3337,
+    "eee593e74e9e79a8e3bc": 0.5842,
+    "415f78e4640b198727a7": 15.9168,
+    "c3d464009d7c54bca370": 0.7056,
+    "d0485b7bf0d1a4b7cec8": 266.6409,
+    "d159d87ed61c3976211a": 1.0691,
+    "c597a83377597478d4c9": 176.1631,
+    "6150f478af6606322398": 4.6616,
+    "7c3cd5b9eac5213cf9c2": 1.8705,
+    "4dfffd3927c7b34c7842": 0.7549,
+    "27e3ff3703463c588408": 44.9032,
+    "0f4b83301469170e588d": 2.4825,
+    "0f73d28c71a95e7ab4ba": 4.3726,
+    "32c7731e9dd6a6f2dc70": 3.5828,
+    "0af2a97a0fc9ebbaf3a8": 5.0235,
+    "1e3b06b74fbc4d56f873": 0.6221,
+    "28e611df915707ed0034": 0.5089,
+    "0fd304d616bf8d59b9fe": 3.1746,
+    "c13bab5dd01e166573a1": 0.4786,
+    "6f298200ee9269a42f6b": 0.4473,
+    "8f7b8db9e7d24cf6f3d8": 471.6917,
+    "62d30cae49f46e47bc62": 199.2687,
+    "6d56e352dd67fb294f4e": 0.8096,
+    "0a99afa34dc9120c3aad": 8.4331,
+    "b2aacfc0f8e1dccc8192": 0.747,
+    "15957633224871f4f5d6": 23.6357,
+    "f804f8b2a1b6d6b18d45": 9.7168,
+    "9d10b881b66a96cc4cdb": 5.8708,
+    "67f7003d0be4fb4acd2e": 0.4806,
+    "9beb6fbf3075243652b9": 1.7147,
+    "bc5068b57d5c775be95e": 0.7888,
+    "749362268d64f803783a": 4.5451,
+    "f230b8462dbf3568f7a5": 0.6409,
+    "539db7d8cdc644be386f": 555.6774,
+    "5841af3a7682624cd393": 1.1845,
+    "47cae95e442d87571efc": 0.905,
+    "5ede1150bbf6a02102e1": 1.2233,
+    "edaa3f7b4818e07bfb6c": 0.4965,
+    "39a5043b9db9a57df1a7": 3.8468,
+    "8e05b97a1aaf93ad3e7d": 72.0997,
+    "f71ba4bef29742e439f1": 363.7371,
+    "df6f2fd35dcbe069772e": 14.0959,
+    "b8288e432b4fdb259fcc": 4.7371,
+    "9aa3babe394367c831a9": 2.2684,
+    "20e64a74d06ac37af1eb": 0.4244,
+    "2a5cdb2b6c329c76b466": 503.1775,
+    "d5e17e7e6ff009e056cf": 3.4086,
+    "df3f4e3f41b0859bf5d1": 0.5965,
+    "5d6ac635e7fa3b0ba6a7": 473.009,
+    "d2ab4e1083e3012d34f2": 0.7322,
+    "54ea4444c2284ea7144b": 0.4534,
+    "e5db6f72ec717031fdcf": 4.2777,
+    "b996025a51d02f05d81d": 350.2889
+  },
+  "result": {
+    "first_program": false,
+    "bundle": "8a7df1fd4ba8373584d0a47df51b2e4230412b81f1c6963fd3352282e1ac5d69",
+    "physical": false,
+    "participants": 0,
+    "limits": {
+      "accuracy": 0.9,
+      "coverage": 0.95,
+      "false_alarm": 0.05,
+      "missed_shorts": 0,
+      "p95_ms": 2000
+    },
+    "families": {
+      "passive": {
+        "count": 32,
+        "correct": 32,
+        "accuracy": 1.0,
+        "coverage": 1.0,
+        "withheld": 0,
+        "false_alarms": 0,
+        "healthy": 4,
+        "missed_shorts": 0,
+        "misses": 0,
+        "faults": 28,
+        "p50_ms": 1.1845,
+        "p95_ms": 437.6435,
+        "max_ms": 555.6774,
+        "decisions": {
+          "capacitance -> capacitance": 4,
+          "contact -> contact": 4,
+          "healthy -> healthy": 4,
+          "occupancy -> occupancy": 4,
+          "performance -> performance": 4,
+          "polarity -> polarity": 4,
+          "short -> short": 4,
+          "wiring -> wiring": 4
+        },
+        "goals_met": true
+      },
+      "active": {
+        "count": 32,
+        "correct": 32,
+        "accuracy": 1.0,
+        "coverage": 1.0,
+        "withheld": 0,
+        "false_alarms": 0,
+        "healthy": 4,
+        "missed_shorts": 0,
+        "misses": 0,
+        "faults": 28,
+        "p50_ms": 1.2154,
+        "p95_ms": 473.009,
+        "max_ms": 542.7748,
+        "decisions": {
+          "capacitance -> capacitance": 4,
+          "contact -> contact": 4,
+          "healthy -> healthy": 4,
+          "occupancy -> occupancy": 4,
+          "performance -> performance": 4,
+          "polarity -> polarity": 4,
+          "short -> short": 4,
+          "wiring -> wiring": 4
+        },
+        "goals_met": true
+      },
+      "multistage": {
+        "count": 32,
+        "correct": 32,
+        "accuracy": 1.0,
+        "coverage": 1.0,
+        "withheld": 0,
+        "false_alarms": 0,
+        "healthy": 4,
+        "missed_shorts": 0,
+        "misses": 0,
+        "faults": 28,
+        "p50_ms": 4.2777,
+        "p95_ms": 501.5653,
+        "max_ms": 503.1775,
+        "decisions": {
+          "capacitance -> capacitance": 4,
+          "contact -> contact": 4,
+          "healthy -> healthy": 4,
+          "occupancy -> occupancy": 4,
+          "performance -> performance": 4,
+          "polarity -> polarity": 4,
+          "short -> short": 4,
+          "wiring -> wiring": 4
+        },
+        "goals_met": true
+      },
+      "all": {
+        "count": 96,
+        "correct": 96,
+        "accuracy": 1.0,
+        "coverage": 1.0,
+        "withheld": 0,
+        "false_alarms": 0,
+        "healthy": 12,
+        "missed_shorts": 0,
+        "misses": 0,
+        "faults": 84,
+        "p50_ms": 1.7147,
+        "p95_ms": 473.009,
+        "max_ms": 555.6774,
+        "decisions": {
+          "capacitance -> capacitance": 12,
+          "contact -> contact": 12,
+          "healthy -> healthy": 12,
+          "occupancy -> occupancy": 12,
+          "performance -> performance": 12,
+          "polarity -> polarity": 12,
+          "short -> short": 12,
+          "wiring -> wiring": 12
+        },
+        "goals_met": true
+      }
+    },
+    "errors": [],
+    "controls": [
+      {
+        "id": "2d492216b1f57c7e9ab9",
+        "case": "old-frame",
+        "decision": "withheld"
+      },
+      {
+        "id": "ddaf1172af72811d4fed",
+        "case": "unprobed",
+        "decision": "unknown"
+      },
+      {
+        "id": "b6712d029d84491312f3",
+        "case": "old-frame",
+        "decision": "withheld"
+      },
+      {
+        "id": "495eb60870ce3f6b3473",
+        "case": "charged",
+        "decision": "unknown"
+      },
+      {
+        "id": "c6bf02d1417e29d1850f",
+        "case": "unprobed",
+        "decision": "unknown"
+      },
+      {
+        "id": "3fcefae1c2c73564eb0c",
+        "case": "missing-identity",
+        "decision": "unknown"
+      },
+      {
+        "id": "40dac6d39b9e97e66a5a",
+        "case": "unprobed",
+        "decision": "unknown"
+      },
+      {
+        "id": "c71587967d86d5cddb80",
+        "case": "old-capture",
+        "decision": "stale"
+      },
+      {
+        "id": "b26f42bce58a6954a1b8",
+        "case": "charged",
+        "decision": "unknown"
+      },
+      {
+        "id": "01841bd37c4246c08ed1",
+        "case": "missing-identity",
+        "decision": "unknown"
+      },
+      {
+        "id": "e74e1d4203aa5b19023c",
+        "case": "old-capture",
+        "decision": "stale"
+      },
+      {
+        "id": "415f78e4640b198727a7",
+        "case": "unsettled",
+        "decision": "unknown"
+      },
+      {
+        "id": "27e3ff3703463c588408",
+        "case": "unsettled",
+        "decision": "unknown"
+      },
+      {
+        "id": "0f4b83301469170e588d",
+        "case": "missing-identity",
+        "decision": "unknown"
+      },
+      {
+        "id": "c13bab5dd01e166573a1",
+        "case": "charged",
+        "decision": "unknown"
+      },
+      {
+        "id": "bc5068b57d5c775be95e",
+        "case": "old-capture",
+        "decision": "stale"
+      },
+      {
+        "id": "47cae95e442d87571efc",
+        "case": "unsettled",
+        "decision": "unknown"
+      },
+      {
+        "id": "20e64a74d06ac37af1eb",
+        "case": "old-frame",
+        "decision": "withheld"
+      }
+    ],
+    "healthy_on_control": 0,
+    "contact_sites": [
+      {
+        "expected": "R1.2",
+        "called": "R1.2"
+      },
+      {
+        "expected": "C1.2",
+        "called": "C1.2"
+      },
+      {
+        "expected": "C1.2",
+        "called": "C1.2"
+      },
+      {
+        "expected": "C1.1",
+        "called": "C1.1"
+      },
+      {
+        "expected": "C1.1",
+        "called": "C1.1"
+      },
+      {
+        "expected": "R1.2",
+        "called": "R1.2"
+      },
+      {
+        "expected": "R1.1",
+        "called": "R1.1"
+      },
+      {
+        "expected": "C1.1",
+        "called": "C1.1"
+      },
+      {
+        "expected": "R1.2",
+        "called": "R1.2"
+      },
+      {
+        "expected": "R1.1",
+        "called": "R1.1"
+      },
+      {
+        "expected": "R1.1",
+        "called": "R1.1"
+      },
+      {
+        "expected": "C1.2",
+        "called": "C1.2"
+      }
+    ],
+    "contact_localized": 12,
+    "dc_blind": 12,
+    "interventions": {
+      "logged": 96,
+      "wrong_replacements": 12,
+      "wrong_accepted": 0,
+      "verified": 84
+    },
+    "passed": true,
+    "digests": {
+      "blind/first.json": "14661ba2c932cafde5ca4f47219c1bfb64eff2c8b2b6e15ac72dcc0cb9821f7a",
+      "blind/observations.json.gz": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
+      "blind/receipt.json": "3f8e7b9eef56ade1add77abfb0fe50e9bbf8c257e3b870df24f5332f88fcd167",
+      "scoring/followups.json.gz": "6d2503cb2403565a05a7dd13981e6a0dcbe94b2a16de1e1b84014010af914066",
+      "scoring/key.json": "2418c9a9b2e0d76e031d33b662039b10e2b5d27acff755ae9aea3dd5f278d66f",
+      "scoring/rechecks.json": "24e7cc279c63764260875c5944b391eeb263f419165bfc7da81ee2e516fc6def"
+    }
+  }
+}

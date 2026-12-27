@@ -1,0 +1,51 @@
+{
+  "format": "Ohmkind-change-1",
+  "base": {
+    "revision": 1,
+    "device": {
+      "name": "Fern friend",
+      "lanes": [
+        {
+          "id": "soil",
+          "side": "low",
+          "trip": 30,
+          "r": 10000,
+          "c": 2200,
+          "polar": true
+        },
+        {
+          "id": "light",
+          "side": "high",
+          "trip": 35,
+          "r": 10000,
+          "c": 2200,
+          "polar": true
+        }
+      ],
+      "logic": "all",
+      "output": "flag",
+      "wait": 150,
+      "noise": 100,
+      "deadline": 450,
+      "release": 500,
+      "size": "small",
+      "moves": {},
+      "locked": []
+    }
+  },
+  "reason": "Matches all 400 samples in the supplied CSV at 17 modeled component settings. All 102 behavior tests passed in simulation. Try separate inputs before keeping this change.",
+  "edits": [
+    {
+      "control": "hold",
+      "value": "180"
+    },
+    {
+      "control": "A.ohms",
+      "value": "13000"
+    },
+    {
+      "control": "B.ohms",
+      "value": "15000"
+    }
+  ]
+}

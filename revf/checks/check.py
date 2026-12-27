@@ -13,7 +13,7 @@ base=Path(__file__).resolve().parents[1]
 root=base.parent
 data=base/'data'
 py=[sys.executable,'-B']
-bundles=['Ohmkind.html','Meet-Ohmkind.html','Ohmkind-Tour.html','BenchGuide-E.html','BenchGuide-D.html']
+bundles=['Ohmkind.html','Meet-Ohmkind.html','Ohmkind-Tour.html','Ohmkind-Lab.html','Ohmkind-Trace.html','BenchGuide-E.html','BenchGuide-D.html']
 
 
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -76,13 +76,31 @@ def execute(args):
             need(digest(paired)==hold,'Receiver overwrote an old file')
         for name,description in [
             ('decisions','Threshold, timer and file checks'),('journeys','Device journeys and revisions'),
-            ('records','Separate bench observations and repair reports'),('flow','Alternate placement, localization and recheck'),
+            ('records','Separate bench observations and repair reports'),('history','Three inspections, two edits and saved rechecks'),
+            ('flow','Alternate placement, localization and recheck'),
             ('session','Reload a full shelf with two exact traces'),('teach','Enumerate example rules and check linked samples'),('cases','Recalculate each individual test'),('tools','CLI and stdio tools')]:
             if full or name not in ['cases','tools']:
                 run(description,node(name,*keep))
         run('Filter shelf and independent half-power roots', [*py,'revf/checks/stock.py',*keep])
         run('Nodal probe audit and synthetic paired-reference trials', [*py,'revf/checks/probe.py',*keep])
-        modes=['general','welcome','controls','probe','records','stock','cases','design','drop','shelf','discovery','reduce'] if full else ['general','welcome','controls']
+        if full:
+            run('Regenerate frequency and step study', [*py,'revf/receiver/lead.py',*keep])
+            run('Linear SPICE circuit readback', [*py,'revf/receiver/netlist.py',*keep])
+            run('Read back the receiver draft and reject a missing path', [*py,'revf/receiver/boards_lead.py','revf/receiver/draft','--check'])
+        run('Compare receiver readings and copper against the app', [*py,'revf/receiver/ui_check.py',*keep])
+        run('Short screen key controls',node('viewport',*keep))
+        run('Reproduce the independent comparison worksheet',['node','revf/receiver/trace.cjs'])
+        run('Comparison gestures, points and CSV',node('trace',*keep))
+        if full:run('Read back raw ngspice outputs and repeat loaded checks',[*py,'revf/receiver/readback.py'])
+        run('Workbook and live exercise routes', [*py,'revf/checks/labbook.py'])
+        run('Guided simulation entry and exit',node('guide-mount'))
+        if full:
+            run('Independent exercise and control comparisons',node('guides',*keep))
+            run('Compare diagnostic decisions before and after guides',[*py,'revf/study/replay.py',*keep])
+        run('Original and changed sequences with independent replay', [*py,'revf/checks/experiment.py',*keep])
+        if full:
+            run('Two-dimensional layout coverage',node('short',target/'windows',*keep))
+        modes=['experiment','general','welcome','controls','probe','records','stock','cases','design','drop','shelf','discovery','reduce'] if full else ['general','welcome','controls','experiment']
         for mode in modes:
             run('Simulated controls · '+mode,node('mount',*(['--'+mode] if mode!='general' else []),*(['--cache'] if mode!='general' else [])))
         if full:
@@ -91,7 +109,7 @@ def execute(args):
             run('Layout and projected type',node('screens',target/'views',*keep))
             screen=json.loads((target/'views/screen-check.json').read_text())
             need(not screen['issues'] and not screen['ellipses'] and screen['count']>=107,'Screen quality regression')
-            colors=json.loads(run('Sample flat text contrast', [*py,'revd/checks/contrast.py',target/'views']))
+            colors=json.loads(run('Sample flat text contrast', [*py,'revf/checks/colors.py',target/'views']))
             need(colors['sampled_labels']>0 and not colors['flagged'],'Text contrast changed')
             if args.record:(data/'contrast.json').write_text(json.dumps(colors,indent=2)+'\n')
             run('Rebuild the product tour from current simulation',['node','revf/brand/film.cjs',target/'film'])

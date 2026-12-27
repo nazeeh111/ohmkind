@@ -1,0 +1,60 @@
+{
+  "layouts": 1698,
+  "targets": 78681,
+  "labels": 152181,
+  "projection": 5562,
+  "aboveFold": 1200,
+  "issues": [],
+  "browser": false,
+  "hardware": false,
+  "frames": [
+    {
+      "name": "home",
+      "w": 1366,
+      "h": 768,
+      "document": 836
+    },
+    {
+      "name": "signal",
+      "w": 1280,
+      "h": 640,
+      "document": 708
+    },
+    {
+      "name": "rise",
+      "w": 1440,
+      "h": 810,
+      "document": 878
+    },
+    {
+      "name": "inside",
+      "w": 1024,
+      "h": 640,
+      "document": 715
+    },
+    {
+      "name": "path",
+      "w": 1600,
+      "h": 900,
+      "document": 952
+    },
+    {
+      "name": "chime",
+      "w": 980,
+      "h": 640,
+      "document": 715
+    },
+    {
+      "name": "fan",
+      "w": 1440,
+      "h": 900,
+      "document": 905
+    },
+    {
+      "name": "sensor",
+      "w": 1366,
+      "h": 650,
+      "document": 718
+    }
+  ]
+}

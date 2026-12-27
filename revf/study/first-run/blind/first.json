@@ -1,0 +1,2620 @@
+{
+  "087811a0bbc4b603403c": {
+    "decision": "short",
+    "pin": "V1.1",
+    "nodes": {
+      "E1.1": 4,
+      "E1.2": 5,
+      "E1.3": 12,
+      "E1.4": 5,
+      "R1.1": 5,
+      "R1.2": 12,
+      "V1.1": 5,
+      "V1.2": 5,
+      "C1.1": 12,
+      "C1.2": 5
+    },
+    "checks": {},
+    "ms": 43.4693
+  },
+  "d0d49856863b05139edd": {
+    "decision": "short",
+    "pin": "V1.1",
+    "nodes": {
+      "C1.1": 2,
+      "C1.2": 8,
+      "R1.1": 8,
+      "R1.2": 2,
+      "V1.1": 8,
+      "V1.2": 8
+    },
+    "checks": {},
+    "ms": 10.31
+  },
+  "59200e027c4457f6a2f0": {
+    "decision": "capacitance",
+    "pin": "C1.1",
+    "nodes": {
+      "V1.1": 6,
+      "V1.2": 8,
+      "R1.1": 6,
+      "R1.2": 2,
+      "E1.1": 1,
+      "E1.2": 8,
+      "E1.3": 2,
+      "E1.4": 8,
+      "C1.1": 2,
+      "C1.2": 8
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.39244410690406695,
+        "index": 10
+      },
+      "db": {
+        "pass": false,
+        "excess": 8.226363808170824,
+        "index": 6
+      },
+      "phase": {
+        "pass": false,
+        "excess": 23.08579265028277,
+        "index": 3
+      }
+    },
+    "ms": 438.7597
+  },
+  "9198242e8008cb3f8812": {
+    "decision": "polarity",
+    "pin": "C1.1",
+    "nodes": {
+      "C1.1": 3,
+      "C1.2": 6,
+      "C2.1": 4,
+      "C2.2": 3,
+      "R1.1": 5,
+      "R1.2": 6,
+      "V1.1": 5,
+      "V1.2": 3,
+      "R2.1": 6,
+      "R2.2": 4
+    },
+    "checks": {},
+    "ms": 1.1197
+  },
+  "88adc322bd4bde995f7b": {
+    "decision": "performance",
+    "pin": null,
+    "nodes": {
+      "V1.1": 10,
+      "V1.2": 5,
+      "R1.1": 10,
+      "R1.2": 2,
+      "C1.1": 2,
+      "C1.2": 5
+    },
+    "checks": {
+      "dc": {
+        "pass": false,
+        "excess": 0.23071564118036658,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.17541885364603693,
+        "index": 58
+      },
+      "db": {
+        "pass": false,
+        "excess": 2.0129498964966217,
+        "index": 1
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 11.391
+  },
+  "efef8015519d42bea66a": {
+    "decision": "short",
+    "pin": "V1.1",
+    "nodes": {
+      "V1.1": 3,
+      "V1.2": 3,
+      "R2.1": 9,
+      "R2.2": 8,
+      "C2.1": 8,
+      "C2.2": 3,
+      "R1.1": 3,
+      "R1.2": 9,
+      "C1.1": 9,
+      "C1.2": 3
+    },
+    "checks": {},
+    "ms": 0.7604
+  },
+  "12bb2745ba90050220cd": {
+    "decision": "contact",
+    "pin": "R1.2",
+    "nodes": {
+      "C1.1": 10,
+      "C1.2": 3,
+      "V1.1": 6,
+      "V1.2": 3,
+      "R1.1": 6,
+      "R1.2": null,
+      "E1.1": 1,
+      "E1.2": 3,
+      "E1.3": 10,
+      "E1.4": 3
+    },
+    "checks": {},
+    "ms": 0.4777
+  },
+  "6db9b14b173c586cf488": {
+    "decision": "contact",
+    "pin": "C1.2",
+    "nodes": {
+      "R1.1": 10,
+      "R1.2": 5,
+      "V1.1": 10,
+      "V1.2": 6,
+      "C1.1": 5,
+      "C1.2": null
+    },
+    "checks": {},
+    "ms": 0.7634
+  },
+  "f00e31921ba5afdf60a2": {
+    "decision": "occupancy",
+    "pin": "R1.1",
+    "nodes": {
+      "C1.1": 4,
+      "C1.2": 11,
+      "R1.2": 4,
+      "V1.1": 7,
+      "V1.2": 11
+    },
+    "checks": {},
+    "ms": 0.6827
+  },
+  "2d492216b1f57c7e9ab9": {
+    "decision": "withheld",
+    "reason": "The camera frames are out of order, stale or from different revisions.",
+    "ms": 156.6755
+  },
+  "8469bcccb9603ad88fa2": {
+    "decision": "capacitance",
+    "pin": "C1.1",
+    "nodes": {
+      "R1.1": 10,
+      "R1.2": 1,
+      "C1.1": 1,
+      "C1.2": 4,
+      "V1.1": 10,
+      "V1.2": 4
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.4395399190461957,
+        "index": 8
+      },
+      "db": {
+        "pass": false,
+        "excess": 12.067260714687109,
+        "index": 6
+      },
+      "phase": {
+        "pass": false,
+        "excess": 33.156660263558365,
+        "index": 3
+      }
+    },
+    "ms": 376.637
+  },
+  "e46abcf52c48fdb11673": {
+    "decision": "occupancy",
+    "pin": "R1.1",
+    "nodes": {
+      "C1.1": 10,
+      "C1.2": 11,
+      "V1.1": 7,
+      "V1.2": 11,
+      "E1.1": 8,
+      "E1.2": 11,
+      "E1.3": 10,
+      "E1.4": 11,
+      "R1.2": 10
+    },
+    "checks": {},
+    "ms": 0.6041
+  },
+  "e981d15d3211cc25f583": {
+    "decision": "contact",
+    "pin": "C1.2",
+    "nodes": {
+      "R1.1": 5,
+      "R1.2": 2,
+      "C1.1": 2,
+      "C1.2": null,
+      "E1.1": 6,
+      "E1.2": 9,
+      "E1.3": 2,
+      "E1.4": 9,
+      "V1.1": 5,
+      "V1.2": 9
+    },
+    "checks": {},
+    "ms": 0.4963
+  },
+  "ddaf1172af72811d4fed": {
+    "decision": "unknown",
+    "pin": "C1.1",
+    "nodes": {
+      "C1.1": null,
+      "C1.2": 7,
+      "V1.1": 8,
+      "V1.2": 7,
+      "R1.1": 8,
+      "R1.2": 12
+    },
+    "checks": {},
+    "reason": "No qualified electrical contact reading for C1.1",
+    "ms": 0.4621
+  },
+  "527e38c3d828c4a4dbc2": {
+    "decision": "occupancy",
+    "pin": "R1.2",
+    "nodes": {
+      "R1.1": 3,
+      "E1.1": 6,
+      "E1.2": 5,
+      "E1.3": 7,
+      "E1.4": 5,
+      "C1.1": 7,
+      "C1.2": 5,
+      "V1.1": 3,
+      "V1.2": 5
+    },
+    "checks": {},
+    "ms": 0.3506
+  },
+  "1a4d192de3dec3f65ab7": {
+    "decision": "occupancy",
+    "pin": "C1.1",
+    "nodes": {
+      "C1.2": 9,
+      "R1.1": 8,
+      "R1.2": 4,
+      "V1.1": 8,
+      "V1.2": 9
+    },
+    "checks": {},
+    "ms": 0.3128
+  },
+  "b6712d029d84491312f3": {
+    "decision": "withheld",
+    "reason": "The camera frames are out of order, stale or from different revisions.",
+    "ms": 19.7976
+  },
+  "bf4a451c17e63b1b7af6": {
+    "decision": "occupancy",
+    "pin": "C1.2",
+    "nodes": {
+      "R1.1": 8,
+      "R1.2": 1,
+      "V1.1": 8,
+      "V1.2": 7,
+      "C1.1": 1
+    },
+    "checks": {},
+    "ms": 0.6718
+  },
+  "495eb60870ce3f6b3473": {
+    "decision": "unknown",
+    "pin": "R1.1",
+    "nodes": {
+      "V1.1": null,
+      "V1.2": null,
+      "C1.1": null,
+      "C1.2": null,
+      "R1.1": null,
+      "R1.2": null
+    },
+    "checks": {},
+    "reason": "No qualified electrical contact reading for R1.1",
+    "ms": 0.4489
+  },
+  "693b780ba386fc9d8b18": {
+    "decision": "short",
+    "pin": "V1.1",
+    "nodes": {
+      "V1.1": 6,
+      "V1.2": 6,
+      "C1.1": 12,
+      "C1.2": 6,
+      "R1.1": 6,
+      "R1.2": 12
+    },
+    "checks": {},
+    "ms": 0.368
+  },
+  "c6bf02d1417e29d1850f": {
+    "decision": "unknown",
+    "pin": "C1.1",
+    "nodes": {
+      "R1.1": 10,
+      "R1.2": 6,
+      "R2.1": 6,
+      "R2.2": 12,
+      "C2.1": 12,
+      "C2.2": 1,
+      "C1.1": null,
+      "C1.2": 1,
+      "V1.1": 10,
+      "V1.2": 1
+    },
+    "checks": {},
+    "reason": "No qualified electrical contact reading for C1.1",
+    "ms": 8.2233
+  },
+  "f3392944e35c3787e74a": {
+    "decision": "wiring",
+    "pin": "R1.1",
+    "nodes": {
+      "V1.1": 10,
+      "V1.2": 2,
+      "C1.1": 11,
+      "C1.2": 2,
+      "R1.1": 4,
+      "R1.2": 11
+    },
+    "checks": {},
+    "ms": 0.8471
+  },
+  "be02edff006f84ae8dbb": {
+    "decision": "wiring",
+    "pin": "R1.2",
+    "nodes": {
+      "E1.1": 11,
+      "E1.2": 1,
+      "E1.3": 6,
+      "E1.4": 1,
+      "R1.1": 3,
+      "R1.2": 7,
+      "C1.1": 6,
+      "C1.2": 1,
+      "V1.1": 3,
+      "V1.2": 1
+    },
+    "checks": {},
+    "ms": 0.8745
+  },
+  "89f2ba896c1282cf5105": {
+    "decision": "capacitance",
+    "pin": "C1.1",
+    "nodes": {
+      "E1.1": 6,
+      "E1.2": 3,
+      "E1.3": 8,
+      "E1.4": 3,
+      "C1.1": 8,
+      "C1.2": 3,
+      "V1.1": 1,
+      "V1.2": 3,
+      "R1.1": 1,
+      "R1.2": 8
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.5773278671387694,
+        "index": 42
+      },
+      "db": {
+        "pass": false,
+        "excess": 12.1825489094809,
+        "index": 5
+      },
+      "phase": {
+        "pass": false,
+        "excess": 31.609540523342396,
+        "index": 2
+      }
+    },
+    "ms": 6.1329
+  },
+  "2afb642ff10587a55099": {
+    "decision": "short",
+    "pin": "V1.1",
+    "nodes": {
+      "R1.1": 7,
+      "R1.2": 3,
+      "V1.1": 7,
+      "V1.2": 7,
+      "C1.1": 3,
+      "C1.2": 7
+    },
+    "checks": {},
+    "ms": 1.9356
+  },
+  "fa3bb7ddfaef87423093": {
+    "decision": "wiring",
+    "pin": "R1.2",
+    "nodes": {
+      "V1.1": 3,
+      "V1.2": 11,
+      "C1.1": 8,
+      "C1.2": 11,
+      "R1.1": 3,
+      "R1.2": 12
+    },
+    "checks": {},
+    "ms": 0.4966
+  },
+  "5abe53a7ed0eec0cdae9": {
+    "decision": "short",
+    "pin": "V1.1",
+    "nodes": {
+      "R1.1": 1,
+      "R1.2": 5,
+      "E1.1": 11,
+      "E1.2": 1,
+      "E1.3": 5,
+      "E1.4": 1,
+      "C1.1": 5,
+      "C1.2": 1,
+      "V1.1": 1,
+      "V1.2": 1
+    },
+    "checks": {},
+    "ms": 0.7344
+  },
+  "95b339846ab7dda794ae": {
+    "decision": "contact",
+    "pin": "C1.1",
+    "nodes": {
+      "R2.1": 4,
+      "R2.2": 12,
+      "C1.1": null,
+      "C1.2": 7,
+      "V1.1": 9,
+      "V1.2": 7,
+      "C2.1": 12,
+      "C2.2": 7,
+      "R1.1": 9,
+      "R1.2": 4
+    },
+    "checks": {},
+    "ms": 0.9439
+  },
+  "703711ea0f6887be1f4c": {
+    "decision": "polarity",
+    "pin": "C1.1",
+    "nodes": {
+      "C1.1": 9,
+      "C1.2": 8,
+      "R1.1": 3,
+      "R1.2": 8,
+      "V1.1": 3,
+      "V1.2": 9
+    },
+    "checks": {},
+    "ms": 0.5515
+  },
+  "ee9bff524d6a957fa8b2": {
+    "decision": "contact",
+    "pin": "C1.1",
+    "nodes": {
+      "E1.1": 8,
+      "E1.2": 9,
+      "E1.3": 12,
+      "E1.4": 9,
+      "R1.1": 3,
+      "R1.2": 12,
+      "V1.1": 3,
+      "V1.2": 9,
+      "C1.1": null,
+      "C1.2": 9
+    },
+    "checks": {},
+    "ms": 0.3474
+  },
+  "3073b5f9f739acebde4c": {
+    "decision": "polarity",
+    "pin": "C1.1",
+    "nodes": {
+      "C1.1": 7,
+      "C1.2": 8,
+      "E1.1": 4,
+      "E1.2": 7,
+      "E1.3": 8,
+      "E1.4": 7,
+      "R1.1": 5,
+      "R1.2": 8,
+      "V1.1": 5,
+      "V1.2": 7
+    },
+    "checks": {},
+    "ms": 0.3451
+  },
+  "317db4a7f5539f6eb787": {
+    "decision": "occupancy",
+    "pin": "R1.2",
+    "nodes": {
+      "C2.1": 11,
+      "C2.2": 7,
+      "R1.1": 6,
+      "R2.1": 10,
+      "R2.2": 11,
+      "V1.1": 6,
+      "V1.2": 7,
+      "C1.1": 10,
+      "C1.2": 7
+    },
+    "checks": {},
+    "ms": 4.5247
+  },
+  "9997f844c65bdc61eef3": {
+    "decision": "wiring",
+    "pin": "C1.1",
+    "nodes": {
+      "V1.1": 10,
+      "V1.2": 7,
+      "C1.1": 9,
+      "C1.2": 7,
+      "R1.1": 10,
+      "R1.2": 12,
+      "R2.1": 12,
+      "R2.2": 8,
+      "C2.1": 8,
+      "C2.2": 7
+    },
+    "checks": {},
+    "ms": 153.9304
+  },
+  "985acfc657cfd53020c3": {
+    "decision": "wiring",
+    "pin": "C1.2",
+    "nodes": {
+      "R2.1": 6,
+      "R2.2": 12,
+      "R1.1": 5,
+      "R1.2": 6,
+      "V1.1": 5,
+      "V1.2": 8,
+      "C1.1": 6,
+      "C1.2": 10,
+      "C2.1": 12,
+      "C2.2": 8
+    },
+    "checks": {},
+    "ms": 0.8266
+  },
+  "1eddc19a38ced8f632ba": {
+    "decision": "wiring",
+    "pin": "R1.2",
+    "nodes": {
+      "V1.1": 10,
+      "V1.2": 9,
+      "C1.1": 11,
+      "C1.2": 9,
+      "R1.1": 10,
+      "R1.2": 12
+    },
+    "checks": {},
+    "ms": 24.4984
+  },
+  "08cda7bb4e180b7f1810": {
+    "decision": "wiring",
+    "pin": "C1.1",
+    "nodes": {
+      "V1.1": 10,
+      "V1.2": 5,
+      "C1.1": 8,
+      "C1.2": 5,
+      "R1.1": 10,
+      "R1.2": 1,
+      "E1.1": 2,
+      "E1.2": 5,
+      "E1.3": 1,
+      "E1.4": 5
+    },
+    "checks": {},
+    "ms": 172.2461
+  },
+  "95e948ff925f9799e419": {
+    "decision": "healthy",
+    "pin": null,
+    "nodes": {
+      "R1.1": 6,
+      "R1.2": 3,
+      "E1.1": 4,
+      "E1.2": 11,
+      "E1.3": 3,
+      "E1.4": 11,
+      "C1.1": 3,
+      "C1.2": 11,
+      "V1.1": 6,
+      "V1.2": 11
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 283.3699
+  },
+  "6a4982e5d57a91f528f1": {
+    "decision": "short",
+    "pin": "V1.1",
+    "nodes": {
+      "R1.1": 4,
+      "R1.2": 11,
+      "E1.1": 1,
+      "E1.2": 4,
+      "E1.3": 11,
+      "E1.4": 4,
+      "V1.1": 4,
+      "V1.2": 4,
+      "C1.1": 11,
+      "C1.2": 4
+    },
+    "checks": {},
+    "ms": 0.7802
+  },
+  "e381739dab8760fd2801": {
+    "decision": "wiring",
+    "pin": "C1.2",
+    "nodes": {
+      "E1.1": 11,
+      "E1.2": 3,
+      "E1.3": 6,
+      "E1.4": 3,
+      "R1.1": 7,
+      "R1.2": 6,
+      "C1.1": 6,
+      "C1.2": 1,
+      "V1.1": 7,
+      "V1.2": 3
+    },
+    "checks": {},
+    "ms": 0.6047
+  },
+  "7ff3c4574f581b5484ff": {
+    "decision": "polarity",
+    "pin": "C1.1",
+    "nodes": {
+      "E1.1": 6,
+      "E1.2": 11,
+      "E1.3": 3,
+      "E1.4": 11,
+      "V1.1": 4,
+      "V1.2": 11,
+      "C1.1": 11,
+      "C1.2": 3,
+      "R1.1": 4,
+      "R1.2": 3
+    },
+    "checks": {},
+    "ms": 0.5143
+  },
+  "d65c361ee9b9c2a8ef6f": {
+    "decision": "polarity",
+    "pin": "C1.1",
+    "nodes": {
+      "E1.1": 7,
+      "E1.2": 6,
+      "E1.3": 9,
+      "E1.4": 6,
+      "C1.1": 6,
+      "C1.2": 9,
+      "R1.1": 11,
+      "R1.2": 9,
+      "V1.1": 11,
+      "V1.2": 6
+    },
+    "checks": {},
+    "ms": 26.2651
+  },
+  "becaa3568f36207d7aa6": {
+    "decision": "healthy",
+    "pin": null,
+    "nodes": {
+      "V1.1": 9,
+      "V1.2": 2,
+      "R1.1": 9,
+      "R1.2": 1,
+      "C2.1": 5,
+      "C2.2": 2,
+      "R2.1": 1,
+      "R2.2": 5,
+      "C1.1": 1,
+      "C1.2": 2
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 176.1657
+  },
+  "3fcefae1c2c73564eb0c": {
+    "decision": "unknown",
+    "pin": "R1.1",
+    "nodes": {
+      "V1.1": 12,
+      "V1.2": 11,
+      "C1.1": 2,
+      "C1.2": 11,
+      "R1.1": 12,
+      "R1.2": 2
+    },
+    "checks": {},
+    "reason": "Part identity or value needs independent confirmation.",
+    "ms": 10.9346
+  },
+  "a20dc60961b2095dbe28": {
+    "decision": "performance",
+    "pin": null,
+    "nodes": {
+      "C1.1": 8,
+      "C1.2": 2,
+      "C2.1": 3,
+      "C2.2": 2,
+      "R1.1": 11,
+      "R1.2": 8,
+      "V1.1": 11,
+      "V1.2": 2,
+      "R2.1": 8,
+      "R2.2": 3
+    },
+    "checks": {
+      "dc": {
+        "pass": false,
+        "excess": 0.28150208204554417,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.1952537155388241,
+        "index": 59
+      },
+      "db": {
+        "pass": false,
+        "excess": 2.5870233998243966,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 55.3321
+  },
+  "40dac6d39b9e97e66a5a": {
+    "decision": "unknown",
+    "pin": "C1.1",
+    "nodes": {
+      "E1.1": 7,
+      "E1.2": 10,
+      "E1.3": 3,
+      "E1.4": 10,
+      "V1.1": 8,
+      "V1.2": 10,
+      "R1.1": 8,
+      "R1.2": 3,
+      "C1.1": null,
+      "C1.2": 10
+    },
+    "checks": {},
+    "reason": "No qualified electrical contact reading for C1.1",
+    "ms": 0.6536
+  },
+  "c71587967d86d5cddb80": {
+    "decision": "stale",
+    "pin": null,
+    "nodes": {
+      "V1.1": 12,
+      "V1.2": 1,
+      "C1.1": 8,
+      "C1.2": 1,
+      "R1.1": 12,
+      "R1.2": 8
+    },
+    "checks": {},
+    "ms": 1.0004
+  },
+  "fdbc014da2dc868d149b": {
+    "decision": "healthy",
+    "pin": null,
+    "nodes": {
+      "C1.1": 3,
+      "C1.2": 9,
+      "R1.1": 4,
+      "R1.2": 3,
+      "V1.1": 4,
+      "V1.2": 9
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 2.5776
+  },
+  "e4ff8285e9f1dfcd5238": {
+    "decision": "performance",
+    "pin": null,
+    "nodes": {
+      "C1.1": 7,
+      "C1.2": 5,
+      "R1.1": 10,
+      "R1.2": 7,
+      "C2.1": 3,
+      "C2.2": 5,
+      "R2.1": 7,
+      "R2.2": 3,
+      "V1.1": 10,
+      "V1.2": 5
+    },
+    "checks": {
+      "dc": {
+        "pass": false,
+        "excess": 0.15812012876010118,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.07966509633510799,
+        "index": 59
+      },
+      "db": {
+        "pass": false,
+        "excess": 1.2087695619429066,
+        "index": 1
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 744.015
+  },
+  "b588d2fc2651c514432a": {
+    "decision": "contact",
+    "pin": "R1.2",
+    "nodes": {
+      "R2.1": 11,
+      "R2.2": 2,
+      "C2.1": 2,
+      "C2.2": 6,
+      "V1.1": 10,
+      "V1.2": 6,
+      "C1.1": 11,
+      "C1.2": 6,
+      "R1.1": 10,
+      "R1.2": null
+    },
+    "checks": {},
+    "ms": 0.5248
+  },
+  "8dc3b55f7c99fedae92c": {
+    "decision": "short",
+    "pin": "V1.1",
+    "nodes": {
+      "C1.1": 7,
+      "C1.2": 6,
+      "R1.1": 6,
+      "R1.2": 7,
+      "V1.1": 6,
+      "V1.2": 6,
+      "C2.1": 4,
+      "C2.2": 6,
+      "R2.1": 7,
+      "R2.2": 4
+    },
+    "checks": {},
+    "ms": 2.1593
+  },
+  "445d6d470b994727c854": {
+    "decision": "healthy",
+    "pin": null,
+    "nodes": {
+      "C1.1": 11,
+      "C1.2": 10,
+      "E1.1": 1,
+      "E1.2": 10,
+      "E1.3": 11,
+      "E1.4": 10,
+      "V1.1": 2,
+      "V1.2": 10,
+      "R1.1": 2,
+      "R1.2": 11
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 24.5125
+  },
+  "1a995db1ffb4289b8b3c": {
+    "decision": "polarity",
+    "pin": "C1.1",
+    "nodes": {
+      "C1.1": 5,
+      "C1.2": 12,
+      "R1.1": 10,
+      "R1.2": 12,
+      "V1.1": 10,
+      "V1.2": 5
+    },
+    "checks": {},
+    "ms": 140.1013
+  },
+  "9dd42d4c8a3a451b6fe9": {
+    "decision": "polarity",
+    "pin": "C1.1",
+    "nodes": {
+      "V1.1": 2,
+      "V1.2": 5,
+      "R1.1": 2,
+      "R1.2": 10,
+      "C1.1": 5,
+      "C1.2": 10,
+      "C2.1": 7,
+      "C2.2": 5,
+      "R2.1": 10,
+      "R2.2": 7
+    },
+    "checks": {},
+    "ms": 0.5895
+  },
+  "6a33faea0eed603bc343": {
+    "decision": "performance",
+    "pin": null,
+    "nodes": {
+      "R1.1": 6,
+      "R1.2": 5,
+      "C1.1": 5,
+      "C1.2": 8,
+      "V1.1": 6,
+      "V1.2": 8,
+      "R2.1": 5,
+      "R2.2": 11,
+      "C2.1": 11,
+      "C2.2": 8
+    },
+    "checks": {
+      "dc": {
+        "pass": false,
+        "excess": 0.23129724794580042,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.12881558934185944,
+        "index": 59
+      },
+      "db": {
+        "pass": false,
+        "excess": 1.9871041324906038,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 151.2894
+  },
+  "a88b818d22b6973d4736": {
+    "decision": "performance",
+    "pin": null,
+    "nodes": {
+      "C1.1": 9,
+      "C1.2": 6,
+      "R1.1": 10,
+      "R1.2": 9,
+      "V1.1": 10,
+      "V1.2": 6
+    },
+    "checks": {
+      "dc": {
+        "pass": false,
+        "excess": 0.16056732094311232,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.10966807212810348,
+        "index": 59
+      },
+      "db": {
+        "pass": false,
+        "excess": 1.2082607233485865,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 304.4403
+  },
+  "b971f22caba36f862565": {
+    "decision": "contact",
+    "pin": "R1.1",
+    "nodes": {
+      "C1.1": 7,
+      "C1.2": 9,
+      "V1.1": 10,
+      "V1.2": 9,
+      "R1.1": null,
+      "R1.2": 7
+    },
+    "checks": {},
+    "ms": 0.4798
+  },
+  "7322bfd928bdefa3707d": {
+    "decision": "short",
+    "pin": "V1.1",
+    "nodes": {
+      "R2.1": 1,
+      "R2.2": 4,
+      "C2.1": 4,
+      "C2.2": 10,
+      "V1.1": 10,
+      "V1.2": 10,
+      "R1.1": 10,
+      "R1.2": 1,
+      "C1.1": 1,
+      "C1.2": 10
+    },
+    "checks": {},
+    "ms": 0.3107
+  },
+  "b26f42bce58a6954a1b8": {
+    "decision": "unknown",
+    "pin": "R1.1",
+    "nodes": {
+      "C1.1": null,
+      "C1.2": null,
+      "V1.1": null,
+      "V1.2": null,
+      "R2.1": null,
+      "R2.2": null,
+      "R1.1": null,
+      "R1.2": null,
+      "C2.1": null,
+      "C2.2": null
+    },
+    "checks": {},
+    "reason": "No qualified electrical contact reading for R1.1",
+    "ms": 67.7329
+  },
+  "44f8088f89b51faf7b11": {
+    "decision": "short",
+    "pin": "V1.1",
+    "nodes": {
+      "C1.1": 6,
+      "C1.2": 8,
+      "V1.1": 8,
+      "V1.2": 8,
+      "R1.1": 8,
+      "R1.2": 6
+    },
+    "checks": {},
+    "ms": 0.6982
+  },
+  "01841bd37c4246c08ed1": {
+    "decision": "unknown",
+    "pin": "R1.1",
+    "nodes": {
+      "C1.1": 12,
+      "C1.2": 5,
+      "R1.1": 11,
+      "R1.2": 12,
+      "V1.1": 11,
+      "V1.2": 5,
+      "E1.1": 10,
+      "E1.2": 5,
+      "E1.3": 12,
+      "E1.4": 5
+    },
+    "checks": {},
+    "reason": "Part identity or value needs independent confirmation.",
+    "ms": 0.5092
+  },
+  "ce24a291f1ab74fdd8e1": {
+    "decision": "performance",
+    "pin": null,
+    "nodes": {
+      "R1.1": 5,
+      "R1.2": 12,
+      "E1.1": 4,
+      "E1.2": 9,
+      "E1.3": 12,
+      "E1.4": 9,
+      "C1.1": 12,
+      "C1.2": 9,
+      "V1.1": 5,
+      "V1.2": 9
+    },
+    "checks": {
+      "dc": {
+        "pass": false,
+        "excess": 0.27982631086910104,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.21391799965542768,
+        "index": 58
+      },
+      "db": {
+        "pass": false,
+        "excess": 1.8459043533713686,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 3.4682
+  },
+  "e74e1d4203aa5b19023c": {
+    "decision": "stale",
+    "pin": null,
+    "nodes": {
+      "E1.1": 1,
+      "E1.2": 7,
+      "E1.3": 6,
+      "E1.4": 7,
+      "R1.1": 10,
+      "R1.2": 6,
+      "V1.1": 10,
+      "V1.2": 7,
+      "C1.1": 6,
+      "C1.2": 7
+    },
+    "checks": {},
+    "ms": 1.0661
+  },
+  "eee593e74e9e79a8e3bc": {
+    "decision": "contact",
+    "pin": "C1.1",
+    "nodes": {
+      "C1.1": null,
+      "C1.2": 3,
+      "V1.1": 12,
+      "V1.2": 3,
+      "R1.1": 12,
+      "R1.2": 6
+    },
+    "checks": {},
+    "ms": 0.4869
+  },
+  "415f78e4640b198727a7": {
+    "decision": "unknown",
+    "pin": null,
+    "nodes": {
+      "R1.1": 3,
+      "C1.1": 11,
+      "C1.2": 1,
+      "E1.1": 10,
+      "E1.2": 1,
+      "E1.3": 11,
+      "E1.4": 1,
+      "V1.1": 3,
+      "V1.2": 1
+    },
+    "checks": {},
+    "reason": "Unidentified occupied socket B11",
+    "ms": 0.6031
+  },
+  "c3d464009d7c54bca370": {
+    "decision": "contact",
+    "pin": "R1.2",
+    "nodes": {
+      "V1.1": 1,
+      "V1.2": 9,
+      "R1.1": 1,
+      "R1.2": null,
+      "C1.1": 10,
+      "C1.2": 9
+    },
+    "checks": {},
+    "ms": 0.3595
+  },
+  "d0485b7bf0d1a4b7cec8": {
+    "decision": "healthy",
+    "pin": null,
+    "nodes": {
+      "V1.1": 10,
+      "V1.2": 8,
+      "C1.1": 5,
+      "C1.2": 8,
+      "R1.1": 10,
+      "R1.2": 5,
+      "E1.1": 7,
+      "E1.2": 8,
+      "E1.3": 5,
+      "E1.4": 8
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 124.594
+  },
+  "d159d87ed61c3976211a": {
+    "decision": "wiring",
+    "pin": "R1.1",
+    "nodes": {
+      "E1.1": 8,
+      "E1.2": 6,
+      "E1.3": 12,
+      "E1.4": 6,
+      "R1.1": 4,
+      "R1.2": 12,
+      "C1.1": 12,
+      "C1.2": 6,
+      "V1.1": 9,
+      "V1.2": 6
+    },
+    "checks": {},
+    "ms": 0.81
+  },
+  "c597a83377597478d4c9": {
+    "decision": "performance",
+    "pin": null,
+    "nodes": {
+      "V1.1": 5,
+      "V1.2": 11,
+      "C2.1": 1,
+      "C2.2": 11,
+      "R2.1": 10,
+      "R2.2": 1,
+      "C1.1": 10,
+      "C1.2": 11,
+      "R1.1": 5,
+      "R1.2": 10
+    },
+    "checks": {
+      "dc": {
+        "pass": false,
+        "excess": 0.19106491187152075,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.0936546057389307,
+        "index": 59
+      },
+      "db": {
+        "pass": false,
+        "excess": 1.5492275014721382,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 879.1025
+  },
+  "6150f478af6606322398": {
+    "decision": "healthy",
+    "pin": null,
+    "nodes": {
+      "R1.1": 5,
+      "R1.2": 10,
+      "V1.1": 5,
+      "V1.2": 8,
+      "C1.1": 10,
+      "C1.2": 8
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 2.5358
+  },
+  "7c3cd5b9eac5213cf9c2": {
+    "decision": "polarity",
+    "pin": "C1.1",
+    "nodes": {
+      "V1.1": 7,
+      "V1.2": 3,
+      "R2.1": 10,
+      "R2.2": 8,
+      "R1.1": 7,
+      "R1.2": 10,
+      "C2.1": 8,
+      "C2.2": 3,
+      "C1.1": 3,
+      "C1.2": 10
+    },
+    "checks": {},
+    "ms": 0.6113
+  },
+  "4dfffd3927c7b34c7842": {
+    "decision": "occupancy",
+    "pin": "C1.2",
+    "nodes": {
+      "C2.1": 2,
+      "C2.2": 4,
+      "C1.1": 6,
+      "V1.1": 7,
+      "V1.2": 4,
+      "R1.1": 7,
+      "R1.2": 6,
+      "R2.1": 6,
+      "R2.2": 2
+    },
+    "checks": {},
+    "ms": 2.579
+  },
+  "27e3ff3703463c588408": {
+    "decision": "unknown",
+    "pin": null,
+    "nodes": {
+      "R2.1": 2,
+      "R2.2": 11,
+      "C2.1": 11,
+      "C2.2": 3,
+      "C1.1": 2,
+      "C1.2": 3,
+      "R1.1": 1,
+      "V1.1": 1,
+      "V1.2": 3
+    },
+    "checks": {},
+    "reason": "Unidentified occupied socket D2",
+    "ms": 0.8775
+  },
+  "0f4b83301469170e588d": {
+    "decision": "unknown",
+    "pin": "R1.1",
+    "nodes": {
+      "V1.1": 10,
+      "V1.2": 8,
+      "C2.1": 7,
+      "C2.2": 8,
+      "C1.1": 4,
+      "C1.2": 8,
+      "R1.1": 10,
+      "R1.2": 4,
+      "R2.1": 4,
+      "R2.2": 7
+    },
+    "checks": {},
+    "reason": "Part identity or value needs independent confirmation.",
+    "ms": 0.4121
+  },
+  "0f73d28c71a95e7ab4ba": {
+    "decision": "performance",
+    "pin": null,
+    "nodes": {
+      "C1.1": 11,
+      "C1.2": 9,
+      "E1.1": 2,
+      "E1.2": 9,
+      "E1.3": 11,
+      "E1.4": 9,
+      "V1.1": 12,
+      "V1.2": 9,
+      "R1.1": 12,
+      "R1.2": 11
+    },
+    "checks": {
+      "dc": {
+        "pass": false,
+        "excess": 0.15275440302062582,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.10233785270931828,
+        "index": 59
+      },
+      "db": {
+        "pass": false,
+        "excess": 1.0634560702006328,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 3.1547
+  },
+  "32c7731e9dd6a6f2dc70": {
+    "decision": "capacitance",
+    "pin": "C1.1",
+    "nodes": {
+      "C1.1": 8,
+      "C1.2": 11,
+      "V1.1": 9,
+      "V1.2": 11,
+      "R1.1": 9,
+      "R1.2": 8
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.44706236609653066,
+        "index": 43
+      },
+      "db": {
+        "pass": false,
+        "excess": 12.236313119958218,
+        "index": 5
+      },
+      "phase": {
+        "pass": false,
+        "excess": 31.41320101532898,
+        "index": 2
+      }
+    },
+    "ms": 2.8557
+  },
+  "0af2a97a0fc9ebbaf3a8": {
+    "decision": "healthy",
+    "pin": null,
+    "nodes": {
+      "C2.1": 5,
+      "C2.2": 8,
+      "C1.1": 12,
+      "C1.2": 8,
+      "V1.1": 3,
+      "V1.2": 8,
+      "R2.1": 12,
+      "R2.2": 5,
+      "R1.1": 3,
+      "R1.2": 12
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 14.9726
+  },
+  "1e3b06b74fbc4d56f873": {
+    "decision": "polarity",
+    "pin": "C1.1",
+    "nodes": {
+      "R1.1": 7,
+      "R1.2": 2,
+      "R2.1": 2,
+      "R2.2": 8,
+      "V1.1": 7,
+      "V1.2": 1,
+      "C1.1": 1,
+      "C1.2": 2,
+      "C2.1": 8,
+      "C2.2": 1
+    },
+    "checks": {},
+    "ms": 0.6202
+  },
+  "28e611df915707ed0034": {
+    "decision": "contact",
+    "pin": "R1.1",
+    "nodes": {
+      "R2.1": 3,
+      "R2.2": 4,
+      "R1.1": null,
+      "R1.2": 3,
+      "C1.1": 3,
+      "C1.2": 6,
+      "C2.1": 4,
+      "C2.2": 6,
+      "V1.1": 12,
+      "V1.2": 6
+    },
+    "checks": {},
+    "ms": 0.6488
+  },
+  "0fd304d616bf8d59b9fe": {
+    "decision": "capacitance",
+    "pin": "C1.1",
+    "nodes": {
+      "C1.1": 8,
+      "C1.2": 6,
+      "V1.1": 7,
+      "V1.2": 6,
+      "E1.1": 9,
+      "E1.2": 6,
+      "E1.3": 8,
+      "E1.4": 6,
+      "R1.1": 7,
+      "R1.2": 8
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.4698896725256585,
+        "index": 8
+      },
+      "db": {
+        "pass": false,
+        "excess": 11.859922705023855,
+        "index": 6
+      },
+      "phase": {
+        "pass": false,
+        "excess": 32.952064366886816,
+        "index": 3
+      }
+    },
+    "ms": 4.6499
+  },
+  "c13bab5dd01e166573a1": {
+    "decision": "unknown",
+    "pin": "R1.1",
+    "nodes": {
+      "E1.1": null,
+      "E1.2": null,
+      "E1.3": null,
+      "E1.4": null,
+      "R1.1": null,
+      "R1.2": null,
+      "C1.1": null,
+      "C1.2": null,
+      "V1.1": null,
+      "V1.2": null
+    },
+    "checks": {},
+    "reason": "No qualified electrical contact reading for R1.1",
+    "ms": 0.6228
+  },
+  "6f298200ee9269a42f6b": {
+    "decision": "contact",
+    "pin": "R1.1",
+    "nodes": {
+      "V1.1": 7,
+      "V1.2": 12,
+      "R1.1": null,
+      "R1.2": 9,
+      "E1.1": 3,
+      "E1.2": 12,
+      "E1.3": 9,
+      "E1.4": 12,
+      "C1.1": 9,
+      "C1.2": 12
+    },
+    "checks": {},
+    "ms": 0.4326
+  },
+  "8f7b8db9e7d24cf6f3d8": {
+    "decision": "healthy",
+    "pin": null,
+    "nodes": {
+      "C1.1": 6,
+      "C1.2": 7,
+      "R1.1": 3,
+      "R1.2": 6,
+      "E1.1": 11,
+      "E1.2": 7,
+      "E1.3": 6,
+      "E1.4": 7,
+      "V1.1": 3,
+      "V1.2": 7
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 10.7198
+  },
+  "62d30cae49f46e47bc62": {
+    "decision": "healthy",
+    "pin": null,
+    "nodes": {
+      "C1.1": 6,
+      "C1.2": 2,
+      "C2.1": 11,
+      "C2.2": 2,
+      "R1.1": 10,
+      "R1.2": 6,
+      "R2.1": 6,
+      "R2.2": 11,
+      "V1.1": 10,
+      "V1.2": 2
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 5.962
+  },
+  "6d56e352dd67fb294f4e": {
+    "decision": "occupancy",
+    "pin": "C1.1",
+    "nodes": {
+      "C2.1": 11,
+      "C2.2": 2,
+      "R1.1": 8,
+      "R1.2": 4,
+      "V1.1": 8,
+      "V1.2": 2,
+      "C1.2": 2,
+      "R2.1": 4,
+      "R2.2": 11
+    },
+    "checks": {},
+    "ms": 0.5225
+  },
+  "0a99afa34dc9120c3aad": {
+    "decision": "performance",
+    "pin": null,
+    "nodes": {
+      "R1.1": 11,
+      "R1.2": 9,
+      "V1.1": 11,
+      "V1.2": 3,
+      "E1.1": 5,
+      "E1.2": 3,
+      "E1.3": 9,
+      "E1.4": 3,
+      "C1.1": 9,
+      "C1.2": 3
+    },
+    "checks": {
+      "dc": {
+        "pass": false,
+        "excess": 0.21898133043420864,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.16585795215764432,
+        "index": 59
+      },
+      "db": {
+        "pass": false,
+        "excess": 1.377889190153119,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 6.0627
+  },
+  "b2aacfc0f8e1dccc8192": {
+    "decision": "contact",
+    "pin": "C1.2",
+    "nodes": {
+      "V1.1": 12,
+      "V1.2": 5,
+      "C2.1": 10,
+      "C2.2": 5,
+      "R1.1": 12,
+      "R1.2": 2,
+      "R2.1": 2,
+      "R2.2": 10,
+      "C1.1": 2,
+      "C1.2": null
+    },
+    "checks": {},
+    "ms": 1.2364
+  },
+  "15957633224871f4f5d6": {
+    "decision": "polarity",
+    "pin": "C1.1",
+    "nodes": {
+      "V1.1": 2,
+      "V1.2": 7,
+      "R1.1": 2,
+      "R1.2": 8,
+      "C1.1": 7,
+      "C1.2": 8,
+      "E1.1": 12,
+      "E1.2": 7,
+      "E1.3": 8,
+      "E1.4": 7
+    },
+    "checks": {},
+    "ms": 0.4649
+  },
+  "f804f8b2a1b6d6b18d45": {
+    "decision": "polarity",
+    "pin": "C1.1",
+    "nodes": {
+      "R1.1": 12,
+      "R1.2": 1,
+      "C1.1": 8,
+      "C1.2": 1,
+      "V1.1": 12,
+      "V1.2": 8
+    },
+    "checks": {},
+    "ms": 0.3955
+  },
+  "9d10b881b66a96cc4cdb": {
+    "decision": "healthy",
+    "pin": null,
+    "nodes": {
+      "R1.1": 7,
+      "R1.2": 8,
+      "V1.1": 7,
+      "V1.2": 5,
+      "C2.1": 9,
+      "C2.2": 5,
+      "R2.1": 8,
+      "R2.2": 9,
+      "C1.1": 8,
+      "C1.2": 5
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 604.6312
+  },
+  "67f7003d0be4fb4acd2e": {
+    "decision": "occupancy",
+    "pin": "C1.1",
+    "nodes": {
+      "E1.1": 7,
+      "E1.2": 4,
+      "E1.3": 10,
+      "E1.4": 4,
+      "V1.1": 3,
+      "V1.2": 4,
+      "R1.1": 3,
+      "R1.2": 10,
+      "C1.2": 4
+    },
+    "checks": {},
+    "ms": 0.6361
+  },
+  "9beb6fbf3075243652b9": {
+    "decision": "capacitance",
+    "pin": "C1.1",
+    "nodes": {
+      "V1.1": 6,
+      "V1.2": 1,
+      "R1.1": 6,
+      "R1.2": 8,
+      "C1.1": 8,
+      "C1.2": 1
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.3475960646301462,
+        "index": 35
+      },
+      "db": {
+        "pass": false,
+        "excess": 9.39198823727321,
+        "index": 6
+      },
+      "phase": {
+        "pass": false,
+        "excess": 25.613355824518017,
+        "index": 2
+      }
+    },
+    "ms": 21.2835
+  },
+  "bc5068b57d5c775be95e": {
+    "decision": "stale",
+    "pin": null,
+    "nodes": {
+      "V1.1": 3,
+      "V1.2": 1,
+      "R1.1": 3,
+      "R1.2": 4,
+      "C2.1": 6,
+      "C2.2": 1,
+      "C1.1": 4,
+      "C1.2": 1,
+      "R2.1": 4,
+      "R2.2": 6
+    },
+    "checks": {},
+    "ms": 14.686
+  },
+  "749362268d64f803783a": {
+    "decision": "capacitance",
+    "pin": "C1.1",
+    "nodes": {
+      "R2.1": 10,
+      "R2.2": 1,
+      "R1.1": 9,
+      "R1.2": 10,
+      "V1.1": 9,
+      "V1.2": 8,
+      "C2.1": 1,
+      "C2.2": 8,
+      "C1.1": 10,
+      "C1.2": 8
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.35670786885744543,
+        "index": 59
+      },
+      "db": {
+        "pass": false,
+        "excess": 11.97713866307636,
+        "index": 6
+      },
+      "phase": {
+        "pass": false,
+        "excess": 24.006978684229637,
+        "index": 1
+      }
+    },
+    "ms": 493.4881
+  },
+  "f230b8462dbf3568f7a5": {
+    "decision": "short",
+    "pin": "V1.1",
+    "nodes": {
+      "V1.1": 5,
+      "V1.2": 5,
+      "E1.1": 2,
+      "E1.2": 5,
+      "E1.3": 1,
+      "E1.4": 5,
+      "C1.1": 1,
+      "C1.2": 5,
+      "R1.1": 5,
+      "R1.2": 1
+    },
+    "checks": {},
+    "ms": 0.687
+  },
+  "539db7d8cdc644be386f": {
+    "decision": "healthy",
+    "pin": null,
+    "nodes": {
+      "R1.1": 8,
+      "R1.2": 12,
+      "V1.1": 8,
+      "V1.2": 4,
+      "C1.1": 12,
+      "C1.2": 4
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 2.3328
+  },
+  "5841af3a7682624cd393": {
+    "decision": "wiring",
+    "pin": "C1.2",
+    "nodes": {
+      "R1.1": 8,
+      "R1.2": 4,
+      "C1.1": 4,
+      "C1.2": 9,
+      "V1.1": 8,
+      "V1.2": 3
+    },
+    "checks": {},
+    "ms": 0.7504
+  },
+  "47cae95e442d87571efc": {
+    "decision": "unknown",
+    "pin": null,
+    "nodes": {
+      "V1.1": 9,
+      "V1.2": 12,
+      "R1.1": 9,
+      "C1.1": 8,
+      "C1.2": 12
+    },
+    "checks": {},
+    "reason": "Unidentified occupied socket E8",
+    "ms": 0.4487
+  },
+  "5ede1150bbf6a02102e1": {
+    "decision": "wiring",
+    "pin": "R1.1",
+    "nodes": {
+      "C1.1": 4,
+      "C1.2": 11,
+      "V1.1": 2,
+      "V1.2": 11,
+      "R2.1": 4,
+      "R2.2": 10,
+      "C2.1": 10,
+      "C2.2": 11,
+      "R1.1": 1,
+      "R1.2": 4
+    },
+    "checks": {},
+    "ms": 0.6721
+  },
+  "edaa3f7b4818e07bfb6c": {
+    "decision": "polarity",
+    "pin": "C1.1",
+    "nodes": {
+      "V1.1": 12,
+      "V1.2": 9,
+      "C1.1": 9,
+      "C1.2": 3,
+      "R1.1": 12,
+      "R1.2": 3
+    },
+    "checks": {},
+    "ms": 0.414
+  },
+  "39a5043b9db9a57df1a7": {
+    "decision": "occupancy",
+    "pin": "C1.2",
+    "nodes": {
+      "R1.1": 7,
+      "R1.2": 12,
+      "C1.1": 12,
+      "V1.1": 7,
+      "V1.2": 11,
+      "E1.1": 4,
+      "E1.2": 11,
+      "E1.3": 12,
+      "E1.4": 11
+    },
+    "checks": {},
+    "ms": 0.4829
+  },
+  "8e05b97a1aaf93ad3e7d": {
+    "decision": "performance",
+    "pin": null,
+    "nodes": {
+      "C1.1": 11,
+      "C1.2": 7,
+      "V1.1": 5,
+      "V1.2": 7,
+      "E1.1": 3,
+      "E1.2": 7,
+      "E1.3": 11,
+      "E1.4": 7,
+      "R1.1": 5,
+      "R1.2": 11
+    },
+    "checks": {
+      "dc": {
+        "pass": false,
+        "excess": 0.30001423374892466,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.2403586205422359,
+        "index": 58
+      },
+      "db": {
+        "pass": false,
+        "excess": 2.4198152161107807,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 264.2916
+  },
+  "f71ba4bef29742e439f1": {
+    "decision": "performance",
+    "pin": null,
+    "nodes": {
+      "R1.1": 9,
+      "R1.2": 12,
+      "C1.1": 12,
+      "C1.2": 4,
+      "V1.1": 9,
+      "V1.2": 4
+    },
+    "checks": {
+      "dc": {
+        "pass": false,
+        "excess": 0.2808802393761364,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.22682804477618324,
+        "index": 58
+      },
+      "db": {
+        "pass": false,
+        "excess": 2.6343832618334475,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 209.0433
+  },
+  "df6f2fd35dcbe069772e": {
+    "decision": "capacitance",
+    "pin": "C1.1",
+    "nodes": {
+      "R2.1": 12,
+      "R2.2": 3,
+      "R1.1": 6,
+      "R1.2": 12,
+      "C1.1": 12,
+      "C1.2": 8,
+      "C2.1": 3,
+      "C2.2": 8,
+      "V1.1": 6,
+      "V1.2": 8
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.08228537889840648,
+        "index": 28
+      },
+      "db": {
+        "pass": false,
+        "excess": 7.97323724191444,
+        "index": 6
+      },
+      "phase": {
+        "pass": false,
+        "excess": 13.366745170863055,
+        "index": 4
+      }
+    },
+    "ms": 139.1152
+  },
+  "b8288e432b4fdb259fcc": {
+    "decision": "capacitance",
+    "pin": "C1.1",
+    "nodes": {
+      "R1.1": 6,
+      "R1.2": 11,
+      "R2.1": 11,
+      "R2.2": 5,
+      "C2.1": 5,
+      "C2.2": 2,
+      "C1.1": 11,
+      "C1.2": 2,
+      "V1.1": 6,
+      "V1.2": 2
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.2929799091629029,
+        "index": 47
+      },
+      "db": {
+        "pass": false,
+        "excess": 8.952938209860612,
+        "index": 6
+      },
+      "phase": {
+        "pass": false,
+        "excess": 20.85908158038933,
+        "index": 2
+      }
+    },
+    "ms": 27.0441
+  },
+  "9aa3babe394367c831a9": {
+    "decision": "performance",
+    "pin": null,
+    "nodes": {
+      "C1.1": 12,
+      "C1.2": 4,
+      "V1.1": 9,
+      "V1.2": 4,
+      "R1.1": 9,
+      "R1.2": 12
+    },
+    "checks": {
+      "dc": {
+        "pass": false,
+        "excess": 0.1918937532947489,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.1412128954238573,
+        "index": 59
+      },
+      "db": {
+        "pass": false,
+        "excess": 1.5292886730121698,
+        "index": 1
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 23.448
+  },
+  "20e64a74d06ac37af1eb": {
+    "decision": "withheld",
+    "reason": "The camera frames are out of order, stale or from different revisions.",
+    "ms": 0.385
+  },
+  "2a5cdb2b6c329c76b466": {
+    "decision": "wiring",
+    "pin": "R1.2",
+    "nodes": {
+      "C2.1": 3,
+      "C2.2": 12,
+      "R1.1": 7,
+      "R1.2": 10,
+      "C1.1": 8,
+      "C1.2": 12,
+      "R2.1": 8,
+      "R2.2": 3,
+      "V1.1": 7,
+      "V1.2": 12
+    },
+    "checks": {},
+    "ms": 104.2349
+  },
+  "d5e17e7e6ff009e056cf": {
+    "decision": "healthy",
+    "pin": null,
+    "nodes": {
+      "R1.1": 2,
+      "R1.2": 10,
+      "V1.1": 2,
+      "V1.2": 7,
+      "C1.1": 10,
+      "C1.2": 7
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "db": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "phase": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      }
+    },
+    "ms": 203.5981
+  },
+  "df3f4e3f41b0859bf5d1": {
+    "decision": "occupancy",
+    "pin": "R1.1",
+    "nodes": {
+      "R2.1": 8,
+      "R2.2": 3,
+      "C1.1": 8,
+      "C1.2": 7,
+      "V1.1": 9,
+      "V1.2": 7,
+      "R1.2": 8,
+      "C2.1": 3,
+      "C2.2": 7
+    },
+    "checks": {},
+    "ms": 0.5218
+  },
+  "5d6ac635e7fa3b0ba6a7": {
+    "decision": "capacitance",
+    "pin": "C1.1",
+    "nodes": {
+      "R1.1": 5,
+      "R1.2": 9,
+      "E1.1": 10,
+      "E1.2": 8,
+      "E1.3": 9,
+      "E1.4": 8,
+      "V1.1": 5,
+      "V1.2": 8,
+      "C1.1": 9,
+      "C1.2": 8
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.3948805705476898,
+        "index": 35
+      },
+      "db": {
+        "pass": false,
+        "excess": 9.314745553580117,
+        "index": 6
+      },
+      "phase": {
+        "pass": false,
+        "excess": 25.731722160644324,
+        "index": 2
+      }
+    },
+    "ms": 248.5204
+  },
+  "d2ab4e1083e3012d34f2": {
+    "decision": "short",
+    "pin": "V1.1",
+    "nodes": {
+      "C2.1": 12,
+      "C2.2": 3,
+      "R2.1": 7,
+      "R2.2": 12,
+      "C1.1": 7,
+      "C1.2": 3,
+      "V1.1": 3,
+      "V1.2": 3,
+      "R1.1": 3,
+      "R1.2": 7
+    },
+    "checks": {},
+    "ms": 0.8454
+  },
+  "54ea4444c2284ea7144b": {
+    "decision": "occupancy",
+    "pin": "R1.2",
+    "nodes": {
+      "R1.1": 7,
+      "C1.1": 10,
+      "C1.2": 1,
+      "V1.1": 7,
+      "V1.2": 1
+    },
+    "checks": {},
+    "ms": 0.3789
+  },
+  "e5db6f72ec717031fdcf": {
+    "decision": "capacitance",
+    "pin": "C1.1",
+    "nodes": {
+      "V1.1": 9,
+      "V1.2": 12,
+      "C2.1": 2,
+      "C2.2": 12,
+      "C1.1": 7,
+      "C1.2": 12,
+      "R2.1": 7,
+      "R2.2": 2,
+      "R1.1": 9,
+      "R1.2": 7
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.16402391967894792,
+        "index": 20
+      },
+      "db": {
+        "pass": false,
+        "excess": 11.226955462658282,
+        "index": 6
+      },
+      "phase": {
+        "pass": false,
+        "excess": 19.59047906432852,
+        "index": 4
+      }
+    },
+    "ms": 4.2207
+  },
+  "b996025a51d02f05d81d": {
+    "decision": "capacitance",
+    "pin": "C1.1",
+    "nodes": {
+      "C1.1": 10,
+      "C1.2": 2,
+      "V1.1": 11,
+      "V1.2": 2,
+      "R1.1": 11,
+      "R1.2": 10
+    },
+    "checks": {
+      "dc": {
+        "pass": true,
+        "excess": 0,
+        "index": 0
+      },
+      "step": {
+        "pass": false,
+        "excess": 0.3211899438937727,
+        "index": 9
+      },
+      "db": {
+        "pass": false,
+        "excess": 8.66089092309723,
+        "index": 6
+      },
+      "phase": {
+        "pass": false,
+        "excess": 23.834615718740224,
+        "index": 3
+      }
+    },
+    "ms": 27.7428
+  }
+}

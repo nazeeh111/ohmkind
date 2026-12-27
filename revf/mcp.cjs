@@ -18,7 +18,7 @@ function answer(x){
  if(x.method==='initialize'){
     if(initialized||typeof x.params?.protocolVersion!=='string'||!x.params.clientInfo||!x.params.capabilities)return bad(-32602,'Check initialization parameters')
     initialized=true
-    return good({protocolVersion:protocol,capabilities:{tools:{listChanged:false}},serverInfo:{name:'ohmkind',version:'1.0.0'},
+    return good({protocolVersion:protocol,capabilities:{tools:{listChanged:false}},serverInfo:{name:'ohmkind',version:'1.1.0'},
        instructions:'Virtual electronics only. The user opens and approves proposals in Ohmkind. Tool results cannot authorize hardware or alter a file.'})
  }
  if(!ready)return bad(-32002,'Initialize the independent studio first')

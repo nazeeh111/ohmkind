@@ -1,5 +1,5 @@
-// A studio view onto the reviewed E observation machine. The two example
-// histories have their own stores. Neither is installed over a person's bench.
+// A studio view onto the reviewed E observation machine. The example
+// histories and the two-fault case have their own stores. Neither is installed over a person's bench.
 const examplesBySessionF=new WeakMap()
 function hasSurveyF(s){
  return !!(s.e.used&&(s.w.waitingE||reportedE(s.w)))
@@ -11,10 +11,11 @@ function recordSourceF(s){
  if(!examplesBySessionF.has(s.e))examplesBySessionF.set(s.e,{})
  const sessions=examplesBySessionF.get(s.e)
  const k=f.recordSource
- requireBG(['ad2','contact'].includes(k),'Select an example or a saved bench.')
+ requireBG(['ad2','contact','case'].includes(k),'Select an example or a saved bench.')
  if(!sessions[k]){
     const u=createE()
-    replayE(u,k)
+    if(k==='case')beginCaseF(u)
+    else replayE(u,k)
     sessions[k]=u
  }
  return sessions[k]
@@ -32,16 +33,22 @@ function recordActionsF(s,id){
  }
  requireBG(f.page==='records','Open Bench records first.')
  if(k==='f-series'){
-    requireBG(['bench','ad2','contact'].includes(v)&&(v!=='bench'||hasSurveyF(s)),'Open a recorded project before choosing this tab.')
+    requireBG(['bench','ad2','contact','case'].includes(v)&&(v!=='bench'||hasSurveyF(s)),'Open a recorded project before choosing this tab.')
     f.recordSource=v;f.recordView='';f.epoch++
     return
  }
  if(k==='f-record-view'){
-    requireBG(['pins','signals','nets'].includes(v),'Select an observation view.')
+    requireBG(['pins','signals','nets','history'].includes(v),'Select an observation view.')
+    if(v==='history')requireBG(inspectionListF(recordSourceF(s).w).length>1,'Use a current record with a previous inspection.')
     f.recordView=v
     return
  }
  const u=recordSourceF(s),w=u.w,b=benchE(u),facts=benchFactsE(w)
+ if(k==='f-revision'){
+    requireBG(f.recordView==='history'&&inspectionListF(w).some(q=>String(q.rev)===v),'Choose a revision from this history.')
+    b.reviewRev=Number(v)
+    return
+ }
  if(k==='f-fit-evidence'){
     requireBG(facts.signals&&equivalentShuntE(w).status==='equivalent','This response does not support a single RC estimate.')
     b.hypothesis=!b.hypothesis
@@ -57,8 +64,10 @@ function recordActionsF(s,id){
        requireBG(w.readOnly&&facts.current&&(!facts.accepted||u===s),'Select current evidence first.')
        markEditE(u);f.epoch++
     }else if(v==='fresh'){
-       requireBG(u!==s&&b.demo&&b.pending,'A real bench needs a fresh independent file.')
-       followDemoE(u);f.recordView='signals';f.epoch++
+       requireBG(u!==s&&b.pending,'A real bench needs a fresh independent file.')
+       if(f.recordSource==='case')nextCaseF(u)
+       else followDemoE(u)
+       f.recordView=u.w.observed.length>=3?'history':'signals';f.epoch++
     }else throw Error('Choose a supported observation step.')
     return
  }
@@ -80,22 +89,33 @@ function readNextF(s,bytes,name){
 }
 function recordTabsF(g,s,x,y,w){
  const f=s.e.product
- const choices=[['f-series:ad2','AD2 demo'],['f-series:contact','Contact demo']]
- if(hasSurveyF(s))choices.unshift(['f-series:bench','My bench'])
+ const short=w<(hasSurveyF(s)?468:344)
+ const choices=[['f-series:ad2',short?'AD2':'AD2 demo','','AD2 demo'],['f-series:contact',short?'Contact':'Contact demo','','Contact demo'],['f-series:case','Two faults','','Two faults on one board']]
+ if(hasSurveyF(s))choices.unshift(['f-series:bench',short?'Mine':'My bench','','My bench'])
  return tabsBarF(g,x,y,w,choices,'f-series:'+f.recordSource)+13
 }
-function receiptCopiesF(g,s,u,x,y,w){
- const b=benchE(u),info=benchFactsE(u.w),t=toneF
+function receiptActionF(g,s,u,x,y,w){
+ const b=benchE(u),info=benchFactsE(u.w)
  if(b.pending){
     if(u!==s)y=actionButtonF(g,x,y,w,'f-survey:fresh','Replay the new inspection','main','testsF')
     else y=actionButtonF(g,x,y,w,'file-open','Choose a fresh inspection','main','folder')
-    return actionButtonF(g,x,y+6,w,'e-bsave:pending','Save pending recheck','normal','save')
+    return y+8
  }
  if(!info.current)return actionButtonF(g,x,y,w,'f-page:open','Open a bench record','main','folder')
- if(u===s&&u.w.readOnly)y=actionButtonF(g,x,y,w,'f-survey:edit','The board changed','main','edit')
- else if(u!==s&&!info.accepted)y=actionButtonF(g,x,y,w,'f-survey:edit','Replay the board edit','main','edit')
- if(info.accepted)y=actionButtonF(g,x,y,w,'e-bsave:sheet','Save repair report','main','save')
- else y=actionButtonF(g,x,y+6,w,'e-bsave:sheet','Save inspection report','normal','save')
+ if(u===s&&u.w.readOnly&&!info.accepted)return actionButtonF(g,x,y,w,'f-survey:edit','The board changed','main','edit')+8
+ if(u!==s&&!info.accepted){
+    const move=s.e.product.recordSource==='case'?(u.w.rev===6?'Replay reseating R1':'Replay the second repair'):'Replay the board edit'
+    return actionButtonF(g,x,y,w,'f-survey:edit',move,'main','edit')+8
+ }
+ if(info.accepted)return actionButtonF(g,x,y,w,'e-bsave:sheet','Save repair report','main','save')+8
+ return y
+}
+function receiptCopiesF(g,s,u,x,y,w){
+ const info=benchFactsE(u.w)
+ if(benchE(u).pending)return actionButtonF(g,x,y,w,'e-bsave:pending','Save pending recheck','normal','save')
+ if(!info.current)return y
+ if(info.accepted&&u===s&&u.w.readOnly)y=actionButtonF(g,x,y,w,'f-survey:edit','The board changed','normal','edit')
+ if(!info.accepted)y=actionButtonF(g,x,y,w,'e-bsave:sheet','Save inspection report','normal','save')
  y=actionButtonF(g,x,y+4,w,'e-bsave:project','Save this bench','normal','folder')
  if(info.netlist)y=actionButtonF(g,x,y+4,w,'e-bsave:observed','Save as-built SPICE','link','save')
  if(u!==s&&info.accepted)y=actionButtonF(g,x,y,w,'f-reset-series','Restart this example','link','undoF')
@@ -106,13 +126,16 @@ function receiptCopiesF(g,s,u,x,y,w){
 function earlierSurveyF(z){
  const now=reportedE(z),link=z.trace
  if(!now||!link||link.to!==z.rev||!(link.from<link.to))return null
- const raw=z.observed.findLast(r=>r.revision===link.from)
- return raw&&raw.origin===now.origin&&raw.fixture===now.fixture?raw:null
+ // The recheck decision follows the original failure. A before/after plot
+ // compares neighboring inspections, without skipping an inconclusive row.
+ const first=z.observed.find(r=>r.revision===link.from),raw=z.observed.at(-2)
+ return first&&raw&&first.revision<=raw.revision&&raw.revision<now.revision&&
+   [first,raw].every(r=>r.origin===now.origin&&r.fixture===now.fixture)?raw:null
 }
 function comparableCaptureF(z,raw){
  const current=reportedE(z)
  if(!raw||!current?.capture||!raw.capture||raw!==earlierSurveyF(z))return false
- if(raw.capture.profile!==current.capture.profile||raw.dt!==current.dt)return false
+ if(raw.capture.profile!==current.capture.profile||raw.dt!==current.dt||raw.capture.serial!==current.capture.serial)return false
  if(JSON.stringify(raw.capture.pair)!==JSON.stringify(current.capture.pair))return false
  return ['series','rin','cin','stray'].every(k=>finite(current.load?.[k])&&current.load[k]===raw.load?.[k])
 }
@@ -134,19 +157,21 @@ function repairDeltaF(z){
     const a=leadRecordF(before,k),b=leadRecordF(now,k)
     if(a!==b)rows.push([k,a,b])
  }
- const message=!before.samples?'No earlier response was available. The recheck uses fresh samples.':
+ const message=!before.samples?'No earlier response was available on revision '+raw.revision+'. The recheck uses fresh samples.':
     !comparableCaptureF(z,raw)?'Load, route or sampling changed. Earlier signals stay separate.':
     z.trace.accepted?'The two responses share a load and sampling grid.':'The attempted change still needs a successful recheck.'
- return {rows,message,from:raw.revision,to:z.rev}
+ const paired=!!(z.trace.accepted&&before.samples&&now.samples&&comparableCaptureF(z,raw))
+ return {rows,message,from:raw.revision,to:z.rev,step:paired?[before.samples.step[19],now.samples.step[19]]:null}
 }
 function historyNoteF(z,h2,p,table){
- const q=repairDeltaF(z)
- if(!q)return ''
- return h2('Before edit · revision '+q.from+' to '+q.to)+p(q.message)+(q.rows.length?table(['Lead','Before edit','Fresh inspection'],q.rows):'')
+ const q=repairDeltaF(z),rows=inspectionListF(z)
+ const trail=rows.length<2?'':h2('Inspection history')+p('Previous inspections explain what changed. Only the current revision can verify a repair.')+table(historyColumnsF,rows.map(historyFieldsF))
+ if(!q)return trail
+ return trail+h2('Before edit · revision '+q.from+' to '+q.to)+p(q.message)+(q.rows.length?table(['Lead','Before edit','Fresh inspection'],q.rows):'')
 }
 function receiptSummaryF(g,u,x,y,w){
  const z=u.w,t=toneF,i=benchFactsE(z)
- y=titleBarF(g,x,y,w,'Evidence','Rev '+z.rev)
+ y=titleBarF(g,x,y,w,'Current evidence','Rev '+z.rev)
  if(!i.current)return teeF(g,x,y,w,'No observations apply to this revision. A plan alone cannot verify any of these checks.',15,440,t.muted)
  const rows=[
     ['Visible positions',i.occupied+' of '+i.n],
@@ -170,6 +195,7 @@ function receiptSummaryF(g,u,x,y,w){
        y=teeF(g,x,y,w,'Before · '+lead+' at '+old,15,530,t.amber)+4
        y=teeF(g,x,y,w,'Now · '+lead+' at '+current,15,530,t.ink)+9
     }
+    if(delta.step)y=statLineF(g,x,y,w,'Step at 1 ms',delta.step.map(v=>v.toFixed(3)+' V').join(' → '),t.teal)
     y=teeF(g,x,y,w,delta.message,14,440,t.muted)
  }
  return y
@@ -201,9 +227,11 @@ function recordDetailsF(g,s,u,x,y,w){
     return noteF(g,x,y,w,'Keep power disconnected','Use a verified measurement setup for any physical work. This viewer accepts files only.')
  }
  const items=[['f-record-view:pins','Leads'],['f-record-view:nets','Nets']]
+ if(z.observed?.length>=2)items.push(['f-record-view:history','History'])
  if(i.signals)items.unshift(['f-record-view:signals','Signals'])
  const show=items.some(([key])=>key==='f-record-view:'+f.recordView)?'f-record-view:'+f.recordView:items[0][0]
  y=tabsBarF(g,x,y,w,items,show)+14
+ if(show==='f-record-view:history')return drawHistoryF(g,u,x,y,w)
  if(show==='f-record-view:nets')return netComparisonF(g,z,x,y,w)
  if(show==='f-record-view:pins'){
     const n=g.buttons.length
@@ -237,8 +265,11 @@ function recordsPageF(g,s,z,y){
  const origin=u!==s?'Simulated example':info.current?info.origin==='simulated'?'Imported simulation':'External record':'Pending recheck'
  y=recordTabsF(g,s,z.x,y,Math.min(z.iw,570))
  y=titleBarF(g,z.x,y,z.iw,u.w.d.name,origin)+6
- const [title,body,state]=benchMessageE(u)
- const intro=(x,y,w)=>noteF(g,x,y,w,title,body,state==='warn'?'bad':state==='ok'?'ok':'plain')+10
+ const [title,body,state]=caseMessageF(s,u)
+ const intro=(x,y,w)=>{
+    y=noteF(g,x,y,w,title,body,state==='warn'?'bad':state==='ok'?'ok':'plain')+8
+    return receiptActionF(g,s,u,x,y,w)+4
+ }
  const controls=(x,y,w)=>{
     y=receiptCopiesF(g,s,u,x,y,w)
     y=actionButtonF(g,x,y+6,w,'f-page:open','Open another record','link','folder')
@@ -259,10 +290,11 @@ function recordsPageF(g,s,z,y){
 }
 function receiptReadingF(s,table,p){
  const u=recordSourceF(s),z=u.w,i=benchFactsE(z)
- const [title,why]=benchMessageE(u)
+ const [title,why]=caseMessageF(s,u)
  let out=p(z.d.name+'. Board revision '+z.rev+'. '+title+'. '+why)
  if(!i.current)return out
  out+=p('Origin '+i.origin+'. '+i.occupied+' occupied, '+i.good+' good contacts, '+i.poor+' poor. '+i.identities+' known parts.')
+ if(z.observed?.length>=2)out+=table('Inspection history',historyColumnsF,inspectionListF(z).map(historyFieldsF))
  out+=table('Conductor groups',['Lead','Plan','Observed'],z.plan.keys.map(k=>[k,printableNet(netAtE(z,k)),i.netlist?'N'+z.report.graph.nodes[k]:'Unresolved']))
  const delta=repairDeltaF(z)
  if(delta){

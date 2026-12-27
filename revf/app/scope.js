@@ -9,13 +9,13 @@ function timelineMarkF(g,cx,cy,label,color,filled){
  g.rect(cx-10,cy-10,20,20,filled?color:'#264447',6,color,1.4)
  g.mid(cx,cy,label,12,filled?'#102b2b':color,600)
 }
-function darkTraceF(g,s,x,top,w,compact=false){
+function darkTraceF(g,s,x,top,w,compact=false,packed=0){
  const f=s.e.product,t=shellG,d=f.d,rows=traceForF(f),r=pointNowF(f),slim=w<508,small=w<373
  let [from,to]=focusSpanF(f,rows)
- const a=x+14,h=compact?85:slim?86:104,py=top+54,px=x+(small?37:48),dx=w-(px-x)-(small?14:23)
+ const a=x+14,h=packed?packed-103:compact?85:slim?86:104,py=top+(packed?49:54),px=x+(small?37:48),dx=w-(px-x)-(small?14:23)
  const tx=i=>px+dx*(i-from)/(to-from),ty=v=>py+(1-clip(v,0,1))*h
  const time=i=>(rows[i].ms/1000).toFixed(2)+' s'
- const endY=py+h,bottom=endY+79
+ const endY=py+h,bottom=packed?top+packed:endY+79
  g.rect(x,top,w,bottom-top,t.stage,12)
  const traces=d.lanes.map((l,i)=>({c:i?t.lavender:t.mint,name:inputsF[l.id].short,i}))
  const zone=slim?Math.min(w/(d.lanes.length+1),145):Math.min((w-153)/d.lanes.length,204)
@@ -79,16 +79,20 @@ function darkTraceF(g,s,x,top,w,compact=false){
     for(const {i,c} of traces)g.circle(cx,ty(r.volts[i]),i===f.lane?5:3.2,'#132d2d',c,2.2)
  }
  for(let j=0;j<=4;j++){
-    const i=from+Math.round(j*(to-from)/4),label=j===0&&!from?'10 ms':f.zoom?time(i):j+' s'
+    const i=f.zoom?from+25*j:j?j*100-1:0,label=j===0&&!from?'10 ms':f.zoom?time(i):j+' s'
     if(small&&j%2)continue
     g.label(tx(i),endY+35,label,small?11:12,'#cfe1d8',500,j===0?'start':j===4?'end':'middle',true)
  }
  const outName=outputsF[d.output].title
- const by=endY+60
- g.line(x+15,by,x+32,by,t.sun,4);g.label(x+39,by+5,outName+' request',13,t.chalk,510)
+ const by=packed?top+23:endY+60
+ const legend=packed?x+zone*traces.length:x+15
+ g.line(legend,by,legend+17,by,t.sun,4);g.label(legend+24,by+5,outName+' request',13,t.chalk,510)
  const step=hasWait&&request.name==='Request'?timeF((request.at-gate.at)*tickF)+' wait':hasWait?'Wait interrupted':(d.wait?timeF(d.wait)+' set':'No wait')
- g.rect(x+w-31-widthOf(step,13,true),by-7,13,14,'#415a50',2,'#bbd5c6')
- g.label(x+w-11,by+5,step,13,'#d5e4dd',500,'end')
+ const waitEdge=packed?ax:x+w
+ if(!packed||waitEdge-legend>=widthOf(step,13,true)+widthOf(outName+' request',13,true)+78){
+    g.rect(waitEdge-31-widthOf(step,13,true),by-7,13,14,'#415a50',2,'#bbd5c6')
+    g.label(waitEdge-11,by+5,step,13,'#d5e4dd',500,'end')
+ }
  s.cursorText=timeF(r.ms)+'. '+inputsF[d.lanes[f.lane].id].title+', '+r.volts[f.lane].toFixed(3)+' V. '+currentlyF(d,r)
  s.scopeRegion={x:px,y:py,w:dx,h,from,to}
  g.hit(x,top+46,w,bottom-top-46,'cursor','Move along the recorded time. '+s.cursorText,8)
@@ -205,6 +209,7 @@ function modeKeyF(g,f,x,y,w){
  pressE(g,inside)
 }
 function homeF(g,s,z,y){
+ if(z.fit)return compactDeskF(g,s,z,y)
  const f=s.e.product,d=f.d,r=pointNowF(f),t=shellG
  let left=y,x=z.x,w=z.main
  const h=f.inside?Math.max(w<610?290:342,w*.475):w*.475
@@ -220,13 +225,17 @@ function homeF(g,s,z,y){
  }
  const inline=w>=607
  if(inline){
-    const ww=w>730?164:135
-    left=transportF(g,s,x,left,w-ww-17)
-    modeKeyF(g,f,x+w-ww,left-44,ww)
+    const ww=w>730?164:135,extra=z.canFit?49:0
+    left=transportF(g,s,x,left,w-ww-17-extra)
+    modeKeyF(g,f,x+w-ww-extra,left-44,ww)
+    if(extra)fitButtonF(g,x+w-44,left-44,false)
  }else left=transportF(g,s,x,left,w)
  left+=7
  if(!inline){
-    modeKeyF(g,f,x,left,w)
+    const share=z.split?0:Math.floor((w-6)/2)
+    modeKeyF(g,f,x,left,w-(z.canFit?48:0)-(share?share+6:0))
+    if(share)compareKeyF(g,x+w-share,left,share)
+    if(z.canFit)fitButtonF(g,x+w-44,left,false)
     left+=50
  }
  left=darkTraceF(g,s,x,left,w,true)+6
@@ -245,7 +254,11 @@ function homeF(g,s,z,y){
  right=settingRowF(g,rx,right,rw,f)
  right=tabsBarF(g,rx,right+2,rw,[['f-page:rule','Edit rule','edit'],['f-page:insight','See why','infoF']])
  if(!z.split)right=actionButtonF(g,rx,right+9,rw,'f-test','Run tests','main','testsF')
- right=actionButtonF(g,rx,right+6,rw,'f-page:circuit','Trace input '+addressF(f.lane),'link','schematicF')
+ if(z.split||inline){
+    const b=Math.min(153,rw*.43)
+    compareKeyF(g,rx+rw-b,right+6,b)
+    right=actionButtonF(g,rx,right+6,rw-b-6,'f-page:circuit','Trace input '+addressF(f.lane),'link','schematicF','',44)
+ }else right=actionButtonF(g,rx,right+6,rw,'f-page:circuit','Trace input '+addressF(f.lane),'link','schematicF')
  if(z.split)g.line(z.rx-z.gutter/2,y,z.rx-z.gutter/2,Math.max(left,right),t.border)
  return Math.max(left,right)
 }

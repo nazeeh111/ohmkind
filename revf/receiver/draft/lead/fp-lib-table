@@ -1,0 +1,4 @@
+(fp_lib_table
+ (version 7)
+ (lib (name "Ohmkind")(type "KiCad")(uri "${KIPRJMOD}/Ohmkind.pretty")(options "")(descr "Receiver prototype land patterns"))
+)

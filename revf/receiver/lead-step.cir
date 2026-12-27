@@ -1,0 +1,28 @@
+* Ohmkind lead study. Channel A on strip 1. Linear small-signal model only.
+* Read V(tap) and V(read). Add -360*f*40e-9 deg to the output for clock skew.
+* The nominal RF1, RG1 and CF1 parts are embedded in the stressed receiver.
+* The guard, output isolation and selector values include resistance allowance.
+Vsource input 0 PULSE(0 1 0 1n 1n 500u 1000u)
+Rsource input tap 1e5
+Ctap tap 0 3.2e-12
+RI1 tap plus 4747
+Rleak plus 0 5e8
+Cpin plus 0 8.5e-12
+* One-pole model. Zero output impedance. No overload or bias models.
+Gdrive 0 state plus 0 0.998
+Gfb state 0 fb 0 1
+Cstate state 0 2.2736420441699334e-08
+Eout buffer 0 state 0 1
+RF1 buffer fb 100
+RG1 fb junction 3300
+CF1 junction 0 3.3e-9
+RO1 buffer branch 333.3
+Cbranch branch 0 25e-12
+Rswitch branch mux 240
+Ccommon mux 0 85e-12
+RJ1 mux read 474.7
+Ccable read 0 35e-12
+Cscope read 0 28e-12
+Rscope read 0 975000
+.tran 5n 250u
+.end

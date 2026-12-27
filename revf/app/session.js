@@ -8,7 +8,8 @@ function snapshotPracticeF(entry){
 }
 function snapshotManualF(m){
  if(!m)return null
- return {before:m.before,edges:m.edges||[{at:50,drive:m.after}],angle:m.angle??null}
+ const edges=m.edges||[{at:50,drive:m.after}]
+ return {before:m.before,edges,angle:m.angle??null,...(edges[0].at<50?{early:true}:{})}
 }
 function snapshotProjectF(p){
  return {project:p.doc,lane:p.lane,ref:p.ref,at:p.at,mode:p.mode,inside:!!p.inside,states:p.states,prior:p.start??null,
@@ -25,17 +26,18 @@ function shelfFileF(f){
 }
 function rebuildDriveF(record,lanes){
  if(record===null)return null
- checkKeysF(record,['before','edges','angle'],'manual signal')
+ const early=record?.early===true
+ checkKeysF(record,early?['before','edges','angle','early']:['before','edges','angle'],'manual signal')
  const levels=v=>Array.isArray(v)&&v.length===lanes&&v.every(n=>finite(n)&&n>=0&&n<=1)
- requireBG(levels(record.before)&&Array.isArray(record.edges)&&record.edges.length>=1&&record.edges.length<=350&&
+ requireBG(levels(record.before)&&Array.isArray(record.edges)&&record.edges.length>=1&&record.edges.length<=(early?399:350)&&
        (record.angle===null||finite(record.angle)&&record.angle>=0&&record.angle<1),'Invalid starting signal.')
- let previous=49
+ let previous=early?0:49
  for(let p of record.edges){
     checkKeysF(p,['at','drive'],'signal step')
     requireBG(integerF(p.at,previous+1,399)&&levels(p.drive),'Signal steps must advance and stay within the simulated range.')
     previous=p.at
  }
- requireBG(record.edges[0].at===50,'The first manual step must start after 500 ms.')
+ requireBG(early?record.edges[0].at<50:record.edges[0].at===50,'Check the first input time and starting condition.')
  return {...copyF(record),after:record.edges.at(-1).drive.slice()}
 }
 function rebuildPracticeF(f,i,state){

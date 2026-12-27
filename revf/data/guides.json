@@ -1,0 +1,1801 @@
+{
+  "sha": "8a7df1fd4ba8373584d0a47df51b2e4230412b81f1c6963fd3352282e1ac5d69",
+  "browser": false,
+  "hardware": false,
+  "refused": [
+    "",
+    "#try-",
+    "#try-../open",
+    "#try-__proto__",
+    "#try-constructor",
+    "#try-REPAIR",
+    "#try-repair?file=x",
+    "#try-repair:5",
+    "#try-%63ontact",
+    "#try-\u0001",
+    "#try-f-page:files"
+  ],
+  "runs": [
+    {
+      "id": "timer",
+      "width": 320,
+      "rows": [
+        {
+          "time": 1560,
+          "inside": false
+        },
+        {
+          "time": 510,
+          "inside": false
+        },
+        {
+          "time": 520,
+          "inside": false
+        },
+        {
+          "time": 520,
+          "inside": true
+        },
+        {
+          "time": 670,
+          "inside": true
+        }
+      ]
+    },
+    {
+      "id": "shadow",
+      "width": 320,
+      "rows": [
+        {
+          "time": 920,
+          "times": [
+            540,
+            1040,
+            1190
+          ]
+        },
+        {
+          "time": 780,
+          "times": [
+            540,
+            640,
+            790
+          ]
+        },
+        {
+          "time": 540,
+          "times": [
+            540,
+            640,
+            790
+          ]
+        },
+        {
+          "time": 640,
+          "times": [
+            540,
+            640,
+            790
+          ]
+        },
+        {
+          "time": 790,
+          "times": [
+            540,
+            640,
+            790
+          ]
+        }
+      ]
+    },
+    {
+      "id": "response",
+      "width": 320,
+      "rows": [
+        {
+          "accepted": false,
+          "step1ms": 0.09624389256505168
+        },
+        {
+          "accepted": false,
+          "step1ms": 0.09624389256505168
+        },
+        {
+          "accepted": false,
+          "step1ms": 0.09624389256505168
+        },
+        {
+          "expired": true
+        },
+        {
+          "accepted": true,
+          "step1ms": 0.6368478677838356
+        },
+        {
+          "accepted": true,
+          "step1ms": 0.6368478677838356
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "width": 320,
+      "rows": [
+        {
+          "hole": "B5",
+          "r": 12.403658905250865
+        },
+        {
+          "expired": true
+        },
+        {
+          "hole": "B5",
+          "r": 0.2336589052508621
+        }
+      ]
+    },
+    {
+      "id": "probe",
+      "width": 320,
+      "rows": [
+        {
+          "hz": 10000,
+          "extra": 1,
+          "phase": -4.202955072068935
+        },
+        {
+          "hz": 10000,
+          "extra": 0,
+          "phase": -3.844849072550031
+        },
+        {
+          "hz": 10000,
+          "extra": 5,
+          "phase": -5.631819289747367
+        },
+        {
+          "hz": 3000,
+          "extra": 5,
+          "phase": -1.6947279317517052
+        }
+      ]
+    },
+    {
+      "id": "mask",
+      "width": 320,
+      "rows": [
+        {
+          "node": -4.202955072068935,
+          "lead": -4.216227589118361,
+          "path": 1,
+          "stage": "timing"
+        },
+        {
+          "node": -5.0967223008092635,
+          "lead": -4.821994817858689,
+          "path": 1,
+          "stage": "timing"
+        },
+        {
+          "node": -5.0967223008092635,
+          "lead": -4.821994817858689,
+          "path": 1,
+          "stage": "timing"
+        },
+        {
+          "node": -5.0967223008092635,
+          "lead": -4.821994817858689,
+          "path": 1,
+          "stage": "board"
+        },
+        {
+          "node": -5.0967223008092635,
+          "lead": -4.821994817858689,
+          "path": 6,
+          "stage": "board"
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "width": 320,
+      "rows": [
+        {
+          "answers": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "matches": 8
+        },
+        {
+          "answers": [
+            0,
+            null,
+            null,
+            null
+          ],
+          "matches": 4
+        },
+        {
+          "answers": [
+            0,
+            1,
+            null,
+            null
+          ],
+          "matches": 2
+        },
+        {
+          "answers": [
+            0,
+            1,
+            1,
+            null
+          ],
+          "matches": 1
+        },
+        {
+          "answers": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "id": "placement",
+      "width": 320,
+      "rows": [
+        {
+          "pins": {},
+          "checked": false,
+          "probes": []
+        },
+        {
+          "pins": {},
+          "checked": false,
+          "probes": []
+        },
+        {
+          "pins": {
+            "R1.1": "C5"
+          },
+          "checked": false,
+          "probes": []
+        },
+        {
+          "pins": {
+            "R1.1": "C5",
+            "R1.2": "C7",
+            "C1.1": "B7",
+            "C1.2": "B9",
+            "V1.1": "A5",
+            "V1.2": "A9"
+          },
+          "checked": false,
+          "probes": []
+        },
+        {
+          "pins": {
+            "R1.1": "C5",
+            "R1.2": "C7",
+            "C1.1": "B7",
+            "C1.2": "B9",
+            "V1.1": "A5",
+            "V1.2": "A9"
+          },
+          "checked": true,
+          "probes": []
+        },
+        {
+          "pins": {
+            "R1.1": "C5",
+            "R1.2": "C7",
+            "C1.1": "B7",
+            "C1.2": "B9",
+            "V1.1": "A5",
+            "V1.2": "A9"
+          },
+          "checked": true,
+          "probes": [
+            "B5",
+            "A7",
+            "C9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repair",
+      "width": 320,
+      "rows": [
+        {
+          "stage": "look",
+          "revision": 1,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "found",
+          "revision": 1,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "found",
+          "revision": 1,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "edited",
+          "revision": 2,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "found",
+          "revision": 2,
+          "accepted": false,
+          "tests": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ]
+        },
+        {
+          "stage": "edited",
+          "revision": 3,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "done",
+          "revision": 3,
+          "accepted": true,
+          "tests": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timer",
+      "width": 390,
+      "rows": [
+        {
+          "time": 1560,
+          "inside": false
+        },
+        {
+          "time": 510,
+          "inside": false
+        },
+        {
+          "time": 520,
+          "inside": false
+        },
+        {
+          "time": 520,
+          "inside": true
+        },
+        {
+          "time": 670,
+          "inside": true
+        }
+      ]
+    },
+    {
+      "id": "shadow",
+      "width": 390,
+      "rows": [
+        {
+          "time": 920,
+          "times": [
+            540,
+            1040,
+            1190
+          ]
+        },
+        {
+          "time": 780,
+          "times": [
+            540,
+            640,
+            790
+          ]
+        },
+        {
+          "time": 540,
+          "times": [
+            540,
+            640,
+            790
+          ]
+        },
+        {
+          "time": 640,
+          "times": [
+            540,
+            640,
+            790
+          ]
+        },
+        {
+          "time": 790,
+          "times": [
+            540,
+            640,
+            790
+          ]
+        }
+      ]
+    },
+    {
+      "id": "response",
+      "width": 390,
+      "rows": [
+        {
+          "accepted": false,
+          "step1ms": 0.09624389256505168
+        },
+        {
+          "accepted": false,
+          "step1ms": 0.09624389256505168
+        },
+        {
+          "accepted": false,
+          "step1ms": 0.09624389256505168
+        },
+        {
+          "expired": true
+        },
+        {
+          "accepted": true,
+          "step1ms": 0.6368478677838356
+        },
+        {
+          "accepted": true,
+          "step1ms": 0.6368478677838356
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "width": 390,
+      "rows": [
+        {
+          "hole": "B5",
+          "r": 12.403658905250865
+        },
+        {
+          "expired": true
+        },
+        {
+          "hole": "B5",
+          "r": 0.2336589052508621
+        }
+      ]
+    },
+    {
+      "id": "probe",
+      "width": 390,
+      "rows": [
+        {
+          "hz": 10000,
+          "extra": 1,
+          "phase": -4.202955072068935
+        },
+        {
+          "hz": 10000,
+          "extra": 0,
+          "phase": -3.844849072550031
+        },
+        {
+          "hz": 10000,
+          "extra": 5,
+          "phase": -5.631819289747367
+        },
+        {
+          "hz": 3000,
+          "extra": 5,
+          "phase": -1.6947279317517052
+        }
+      ]
+    },
+    {
+      "id": "mask",
+      "width": 390,
+      "rows": [
+        {
+          "node": -4.202955072068935,
+          "lead": -4.216227589118361,
+          "path": 1,
+          "stage": "timing"
+        },
+        {
+          "node": -5.0967223008092635,
+          "lead": -4.821994817858689,
+          "path": 1,
+          "stage": "timing"
+        },
+        {
+          "node": -5.0967223008092635,
+          "lead": -4.821994817858689,
+          "path": 1,
+          "stage": "timing"
+        },
+        {
+          "node": -5.0967223008092635,
+          "lead": -4.821994817858689,
+          "path": 1,
+          "stage": "board"
+        },
+        {
+          "node": -5.0967223008092635,
+          "lead": -4.821994817858689,
+          "path": 6,
+          "stage": "board"
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "width": 390,
+      "rows": [
+        {
+          "answers": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "matches": 8
+        },
+        {
+          "answers": [
+            0,
+            null,
+            null,
+            null
+          ],
+          "matches": 4
+        },
+        {
+          "answers": [
+            0,
+            1,
+            null,
+            null
+          ],
+          "matches": 2
+        },
+        {
+          "answers": [
+            0,
+            1,
+            1,
+            null
+          ],
+          "matches": 1
+        },
+        {
+          "answers": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "id": "placement",
+      "width": 390,
+      "rows": [
+        {
+          "pins": {},
+          "checked": false,
+          "probes": []
+        },
+        {
+          "pins": {},
+          "checked": false,
+          "probes": []
+        },
+        {
+          "pins": {
+            "R1.1": "C5"
+          },
+          "checked": false,
+          "probes": []
+        },
+        {
+          "pins": {
+            "R1.1": "C5",
+            "R1.2": "C7",
+            "C1.1": "B7",
+            "C1.2": "B9",
+            "V1.1": "A5",
+            "V1.2": "A9"
+          },
+          "checked": false,
+          "probes": []
+        },
+        {
+          "pins": {
+            "R1.1": "C5",
+            "R1.2": "C7",
+            "C1.1": "B7",
+            "C1.2": "B9",
+            "V1.1": "A5",
+            "V1.2": "A9"
+          },
+          "checked": true,
+          "probes": []
+        },
+        {
+          "pins": {
+            "R1.1": "C5",
+            "R1.2": "C7",
+            "C1.1": "B7",
+            "C1.2": "B9",
+            "V1.1": "A5",
+            "V1.2": "A9"
+          },
+          "checked": true,
+          "probes": [
+            "B5",
+            "A7",
+            "C9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repair",
+      "width": 390,
+      "rows": [
+        {
+          "stage": "look",
+          "revision": 1,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "found",
+          "revision": 1,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "found",
+          "revision": 1,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "edited",
+          "revision": 2,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "found",
+          "revision": 2,
+          "accepted": false,
+          "tests": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ]
+        },
+        {
+          "stage": "edited",
+          "revision": 3,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "done",
+          "revision": 3,
+          "accepted": true,
+          "tests": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timer",
+      "width": 800,
+      "rows": [
+        {
+          "time": 1560,
+          "inside": false
+        },
+        {
+          "time": 510,
+          "inside": false
+        },
+        {
+          "time": 520,
+          "inside": false
+        },
+        {
+          "time": 520,
+          "inside": true
+        },
+        {
+          "time": 670,
+          "inside": true
+        }
+      ]
+    },
+    {
+      "id": "shadow",
+      "width": 800,
+      "rows": [
+        {
+          "time": 920,
+          "times": [
+            540,
+            1040,
+            1190
+          ]
+        },
+        {
+          "time": 780,
+          "times": [
+            540,
+            640,
+            790
+          ]
+        },
+        {
+          "time": 540,
+          "times": [
+            540,
+            640,
+            790
+          ]
+        },
+        {
+          "time": 640,
+          "times": [
+            540,
+            640,
+            790
+          ]
+        },
+        {
+          "time": 790,
+          "times": [
+            540,
+            640,
+            790
+          ]
+        }
+      ]
+    },
+    {
+      "id": "response",
+      "width": 800,
+      "rows": [
+        {
+          "accepted": false,
+          "step1ms": 0.09624389256505168
+        },
+        {
+          "accepted": false,
+          "step1ms": 0.09624389256505168
+        },
+        {
+          "accepted": false,
+          "step1ms": 0.09624389256505168
+        },
+        {
+          "expired": true
+        },
+        {
+          "accepted": true,
+          "step1ms": 0.6368478677838356
+        },
+        {
+          "accepted": true,
+          "step1ms": 0.6368478677838356
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "width": 800,
+      "rows": [
+        {
+          "hole": "B5",
+          "r": 12.403658905250865
+        },
+        {
+          "expired": true
+        },
+        {
+          "hole": "B5",
+          "r": 0.2336589052508621
+        }
+      ]
+    },
+    {
+      "id": "probe",
+      "width": 800,
+      "rows": [
+        {
+          "hz": 10000,
+          "extra": 1,
+          "phase": -4.202955072068935
+        },
+        {
+          "hz": 10000,
+          "extra": 0,
+          "phase": -3.844849072550031
+        },
+        {
+          "hz": 10000,
+          "extra": 5,
+          "phase": -5.631819289747367
+        },
+        {
+          "hz": 3000,
+          "extra": 5,
+          "phase": -1.6947279317517052
+        }
+      ]
+    },
+    {
+      "id": "mask",
+      "width": 800,
+      "rows": [
+        {
+          "node": -4.202955072068935,
+          "lead": -4.216227589118361,
+          "path": 1,
+          "stage": "timing"
+        },
+        {
+          "node": -5.0967223008092635,
+          "lead": -4.821994817858689,
+          "path": 1,
+          "stage": "timing"
+        },
+        {
+          "node": -5.0967223008092635,
+          "lead": -4.821994817858689,
+          "path": 1,
+          "stage": "timing"
+        },
+        {
+          "node": -5.0967223008092635,
+          "lead": -4.821994817858689,
+          "path": 1,
+          "stage": "board"
+        },
+        {
+          "node": -5.0967223008092635,
+          "lead": -4.821994817858689,
+          "path": 6,
+          "stage": "board"
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "width": 800,
+      "rows": [
+        {
+          "answers": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "matches": 8
+        },
+        {
+          "answers": [
+            0,
+            null,
+            null,
+            null
+          ],
+          "matches": 4
+        },
+        {
+          "answers": [
+            0,
+            1,
+            null,
+            null
+          ],
+          "matches": 2
+        },
+        {
+          "answers": [
+            0,
+            1,
+            1,
+            null
+          ],
+          "matches": 1
+        },
+        {
+          "answers": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "id": "placement",
+      "width": 800,
+      "rows": [
+        {
+          "pins": {},
+          "checked": false,
+          "probes": []
+        },
+        {
+          "pins": {},
+          "checked": false,
+          "probes": []
+        },
+        {
+          "pins": {
+            "R1.1": "C5"
+          },
+          "checked": false,
+          "probes": []
+        },
+        {
+          "pins": {
+            "R1.1": "C5",
+            "R1.2": "C7",
+            "C1.1": "B7",
+            "C1.2": "B9",
+            "V1.1": "A5",
+            "V1.2": "A9"
+          },
+          "checked": false,
+          "probes": []
+        },
+        {
+          "pins": {
+            "R1.1": "C5",
+            "R1.2": "C7",
+            "C1.1": "B7",
+            "C1.2": "B9",
+            "V1.1": "A5",
+            "V1.2": "A9"
+          },
+          "checked": true,
+          "probes": []
+        },
+        {
+          "pins": {
+            "R1.1": "C5",
+            "R1.2": "C7",
+            "C1.1": "B7",
+            "C1.2": "B9",
+            "V1.1": "A5",
+            "V1.2": "A9"
+          },
+          "checked": true,
+          "probes": [
+            "B5",
+            "A7",
+            "C9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repair",
+      "width": 800,
+      "rows": [
+        {
+          "stage": "look",
+          "revision": 1,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "found",
+          "revision": 1,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "found",
+          "revision": 1,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "edited",
+          "revision": 2,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "found",
+          "revision": 2,
+          "accepted": false,
+          "tests": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ]
+        },
+        {
+          "stage": "edited",
+          "revision": 3,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "done",
+          "revision": 3,
+          "accepted": true,
+          "tests": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timer",
+      "width": 1024,
+      "rows": [
+        {
+          "time": 1560,
+          "inside": false
+        },
+        {
+          "time": 510,
+          "inside": false
+        },
+        {
+          "time": 520,
+          "inside": false
+        },
+        {
+          "time": 520,
+          "inside": true
+        },
+        {
+          "time": 670,
+          "inside": true
+        }
+      ]
+    },
+    {
+      "id": "shadow",
+      "width": 1024,
+      "rows": [
+        {
+          "time": 920,
+          "times": [
+            540,
+            1040,
+            1190
+          ]
+        },
+        {
+          "time": 780,
+          "times": [
+            540,
+            640,
+            790
+          ]
+        },
+        {
+          "time": 540,
+          "times": [
+            540,
+            640,
+            790
+          ]
+        },
+        {
+          "time": 640,
+          "times": [
+            540,
+            640,
+            790
+          ]
+        },
+        {
+          "time": 790,
+          "times": [
+            540,
+            640,
+            790
+          ]
+        }
+      ]
+    },
+    {
+      "id": "response",
+      "width": 1024,
+      "rows": [
+        {
+          "accepted": false,
+          "step1ms": 0.09624389256505168
+        },
+        {
+          "accepted": false,
+          "step1ms": 0.09624389256505168
+        },
+        {
+          "accepted": false,
+          "step1ms": 0.09624389256505168
+        },
+        {
+          "expired": true
+        },
+        {
+          "accepted": true,
+          "step1ms": 0.6368478677838356
+        },
+        {
+          "accepted": true,
+          "step1ms": 0.6368478677838356
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "width": 1024,
+      "rows": [
+        {
+          "hole": "B5",
+          "r": 12.403658905250865
+        },
+        {
+          "expired": true
+        },
+        {
+          "hole": "B5",
+          "r": 0.2336589052508621
+        }
+      ]
+    },
+    {
+      "id": "probe",
+      "width": 1024,
+      "rows": [
+        {
+          "hz": 10000,
+          "extra": 1,
+          "phase": -4.202955072068935
+        },
+        {
+          "hz": 10000,
+          "extra": 0,
+          "phase": -3.844849072550031
+        },
+        {
+          "hz": 10000,
+          "extra": 5,
+          "phase": -5.631819289747367
+        },
+        {
+          "hz": 3000,
+          "extra": 5,
+          "phase": -1.6947279317517052
+        }
+      ]
+    },
+    {
+      "id": "mask",
+      "width": 1024,
+      "rows": [
+        {
+          "node": -4.202955072068935,
+          "lead": -4.216227589118361,
+          "path": 1,
+          "stage": "timing"
+        },
+        {
+          "node": -5.0967223008092635,
+          "lead": -4.821994817858689,
+          "path": 1,
+          "stage": "timing"
+        },
+        {
+          "node": -5.0967223008092635,
+          "lead": -4.821994817858689,
+          "path": 1,
+          "stage": "timing"
+        },
+        {
+          "node": -5.0967223008092635,
+          "lead": -4.821994817858689,
+          "path": 1,
+          "stage": "board"
+        },
+        {
+          "node": -5.0967223008092635,
+          "lead": -4.821994817858689,
+          "path": 6,
+          "stage": "board"
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "width": 1024,
+      "rows": [
+        {
+          "answers": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "matches": 8
+        },
+        {
+          "answers": [
+            0,
+            null,
+            null,
+            null
+          ],
+          "matches": 4
+        },
+        {
+          "answers": [
+            0,
+            1,
+            null,
+            null
+          ],
+          "matches": 2
+        },
+        {
+          "answers": [
+            0,
+            1,
+            1,
+            null
+          ],
+          "matches": 1
+        },
+        {
+          "answers": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "id": "placement",
+      "width": 1024,
+      "rows": [
+        {
+          "pins": {},
+          "checked": false,
+          "probes": []
+        },
+        {
+          "pins": {},
+          "checked": false,
+          "probes": []
+        },
+        {
+          "pins": {
+            "R1.1": "C5"
+          },
+          "checked": false,
+          "probes": []
+        },
+        {
+          "pins": {
+            "R1.1": "C5",
+            "R1.2": "C7",
+            "C1.1": "B7",
+            "C1.2": "B9",
+            "V1.1": "A5",
+            "V1.2": "A9"
+          },
+          "checked": false,
+          "probes": []
+        },
+        {
+          "pins": {
+            "R1.1": "C5",
+            "R1.2": "C7",
+            "C1.1": "B7",
+            "C1.2": "B9",
+            "V1.1": "A5",
+            "V1.2": "A9"
+          },
+          "checked": true,
+          "probes": []
+        },
+        {
+          "pins": {
+            "R1.1": "C5",
+            "R1.2": "C7",
+            "C1.1": "B7",
+            "C1.2": "B9",
+            "V1.1": "A5",
+            "V1.2": "A9"
+          },
+          "checked": true,
+          "probes": [
+            "B5",
+            "A7",
+            "C9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repair",
+      "width": 1024,
+      "rows": [
+        {
+          "stage": "look",
+          "revision": 1,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "found",
+          "revision": 1,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "found",
+          "revision": 1,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "edited",
+          "revision": 2,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "found",
+          "revision": 2,
+          "accepted": false,
+          "tests": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ]
+        },
+        {
+          "stage": "edited",
+          "revision": 3,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "done",
+          "revision": 3,
+          "accepted": true,
+          "tests": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "timer",
+      "width": 1440,
+      "rows": [
+        {
+          "time": 1560,
+          "inside": false
+        },
+        {
+          "time": 510,
+          "inside": false
+        },
+        {
+          "time": 520,
+          "inside": false
+        },
+        {
+          "time": 520,
+          "inside": true
+        },
+        {
+          "time": 670,
+          "inside": true
+        }
+      ]
+    },
+    {
+      "id": "shadow",
+      "width": 1440,
+      "rows": [
+        {
+          "time": 920,
+          "times": [
+            540,
+            1040,
+            1190
+          ]
+        },
+        {
+          "time": 780,
+          "times": [
+            540,
+            640,
+            790
+          ]
+        },
+        {
+          "time": 540,
+          "times": [
+            540,
+            640,
+            790
+          ]
+        },
+        {
+          "time": 640,
+          "times": [
+            540,
+            640,
+            790
+          ]
+        },
+        {
+          "time": 790,
+          "times": [
+            540,
+            640,
+            790
+          ]
+        }
+      ]
+    },
+    {
+      "id": "response",
+      "width": 1440,
+      "rows": [
+        {
+          "accepted": false,
+          "step1ms": 0.09624389256505168
+        },
+        {
+          "accepted": false,
+          "step1ms": 0.09624389256505168
+        },
+        {
+          "accepted": false,
+          "step1ms": 0.09624389256505168
+        },
+        {
+          "expired": true
+        },
+        {
+          "accepted": true,
+          "step1ms": 0.6368478677838356
+        },
+        {
+          "accepted": true,
+          "step1ms": 0.6368478677838356
+        }
+      ]
+    },
+    {
+      "id": "contact",
+      "width": 1440,
+      "rows": [
+        {
+          "hole": "B5",
+          "r": 12.403658905250865
+        },
+        {
+          "expired": true
+        },
+        {
+          "hole": "B5",
+          "r": 0.2336589052508621
+        }
+      ]
+    },
+    {
+      "id": "probe",
+      "width": 1440,
+      "rows": [
+        {
+          "hz": 10000,
+          "extra": 1,
+          "phase": -4.202955072068935
+        },
+        {
+          "hz": 10000,
+          "extra": 0,
+          "phase": -3.844849072550031
+        },
+        {
+          "hz": 10000,
+          "extra": 5,
+          "phase": -5.631819289747367
+        },
+        {
+          "hz": 3000,
+          "extra": 5,
+          "phase": -1.6947279317517052
+        }
+      ]
+    },
+    {
+      "id": "mask",
+      "width": 1440,
+      "rows": [
+        {
+          "node": -4.202955072068935,
+          "lead": -4.216227589118361,
+          "path": 1,
+          "stage": "timing"
+        },
+        {
+          "node": -5.0967223008092635,
+          "lead": -4.821994817858689,
+          "path": 1,
+          "stage": "timing"
+        },
+        {
+          "node": -5.0967223008092635,
+          "lead": -4.821994817858689,
+          "path": 1,
+          "stage": "timing"
+        },
+        {
+          "node": -5.0967223008092635,
+          "lead": -4.821994817858689,
+          "path": 1,
+          "stage": "board"
+        },
+        {
+          "node": -5.0967223008092635,
+          "lead": -4.821994817858689,
+          "path": 6,
+          "stage": "board"
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "width": 1440,
+      "rows": [
+        {
+          "answers": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "matches": 8
+        },
+        {
+          "answers": [
+            0,
+            null,
+            null,
+            null
+          ],
+          "matches": 4
+        },
+        {
+          "answers": [
+            0,
+            1,
+            null,
+            null
+          ],
+          "matches": 2
+        },
+        {
+          "answers": [
+            0,
+            1,
+            1,
+            null
+          ],
+          "matches": 1
+        },
+        {
+          "answers": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "matches": 0
+        }
+      ]
+    },
+    {
+      "id": "placement",
+      "width": 1440,
+      "rows": [
+        {
+          "pins": {},
+          "checked": false,
+          "probes": []
+        },
+        {
+          "pins": {},
+          "checked": false,
+          "probes": []
+        },
+        {
+          "pins": {
+            "R1.1": "C5"
+          },
+          "checked": false,
+          "probes": []
+        },
+        {
+          "pins": {
+            "R1.1": "C5",
+            "R1.2": "C7",
+            "C1.1": "B7",
+            "C1.2": "B9",
+            "V1.1": "A5",
+            "V1.2": "A9"
+          },
+          "checked": false,
+          "probes": []
+        },
+        {
+          "pins": {
+            "R1.1": "C5",
+            "R1.2": "C7",
+            "C1.1": "B7",
+            "C1.2": "B9",
+            "V1.1": "A5",
+            "V1.2": "A9"
+          },
+          "checked": true,
+          "probes": []
+        },
+        {
+          "pins": {
+            "R1.1": "C5",
+            "R1.2": "C7",
+            "C1.1": "B7",
+            "C1.2": "B9",
+            "V1.1": "A5",
+            "V1.2": "A9"
+          },
+          "checked": true,
+          "probes": [
+            "B5",
+            "A7",
+            "C9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repair",
+      "width": 1440,
+      "rows": [
+        {
+          "stage": "look",
+          "revision": 1,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "found",
+          "revision": 1,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "found",
+          "revision": 1,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "edited",
+          "revision": 2,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "found",
+          "revision": 2,
+          "accepted": false,
+          "tests": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ]
+        },
+        {
+          "stage": "edited",
+          "revision": 3,
+          "accepted": false,
+          "tests": []
+        },
+        {
+          "stage": "done",
+          "revision": 3,
+          "accepted": true,
+          "tests": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ]
+        }
+      ]
+    }
+  ],
+  "checks": 185
+}

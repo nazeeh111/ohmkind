@@ -34,7 +34,10 @@ class Handler(BaseHTTPRequestHandler):
             for name in ('Ohmkind.html','BenchGuide-E.html','BenchGuide-D.html','BenchGuide-C.html','BenchGuide.html'):
                 if (ROOT/name).is_file(): return self.send((ROOT/name).read_bytes(),'text/html')
             return self.send_error(404)
-        named={'/meet':'Meet-Ohmkind.html','/rev-e':'BenchGuide-E.html','/tour':'Ohmkind-Tour.html'}
+        named={'/meet':'Meet-Ohmkind.html','/rev-e':'BenchGuide-E.html','/tour':'Ohmkind-Tour.html',
+               '/lab':'Ohmkind-Lab.html','/trace':'Ohmkind-Trace.html','/Ohmkind-Trace.html':'Ohmkind-Trace.html',
+               '/Ohmkind.html':'Ohmkind.html','/Meet-Ohmkind.html':'Meet-Ohmkind.html',
+               '/Ohmkind-Lab.html':'Ohmkind-Lab.html','/Ohmkind-Tour.html':'Ohmkind-Tour.html'}
         if self.path in named and (ROOT/named[self.path]).is_file():
             return self.send((ROOT/named[self.path]).read_bytes(),'text/html')
         if self.path=='/rev-d' and (ROOT/'BenchGuide-D.html').is_file():
@@ -60,5 +63,5 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__=='__main__':
     server=ThreadingHTTPServer(('127.0.0.1',int(sys.argv[1]) if len(sys.argv)>1 else 8731),Handler)
-    print('BenchGuide running at http://127.0.0.1:%d/'%server.server_port,flush=True)
+    print('Ohmkind running at http://127.0.0.1:%d/'%server.server_port,flush=True)
     server.serve_forever()

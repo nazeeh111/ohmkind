@@ -1,0 +1,1558 @@
+{
+  "scope": "Simulation only. Proposals require an exact match on the supplied file at the tested corners. No guarantee between corners or on new inputs.",
+  "before": {
+    "ohms": [
+      10000,
+      10000
+    ],
+    "wait": 150,
+    "nominal": 9,
+    "exact": 0,
+    "worst": 9,
+    "tests": 102,
+    "passed": true,
+    "details": [
+      {
+        "corner": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "disagreements": 9,
+        "firstMs": 970
+      },
+      {
+        "corner": [
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        "disagreements": 9,
+        "firstMs": 970
+      },
+      {
+        "corner": [
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "disagreements": 9,
+        "firstMs": 970
+      },
+      {
+        "corner": [
+          [
+            -1,
+            -1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "disagreements": 9,
+        "firstMs": 970
+      },
+      {
+        "corner": [
+          [
+            -1,
+            -1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "disagreements": 9,
+        "firstMs": 970
+      },
+      {
+        "corner": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        "disagreements": 9,
+        "firstMs": 970
+      },
+      {
+        "corner": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "disagreements": 8,
+        "firstMs": 970
+      },
+      {
+        "corner": [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "disagreements": 9,
+        "firstMs": 970
+      },
+      {
+        "corner": [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "disagreements": 8,
+        "firstMs": 970
+      },
+      {
+        "corner": [
+          [
+            1,
+            -1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        "disagreements": 9,
+        "firstMs": 970
+      },
+      {
+        "corner": [
+          [
+            1,
+            -1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "disagreements": 9,
+        "firstMs": 970
+      },
+      {
+        "corner": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "disagreements": 9,
+        "firstMs": 970
+      },
+      {
+        "corner": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "disagreements": 9,
+        "firstMs": 970
+      },
+      {
+        "corner": [
+          [
+            1,
+            1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        "disagreements": 9,
+        "firstMs": 970
+      },
+      {
+        "corner": [
+          [
+            1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "disagreements": 8,
+        "firstMs": 970
+      },
+      {
+        "corner": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "disagreements": 9,
+        "firstMs": 970
+      },
+      {
+        "corner": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "disagreements": 8,
+        "firstMs": 970
+      }
+    ]
+  },
+  "waitOnly": {
+    "ohms": [
+      10000,
+      10000
+    ],
+    "wait": 190,
+    "nominal": 1,
+    "exact": 4,
+    "worst": 1,
+    "tests": 102,
+    "passed": true,
+    "details": [
+      {
+        "corner": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "disagreements": 1,
+        "firstMs": 2220
+      },
+      {
+        "corner": [
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        "disagreements": 1,
+        "firstMs": 2220
+      },
+      {
+        "corner": [
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "disagreements": 1,
+        "firstMs": 2220
+      },
+      {
+        "corner": [
+          [
+            -1,
+            -1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "disagreements": 1,
+        "firstMs": 2220
+      },
+      {
+        "corner": [
+          [
+            -1,
+            -1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "disagreements": 1,
+        "firstMs": 2220
+      },
+      {
+        "corner": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        "disagreements": 1,
+        "firstMs": 2220
+      },
+      {
+        "corner": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "disagreements": 0,
+        "firstMs": null
+      },
+      {
+        "corner": [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "disagreements": 1,
+        "firstMs": 2220
+      },
+      {
+        "corner": [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "disagreements": 0,
+        "firstMs": null
+      },
+      {
+        "corner": [
+          [
+            1,
+            -1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        "disagreements": 1,
+        "firstMs": 2220
+      },
+      {
+        "corner": [
+          [
+            1,
+            -1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "disagreements": 1,
+        "firstMs": 2220
+      },
+      {
+        "corner": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "disagreements": 1,
+        "firstMs": 2220
+      },
+      {
+        "corner": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "disagreements": 1,
+        "firstMs": 2220
+      },
+      {
+        "corner": [
+          [
+            1,
+            1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        "disagreements": 1,
+        "firstMs": 2220
+      },
+      {
+        "corner": [
+          [
+            1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "disagreements": 0,
+        "firstMs": null
+      },
+      {
+        "corner": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "disagreements": 1,
+        "firstMs": 2220
+      },
+      {
+        "corner": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "disagreements": 0,
+        "firstMs": null
+      }
+    ]
+  },
+  "designs": 16281,
+  "matching": 4,
+  "rows": [
+    {
+      "ohms": [
+        10000,
+        10000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 9.5
+    },
+    {
+      "ohms": [
+        10000,
+        11000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 10.5
+    },
+    {
+      "ohms": [
+        10000,
+        12000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 2.5
+    },
+    {
+      "ohms": [
+        10000,
+        13000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 7.5
+    },
+    {
+      "ohms": [
+        10000,
+        15000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 10.5
+    },
+    {
+      "ohms": [
+        10000,
+        16000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 4.5
+    },
+    {
+      "ohms": [
+        10000,
+        18000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 2.5
+    },
+    {
+      "ohms": [
+        10000,
+        20000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 10.5
+    },
+    {
+      "ohms": [
+        10000,
+        22000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        11000,
+        10000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 9.5
+    },
+    {
+      "ohms": [
+        11000,
+        11000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 16.5
+    },
+    {
+      "ohms": [
+        11000,
+        12000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 2.5
+    },
+    {
+      "ohms": [
+        11000,
+        13000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 7.5
+    },
+    {
+      "ohms": [
+        11000,
+        15000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 12.5
+    },
+    {
+      "ohms": [
+        11000,
+        16000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 4.5
+    },
+    {
+      "ohms": [
+        11000,
+        18000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 2.5
+    },
+    {
+      "ohms": [
+        11000,
+        20000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 11.5
+    },
+    {
+      "ohms": [
+        11000,
+        22000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        12000,
+        10000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        12000,
+        11000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        12000,
+        12000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 2.5
+    },
+    {
+      "ohms": [
+        12000,
+        13000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        12000,
+        15000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        12000,
+        16000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        12000,
+        18000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 2.5
+    },
+    {
+      "ohms": [
+        12000,
+        20000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        12000,
+        22000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        13000,
+        10000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 8.5
+    },
+    {
+      "ohms": [
+        13000,
+        11000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 8.5
+    },
+    {
+      "ohms": [
+        13000,
+        12000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 2.5
+    },
+    {
+      "ohms": [
+        13000,
+        13000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 7.5
+    },
+    {
+      "ohms": [
+        13000,
+        15000
+      ],
+      "waits": [
+        180,
+        180
+      ],
+      "count": 1,
+      "marginADC": 8.5
+    },
+    {
+      "ohms": [
+        13000,
+        16000
+      ],
+      "waits": [
+        180,
+        180
+      ],
+      "count": 1,
+      "marginADC": 4.5
+    },
+    {
+      "ohms": [
+        13000,
+        18000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 2.5
+    },
+    {
+      "ohms": [
+        13000,
+        20000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 8.5
+    },
+    {
+      "ohms": [
+        13000,
+        22000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        15000,
+        10000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 9.5
+    },
+    {
+      "ohms": [
+        15000,
+        11000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 11.5
+    },
+    {
+      "ohms": [
+        15000,
+        12000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 2.5
+    },
+    {
+      "ohms": [
+        15000,
+        13000
+      ],
+      "waits": [
+        180,
+        180
+      ],
+      "count": 1,
+      "marginADC": 7.5
+    },
+    {
+      "ohms": [
+        15000,
+        15000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 11.5
+    },
+    {
+      "ohms": [
+        15000,
+        16000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 4.5
+    },
+    {
+      "ohms": [
+        15000,
+        18000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 2.5
+    },
+    {
+      "ohms": [
+        15000,
+        20000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 11.5
+    },
+    {
+      "ohms": [
+        15000,
+        22000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        16000,
+        10000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 5.5
+    },
+    {
+      "ohms": [
+        16000,
+        11000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 5.5
+    },
+    {
+      "ohms": [
+        16000,
+        12000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 2.5
+    },
+    {
+      "ohms": [
+        16000,
+        13000
+      ],
+      "waits": [
+        180,
+        180
+      ],
+      "count": 1,
+      "marginADC": 5.5
+    },
+    {
+      "ohms": [
+        16000,
+        15000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 5.5
+    },
+    {
+      "ohms": [
+        16000,
+        16000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 4.5
+    },
+    {
+      "ohms": [
+        16000,
+        18000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 2.5
+    },
+    {
+      "ohms": [
+        16000,
+        20000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 5.5
+    },
+    {
+      "ohms": [
+        16000,
+        22000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        18000,
+        10000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        18000,
+        11000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        18000,
+        12000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 2.5
+    },
+    {
+      "ohms": [
+        18000,
+        13000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        18000,
+        15000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        18000,
+        16000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        18000,
+        18000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 2.5
+    },
+    {
+      "ohms": [
+        18000,
+        20000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        18000,
+        22000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        20000,
+        10000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 9.5
+    },
+    {
+      "ohms": [
+        20000,
+        11000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 11.5
+    },
+    {
+      "ohms": [
+        20000,
+        12000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 2.5
+    },
+    {
+      "ohms": [
+        20000,
+        13000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 7.5
+    },
+    {
+      "ohms": [
+        20000,
+        15000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 11.5
+    },
+    {
+      "ohms": [
+        20000,
+        16000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 4.5
+    },
+    {
+      "ohms": [
+        20000,
+        18000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 2.5
+    },
+    {
+      "ohms": [
+        20000,
+        20000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 11.5
+    },
+    {
+      "ohms": [
+        20000,
+        22000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        22000,
+        10000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        22000,
+        11000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        22000,
+        12000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 2.5
+    },
+    {
+      "ohms": [
+        22000,
+        13000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        22000,
+        15000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        22000,
+        16000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        22000,
+        18000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 2.5
+    },
+    {
+      "ohms": [
+        22000,
+        20000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    },
+    {
+      "ohms": [
+        22000,
+        22000
+      ],
+      "waits": null,
+      "count": 0,
+      "marginADC": 3.5
+    }
+  ],
+  "evaluated": 1,
+  "selected": {
+    "ohms": [
+      13000,
+      15000
+    ],
+    "wait": 180,
+    "nominal": 0,
+    "exact": 17,
+    "worst": 0,
+    "tests": 102,
+    "passed": true,
+    "details": [
+      {
+        "corner": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "disagreements": 0,
+        "firstMs": null
+      },
+      {
+        "corner": [
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        "disagreements": 0,
+        "firstMs": null
+      },
+      {
+        "corner": [
+          [
+            -1,
+            -1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "disagreements": 0,
+        "firstMs": null
+      },
+      {
+        "corner": [
+          [
+            -1,
+            -1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "disagreements": 0,
+        "firstMs": null
+      },
+      {
+        "corner": [
+          [
+            -1,
+            -1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "disagreements": 0,
+        "firstMs": null
+      },
+      {
+        "corner": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        "disagreements": 0,
+        "firstMs": null
+      },
+      {
+        "corner": [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "disagreements": 0,
+        "firstMs": null
+      },
+      {
+        "corner": [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "disagreements": 0,
+        "firstMs": null
+      },
+      {
+        "corner": [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "disagreements": 0,
+        "firstMs": null
+      },
+      {
+        "corner": [
+          [
+            1,
+            -1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        "disagreements": 0,
+        "firstMs": null
+      },
+      {
+        "corner": [
+          [
+            1,
+            -1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "disagreements": 0,
+        "firstMs": null
+      },
+      {
+        "corner": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "disagreements": 0,
+        "firstMs": null
+      },
+      {
+        "corner": [
+          [
+            1,
+            -1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "disagreements": 0,
+        "firstMs": null
+      },
+      {
+        "corner": [
+          [
+            1,
+            1
+          ],
+          [
+            -1,
+            -1
+          ]
+        ],
+        "disagreements": 0,
+        "firstMs": null
+      },
+      {
+        "corner": [
+          [
+            1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        "disagreements": 0,
+        "firstMs": null
+      },
+      {
+        "corner": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            -1
+          ]
+        ],
+        "disagreements": 0,
+        "firstMs": null
+      },
+      {
+        "corner": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "disagreements": 0,
+        "firstMs": null
+      }
+    ],
+    "marginADC": 8.5
+  },
+  "proposal": {
+    "format": "Ohmkind-change-1",
+    "base": {
+      "revision": 1,
+      "device": {
+        "name": "Fern friend",
+        "lanes": [
+          {
+            "id": "soil",
+            "side": "low",
+            "trip": 30,
+            "r": 10000,
+            "c": 2200,
+            "polar": true
+          },
+          {
+            "id": "light",
+            "side": "high",
+            "trip": 35,
+            "r": 10000,
+            "c": 2200,
+            "polar": true
+          }
+        ],
+        "logic": "all",
+        "output": "flag",
+        "wait": 150,
+        "noise": 100,
+        "deadline": 450,
+        "release": 500,
+        "size": "small",
+        "moves": {},
+        "locked": []
+      }
+    },
+    "reason": "Matches all 400 samples in the supplied CSV at 17 modeled component settings. All 102 behavior tests passed in simulation. Try separate inputs before keeping this change.",
+    "edits": [
+      {
+        "control": "hold",
+        "value": "180"
+      },
+      {
+        "control": "A.ohms",
+        "value": "13000"
+      },
+      {
+        "control": "B.ohms",
+        "value": "15000"
+      }
+    ]
+  },
+  "status": "review"
+}

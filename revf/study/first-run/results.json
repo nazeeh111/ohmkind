@@ -1,0 +1,280 @@
+{
+  "first_program": true,
+  "bundle": "1e8433d02aff42991dd6ee720642bda5a04708a3a8dd462a0651290ab4934e73",
+  "physical": false,
+  "participants": 0,
+  "limits": {
+    "accuracy": 0.9,
+    "coverage": 0.95,
+    "false_alarm": 0.05,
+    "missed_shorts": 0,
+    "p95_ms": 2000
+  },
+  "families": {
+    "passive": {
+      "count": 32,
+      "correct": 32,
+      "accuracy": 1.0,
+      "coverage": 1.0,
+      "withheld": 0,
+      "false_alarms": 0,
+      "healthy": 4,
+      "missed_shorts": 0,
+      "misses": 0,
+      "faults": 28,
+      "p50_ms": 0.8471,
+      "p95_ms": 304.4403,
+      "max_ms": 376.637,
+      "decisions": {
+        "capacitance -> capacitance": 4,
+        "contact -> contact": 4,
+        "healthy -> healthy": 4,
+        "occupancy -> occupancy": 4,
+        "performance -> performance": 4,
+        "polarity -> polarity": 4,
+        "short -> short": 4,
+        "wiring -> wiring": 4
+      },
+      "goals_met": true
+    },
+    "active": {
+      "count": 32,
+      "correct": 32,
+      "accuracy": 1.0,
+      "coverage": 1.0,
+      "withheld": 0,
+      "false_alarms": 0,
+      "healthy": 4,
+      "missed_shorts": 0,
+      "misses": 0,
+      "faults": 28,
+      "p50_ms": 0.81,
+      "p95_ms": 283.3699,
+      "max_ms": 438.7597,
+      "decisions": {
+        "capacitance -> capacitance": 4,
+        "contact -> contact": 4,
+        "healthy -> healthy": 4,
+        "occupancy -> occupancy": 4,
+        "performance -> performance": 4,
+        "polarity -> polarity": 4,
+        "short -> short": 4,
+        "wiring -> wiring": 4
+      },
+      "goals_met": true
+    },
+    "multistage": {
+      "count": 32,
+      "correct": 32,
+      "accuracy": 1.0,
+      "coverage": 1.0,
+      "withheld": 0,
+      "false_alarms": 0,
+      "healthy": 4,
+      "missed_shorts": 0,
+      "misses": 0,
+      "faults": 28,
+      "p50_ms": 2.1593,
+      "p95_ms": 744.015,
+      "max_ms": 879.1025,
+      "decisions": {
+        "capacitance -> capacitance": 4,
+        "contact -> contact": 4,
+        "healthy -> healthy": 4,
+        "occupancy -> occupancy": 4,
+        "performance -> performance": 4,
+        "polarity -> polarity": 4,
+        "short -> short": 4,
+        "wiring -> wiring": 4
+      },
+      "goals_met": true
+    },
+    "all": {
+      "count": 96,
+      "correct": 96,
+      "accuracy": 1.0,
+      "coverage": 1.0,
+      "withheld": 0,
+      "false_alarms": 0,
+      "healthy": 12,
+      "missed_shorts": 0,
+      "misses": 0,
+      "faults": 84,
+      "p50_ms": 1.2364,
+      "p95_ms": 438.7597,
+      "max_ms": 879.1025,
+      "decisions": {
+        "capacitance -> capacitance": 12,
+        "contact -> contact": 12,
+        "healthy -> healthy": 12,
+        "occupancy -> occupancy": 12,
+        "performance -> performance": 12,
+        "polarity -> polarity": 12,
+        "short -> short": 12,
+        "wiring -> wiring": 12
+      },
+      "goals_met": true
+    }
+  },
+  "errors": [],
+  "controls": [
+    {
+      "id": "2d492216b1f57c7e9ab9",
+      "case": "old-frame",
+      "decision": "withheld"
+    },
+    {
+      "id": "ddaf1172af72811d4fed",
+      "case": "unprobed",
+      "decision": "unknown"
+    },
+    {
+      "id": "b6712d029d84491312f3",
+      "case": "old-frame",
+      "decision": "withheld"
+    },
+    {
+      "id": "495eb60870ce3f6b3473",
+      "case": "charged",
+      "decision": "unknown"
+    },
+    {
+      "id": "c6bf02d1417e29d1850f",
+      "case": "unprobed",
+      "decision": "unknown"
+    },
+    {
+      "id": "3fcefae1c2c73564eb0c",
+      "case": "missing-identity",
+      "decision": "unknown"
+    },
+    {
+      "id": "40dac6d39b9e97e66a5a",
+      "case": "unprobed",
+      "decision": "unknown"
+    },
+    {
+      "id": "c71587967d86d5cddb80",
+      "case": "old-capture",
+      "decision": "stale"
+    },
+    {
+      "id": "b26f42bce58a6954a1b8",
+      "case": "charged",
+      "decision": "unknown"
+    },
+    {
+      "id": "01841bd37c4246c08ed1",
+      "case": "missing-identity",
+      "decision": "unknown"
+    },
+    {
+      "id": "e74e1d4203aa5b19023c",
+      "case": "old-capture",
+      "decision": "stale"
+    },
+    {
+      "id": "415f78e4640b198727a7",
+      "case": "unsettled",
+      "decision": "unknown"
+    },
+    {
+      "id": "27e3ff3703463c588408",
+      "case": "unsettled",
+      "decision": "unknown"
+    },
+    {
+      "id": "0f4b83301469170e588d",
+      "case": "missing-identity",
+      "decision": "unknown"
+    },
+    {
+      "id": "c13bab5dd01e166573a1",
+      "case": "charged",
+      "decision": "unknown"
+    },
+    {
+      "id": "bc5068b57d5c775be95e",
+      "case": "old-capture",
+      "decision": "stale"
+    },
+    {
+      "id": "47cae95e442d87571efc",
+      "case": "unsettled",
+      "decision": "unknown"
+    },
+    {
+      "id": "20e64a74d06ac37af1eb",
+      "case": "old-frame",
+      "decision": "withheld"
+    }
+  ],
+  "healthy_on_control": 0,
+  "contact_sites": [
+    {
+      "expected": "R1.2",
+      "called": "R1.2"
+    },
+    {
+      "expected": "C1.2",
+      "called": "C1.2"
+    },
+    {
+      "expected": "C1.2",
+      "called": "C1.2"
+    },
+    {
+      "expected": "C1.1",
+      "called": "C1.1"
+    },
+    {
+      "expected": "C1.1",
+      "called": "C1.1"
+    },
+    {
+      "expected": "R1.2",
+      "called": "R1.2"
+    },
+    {
+      "expected": "R1.1",
+      "called": "R1.1"
+    },
+    {
+      "expected": "C1.1",
+      "called": "C1.1"
+    },
+    {
+      "expected": "R1.2",
+      "called": "R1.2"
+    },
+    {
+      "expected": "R1.1",
+      "called": "R1.1"
+    },
+    {
+      "expected": "R1.1",
+      "called": "R1.1"
+    },
+    {
+      "expected": "C1.2",
+      "called": "C1.2"
+    }
+  ],
+  "contact_localized": 12,
+  "dc_blind": 12,
+  "interventions": {
+    "logged": 96,
+    "wrong_replacements": 12,
+    "wrong_accepted": 0,
+    "verified": 84
+  },
+  "passed": true,
+  "digests": {
+    "blind/first.json": "d824d8403d394e565834fa05d4c29248e84c9ae85de159d30c090d15b156716b",
+    "blind/observations.json.gz": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
+    "blind/receipt.json": "552fe99f57c8dfa04dcdbeeb57c14368405e5f5c5f869de3a911b6e27b3c6292",
+    "scoring/followups.json.gz": "6d2503cb2403565a05a7dd13981e6a0dcbe94b2a16de1e1b84014010af914066",
+    "scoring/key.json": "2418c9a9b2e0d76e031d33b662039b10e2b5d27acff755ae9aea3dd5f278d66f",
+    "scoring/rechecks.json": "24e7cc279c63764260875c5944b391eeb263f419165bfc7da81ee2e516fc6def"
+  }
+}
