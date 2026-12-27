@@ -4,7 +4,7 @@
 const a=require('../api.cjs'),assert=require('node:assert/strict')
 const sessions={
  pcb:[],device:['bg:tab:device'],circuit:['bg:tab:circuit'],build:['bg:tab:build'],code:['bg:tab:code'],review:['bg:tab:test'],
- proposal:['bg:fit'],retest:['bg:fit','bg:keep'],copper:['bg:mode:copper'],back:['bg:mode:back'],case:['bg:mode:case'],move:['bg:panel:layout'],
+ timing:['bg:fit','bg:stress'],targetPin:['bg:part:C2','bg:tab:build','bg:plan:holes'],proposal:['bg:fit'],retest:['bg:fit','bg:keep'],copper:['bg:mode:copper'],back:['bg:mode:back'],case:['bg:mode:case'],frequency:['bg:panel:effect'],move:['bg:panel:layout'],
  explain:['bg:learn'],exploded:['bg:mode:exploded'],capacitor:['bg:part:C2'],header:['bg:part:J3'],changed:['f-ohms:1'],
  logic:['bg:trace:logic','bg:window'],open:['f-page:open'],rule:['f-page:rule'],practice:['f-page:practice'],help:['f-page:help'],
  new:['f-page:new'],save:['f-page:files'],repair:['f-page:debug'],bench:['f-page:lab'],records:['f-page:records'],
@@ -30,6 +30,7 @@ function check(){
        assert(!/NaN|[+-]?Infinity|="undefined"/.test(v.svg.replace(/;base64,[^"']+/g,'')),loc)
        const boxes=[...v.buttons,...v.fields]
        const current=s.e.product.page==='bench'
+       if(name==='pcb'&&w>=1060&&h>=720)assert(v.h<=h,'Scope must fit at '+w+' by '+h+' ('+v.h+')')
        for(const [i,b] of boxes.entries()){
           const key=b.id||b.key
           if(!b.label||b.x<-.1||b.y<-.1||b.x+b.w>v.w+.5||b.y+b.h>v.h+.55||b.w<=0||b.h<=0)flag(name+' out of view '+key+' @'+w)

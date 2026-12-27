@@ -3,13 +3,15 @@
 function spanBG(f){
  const n=stateBG(f).window
  if(!n)return [0,399]
- const start=clip(f.at-Math.floor(n/2),0,400-n)
+ const a=stateBG(f)
+ if(!Number.isInteger(a.anchor)||Math.abs(a.anchor-f.at)>Math.floor(n/2))a.anchor=f.at
+ const start=clip(a.anchor-Math.floor(n/2),0,400-n)
  return [start,start+n-1]
 }
 function instrumentBG(g,s,x,y,w,h){
- const f=s.e.product,a=stateBG(f),q=pointNowF(f),t=inkBG,points=traceForF(f)
- const slim=w<680,tiny=w<532,hasTarget=f.mode==='recorded'&&f.csv?.want
- const left=x+(tiny?61:slim?99:140),right=x+w-(slim?16:26),top=y+(tiny?88:65),bottom=y+h-32
+ const f=s.e.product,a=stateBG(f),t=inkBG,trial=shiftedPlotBG(f),points=trial?.points||traceForF(f),q=points[f.at]
+ const slim=w<680,tiny=w<532,hasTarget=!!trial||f.mode==='recorded'&&f.csv?.want
+ const left=x+(tiny?61:slim?99:140),right=x+w-(slim?16:26),top=y+(tiny?88:h<202?54:65),bottom=y+h-(h<202?26:32)
  const [start,end]=spanBG(f)
  const logic=a.scope==='logic',series=[]
  const row=(key,c,read,digital=false)=>series.push({key,c,read,digital})
@@ -20,11 +22,11 @@ function instrumentBG(g,s,x,y,w,h){
  }
  row(tiny?'Out':'Output',t.orange,q=>+q.on,true)
  if(hasTarget&&logic){
-   row(tiny?'Goal':'Target',t.blue,(_,j)=>f.csv.rows[j].want,true)
+   row(tiny?'Goal':'Target',t.blue,(_,j)=>trial?trial.target.rows[j].want:f.csv.rows[j].want,true)
    const item=targetBG(f)
-   if(item?.trial)row(tiny?'Fit':'Proposal',t.accent,(_,j)=>+item.trial.trace[j].on,true)
+   if(item?.trial&&!trial)row(tiny?'Fit':'Proposal',t.accent,(_,j)=>+item.trial.trace[j].on,true)
  }
- const errorSet=hasTarget?recordResultF(f).errors:[]
+ const errorSet=trial?trial.errors:hasTarget?recordResultF(f).errors:[]
  const cx=i=>left+(right-left)*(i-start)/(end-start)
  const cursor=cx(f.at),cy=y+24
  lineBG(g,x,y,w)
@@ -33,7 +35,7 @@ function instrumentBG(g,s,x,y,w,h){
  const segmentWidth=tiny?140:163
  segmentsBG(g,tiny?x+10:x+(slim?148:166),tiny?y+45:y+8,segmentWidth,[['bg:trace:analog','Voltage'],['bg:trace:logic','Logic']],'bg:trace:'+a.scope,33)
  if(!slim&&w>775){
-    const caption=hasTarget?f.csv.label:f.mode==='recorded'?'CSV input':f.mode==='hands'?'Manual input':f.mode==='sweep'?'Test sequence':'Test pattern'
+    const caption=trial?'Separate input':hasTarget?f.csv.label:f.mode==='recorded'?'CSV input':f.mode==='hands'?'Manual input':f.mode==='sweep'?'Test sequence':'Test pattern'
     g.label(x+352,cy+4,ellipsis(caption,w-624,13),13,t.quiet)
  }
  let bt=x+w-12
@@ -50,7 +52,7 @@ function instrumentBG(g,s,x,y,w,h){
  const tx=tiny?x+w-58:bt-7
  if(tiny||bt>x+407)g.label(tx,tiny?y+66:cy+4.5,q.ms+' ms',13,t.ink,600,'end',true)
  const count=series.length,rowH=(bottom-top)/count
- const divs=tiny?3:slim?5:w>900?10:8
+ const divs=tiny?4:slim?5:w>900?10:8
  for(let i=0;i<=divs;i++){
     const index=i===0?start:i===divs?end:!a.window?Math.round(400*i/divs)-1:Math.round(start+(end-start)*i/divs),u=cx(index)
     g.line(u,top,u,bottom,t.line,1)
@@ -101,7 +103,7 @@ function instrumentBG(g,s,x,y,w,h){
     const y=top+(n+1)*rowH-pad-(rowH-2*pad)*read(q,f.at)
     g.circle(cursor,y,3.4,c,'#ffffff',1.6)
  })
- const legend=series.map(v=>v.key+' '+(v.digital?(v.read(q,f.at)?'high':'low'):v.read(q,f.at).toFixed(3)+' volts')).join(', ')
+ const legend=(trial?'Separate timing trial. ':'')+series.map(v=>v.key+' '+(v.digital?(v.read(q,f.at)?'high':'low'):v.read(q,f.at).toFixed(3)+' volts')).join(', ')
  s.scopeRegion={x:left,y:top,w:right-left,h:bottom-top,from:start,to:end}
  s.cursorText=q.ms+' ms. '+legend
  s.count=400;s.cursor=f.at/399

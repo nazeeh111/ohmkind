@@ -7,8 +7,8 @@ if(!/\nmountD\(\)\s*$/.test(body))throw Error('Rebuild the application before te
 const names=[
  'createF','openBG','renderScreen','renderA11y','handle','assignField','keyMove','pointCommand','shortcutE','advanceE','fileReadE',
  'makeWorkF','presetF','presetsF','inputsF','outputsF','projectF','copyF','boardForF','practiceF','currentE','traceForF','pointNowF','starterCsvF','loadDriveF',
- 'replayF','simulationF','reviewF','recordResultF','validDeviceF','checkedF','stampF','packetF','proposedF','parseDriveF','tuneBG','stateBG','modelChangeF',
- 'caseBG','housingSTLBG','vcdBG','copperBG','sendBG','stagePinsBG','targetBG','dossierBG','responseF','defaultLoad','widthOf','downloadF','checkCardF','Canvas','sceneF'
+ 'replayF','simulationF','reviewF','recordResultF','parseBench','makeProject','bindingD','diagnosisD','reviewD','provePlan','benchFactsE','validDeviceF','checkedF','stampF','packetF','proposedF','parseDriveF','tuneBG','stateBG','modelChangeF',
+ 'currentStressBG','testShiftBG','shiftedPlotBG','cueBG','saveDeskBG','openDeskBG','caseBG','housingSTLBG','vcdBG','copperBG','sendBG','stagePinsBG','targetBG','dossierBG','responseF','defaultLoad','widthOf','downloadF','checkCardF','Canvas','sceneF'
 ]
 const api=new Function(body.replace(/\nmountD\(\)\s*$/,'')+'\nreturn {'+names.join(',')+'}')()
 function start(id='fern',hash=''){

@@ -12,9 +12,10 @@ const tabsBG=[
 ]
 function stateBG(f){
  if(!f.workspaceBG)f.workspaceBG={
-   tab:'pcb',scene:'assembled',scope:'analog',window:0,camera:null,labels:true,
+   tab:'pcb',scene:'assembled',scope:'analog',window:0,labels:true,
    panel:'part',draft:null,redo:[],impact:null,caseGap:1,connectorRoom:0.6,
-   source:'',fit:null,step:0,hideGuide:false,probe:'out',signal:null
+   buildView:'plan',pin:0,stress:null,activeLog:null,showStress:false,
+   fit:null
  }
  return f.workspaceBG
 }
@@ -44,7 +45,6 @@ function openBG(s,fragment){
 function exampleBG(f){
  const a=stateBG(f)
  loadDriveF(f,starterCsvF(f.d),'Example target')
- a.source='Example target'
  a.fit=null;a.window=0
  setAtF(f,recordResultF(f).errors?.[0]??99)
 }
@@ -61,14 +61,30 @@ function stagePinsBG(f,p=partBG(f)){
     role:i?kind==='R'?'Output':kind==='C'&&f.d.lanes[p.i].polar?'Negative':'Return':
       kind==='C'&&f.d.lanes[p.i].polar?'Positive':kind==='R'?'Input':'Signal'}))
 }
+function cueBG(f){
+ const w=currentE(practiceF(f)).s.w,items=stagePinsBG(f)
+ const wanted=stateBG(f).pin
+ if(w.conflict)return {local:w.conflict.key,target:w.plan.map[w.conflict.key],conflict:true}
+ return (wanted?items[wanted-1]:null)||items.find(q=>!q.placed)||items[0]
+}
+function beginPracticeBG(f){
+ const u=practiceF(f),l=currentE(u),w=l.s.w
+ const cue=cueBG(f)
+ if(!w.conflict&&w.plan.keys.includes(cue.local)){
+    w.selected=cue.local
+    l.pick=null
+    l.s.bank=null
+    l.s.probes=false
+ }
+ goF(f,'practice')
+}
 function dirtyBG(f,prev,why){
  const a=stateBG(f),lanes=Array.from({length:Math.max(prev.lanes.length,f.d.lanes.length)},(_,i)=>i)
- a.fit=a.draft=null
+ a.fit=a.draft=a.stress=a.activeLog=null;a.pin=0;a.showStress=false
  if(!a.restore)a.redo=[]
  a.impact={rev:f.rev,why,previous:prev,
    lanes:lanes.filter(i=>!prev.lanes[i]||!f.d.lanes[i]||deckF(prev.lanes[i])!==deckF(f.d.lanes[i])),
    geometry:stampF([prev.size,prev.moves,prev.locked])!==stampF([f.d.size,f.d.moves,f.d.locked])}
- a.signal=null
 }
 function revisionBG(f,redo){
  const a=stateBG(f),stack=redo?a.redo:f.past
@@ -114,7 +130,7 @@ function findMatchBG(f){
  const proposal=report.proposal?proposedF(base,report.proposal):null
  const trial=proposal?replayF(proposal,f.csv):null
  a.fit={base:stampF(base),text:f.csv.text,report,proposal,trial}
- a.scope='logic';f.mode='recorded'
+ a.scope='logic';f.mode='recorded';a.showStress=false;a.stress=null
  const errors=recordResultF(f).errors
  if(errors.length){setAtF(f,errors[0]);a.window=51}
  a.tab='test';a.panel='part'
@@ -126,7 +142,9 @@ function keepMatchBG(f){
  requireBG(stampF(next)===stampF(item.proposal)&&reviewF(next).pass,'The proposed revision needs further checks.')
  requireBG(combinationsF(next).every(c=>simulationF(next,400,(i,j)=>f.csv.rows[j].input[i],c,true)
     .every((q,i)=>+q.on===f.csv.rows[i].want)),'The fit no longer matches this target.')
+ const a=stateBG(f),proof=a.stress?.key===stampF(next)?a.stress:null
  modelChangeF(f,next,'Matched the supplied target in simulation')
+ a.stress=proof;a.activeLog={rev:f.rev,text:f.csv.text,settings:item.report.selected.exact}
  testWorkF(f)
 }
 function nextErrorBG(f){
@@ -158,12 +176,33 @@ function keyBG(s,key,e){
 function actBG(s,id,arg){
  const f=s.e.product,a=stateBG(f)
  if(!id.startsWith('bg:')){
-    const file=onActionF(s,id,arg),after=s.e.product
-    if(!s.alert&&after!==f){
-        stateBG(after)
-        homeBG(after,'device')
+    if(f.page==='bench'&&id==='f-page:practice'){
+       s.alert=s.note='';beginPracticeBG(f);return
     }
-    if(!s.alert&&f.page==='bench'&&(id==='orbit'||id.startsWith('f-part:'))){a.draft=null;a.panel='part'}
+    const held=shiftedPlotBG(f)
+    if(held&&id.startsWith('f-next:')){
+      const events=transitionListF(held.points)
+      pauseF(f)
+      setAtF(f,id.endsWith(':back')?(events.filter(j=>j<f.at).at(-1)??events.at(-1)):(events.find(j=>j>f.at)??0))
+      a.anchor=f.at
+      return
+    }
+    const wasPractice=f.page==='practice'
+    const file=onActionF(s,id,arg),after=s.e.product
+    if(!s.alert&&wasPractice&&['pin','hole','e-board','orbit'].includes(id.split(':')[0])){
+       const lead=currentE(practiceF(f)).s.w.selected
+       const number=f.lane+1
+       const part=lead[0]==='V'?'J'+(f.lane*2+1):lead[0]+number
+       if(refsF(f.d).includes(part))setCardPartF(f,part)
+       a.pin=0
+    }
+    if(!s.alert&&id.startsWith('f-next:'))a.anchor=f.at
+    if(!s.alert&&after!==f){
+        const desk=stateBG(after)
+        homeBG(after,desk.resume?desk.tab:'device')
+        if(desk.resume)delete desk.resume
+    }
+    if(!s.alert&&f.page==='bench'&&(id==='orbit'||id.startsWith('f-part:'))){a.draft=null;a.pin=0;a.panel='part'}
     if(file?.filename)file.filename=file.filename.replace(/^ohmkind-/i,'benchguide-')
     return file
  }
@@ -172,11 +211,22 @@ function actBG(s,id,arg){
  const [,action,x]=id.split(':')
  try{
     switch(action){
-      case 'home':homeBG(f);break
-      case 'tab':homeBG(f,x);a.panel='part';f.epoch++;break
-      case 'part':setCardPartF(f,x);a.draft=null;a.panel='part';break
-      case 'lane':setCardPartF(f,'R'+(+x+1));a.draft=null;break
+      case 'home':a.panel='part';a.pin=0;homeBG(f);break
+      case 'tab':
+        if(x==='test'&&f.csv?.want&&f.mode!=='recorded'){
+           f.mode='recorded';setAtF(f,recordResultF(f).errors?.[0]??f.at)
+           a.window=0;a.scope='logic'
+        }
+        homeBG(f,x);a.panel='part';a.showStress=false;f.epoch++;break
+      case 'part':setCardPartF(f,x);a.draft=null;a.pin=0;a.panel='part';break
+      case 'pin':a.pin=Number(x);break
+      case 'plan':a.buildView=x;break
+      case 'cycle':{
+        const refs=refsF(f.d);setCardPartF(f,refs[(refs.indexOf(f.ref)+Number(x)+refs.length)%refs.length]);a.pin=0;a.draft=null;break
+      }
+      case 'lane':setCardPartF(f,'R'+(+x+1));a.draft=null;a.pin=0;break
       case 'mode':a.scene=x;a.panel='part';homeBG(f,'pcb');break
+      case 'ratio':a.ratio=Number(x);break
       case 'labels':a.labels=!a.labels;break
       case 'zoom':f.view.zoom=clip(+(f.view.zoom+.15*Number(x)).toFixed(2),.55,2.8);break
       case 'reset':f.view={yaw:-28,tilt:53,zoom:1};break
@@ -187,20 +237,27 @@ function actBG(s,id,arg){
       case 'apply':readPartBG(f);break
       case 'cancel':a.draft=null;break
       case 'trace':a.scope=x;break
-      case 'window':a.window=a.window?0:51;break
+      case 'window':a.window=a.window?0:51;a.anchor=f.at;break
+      case 'stress':a.beforeStress=f.at;stressViewBG(f);break
+      case 'stress-close':a.showStress=false;setAtF(f,a.beforeStress??f.at);a.anchor=f.at;break
+      case 'stress-example':stressPickBG(f,Number(x));break
+      case 'stress-zoom':stressAdvanceBG(f);break
       case 'target':
-        if(!f.csv?.want)exampleBG(f)
+        if(!f.csv?.want){
+           if(f.csv)f.scratch=[...f.scratch.slice(-7),rememberF(f)]
+           exampleBG(f)
+        }
         f.mode='recorded';a.scope='logic';a.window=0
         setAtF(f,recordResultF(f).errors?.[0]??99)
         homeBG(f,'test');break
       case 'run':testWorkF(f);homeBG(f,'test');break
-      case 'fit':findMatchBG(f);homeBG(f,'test');break
-      case 'keep':keepMatchBG(f);break
+      case 'fit':findMatchBG(f);a.anchor=f.at;homeBG(f,'test');break
+      case 'keep':keepMatchBG(f);a.showStress=false;break
       case 'skip':a.fit=null;break
-      case 'error':nextErrorBG(f);break
+      case 'error':nextErrorBG(f);a.anchor=f.at;break
+      case 'resume':return saveDeskBG(f)
       case 'grab':return sendBG(f,x)
       case 'case':a.caseGap=a.caseGap===1?2:1;break
-      case 'guide':a.hideGuide=!a.hideGuide;break
       case 'move':return onActionF(s,'f-move:'+x+':'+id.split(':')[3])
       case 'pattern':f.mode='sweep';setAtF(f,151);a.window=0;a.scope='analog';break
       default:throw Error('Choose a tool from this workspace.')

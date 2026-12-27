@@ -37,7 +37,9 @@ def build():
     edit('<title>Ohmkind · Device studio</title>', '<title>BenchGuide · Electronics studio</title>')
     edit('<main id="app" aria-label="Ohmkind">', '<main id="app" aria-label="BenchGuide">')
     edit("(activeF(s)?' · Ohmkind':' · BenchGuide')", "' · BenchGuide'")
-    edit('else startGuideF(s,window.location?.hash)', 'else if(!startGuideF(s,window.location?.hash))openBG(s,window.location?.hash)')
+    edit('else startGuideF(s,window.location?.hash)', '''else if(!startGuideF(s,window.location?.hash))openBG(s,window.location?.hash)
+ s.studioBG=true
+ stateBG(s.e.product)''')
     edit("const pagesF={", "const pagesF={bench:'Workspace',")
     edit("!['home','insight'].includes(f.page)", "!['home','insight','bench'].includes(f.page)")
     edit("animate&&f.page==='home'&&before[i]!==after[i]", "animate&&['home','bench'].includes(f.page)&&before[i]!==after[i]")
@@ -52,12 +54,35 @@ def build():
     y=titleBarF(g,x,y+12,w,'Share individual files')
     y=listChoiceF(g,x,y,w,'bg:grab:vcd','Logic analyzer trace','VCD file with the simulated gates, ADC codes and output.')""")
     edit("'f-download:zip','Download review ZIP'", "'bg:grab:zip','Download review ZIP'")
+    edit("if(obj?.format===proposalVersionF){", """if(obj?.format===resumeVersionBG){restoreOfferBG(f,obj);return}
+ if(obj?.format===proposalVersionF){""")
+    edit("y=actionButtonF(g,x,y+131,w,'f-download:project','Save editable project','main','save')+5", """y=actionButtonF(g,x,y+131,w,'bg:resume','Save workspace','main','save')+5
+    y=teeF(g,x,y,w,'Resume this view with the signal, placements and design. Inspection records stay separate. Run checks again after opening.',14,430,t.muted,5)+6
+    y=actionButtonF(g,x,y,w,'f-download:project','Save editable project','normal','save')+5""")
+    edit("Add a note for the next person, or yourself. This device, 20 earlier revisions, the custom test and your note travel together.", "Add a note for yourself or a teammate. Save the whole workspace or export the design on its own.")
+    edit("if(e.key.toLowerCase()==='s')return 'f-download:project'", "if(e.key.toLowerCase()==='s')return e.shiftKey?'bg:resume':'f-download:project'")
+    edit("'Expire the current observations after a board change'", "b.demo?'Replay the board edit and expire the current observations':'The board changed. Expire the current observations.'",2)
     hook('renderF(s,width,sim=false)', "if(s.e.product.page==='bench')return renderBG(s,width,sim)")
     hook('summaryF(f)', "if(f.page==='bench')return speakBG(f)")
+    edit("if(id==='walk:leave'){leaveGuideF(s);return}", "if(id==='walk:leave'){leaveGuideF(s);if(s.studioBG)homeBG(s.e.product,'device');return}")
     hook('readerF(s,v)', "if(s.e.product.page==='bench')return readerBG(s,v)")
     hook('shortcutF(s,key,e)', "const special=keyBG(s,key,e);if(special)return special")
     hook('fieldWorkF(f,key,raw)', "if(key.startsWith('bg'))return fieldBG(f,key,raw)")
     hook('guideActionF(s,id,arg)', "if(!s.e.product.guide&&s.studioBG)return actBG(s,id,arg)")
+    hook('destIdF(key)', "if(key.startsWith('bg:'))return key")
+    edit("'f-confirm','Review in BenchGuide'", "'f-confirm','Choose bench or simulator'")
+    edit("'f-walk:intake','Open in BenchGuide'", "'f-walk:intake','More import options'")
+    edit("BenchGuide handles full circuit and record review. Only compatible passive component values can transfer to a device.", "Keep the entire design on the bench, or transfer compatible passive values to a device.")
+    edit("q=titleBarF(g,z.x,q,z.main,context,count+' of 6')", """q=titleBarF(g,z.x,q,z.main,context,count+' of 6')
+ if(i===1)q=teeF(g,z.x,q,z.main,'On this practice board, R1 and C1 are the parts labeled R2 and C2 in the design.',14,480,toneF.muted)+5""")
+    edit(""" if(i===1){
+    // Separate practice board. Its local SPICE file retains the RC reference labels.
+    return teeF(g,z.x,h+14,z.iw,'Input B is a separate practice circuit. Its local R1 and C1 correspond to R2 and C2 on your PCB.',14,500,toneF.muted,4)
+ }
+ return h""", " return h")
+    edit("base+27,'BenchGuide E',13", "base+27,'BenchGuide',13")
+    edit("paper:'#fafaf7',light:'#ffffff',charcoal:'#112b2b'", "paper:'#f8fafc',light:'#ffffff',charcoal:'#132535'")
+    edit("g.rect(x+1,y+4,w-2,bh,'#c8d0c9'", "g.rect(x+1,y+4,w-2,bh,'#e7edf1'")
     hook('pickF(s,x,y)', "if(s.e.product.page==='bench')return pickBG(s,x,y)")
     hook('navRailF(g,f,z,reader)', 'if(f.workspaceBG)return toolsNavBG(g,f,z,reader)')
     edit("loadDriveF(f,txt,f.filename||'Pasted CSV')", "loadDriveF(f,f.text,f.filename||'Pasted CSV')")
@@ -73,7 +98,7 @@ def build():
                      ('Ohmkind passive input','BenchGuide passive input'),('Ohmkind    /','BenchGuide    /'),('<header>Ohmkind','<header>BenchGuide')]:
         text = text.replace(old,new)
     text = text.replace('</style>', (HERE / 'studio.css').read_text() + '\n</style>', 1)
-    sources = ['model', 'instruments', 'geometry', 'board', 'views', 'controls', 'workspace']
+    sources = ['model', 'resume', 'validation', 'instruments', 'geometry', 'board', 'views', 'controls', 'detail', 'workspace']
     modules = '\n'.join((HERE / (name + '.js')).read_text() for name in sources)
     if '</script' in modules.lower():
         raise ValueError('Unsafe script boundary')

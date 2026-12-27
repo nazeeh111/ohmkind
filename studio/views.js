@@ -42,8 +42,8 @@ function schematicBG(g,s,x,y,w,h){
  const f=s.e.product,t=inkBG,d=f.d,q=pointNowF(f),phone=w<450
  faintGridBG(g,x,y,w,h)
  const pad=phone?12:28,ix=x+pad,cardWidth=w-2*pad
- const area=clip((h-68)/d.lanes.length,150,216)
- const base=y+(h-44-d.lanes.length*area)/2
+ const area=clip((h-73)/d.lanes.length,136,216)
+ const base=y+(h-57-d.lanes.length*area)/2
  for(const [i,l] of d.lanes.entries()){
     const dy=base+i*area,sy=dy+area*.47,mid=ix+cardWidth*.60
     const gx=ix+cardWidth*.13,ex=ix+cardWidth*.87,rx=ix+cardWidth*.36,cy=sy+area*.215,ground=dy+area*.89
@@ -93,7 +93,7 @@ function schematicBG(g,s,x,y,w,h){
 function deviceBG(g,s,x,y,w,h){
  const f=s.e.product,d=f.d,t=inkBG,q=pointNowF(f),tiny=w<505
  const r=Math.min(w-24,(h-114)/.475),u=x+(w-r)/2,top=y+(h-r*.475)/2-3
- g.mid(x+w/2,y+26,ellipsis(promiseF(d),w-28,tiny?14:16,true),tiny?14:16,t.ink,550)
+ g.mid(x+w/2,y+26,ellipsis(promiseF(d),w-28,tiny?13.5:16,true),tiny?13.5:16,t.ink,550)
  sceneF(g,d,q,u,top,r,r*.475,f.lane,true)
  productHitsF(g,f,u,top,r,r*.475)
  const tw=(w-32)/d.lanes.length
@@ -102,23 +102,51 @@ function deviceBG(g,s,x,y,w,h){
     btnBG(g,x+13+i*tw,y+h-50,tw-4,40,'f-hot:'+i,label,i?'sunF':'switch','white','Input '+addressF(i)+' · '+label)
  }
 }
+function holePlanBG(g,f,r,cue,x,y,w,h){
+ const t=inkBG,step=Math.min((w-28)/12,(h-44)/5.9,57),yy=y+h/2+3,left=x+(w-12*step)/2+8,slots=stagePinsBG(f)
+ const occupied=new Set(Object.values(r.placed))
+ g.rect(x+5,yy-step*2.95,w-10,step*5.9,'#ffffff',10,t.rule)
+ for(let c=1;c<=12;c++){
+    const xx=left+step*(c-.5)
+    const active=slots.some(p=>Number(p.target.slice(1))===c)
+    g.rect(xx-step*.41,yy-step*2.16,step*.82,step*4.72,active?'#daf3eb':'#f0f4f7',step*.24)
+    g.mid(xx,yy-step*2.53,c,clip(step*.38,10,14),active?t.accent:t.quiet,600,true)
+    g.line(xx,yy-step*1.84,xx,yy+step*2.17,active?'#7ec6b5':'#cdd8df',2)
+    for(let j=0;j<5;j++){
+       const row='ABCDE'[j],id=row+c,v=yy+(j-1.8)*step,on=cue.target===id
+       if(c===1)g.mid(left-12,v,row,clip(step*.38,10,14),t.quiet,600,true)
+       const hit=slots.find(p=>p.target===id)
+       const color=on?t.amber:hit?t.accent:'#768592'
+       if(hit)g.circle(xx,v,step*.39,'#fff',color,2)
+       if(on)g.circle(xx,v,step*.31,'#fff1d7')
+       g.circle(xx,v,step*(hit?.21:.16),occupied.has(id)?color:'#ffffff',color,1.6)
+       if(hit)g.mid(xx,v,hit.id.slice(-1),clip(step*.34,9,12),occupied.has(id)?'white':color,650,true)
+    }
+ }
+}
 function buildBG(g,s,x,y,w,h){
  const f=s.e.product,u=practiceF(f),l=currentE(u),r=l.s.w,t=inkBG,phone=w<490
- const target=stagePinsBG(f)
+ const target=stagePinsBG(f),a=stateBG(f),cue=cueBG(f)
  const count=r.plan.keys.length-pending(r).length
- g.label(x+17,y+28,'Input '+addressF(f.lane)+'  /  '+inputsF[f.d.lanes[f.lane].id].title,phone?14:16,t.ink,600)
- g.label(x+w-17,y+28,count+' of '+r.plan.keys.length,13,t.quiet,500,'end')
+ g.label(x+17,y+28,'Input '+addressF(f.lane)+'   ·   '+count+' of '+r.plan.keys.length+' leads',phone?13:15,t.ink,600)
+ segmentsBG(g,x+w-153,y+5,139,[['bg:plan:plan','3D'],['bg:plan:holes','Holes']],'bg:plan:'+a.buildView,34)
  const head=y+45,bh=h-151
- const preview={...l.s,w:{...r,placed:{...r.plan.map}},page:'build',ohmPractice:true,view:{yaw:-13,tilt:55,zoom:1.015}}
+ const preview={...l.s,w:{...r,selected:cue.local,placed:{...r.plan.map}},page:'build',probes:false,explode:false,ohmPractice:true,view:{yaw:-13,tilt:55,zoom:1.015}}
  g.rect(x+12,head,w-24,bh,'#edf2f5',10)
  const before=g.buttons.length,labels=g.texts.length
- modelView(g,preview,x+13,head+1,w-26,bh-2,'build')
+ if(a.buildView==='holes')holePlanBG(g,f,r,cue,x+14,head+1,w-28,bh-2)
+ else modelView(g,preview,x+13,head+1,w-26,bh-2,'build')
  // Assembly text lives in model coordinates. The surrounding UI and reader describe it in screen coordinates.
  g.texts.length=labels;g.buttons.length=before
- g.hit(x+12,head,w-24,bh,'f-page:practice','Open the step-by-step placement guide')
- const brief=target.map(p=>p.role+' '+p.target).join('   ·   ')
- g.mid(x+w/2,y+h-86,ellipsis(f.ref+'   '+brief,w-24,14,true),14,t.ink,600)
- g.mid(x+w/2,y+h-64,phone?'Planned layout · practice only':'Planned layout. Contact and identity need independent evidence.',13,t.quiet)
+ g.hit(x+12,head,w-24,bh,'f-page:practice','Open the step-by-step placement guide at '+cue.target)
+ const col=(w-22)/2
+ for(const [i,p] of target.entries()){
+    const id='bg:pin:'+(i+1),text=(p.role==='Positive'?'+':p.role==='Negative'?'−':p.role)+'  '+(p.placed||p.target)
+    const u=x+11+i*col
+    btnBG(g,u,y+h-101,col-2,30,id,(i===0?f.ref+'   ':'')+text,p.placed?'tickF':'',p.local===cue.local?'active':'soft',p.role+' · focus '+p.target)
+ }
+ const caption=cue.conflict?'Resolve the placement conflict in the guide.':target[0].reference?'Header shown by its reference nodes.':phone?'Planned holes · practice only':'Planned holes. Contact and identity need independent evidence.'
+ g.mid(x+w/2,y+h-60,caption,phone?12:13,t.quiet)
  const width=Math.min(w-24,377)
  btnBG(g,x+(w-width)/2,y+h-48,width*.51-2,39,'f-page:practice','Guide me','pinF','primary')
  btnBG(g,x+(w-width)/2+width*.51+3,y+h-48,width*.49-3,39,'f-page:debug','Find a fault','wrench','white')
@@ -130,7 +158,7 @@ function programBG(g,s,x,y,w,h){
  const top=y+53,bottom=y+h-54
  g.rect(x+12,top,w-24,bottom-top,'#122632',10)
  const lines=hostF(f.d).split('\n').filter(l=>!l.trim().startsWith('//')&&l.trim())
- const fs=clip((w-84)/51,11.2,14)
+ const fs=clip((w-84)/51,11.2,h<412?13:14),pitch=clip((bottom-top-27)/Math.max(1,lines.length-1),15.7,19)
  let yy=top+25
  const take=phone?lines.filter(l=>l.includes('gate[')||l.includes('ready')||l.includes('return count')):lines
  const wrapAt=Math.max(22,Math.floor((w-80)/(fs*.612)))
@@ -144,12 +172,12 @@ function programBG(g,s,x,y,w,h){
        parts.push(raw.slice(0,cut));raw='  '+raw.slice(cut).trim()
     }
     parts.push(raw)
-    if(yy+19*(parts.length-1)>bottom-16){g.label(x+59,bottom-9,'…',13,'#b3d2e9');break}
+    if(yy+pitch*(parts.length-1)>bottom-16){g.label(x+59,bottom-9,'…',13,'#b3d2e9');break}
     for(const [i,v] of parts.entries()){
-       if(selected)g.rect(x+15,yy-14,w-30,19,'#245555',3)
+       if(selected)g.rect(x+15,yy-13,w-30,pitch,'#245555',3)
        if(!i)g.label(x+46,yy,lines.indexOf(line)+1,11.5,'#a4bac8',450,'end',true)
        g.label(x+59,yy,v,fs,selected?'#9cf1d0':line.includes('return')?'#ffca8b':line.startsWith('#')?'#91c8ff':'#ebf5fc',500,'start',true)
-       yy+=19
+       yy+=pitch
     }
  }
  g.label(x+17,y+h-21,'ADC '+addressF(f.lane)+'  '+q.adc[f.lane]+' / 4095',13,t.ink,550,'start',true)
@@ -157,9 +185,11 @@ function programBG(g,s,x,y,w,h){
 }
 function assessmentBG(g,s,x,y,w,h){
  const f=s.e.product,a=stateBG(f),t=inkBG,has=f.csv?.want,fit=targetBG(f),q=fit?.report,model=checkedF(f)?f.checked:null
+ if(a.showStress&&currentStressBG(f))return drawStressBG(g,f,x,y,w,h)
  const errors=has?recordResultF(f).errors:null,tiny=w<446,inset=tiny?14:24,left=x+inset,W=w-2*inset
  const headline=q?.status==='review'?'Try a revised design':q?.status==='withheld'?'No reliable match':!has?'Set a target':!errors.length?'All 400 samples match':errors.length+' samples differ'
- const detail=q?.selected?'Before and after, using the same input and target.':has?errors.length?'The model first disagrees with the target at '+((errors[0]+1)*10)+' ms.':'This input matches at nominal values. Check tolerances too.':'Open a CSV with a want column, or try a supplied example.'
+ const confirmed=a.activeLog&&a.activeLog.text===f.csv?.text&&a.activeLog.rev===f.rev
+ const detail=confirmed?'Matched at all '+a.activeLog.settings+' tested component settings. Try different timing next.':q?.selected?'Before and after, using the same input and target.':has?errors.length?'The model first disagrees with the target at '+((errors[0]+1)*10)+' ms.':'This input matches at nominal values. Check tolerances too.':'Open a CSV with a want column, or try a supplied example.'
  g.label(left,y+38,headline,tiny?20:24,t.ink,600)
  let n=g.para(left,y+65,W,detail,14,19,t.quiet,3)+3
  const record=(name,old,value=null,em=false)=>{
@@ -167,7 +197,7 @@ function assessmentBG(g,s,x,y,w,h){
     g.label(left,n+21,ellipsis(name,keyWidth,13.5),13.5,t.quiet,450)
     g.label(left+(value===null?W:W*.69),n+21,ellipsis(String(old),W*(value===null?.49:.25),13.5,true),13.5,t.ink,550,'end')
     if(value!==null)g.label(left+W,n+21,ellipsis(String(value),W*.28,13.5,true),13.5,em?t.accent:t.quiet,600,'end')
-    n+=tiny?29:32
+    n+=tiny||h<404?28:32
  }
  if(q?.selected){
     lineBG(g,left,n,W)
@@ -181,7 +211,7 @@ function assessmentBG(g,s,x,y,w,h){
     btnBG(g,left,n,W*.56-4,40,'bg:keep','Apply & retest','checkBG','primary')
     btnBG(g,left+W*.56+4,n,W*.44-4,40,'bg:skip','Keep current','','white')
     n+=61
-    g.para(left,n,W,'Simulated at '+q.selected.details.length+' component settings. Try a separate input before trusting the timing.',13,18,t.quiet,3)
+    g.para(left,n,W,'All '+q.selected.details.length+' tested settings matched. Check new inputs before trusting the timing.',13,18,t.quiet,3)
  }else{
     lineBG(g,left,n,W)
     record('Target trace',has?(400-errors.length)+' / 400 match':'None')
@@ -190,12 +220,13 @@ function assessmentBG(g,s,x,y,w,h){
     record('Physical build','Unverified')
     lineBG(g,left,n+4,W)
     n+=15
-    const first=has?'bg:fit':'bg:target'
-    const title=has?'Find a match':'Try example'
+    const pass=has&&!errors.length&&fernInputBG(f)
+    const first=pass?'bg:stress':has?'bg:fit':'bg:target'
+    const title=pass?'Vary timing':has?'Find a match':'Try example'
     btnBG(g,left,n,W*.54-4,41,first,title,'targetBG','primary')
     btnBG(g,left+W*.54+4,n,W*.46-4,41,'bg:run',model?'Recheck':'Run checks','testsF','white')
     n+=61
-    const hint=q?.status==='withheld'?'No setting in this search met every requirement. Keep the current design and review the goals.':
+    const hint=pass?'Try 25 new input patterns at 17 component settings. These times were kept out of the search.':q?.status==='withheld'?'No setting in this search met every requirement. Keep the current design and review the goals.':
        q?.status==='already matches'?'The current values met the supplied target at all tested settings.':
        'The search varies resistance and hold time, then checks each candidate against your rule and tolerances.'
     g.para(left,n,W,hint,13.5,18,t.quiet,4)

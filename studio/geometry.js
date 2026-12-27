@@ -104,12 +104,14 @@ function copperBG(f){
  })
  return {nets,passedLayout:b.passed,assumptions:'Length sum including branches. 35 µm bulk copper, 1.724e-8 Ω m. Hypothetical 1 mA. No holes, contacts or temperature model. No drive rating.'}
 }
-function vcdBG(f){
- const points=traceForF(f)
+function vcdBG(f,session=false){
+ const held=session?null:shiftedPlotBG(f)
+ const points=held?held.points:traceForF(f)
  const lines=['$version BenchGuide offline simulation $end','$timescale 1 ms $end','$scope module device $end']
  const signals=[['req',1,q=>+q.on],['met',1,q=>+q.met]]
  for(const [i] of f.d.lanes.entries())signals.push(['gate_'+addressF(i),1,q=>+q.gates[i]],['adc_'+addressF(i),12,q=>q.adc[i]])
- if(f.mode==='recorded'&&f.csv?.want)signals.push(['want',1,(_,i)=>f.csv.rows[i].want])
+ if(held)signals.push(['want',1,(_,i)=>held.target.rows[i].want])
+ else if(f.mode==='recorded'&&f.csv?.want)signals.push(['want',1,(_,i)=>f.csv.rows[i].want])
  signals.forEach(([name,width],i)=>lines.push('$var wire '+width+' '+String.fromCharCode(65+i)+' '+name+' $end'))
  lines.push('$upscope $end','$enddefinitions $end')
  const last=[]
@@ -130,17 +132,21 @@ function dossierBG(f){
  const proof={revision:f.rev,model:'simulation',hardware:false,source:f.mode,load:defaultLoad,
     copper:copperBG(f),case:mechanical,selected:f.ref,atMS:pointNowF(f).ms,
     targetErrors:f.mode==='recorded'&&f.csv.want?recordResultF(f).errors.map(i=>10*(i+1)):null}
- files['workspace.json']=json(proof)
- files['session.csv']=csvF(traceForF(f));files['logic.vcd']=vcdBG(f)
+ files['review-context.json']=json(proof)
+ files['reopen-workspace.json']=saveDeskBG(f).body
+ files['session.csv']=csvF(traceForF(f));files['logic.vcd']=vcdBG(f,true)
+ const stress=currentStressBG(f)
+ if(stress&&stress.key===stampF(f.d))files['timing-check.csv']=stressCsvBG(f)
  if(f.mode==='recorded')files['stimulus.csv']=f.csv.text
  if(!mechanical.issues.length){
    files['tray-mm.stl']=housingSTLBG(mechanical,false)
    files['cover-mm.stl']=housingSTLBG(mechanical,true)
  }
- files['READ-ME-FIRST.txt']+='\nBENCHGUIDE WORKSPACE\nThe session and logic traces are simulated at 10 ms. Optional target mismatches are separate from standard tests. See workspace.json. Case dimensions are illustrative in mm. Flip the printed lid around X before placing it over the tray. No retention, fit, insulation or print verification.\n'
+ files['READ-ME-FIRST.txt']+='\nBENCHGUIDE WORKSPACE\nThe session and logic traces are simulated at 10 ms. Optional target mismatches are separate from standard tests. Use reopen-workspace.json to continue. See review-context.json for the simulation context. Case dimensions are illustrative in mm. Flip the printed lid around X before placing it over the tray. No retention, fit, insulation or print verification.\n'
  return files
 }
 function sendBG(f,kind){
+ if(kind==='stress')return {filename:'benchguide-timing.csv',mime:'text/csv',body:stressCsvBG(f)}
  if(kind==='vcd')return {filename:'benchguide-signals.vcd',mime:'text/plain',body:vcdBG(f)}
  if(kind==='zip')return {filename:'benchguide-r'+f.rev+'.zip',mime:'application/zip',body:zipF(dossierBG(f))}
  if(kind==='tray'||kind==='cover'){

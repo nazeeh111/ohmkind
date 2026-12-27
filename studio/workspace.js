@@ -127,8 +127,9 @@ function partInspectorBG(g,s,x,y,w,room){
  if(header)y=panelNoteBG(g,x,y,w,'Hole labels show reference nodes.',2)
  if(!isCompact)lineBG(g,x,y+1,w)
  y+=isCompact?5:14
- const cut=1/(Math.PI*2*l.c*1e-9*l.r)
- keyValueBG(g,x,y+13,w,'Ideal RC cutoff',Number(cut.toPrecision(4))+' Hz')
+ const cut=responseF(l.r,l.c).hz
+ keyValueBG(g,x,y+13,w,'Loaded cutoff',cutoffTextBG(cut),t.accent)
+ g.hit(x,y-5,w,24,'bg:panel:effect','See the loaded frequency response and tolerance range for input '+addressF(f.lane),4)
  keyValueBG(g,x,y+37,w,addressF(f.lane)+' output',q.volts[f.lane].toFixed(4)+' V',t.accent)
  y+=48
  if(!isCompact){
@@ -142,24 +143,26 @@ function partInspectorBG(g,s,x,y,w,room){
  return panelButtonBG(g,x,y,w,a.tab==='pcb'?'bg:tab:circuit':'bg:tab:build',a.tab==='pcb'?'See in schematic':'Find on breadboard',a.tab==='pcb'?'schematicF':'boardBG','teal')
 }
 function reviewerBG(g,f,x,y,w){
+ if(shiftedPlotBG(f))return shiftPanelBG(g,f,x,y,w)
  const t=inkBG,a=stateBG(f),fit=targetBG(f),q=fit?.report,board=boardForF(f),issues=caseBG(f).issues
  y=panelTitleBG(g,x,y,w,'Review & export','testsF')
+ if(fernInputBG(f)&&(!a.activeLog||q))y=panelButtonBG(g,x,y,w,'bg:stress','Vary input timing','clockF','soft')
  if(q){
-   y=panelNoteBG(g,x,y,w,q.designs.toLocaleString('en-US')+' combinations tested against one target. '+q.matching+' match at the tested settings before behavior checks.',5)
+   y=panelNoteBG(g,x,y,w,q.designs.toLocaleString('en-US')+' designs searched. '+q.matching+' match the supplied signal across all tested settings.',5)
    y=panelButtonBG(g,x,y,w,'bg:grab:proposal','Save search report','exportBG')
  }else if(a.impact){
-   const reason=a.impact.lanes.length?'The affected practice layout was cleared.':'Existing unchanged practice layouts were kept.'
+   const reason=a.impact.lanes.length?'Affected practice layouts were cleared.':'Unchanged practice layouts were kept.'
    y=panelNoteBG(g,x,y,w,a.impact.why+'. '+reason,5)
  }
  const ready=checkedF(f)&&f.checked.pass
- if(f.csv?.want&&recordResultF(f).errors.length)y=panelButtonBG(g,x,y,w,'bg:error','Next difference','nextG')
- y=panelButtonBG(g,x,y,w,'f-page:check','Detailed tests','testsF')
+ if(!q?.selected&&f.csv?.want&&recordResultF(f).errors.length)y=panelButtonBG(g,x,y,w,'bg:error','Next difference','nextG')
+ if(!q?.selected)y=panelButtonBG(g,x,y,w,'f-page:check','Detailed tests','testsF')
  y=panelButtonBG(g,x,y,w,'f-page:records','Open bench records','probeBG')
  lineBG(g,x,y+6,w);y+=16
  keyValueBG(g,x,y+14,w,'Parts estimate','$'+board.cost.toFixed(2))
  y+=28
  y=panelNoteBG(g,x,y,w,'Passive card parts only. The controller and sensors are external. Files are review drafts.',5)
- y=panelButtonBG(g,x,y,w,ready?'bg:grab:zip':'bg:run',ready?'Download draft ZIP':'Check this revision',ready?'exportBG':'testsF','primary')
+ if(ready)y=panelButtonBG(g,x,y,w,'bg:grab:zip','Download draft ZIP','exportBG','primary')
  return y
 }
 function assistantBG(g,f,x,y,w){
@@ -193,7 +196,8 @@ function deviceInspectorBG(g,f,x,y,w){
  y=panelNoteBG(g,x,y,w,info.detail,5)
  y=panelButtonBG(g,x,y,w,'f-page:rule','Edit the rule','ruleF')
  y=panelButtonBG(g,x,y,w,'f-page:teach','Teach by example','sparkBG')
- return panelButtonBG(g,x,y,w,'f-page:experiment','Try a change','compareK','teal')
+ btnBG(g,x,y,w,33,'f-page:experiment','Try a change','compareK','teal')
+ return y+33
 }
 function codeInspectorBG(g,f,x,y,w){
  const q=pointNowF(f),d=f.d,t=inkBG
@@ -212,8 +216,10 @@ function codeInspectorBG(g,f,x,y,w){
 function inspectorBG(g,s,x,y,w,h){
  const f=s.e.product,a=stateBG(f),u=x+19,width=w-38,top=y+20
  if(a.panel==='guide')return assistantBG(g,f,u,top,width)
+ if(a.panel==='effect')return effectPanelBG(g,f,u,top,width)
  if(a.tab==='pcb'&&a.panel==='layout')return movementBG(g,f,u,top,width)
  if(a.tab==='pcb'&&a.scene==='case')return caseInspectorBG(g,f,u,top,width)
+ if(a.tab==='pcb'&&['copper','front','back'].includes(a.scene))return routingPanelBG(g,f,u,top,width)
  if(a.tab==='device')return deviceInspectorBG(g,f,u,top,width)
  if(a.tab==='test')return reviewerBG(g,f,u,top,width)
  if(a.tab==='code')return codeInspectorBG(g,f,u,top,width)
@@ -222,10 +228,13 @@ function inspectorBG(g,s,x,y,w,h){
 function signalStoryBG(g,s,x,y,w,h){
  const f=s.e.product,t=inkBG,a=stateBG(f),newer=a.impact,old=checkedF(f),q=pointNowF(f)
  const has=!!(f.mode==='recorded'&&f.csv?.want),errors=has?recordResultF(f).errors:[]
- const primary=a.tab==='test'?'f-page:replay':has?'bg:target':'bg:run'
- const msg=a.tab==='test'?'Open signal':has?errors.length?'Review timing':'See results':'Run checks'
- const stat=a.tab==='test'?'Sensor CSV · 10 ms samples':has?errors.length?'Output misses the target at '+errors.length+' of 400 samples.':'All 400 samples match the target.':old?f.checked.pass?'Standard model checks passed.':'Review the failed checks.':newer?'Revision '+f.rev+' needs a fresh check.':'Run a simulation to check the rule.'
- const c=has&&errors.length?t.amber:t.accent
+ const extra=shiftedPlotBG(f)
+ const pending=syncedStoryBG(f)
+ const revise=!!pending&&!extra&&a.tab!=='test'&&!has
+ const primary=extra?'bg:stress-close':a.tab==='test'?'f-page:replay':has?'bg:target':'bg:run'
+ const msg=extra?'Original':a.tab==='test'?'Open signal':has?errors.length?w<420?'Review':'Review timing':'See results':'Run checks'
+ const stat=revise?(w<545?'Check revision '+f.rev:pending):extra?extra.errors.length+' of 400 differ':w<524?(a.tab==='test'?'Simulation · 10 ms':has?errors.length?errors.length+' of 400 differ':'400 of 400 match':old?'Tests available':'Simulation only'):a.tab==='test'?has?'Sensor CSV · 10 ms samples':'Simulation · 10 ms samples':has?errors.length?'Output misses the target at '+errors.length+' of 400 samples.':'All 400 samples match the target.':old?f.checked.pass?'Standard model checks passed.':'Review the failed checks.':newer?'Revision '+f.rev+' needs a fresh check.':'Run a simulation to check the rule.'
+ const c=(revise|| (extra?extra.errors.length:has&&errors.length))?t.amber:t.accent
  lineBG(g,x,y,w)
  g.icon(has&&errors.length?'infoF':'traceBG',x+23,y+h/2,17,c)
  const button=Math.min(150,w*.38)
@@ -233,7 +242,7 @@ function signalStoryBG(g,s,x,y,w,h){
  btnBG(g,x+w-button-9,y+(h-36)/2,button,36,primary,msg,'arrowBG','plain')
 }
 function speakBG(f){
- const a=stateBG(f),q=pointNowF(f),p=partBG(f)
+ const a=stateBG(f),q=shiftedPlotBG(f)?.points[f.at]||pointNowF(f),p=partBG(f)
  return f.d.name+'. '+tabsBG.find(t=>t[0]===a.tab)[1]+'. Simulation at '+q.ms+' milliseconds. '+p.ref+', '+p.value+', selected. '+addressF(f.lane)+' output '+q.volts[f.lane].toFixed(4)+' volts. '+(q.on?'Request high.':'Request low.')
 }
 function readerBG(s,v){
@@ -243,22 +252,49 @@ function readerBG(s,v){
  out+='<details><summary>Parts and nets</summary><ul>'+b.parts.map(p=>'<li>'+esc(p.ref+' '+p.value+' · '+p.pads.map(v=>v.net).join(', '))+'</li>').join('')+'</ul></details>'
  if(t.tab==='code')out+='<pre>'+esc(hostF(f.d))+'</pre>'
  if(t.tab==='build')out+=labReadingF(f)
+ if(t.tab==='test'&&shiftedPlotBG(f)){
+   const v=currentStressBG(f)
+   out+='<h2>Separate timing check</h2><p>'+v.exact+' of '+v.total+' exact, '+v.within+' within ten milliseconds. Start and end offsets for B are relative to A.</p>'
+ }
  const words=[...new Set(v.texts.filter(k=>k.z>=12.5).map(k=>k.t))]
  return out+'<details'+(s.reader?' open':'')+'><summary>Visible information</summary><p>'+esc(words.join(' · '))+'</p></details>'
+}
+function compactBarBG(g,f,x,y,w,h){
+ const t=inkBG,p=partBG(f),a=stateBG(f),small=w<452,verySmall=w<354
+ const btn=(u,id,key,label,enabled=true)=>btnBG(g,u,y+2,36,38,id,'',key,enabled?'quiet':'off',label)
+ const start=x+4,r=x+w-4
+ btn(start,'bg:cycle:-1','angleBG','Previous component')
+ const space=small?verySmall?66:103:140
+ const show=verySmall?p.ref:p.ref+' · '+p.value
+ g.mid(start+36+space/2,y+h/2,ellipsis(show,space-3,13,true),13,t.ink,550)
+ btn(start+36+space,'bg:cycle:1','nextF','Next component')
+ if(w>=636){
+   g.label(start+space+95,y+25,ellipsis(f.d.name,w-509,13,true),13,t.quiet,550)
+ }
+ const end=r-38
+ btn(end,'bg:learn','helpBG','Show a quick explanation')
+ const bench=small?36:104
+ btnBG(g,end-bench-2,y+2,bench,38,'f-page:lab',small?'':'Bench','probeBG','quiet','Breadboard, instruments and AD2 records')
+ btn(end-bench-39,'bg:redo','redoBG','Redo last model edit',a.redo.length>0)
+ btn(end-bench-77,'bg:undo','undoF','Undo last model edit',f.past.length>0)
+ lineBG(g,x,y+h-1,w)
 }
 function renderBG(s,width,sim){
  holdViewE(s)
  const w=clip(Math.round(width),320,2048),mobile=w<818,a=stateBG(s.e.product),f=s.e.product
  const t=inkBG,g=new Canvas(w),side=w>=1060?clip(Math.round(w*.158),196,240):0
- const right=mobile?0:clip(Math.round(w*.208),268,328),pad=mobile?5:10
- const top=mobile?53:57,x=side||pad,sw=w-x-pad,cw=sw-right,tabH=mobile?45:51
+ const viewH=s.screenHeight||900,short=viewH<812&&!mobile
+ const right=mobile?0:clip(Math.round(w*.208),268,328),pad=mobile?5:short?7:10
+ const top=mobile?53:short?50:57,x=side||pad,sw=w-x-pad,cw=sw-right,tabH=mobile?45:short?44:51
+ const strip=side?0:42
  s.workWidthF=w;s.view=f.view;s.margin=x
  s.sceneRegion=s.scopeRegion=s.valueRegion=s.gridRegion=s.cameraBox=null
  s.slidersF=[]
  const note=s.alert||s.note||'',band=note?Math.max(44,20+wrap(note,sw-71,13.5).length*19):0
- const y=top+tabH+band,scopeH=mobile?246:clip(Math.round((s.screenHeight||900)*.255),201,306)
- const call=mobile?44:46,viewH=s.screenHeight||900
- const min=mobile?a.tab==='test'?450:a.tab==='code'?410:a.tab==='build'?393:335:416
+ const y=top+tabH+band+strip,scopeH=mobile?246:clip(Math.round(viewH*.255),180,306)
+ const call=mobile?44:short?40:46
+ const min=mobile?a.tab==='test'?450:a.tab==='code'?410:a.tab==='build'?393:a.tab==='circuit'?389:335:
+    a.tab==='test'?386:a.tab==='build'||a.tab==='circuit'||a.tab==='code'?365:347
  const preferred=mobile?clip(cw*.85,min,a.tab==='test'?475:450):clip(viewH-y-scopeH-call-pad,min,850)
  // Draw the inspector independently so long notes can expand the sheet without overlap.
  const aux=new Canvas(w);aux.seq=500
@@ -267,10 +303,11 @@ function renderBG(s,width,sim){
  const scopeTop=y+canvasH+call
  const h=Math.ceil(scopeTop+scopeH+pad+(mobile?stop+17:0))
  g.rect(0,0,w,h,t.frame)
- topBG(g,f,w,side)
+ topBG(g,f,w,side,top)
  if(side)sidebarBG(g,s,0,top,side,h-top-pad)
  g.rect(x,top,sw,h-pad-top,t.paper,14,t.rule)
  tabsBarBG(g,f,x,top,sw,tabH)
+ if(!side)compactBarBG(g,f,x,top+tabH+band,sw,strip)
  if(note){
     g.rect(x+1,top+tabH+1,sw-2,band-1,s.alert?t.apricot:t.accentLight)
     g.para(x+17,top+tabH+23,sw-65,note,13.5,19,s.alert?t.amber:t.accent,30)
