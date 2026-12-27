@@ -1,14 +1,20 @@
 # Ohmkind downloads
 
-**[Download the starter ZIP](https://github.com/nazeeh111/ohmkind/blob/downloads/Ohmkind-Starter.zip?raw=true)** · [First circuits](First-circuits.pdf) · [Checksums](SHA256SUMS.txt) · [Engineering source](https://github.com/nazeeh111/ohmkind) · [Earlier releases](archive)
+**[Download the starter ZIP](https://github.com/nazeeh111/ohmkind/blob/downloads/Ohmkind-Starter.zip?raw=true)** · [First circuits PDF](First-circuits.pdf) · [Complete source](https://github.com/nazeeh111/ohmkind/archive/refs/tags/v2026.12.27.zip) · [Previous releases](archive)
 
-Extract the ZIP. Open **Ohmkind.html** on your computer. No package installation or server is required.
+Unzip **Ohmkind-Starter.zip** and open **Ohmkind.html** on your computer. Everything in this kit works offline.
 
 | Open | Try |
 | --- | --- |
 | **Ohmkind.html** | Choose **Learn → A brief shadow**. On a phone use the menu in the upper left. |
 | **Ohmkind-Lab.html** | Make seven predictions, then try the changes in the studio. |
 | **Ohmkind-Trace.html** | Scrub two simulated captures and compare the readings at 1 ms. |
-| **Examples/Read-me.txt** | Pick an import, sensor recording or three-step repair. Use **Open** in Ohmkind to load it. |
+| **Examples/Read-me.txt** | Pick a design import, a recorded signal, a design change or a repair with two faults. Open the file in the studio. |
 
-This starter contains simulations. Keep experimental electronics unpowered and disconnected. The studio does not authorize a measurement or hardware operation.
+## Check a download
+
+[SHA256SUMS.txt](SHA256SUMS.txt) covers this folder's current kit, guide and supplementary files. For the [GitHub source ZIP](https://github.com/nazeeh111/ohmkind/archive/refs/tags/v2026.12.27.zip), check the contents using [Studio-SHA256SUMS.txt](Studio-SHA256SUMS.txt) from the extracted root. The archive container can differ from a local build. The [developer guide](https://github.com/nazeeh111/ohmkind/blob/v2026.12.27/revf/DEVELOPER.md) includes the packaging and test commands.
+
+[Release tests](https://github.com/nazeeh111/ohmkind/blob/v2026.12.27/revf/RESULTS.md) · [Additional station timing results](station) · [Sources](https://github.com/nazeeh111/ohmkind)
+
+**Use simulation only.** Keep experimental electronics and instruments unpowered and disconnected. The studio cannot authorize a hardware operation.

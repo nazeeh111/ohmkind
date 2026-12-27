@@ -1,0 +1,319 @@
+{
+  "source": "25b6d14d31c74d6a3676c991a7e0163dfed2eb39",
+  "studio": "8a7df1fd4ba8373584d0a47df51b2e4230412b81f1c6963fd3352282e1ac5d69",
+  "streamApp": "83c5186c9c7c57c1ae525bdcff13e8e244ad1e7270a17bcbc435067545460ecf",
+  "scope": "Supplemental wall-clock exercise. Synthetic station, real temporary file and simulated file picker. No physical device.",
+  "limits": {
+    "staleAfter_ms": 750,
+    "rejectReadAt_ms": 350
+  },
+  "attempts": [
+    {
+      "run": 1,
+      "order": [
+        "contact",
+        "expired"
+      ],
+      "complete": false,
+      "trace": {
+        "mode": "real temporary file, simulated picker, synthetic observations",
+        "elapsed_ms": 4205,
+        "final_writer_sequence": 465,
+        "distinct_frames": 2,
+        "reads": 2,
+        "read_p95_ms": 745,
+        "max_io_ms": 360,
+        "last_accepted_wall_ms": 3059,
+        "redraws": [
+          {
+            "at_ms": 3467,
+            "sequence": 1,
+            "revision": 1,
+            "age_ms": 402,
+            "state": "contact",
+            "verified": false
+          },
+          {
+            "at_ms": 3843,
+            "sequence": 1,
+            "revision": 1,
+            "age_ms": 782,
+            "state": "withheld",
+            "verified": false
+          },
+          {
+            "at_ms": 4205,
+            "sequence": 0,
+            "revision": 0,
+            "age_ms": null,
+            "state": "expired",
+            "verified": false
+          }
+        ],
+        "alert": "Station timed out. The last readings have expired."
+      }
+    },
+    {
+      "run": 2,
+      "order": [
+        "contact",
+        "expired"
+      ],
+      "complete": false,
+      "trace": {
+        "mode": "real temporary file, simulated picker, synthetic observations",
+        "elapsed_ms": 22145,
+        "final_writer_sequence": 465,
+        "distinct_frames": 81,
+        "reads": 108,
+        "read_p95_ms": 491,
+        "max_io_ms": 728,
+        "last_accepted_wall_ms": 21042,
+        "redraws": [
+          {
+            "at_ms": 3133,
+            "sequence": 2,
+            "revision": 1,
+            "age_ms": 295,
+            "state": "contact",
+            "verified": false
+          },
+          {
+            "at_ms": 3134,
+            "sequence": 2,
+            "revision": 1,
+            "age_ms": 815,
+            "state": "withheld",
+            "verified": false
+          },
+          {
+            "at_ms": 3480,
+            "sequence": 4,
+            "revision": 1,
+            "age_ms": 354,
+            "state": "contact",
+            "verified": false
+          },
+          {
+            "at_ms": 22042,
+            "sequence": 102,
+            "revision": 1,
+            "age_ms": 999,
+            "state": "withheld",
+            "verified": false
+          },
+          {
+            "at_ms": 22145,
+            "sequence": 0,
+            "revision": 0,
+            "age_ms": null,
+            "state": "expired",
+            "verified": false
+          }
+        ],
+        "alert": "Invalid or expired station update."
+      }
+    },
+    {
+      "run": 3,
+      "order": [
+        "contact",
+        "pending",
+        "healthy",
+        "expired"
+      ],
+      "complete": true,
+      "trace": {
+        "mode": "real temporary file, simulated picker, synthetic observations",
+        "elapsed_ms": 67127,
+        "final_writer_sequence": 465,
+        "distinct_frames": 363,
+        "reads": 457,
+        "read_p95_ms": 355,
+        "max_io_ms": 668,
+        "last_accepted_wall_ms": 66325,
+        "redraws": [
+          {
+            "at_ms": 2291,
+            "sequence": 1,
+            "revision": 1,
+            "age_ms": 286,
+            "state": "contact",
+            "verified": false
+          },
+          {
+            "at_ms": 3577,
+            "sequence": 4,
+            "revision": 1,
+            "age_ms": 896,
+            "state": "withheld",
+            "verified": false
+          },
+          {
+            "at_ms": 3673,
+            "sequence": 7,
+            "revision": 1,
+            "age_ms": 216,
+            "state": "contact",
+            "verified": false
+          },
+          {
+            "at_ms": 8308,
+            "sequence": 32,
+            "revision": 1,
+            "age_ms": 872,
+            "state": "withheld",
+            "verified": false
+          },
+          {
+            "at_ms": 8412,
+            "sequence": 34,
+            "revision": 1,
+            "age_ms": 735,
+            "state": "contact",
+            "verified": false
+          },
+          {
+            "at_ms": 8519,
+            "sequence": 34,
+            "revision": 1,
+            "age_ms": 839,
+            "state": "withheld",
+            "verified": false
+          },
+          {
+            "at_ms": 8540,
+            "sequence": 35,
+            "revision": 1,
+            "age_ms": 110,
+            "state": "contact",
+            "verified": false
+          },
+          {
+            "at_ms": 50550,
+            "sequence": 301,
+            "revision": 2,
+            "age_ms": 95,
+            "state": "pending",
+            "verified": false
+          },
+          {
+            "at_ms": 54362,
+            "sequence": 326,
+            "revision": 2,
+            "age_ms": 563,
+            "state": "healthy",
+            "verified": true
+          },
+          {
+            "at_ms": 54581,
+            "sequence": 326,
+            "revision": 2,
+            "age_ms": 778,
+            "state": "withheld",
+            "verified": false
+          },
+          {
+            "at_ms": 54596,
+            "sequence": 331,
+            "revision": 2,
+            "age_ms": 38,
+            "state": "healthy",
+            "verified": true
+          },
+          {
+            "at_ms": 67105,
+            "sequence": 406,
+            "revision": 2,
+            "age_ms": 778,
+            "state": "withheld",
+            "verified": false
+          },
+          {
+            "at_ms": 67127,
+            "sequence": 0,
+            "revision": 0,
+            "age_ms": null,
+            "state": "expired",
+            "verified": false
+          }
+        ],
+        "alert": "Invalid or expired station update."
+      }
+    }
+  ],
+  "summary": "Two file sessions expired before the repair. A third completed every phase. Each expired session cleared its active readings. Timing reliability is unverified.",
+  "fileReplay": {
+    "scope": "File replay of the two complete simulated inputs used by the station. No live timing result.",
+    "files": [
+      "revd/examples/before.json",
+      "revd/examples/after.json"
+    ],
+    "state": [
+      {
+        "revision": 1,
+        "finding": "contact",
+        "current": true,
+        "accepted": false,
+        "signals": false
+      },
+      {
+        "revision": 2,
+        "finding": "pending",
+        "current": false,
+        "accepted": false,
+        "signals": false
+      },
+      {
+        "revision": 2,
+        "finding": "pending",
+        "current": false,
+        "accepted": false,
+        "signals": false
+      },
+      {
+        "revision": 2,
+        "finding": "pending",
+        "current": false,
+        "accepted": false,
+        "signals": false
+      },
+      {
+        "revision": 2,
+        "finding": "healthy",
+        "current": true,
+        "accepted": true,
+        "signals": true
+      },
+      {
+        "revision": 2,
+        "finding": "healthy",
+        "current": true,
+        "accepted": true,
+        "signals": true
+      }
+    ],
+    "refusals": [
+      {
+        "attempt": "stale observation",
+        "message": "These readings predate your edit. Keep the circuit disconnected."
+      },
+      {
+        "attempt": "demo evidence",
+        "message": "A real bench needs a fresh independent file."
+      },
+      {
+        "attempt": "as-built export",
+        "message": "The board changed. Save the pending recheck while waiting for new evidence."
+      }
+    ],
+    "repeated": [
+      "structure",
+      "identity",
+      "dc",
+      "step",
+      "db",
+      "phase"
+    ]
+  }
+}
