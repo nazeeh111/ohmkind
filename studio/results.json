@@ -1,0 +1,98 @@
+{
+  "application": "BenchGuide",
+  "sha256": "c80b020d345d7cb2aaf4e9410086ee4f57cb86f0e2e84dfc2bfc1cb0fcfa5c73",
+  "hardware": false,
+  "participants": 0,
+  "evaluation": "Reuse of locked synthetic observations and simulated examples only.",
+  "flow": {
+    "passed": 10,
+    "tests": [
+      "Joined sample, designator and planned holes",
+      "Invalidation and undo do not revive expired checks",
+      "Fit the supplied input under constraints and retest",
+      "Unattainable goal and withheld fit",
+      "Continuous recalculation on all supplied devices",
+      "Routes, lid openings and invalidated bounds",
+      "Selection follows the lead to its first empty compatible socket",
+      "Timing challenge matches each row of the independently graded 425 runs",
+      "A saved workspace restores the selection, timing, alternate holes and camera only",
+      "Logic export has four seconds on the modeled sample clock"
+    ]
+  },
+  "bench": "Bench · LTspice and SPICE review, alternate pin, identity, mass-edit invalidation, contact, AD2 replay, old sample refusal and revision 8 passed.",
+  "mesh": "16 tray and cover pairs · closed, oriented, volumes, seat and opening alignment passed.",
+  "eventTests": [
+    "Native controls · keyboard, drag, upload, retest, playback and downloads passed.",
+    "Guided examples · 9 paths and 37 steps passed."
+  ],
+  "frames": {
+    "count": 510,
+    "buttons": 19729,
+    "fields": 221,
+    "minTouch": 24,
+    "widths": [
+      320,
+      360,
+      390,
+      435,
+      480,
+      580,
+      737,
+      817,
+      818,
+      900,
+      1024,
+      1060,
+      1152,
+      1280,
+      1366,
+      1440,
+      1920
+    ]
+  },
+  "replay": {
+    "program": "c80b020d345d7cb2aaf4e9410086ee4f57cb86f0e2e84dfc2bfc1cb0fcfa5c73",
+    "source": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
+    "synthetic": true,
+    "participants": 0,
+    "hardware": false,
+    "firstDecisions": 114,
+    "differences": 0,
+    "repairHistories": 84,
+    "attempts": 96,
+    "timing": "All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.",
+    "p50ms": 8.634,
+    "p95ms": 400.433
+  },
+  "archive": {
+    "archiveSHA256": "30d6a85e187b7616e3e93121541345b4e41791696b43bbe6919d8eb6e4186562",
+    "entries": 36,
+    "cppTicks": 400,
+    "badInputsRejected": 5,
+    "physical": false,
+    "native": {
+      "version": "10.0.8",
+      "findings": {
+        "erc": 0,
+        "drc": 0
+      },
+      "factoryChecks": false
+    }
+  },
+  "holdout": {
+    "source": "revf/data/timing.json",
+    "checkedAllRows": true,
+    "runs": 425,
+    "exact": 271,
+    "within10ms": 425,
+    "disagreedSamples": 170
+  },
+  "visual": {
+    "source": "GitHub Pages on main, commit 249da22149d7b0c04a6ca3b65d93e2d89a8071bb",
+    "files": {
+      "timing.jpg": "f76675ef782aa320edcced94980c357fb747603c24441924dc0f0a3f94beab0c",
+      "workbench.jpg": "5dd0d1bc44df29d7f1f6c2b64f69148585721a80e0d9b3abe60a2d4696cf776c"
+    },
+    "note": "Opening and timing views were inspected on the cited deployment. The later placement fix and chart sizing were retested separately."
+  }
+}

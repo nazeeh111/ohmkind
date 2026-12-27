@@ -1,73 +1,55 @@
-# Ohmkind
+# BenchGuide
 
-**Give your idea a circuit.** Design a device, change its world, and trace the result from sensor to signal to code. BenchGuide, the breadboard and repair workspace, is part of the studio.
+**Design a circuit, build it one lead at a time, and find out why the signal changed.** BenchGuide connects a virtual device, schematic, 3D PCB, breadboard, controller and scope. Select one component and follow it through the entire project.
 
-**[Download the starter kit](https://github.com/nazeeh111/ohmkind/blob/downloads/Ohmkind-Starter.zip?raw=true)** · [Full engineering release](https://github.com/nazeeh111/ohmkind/releases/latest) · [First circuits PDF](First-circuits.pdf) · [User guide](revf/README.md) · [Test evidence](revf/RESULTS.md)
+**[Open BenchGuide](https://nazeeh111.github.io/ohmkind/)** · [Try a repair](https://nazeeh111.github.io/ohmkind/#try-repair) · [Open a circuit](https://nazeeh111.github.io/ohmkind/#open) · [User guide](studio/README.md) · [Test results](studio/results.json)
 
-Unzip the kit, then open **Ohmkind.html** on your computer. Choose **Learn** and try **A brief shadow**. You can follow the signal with the slider or step through it with the arrow keys. Everything runs offline. Leave hardware disconnected.
+[![BenchGuide with a selectable resistor, board layout, planned holes and shared signal scope](studio/preview/workbench.jpg)](https://nazeeh111.github.io/ohmkind/)
 
-![A simulated moisture probe and flag on the same timeline as the voltage, decision and output](revf/preview/desk-flag.png)
+## Try it in two minutes
 
-## Choose a starting point
+The example plant monitor should raise its flag when the soil is dry and the room is bright.
 
-| I want to… | After extracting the files |
+1. Open **Device** and try **Water plant**. Watch the voltage settle. Switch to **Schematic** and select C2. The **Breadboard** view shows the positive and negative holes for that capacitor.
+2. Start the [timing exercise](https://nazeeh111.github.io/ohmkind/#test). The original circuit misses nine of 400 requested samples. Choose **Find a match** to compare two resistor values and a new hold time.
+3. Choose **Vary input timing** before accepting the change. The proposal matches the example but only 271 of 425 separate timing trials match exactly. Select a cell to inspect the discrepancy on the scope.
+4. Choose **Back** and **Apply & retest**. After a pass, download the draft ZIP to inspect the schematic, PCB, drill and Gerber files, parts list, case models, controller code and test traces.
+
+**To work offline**, open **Save → Save BenchGuide offline** and keep the HTML file. Save your project separately with **Save workspace**. You can also open [docs/index.html](docs/index.html) from a local checkout. The editor runs locally without an account or API key.
+
+## Use your own circuit
+
+| Goal | Start here |
 | --- | --- |
-| Try it without installing tools | Open [Ohmkind.html](Ohmkind.html). Choose **Let soil dry** and follow the flag. |
-| Learn by making predictions | Open [Ohmkind-Lab.html](Ohmkind-Lab.html). Each question leads into the simulator. |
-| Find out why a repair failed | Choose **BenchGuide → Compare bench records → Two faults**. Open [Ohmkind-Trace.html](Ohmkind-Trace.html) to compare the two simulated captures. |
-| Start from a design | Choose **Open** and select an LTspice, SPICE or KiCad example. Review the parts and model warnings before assembly. |
-| Inspect the source or run tests | Clone the repository or [download the complete studio](https://github.com/nazeeh111/ohmkind/archive/refs/tags/v2026.12.27.zip). Start with the [developer guide](revf/DEVELOPER.md). |
+| Import a design | Open an [LTspice .asc](examples/passive.asc), [SPICE netlist](examples/multistage.cir), supported KiCad netlist export or simple CircuitJS file. Check the planned nets, models and output before using the result. |
+| Plan the assembly | Select the input, then **Breadboard → Guide me**. Each strip connects five holes. Use another free hole on the same strip and check the updated plan. |
+| Inspect a real record | Use **Bench & AD2** for independent observations. Check occupancy, electrical contact, connectivity, part identity and signal response separately. An edit expires the affected evidence. |
+| Practice a difficult diagnosis | Try the [loose lead](https://nazeeh111.github.io/ohmkind/#try-contact) and [wrong capacitor](https://nazeeh111.github.io/ohmkind/#try-repair) simulations. A full-looking hole can have poor contact. A steady voltage can look right with the wrong capacitance. |
+| Explore beyond the breadboard | Choose **New** for eight virtual devices. Search tools with **Ctrl / Command K** for rules, part matching, signal replay, load comparisons, the logic analyzer and advanced labs. |
 
-Links to HTML files show source on GitHub. Open them from the extracted folder to run them. The full download also includes [Meet Ohmkind](Meet-Ohmkind.html) and the [29-second tour](Ohmkind-Tour.html).
+The device composer models one or two passive sensor filters and a virtual controller. Larger supported linear circuits stay in the bench or advanced simulator. Unknown models are flagged. The PCB export is a **passive input card**. A complete product would also need transducers, power, protection, a processor and output hardware.
 
-## Start with a question
+## What has been tested
 
-From **Learn** on a wide display or **Tools → Guided experiments**, open a guide in a new tab. On a phone, open the menu at the top left. The orange button repeats the action outlined in the workspace. Take another action to explore on your own. Your original workspace stays in its tab.
-
-| Try it in the studio | What to notice |
+| Check | Evidence |
 | --- | --- |
-| [Can a brief shadow delay the flag?](Ohmkind.html#try-shadow) | A 100 ms shadow can delay a request by 120 ms. The two versions share their history until the change. |
-| [Can I place a resistor in a different hole?](Ohmkind.html#try-placement) | The guide accepts C5 in place of B5 and finds three free probe sites. |
-| [Why did a repair fail?](Ohmkind.html#try-repair) | A steady voltage can look right even with the wrong capacitor. See why a fresh recheck matters. |
+| Current studio | [Run data](studio/results.json) cover the actual bundled script, 510 rendered states across 17 widths, 37 guided steps, saved sessions and the controller compared with 400 exported samples. The [timing exercise](studio/README.md) includes a browser screenshot. |
+| Diagnosis | [Locked synthetic cases](revf/study/README.md) cover 96 primary builds and 18 controls. The [current replay](studio/checks/replay.cjs) checks all 114 stored decisions and 84 complete repair histories. This is a regression on known records. |
+| Signals | Inspect [model and loading assumptions](revf/receiver/README.md), [numerical checks](revf/RESULTS.md), [recorded SDK examples](reve/examples) and [raw data](revf/data). The example records are simulated. |
+| Proposed hardware | See the [costed BOM](revd/hardware/bom.csv), [fabrication drawings](revd/hardware/BUILD.md), [firmware](revd/firmware), [calibration and acquisition tools](revd/DEVELOPER.md) and [receiver draft](revf/receiver/draft). |
 
-[All seven predictions](Ohmkind-Lab.html) · [Nine guided simulations](revf/README.md#learn-by-doing)
+**Hardware remains experimental.** Use simulation and keep prototype hardware unpowered and disconnected from mains. The published website cannot qualify interlocks, authorize power or measure an AD2. Physical safety, sensing, accuracy, timing, actual cost and savings for people remain unverified. The [Rev D estimate](revd/hardware/BUILD.md) is $39.66 for the guide and $316.95 for the broader engineering set before the optional camera. Those estimates assume existing equipment and different sensing coverage from the earlier design.
 
-## Try one change
+## Run and verify
 
-Open **Ohmkind.html**. Choose **Let soil dry**. Tap **Rule met**. Try **What if? → 100 ms** with the light set to dark. The 100 ms shadow delays the flag request by 120 ms. Choose **Back**, then **See inside**. Tap the filter to follow the signal into the circuit. In **Rule → Teach by example**, choose when the flag should rise and compare an alternative before keeping it.
+From the repository root, use Python 3, a recent Node.js and a C++17 compiler. Native CAD checks also require KiCad CLI.
 
-Choose **Open** for an LTspice drawing, SPICE text, KiCad netlist or a project. In **BenchGuide** try an alternate hole, inspect a practice build, trace a wrong capacitor or compare independent inspection files. For **My projects**, use the project switcher at the top. Save the shelf before closing the tab if you want to keep layouts and replay inputs.
+```sh
+python3 -B studio/build.py --check
+python3 -B studio/verify.py --parent
+python3 -B studio/checks/export.py --native
+```
 
-## Can a different resistor fix a timing error?
+Open `docs/index.html` directly or run `python3 -B app.py 8731` and open `http://127.0.0.1:8731/`. See [rebuild instructions](studio/README.md), [design research](studio/RESEARCH.md) and the [full historical regression suite](revf/DEVELOPER.md).
 
-Open **Examples/fern-timing.json** from the starter kit, then choose **Open all 3 projects**. Compare the devices at 2.22 s. A timer change leaves one wrong sample. Changing the two input resistors as well matches that file. See [how often the change worked with different signal timing](revf/README.md#catch-an-early-switch-off).
-
-## When one repair uncovers another
-
-A resistor is in the right hole, yet the connection is poor. Replay reseating it. The steady voltage now looks right, but the signal still rises too slowly. Compare the two latest inspections on one scale, then select the first to see why there was no waveform. The [three-inspection example](Ohmkind.html#case-01) runs entirely in simulation.
-
-Try [the same challenge on three circuits](revf/README.md#try-the-same-challenge-on-three-circuits) using the included filter, ideal buffer and two-stage projects.
-
-![Revision 7 misses three signal checks while revision 8 passes on the same simulated board](revf/preview/sequence-review.png)
-
-## What is included
-
-| Task | Files |
-| --- | --- |
-| Explore timing | [Both versions of the same moment](revf/examples/fern-shadow.json) · [Keep an experiment](revf/README.md) |
-| Build a device | [Eight starter projects and worked files](revf/examples) · [Design notes](revf/RESEARCH.md) |
-| Take a project to another computer | [Saved shelf](revf/examples/paused-shelf.json) · [Controller header](revf/examples/fern-controller.hpp) · [Draft KiCad and CAM package](revf/examples/fern-review.zip) |
-| Review evidence | [Poor contact](revf/examples/inspection-6.json) · [Before](reve/examples/before.json) · [After](reve/examples/after.json) · [Repair record](reve/examples/bench-record.html) · [Raw results](revf/data) |
-| Study the proposed hardware | [BOM](revd/hardware/bom.csv) · [Prototype drawings and fabrication files](revd/hardware/BUILD.md) · [Firmware](revd/firmware) · [Calibration and receiver](revd/DEVELOPER.md) |
-| Inspect the new receiver | [Schematic and PCB](revf/receiver/README.md) · [Calculations](revf/receiver/summary.json) · [Follow-up study](revf/study/README.md) |
-| Rebuild and test | [Developer guide](revf/DEVELOPER.md) · [Offline verification](revf/verify.py) · [Regression command](revf/check.sh) |
-| Revisit earlier versions | [Learning labs](BenchGuide-E.html) · [Advanced Studio](BenchGuide-D.html) · [E notes](REV-E.md) · [D notes](REV-D.md) · [Earlier results](RESULTS.md) · [Original B–E downloads](https://github.com/nazeeh111/ohmkind/releases/tag/benchguide-archive) |
-
-## Run locally
-
-Open either start page directly. The optional local server uses `python3 -B app.py 8731` and serves the studio at `/`. The other local routes are `/meet`, `/lab`, `/trace`, `/tour`, `/rev-e`, `/rev-d`, `/rev-c`, `/rev-b` and `/records`. The release checks exercise the handler in memory.
-
-On the unmodified download, run `python3 -B revf/verify.py` first. Use `sh revf/check.sh smoke` for a short replay, or `sh revf/check.sh all` to run the full studio and inherited circuit regressions.
-
-**Hardware is experimental.** Work in simulation. Leave experimental boards disconnected and unpowered. No mains. No validated cutoff, protection, contact sensing, calibration, real AD2 operation, hardware performance or participant savings are claimed. The exported card is a passive input stage. The [scope and limitations](revf/RESULTS.md) matter before any engineering use.
-
+The repository address retains **ohmkind** for existing links. Older Ohmkind project files and shelf identifiers remain supported. The [previous studio](Ohmkind.html), [learning labs](BenchGuide-E.html), [advanced studio](BenchGuide-D.html), [earlier reports](RESULTS.md) and [archived releases](https://github.com/nazeeh111/ohmkind/releases) remain available. The legacy `BenchGuide.html` file is the Rev B archive. The current app is **[BenchGuide](https://nazeeh111.github.io/ohmkind/)**.

@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Check the published application, its release evidence and portable outputs."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+HERE = ROOT / 'studio'
+SITE = ROOT / 'docs/index.html'
+PY = [sys.executable, '-B']
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def execute(args):
+    env = {**os.environ, 'PYTHONDONTWRITEBYTECODE': '1'}
+    result = subprocess.run(args, cwd=ROOT, env=env, check=True, capture_output=True, text=True)
+    print(result.stdout.strip()[-480:], flush=True)
+    return result.stdout.strip()
+
+
+def verify(native=False, parent=False):
+    checks = json.loads((HERE/'results.json').read_text())
+    require(checks['sha256'] == digest(SITE), 'Site differs from the checked simulator')
+    for name, expected in checks['visual']['files'].items():
+        image = HERE/'preview'/name
+        require(image.parent == HERE/'preview' and image.suffix == '.jpg' and digest(image) == expected,
+                'Browser evidence changed at '+name)
+    require(not checks['hardware'] and checks['participants'] == 0, 'No physical results belong in this release')
+    require({str(p.relative_to(ROOT)) for p in (ROOT/'docs').rglob('*') if p.is_file()} ==
+            {'docs/index.html', 'docs/.nojekyll'}, 'Unexpected public payload')
+    require(not any(p.is_symlink() for p in (ROOT/'docs').rglob('*')), 'Unexpected link in public site')
+    html = SITE.read_text()
+    require('default-src \'none\'' in html and '<title>BenchGuide · Electronics studio</title>' in html,
+            'Missing offline policy or title')
+    require(not re.search(r'<(?:script|iframe|link|img|audio|video)\s[^>]*(?:src|href)=["\']https?://',html,re.I),
+            'Remote dependency in the standalone simulator')
+    execute([*PY,'studio/build.py','--check'])
+    execute([*PY,'revd/checks/handoff.py'])
+    for name in ['flow','bench','mesh','mount','frames','replay']:
+        print('Running '+name,flush=True)
+        output = execute(['node','studio/checks/'+name+'.cjs'])
+        if name in ('frames','flow'):
+            require(json.loads(output) == checks[name], 'Results changed for '+name)
+        if name == 'replay':
+            result = json.loads(output)
+            for key, value in checks['replay'].items():
+                if key not in ('p50ms','p95ms'):
+                    require(result[key] == value, 'Replay changed '+key)
+    exported = json.loads(execute([*PY,'studio/checks/export.py',*(['--native'] if native else [])]))
+    for key in ('archiveSHA256','entries','cppTicks','badInputsRejected','physical'):
+        require(exported[key] == checks['archive'][key], 'Review files changed at '+key)
+    if parent:
+        execute([*PY,'revf/verify.py'])
+    print('BenchGuide checked. No board, instrument, interlock or person tested.')
+
+
+if __name__ == '__main__':
+    opt = argparse.ArgumentParser(description=__doc__)
+    opt.add_argument('--native',action='store_true',help='Run KiCad ERC and DRC with schematic parity on the tuned card')
+    opt.add_argument('--parent',action='store_true',help='Also check the retained revision history and evidence')
+    flags = opt.parse_args()
+    try:
+        verify(flags.native,flags.parent)
+    except subprocess.CalledProcessError as exc:
+        print((exc.stdout or '')[-850:],(exc.stderr or '')[-850:],file=sys.stderr)
+        raise SystemExit(exc.returncode or 1)

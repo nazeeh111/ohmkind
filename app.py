@@ -31,10 +31,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path=='/':
             # Earlier release checks run in isolated copies containing only their own bundles.
-            for name in ('Ohmkind.html','BenchGuide-E.html','BenchGuide-D.html','BenchGuide-C.html','BenchGuide.html'):
+            for name in ('docs/index.html','Ohmkind.html','BenchGuide-E.html','BenchGuide-D.html','BenchGuide-C.html','BenchGuide.html'):
                 if (ROOT/name).is_file(): return self.send((ROOT/name).read_bytes(),'text/html')
             return self.send_error(404)
-        named={'/meet':'Meet-Ohmkind.html','/rev-e':'BenchGuide-E.html','/tour':'Ohmkind-Tour.html',
+        named={'/index.html':'docs/index.html','/docs/index.html':'docs/index.html',
+               '/meet':'Meet-Ohmkind.html','/rev-e':'BenchGuide-E.html','/tour':'Ohmkind-Tour.html',
                '/lab':'Ohmkind-Lab.html','/trace':'Ohmkind-Trace.html','/Ohmkind-Trace.html':'Ohmkind-Trace.html',
                '/Ohmkind.html':'Ohmkind.html','/Meet-Ohmkind.html':'Meet-Ohmkind.html',
                '/Ohmkind-Lab.html':'Ohmkind-Lab.html','/Ohmkind-Tour.html':'Ohmkind-Tour.html'}
@@ -63,5 +64,5 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__=='__main__':
     server=ThreadingHTTPServer(('127.0.0.1',int(sys.argv[1]) if len(sys.argv)>1 else 8731),Handler)
-    print('Ohmkind running at http://127.0.0.1:%d/'%server.server_port,flush=True)
+    print('BenchGuide running at http://127.0.0.1:%d/'%server.server_port,flush=True)
     server.serve_forever()

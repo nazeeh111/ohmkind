@@ -17512,6 +17512,25 @@ function keyBG(s,key,e){
  if(e.key==='?'&&!e.ctrlKey)return 'bg:learn'
  return null
 }
+// The general placement engine advances in netlist order. When someone starts
+// with a different component, finish the part they have in hand first.
+function placementIntentBG(f,id){
+ if(f.page!=='practice'||!(/^(?:hole:|orbit$|e-board:(?:place|correct)$)/.test(id)))return null
+ const u=practiceF(f),l=currentE(u),w=l.s.w
+ const lead=w.selected,keys=pinsOf(activePart(w))
+ if(l.s.probes||w.placed[lead]||!keys.includes(lead))return null
+ return {l,w,lead,keys}
+}
+function continuePartBG(intent){
+ if(!intent)return
+ const {l,w,lead,keys}=intent
+ if(l.s.w!==w||w.conflict||!w.placed[lead]||l.s.probes)return
+ const next=keys.find(k=>!w.placed[k])
+ if(!next)return
+ w.selected=next
+ l.s.bank=null
+ l.pick=null
+}
 function actBG(s,id,arg){
  const f=s.e.product,a=stateBG(f)
  if(!id.startsWith('bg:')){
@@ -17526,8 +17545,9 @@ function actBG(s,id,arg){
       a.anchor=f.at
       return
     }
-    const wasPractice=f.page==='practice'
+    const wasPractice=f.page==='practice',intent=placementIntentBG(f,id)
     const file=onActionF(s,id,arg),after=s.e.product
+    if(!s.alert)continuePartBG(intent)
     if(!s.alert&&wasPractice&&['pin','hole','e-board','orbit'].includes(id.split(':')[0])){
        const lead=currentE(practiceF(f)).s.w.selected
        const number=f.lane+1
@@ -17743,7 +17763,7 @@ function drawStressBG(g,f,x,y,w,h){
  const line=v.exact+'/'+v.total+' exact   ·   '+v.within+' within 10 ms'
  g.label(left,y+53,line,mobile?13:14,t.ink,550)
  g.label(left,y+77,'Exact runs out of 17 for each input pair',13,t.quiet)
- const top=y+111,span=Math.min((wide-39)/5,99),rowH=clip((h-203)/5,28,44),start=left+39
+ const top=y+111,span=(wide-39)/5,rowH=clip((h-203)/5,28,44),start=left+39
  const code=n=>n>0?'+'+n:String(n)
  for(const [i,v] of endsBG.entries())g.mid(start+span*(i+.5),top-13,code(v),12,t.quiet,500,true)
  for(const [i,v] of startsBG.entries())g.label(start-6,top+rowH*(i+.5)+4,code(v),12,t.quiet,500,'end',true)
@@ -18743,7 +18763,7 @@ function effectPanelBG(g,f,x,y,w){
  for(const r of [.99,1.01])for(const c of [.90,1.10])corners.push(responseF(r*l.r,c*l.c))
  const frequency=pass.hz*(a.ratio||1)
  y=panelTitleBG(g,x,y,w,'Input '+addressF(i)+' response','traceBG')
- const left=x+27,right=x+w-6,span=right-left,top=y+5,H=86
+ const left=x+27,right=x+w-6,span=right-left,top=y+5,H=72
  const py=v=>top+clip(-v/32,0,1)*H,px=v=>left+span*(Math.log10(v)+1.5)/3
  const path=q=>'M'+q.map(p=>p.map(n=>n.toFixed(2)).join(' ')).join('L')
  for(const n of [0,-10,-20,-30]){
@@ -18765,14 +18785,14 @@ function effectPanelBG(g,f,x,y,w){
  g.circle(marker,py(response.db(frequency)),4.5,t.orange,'#fff',1.5)
  g.label(left,top+H+14,'dB vs DC',11.5,t.quiet)
  g.label(right,top+H+14,'log frequency',11.5,t.quiet,450,'end')
- y+=116
+ y+=102
  segmentsBG(g,x,y,w,[['bg:ratio:0.1','0.1×'],['bg:ratio:1','Cutoff'],['bg:ratio:10','10×']],'bg:ratio:'+(a.ratio||1))
  y+=55
  for(const [k,v] of [[cutoffTextBG(frequency),response.db(frequency).toFixed(2)+' dB'],['Ideal RC',cutoffTextBG(ideal)],['Loaded',cutoffTextBG(pass.hz)]]){
     keyValueBG(g,x,y,w,k,v);y+=23
  }
  const band=cutoffTextBG(pass.lo)+' to '+cutoffTextBG(pass.hi)
- y=panelNoteBG(g,x,y-7,w,'The shaded band uses ±1% R and ±10% C. Cutoff ranges from '+band+'.',5)
+ y=panelNoteBG(g,x,y-7,w,'±1% R and ±10% C give a cutoff of '+band+'.',4)
  y=panelButtonBG(g,x,y,w,'f-page:receiver','Inspect the load','probeBG','white')
  return panelButtonBG(g,x,y,w,'bg:panel:effect','Back to '+p.ref,'leftF','teal')
 }

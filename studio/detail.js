@@ -10,7 +10,7 @@ function effectPanelBG(g,f,x,y,w){
  for(const r of [.99,1.01])for(const c of [.90,1.10])corners.push(responseF(r*l.r,c*l.c))
  const frequency=pass.hz*(a.ratio||1)
  y=panelTitleBG(g,x,y,w,'Input '+addressF(i)+' response','traceBG')
- const left=x+27,right=x+w-6,span=right-left,top=y+5,H=86
+ const left=x+27,right=x+w-6,span=right-left,top=y+5,H=72
  const py=v=>top+clip(-v/32,0,1)*H,px=v=>left+span*(Math.log10(v)+1.5)/3
  const path=q=>'M'+q.map(p=>p.map(n=>n.toFixed(2)).join(' ')).join('L')
  for(const n of [0,-10,-20,-30]){
@@ -32,14 +32,14 @@ function effectPanelBG(g,f,x,y,w){
  g.circle(marker,py(response.db(frequency)),4.5,t.orange,'#fff',1.5)
  g.label(left,top+H+14,'dB vs DC',11.5,t.quiet)
  g.label(right,top+H+14,'log frequency',11.5,t.quiet,450,'end')
- y+=116
+ y+=102
  segmentsBG(g,x,y,w,[['bg:ratio:0.1','0.1×'],['bg:ratio:1','Cutoff'],['bg:ratio:10','10×']],'bg:ratio:'+(a.ratio||1))
  y+=55
  for(const [k,v] of [[cutoffTextBG(frequency),response.db(frequency).toFixed(2)+' dB'],['Ideal RC',cutoffTextBG(ideal)],['Loaded',cutoffTextBG(pass.hz)]]){
     keyValueBG(g,x,y,w,k,v);y+=23
  }
  const band=cutoffTextBG(pass.lo)+' to '+cutoffTextBG(pass.hi)
- y=panelNoteBG(g,x,y-7,w,'The shaded band uses ±1% R and ±10% C. Cutoff ranges from '+band+'.',5)
+ y=panelNoteBG(g,x,y-7,w,'±1% R and ±10% C give a cutoff of '+band+'.',4)
  y=panelButtonBG(g,x,y,w,'f-page:receiver','Inspect the load','probeBG','white')
  return panelButtonBG(g,x,y,w,'bg:panel:effect','Back to '+p.ref,'leftF','teal')
 }

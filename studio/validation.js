@@ -95,7 +95,7 @@ function drawStressBG(g,f,x,y,w,h){
  const line=v.exact+'/'+v.total+' exact   ·   '+v.within+' within 10 ms'
  g.label(left,y+53,line,mobile?13:14,t.ink,550)
  g.label(left,y+77,'Exact runs out of 17 for each input pair',13,t.quiet)
- const top=y+111,span=Math.min((wide-39)/5,99),rowH=clip((h-203)/5,28,44),start=left+39
+ const top=y+111,span=(wide-39)/5,rowH=clip((h-203)/5,28,44),start=left+39
  const code=n=>n>0?'+'+n:String(n)
  for(const [i,v] of endsBG.entries())g.mid(start+span*(i+.5),top-13,code(v),12,t.quiet,500,true)
  for(const [i,v] of startsBG.entries())g.label(start-6,top+rowH*(i+.5)+4,code(v),12,t.quiet,500,'end',true)

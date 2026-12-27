@@ -173,6 +173,25 @@ function keyBG(s,key,e){
  if(e.key==='?'&&!e.ctrlKey)return 'bg:learn'
  return null
 }
+// The general placement engine advances in netlist order. When someone starts
+// with a different component, finish the part they have in hand first.
+function placementIntentBG(f,id){
+ if(f.page!=='practice'||!(/^(?:hole:|orbit$|e-board:(?:place|correct)$)/.test(id)))return null
+ const u=practiceF(f),l=currentE(u),w=l.s.w
+ const lead=w.selected,keys=pinsOf(activePart(w))
+ if(l.s.probes||w.placed[lead]||!keys.includes(lead))return null
+ return {l,w,lead,keys}
+}
+function continuePartBG(intent){
+ if(!intent)return
+ const {l,w,lead,keys}=intent
+ if(l.s.w!==w||w.conflict||!w.placed[lead]||l.s.probes)return
+ const next=keys.find(k=>!w.placed[k])
+ if(!next)return
+ w.selected=next
+ l.s.bank=null
+ l.pick=null
+}
 function actBG(s,id,arg){
  const f=s.e.product,a=stateBG(f)
  if(!id.startsWith('bg:')){
@@ -187,8 +206,9 @@ function actBG(s,id,arg){
       a.anchor=f.at
       return
     }
-    const wasPractice=f.page==='practice'
+    const wasPractice=f.page==='practice',intent=placementIntentBG(f,id)
     const file=onActionF(s,id,arg),after=s.e.product
+    if(!s.alert)continuePartBG(intent)
     if(!s.alert&&wasPractice&&['pin','hole','e-board','orbit'].includes(id.split(':')[0])){
        const lead=currentE(practiceF(f)).s.w.selected
        const number=f.lane+1
