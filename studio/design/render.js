@@ -178,7 +178,7 @@ function pickLine(g,x,y,label,value,tx,ty,tint,id){
 function renderScene(u,w=920,h=480){
  const f=product(u),b=boardForF(f),g=new Canvas(w),q=pointNowF(f)
  const system=u.view==='system',flat=u.view==='copper'
- const v=system?u.pose:f.view
+ const v=system?u.narrow&&!u.orbited?{...u.pose,yaw:-60,tilt:58}:u.pose:f.view
  const mode=flat?({both:'copper',front:'front',back:'back'})[u.layer]:system?'assembled':u.view
  const a=stateBG(f),box={x:0,y:0,w,h}
  const margin=Math.min(w*.045,h*.07)

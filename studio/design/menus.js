@@ -1,7 +1,7 @@
 const drawers={
  project:'Your project',new:'What would you like to build?',tools:'All tools',history:'Revision history',commands:'Using BenchGuide',
  open:'Open a project or circuit',code:'Controller source',inputs:'Try the sensors',reviewFile:'Review this import',save:'Save your work',
- patch:'Restart wiring?',swap:'Switch projects?',learn:'Find a part',recover:'Return to the design?'
+ views:'Choose a board view',sequence:'Draw a signal',shifts:'Vary sensor timing',signals:'Input signals',patch:'Restart wiring?',puzzles:'Diagnose a fault',learn:'Find a part'
 }
 function toolList(list){
  return `<div class="dg-tool-list">${list.map(([name,id,sym,detail])=>`<button type="button" data-do="${quote(id)}"><span class="dg-badge">${icon(sym,19)}</span><span><b>${esc(name)}</b>${detail?'<small>'+esc(detail)+'</small>':''}</span>${icon('next',14)}</button>`).join('')}</div>`
@@ -27,7 +27,7 @@ function catalog(u){
  ['Probe lab','classic:probe','aperture','Signal and load comparisons'],
  ['Component tester','walk:tester','tune','Virtual measurements'],
  ['Circuit import','classic:open','folder','SPICE, ASC and KiCad'],
- ['Sequence editor','classic:timeline','graph','Make an input trace'],
+ ['Sequence editor','sequence','graph','Make an input trace'],
  ['Teach by example','classic:teach','book','Specify desired outputs'],
  ['Filter choices','classic:stock','res','Match available parts'],
  ['What if?','classic:experiment','tune','Compare alternatives'],
@@ -59,7 +59,7 @@ function history(u){
 function commands(){
  return `<p>BenchGuide runs the circuits and parses requests on this device. The guide uses a small set of rules. Your prompts stay in this tab.</p>
  ${line('Try a request') }${links([['Why C1?','example:why'],['Move R1 right','example:move'],['Set R1 to 15k and wait 180 ms','example:value'],['How much does it cost?','example:budget'],['Shorten the layout','example:shorten']],'dg-chip')}
- ${section('Shortcuts',pairs([['Design stages','1 – 6'],['Run or pause','Space'],['Projects','⌘ / Ctrl + K'],['Save design','⌘ / Ctrl + S'],['Undo / redo','⌘ / Ctrl + Z / ⇧ Z'],['Toggle the guide','G'],['Close a dialog or cancel a wire','Esc'],['Canvas orbit or pan','Arrow keys'],['Zoom or fit','+ / − / Home']]))}
+ ${section('Shortcuts',pairs([['Design stages','1 – 6'],['Run or pause','Space'],['Find a tool','⌘ / Ctrl + K'],['Save design','⌘ / Ctrl + S'],['Undo / redo','⌘ / Ctrl + Z / ⇧ Z'],['Toggle the guide','G'],['Close a dialog or cancel a wire','Esc'],['Canvas orbit or pan','Arrow keys'],['Zoom or fit','+ / − / Home']]))}
  <p>On the board, drag to orbit or Shift-drag to pan. The mouse wheel zooms. In Copper, drag a part or use placement arrows in Inspect. Select two sockets in Wire to connect them.</p>
  ${btn('classic:help','Workbench guide','book','dg-out')}`
 }
@@ -77,14 +77,19 @@ function modalContent(u){
     case 'new':return gallery(u)
     case 'history':return history(u)
     case 'commands':return commands()
-    case 'tools':return catalog(u)
+    case 'puzzles':return cases(u)
+    case 'sequence':return editSequence(u)
+    case 'views':return toolList(views.map((k,i)=>[viewName(k),'view:'+k,['patch','board','tree','shell','box','wire','grid'][i]]))
+    case 'shifts':return timingGrid(u)
+    case 'signals':return signalMenu(u)
+    case 'tools':return inp('search','Find a tool',u.search,'class="dg-search" type="search" placeholder="Find a tool…"')+'<p class="dg-sub dg-no-tools" hidden>No matching tool. Try “signal” or “board”.</p>'+catalog(u)
     case 'reviewFile':return importSummary(u)
     case 'code':return `<p>Simulated controller · 10 ms steps · ${esc(outputName(f.d))}. This is portable logic without a physical pin driver.</p>
      ${links([['Save controller.hpp','download:code','save'],['Inspect controller','classic:code','code'],['Review timing','page:Simulate','graph']],'dg-out')}
      <pre>${esc(hostF(f.d))}</pre>`
     case 'inputs':return `<p>Sensor voltages are normalized to 0–1 V. Only this simulation changes.</p>
     <div class="dg-photo">${photograph(f.d,pointNowF(f),'inputs')}</div>
-    <div class="dg-device"><strong>${esc(outputsF[f.d.output][pointNowF(f).on?'on':'off'])}</strong>
+    <div class="dg-device"><strong>${esc(outputStatus(f,pointNowF(f)))}</strong>
     ${btn('page:Simulate','See signal','graph','dg-out')}</div>${inputs(u)}`
     case 'learn':return `<p>Identify each component on the 3D card by selecting it. You can also use the project list.</p>${btn('start-lesson','Find the first part','aperture','dg-primary')}`
     case 'patch':return `<p>Remove every virtual cord and reconnect the board. You can undo this step.</p>${links([['Remove all cords','clear-now','wire'],['Cancel','close']],'dg-out')}`
@@ -103,7 +108,7 @@ function modalContent(u){
  }
 }
 function dialog(u){
- const wide=['new','tools','code'].includes(u.modal)
+ const wide=['new','tools','code','sequence'].includes(u.modal)
  return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${wide?'dg-roomy':''}">
  <div class="dg-bar"><h2 id="dg-title">${esc(drawers[u.modal])}</h2>${mini('close','x','Close dialog')}</div>
  <div class="dg-scroll" data-scroll="modal:${u.modal}">${modalContent(u)}</div>

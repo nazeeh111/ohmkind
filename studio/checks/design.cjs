@@ -32,7 +32,7 @@ check('Real presets render in every stage and camera',()=>{
        for(const [width,height] of [[325,304],[890,475],[1560,810]]){
           u.width=width;u.height=height
           clean(u,id+'/'+mode);views++
-          if(mode!=='wires')A.equal(u.canvas.points.filter(p=>p.p).length,a.boardForF(x.product(u)).parts.length)
+          if(!['wires','breadboard'].includes(mode))A.equal(u.canvas.points.filter(p=>p.p).length,a.boardForF(x.product(u)).parts.length)
        }
     }
  }
@@ -57,6 +57,24 @@ check('All virtual patch permutations use nets rather than wire color or order',
    walk([])
    for(const bad of [null,[[1,2]],[patch[0],patch[0]],[[patch[0][0],'bad']],[[null,null]]])A.throws(()=>x.inspect(f,bad))
  }
+})
+check('Finish equivalent return swaps and render compact phone controls',()=>{
+ const u=work(),f=x.product(u)
+ const wires=x.harness(f)
+ const left=wires.find(w=>w[0]==='J1.2')
+ const right=wires.find(w=>w[0]==='J2.2')
+ ;[left[1],right[1]]=[right[1],left[1]]
+ u.build.wires=wires.filter(w=>w!==right)
+ A(x.inspect(f,u.build.wires).next)
+ send(u,'hint')
+ A(x.inspect(f,u.build.wires).complete)
+ u.compact=u.narrow=true;u.width=358;u.height=422
+ send(u,'view:wires');const html=clean(u,'phone')
+ A(html.includes('dg-hand-patch'));A.equal((html.match(/data-do="end:/g)||[]).length,16)
+ send(u,'page:Schematic');A(clean(u,'phone circuit').includes('data-aim="part:C2"'))
+ send(u,'view:system');A(clean(u,'phone system').includes('dg-mobile-summary'))
+ send(u,'view:breadboard')
+ A.equal((clean(u,'phone breadboard').match(/data-grid="/g)||[]).length,60)
 })
 check('Miswire, block playback, repair and expire a review',()=>{
  const u=work('door'),f=x.product(u)
@@ -86,6 +104,7 @@ check('Guide proposals are bounded, inspectable and reversible',()=>{
     x.talk(u,command);A(!u.trial,command);A.equal(a.stampF(f.d),before)
  }
  x.talk(u,'Why C2?');A.match(u.chat.at(-1).text,/positive/)
+ x.talk(u,'Turn on a fan instead');A.equal(u.trial.next.output,'fan');send(u,'discard')
  x.talk(u,'move R1 right')
  A.equal(f.d.moves.R1,undefined)
  A(u.trial.card.passed);send(u,'accept');A.deepEqual(f.d.moves.R1,[1,0])
@@ -159,6 +178,94 @@ check('Untrusted text cannot add markup or actions',()=>{
  A(!x.render(u).includes(attempt));send(u,'accept')
  x.talk(u,attempt);A(!x.render(u).includes(attempt))
  send(u,'code');A(!x.render(u).includes(attempt))
+})
+check('Alternative hole, polarity, independent evidence and probe guides',()=>{
+ const u=work(),f=x.product(u)
+ send(u,'part:C2','practice')
+ A.equal(x.practiceState(u).site,'D7')
+ A.match(clean(u,'capacitor'),/positive/)
+ send(u,'socket:E7')
+ A.equal(x.practiceState(u).site,'E9')
+ A.match(clean(u,'negative'),/striped negative/)
+ send(u,'socket:E9','bench:assemble','bench:inspect')
+ const {w,facts}=x.practiceState(u)
+ A.equal(w.placed['C1.1'],'E7');A.equal(w.placed['C1.2'],'E9')
+ A(a.provePlan(w.d,w.plan.map));A(facts.matched)
+ A.equal(facts.identities,3);A.equal(facts.good,6);A.equal(facts.occupied,6)
+ A.equal(facts.origin,'simulated');A.equal(facts.revision,w.rev)
+ A.equal(send(u,'practice-file').file.body,facts.netlist)
+ send(u,'bench:probes')
+ const pins=x.practiceState(u).board.probeSites
+ A.equal(new Set(pins).size,3);A(pins.every(p=>!Object.values(w.placed).includes(p)))
+ send(u,'bench:probes')
+ const portable=x.portable(u)
+ const restored=x.restore(JSON.parse(portable.body))
+ A.deepEqual(a.currentE(a.practiceF(restored.f)).s.w.placed,w.placed)
+ A(!a.benchFactsE(a.currentE(a.practiceF(restored.f)).s.w).current)
+ send(u,'lead:C1.1','bench:remove')
+ A(!x.practiceState(u).facts.current)
+ A.throws(()=>send(u,'practice-file'))
+ send(u,'bench:undo')
+ A(!x.practiceState(u).facts.current)
+})
+check('Separate repair exercises repeat observations and controller checks',()=>{
+ const u=work()
+ send(u,'part:C2','practice','socket:E7','socket:E9','bench:assemble','bench:inspect')
+ const snapshot=JSON.stringify(x.practiceState(u).w)
+ for(const fault of ['contact','capacitance','wiring','polarity','short','occupancy','performance']){
+    send(u,'puzzle:'+fault)
+    const trial=x.practiceState(u)
+    A.equal(trial.facts.finding,fault)
+    A.equal(trial.drill.stage,'look')
+    A.throws(()=>send(u,'drill:again'))
+    A.throws(()=>send(u,'practice-file'))
+    const before=trial.w.rev
+    if(fault==='contact'){
+       A.equal(trial.facts.occupied,6);A.equal(trial.facts.poor,1);A(!trial.facts.signals)
+    }
+    if(fault==='capacitance'){
+       A(trial.w.report.checks.dc.pass);A(!trial.w.report.checks.step.pass||!trial.w.report.checks.db.pass)
+       A.equal(trial.site,'E7')
+    }
+    send(u,'drill:find')
+    A.equal(trial.drill.stage,'found');clean(u,fault)
+    send(u,fault==='capacitance'?'drill:fix-1':'drill:fix-apply')
+    A.equal(trial.drill.stage,'edited');A(!x.practiceState(u).facts.current)
+    A.throws(()=>send(u,'practice-file'))
+    send(u,'drill:again');A.equal(trial.drill.stage,'done')
+    const record=JSON.parse(send(u,'practice-file').file.body)
+    A.equal(record.origin,'simulated');A(!record.hardware);A(record.recheck.accepted)
+    A.equal(record.recheck.from,before);A.equal(record.recheck.to,trial.w.rev)
+    A.equal(record.recheck.after,'healthy');A(record.deviceGoals.total>0)
+    send(u,'puzzle:leave');A.equal(JSON.stringify(x.practiceState(u).w),snapshot)
+ }
+})
+check('Paint, replay and restore a goal, then test unseen edge offsets',()=>{
+ const u=work(),f=x.product(u)
+ const original=f.csv.text
+ send(u,'sequence')
+ A.match(clean(u,'sequence'),/Simulated output/)
+ const first=x.scenarioData(u)
+ A.equal(first.trace.length,400)
+ send(u,'bit:0:12','flip:1','clear-track:2')
+ const changed=x.scenarioData(u)
+ A.notEqual(first.csv,changed.csv)
+ A.equal(changed.csv,send(u,'sequence-csv').file.body)
+ A.equal(f.csv.text,original)
+ send(u,'goal-toggle','use-sequence')
+ A(!f.csv.want)
+ A(!x.currentReview(u))
+ A.equal(u.signals[0].text,original)
+ send(u,'signals','signal:0')
+ A.equal(f.csv.text,original)
+ send(u,'fit','shifts');clean(u,'shifts')
+ const fit=a.currentStressBG(f)
+ A.deepEqual([fit.total,fit.within,fit.exact],[425,425,271])
+ send(u,'shift-cell:14');A.equal(u.shiftCell,14);A.match(clean(u,'shifts'),/worst setting/)
+ send(u,'close','accept','shifts')
+ A.equal(a.currentStressBG(f).exact,271)
+ A.equal(send(u,'download:stress').file.body.trim().split('\n').length,426)
+ send(u,'undo');A.equal(a.currentStressBG(f),null)
 })
 check('Desired output repair and reviewed package',()=>{
  const u=work(),f=x.product(u)

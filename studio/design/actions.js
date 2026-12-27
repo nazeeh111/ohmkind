@@ -32,9 +32,7 @@ function confirmImport(u){
     projectSwitch(u,next,build,page,view)
     u.notice='Opened a local project. Run a fresh review.'
  }else if(q.kind==='csv'){
-    loadDriveF(f,q.raw,q.name)
-    stateBG(f).fit=null;homeBG(f)
-    synchronize(u);showPage(u,'Simulate')
+    commitDrive(u,q.raw,q.name)
  }else{
     goF(f,'open');f.text=q.raw;f.node='';f.filename=q.name;f.offer=null
     u.s.alert='';u.s.note='File read. Check and open the contents to continue.'
@@ -93,7 +91,7 @@ function pick(u,ref){
 }
 function center(u){
  const f=product(u)
- u.shift=[0,0];u.schematicZoom=1
+ u.shift=[0,0];u.schematicZoom=1;u.orbited=false
  if(u.view==='system')u.pose={yaw:-15,tilt:48,zoom:1}
  else f.view={yaw:-28,tilt:53,zoom:1}
 }
@@ -109,6 +107,7 @@ function slide(u,x,y,pan=false){
    u.shift=[clip(u.shift[0]+x,-w*.74,w*.74),clip(u.shift[1]+y,-h*.74,h*.74)]
  }else{
    const v=u.view==='system'?u.pose:product(u).view
+   if(u.view==='system'&&u.narrow&&!u.orbited){v.yaw=-60;v.tilt=58;u.orbited=true}
    v.yaw=round((v.yaw+x*.44)%360,2)
    v.tilt=clip(round(v.tilt-y*.35,2),19,90)
  }
@@ -126,7 +125,15 @@ function previewValue(u){
 }
 function runReview(u){
  showPage(u,'Release')
- verify(u)
+ const report=verify(u)
+ for(const item of u.chat)if(item.actions?.length)item.archived=true
+ u.chat=u.chat.filter(q=>q.kind!=='verdict')
+ const issues=report.results.filter(v=>v.passed===false)
+ const message=report.pass?'All applicable simulation checks passed for this revision. You can export the draft or keep experimenting.':
+   issues.map(row=>row.title+' · '+row.detail).join(' ')
+ u.chat.push({kind:'verdict',text:message,revision:product(u).rev,actions:report.pass?[['Export ZIP','download:packet','save']]:[['Open '+issues[0].title,'finding:'+issues[0].key,'right']]})
+ u.scrollLast=true
+ if(!u.compact&&!u.collapsed)u.panel='guide'
 }
 function reviewFinding(u,key){
  const f=product(u)
@@ -155,15 +162,16 @@ function action(u,id,arg){
     showView(u,'wires')
     throw Error('Finish the virtual wiring to run the model.')
  }
- if(Object.hasOwn(drawers,op)){
+ if(Object.hasOwn(drawers,op)&&!['sequence','signals','shifts'].includes(op)){
     u.modal=op
     if(op==='new')u.idea=''
+    if(op==='tools')u.search=''
     if(op==='open')u.imported=null
     return
  }
  switch(op){
     case 'page':showPage(u,x);break
-    case 'view':showView(u,x);break
+    case 'view':if(x==='breadboard')goPractice(u);else showView(u,x);break
     case 'tree':u.tree=!u.tree;break
     case 'plot':u.plot=!u.plot;break
     case 'layer':u.layer=x;break
@@ -190,7 +198,7 @@ function action(u,id,arg){
        else if(u.tree)u.tree=false
        else u.focusNet=''
        break
-    case 'part':pick(u,x);break
+    case 'part':pick(u,x);if(u.compact)u.tree=false;break
     case 'net':
        requireBG(boardForF(f).nets.includes(x),'Choose a network on this board.')
        u.focusNet=x;reveal(u,'inspect');break
@@ -233,7 +241,7 @@ function action(u,id,arg){
        u.trial.pattern=q.pattern;break
     }
     case 'accept':applyTrial(u);u.component=null;break
-    case 'discard':u.trial=null;u.component=null;say(u,'Discarded the preview. Your design is unchanged.');break
+    case 'discard':a.fit=null;u.trial=null;u.component=null;say(u,'Discarded the preview. Your design is unchanged.');break
     case 'add':{
        const d=copyF(u.brief||f.d)
        d.lanes.push(laneF(d.lanes[0].id==='light'?'motion':'light'));d.logic='all';u.brief=validDeviceF(d);break
@@ -279,9 +287,13 @@ function action(u,id,arg){
     case 'run':
        if(!['Board','Schematic','Simulate'].includes(u.page))showPage(u,'Simulate')
        if(u.view==='wires'&&u.page==='Board')showView(u,'system')
+       if(u.view==='breadboard'&&u.page==='Board')showPage(u,'Simulate')
        u.modal='';u.plot=true;u.running=!u.running
        if(u.running&&f.at>=399)setAtF(f,0)
        break
+    case 'sequence':case 'signals':case 'example-signal':case 'signal':case 'goal-toggle':
+    case 'bit':case 'flip':case 'clear-track':case 'use-sequence':case 'sequence-csv':
+    case 'shifts':case 'shift-cell':return experimentCommand(u,op,x,y)
     case 'review':runReview(u);break
     case 'finding':reviewFinding(u,x);break
     case 'download':{
@@ -291,8 +303,10 @@ function action(u,id,arg){
     case 'offline':u.modal='';return {offline:true}
     case 'review-text':importData(u,u.paste||'');break
     case 'confirm-file':return confirmImport(u)
-    case 'classic':case 'walk':case 'practice':{
-       u.modal='';return {external:op,value:x}
+    case 'practice':goPractice(u);break
+    case 'puzzle':case 'drill':case 'lead':case 'socket':case 'lane':case 'bench':case 'practice-file':return practiceOp(u,id)
+    case 'classic':case 'walk':case 'classic-practice':{
+       u.modal='';return {external:op==='classic-practice'?'practice':op,value:x}
     }
     default:throw Error('Choose a control from this project.')
  }

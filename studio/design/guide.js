@@ -6,19 +6,22 @@ function say(u,text,actions=[]){
 }
 function ask(u,text){
  u.chat=[...u.chat.slice(-29),{text,me:true}]
- u.panel='guide';u.draft='';u.scrollLast=true;u.drawer=true
+ reveal(u);u.draft='';u.scrollLast=true
 }
 function showPage(u,name){
  requireBG(pages.includes(name),'Choose a stage.')
- u.page=name;u.pop='';u.running=false;u.modal='';u.drawer=false
- u.start='';u.focusNet='';u.shift=[0,0]
+ u.page=name;u.running=false;u.modal='';u.drawer=false
+ if(name!=='Board')u.lesson=null
+ u.start='';if(!['Schematic','Board'].includes(name))u.focusNet=''
+ u.shift=[0,0]
  if(name!=='Board'&&name!=='Schematic')u.tree=false
- if(name==='Brief')u.brief=copyF(product(u).d)
+ if(name==='Brief'&&!u.brief)u.brief=copyF(product(u).d)
 }
 function showView(u,id){
  requireBG(views.includes(id),'Choose a board view.')
- showPage(u,'Board');u.view=id;u.locate=0
- if(id==='wires')u.tree=false
+ showPage(u,'Board');u.view=id;u.recenter=true
+ if(!['assembled','exploded','copper'].includes(id))u.lesson=null
+ if(['wires','breadboard'].includes(id))u.tree=false
  if(['assembled','case','exploded','copper'].includes(id))stateBG(product(u)).scene=id
 }
 function components(text,f){
@@ -54,6 +57,7 @@ function requestTrial(u,next,label,kind='edit',note=''){
  const candidate=makeWorkF(next)
  if(compatible)stateBG(candidate).caseGap=stateBG(f).caseGap
  const fit=caseBG(candidate)
+ if(kind!=='fit')stateBG(f).fit=null
  u.trial={base:contextKey(f),kind,next:copyF(next),label,note,card,replay,change,compatible,fit,
     rule:result.logic,plan:result.signals.every(x=>x.equivalent),savedLength:round(now.length-card.length,3),
     from:target(f)?.errors.length??null}
@@ -94,8 +98,9 @@ function applyTrial(u){
  synchronize(u)
  u.trial=null;u.brief=copyF(f.d)
  if(!p.compatible)showView(u,'wires')
+ if(p.kind==='fit')u.top=true
  const bad=target(f)?.errors.length
- say(u,'Applied revision '+f.rev+'. '+(!p.compatible?'The sensor set changed. Reconnect the virtual leads.':bad!=null?'The signal now misses '+bad+' of 400 requested samples.':'The circuit and controller now use these settings.')+' Run a fresh review before export.',
+ say(u,'Applied revision '+f.rev+'. '+(!p.compatible?'The sensor set changed. Reconnect the virtual leads.':bad!=null?(bad?'The signal now misses '+bad+' of 400 requested samples.':'All 400 requested samples match.'):'The circuit and controller now use these settings.')+' Run a fresh review before export.',
     !p.compatible?[['Connect the leads','view:wires']]:[['Check this revision','review'],['Undo change','undo']])
 }
 function matchTrial(u){
@@ -112,7 +117,7 @@ function matchTrial(u){
    return
  }
  requestTrial(u,match.proposal,'Match the requested timing','fit','This combination matches this recording across the modeled tolerance corners. Try a different recording before relying on it.')
- u.page='Simulate';u.scope='logic'
+ u.page='Simulate';u.scope='logic';u.top=true
 }
 function explain(u,ref){
  const f=product(u),b=boardForF(f),p=b.parts.find(q=>q.ref===ref)
@@ -179,7 +184,7 @@ function talk(u,text){
     if(/^(?:undo|redo|revert)$/.test(s)){undo(u,s==='redo');say(u,'Reopened the design as revision '+f.rev+'. Review checks need to run again.');return}
     const rename=raw.match(/^(?:rename|call) (?:it |this |project |my project )?(?:to )?(.+)$/i)
     if(rename){const d=copyF(f.d);d.name=rename[1];requestTrial(u,d,'Rename the design');return}
-    const out=s.match(/^(?:please )?(?:switch|change|replace|use|make) (?:the |a |an |it |output |to |with |flag |lamp |fan |bell )*(lamp|led|chime|bell|fan|flag)(?: instead)?[.!]?$/)
+    const out=s.match(/^(?:please )?(?:switch|change|replace|use|make|turn on) (?:the |a |an |it |output |to |with |flag |lamp |fan |bell )*(lamp|led|chime|bell|fan|flag)(?: instead)?[.!]?$/)
     if(out){const next=copyF(f.d);next.output=({chime:'bell',led:'lamp'})[out[1]]||out[1];requestTrial(u,next,'Change the output');return}
     const add=s.match(/^(add|remove) (?:a |an |the )?([a-z ]+?)(?: sensor| switch)?[.!]?$/)
     if(add){

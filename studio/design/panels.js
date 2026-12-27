@@ -1,6 +1,21 @@
 function partName(p){
  return p.type==='header'?p.value:p.type==='resistor'?'Resistor':'Capacitor'
 }
+function overview(f,ready){
+ const q=pointNowF(f),d=f.d
+ if(!ready)return 'Reconnect the leads to try this model. The circuit drawing still shows the intended design.'
+ const demo=f.mode==='recorded'&&target(f)
+ if(demo?.errors.length){
+    const n=demo.errors[0],r=demo.trace[n],wanted=f.csv.rows[n].want
+    const next=f.csv.rows.findIndex((x,i)=>i>n&&x.want!==wanted)
+    const state=r.on?'on':'off'
+    const event=d.output==='flag'?(r.on?'raise the flag':'lower the flag'):'turn the '+outputName(d).toLowerCase()+' '+state
+    return 'The controller tries to '+event+' at '+r.ms+' ms. '+(next>n&&next-n<12?'That’s '+(next-n)*10+' ms early.':'The goal is still '+(wanted?'on.':'off.'))+' Compare a fix or change a virtual input.'
+ }
+ if(demo)return 'All 400 samples now match. Try changing the input timing or run the release checks.'
+ const sensors=d.lanes.map((l,i)=>inputsF[l.id].short+' reads '+unitF(l,q.drive[i])).join(' and ')
+ return sensors+'. '+outputStatus(f,q)+'. Select a sensor to try a new input.'
+}
 function welcome(u){
  const f=product(u),b=boardForF(f),t=target(f),bad=t?.errors.length
  const ready=inspect(f,u.build.wires).complete
@@ -13,21 +28,31 @@ function welcome(u){
     Release:'Run the plan, timing, wiring and clearance checks together. Every finding stays with the draft.'
  }
  const source=u.page==='Board'&&u.view==='system'
- const intro=source?'The two sides of the green board connect the virtual inputs to the readout.':notes[u.page]
- const prompt=`<div class="dg-prompt">${esc(describe(f.d))}</div>`
- const mismatch=bad?`<button class="dg-result" type="button" data-do="error"><span class="dg-badge amber">${icon('graph',19)}</span><span><b>Timing needs a look</b><small>${bad} of 400 samples differ</small></span>${icon('next',15)}</button>`:''
+ const patch=u.page==='Board'&&u.view==='wires',assembly=u.page==='Board'&&u.view==='breadboard'
+ if(patch)notes.Board=ready?'All '+u.build.wires.length+' connections traced. Select a cord to remove it, or try the inputs.':'Select a device terminal and a board socket. A signal connects to pin 1. The common return connects to pin 2.'
+ if(assembly)notes.Board='Each vertical strip joins five sockets. Try an equivalent empty hole. I’ll check the netlist again and adapt the next step.'
+ if(u.page==='Board'&&!source&&!patch&&!assembly)notes.Board=({
+    copper:'Pick a side or show both layers. Drag a part to try a new route, then review the length and clearance.',
+    exploded:'The dashed lines show which pads belong to each part. Select a component to see its leads.',
+    case:'The case is a clearance study. Change the gap to check how much room is left around the board.',
+    assembled:'Select any part to see its value or pin connections. Drag the board to rotate it.'
+ })[u.view]
+ const intro=source?overview(f,ready):notes[u.page]
+ const prompt=u.chat[0]?.me?'':`<div class="dg-prompt">${esc(describe(f.d))}</div>`
+ const mismatch=bad&&!patch&&!assembly&&!u.trial?`<button class="dg-result" type="button" data-do="error"><span class="dg-badge amber">${icon('graph',19)}</span><span><b>Timing needs a look</b><small>${bad} of 400 samples differ</small></span>${icon('next',15)}</button>`:''
  const generated=`<div class="dg-reply"><div class="dg-sender">${brand}BenchGuide</div>
- <p>${esc(source?intro:notes[u.page])}</p>
+ <p>${esc(intro)}</p>
  ${u.page==='Board'&&source?`<button type="button" class="dg-result" data-do="view:assembled"><span class="dg-badge">${icon('board',19)}</span><span><b>${esc(f.d.name)}</b><small>${b.parts.length} parts · ${sizeOf(b)}</small></span>${icon('next',15)}</button>`:''}
  ${!ready?`<p>Check the virtual leads before a run.</p>${btn('view:wires','Check wiring','wire','dg-out') }`:mismatch}
  </div>`
  let choices=bad&&ready?[['Compare a fix','fit','tune'],['Explain the miss','why']]:[['Try inputs','page:Simulate','graph'],['Run checks','review','check']]
- if(u.page==='Board'&&u.view==='wires')choices=[['Show next wire','hint','wire'],['Start over','clear']]
+ if(patch)choices=ready?[['Try inputs','inputs','tune'],['Start over','clear']]:[[inspect(f,u.build.wires).bad.length?'Remove error':'Connect next',inspect(f,u.build.wires).bad.length?'removebad':'hint','wire'],['Start over','clear']]
+ if(assembly)choices=[['Choose a fault','puzzles','repair'],['3D workbench','classic-practice','box']]
  if(u.page==='Brief')choices=[['Browse examples','new','grid'],['Open a circuit','classic:open']]
  if(u.page==='Parts')choices=[['Shorten routes','shorten','board'],['Save costs','download:bom','save']]
- if(u.page==='Release')choices=[['Run checks','review','check'],['Save design','save','save']]
+ if(u.page==='Release')choices=currentReview(u)?.pass?[['Get the draft ZIP','download:packet','save'],['Save design','save','save']]:[['Review this draft','review','check'],['Save design','save','save']]
  if(u.page==='Schematic')choices=[['Explain '+f.ref,'explain','book'],['Find on PCB','view:assembled']]
- return prompt+generated+(u.chat.length?'':links(choices,'dg-chip'))
+ return prompt+generated+(u.chat.length||u.trial?'':links(choices,'dg-chip'))
 }
 function describe(d){
  const match=presetsF.find(p=>same(d,presetF(p[0])))
@@ -41,9 +66,10 @@ function trialCard(u){
  const create=p.kind==='new'
  const valid=p.card.passed&&p.plan
  const warnings=[...p.card.issues,...p.fit.issues,...(p.rule.passed?[]:[p.rule.problems+' timing cases fail. Inspect the rule before release.'])]
+ const detailValue=(name,v)=>/^R\d$/.test(name)&&v.endsWith(' Ω')?fmtRF(parseFloat(v)):v
  const details=p.change.filter(d=>!d.label.endsWith('pin 1')||p.kind==='layout'||p.label.startsWith('Move'))
  const after=`<div class="dg-compare">
-   ${details.map(d=>`<div><span>${esc(d.label)}</span><del>${esc(d.from)}</del><b>${esc(d.to)}</b></div>`).join('')}
+   ${details.map(d=>`<div><span>${esc(d.label)}</span><del>${esc(detailValue(d.label,d.from))}</del><b>${esc(detailValue(d.label,d.to))}</b></div>`).join('')}
    ${p.replay?`<div><span>Misses</span><del>${p.from}</del><b>${p.replay.errors.length} / 400</b></div>`:''}
    ${p.savedLength?`<div><span>Copper</span><del>${round(boardForF(f).length,1)}</del><b>${round(p.card.length,1)} mm</b></div>`:''}
  </div>`
@@ -52,12 +78,14 @@ function trialCard(u){
   ${create?`<p>${esc(sentenceF(p.next))}</p>${miniBoard(p.next)}<div class="dg-sub">${p.card.parts.length} parts · ${sizeOf(p.card)} · ${dollars(Math.round(100*p.card.cost))}</div>`:after}
   ${p.note?'<p class="dg-sub">'+esc(p.note)+'</p>':''}
   ${warnings.length?`<p class="dg-warning">${esc(warnings[0])}</p>`:''}
+  ${p.kind==='fit'&&fernInputBG(f)?btn('shifts','Try different sensor timing','graph','dg-out'):''}
   <div class="dg-actions">${btn('accept',create?'Create project':'Apply change','check','dg-primary',!valid)}${btn('discard','Discard','','dg-flat')}</div>
  </article>`
 }
 function guide(u){
- const live=u.chat.map(m=>m.me?`<div class="dg-prompt">${esc(m.text)}</div>`:
- `<div class="dg-reply"><div class="dg-sender">${brand}BenchGuide</div><p>${esc(m.text)}</p>${m.actions?.length?links(m.actions,'dg-chip'):''}</div>`).join('')
+ const log=u.chat.filter(m=>m.kind!=='verdict'||currentReview(u))
+ const live=log.map(m=>m.me?`<div class="dg-prompt">${esc(m.text)}</div>`:
+ `<div class="dg-reply"><div class="dg-sender">${brand}BenchGuide</div><p>${esc(m.text)}</p>${m.actions?.length&&!m.archived?links(m.actions,'dg-chip'):''}</div>`).join('')
  return `<div class="dg-conversation" data-scroll="chat">
   ${welcome(u)}${live}${trialCard(u)}
  </div>
@@ -115,14 +143,19 @@ function wireTask(u){
  ${mini('patch-undo','undo','Undo wiring','',!u.patches.length)}${btn('clear','Reset','reset')}${btn('connectall','Complete','','dg-out',q.complete)}</div>
  <div class="dg-wire-hint ${p?'dg-warning':''}"><span>${esc(hint)}</span>
  ${q.complete?btn('page:Simulate','Simulate','play','dg-primary'):btn(p?'removebad':'hint',p?'Remove lead':'Connect next',p?'x':'wire','dg-primary')}</div>
- <details><summary>Choose a pin by name</summary><div class="dg-ports">${q.points.map(p=>[p.remote,p.name].map(key=>btn('end:'+key,key,'',on(u.start===key)+' dg-out')).join('')).join('')}</div></details>
+ ${u.narrow?'':`<details><summary>Choose a pin by name</summary><div class="dg-ports">${q.points.map(p=>[p.remote,p.name].map(key=>btn('end:'+key,key,'',on(u.start===key)+' dg-out')).join('')).join('')}</div></details>`}
  </div>`
 }
 function artwork(u){
  const w=u.width||920,h=u.height||420
- if(u.page==='Schematic')return diagram(u,w,h)
+ if(u.page==='Schematic')return u.narrow?smallDiagram(u,w,h):diagram(u,w,h)
  if(u.view==='wires')return patchLayout(u)
  return renderScene(u,w,h)
+}
+function mobileSummary(u){
+ const f=product(u),n=target(f)?.errors.length
+ return `<div class="dg-mobile-summary"><span>${n?'<strong>'+n+' timing misses</strong>':esc(outputStatus(f,pointNowF(f)))} · ${boardForF(f).parts.length} parts</span>
+ ${n?btn('fit','Compare fix','tune','dg-out'):btn('panel:guide','Ask the guide','chat','dg-out')}</div>`
 }
 function surface(u){
  const f=product(u),v=u.view,a=stateBG(f),board=u.page==='Board',wires=board&&v==='wires',flat=board&&v==='copper'
@@ -132,19 +165,21 @@ function surface(u){
    v==='case'&&board?btn('gap',a.caseGap+' mm gap','tune','dg-dockbtn'):board&&v==='system'?btn('inputs','Try inputs','tune','dg-dockbtn'):btn('panel:inspect',f.ref,'tune','dg-dockbtn')
  return `<div class="dg-surface">
  <div class="dg-bar dg-viewbar">
-  ${wires?'':mini('tree','tree','Project parts and networks',on(u.tree))}<div class="dg-modes" data-scroll-x="views">${control}</div>
-  <span class="dg-grow"></span>${!board||wires?'':mini('labels','tag','Show or hide labels',on(a.labels)+' dg-wide')}
+  ${wires||board&&v==='breadboard'?'':mini('tree','tree','Project parts and networks',on(u.tree))}<div class="dg-modes" data-scroll-x="views">${control}</div>
+  <span class="dg-grow"></span>${!board||wires||v==='breadboard'?'':mini('labels','tag','Show or hide labels',on(a.labels)+' dg-wide')}
   ${mini('focus','expand',u.focus?'Exit focus view':'Focus the canvas','dg-wide')}
+  ${board?mini('views','down','Choose a board view','dg-modes-all'):''}
   ${u.collapsed?mini('toggle-guide','panel','Show sidebar'):''}
  </div>
  ${u.lesson&&board?`<div class="dg-lesson"><span>${esc(u.lesson.message)}Find ${u.lesson.refs[u.lesson.index]} · ${u.lesson.index+1} of ${u.lesson.refs.length}</span>${mini('stop-lesson','x','Stop practice')}</div>`:''}
- <div class="dg-world">${tree(u)}
+ ${board&&v==='breadboard'?practicePage(u):wires&&u.narrow?smallPatch(u)+wireTask(u):`<div class="dg-world">${tree(u)}
  <div class="dg-viewport">
  <div class="dg-art" role="group" aria-label="${board?viewName(v):'Schematic'} canvas. Use the project list for part selection." tabindex="0" data-canvas>${artwork(u)}</div>
  ${wires?'':`<div class="dg-float"><div class="dg-float-left">${action}<span>${info}</span></div>
    <div class="dg-dockbtn dg-zoom">${mini('zoom:-1','minus','Zoom out')}${mini('center','fit','Fit and center')}${mini('zoom:1','plus','Zoom in')}</div></div>`}
  </div>
  </div>
- ${wires?wireTask(u):u.plot?chart(u):`<div class="dg-bar">${btn('plot','Show scope','graph')}<span class="dg-grow"></span>${btn('page:Simulate','Simulate','play')}</div>`}
+ ${board&&v==='system'&&u.compact?mobileSummary(u):''}
+ ${wires?wireTask(u):u.plot?chart(u):`<div class="dg-bar">${btn('plot','Show scope','graph')}<span class="dg-grow"></span>${btn('page:Simulate','Simulate','play')}</div>`}`}
  </div>`
 }

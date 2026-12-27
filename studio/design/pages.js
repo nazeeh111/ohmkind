@@ -40,7 +40,7 @@ function briefPage(u){
     ${choice('size','Filter board',d.size,[['small','Compact'],['wide','Wide']])}</div>
     <p>${esc(outputsF[d.output].why)}</p>
     <details><summary>Timing tests</summary><div class="dg-form">${num('noise','Ignore pulse (ms)',d.noise,10,1000,10)}${num('deadline','Respond by (ms)',d.deadline,50,3000,10)}${num('release','Turn off by (ms)',d.release,50,1500,10)}</div></details>
-    </section>${bar('<small>Changing sensors resets virtual leads.</small>',btn('page:Parts','Parts','right','dg-out')+btn('plan','Preview rule','tune','dg-primary',same(f.d,d)))}`)
+    </section>${bar('<small>Changing sensors resets virtual leads.</small>',btn('page:Parts','See parts','right','dg-out')+btn('plan','Preview rule','tune','dg-primary'))}`)
 }
 function partsPage(u){
  const f=product(u),data=stock(f,u.build),n=u.build.count
@@ -67,24 +67,36 @@ function inputs(u){
     ${btn('drive:'+i+':1',t.high,'','dg-out '+on(value>=.5))}</div></div>`
  }).join('')
 }
+function outputStatus(f,q){
+ const d=f.d
+ if(d.output==='flag'&&q.on&&q.pose<8)return 'Raise requested · flag moving'
+ if(d.output==='flag'&&!q.on&&q.pose>0)return 'Lower requested · flag moving'
+ if(d.output==='fan'&&!q.on&&q.motor>.02)return 'Fan coasting'
+ return outputsF[d.output][q.on?'on':'off']
+}
 function simulationPage(u){
  const f=product(u),d=f.d,q=pointNowF(f),valid=inspect(f,u.build.wires).complete,rec=f.mode==='recorded',goal=target(f),err=goal?.errors.length
  if(!valid)return page(u,lead('Reconnect the signal','The model assumes a correct connection. Resolve the patch before you play it.')+btn('view:wires','Check wiring','wire','dg-primary'))
  const miss=rec&&err>0
  const card=`<div class="dg-simhero">
     <div><div class="dg-photo">${photograph(d,q,'demo')}</div>
-    <div class="dg-device"><b>${esc(outputsF[d.output][q.on?'on':'off'])}</b><em>${q.ms} ms</em></div></div>
+    <div class="dg-device"><b>${esc(outputStatus(f,q))}</b><em>${q.ms} ms</em></div></div>
     <div>${inputs(u)}</div></div>`
  const comparison=u.trial?.replay&&rec?trialTrace(u):''
+ if(comparison)return page(u,bar(lead('Compare the change','Preview only. The saved design still drives the scope.'),btn('panel:guide','Review change','tune','dg-out'))+
+   comparison+'<div class="dg-big-scope">'+chart(u,true)+'</div>'+
+   (fernInputBG(f)?btn('shifts','Vary sensor timing','graph','dg-out'):'')+
+   pairs([['Current misses',err+' / 400'],['Proposed misses',u.trial.replay.errors.length+' / 400']]))
  return page(u,bar(lead('Simulation','Change a sensor to create a new input step.'),btn('code','Controller','code','dg-out'))+
    card+`<div class="dg-choice"><div class="dg-seg">${btn('mode:hands','Manual','',on(f.mode==='hands'))}${btn('mode:sweep','Sequence','',on(f.mode==='sweep'))}${f.csv?btn('mode:recorded',f.csv.want?'Goal':'Trace','',on(rec)):''}</div>
-    <span class="dg-grow"></span>${btn('open','Open CSV','folder','dg-light')}</div>
+    <span class="dg-grow"></span>${btn('sequence','Draw','edit','dg-light')}${btn('signals','Signals','folder','dg-light')}</div>
     <div class="dg-big-scope">${chart(u,true)}</div>
     ${comparison}
     ${miss?`<div class="dg-fault">${icon('warn',20)}<div><b>${err} of 400 samples differ</b><small>First difference at ${goal.trace[goal.errors[0]].ms} ms</small></div>${btn('next-error','Next','forward','dg-out')}${btn('fit','Compare fix','tune','dg-primary')}</div>`:
        rec&&goal?`<div class="dg-good">${icon('check')} All 400 nominal samples match. ${btn('review','Check tolerances','right','dg-out')}</div>`:''}
     ${section('At this sample',pairs([...d.lanes.map((l,i)=>[describeLaneF(l),q.volts[i].toFixed(4)+' V · '+(q.gates[i]?'true':'false')]),['Condition held',q.held+' / '+d.wait+' ms'],...(rec&&goal?[['Requested state',f.csv.rows[f.at].want?'High':'Low']]:[])]))}
-    ${links([['Make a sequence','classic:timeline'],['Teach by example','classic:teach'],['Probe lab','classic:probe'],['Export CSV','download:csv']],'dg-out')}`)
+    ${fernInputBG(f)?btn('shifts','Try 425 timing cases','graph','dg-out'):''}
+    ${links([['Advanced timeline','classic:timeline'],['Teach by example','classic:teach'],['Probe lab','classic:probe'],['Export CSV','download:csv']],'dg-out')}`)
 }
 function trialTrace(u){
  const f=product(u),p=u.trial
@@ -100,7 +112,7 @@ function releasePage(u){
  const title=r?r.pass?'Simulation checks complete':'Review the findings':'Review this revision'
  const detail=r?r.results.filter(v=>v.passed===true).length+' checks passed · '+r.results.filter(v=>v.passed===false).length+' need attention':'Check both the intended design and your virtual connections.'
  const rows=r?r.results.map(v=>`<button type="button" data-do="finding:${v.key}" class="dg-finding"><span class="dg-badge ${v.passed===false?'amber':v.passed===null?'gray':''}">${icon(v.passed===null?'minus':v.passed?'check':'warn')}</span><span><b>${esc(v.title)}</b><small>${esc(v.detail)}</small></span>${icon('next')}</button>`).join(''):''
- return page(u,bar(lead(title,detail),btn('review',r?'Check again':'Run checks','check','dg-primary'))+
+ return page(u,bar(lead(title,detail),(r?.pass?btn('download:packet','Download ZIP','save','dg-primary'):'')+btn('review',r?'Check again':'Review design','check',r?.pass?'dg-out':'dg-primary'))+
     `<div class="dg-review-card">${miniBoard(f.d)}<div><h3>${esc(f.d.name)} · r${f.rev}</h3>${pairs([['Input board',sizeOf(b)],['Parts',b.parts.length],['Copper',round(b.length,2)+' mm'],['Case',round(fit.outerW)+' × '+round(fit.outerH)+' mm']])}</div></div>
     ${rows}
     <section class="dg-section">${line('Draft files','folder')}

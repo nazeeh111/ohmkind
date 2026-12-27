@@ -102,12 +102,12 @@ def build():
     modules = '\n'.join((HERE / (name + '.js')).read_text() for name in sources)
     # Add the project workspace on top of the same state and instrument tools.
     design = HERE / 'design'
-    units = ['model', 'guide', 'render', 'drawing', 'ui', 'panels', 'pages', 'menus', 'actions', 'mount']
+    units = ['model', 'guide', 'render', 'drawing', 'ui', 'panels', 'pages', 'menus', 'practice', 'experiments', 'small', 'actions', 'mount']
     body = '\n'.join((design / (name+'.js')).read_text() for name in units)
     exposed = ('attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,'
                'stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,'
                'renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,'
-               'file,asUSD,activeTarget:target,caseView:caseBG,valid:validDeviceF')
+               'file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF')
     modules += '\nconst DockBG=(()=>{\n' + body + '\nreturn {' + exposed + '}\n})()\n'
     edit('<main id="app" aria-label="BenchGuide">', '''<div id="designer" class="bdg" hidden></div>
 <div id="backToDesign" class="bdg" hidden><button type="button" class="dg-b">← Back to designer</button><span>Simulation workbench</span></div>

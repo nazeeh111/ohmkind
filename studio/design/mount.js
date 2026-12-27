@@ -4,7 +4,7 @@ function attach(s,el,bridge,classic,callbacks){
  const ids=new Map(presetsF.map(p=>['project-'+p[0],p[0]]))
  let visible=!hash||hash==='design'||ids.has(hash)
  let showing='',gesture=null,pending=0,clock=null,runningFrame=0,initial=null
- let returnFocus=null,lastFile=0,noticeTimer
+ let returnFocus=null,lastFile=0,noticeTimer,painted=null,pointerClick=false,afterClick=0
  const $=selector=>el.querySelector(selector)
  const all=selector=>Array.from(el.querySelectorAll(selector))
  const controls=()=>all('input,select,button,textarea,[data-canvas]')
@@ -38,6 +38,7 @@ function attach(s,el,bridge,classic,callbacks){
     const prev=el.dataset.page
     if(u.modal&&!activeModal)returnFocus=key
     const nextCompact=window.innerWidth<=960
+    u.narrow=window.innerWidth<=690
     if(u.compact!==nextCompact){u.drawer=false;u.collapsed=false;u.compact=nextCompact}
     el.innerHTML=render(u);el.dataset.page=u.page
     document.title=product(u).d.name+' · '+u.page+' · BenchGuide'
@@ -48,6 +49,7 @@ function attach(s,el,bridge,classic,callbacks){
     }
     for(const node of all('[data-scroll-x]'))node.scrollLeft=horiz.get(node.dataset.scrollX)||0
     u.scrollLast=false
+    if(u.top){const paper=$('.dg-document');if(paper)paper.scrollTop=0;u.top=false}
     if(prev!==u.page||u.recenter){
        const nav=$('nav'),tab=$('nav [aria-current]')
        if(nav&&tab)nav.scrollLeft=tab.offsetLeft-(nav.clientWidth-tab.clientWidth)/2
@@ -55,12 +57,18 @@ function attach(s,el,bridge,classic,callbacks){
        if(menu&&sel)menu.scrollLeft=sel.offsetLeft-(menu.clientWidth-sel.clientWidth)/2
        u.recenter=false
     }
+    if(u.compact&&u.drawer&&$('.dg-center'))$('.dg-center').inert=true
+    if(u.modal==='tools')searchTools()
     if(showing)for(const child of all('.dg-head,.dg-split,.dg-foot'))child.inert=true
     if(showing!==activeModal){
        if(showing)($('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
        else focusBy(returnFocus)
     }else if(key){
        const current=focusBy(key)
+       if(key.startsWith('a/socket:')){
+          const next=$('[data-grid][tabindex="0"]')
+          next?.focus({preventScroll:true})
+       }
        if(current?.setSelectionRange&&begin!=null&&current.value===a.value){
           try{current.setSelectionRange(begin,end)}catch{}
        }
@@ -120,6 +128,16 @@ function attach(s,el,bridge,classic,callbacks){
     synchronize(u);switchMode(true);callbacks.paint()
     window.scrollTo(0,0)
  }
+ function searchTools(){
+    const query=u.search.trim().toLowerCase()
+    let count=0
+    for(const item of all('.dg-modal .dg-tool-list button')){
+       item.hidden=!item.textContent.toLowerCase().includes(query)
+       if(!item.hidden)count++
+    }
+    const empty=$('.dg-modal .dg-no-tools')
+    if(empty)empty.hidden=count>0
+ }
  function immediate(){
     if(!redraw())callbacks.paint()
  }
@@ -156,6 +174,14 @@ function attach(s,el,bridge,classic,callbacks){
     return [(evt.clientX-box.left-box.width/2)/scale+w/2,(evt.clientY-box.top-box.height/2)/scale+h/2]
  }
  el.addEventListener('pointerdown',ev=>{
+    pointerClick=!!ev.target.closest('button,select,input,textarea')
+    const bit=ev.target.closest('.dg-paint button')
+    if(bit&&ev.button===0&&ev.pointerType!=='touch'){
+       const [,track,cell]=bit.dataset.do.split(':').map(Number)
+       painted={id:ev.pointerId,track,cell,value:1-u.sequence.rows[track][cell],moved:false}
+       bit.setPointerCapture(ev.pointerId)
+       return
+    }
     const c=ev.target.closest('[data-canvas]')
     if(!c||!visible||ev.button!==0||ev.isPrimary===false)return
     const [x,y]=uv(ev,c)
@@ -167,6 +193,21 @@ function attach(s,el,bridge,classic,callbacks){
     c.focus({preventScroll:true});c.setPointerCapture(ev.pointerId)
  })
  el.addEventListener('pointermove',ev=>{
+    if(painted?.id===ev.pointerId){
+       const hit=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('.dg-paint button')
+       if(!hit)return
+       const [,track,cell]=hit.dataset.do.split(':').map(Number)
+       if(track!==painted.track||cell===painted.cell)return
+       painted.moved=true
+       for(let j=Math.min(cell,painted.cell);j<=Math.max(cell,painted.cell);j++){
+          u.sequence.rows[track][j]=painted.value
+          const square=$('[data-do="bit:'+track+':'+j+'"]')
+          square.classList.toggle('lit',!!painted.value)
+          square.setAttribute('aria-pressed',String(!!painted.value))
+       }
+       painted.cell=cell
+       return
+    }
     const r=gesture
     if(!r||ev.pointerId!==r.id)return
     const [x,y]=uv(ev,r.c)
@@ -175,6 +216,16 @@ function attach(s,el,bridge,classic,callbacks){
     if(r.place){
        r.dx=Math.round((x-r.x)/u.canvas.k);r.dy=Math.round((y-r.y)/u.canvas.k)
        r.c.dataset.delta=r.hit+' · '+r.dx+', '+r.dy+' steps'
+    }else if(u.canvas?.ports&&r.aim?.startsWith('end:')){
+       const [cx,cy]=u.canvas.ports.get(r.aim.slice(4))
+       const svg=r.c.querySelector('svg')
+       let jumper=svg.querySelector('.dg-jumper')
+       if(!jumper){
+          jumper=document.createElementNS('http://www.w3.org/2000/svg','path')
+          jumper.setAttribute('class','dg-jumper')
+          svg.appendChild(jumper)
+       }
+       jumper.setAttribute('d','M'+cx+' '+cy+' Q'+(cx+x)/2+' '+(Math.min(y,cy)-55)+' '+x+' '+y)
     }else if(u.page!=='Board'||u.view!=='wires'){
        slide(u,x-r.px,y-r.py,r.pan)
        u.turning=true
@@ -182,7 +233,19 @@ function attach(s,el,bridge,classic,callbacks){
     }
     r.px=x;r.py=y
  })
+ window.addEventListener('pointerup',()=>{
+    pointerClick=false
+    if(afterClick){
+       clearTimeout(afterClick)
+       afterClick=setTimeout(()=>{if(visible&&!gesture)immediate();afterClick=0},0)
+    }
+ })
  el.addEventListener('pointerup',ev=>{
+    if(painted?.id===ev.pointerId){
+       const changed=painted.moved;painted=null
+       if(changed)immediate()
+       return
+    }
     const r=gesture
     if(!r||ev.pointerId!==r.id)return
     const [x,y]=uv(ev,r.c)
@@ -204,7 +267,7 @@ function attach(s,el,bridge,classic,callbacks){
     }catch(err){warn(err)}
     immediate()
  })
- el.addEventListener('pointercancel',()=>{gesture=null;u.turning=false;if(visible)immediate()})
+ el.addEventListener('pointercancel',()=>{gesture=null;painted=null;pointerClick=false;u.turning=false;if(visible)immediate()})
  el.addEventListener('wheel',ev=>{
     if(!ev.target.closest('[data-canvas]')||ev.ctrlKey||ev.metaKey||u.canvas?.ports)return
     ev.preventDefault()
@@ -215,6 +278,7 @@ function attach(s,el,bridge,classic,callbacks){
     if(ev.target.classList.contains('dg-scrim'))return send('close')
     const b=ev.target.closest('button[data-do]')
     if(!b||b.disabled)return
+    clearTimeout(afterClick);afterClick=0
     send(b.dataset.do)
  })
  el.addEventListener('input',ev=>{
@@ -245,6 +309,7 @@ function attach(s,el,bridge,classic,callbacks){
     else if(k==='component')u.component=t.value
     else if(k==='paste')u.paste=t.value
     else if(k==='idea')u.idea=t.value
+    else if(k==='search'){u.search=t.value;searchTools()}
  })
  el.addEventListener('change',ev=>{
     if(ev.target.dataset.range){initial=null;immediate();return}
@@ -252,12 +317,23 @@ function attach(s,el,bridge,classic,callbacks){
     if(!key)return
     try{change(u,key,ev.target.value)}catch(err){warn(err)}
     // Defer until a pending click has had a chance to reach its button.
-    if(!ev.target.matches('select'))requestAnimationFrame(()=>{if(visible&&!gesture)immediate()})
-    else immediate()
+    if(!ev.target.matches('select')&&pointerClick){
+       clearTimeout(afterClick)
+       afterClick=setTimeout(()=>{if(visible&&!gesture)immediate();afterClick=0},500)
+    }else immediate()
  })
  function key(ev){
     if(!visible||ev.isComposing||ev.altKey)return
     const k=ev.key.toLowerCase(),field=ev.target.dataset?.field,cmd=ev.metaKey||ev.ctrlKey
+    if(ev.target.closest?.('.dg-paint')&&ev.key.startsWith('Arrow')){
+       ev.preventDefault()
+       const [,i,j]=ev.target.dataset.do.split(':').map(Number)
+       const dx=Number(ev.key==='ArrowRight')-Number(ev.key==='ArrowLeft')
+       const dy=Number(ev.key==='ArrowDown')-Number(ev.key==='ArrowUp')
+       const cell=$('[data-do="bit:'+(i+dy)+':'+(j+dx)+'"]')
+       if(cell){ev.target.tabIndex=-1;cell.tabIndex=0;cell.focus()}
+       return
+    }
     if(u.modal&&ev.key==='Tab'){
        const els=controls().filter(x=>x.closest('.dg-modal')&&!x.disabled&&x.getClientRects().length)
        if(els.length&&(ev.shiftKey&&ev.target===els[0]||!ev.shiftKey&&ev.target===els.at(-1))){
@@ -266,10 +342,20 @@ function attach(s,el,bridge,classic,callbacks){
        return
     }
     let id=null
+    if(ev.target.dataset?.grid&&ev.key.startsWith('Arrow')){
+       ev.preventDefault()
+       const h=ev.target.dataset.grid,rows='ABCDE'
+       const i=clip(rows.indexOf(h[0])+Number(ev.key==='ArrowDown')-Number(ev.key==='ArrowUp'),0,4)
+       const j=clip(column(h)+Number(ev.key==='ArrowRight')-Number(ev.key==='ArrowLeft'),1,12)
+       const cell=$('[data-grid="'+rows[i]+j+'"]')
+       if(cell){ev.target.tabIndex=-1;cell.tabIndex=0;cell.focus()}
+       return
+    }
     if(ev.key==='Escape')id='escape'
     else if(ev.target.matches?.('input,textarea,select')){
        if(ev.key==='Enter'&&!ev.shiftKey){
           id=({request:'send',component:'value',idea:'make'})[field]
+          if(field==='search')id=all('.dg-modal .dg-tool-list button').find(v=>!v.hidden)?.dataset.do
           if(!id&&ev.target.dataset.change&&ev.target.tagName==='INPUT'){ev.preventDefault();ev.target.blur()}
        }
     }else if(u.modal)return
@@ -277,7 +363,7 @@ function attach(s,el,bridge,classic,callbacks){
        if(k==='z')id=ev.shiftKey?'redo':'undo'
        if(k==='y')id='redo'
        if(k==='s')id='download:save'
-       if(k==='k')id='project'
+       if(k==='k')id='tools'
     }else if(ev.target.matches?.('[data-canvas]')&&ev.key.startsWith('Arrow')){
        ev.preventDefault()
        const delta={ArrowLeft:[-22,0],ArrowRight:[22,0],ArrowUp:[0,-22],ArrowDown:[0,22]}[ev.key]

@@ -1,14 +1,14 @@
 // The studio shares the validated device and board with the instrument and
 // assembly tools. The assistant, camera and temporary proposals stay local.
 const pages=['Brief','Parts','Schematic','Board','Simulate','Release']
-const views=['system','assembled','copper','exploded','case','wires']
+const views=['system','assembled','copper','exploded','case','wires','breadboard']
 const product=u=>u.s.e.product
 const refLetter=i=>i?'B':'A'
 const round=(n,k=2)=>Number(n.toFixed(k))
 const dollars=cents=>'$'+(cents/100).toFixed(2)
 const inputName=(d,i)=>inputsF[d.lanes[i].id].title
 const outputName=d=>outputsF[d.output].title
-const viewName=v=>({assembled:'PCB',system:'System',copper:'Copper',exploded:'Exploded',case:'Case',wires:'Wire'})[v]
+const viewName=v=>({assembled:'PCB',system:'System',copper:'Copper',exploded:'Exploded',case:'Case',wires:'Wire',breadboard:'Breadboard'})[v]
 const sizeOf=b=>mmF(b.w)+' × '+mmF(b.h)+' mm'
 const same=(a,b)=>stampF(a)===stampF(b)
 const target=f=>f.csv?.want?recordResultF(f):null
@@ -64,7 +64,10 @@ function inspect(f,wires){
    }
  }
  return {nets,missing,bad,complete:!missing.length&&!bad.length,points,
-   next:missing.length?points.find(p=>!used.has(p.name)&&!used.has(p.remote))||null:null}
+   next:missing.map(pin=>{
+      const other=points.find(q=>!used.has(q.remote)&&q.net===pin.net)
+      return other?{...pin,remote:other.remote}:null
+   }).find(Boolean)||null}
 }
 function defaultBuild(f){
  return {wires:harness(f),count:1,prices:{},bare:null}
@@ -117,7 +120,10 @@ function sheet(f,b){
 }
 function checkContext(u){
  const f=product(u)
- return stampF([contextKey(f),u.build,stateBG(f).caseGap])
+ return stampF([contextKey(f),u.build,stateBG(f).caseGap,f.d.lanes.map((l,i)=>{
+    const w=f.boards?.[i]?.u&&currentE(f.boards[i].u).s.w
+    return w&&w.rev>1?[w.rev,w.placed]:null
+ })])
 }
 function currentReview(u){
  return u.check?.id===checkContext(u)&&checkedF(product(u))?u.check:null
@@ -156,9 +162,11 @@ function file(u,kind){
 function fresh(s){
  const f=s.e.product
  return {s,bound:f,topology:topology(f),base:contextKey(f),build:defaultBuild(f),page:'Board',view:'system',layer:'both',panel:'guide',
-   tree:false,tools:false,tab:'Guide',modal:'',draft:'',chat:[],patches:[],future:[],start:'',focusNet:'',locate:0,
-   trial:null,check:null,running:false,pop:'',error:'',help:false,plot:true,compact:false,drawer:false,
-   pose:{yaw:-15,tilt:48,zoom:1},shift:[0,0],log:[],older:[],picked:false,brief:null,scope:'volts'}
+   tree:false,modal:'',draft:'',chat:[],patches:[],start:'',focusNet:'',
+   trial:null,check:null,running:false,error:'',notice:'',plot:true,compact:false,narrow:false,drawer:false,
+   pose:{yaw:-15,tilt:48,zoom:1},shift:[0,0],older:[],signals:[],sequence:null,brief:null,scope:'volts',
+   focus:false,lesson:null,exercise:false,orbited:false,search:'',component:null,imported:null,
+   schematicZoom:1,shiftCell:0,paste:'',idea:'',top:false}
 }
 function synchronize(u){
  const f=product(u),changed=f!==u.bound
@@ -167,7 +175,7 @@ function synchronize(u){
     Object.assign(u,fresh(u.s),{older:past})
  }
  if(!changed&&contextKey(f)===u.base)return
- u.check=u.trial=u.brief=null;u.future=[];u.running=false
+ u.check=u.trial=u.brief=null;u.lesson=null;u.running=false;u.component=null;u.exercise=false
  u.base=contextKey(f);u.start=u.focusNet=''
  const vars=new Set(boardForF(f).parts.map(partKey))
  u.build.prices=Object.fromEntries(Object.entries(u.build.prices).filter(([k])=>vars.has(k)))

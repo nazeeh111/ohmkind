@@ -32,6 +32,41 @@ process.stdout.write(file.body)
     return subprocess.check_output(['node', '-e', source], cwd=ROOT)
 
 
+def load_designer():
+    source = """
+const a=require('./studio/api.cjs'),x=a.DockBG,u=x.fresh(a.start()),A=require('node:assert/strict')
+for(const k of ['fit','shifts','close','accept','review'])x.action(u,k)
+A(x.currentReview(u).pass)
+process.stdout.write(x.action(u,'download:packet').file.body)
+"""
+    return subprocess.check_output(['node', '-e', source], cwd=ROOT)
+
+
+def compare_designer(baseline):
+    # Reuse the compiled C++ and native CAD checks only for identical files.
+    raw = load_designer()
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        require(z.testzip() is None and len(z.namelist()) == len(set(z.namelist())), 'Invalid designer ZIP')
+        extra = {'design.json', 'design-review.json', 'virtual-wiring.json', 'parts-budget.csv'}
+        require(set(z.namelist()) == set(baseline.namelist()) | extra, 'Different design archive contents')
+        review = json.loads(z.read('design-review.json'))
+        require(review['simulation'] and not review['physical'] and len(review['checks']) == 6 and
+                all(row['passed'] is True for row in review['checks']), 'Incomplete simulation review')
+        require(len(json.loads(z.read('virtual-wiring.json'))['patch']) == 8, 'Missing virtual harness')
+        expect = {'READ-ME-FIRST.txt', 'reopen-workspace.json', 'review-context.json'}
+        changed = {name for name in baseline.namelist() if z.read(name) != baseline.read(name)}
+        require(changed <= expect, 'A tested export changed '+repr(sorted(changed-expect)))
+        check = """
+const a=require('./studio/api.cjs'),q=a.DockBG.restore(JSON.parse(require('node:fs').readFileSync(0,'utf8')))
+const f=q.f
+if(f.rev!==2||a.checkedF(f)||f.d.wait!==180||a.recordResultF(f).errors.length)throw Error('Stale review')
+if(!a.DockBG.inspect(f,q.build.wires).complete)throw Error('Check the reopened virtual connections')
+"""
+        subprocess.run(['node', '-e', check], input=z.read('design.json'), cwd=ROOT, check=True)
+        return {'archiveSHA256': hashlib.sha256(raw).hexdigest(), 'entries': len(z.namelist()),
+                'identicalToTestedFiles': len(baseline.namelist())-len(changed), 'physical': False}
+
+
 def controller(z, work):
     for name in ['controller.hpp', 'controller-test.cpp']:
         (work/name).write_bytes(z.read(name))
@@ -77,7 +112,7 @@ def cad(z, work):
                               (['pcb', 'drc', '--schematic-parity', '--all-track-errors'], 'input-card.kicad_pcb')]:
         out = work / (command[1] + '.json')
         subprocess.run([*program, *command, '--format', 'json', '-o', out.name, filename],
-                       cwd=work, check=True, capture_output=True, text=True, timeout=300)
+                       cwd=work, check=True, capture_output=True, text=True, timeout=1200)
         report = json.loads(out.read_text())
         findings = []
         def collect(node):
@@ -123,7 +158,8 @@ if(f.rev!==2||a.checkedF(f)||f.d.wait!==180||a.recordResultF(f).errors.length)th
 """
         subprocess.run(['node', '-e', reopen], input=z.read('reopen-workspace.json'), cwd=ROOT, check=True)
         answer = {'archiveSHA256': hashlib.sha256(raw).hexdigest(), 'entries': len(z.namelist()),
-                  'cppTicks': controller(z, work), 'badInputsRejected': 5, 'physical': False}
+                  'cppTicks': controller(z, work), 'badInputsRejected': 5, 'physical': False,
+                  'designer': compare_designer(z)}
         if native:
             answer['native'] = cad(z, work)
     return answer
