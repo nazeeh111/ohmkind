@@ -1,0 +1,561 @@
+{
+  "repository": "nazeeh111/ohmkind",
+  "tag": "v2026.12.27",
+  "commit": "25b6d14d31c74d6a3676c991a7e0163dfed2eb39",
+  "tree": "cb4d7460cc16394886a1bf4dd3771a6b8c1276c5",
+  "scope": "Private GitHub readback, independent builds from the checkout, simulated controls and native engineering software. No physical or browser testing.",
+  "source": {
+    "files": 1344,
+    "rawBytes": 284650712,
+    "pathChecksums": "Studio-SHA256SUMS.txt",
+    "checked": [
+      "repository tree and modes",
+      "fresh Git clone",
+      "GitHub automatic source ZIP",
+      "local studio ZIP"
+    ]
+  },
+  "kitReproduction": {
+    "command": "python3 -B revf/distribute.py --test ../clone-kits",
+    "localArtifactSHA256": {
+      "Ohmkind-Starter.zip": "58cbe89551a27f452c0acf423f880ad152b759afbf3913b873e751e0fbafe05b",
+      "Ohmkind-Studio.zip": "902ce49221c3cfe90bcc69ad545ee5bdb631efbc917820abeefe3a96941b78e6",
+      "First-circuits.pdf": "6d885ce273dc0aeef1499c74c5bf488629df70131e00f7b238d5855d94ee7fd6"
+    },
+    "observed": "All three files reproduced byte for byte from the release checkout. GitHub automatic ZIP containers are checked by extracted path instead.",
+    "starterTest": {
+      "kit": "Ohmkind-Starter.zip",
+      "size": 10904126,
+      "sha256": "58cbe89551a27f452c0acf423f880ad152b759afbf3913b873e751e0fbafe05b",
+      "files": {
+        "First circuits.pdf": "6d885ce273dc0aeef1499c74c5bf488629df70131e00f7b238d5855d94ee7fd6",
+        "Ohmkind.html": "8a7df1fd4ba8373584d0a47df51b2e4230412b81f1c6963fd3352282e1ac5d69",
+        "Ohmkind-Lab.html": "e4a502c28dc609854165d53a52be148f517f3011e027618f99117d7f9f7ce490",
+        "Ohmkind-Trace.html": "658d3415058151109fc5aa0054baf7625b87365f4147e1a6d131fb7de92dbb02",
+        "Examples/passive.asc": "54141550a78a108d73ac1a27dcb7e01f32bf803525a25558cad4935869005c3e",
+        "Examples/multistage.cir": "ebcedd859e6524b4214ee0894970885add1878aa8eff6093c3a882765352ea68",
+        "Examples/active.cir": "de3f9f103ea2d3150949f2af6f6e496496e2e60d91bb27371bbe2a5b0f1e840a",
+        "Examples/filter.net": "1a23d48d68d4939a843ee8436f4a12ebb2dbeea3a7e433f2ae6d972f78c20d3e",
+        "Examples/inspection-6.json": "da10051e90dfd5e9fe6298b098b44347734f7fcdbf2df4d4ebfd53875f0ce280",
+        "Examples/before.json": "801a8959f2c29a06c3cfe14bf182dc4dba22fcee21c8d2a1ed56e992f36597fe",
+        "Examples/after.json": "9e9638b7fa623b42a08832f17b2bcf43e028c7de35828f0e17c3315129e29c70",
+        "Examples/fern-sensors.csv": "71f0848d3af71b11cf0d2e75060468289065cd7eda19356b6bd87c8803ff0b41",
+        "Examples/fern-shadow.json": "86cf8775cf8707f331f1eb1b9daadc570d9864f11d3be08405de5bbc4c3d377d",
+        "Examples/repair-filter.json": "ae38d4d7a8919ea4d214b9138f99c8b2f3535410dbd83058c018346ddf5b8e03",
+        "Examples/repair-buffer.json": "14f4620b6e2b3603411d90c746257a241ac610f044dd6f7523655e745ab17421",
+        "Examples/repair-ladder.json": "e747241bfd105835ffe5fdfd6529ca4ed854a1c270d1983463093421df679767",
+        "Examples/fern-timing.json": "48a3a9d029723509b3a876477d076b9708d9bbdcffad3f69cbaa65fb97e49274",
+        "Examples/fern-timing-change.json": "3dfd94dea8048f6b6bf08f148fa72bbf33c7fb8cf27688d04fd8e0b80103a755",
+        "Examples/Read-me.txt": "4b7ddfc8e201b2520a4df38846f269998ed1e55fca1958d1eddf0794d946ce87"
+      },
+      "lab": {
+        "sha256": "e4a502c28dc609854165d53a52be148f517f3011e027618f99117d7f9f7ce490",
+        "questions": 7,
+        "choices": 17,
+        "figures": 7,
+        "guides": 9,
+        "browser": false
+      },
+      "interactions": {
+        "source": "Released offline program in the extracted starter kit",
+        "physical": false,
+        "browser": false,
+        "views": 485,
+        "imports": [
+          {
+            "width": 1440,
+            "file": "passive.asc",
+            "parts": 3
+          },
+          {
+            "width": 1440,
+            "file": "filter.net",
+            "parts": 3
+          },
+          {
+            "width": 1440,
+            "file": "active.cir",
+            "parts": 4
+          },
+          {
+            "width": 1440,
+            "file": "multistage.cir",
+            "parts": 5
+          },
+          {
+            "width": 1366,
+            "file": "passive.asc",
+            "parts": 3
+          },
+          {
+            "width": 1366,
+            "file": "filter.net",
+            "parts": 3
+          },
+          {
+            "width": 1366,
+            "file": "active.cir",
+            "parts": 4
+          },
+          {
+            "width": 1366,
+            "file": "multistage.cir",
+            "parts": 5
+          },
+          {
+            "width": 1024,
+            "file": "passive.asc",
+            "parts": 3
+          },
+          {
+            "width": 1024,
+            "file": "filter.net",
+            "parts": 3
+          },
+          {
+            "width": 1024,
+            "file": "active.cir",
+            "parts": 4
+          },
+          {
+            "width": 1024,
+            "file": "multistage.cir",
+            "parts": 5
+          },
+          {
+            "width": 390,
+            "file": "passive.asc",
+            "parts": 3
+          },
+          {
+            "width": 390,
+            "file": "filter.net",
+            "parts": 3
+          },
+          {
+            "width": 390,
+            "file": "active.cir",
+            "parts": 4
+          },
+          {
+            "width": 390,
+            "file": "multistage.cir",
+            "parts": 5
+          },
+          {
+            "width": 320,
+            "file": "passive.asc",
+            "parts": 3
+          },
+          {
+            "width": 320,
+            "file": "filter.net",
+            "parts": 3
+          },
+          {
+            "width": 320,
+            "file": "active.cir",
+            "parts": 4
+          },
+          {
+            "width": 320,
+            "file": "multistage.cir",
+            "parts": 5
+          }
+        ],
+        "reports": [
+          {
+            "width": 1440,
+            "steps": [
+              0.096,
+              0.637
+            ],
+            "history": [
+              6,
+              7,
+              8
+            ],
+            "contactHole": "B5",
+            "accepted": true
+          },
+          {
+            "width": 1366,
+            "steps": [
+              0.096,
+              0.637
+            ],
+            "history": [
+              6,
+              7,
+              8
+            ],
+            "contactHole": "B5",
+            "accepted": true
+          },
+          {
+            "width": 1024,
+            "steps": [
+              0.096,
+              0.637
+            ],
+            "history": [
+              6,
+              7,
+              8
+            ],
+            "contactHole": "B5",
+            "accepted": true
+          },
+          {
+            "width": 390,
+            "steps": [
+              0.096,
+              0.637
+            ],
+            "history": [
+              6,
+              7,
+              8
+            ],
+            "contactHole": "B5",
+            "accepted": true
+          },
+          {
+            "width": 320,
+            "steps": [
+              0.096,
+              0.637
+            ],
+            "history": [
+              6,
+              7,
+              8
+            ],
+            "contactHole": "B5",
+            "accepted": true
+          }
+        ],
+        "solves": [
+          {
+            "width": 1440,
+            "file": "repair-filter.json",
+            "one": "0.254 V",
+            "two": "0.619 V",
+            "timed": true
+          },
+          {
+            "width": 1440,
+            "file": "repair-buffer.json",
+            "one": "0.318 V",
+            "two": "0.785 V",
+            "timed": false
+          },
+          {
+            "width": 1440,
+            "file": "repair-ladder.json",
+            "one": "0.176 V",
+            "two": "0.363 V",
+            "timed": true
+          },
+          {
+            "width": 1366,
+            "file": "repair-filter.json",
+            "one": "0.254 V",
+            "two": "0.619 V",
+            "timed": true
+          },
+          {
+            "width": 1366,
+            "file": "repair-buffer.json",
+            "one": "0.318 V",
+            "two": "0.785 V",
+            "timed": false
+          },
+          {
+            "width": 1366,
+            "file": "repair-ladder.json",
+            "one": "0.176 V",
+            "two": "0.363 V",
+            "timed": true
+          },
+          {
+            "width": 1024,
+            "file": "repair-filter.json",
+            "one": "0.254 V",
+            "two": "0.619 V",
+            "timed": true
+          },
+          {
+            "width": 1024,
+            "file": "repair-buffer.json",
+            "one": "0.318 V",
+            "two": "0.785 V",
+            "timed": false
+          },
+          {
+            "width": 1024,
+            "file": "repair-ladder.json",
+            "one": "0.176 V",
+            "two": "0.363 V",
+            "timed": true
+          },
+          {
+            "width": 390,
+            "file": "repair-filter.json",
+            "one": "0.254 V",
+            "two": "0.619 V",
+            "timed": true
+          },
+          {
+            "width": 390,
+            "file": "repair-buffer.json",
+            "one": "0.318 V",
+            "two": "0.785 V",
+            "timed": false
+          },
+          {
+            "width": 390,
+            "file": "repair-ladder.json",
+            "one": "0.176 V",
+            "two": "0.363 V",
+            "timed": true
+          },
+          {
+            "width": 320,
+            "file": "repair-filter.json",
+            "one": "0.254 V",
+            "two": "0.619 V",
+            "timed": true
+          },
+          {
+            "width": 320,
+            "file": "repair-buffer.json",
+            "one": "0.318 V",
+            "two": "0.785 V",
+            "timed": false
+          },
+          {
+            "width": 320,
+            "file": "repair-ladder.json",
+            "one": "0.176 V",
+            "two": "0.363 V",
+            "timed": true
+          }
+        ],
+        "timing": [
+          {
+            "width": 1440,
+            "errors": [
+              0,
+              1,
+              9
+            ],
+            "wait": 180,
+            "confirmed": true
+          },
+          {
+            "width": 1366,
+            "errors": [
+              0,
+              1,
+              9
+            ],
+            "wait": 180,
+            "confirmed": true
+          },
+          {
+            "width": 1024,
+            "errors": [
+              0,
+              1,
+              9
+            ],
+            "wait": 180,
+            "confirmed": true
+          },
+          {
+            "width": 390,
+            "errors": [
+              0,
+              1,
+              9
+            ],
+            "wait": 180,
+            "confirmed": true
+          },
+          {
+            "width": 320,
+            "errors": [
+              0,
+              1,
+              9
+            ],
+            "wait": 180,
+            "confirmed": true
+          }
+        ],
+        "shadows": [
+          {
+            "width": 1440,
+            "times": [
+              540,
+              640,
+              790
+            ],
+            "starts": [
+              790,
+              670
+            ]
+          },
+          {
+            "width": 1366,
+            "times": [
+              540,
+              640,
+              790
+            ],
+            "starts": [
+              790,
+              670
+            ]
+          },
+          {
+            "width": 1024,
+            "times": [
+              540,
+              640,
+              790
+            ],
+            "starts": [
+              790,
+              670
+            ]
+          },
+          {
+            "width": 390,
+            "times": [
+              540,
+              640,
+              790
+            ],
+            "starts": [
+              790,
+              670
+            ]
+          },
+          {
+            "width": 320,
+            "times": [
+              540,
+              640,
+              790
+            ],
+            "starts": [
+              790,
+              670
+            ]
+          }
+        ],
+        "builds": [
+          {
+            "width": 1440,
+            "original": "B5",
+            "used": "C5",
+            "probeSites": 3,
+            "expired": true
+          },
+          {
+            "width": 1366,
+            "original": "B5",
+            "used": "C5",
+            "probeSites": 3,
+            "expired": true
+          },
+          {
+            "width": 1024,
+            "original": "B5",
+            "used": "C5",
+            "probeSites": 3,
+            "expired": true
+          },
+          {
+            "width": 390,
+            "original": "B5",
+            "used": "C5",
+            "probeSites": 3,
+            "expired": true
+          },
+          {
+            "width": 320,
+            "original": "B5",
+            "used": "C5",
+            "probeSites": 3,
+            "expired": true
+          }
+        ]
+      }
+    }
+  },
+  "cadReproduction": {
+    "command": "python3 -B revf/receiver/boards_lead.py ../cad-reproduction",
+    "source": "revf/receiver/draft",
+    "native": {
+      "version": "10.0.8",
+      "erc": 0,
+      "violations": 0,
+      "unconnected": 0,
+      "parity": 0,
+      "schematic_parity": true,
+      "board_sha256": "df6622405420c7600a065b40e0627d28ae578aad3a9e45131b9b0891e1d484ac",
+      "sheet_sha256": "6137ac56a1afadca048d95cd4c7198c43df09d43a4eea1c04f0cdcdbcf5f3388",
+      "injected_width_error_found": true,
+      "value_mismatch_found": true,
+      "plotted_segments": 297,
+      "terminals": 319,
+      "unused": 20,
+      "nets": 107,
+      "values": 108
+    },
+    "camSHA256": {
+      "lead-NPTH.drl": "187f43c11402e6cfb2c091675dd32bdd6034209f157f8f90484eb87fd2824027",
+      "lead-PTH.drl": "d8cd56455680f0d39f33fb363e36478d04886ae9c49e115b7314612e677ddfe0",
+      "lead.GBL": "56b686a5fd5c81b2ae92b97aa41a8e580dd8849046dcf576097cc685f9f6ab8c",
+      "lead.GBS": "25b2941a99b6654e92ccee6cda8dada330e01d97402f224eaee8fb14c0f6d94c",
+      "lead.GKO": "8f85af6515d2cc944a1f431139d99899732c22635567f547f189f235cca78cb8",
+      "lead.GTL": "3340207dd11522f40cefcbb92aa086e26c702faf9b47a114d529e76e07a93660",
+      "lead.GTO": "fb2d4b74572d71b17a1cf199d1c98efda97779ce78017096435ba4bd9482683b",
+      "lead.GTP": "49a303b4b8383396726134036329cbed6a3abf957ab197922b367a9f917541d2",
+      "lead.GTS": "0849a59eba71cfc02a1a55db6ce6e3ca830568ab1ee4c686f4fe6258f37343fb"
+    },
+    "changedCreationTimestampsOnly": [
+      "nets.xml",
+      "schematic.svg"
+    ],
+    "allRemainingTrackedFilesMatched": true
+  },
+  "circuitReproduction": {
+    "command": "python3 -B revf/receiver/sequence.py --library \"$NGSPICE_LIBRARY\" --out ../ng-remote --record",
+    "source": "revf/receiver/sequence",
+    "uncompressedSHA256": {
+      "adaptive.f64le.gz": "98a80451b02351ccf7cf21c980f685ce07c153e12b08b08e6175c8712af9a2e5",
+      "inputs.json.gz": "cf7a25d5562653aac1e6fc8f94a0f42b79b0187185f8a768a1814cfc48ed50ed",
+      "measurements.json": "ee04ffbfda131f6d035205dbfb5e0920720336946ce09c9e00d79b85c77b47e4"
+    },
+    "resultSHA256": "6ddeb101a075bb70d1de27adcd8bb1ac710a96f23acb3be789a982d835bbafad",
+    "ngspice": "45.2",
+    "points": 216864,
+    "receiverWithheld": 12,
+    "contact": 12,
+    "blocked": 24,
+    "repaired": 24,
+    "controls": 12,
+    "refused": 60,
+    "maxDifference": {
+      "dc": 0,
+      "step": 3.12194714524594e-13,
+      "db": 7.105427357601002e-15,
+      "phase": 2.842170943040401e-14
+    }
+  },
+  "stationTiming": "See station/results.json for two interrupted sessions, one complete session and a separate saved-file recovery."
+}
