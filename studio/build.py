@@ -100,6 +100,42 @@ def build():
     text = text.replace('</style>', (HERE / 'studio.css').read_text() + '\n</style>', 1)
     sources = ['model', 'resume', 'validation', 'instruments', 'geometry', 'board', 'views', 'controls', 'detail', 'workspace']
     modules = '\n'.join((HERE / (name + '.js')).read_text() for name in sources)
+    # Add the project workspace on top of the same state and instrument tools.
+    design = HERE / 'design'
+    units = ['model', 'guide', 'render', 'drawing', 'ui', 'panels', 'pages', 'menus', 'actions', 'mount']
+    body = '\n'.join((design / (name+'.js')).read_text() for name in units)
+    exposed = ('attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,'
+               'stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,'
+               'renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,'
+               'file,asUSD,activeTarget:target,caseView:caseBG,valid:validDeviceF')
+    modules += '\nconst DockBG=(()=>{\n' + body + '\nreturn {' + exposed + '}\n})()\n'
+    edit('<main id="app" aria-label="BenchGuide">', '''<div id="designer" class="bdg" hidden></div>
+<div id="backToDesign" class="bdg" hidden><button type="button" class="dg-b">← Back to designer</button><span>Simulation workbench</span></div>
+<main id="app" aria-label="BenchGuide">''')
+    css = (design / 'design.css').read_text()
+    if '</style' in css.lower():
+        raise ValueError('Unsafe style boundary')
+    text = text.replace('</style>', css + '\n</style>', 1)
+    edit('let keyboard=false', '''let keyboard=false
+ const designer=byId('designer')
+ const dock=designer?.classList?.contains?.('bdg')?
+   DockBG.attach(s,designer,byId('backToDesign'),root,{paint,exportLocal,picker,offline:()=>dispatch('offline-app')}):null''')
+    edit('function paint(quiet=false,typing=null){','''function paint(quiet=false,typing=null){
+    if(dock?.redraw())return''')
+    edit('picker.onchange=()=>readChosen(picker.files[0])', '''picker.onchange=()=>{
+    if(!dock?.active())return readChosen(picker.files[0])
+    const file=picker.files[0]
+    picker.value=''
+    return dock.read(file)
+ }''')
+    edit('const files=e.dataTransfer.files', '''const files=e.dataTransfer.files
+    if(dock?.active())return dock.read(files.length===1?files[0]:{size:Infinity})''')
+    edit("window.addEventListener('keydown',e=>{\n   keyboard=true", """window.addEventListener('keydown',e=>{
+   if(dock?.active())return dock.key(e)
+   keyboard=true""")
+    edit('const closeAll=()=>{drag=null;', 'const closeAll=()=>{dock?.stop();drag=null;')
+    edit('if(document.hidden||drag)return', '''if(document.hidden||drag)return
+   if(dock?.active())return dock.tick(performance.now())''')
     if '</script' in modules.lower():
         raise ValueError('Unsafe script boundary')
     edit('function mountD(){', tuner() + '\n' + modules + '\nfunction mountD(){')

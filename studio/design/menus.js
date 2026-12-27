@@ -1,0 +1,111 @@
+const drawers={
+ project:'Your project',new:'What would you like to build?',tools:'All tools',history:'Revision history',commands:'Using BenchGuide',
+ open:'Open a project or circuit',code:'Controller source',inputs:'Try the sensors',reviewFile:'Review this import',save:'Save your work',
+ patch:'Restart wiring?',swap:'Switch projects?',learn:'Find a part',recover:'Return to the design?'
+}
+function toolList(list){
+ return `<div class="dg-tool-list">${list.map(([name,id,sym,detail])=>`<button type="button" data-do="${quote(id)}"><span class="dg-badge">${icon(sym,19)}</span><span><b>${esc(name)}</b>${detail?'<small>'+esc(detail)+'</small>':''}</span>${icon('next',14)}</button>`).join('')}</div>`
+}
+function catalog(u){
+ return toolList([
+ ['Project brief','page:Brief','log','Change inputs and outputs'],
+ ['Parts & cost','page:Parts','tag','Estimate a batch'],
+ ['Schematic','page:Schematic','patch','Follow each connection'],
+ ['PCB layout','view:copper','board','Move parts and reroute'],
+ ['3D assembly','view:exploded','box','Inspect the layer stack'],
+ ['Virtual wiring','view:wires','wire','Connect the signal pairs'],
+ ['Breadboard','practice','grid','Place the selected part'],
+ ['Case study','view:case','shell','Check the enclosure'],
+ ['Controller','code','code','Read the generated C++'],
+ ['Signal trace','page:Simulate','graph','Change or replay the input'],
+ ['Review & export','page:Release','check','Check the draft and save files'],
+ ['Find a part','learn','aperture','Practice on your board']
+ ])+line('Measure and repair')+toolList([
+ ['Bench & AD2','classic:lab','graph','Assembly and capture tools'],
+ ['Review evidence','classic:records','log','Inspect separate observations'],
+ ['Find a fault','classic:debug','repair','Diagnose and verify repairs'],
+ ['Probe lab','classic:probe','aperture','Signal and load comparisons'],
+ ['Component tester','walk:tester','tune','Virtual measurements'],
+ ['Circuit import','classic:open','folder','SPICE, ASC and KiCad'],
+ ['Sequence editor','classic:timeline','graph','Make an input trace'],
+ ['Teach by example','classic:teach','book','Specify desired outputs'],
+ ['Filter choices','classic:stock','res','Match available parts'],
+ ['What if?','classic:experiment','tune','Compare alternatives'],
+ ['Review a proposal','classic:agent','log','Inspect local change files'],
+ ['All instrument tools','classic:more','grid','Open the full workbench']
+ ])
+}
+function gallery(u){
+ return `<p>Try one or two inputs with a lamp, flag, fan or silent chime.</p>
+ <div class="dg-inputline"><input aria-label="New project idea" placeholder="A lamp when a door opens in the dark" data-field="idea" value="${quote(u.idea||'')}" maxlength="200">${btn('make','Preview','right','dg-primary')}</div>
+ ${line('Start from an example')}
+ <div class="dg-gallery">${presetsF.map(([id,name,copy])=>{
+    const d=presetF(id),q=pointNowF(makeWorkF(d))
+    return `<button type="button" data-do="preset:${id}"><div class="dg-photo">${photograph(d,q,'gallery'+id)}</div><b>${esc(name)}</b><small>${esc(copy)}</small></button>`
+ }).join('')}</div>`
+}
+function identity(u){
+ const f=product(u)
+ return toolList([['New project','new','plus','Describe an idea or choose an example'],['Open file','open','folder','Design, circuit or signal'],['Save locally','save','save','Get a portable project file'],['Rename or edit','page:Brief','edit',f.d.name],['Review history','history','clock',f.past.length+' previous design edits'],['Classic workbench','classic:bench','grid','Original view and instrument tools']])+
+   (u.older.length?line('Also open this session')+toolList(u.older.map((o,i)=>[o.f.d.name,'older:'+i,'board','Revision '+o.f.rev]).reverse()):'')+
+   '<p class="dg-sub">This session lives in memory. Save a file before reloading. The last eight projects stay in the menu during this session.</p>'
+}
+function history(u){
+ const f=product(u)
+ return `<p>Changes belong to this design. Restoring a revision invalidates previous results.</p>${links([['Undo','undo','undo'],['Redo','redo','redo']],'dg-out')}
+ ${section('Revision '+f.rev,`<p>${esc(sentenceF(f.d))}</p>`)}
+ ${f.past.length?toolList(f.past.map((v,i)=>[v.why,'restore:'+i,'clock','Preview the design before this edit']).reverse()):'<p>No previous edits in this project.</p>'}`
+}
+function commands(){
+ return `<p>BenchGuide runs the circuits and parses requests on this device. The guide uses a small set of rules. Your prompts stay in this tab.</p>
+ ${line('Try a request') }${links([['Why C1?','example:why'],['Move R1 right','example:move'],['Set R1 to 15k and wait 180 ms','example:value'],['How much does it cost?','example:budget'],['Shorten the layout','example:shorten']],'dg-chip')}
+ ${section('Shortcuts',pairs([['Design stages','1 – 6'],['Run or pause','Space'],['Projects','⌘ / Ctrl + K'],['Save design','⌘ / Ctrl + S'],['Undo / redo','⌘ / Ctrl + Z / ⇧ Z'],['Toggle the guide','G'],['Close a dialog or cancel a wire','Esc'],['Canvas orbit or pan','Arrow keys'],['Zoom or fit','+ / − / Home']]))}
+ <p>On the board, drag to orbit or Shift-drag to pan. The mouse wheel zooms. In Copper, drag a part or use placement arrows in Inspect. Select two sockets in Wire to connect them.</p>
+ ${btn('classic:help','Workbench guide','book','dg-out')}`
+}
+function importSummary(u){
+ const q=u.imported
+ const detail=q.project?sentenceF(q.project.f.d):q.kind==='csv'?q.driver.points.length+' rows. Values repeat between rows. '+(q.driver.want?'Includes a target.':'No requested output.'):'The workbench will parse the circuit or observation and show the review before adoption.'
+ return `<h3>${esc(q.name)}</h3><p>${esc(detail)}</p>
+ <p class="dg-sub">${q.project?'Opens a local copy. Previous checks and conversation do not transfer.':q.kind==='csv'?'Replaces the current input trace. Save the design first to keep both.':'This file stays on your device.'}</p>
+ <div class="dg-actions">${btn('confirm-file',q.project?'Open project':q.kind==='csv'?'Load signal':'Open in workbench','right','dg-primary')}${btn('close','Cancel')}</div>`
+}
+function modalContent(u){
+ const f=product(u)
+ switch(u.modal){
+    case 'project':return identity(u)
+    case 'new':return gallery(u)
+    case 'history':return history(u)
+    case 'commands':return commands()
+    case 'tools':return catalog(u)
+    case 'reviewFile':return importSummary(u)
+    case 'code':return `<p>Simulated controller · 10 ms steps · ${esc(outputName(f.d))}. This is portable logic without a physical pin driver.</p>
+     ${links([['Save controller.hpp','download:code','save'],['Inspect controller','classic:code','code'],['Review timing','page:Simulate','graph']],'dg-out')}
+     <pre>${esc(hostF(f.d))}</pre>`
+    case 'inputs':return `<p>Sensor voltages are normalized to 0–1 V. Only this simulation changes.</p>
+    <div class="dg-photo">${photograph(f.d,pointNowF(f),'inputs')}</div>
+    <div class="dg-device"><strong>${esc(outputsF[f.d.output][pointNowF(f).on?'on':'off'])}</strong>
+    ${btn('page:Simulate','See signal','graph','dg-out')}</div>${inputs(u)}`
+    case 'learn':return `<p>Identify each component on the 3D card by selecting it. You can also use the project list.</p>${btn('start-lesson','Find the first part','aperture','dg-primary')}`
+    case 'patch':return `<p>Remove every virtual cord and reconnect the board. You can undo this step.</p>${links([['Remove all cords','clear-now','wire'],['Cancel','close']],'dg-out')}`
+    case 'save':return toolList([
+      ['Save design','download:save','save','Project, input data, placements, wiring and prices'],
+      ['Review package','page:Release','box','Run checks and export the draft files'],
+      ['Download offline app','offline','bottom','The simulator without your project'],
+      ['More formats','classic:files','folder','Project, SPICE, C++ and reports']
+     ])+'<p class="dg-sub">Saved designs include the input trace and any project note. They exclude chat, attached observations, approvals and physical evidence. Keep evidence files separately.</p>'
+    case 'open':return `<p>Drop one local file here or select it from your device. Nothing is uploaded.</p>
+     <div class="dg-file">${icon('folder',34)}${btn('file','Choose a file','','dg-primary')}<small>Design JSON · signal CSV · SPICE · LTspice ASC · KiCad<br>Up to 8 MB</small></div>
+     ${line('Paste a circuit or trace')}
+     <textarea data-field="paste" aria-label="Circuit or trace" rows="5" spellcheck="false" placeholder="Paste a SPICE netlist or CSV here">${esc(u.paste||'')}</textarea>
+     <div class="dg-actions">${btn('review-text','Review text','right','dg-out')}${btn('classic:open','More import options','folder')}</div>`
+    default:throw Error('Choose a tool from the menu.')
+ }
+}
+function dialog(u){
+ const wide=['new','tools','code'].includes(u.modal)
+ return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${wide?'dg-roomy':''}">
+ <div class="dg-bar"><h2 id="dg-title">${esc(drawers[u.modal])}</h2>${mini('close','x','Close dialog')}</div>
+ <div class="dg-scroll" data-scroll="modal:${u.modal}">${modalContent(u)}</div>
+ </section></div>`
+}

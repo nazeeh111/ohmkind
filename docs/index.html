@@ -102,8 +102,425 @@ button[data-key="cursor"]:hover {box-shadow:none;background:transparent}
   html {scrollbar-gutter:auto}
 }
 
+/* Design workspace */
+html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-scheme:dark}
+.dg-mode body{background:#101318}
+.dg-mode #app,.dg-mode #jump,.bdg[hidden],.bdg [hidden]{display:none!important}
+.bdg{--bg:#101318;--tile:#191d24;--tile2:#20252d;--lift:#282f39;--edge:#313741;--soft:#292f37;--hi:#f1f4f7;--muted:#a6b0be;--pale:#cbd3de;--mint:#75e6be;--amber:#ffbc75;--dark:#09261f;color:var(--hi);font:14px/1.46 -apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;accent-color:var(--mint);color-scheme:dark}
+.bdg *{min-width:0;scrollbar-width:thin;scrollbar-color:#46505e transparent}
+.bdg :where(button,input,textarea,select){position:static;display:inline-flex;align-items:center;box-shadow:none;outline:none;margin:0;color:inherit;gap:7px;background:none;border:0;font:inherit;letter-spacing:inherit;border-radius:8px}
+.bdg button{line-height:1.22;font-weight:540;cursor:pointer;text-align:left;transition:background .14s ease,color .14s ease,border-color .14s ease}
+.bdg button:hover{background:#ffffff0f;box-shadow:none}
+.bdg button:active{background:#ffffff1b}
+.bdg button:disabled{opacity:.4;cursor:default;box-shadow:none}
+.bdg :is(button,input,[tabindex],select,textarea,summary):focus-visible{outline:2px solid var(--mint);outline-offset:-2px;box-shadow:0 0 0 1px #142520}
+.bdg :is(input:not([type=range]),select,textarea){background:#10151b;border:1px solid #434c58;padding:9px 11px;display:block;color:var(--hi);width:100%;line-height:1.35}
+.bdg input:not([type=range]),.bdg select{height:37px}
+.bdg :is(input,textarea)::placeholder{color:#929eac;opacity:1}
+.bdg select{cursor:pointer;padding-right:4px}
+.bdg textarea{resize:vertical}
+.bdg :is(input,select,textarea):focus-visible{outline-offset:0}
+.bdg input[type=range]{display:block;width:100%;height:30px;cursor:ew-resize}
+.bdg button>span{overflow-wrap:break-word}
+.bdg :is(h1,h2,h3,h4,p,pre,dl,dd,dt){margin:0}
+.bdg h2{font-size:clamp(22px,2.25vw,34px);font-weight:650;line-height:1.12;letter-spacing:-.043em}
+.bdg h3,.bdg h4{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;letter-spacing:-.024em}
+.bdg h4{font-size:13px}
+.bdg p{line-height:1.55;color:var(--pale);max-width:68ch;overflow-wrap:anywhere}
+.bdg strong,.bdg b{font-weight:610}
+.bdg em,.bdg kbd,.bdg pre,.dg-dl dd,.dg-channels b{font:500 12px/1.4 'SFMono-Regular',Menlo,Consolas,monospace;letter-spacing:-.025em}
+.bdg small,.dg-sub{color:var(--muted)!important;font-size:12.5px;line-height:1.43;font-weight:440;display:block}
+.bdg summary{cursor:pointer;color:var(--pale);padding:6px 0;font-size:13px}
+.bdg pre{color:#d6e5ea;overflow:auto;background:var(--bg);padding:18px;border:1px solid var(--edge);border-radius:10px}
+.dg-i,.dg-mark{flex-shrink:0;display:block;pointer-events:none}
+.bdg .dg-b{display:inline-flex;justify-content:center;flex-shrink:0;white-space:nowrap;align-items:center;padding:7px 11px;min-height:34px;color:var(--pale);border:1px solid transparent;font-size:13px;font-weight:540}
+.bdg .dg-b:hover:not(:disabled){color:var(--hi);background:#ffffff0e}
+.bdg .dg-mini{width:32px;height:32px;min-height:32px;padding:0;gap:0;color:#b5c0cc}
+.bdg .dg-primary,.bdg .dg-primary:disabled{color:#082620;background:var(--mint);font-weight:650}
+.bdg .dg-primary:hover:not(:disabled){background:#94f6d4;color:#051f17}
+.bdg .dg-out,.bdg .dg-chip{border-color:#39424e;color:#e0e6ec;background:#222833}
+.bdg .dg-b.is-on,.bdg .dg-b.is-on:hover{color:var(--mint);background:#72efbe13}
+.bdg .dg-chip{border-radius:9px;background:transparent;min-height:32px;white-space:normal;font-size:12.5px;color:#dbe5ef}
+.bdg .dg-chip:hover,.bdg .dg-out:hover:not(:disabled){border-color:#728192;background:#303846}
+.bdg .dg-flat,.bdg .dg-light{background:transparent;padding:5px 7px;border:0;color:var(--muted);font-weight:500;min-height:30px;font-size:13px}
+.dg-grow{flex:1 1 auto}
+.dg-bar,.dg-actions,.dg-between,.dg-seg,.dg-modes,.dg-device,.dg-choice,.dg-wire-hint{display:flex;align-items:center;gap:7px}
+.dg-between,.dg-device,.dg-wire-hint{justify-content:space-between}
+.dg-bar{min-height:44px;flex:0 0 auto}
+.dg-actions,.dg-between{flex-wrap:wrap}
+.dg-bar strong,.dg-bar>span{display:inline-flex;align-items:center;gap:8px}
+.dg-actions .dg-grow{width:auto}
+.dg-actions .dg-b{max-width:100%;white-space:normal}
+.dg-seg,.dg-modes{gap:2px;padding:3px;border-radius:9px;position:relative}
+.bdg .dg-seg .dg-b,.bdg .dg-modes .dg-b{min-height:29px;padding:6px 10px;line-height:1.15;color:#b7bfcc;font-weight:515}
+.bdg .dg-seg .is-on,.bdg .dg-modes .is-on,.bdg nav .dg-b.is-on{background:#303742;border-color:#464e5a;color:#f7fafb;box-shadow:0 1px 2px #0002}
+.bdg .dg-seg{background:#11151c;border:1px solid #292e35;border-radius:9px;padding:2px}
+.bdg .dg-seg .dg-b{font-size:12px;min-height:25px;padding:4px 9px;border-radius:6px}
+#backToDesign{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:300;background:#181d24;padding:4px 14px;gap:8px;font-size:13px;color:var(--muted)}
+#backToDesign button{color:var(--mint);font-weight:600}
+.dg-shell{height:100vh;height:100dvh;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.dg-head{display:flex;align-items:center;flex:0 0 auto;min-height:58px;padding:8px 14px;gap:14px;background:#171b21;border-bottom:1px solid var(--edge)}
+.dg-project,.dg-ops,.bdg nav,.dg-foot{display:flex;align-items:center;gap:4px}
+.dg-project,.dg-ops{flex:1 1 0}
+.dg-project{flex-grow:1.35}
+.dg-ops{justify-content:flex-end;flex-shrink:0;min-width:max-content}
+.bdg .dg-brand{display:flex;gap:6px;align-items:center;padding:3px 8px 3px 0;flex-shrink:0}
+.dg-brand b{font-size:17px;letter-spacing:-.053em;font-weight:690}
+.dg-mark{color:var(--mint)}
+.bdg .dg-name{display:flex;align-items:center;font-size:14px;padding:7px 5px 7px 9px;font-weight:555;color:#e1e7ee;gap:7px;max-width:190px}
+.bdg .dg-name:before{content:"";height:19px;width:1px;background:#39414a;position:relative;left:-10px;flex-shrink:0}
+.bdg .dg-name span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bdg .dg-new{width:27px;min-height:27px;height:27px;border:1px solid #393f48;border-radius:7px}
+.bdg nav{background:#10141a;border-radius:11px;border:1px solid #343b45;padding:3px;flex:0 0 auto;gap:2px;position:relative;overflow-x:auto;scrollbar-width:none}
+.bdg nav .dg-b{font-size:13px;color:#b2bcca;padding:6px clamp(10px,1vw,18px);min-height:31px}
+.bdg .dg-start{margin:0 5px;padding-inline:15px}
+.dg-foot{flex:none;padding:0 14px;min-height:32px;gap:13px;background:#161b21;border-top:1px solid #272e37}
+.bdg .dg-foot .dg-b,.dg-local{font-size:12px;font-weight:465}
+.dg-foot .dg-i{width:14px;height:14px}
+.dg-local{display:inline-flex;align-items:center;gap:8px;color:#b5c0ce;white-space:nowrap}
+.dg-local i{width:7px;height:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 0 3px #70e5c014}
+.dg-split{flex:1 1 auto;min-height:0;display:flex;gap:8px;padding:8px}
+.dg-center,.dg-aside{border:1px solid var(--edge);background:var(--tile);border-radius:13px;overflow:hidden;display:flex;flex-direction:column}
+.dg-center{flex:1}
+.dg-aside{flex:0 0 clamp(334px,26.7vw,428px);background:#191d24}
+.dg-hiddenpanel .dg-aside,.dg-focus .dg-aside,.dg-focus .dg-head,.dg-focus .dg-foot,.dg-focus .dg-plotdock{display:none}
+.bdg .dg-mobile{display:none}
+.dg-surface{display:flex;flex-direction:column;height:100%;min-height:0}
+.dg-viewbar{border-bottom:1px solid var(--soft);padding:6px 12px;gap:9px;min-height:49px;background:#191e25}
+.dg-modes{overflow-x:auto;scrollbar-width:none;max-width:100%}
+.dg-world{position:relative;display:flex;flex:1;min-height:0;overflow:hidden}
+.dg-viewport{position:relative;flex:1;overflow:hidden;background-color:#11171d;background-image:radial-gradient(#a9b9cd26 .85px,transparent 1px),radial-gradient(ellipse at 48% 45%,#26344480 5%,#12192200 69%);background-size:21px 21px,100% 100%;background-position:center}
+.dg-art{position:absolute;inset:0 0 43px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.dg-art:active{cursor:grabbing}
+.dg-art[data-delta]:after{content:attr(data-delta);position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#0b1019e0;padding:7px 13px;border-radius:8px;font:12px Menlo,monospace;color:var(--mint)}
+.dg-art svg [data-aim]:hover{filter:brightness(1.17)}
+.dg-figure{display:block;width:100%;height:100%;overflow:hidden}
+.dg-float{position:absolute;inset:auto 15px 13px;display:flex;justify-content:space-between;gap:10px;align-items:center;pointer-events:none}
+.dg-float-left,.dg-dockbtn,.dg-layers{display:flex;align-items:center;gap:8px}
+.dg-float-left>span{color:#99a8b6;font-size:12px}
+.dg-float button,.dg-zoom{pointer-events:auto}
+.bdg .dg-dockbtn,.dg-layers{border:1px solid #3c4650;background:#1c232bee;box-shadow:0 2px 9px #050e193d;border-radius:9px;color:#dce5eb;backdrop-filter:blur(12px)}
+.dg-zoom,.dg-layers{gap:1px;padding:2px}
+.dg-zoom .dg-mini{width:31px;min-height:28px;height:28px}
+.dg-layers .dg-b{min-height:26px;font-size:12px;padding:4px 8px}
+.dg-tree{position:relative;z-index:2;flex:0 0 198px;background:#1b2028;border-right:1px solid var(--edge);padding:4px 11px 12px;overflow:auto}
+.dg-tree .dg-bar,.dg-aside-head,.dg-modal>.dg-bar{justify-content:space-between}
+.dg-tree .dg-bar{padding-left:7px}
+.dg-tree-group{border-top:1px solid var(--edge);padding:12px 0}
+.dg-tree-group h4{padding:0 7px 6px}
+.dg-tree-group .dg-b{justify-content:flex-start;width:100%}
+.bdg .dg-row{width:100%;font-size:13px;min-height:34px;padding:6px 8px;display:flex;align-items:center;color:var(--pale);gap:10px}
+.dg-row>span{margin-left:auto;text-align:right;font-size:12px;color:#a9b6c1}
+.dg-row.is-on{background:#60d9bb17;color:var(--mint)}
+.dg-plotdock{border-top:1px solid var(--edge);padding:1px 17px 10px;background:#171b22;flex:none}
+.dg-scopebar{gap:7px;margin:2px 0 4px}
+.dg-scopebar strong{font-weight:580;margin-right:7px}
+.dg-scopebar strong .dg-i{color:#88a0b4}
+.bdg .dg-play{background:#2d343e;color:#edf8fc}
+.dg-scopebar em{color:#d9e1eb;margin-right:5px}
+.dg-plot{display:flex;gap:16px;align-items:stretch;height:clamp(88px,14vh,150px)}
+.dg-channels{display:grid;min-width:122px;padding-bottom:17px}
+.dg-channels span{display:flex;align-items:center;gap:6px;color:var(--tint);font-size:12px;font-weight:530;line-height:1.1}
+.dg-channels span i{width:6px;height:6px;background:var(--tint);border-radius:2px;flex-shrink:0}
+.dg-channels b{margin-left:auto;color:var(--pale);font-size:11px}
+.dg-time{flex:1;position:relative}
+.dg-time svg{position:absolute;inset:0}
+.dg-time input[type=range]{position:absolute;inset:0;opacity:.001;height:100%;cursor:crosshair}
+.dg-time:focus-within{outline:2px solid var(--mint);outline-offset:2px}
+.dg-plot.large{height:clamp(165px,25vh,330px)}
+.dg-wirebar{border-top:1px solid var(--edge);padding:4px 20px 10px;flex-shrink:0;max-height:50%;overflow:auto}
+.dg-wirebar .dg-bar{flex-wrap:wrap}
+.dg-wire-hint{color:var(--pale);padding:2px 0;font-size:14px}
+.dg-wirebar details{margin-top:6px}
+.dg-ports{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.dg-lesson{display:flex;align-items:center;justify-content:space-between;padding:4px 17px;color:var(--mint);background:#14302b}
+
+/* Guide and selection */
+.dg-aside-head{display:flex;align-items:center;gap:4px;min-height:49px;padding:6px 10px;border-bottom:1px solid var(--soft)}
+.dg-aside-head .dg-b:not(.dg-mini){min-height:32px;padding-inline:9px}
+.bdg .dg-aside-head .dg-b.is-on{background:#303640;color:#f5f7f9}
+.dg-aside-head .is-on .dg-i{color:var(--mint)}
+.dg-ask{padding:10px 14px 14px;background:linear-gradient(transparent,#191d24 20%);flex-shrink:0}
+.dg-compose{border:1px solid #414b5c;background:#222832;box-shadow:inset 0 1px 0 #ffffff04,0 3px 11px #090f1826;border-radius:15px}
+.dg-compose:focus-within{border-color:var(--mint);box-shadow:0 0 0 2px #74efc515}
+.bdg .dg-compose textarea{font-size:14px;border:0;resize:none;border-radius:15px 15px 0 0;line-height:1.48;height:66px;padding:13px 14px 4px;background:transparent}
+.bdg .dg-compose textarea:focus-visible{outline:none;box-shadow:none}
+.dg-compose .dg-actions{padding:4px 9px 9px;gap:3px}
+.bdg .dg-compose .dg-light{font-size:12px;color:#aeb9c6;padding:0 4px}
+.dg-compose .dg-light svg{width:14px}
+.bdg .dg-compose .dg-primary{border-radius:50%;width:33px;height:33px}
+.dg-conversation,.dg-inspect{flex:1;overflow:auto;overscroll-behavior:contain;padding:20px 17px}
+.dg-conversation{display:flex;flex-direction:column;gap:18px}
+.dg-conversation>*{flex:none}
+.dg-prompt{align-self:flex-end;white-space:pre-wrap;max-width:91%;padding:11px 14px;border-radius:14px 14px 4px 14px;background:#2d3541;color:#f2f5fb;font-size:14.5px;line-height:1.47;overflow-wrap:anywhere}
+.dg-sender{color:var(--hi);font-size:13px;font-weight:610;display:flex;gap:8px;align-items:center}
+.dg-sender .dg-mark{width:24px;height:24px;border:1px solid #3d665b;background:#1d3a34;border-radius:7px;padding:2px}
+.dg-reply{display:grid;gap:11px}
+.dg-reply p{font-size:14.5px;color:#d7dfe8}
+.bdg .dg-result,.bdg .dg-finding,.dg-tool-list>button{display:flex;align-items:center;gap:11px;width:100%;padding:12px;font-size:14px;line-height:1.28;font-weight:540;color:var(--hi)}
+.bdg .dg-result{background:#20262f;border:1px solid #323b46;border-radius:11px}
+.bdg .dg-result:hover{background:#28313c;border-color:#4a5665}
+.dg-result .dg-i:last-child,.dg-finding>.dg-i,.dg-tool-list>button>.dg-i{margin-left:auto;color:#9daabd}
+.dg-badge{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#70dfba17;color:var(--mint);flex-shrink:0}
+.dg-badge.amber{color:var(--amber);background:#efa85418}
+.dg-badge.gray{color:#acb8c4;background:#717f971a}
+.dg-badge .dg-i{margin:0!important;color:inherit!important}
+.dg-result small,.dg-finding small,.dg-tool-list small{margin-top:4px}
+.dg-proposal{border:1px solid #3d655f;border-radius:13px;padding:14px;background:#1b292c}
+.dg-proposal>*+*{margin-top:10px}
+.dg-proposal .dg-sender{color:var(--mint);font-weight:550}
+.dg-compare{display:grid}
+.dg-compare>div{display:grid;grid-template-columns:1fr .9fr 1fr;gap:9px;align-items:center;line-height:1.36;font-size:13px;padding:7px 0;border-top:1px solid #43555680;overflow-wrap:anywhere}
+.dg-compare del{color:var(--muted);text-align:right;text-decoration-color:#8d9aa8}
+.dg-compare b{color:var(--mint);text-align:right}
+.dg-small-board{height:146px}
+.dg-inspect p{font-size:13.5px}
+.dg-part-top{display:grid;gap:12px}
+.dg-inputline,.dg-nudge{display:flex;align-items:center;gap:7px}
+.dg-inputline input{flex:1}
+.dg-section{margin:18px 0;border-top:1px solid var(--edge);padding-top:18px}
+.dg-section>*+*{margin-top:13px}
+.dg-section>.dg-row{margin-top:6px}
+.dg-section>.dg-out{width:100%}
+.dg-dl>div{display:flex;align-items:baseline;justify-content:space-between;gap:15px;padding:5px 0;font-size:13px}
+.dg-dl dt{color:var(--muted)}
+.dg-dl dd{color:#e1eaf2;text-align:right;overflow-wrap:anywhere}
+.dg-document{flex:1;overflow:auto;scrollbar-gutter:stable;scroll-behavior:auto}
+.dg-paper{max-width:1030px;margin:auto;padding:clamp(20px,3vw,58px)}
+.dg-paper>.dg-between:first-child{margin:0 0 25px;gap:14px}
+.dg-lead p{margin-top:9px;color:var(--muted);font-size:14px}
+.dg-form,.dg-rule{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.dg-formitem{display:grid;gap:6px;flex:1;min-width:110px}
+.dg-formitem>span{color:#b6c3d1;font-size:12.5px;font-weight:540}
+.dg-rule .dg-formitem:first-of-type{flex:1.24;min-width:156px}
+.dg-rule>em,.dg-rule>.dg-mini{margin-bottom:3px;width:31px;height:31px;display:flex;align-items:center;justify-content:center}
+.dg-rule>em{background:var(--tile2);font-size:15px;border-radius:8px}
+.dg-rule{display:grid;grid-template-columns:32px minmax(136px,1.25fr) minmax(112px,1fr) minmax(76px,.7fr) 34px}
+.dg-rule .dg-formitem{min-width:0!important}
+.dg-rule>.dg-mini{grid-column:5}
+.dg-section details[open] summary{margin-bottom:8px}
+.dg-hero,.dg-simhero,.dg-review-card{display:grid;align-items:center;gap:22px;grid-template-columns:1fr 1fr}
+.dg-hero p{margin-top:15px;color:#e1ebf7}
+.dg-photo{aspect-ratio:540/256.5;border-radius:13px;overflow:hidden;background:#273039;isolation:isolate}
+.dg-photo .dg-figure{width:100%;height:auto;aspect-ratio:540 / 256.5}
+.dg-budget{display:flex;align-items:center;justify-content:space-between;padding:16px 0 20px;gap:12px}
+.dg-budget strong{font-size:36px;line-height:1.26;letter-spacing:-.045em;font-weight:590;display:block;color:var(--hi)}
+.dg-budget span{font-size:13px;color:var(--muted)}
+.dg-budget>div:last-child{max-width:136px}
+.dg-budget small{margin-top:4px}
+.dg-stack{display:flex;align-items:stretch;height:6px;border-radius:6px;overflow:hidden;gap:2px}
+.dg-table{margin:16px 0;overflow-x:auto}
+.bdg table{border-collapse:collapse;font-size:13.5px;text-align:left;width:100%}
+.bdg :is(th,td){border-bottom:1px solid var(--edge);padding:14px 12px;white-space:nowrap}
+.bdg th{font-weight:520;color:var(--muted);font-size:13px}
+.bdg td small{margin-top:3px;font-size:11.5px}
+.bdg td:nth-child(2){color:var(--pale);white-space:normal;line-height:1.35;min-width:136px}
+.bdg :is(th,td):first-child{padding-left:0}
+.bdg :is(th,td):last-child{text-align:right;padding-right:1px;font-weight:600}
+.bdg td input:not([type=range]){width:90px;padding:7px;height:32px;font-size:13px}
+.bdg .dg-ref{display:flex;gap:7px;color:var(--mint);font-weight:600;min-height:26px;padding:1px}
+.dg-paper>.dg-sub+.dg-between{margin-top:24px}
+.dg-simhero{grid-template-columns:minmax(225px,1fr) 1fr;gap:26px;margin-bottom:19px}
+.dg-device{padding:11px 1px 0}
+.dg-device b{color:var(--mint)}
+.dg-slider+.dg-slider{margin-top:16px}
+.dg-slider .dg-between>em{font-size:13px;color:#e3edf4}
+.dg-slider .dg-between b{font-weight:540}
+.dg-slider b em{margin-right:10px}
+.dg-range{display:flex;align-items:center;gap:9px;margin-top:7px}
+.bdg .dg-range .dg-b{min-height:30px;font-size:12px;flex:auto;padding:6px 10px}
+.dg-choice{margin:14px 0;flex-wrap:wrap}
+.dg-big-scope{background:#10161c;border:1px solid #303b48;border-radius:12px;overflow:hidden}
+.dg-big-scope .dg-plotdock{border:0;background:transparent;padding-block:5px 14px}
+.dg-fault,.dg-good{display:flex;align-items:center;gap:10px;color:var(--amber);background:#ffb3630a;border:1px solid #fec57528;padding:14px 15px;border-radius:10px;margin:14px 0;flex-wrap:wrap}
+.dg-fault>div{margin-right:auto}
+.dg-fault small{margin-top:3px}
+.dg-good{background:#7fe9c909;border-color:#7fe9c92d;color:var(--mint)}
+.dg-good .dg-b{margin-left:auto}
+.dg-trace-compare{margin:18px 0}
+.dg-trace-row{display:flex;align-items:center;gap:2px;margin:6px 0}
+.dg-trace-row span{font-size:13px;width:40px}
+.dg-trace-row i{flex:1;height:13px;background:#303842;border-radius:2px}
+.dg-trace-row i.dg-high{background:var(--mint)}
+.dg-trace-row i.dg-off{background:var(--amber)}
+.dg-review-card{background:#14191f;border:1px solid var(--edge);padding:16px 20px 16px 0;border-radius:12px;grid-template-columns:minmax(170px,1fr) 1.4fr;margin-bottom:16px}
+.dg-review-card h3{font-size:17px;margin-bottom:9px;overflow-wrap:anywhere}
+.bdg .dg-finding{border-bottom:1px solid var(--soft);border-radius:0;padding:15px 4px}
+.dg-warning{color:var(--amber)!important}
+.dg-scrim{position:fixed;inset:0;display:grid;padding:20px;place-items:center;z-index:25;background:#04080bc4;backdrop-filter:blur(4px)}
+.dg-modal{background:#191e25;border:1px solid #3a444f;border-radius:18px;max-height:min(92vh,880px);max-height:min(92dvh,880px);width:min(486px,100%);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 26px 120px #0007;animation:dg-open .15s ease-out}
+.dg-modal.dg-roomy{width:min(790px,100%)}
+.dg-modal>.dg-bar{padding:14px 15px 13px 24px;border-bottom:1px solid var(--edge)}
+.dg-modal h2{font-size:20px;letter-spacing:-.03em}
+.dg-scroll{padding:20px 24px 25px;overflow:auto;overscroll-behavior:contain}
+.dg-scroll>*+*{margin-top:16px}
+.dg-tool-list{display:grid;gap:3px}
+.dg-tool-list button{background:#1c222b}
+.dg-tool-list button:hover{background:#29313b}
+.dg-roomy .dg-tool-list,.dg-gallery{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.dg-gallery{grid-template-columns:repeat(3,1fr);gap:12px}
+.dg-gallery button{display:flex;flex-direction:column;align-items:stretch;padding:8px 8px 13px;gap:7px;border:1px solid var(--edge);border-radius:12px}
+.dg-gallery .dg-photo{border-radius:7px;margin-bottom:4px}
+.dg-gallery b,.dg-gallery small{padding:0 4px}
+.dg-file{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;padding:28px 15px;background:#12171e;border:1px dashed #485667;border-radius:12px}
+.dg-file>.dg-i{color:var(--mint)}
+.bdg .dg-toast{display:flex;align-items:center;gap:12px;position:fixed;bottom:46px;left:50%;transform:translateX(-50%);background:#242d36;border:1px solid #485264;border-radius:12px;box-shadow:0 10px 50px #0006;z-index:50;padding:8px 9px 8px 16px;width:max-content;max-width:min(90vw,500px);font-size:14px;overflow-wrap:anywhere}
+.bdg .dg-toast.dg-warn{background:#332925;color:#ffd1a1;border-color:#86573a}
+@keyframes dg-open{from{transform:translateY(4px);opacity:.6}to{transform:translateY(0);opacity:1}}
+
+@media(min-width:1630px){
+ .bdg{font-size:15px}.dg-head{padding-inline:20px;min-height:64px}
+ .bdg nav .dg-b{font-size:14px}.dg-viewbar,.dg-aside-head{min-height:53px}
+ .dg-conversation,.dg-inspect{padding:24px 22px}
+ .dg-reply p,.dg-prompt{font-size:15px}
+ .dg-modes .dg-b{font-size:14px}
+}
+@media(max-width:1230px){
+ .dg-head{gap:9px;padding-inline:11px}
+ .bdg nav .dg-b{padding-inline:9px}
+ .dg-project,.dg-ops{gap:1px}
+ .dg-aside{flex-basis:320px}
+ .dg-project .dg-brand b{font-size:16px}.dg-project .dg-name{max-width:142px}
+ .dg-paper{padding:24px}
+ .dg-conversation,.dg-inspect{padding:16px 14px}
+ .dg-hero,.dg-simhero{gap:15px}
+ .dg-formitem{min-width:98px}
+}
+@media(min-width:961px) and (max-width:1110px){
+ .bdg .dg-history{display:none}
+ .dg-head .dg-brand b{display:none}
+ .dg-head .dg-name{max-width:117px}
+ .dg-viewbar{gap:4px;padding-inline:8px}
+ .bdg .dg-viewbar .dg-modes .dg-b{font-size:12px;padding-inline:8px}
+ .dg-float-left>span{display:none}
+ .dg-simhero{grid-template-columns:1fr 1fr}
+ .dg-foot{gap:7px}
+}
+@media(max-width:960px){
+ .dg-split{padding:6px;gap:0}
+ .dg-center{position:relative}
+ .dg-aside{display:none;position:absolute;right:6px;top:0;bottom:0;width:min(395px,calc(100% - 12px));z-index:12;box-shadow:-16px 0 55px #03050766}
+ .dg-split{position:relative}
+ .dg-drawer:not(.dg-focus) .dg-aside{display:flex}
+ .bdg .dg-mobile{display:inline-flex}
+ .dg-foot{min-height:39px;gap:11px;padding-inline:10px}
+ .dg-foot .dg-b{font-size:12px;padding:4px}
+ .dg-head{flex-wrap:wrap;gap:5px;padding:6px 11px}
+ .dg-head .dg-name{max-width:240px}
+ .dg-project{flex-grow:2}
+ .bdg nav{order:3;width:100%;justify-content:space-evenly;border:0;border-radius:9px;gap:1px}
+ .bdg nav .dg-b{flex:1 0 auto;padding-inline:10px}
+ .dg-ask{padding:8px 10px 10px}
+ .bdg .dg-foot [data-do="toggle-guide"]{font-weight:600;color:var(--mint);padding-inline:6px}
+ .dg-bar.dg-viewbar{padding-inline:7px;gap:3px}
+ .dg-float-left>span{display:none}
+ .dg-modes{padding:2px}
+ .bdg .dg-viewbar .dg-modes .dg-b{padding-inline:9px}
+ .bdg .dg-foot [data-do="classic:lab"],.bdg .dg-foot [data-do="commands"]{display:none}
+ .dg-scrim{padding:12px}
+}
+@media(max-width:690px){
+ .dg-head,.dg-split{padding:5px}
+ .dg-head{padding:6px 9px 5px}
+ .dg-head .dg-brand b{display:none}
+ .bdg .dg-brand{padding-right:2px}
+ .bdg .dg-name{font-size:14px;max-width:none;gap:4px;padding-left:6px}
+ .bdg .dg-name:before{display:none}
+ .dg-ops{gap:3px}.bdg .dg-start{padding-inline:10px;margin:0}
+ .bdg .dg-head .dg-history{display:none}
+ .bdg .dg-head .dg-new{border:0}
+ .bdg .dg-wide{display:none!important}
+ .bdg .dg-foot [data-do="history"]{font-size:11.5px}
+ .bdg nav{justify-content:flex-start}
+ .bdg nav .dg-b,.bdg .dg-viewbar .dg-modes .dg-b{min-height:31px;font-size:12px;padding:6px 7px}
+ .dg-viewbar{min-height:43px;padding-block:4px}
+ .dg-viewbar .dg-grow{display:none}
+ .dg-viewbar .dg-modes{flex:1}
+ .dg-viewbar .dg-modes .dg-b{flex:1 0 auto}
+ .dg-float{inset:auto 9px 9px}.dg-art{bottom:49px}
+ .dg-channels{min-width:102px}.dg-channels span{font-size:11px;gap:4px}
+ .dg-channels b{font-size:10px}
+ .dg-plot{gap:9px;height:96px}.dg-plot.large{height:171px}
+ .dg-plotdock,.dg-big-scope .dg-plotdock{padding:2px 9px 8px}
+ .dg-scopebar{gap:5px;font-size:12.5px}
+ .dg-scopebar strong{margin-right:1px}
+ .dg-scopebar em{font-size:11px;margin-right:0}
+ .dg-scopebar strong svg{display:none}
+ .bdg .dg-seg .dg-b{padding:5px 7px}
+ .dg-tree{position:absolute;inset:0 auto 0 0;width:min(240px,82%);box-shadow:10px 0 30px #060b1177}
+ .bdg :is(select,input:not([type=range]),textarea),.bdg .dg-compose textarea{font-size:16px}
+ .dg-conversation,.dg-inspect{padding:16px}
+ .dg-paper{padding:20px 14px}
+ .dg-paper>.dg-between:first-child{margin:0 0 17px}
+ .bdg h2{font-size:24px}
+ .dg-lead p{font-size:13px}
+ .dg-simhero,.dg-hero,.dg-review-card{grid-template-columns:1fr}
+ .dg-simhero .dg-photo,.dg-hero .dg-photo{max-width:410px;margin:auto}
+ .dg-review-card{padding:14px;gap:5px}
+ .dg-rule{grid-template-columns:16px minmax(80px,1fr) minmax(70px,1fr) 30px;gap:7px}
+ .dg-rule>em{background:transparent;width:16px}
+ .dg-rule>.dg-mini{grid-column:4;grid-row:1}
+ .dg-rule .dg-formitem:nth-of-type(3){grid-column:3;grid-row:2}
+ .dg-rule .dg-formitem:first-of-type{grid-column:2/4}
+ .dg-rule .dg-formitem:nth-of-type(2){grid-column:2;grid-row:2}
+ .dg-formitem{min-width:118px}
+ .dg-inputline{flex-wrap:wrap}
+ .dg-inputline input{min-width:min(200px,100%)}
+ .dg-choice{gap:5px}
+ .bdg .dg-fault{padding:12px 11px}
+ .dg-fault>div{flex:1 1 75%}
+ .dg-wirebar{padding:4px 12px 7px}
+ .dg-wire-hint{font-size:13px}
+ .dg-wirebar .dg-b{padding-inline:7px;font-size:12px}
+ .dg-ports{grid-template-columns:1fr 1fr}
+ .dg-roomy .dg-tool-list{grid-template-columns:1fr}
+ .dg-gallery{grid-template-columns:1fr 1fr;gap:9px}
+ .dg-modal>.dg-bar{padding:11px 12px 10px 16px}
+ .dg-modal h2{font-size:18px}
+ .dg-scroll{padding:15px}
+ .dg-scrim{padding:9px}
+ .dg-foot{gap:8px}
+ .dg-local{font-size:11.5px}
+ .dg-foot .dg-b{min-height:32px}
+}
+@media(max-width:405px){
+ .bdg nav .dg-b{font-size:11.5px;padding:6px 5px}
+ .bdg .dg-headsave{display:none}
+ .bdg .dg-scopebar .dg-mini{width:26px}
+ .dg-scopebar{gap:3px}
+ .dg-slider b em{margin-right:4px}
+ .bdg .dg-foot [data-do="history"] svg{display:none}
+ .dg-viewbar .dg-modes .dg-b svg{display:none}
+}
+@media(max-width:355px){
+ .dg-foot{gap:4px;padding-inline:8px}
+ .dg-scopebar strong{display:none}
+ .dg-gallery{grid-template-columns:1fr}
+ .dg-head{padding-inline:5px}
+ .bdg .dg-new{width:24px}
+ .dg-ports{grid-template-columns:1fr 1fr}
+}
+@media(max-height:610px){
+ .dg-head{min-height:43px;padding-block:4px}
+ .dg-plotdock{padding-top:0}.dg-plot:not(.large){height:76px}
+ .dg-foot{min-height:29px}.dg-split{padding-block:4px}
+ .dg-conversation,.dg-inspect{padding-block:12px}
+ .dg-wirebar{max-height:48%}
+}
+@media(max-height:525px){
+ .dg-world{min-height:230px}
+ .dg-surface{overflow:auto}
+ .dg-compose textarea{height:55px}
+ .dg-wirebar{max-height:none}
+}
+@media(prefers-reduced-motion:reduce){.bdg *{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.bdg .is-on{outline:2px solid Highlight}.bdg .dg-b{border:1px solid ButtonText}.dg-figure{forced-color-adjust:none}}
+@media print{.dg-aside,.dg-head,.dg-foot,.dg-scrim{display:none}.dg-shell,.dg-split,.dg-center,.dg-document{height:auto;overflow:visible}}
+
 </style></head>
-<body><svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs id="ohm-photo-defs"></defs></svg><a class="jump" id="jump" href="#heading">Use text view</a><main id="app" aria-label="BenchGuide"><div id="readerInfo" class="sr"></div><div aria-hidden="true" id="image"></div><video id="viewfinder" playsinline muted hidden></video><div id="overlay" aria-hidden="true" hidden></div><div id="controls"></div></main>
+<body><svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs id="ohm-photo-defs"></defs></svg><a class="jump" id="jump" href="#heading">Use text view</a><div id="designer" class="bdg" hidden></div>
+<div id="backToDesign" class="bdg" hidden><button type="button" class="dg-b">← Back to designer</button><span>Simulation workbench</span></div>
+<main id="app" aria-label="BenchGuide"><div id="readerInfo" class="sr"></div><div aria-hidden="true" id="image"></div><video id="viewfinder" playsinline muted hidden></video><div id="overlay" aria-hidden="true" hidden></div><div id="controls"></div></main>
 <div class="sr" id="announce" aria-live="polite"></div>
 <input id="picker" type="file" hidden accept=".asc,.cir,.sp,.spice,.net,.xml,.json,.txt,.kicad_sch,.vcd,.csv">
 <noscript>Enable JavaScript for the local circuit studio.</noscript>
@@ -18274,14 +18691,14 @@ function maskBG(g,b,f,m,mat,mode){
  for(const p of b.pads)solderBG(g,p.x,p.y,mat,p.no===1,flat)
  endE(g)
 }
-function boardBG(g,s,box){
- const f=s.e.product,a=stateBG(f),b=boardForF(f),mode=a.scene,selected=partBG(f)
+function boardBG(g,s,box,options={}){
+ const f=s.e.product,a=stateBG(f),b=boardForF(f),mode=options.mode||a.scene,selected=partBG(f)
  const mat=materialsBG(g),border=10
  const viewport={x:box.x+border,y:box.y+border,w:box.w-2*border,h:box.h-2*border}
- const m=cameraBG(b,f.view,viewport,f,mode)
+ const m=options.camera||cameraBG(b,f.view,viewport,f,mode)
  const {k,plane,project,depth,explode,flat}=m
  const stack=[...b.parts].sort((p,q)=>depth(p.mx,p.my)-depth(q.mx,q.my))
- stageE(g,box.x,box.y,box.w,box.h)
+ if(!options.camera)stageE(g,box.x,box.y,box.w,box.h)
  if(!flat){
     for(let i=8;i>=0;i--){
        const dif=.25*i
@@ -18312,7 +18729,7 @@ function boardBG(g,s,box){
     refs.push({ref:p.ref,cx,cy,r:Math.max(14,k*(p.type==='resistor'?8.5:5.7)),p,h})
  }
  if(mode==='case')shellBG(g,b,f,m,true)
- if(a.labels&&mode!=='case'){
+ if(!options.hideCallout&&a.labels&&mode!=='case'){
     const ref=refs.find(p=>p.ref===f.ref)
     const [x,y]=project(selected.mx,selected.my,explode+ref.h)
     const left=x<box.x+box.w*.51,dir=left?-1:1
@@ -18325,7 +18742,7 @@ function boardBG(g,s,box){
     g.mid(tx,ty,f.ref,13,'#ffffff',600,true)
     refs.push({ref:f.ref,cx:tx,cy:ty,r:22,h:0})
  }
- endE(g)
+ if(!options.camera)endE(g)
  s.sceneRegion={...box,refs}
  g.hit(box.x,box.y,box.w,box.h,'orbit','Select a part or drag to rotate. Use arrow keys to rotate and Home to reset.',4)
 }
@@ -19162,6 +19579,1919 @@ function renderBG(s,width,sim){
  return {w,h,svg:g.svg(h,sim),buttons:g.buttons,texts:g.texts,fields:g.fields}
 }
 
+const DockBG=(()=>{
+// The studio shares the validated device and board with the instrument and
+// assembly tools. The assistant, camera and temporary proposals stay local.
+const pages=['Brief','Parts','Schematic','Board','Simulate','Release']
+const views=['system','assembled','copper','exploded','case','wires']
+const product=u=>u.s.e.product
+const refLetter=i=>i?'B':'A'
+const round=(n,k=2)=>Number(n.toFixed(k))
+const dollars=cents=>'$'+(cents/100).toFixed(2)
+const inputName=(d,i)=>inputsF[d.lanes[i].id].title
+const outputName=d=>outputsF[d.output].title
+const viewName=v=>({assembled:'PCB',system:'System',copper:'Copper',exploded:'Exploded',case:'Case',wires:'Wire'})[v]
+const sizeOf=b=>mmF(b.w)+' × '+mmF(b.h)+' mm'
+const same=(a,b)=>stampF(a)===stampF(b)
+const target=f=>f.csv?.want?recordResultF(f):null
+const contextKey=f=>stampF([f.rev,f.d,f.pattern,f.csv?.text])
+const linkedParts=(f,key)=>boardForF(f).parts.filter(p=>p.pads.some(q=>q.net===key))
+const pinList=f=>boardForF(f).pads.filter(p=>p.ref[0]==='J')
+function endpoints(f){
+ return pinList(f).map(p=>{
+    const n=+p.ref.slice(1)-1,i=Math.floor(n/2),output=!!(n%2),letter=refLetter(i)
+    return {name:p.key,remote:(output?'ADC':'S')+letter+'.'+p.no,
+      port:output?'Controller '+letter:inputName(f.d,i),out:output,ground:p.no===2,i,net:p.net}
+ })
+}
+function harness(f){
+ return endpoints(f).map(p=>[p.name,p.remote])
+}
+// Terminal names are identities, not colors. Traverse the observed patch
+// cords and plated header nets independently of their expected partners.
+function inspect(f,wires){
+ const points=endpoints(f),labels=new Map(),expected=new Map(),used=new Set(),graph=new Map()
+ const connect=(a,b)=>{graph.get(a).push(b);graph.get(b).push(a)}
+ for(const p of points){
+   graph.set(p.name,[]);graph.set(p.remote,[])
+   labels.set(p.name,p);labels.set(p.remote,p);expected.set(p.remote,p.net)
+ }
+ const groups=new Map()
+ for(const p of points){
+   if(groups.has(p.net))connect(groups.get(p.net),p.name)
+   else groups.set(p.net,p.name)
+ }
+ requireBG(Array.isArray(wires)&&wires.length<=points.length,'Choose one cord per socket.')
+ for(const pair of wires){
+   requireBG(Array.isArray(pair)&&pair.length===2,'Choose a pair of terminals.')
+   const [a,b]=pair
+   requireBG(typeof a==='string'&&typeof b==='string'&&labels.get(a)?.name===a&&labels.get(b)?.remote===b&&!used.has(a)&&!used.has(b),'Use one free board pin and one free device pin.')
+   connect(a,b);used.add(a);used.add(b)
+ }
+ const missing=points.filter(p=>!used.has(p.name)),bad=[],nets={}
+ for(const p of points){
+   const q=[p.remote],seen=new Set()
+   for(const name of q){
+     if(seen.has(name))continue
+     seen.add(name)
+     for(const other of graph.get(name))if(!seen.has(other))q.push(other)
+   }
+   const from=[...seen].filter(k=>!expected.has(k)).map(k=>labels.get(k).net)
+   const net=from[0]||null
+   nets[p.remote]=net
+   if(net&&net!==expected.get(p.remote)){
+      const wire=wires.find(w=>w[1]===p.remote)
+      const reason=net==='GND'?'The signal is tied to the return.':p.ground?'The return would carry a signal.':'The controller would read the wrong signal.'
+      bad.push({wire,reason,net,wanted:p.net,point:p})
+   }
+ }
+ return {nets,missing,bad,complete:!missing.length&&!bad.length,points,
+   next:missing.length?points.find(p=>!used.has(p.name)&&!used.has(p.remote))||null:null}
+}
+function defaultBuild(f){
+ return {wires:harness(f),count:1,prices:{},bare:null}
+}
+function partKey(p){return [p.type,p.type==='header'?'2P':p.value,p.detail].join('/')}
+function stock(f,build){
+ const groups=new Map()
+ for(const p of boardForF(f).parts){
+    const key=partKey(p)
+    if(!groups.has(key))groups.set(key,{key,refs:[],p,price:build.prices[key]??Math.round(100*p.cost)})
+    groups.get(key).refs.push(p.ref)
+ }
+ const rows=[...groups.values()].map(r=>({...r,qty:r.refs.length*build.count,total:r.refs.length*build.count*r.price}))
+ const parts=rows.reduce((n,r)=>n+r.total,0),pcb=build.bare===null?null:build.bare*build.count
+ return {rows,parts,pcb,total:parts+(pcb??0)}
+}
+function sanitize(f,b){
+ checkKeysF(b,['count','bare','prices','wires'],'build plan')
+ const validPrice=n=>integerF(n,0,999999)
+ requireBG(integerF(b.count,1,1000)&&(b.bare===null||validPrice(b.bare)),'Use 1 to 1,000 boards and valid prices.')
+ requireBG(b.prices&&typeof b.prices==='object'&&!Array.isArray(b.prices),'Check the parts worksheet.')
+ const keys=new Set(boardForF(f).parts.map(partKey))
+ for(const [k,v] of Object.entries(b.prices))requireBG(keys.has(k)&&validPrice(v),'Check which prices match this board.')
+ inspect(f,b.wires)
+ return copyF(b)
+}
+const saveVersion='BenchGuide-design-1'
+function portable(u){
+ const f=product(u)
+ const body=JSON.stringify({format:saveVersion,workspace:JSON.parse(saveDeskBG(f).body),
+   build:sanitize(f,u.build),page:u.page,view:u.view},null,2)+'\n'
+ requireBG(new TextEncoder().encode(body).length<=8e6,'Use a smaller signal or export the project on its own.')
+ return {filename:'benchguide-design.json',mime:'application/json',body}
+}
+function restore(data){
+ checkKeysF(data,['format','workspace','build','page','view'],'design')
+ requireBG(data.format===saveVersion&&pages.includes(data.page)&&views.includes(data.view),'Check the workspace version and view.')
+ const f=openDeskBG(data.workspace)
+ return {f,build:sanitize(f,data.build),view:data.view,page:data.page}
+}
+function sheet(f,b){
+ const data=stock(f,b)
+ const out=[['Item','References','Specification','Boards','Total quantity','Unit USD','Subtotal USD','Price basis']]
+ for(const {p,refs,key,qty,price,total} of data.rows){
+    out.push([p.type,refs.join(' '),p.type==='header'?p.detail:p.value+' '+p.detail,b.count,qty,(price/100).toFixed(2),(total/100).toFixed(2),Object.hasOwn(b.prices,key)?'Entered':'Estimate'])
+ }
+ if(b.bare!==null)out.push(['Bare PCB','',sizeOf(boardForF(f)),b.count,b.count,(b.bare/100).toFixed(2),(data.pcb/100).toFixed(2),'Entered'])
+ out.push(['Subtotal','','Filter card only','','','',(data.total/100).toFixed(2),'No fabrication quote'])
+ return out.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n'
+}
+function checkContext(u){
+ const f=product(u)
+ return stampF([contextKey(f),u.build,stateBG(f).caseGap])
+}
+function currentReview(u){
+ return u.check?.id===checkContext(u)&&checkedF(product(u))?u.check:null
+}
+function verify(u){
+ const f=product(u),r=testWorkF(f),patch=inspect(f,u.build.wires),mechanical=caseBG(f)
+ const bad=target(f)?.errors.length??null
+ const results=[{key:'copper',title:'PCB connections',passed:r.board.passed,detail:r.board.issues[0]||r.board.nets.length+' nets reconstructed from both copper layers.'},
+   {key:'diagram',title:'Circuit plan',passed:r.signals.every(t=>t.equivalent),detail:r.signals.length+' input plans compared with their SPICE networks.'},
+   {key:'logic',title:'Controller timing',passed:r.logic.passed,detail:r.logic.problems?r.logic.problems+' of '+r.logic.total+' simulated cases failed.':r.logic.total+' simulated cases across component tolerances.'},
+   {key:'wires',title:'Virtual wiring',passed:patch.complete,detail:patch.bad[0]?.reason|| (patch.missing.length?patch.missing.length+' missing connections.':u.build.wires.length+' cords traced to the intended nets.')},
+   {key:'case',title:'Case clearance',passed:!mechanical.issues.length,detail:mechanical.issues[0]||'Nominal openings and pad clearance checked.'},
+   {key:'target',title:'Recorded goal',passed:bad==null?null:bad===0,detail:bad===null?'No desired output supplied.':bad+' of 400 samples differ at nominal values.'}]
+ u.check={id:checkContext(u),results,pass:results.every(r=>r.passed!==false)}
+ return u.check
+}
+function file(u,kind){
+ const f=product(u)
+ if(kind==='save')return portable(u)
+ if(kind==='bom')return {filename:'benchguide-parts.csv',mime:'text/csv',body:sheet(f,u.build)}
+ if(kind==='packet'){
+    const q=currentReview(u)
+    requireBG(q?.pass,'Run the checks and resolve findings before exporting the review.')
+    const files=dossierBG(f)
+    files['design.json']=portable(u).body
+    files['parts-budget.csv']=sheet(f,u.build)
+    files['virtual-wiring.json']=JSON.stringify({model:'Simulated connectors only',patch:u.build.wires,trace:inspect(f,u.build.wires).nets},null,2)
+    files['design-review.json']=JSON.stringify({revision:f.rev,simulation:true,physical:false,
+       checks:q.results,status:'draft reviewed'},null,2)
+    files['READ-ME-FIRST.txt']+='\nDESIGN REVIEW\n'+'Draft reviewed in simulation.'+
+       ' No manufacturing or power approval. Project traces assume correct virtual wiring. The patch exercise and user-entered parts budget are separate. Open design.json in the design workspace to resume.\n'
+    return {filename:'benchguide-draft-r'+f.rev+'.zip',mime:'application/zip',body:zipF(files)}
+ }
+ return ['cover','tray','vcd','proposal','stress'].includes(kind)?sendBG(f,kind):downloadF(f,kind)
+}
+function fresh(s){
+ const f=s.e.product
+ return {s,bound:f,topology:topology(f),base:contextKey(f),build:defaultBuild(f),page:'Board',view:'system',layer:'both',panel:'guide',
+   tree:false,tools:false,tab:'Guide',modal:'',draft:'',chat:[],patches:[],future:[],start:'',focusNet:'',locate:0,
+   trial:null,check:null,running:false,pop:'',error:'',help:false,plot:true,compact:false,drawer:false,
+   pose:{yaw:-15,tilt:48,zoom:1},shift:[0,0],log:[],older:[],picked:false,brief:null,scope:'volts'}
+}
+function synchronize(u){
+ const f=product(u),changed=f!==u.bound
+ if(changed){
+    const past=u.older
+    Object.assign(u,fresh(u.s),{older:past})
+ }
+ if(!changed&&contextKey(f)===u.base)return
+ u.check=u.trial=u.brief=null;u.future=[];u.running=false
+ u.base=contextKey(f);u.start=u.focusNet=''
+ const vars=new Set(boardForF(f).parts.map(partKey))
+ u.build.prices=Object.fromEntries(Object.entries(u.build.prices).filter(([k])=>vars.has(k)))
+ try{inspect(f,u.build.wires)}catch{u.build.wires=[];u.patches=[]}
+ if(!changed&&u.topology!==topology(f)){
+   u.build.wires=[];u.patches=[];u.view='wires'
+ }
+ u.topology=topology(f)
+}
+function topology(f){return stampF(f.d.lanes.map(l=>l.id))}
+function changedPatch(u,wires){
+ const f=product(u)
+ inspect(f,wires)
+ if(same(u.build.wires,wires)){u.start='';return}
+ u.patches=[...u.patches.slice(-31),u.build.wires]
+ u.build.wires=wires;u.start='';u.check=null;u.running=false
+}
+function chooseEnd(u,name){
+ const f=product(u)
+ requireBG(endpoints(f).some(p=>[p.name,p.remote].includes(name)),'Choose a terminal on this project.')
+ const cord=u.build.wires.find(w=>w.includes(name))
+ if(cord){changedPatch(u,u.build.wires.filter(w=>w!==cord));return}
+ if(!u.start){u.start=name;return}
+ if(u.start===name){u.start='';return}
+ requireBG(name.startsWith('J')!==u.start.startsWith('J'),'Connect a device pin to a board pin. Select the same pin to cancel.')
+ const pair=name.startsWith('J')?[name,u.start]:[u.start,name]
+ changedPatch(u,[...u.build.wires,pair])
+}
+
+// A small, explicit local language. Text never becomes executable code.
+// Route intent to the same view, reviewer and proposal engine as the buttons.
+function say(u,text,actions=[]){
+ u.chat=[...u.chat.slice(-29),{text,actions}]
+ reveal(u);u.scrollLast=true
+}
+function ask(u,text){
+ u.chat=[...u.chat.slice(-29),{text,me:true}]
+ u.panel='guide';u.draft='';u.scrollLast=true;u.drawer=true
+}
+function showPage(u,name){
+ requireBG(pages.includes(name),'Choose a stage.')
+ u.page=name;u.pop='';u.running=false;u.modal='';u.drawer=false
+ u.start='';u.focusNet='';u.shift=[0,0]
+ if(name!=='Board'&&name!=='Schematic')u.tree=false
+ if(name==='Brief')u.brief=copyF(product(u).d)
+}
+function showView(u,id){
+ requireBG(views.includes(id),'Choose a board view.')
+ showPage(u,'Board');u.view=id;u.locate=0
+ if(id==='wires')u.tree=false
+ if(['assembled','case','exploded','copper'].includes(id))stateBG(product(u)).scene=id
+}
+function components(text,f){
+ const d=copyF(f.d),used=new Set()
+ let tail=text.toLowerCase().replaceAll('µ','u').replaceAll('μ','u').replaceAll('ω','ohm')
+    .replace(/\b([rc])([12])\s*(?:to|=|:|at|is|with)?\s*(\d+(?:\.\d+)?|\.\d+)\s*(kohms?|k|ohms?|r|nf|uf|pf|mf|f)?\b/g,
+       (_,kind,num,value,unit)=>{
+          const ref=kind.toUpperCase()+num,l=d.lanes[num-1]
+          requireBG(!used.has(ref)&&l,'Check which part you mean. Use each reference just once.')
+          const map=kind==='r'?{kohm:1000,kohms:1000,k:1000,r:1,ohm:1,ohms:1}:{nf:1,uf:1000,pf:.001,mf:1e6}
+          requireBG(Object.hasOwn(map,unit),'Include units, for example “R1 to 12 kΩ” or “C1 to 470 nF”.')
+          used.add(ref);l[kind]=Number((+value*map[unit]).toPrecision(10))
+          return ' '
+       })
+ tail=tail.replace(/\b(\d+(?:\.\d+)?)\s*(ms|milliseconds?|s|seconds?)\b/g,(_,n,unit)=>{
+   requireBG(!used.has('wait'),'Choose a single hold time.')
+   used.add('wait');d.wait=round(+n*(unit.startsWith('m')?1:1000),6)
+   return ' '
+ })
+ if(!used.size)return null
+ const extra=tail.replace(/\b(please|can|you|use|make|set|let|change|update|my|the|and|to|a|at|hold|for|delay|then|wait|of|with|time|ms|new|give|me|use|instead|adjust)\b|[.,;?!\s]/g,'')
+ requireBG(!extra,'I can combine values and a wait, like “R1 15k and wait 180 ms”. Send other changes separately.')
+ return validDeviceF(d)
+}
+function requestTrial(u,next,label,kind='edit',note=''){
+ const f=product(u)
+ validDeviceF(next)
+ requireBG(kind==='new'||!same(f.d,next),'That already matches this revision.')
+ const now=boardForF(f),card=cardF(next),change=differenceF(f.d,next)
+ const compatible=kind!=='new'&&next.lanes.length===f.d.lanes.length&&next.lanes.every((l,i)=>l.id===f.d.lanes[i].id)
+ const replay=compatible&&f.csv?.want?replayF(next,f.csv):null
+ const result=reviewF(next)
+ const candidate=makeWorkF(next)
+ if(compatible)stateBG(candidate).caseGap=stateBG(f).caseGap
+ const fit=caseBG(candidate)
+ u.trial={base:contextKey(f),kind,next:copyF(next),label,note,card,replay,change,compatible,fit,
+    rule:result.logic,plan:result.signals.every(x=>x.equivalent),savedLength:round(now.length-card.length,3),
+    from:target(f)?.errors.length??null}
+ reveal(u);u.scrollLast=true;u.modal='';u.pop='';u.running=false
+}
+function newIdea(u,text){
+ const seed=ideaF(text)
+ requestTrial(u,seed.device,'Start '+seed.device.name,'new',seed.assumptions.filter(t=>!t.includes('Only the rule')).join(' ').replace('in Rule','in Brief'))
+}
+function projectSwitch(u,f,build,go='Board',view='system'){
+ const s=u.s,old=product(u)
+ requireBG(!s.live&&activeF(s),'Return to the simulator and disconnect the guide first.')
+ const session={f:old,build:u.build,page:u.page,view:u.view}
+ const older=[...u.older.filter(p=>p.f!==f).slice(-7),session]
+ pauseF(old);s.e.product=f
+ f.checked=null;stateBG(f);homeBG(f)
+ s.alert=s.note=''
+ Object.assign(u,fresh(s),{older,build:build||defaultBuild(f),page:go,view})
+ showPage(u,go)
+}
+function applyTrial(u){
+ const f=product(u),p=u.trial
+ requireBG(p&&p.base===contextKey(f),'The design or target changed. Preview the change again.')
+ requireBG(p.card.passed&&p.plan&&cardF(p.next).passed,'Resolve the layout or plan issues before applying.')
+ if(p.kind==='new'){
+    const next=makeWorkF(p.next)
+    if(p.preset)exampleBG(next)
+    const entry=u.chat.filter(q=>q.me).at(-1)
+    projectSwitch(u,next)
+    if(entry)u.chat=[entry]
+    say(u,'Created '+next.d.name+'. The system shows the full signal path. Try an input or review the circuit.',[['Try the inputs','page:Simulate'],['Review brief','page:Brief']])
+    return
+ }
+ if(p.kind==='fit'){
+    requireBG(same(targetBG(f)?.proposal,p.next),'The fit changed. Run the comparison again.')
+    keepMatchBG(f)
+ }else requireBG(modelChangeF(f,p.next,p.label,p.pattern??null),'No change to apply.')
+ synchronize(u)
+ u.trial=null;u.brief=copyF(f.d)
+ if(!p.compatible)showView(u,'wires')
+ const bad=target(f)?.errors.length
+ say(u,'Applied revision '+f.rev+'. '+(!p.compatible?'The sensor set changed. Reconnect the virtual leads.':bad!=null?'The signal now misses '+bad+' of 400 requested samples.':'The circuit and controller now use these settings.')+' Run a fresh review before export.',
+    !p.compatible?[['Connect the leads','view:wires']]:[['Check this revision','review'],['Undo change','undo']])
+}
+function matchTrial(u){
+ const f=product(u)
+ requireBG(f.csv?.want,'This project needs a four-second trace with a desired output. Import a CSV or create a goal in the timeline.')
+ const errs=target(f).errors
+ if(!errs.length){say(u,'Already on target at all 400 nominal samples. Check the tolerance cases before exporting.',[['Run the checks','review']]);return}
+ const a=stateBG(f),tab=a.tab
+ findMatchBG(f)
+ a.tab=tab
+ const match=targetBG(f)
+ if(!match?.proposal){
+   say(u,'The search did not find settings that pass every required corner. The design is unchanged. Inspect the mismatch or edit the timing goals.',[['Next difference','error'],['Timing goals','classic:tune']])
+   return
+ }
+ requestTrial(u,match.proposal,'Match the requested timing','fit','This combination matches this recording across the modeled tolerance corners. Try a different recording before relying on it.')
+ u.page='Simulate';u.scope='logic'
+}
+function explain(u,ref){
+ const f=product(u),b=boardForF(f),p=b.parts.find(q=>q.ref===ref)
+ requireBG(p,'Choose a reference in this project.')
+ setCardPartF(f,p.ref);u.picked=true;u.focusNet=''
+ const l=f.d.lanes[p.i],q=pointNowF(f)
+ const where=refLetter(p.i),summary=p.type==='resistor'?p.ref+' slows the current that charges C'+(p.i+1)+'. A larger resistance makes brief changes less likely to reach the controller.':
+    p.type==='capacitor'?p.ref+' stores charge. A larger capacitance smooths spikes and delays real changes.'+(l.polar?' Its positive lead goes to '+p.pads[0].net+'. The striped negative lead goes to GND.':' This part is nonpolar.'):
+    'Pin 1 on '+ref+' carries '+p.pads[0].net+'. Pin 2 is the shared signal return. '+(p.pads[0].net.endsWith('_IN')?'This is the sensor side.':'This is the controller side.')
+ const tau=round(l.r*l.c/1e6,3)
+ say(u,summary+' Input '+where+' has a nominal RC time of '+tau+' ms. The model reads '+q.volts[p.i].toFixed(3)+' V at '+q.ms+' ms.',[['Locate on PCB','view:assembled'],['See schematic','page:Schematic'],['Inspect '+ref,'part:'+ref]])
+}
+const hints=[['Edit R1','example:value'],['Match timing','fit'],['Try a new project','new']]
+function talk(u,text){
+ const f=product(u),raw=text.trim(),s=raw.toLowerCase()
+ requireBG(raw&&raw.length<=240,'Type a short request or choose a suggestion.')
+ ask(u,raw)
+ if(u.trial&&!/^(?:cancel|dismiss|discard)$/.test(s)){
+   say(u,'There is already a change to review. Apply or discard it first.');u.draft=raw;return
+ }
+ try{
+    if(/^(?:cancel|dismiss|discard)$/.test(s)){u.trial=null;say(u,'The current design is unchanged.');return}
+    if(/\b(mains|medical|charger|ignition|lithium|battery|inverter|relay|robot|solar|camera|raspberry|arduino|esp32|drone|wifi|wi-fi|wireless|bluetooth|sms|internet|motor|usb|heater|smoke|safety|fire)\b|\b\d+(\.\d+)?\s*volts?\b|\b\d+v\b/.test(s)){
+       say(u,'That needs hardware or connectivity beyond this local model. I can simulate one or two inputs, passive filters and a lamp, chime, flag or fan. Nothing here drives a device.',[['See examples','new'],['Import a circuit','classic:open']]);return
+    }
+    if(/^(?:help|what can you do|examples|commands)\??$/.test(s)){
+       say(u,'Try “A fan when temperature is above 28 °C”, “C1 to 470 nF”, “wait 200 ms”, “move R1 right”, “why C2?” or “show costs”. I use local rules. You review every design change.',hints);return
+    }
+    if(/^((please |can you )?(fix|match|fit|tune|optimise|optimize).*(timing|output|goal|trace|target|delay)|match|tune|repair timing|fix it)\??$/.test(s)){matchTrial(u);return}
+    if(/^(?:why\b.*\b(?:miss|failed?|wrong|late|early|mismatch)|why\??$|explain timing)/.test(s)&&target(f)?.errors.length){
+       const j=target(f).errors[0],q=target(f).trace[j]
+       say(u,'At '+q.ms+' ms the controller requests '+(q.on?'on':'off')+' but the target asks for '+(q.on?'off':'on')+'. The filter response and '+f.d.wait+' ms wait both affect this edge. I can test alternative values on the same input.',[['See that sample','error'],['Compare fixes','fit']]);return
+    }
+    const id=s.match(/\b([rcj]\d+)\b/)?.[1]?.toUpperCase()
+    if(id&&/\b(what|why|role|locate|find|where|show|explain|inspect|highlight)\b/.test(s)){
+       explain(u,id);return
+    }
+    const move=s.match(/^(?:please )?move ([rcj]\d+) (up|down|left|right)(?: (\d+) (?:steps?|cells?))?$/)
+    if(move){
+       const ref=move[1].toUpperCase(),[dx,dy]={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[move[2]],n=+(move[3]||1)
+       requireBG(refsF(f.d).includes(ref)&&integerF(n,1,16),'Use a part from the list and 1–16 steps.')
+       requestTrial(u,shiftedF(f.d,ref,n*dx,n*dy),'Move '+ref+' '+move[2]);return
+    }
+    if(/\b(shorten|compact|optimise|optimize|autoroute|auto-route)\b.*\b(board|tracks?|copper|routes?|layout|pcb)\b/.test(s)){shorten(u);return}
+    if(/^(\b(?:please|can you|open|go to|show me|show|view|see|review|switch to|let me see|the|my)\b\s*)*(the )?(schematic|circuit|case|housing|3d|pcb|board|system|connections|wiring|wires|copper|parts|bill of materials|bom|budget|price|costs?|code|output|simulation|simulate|waveform|signals?|export|release|files|test|brief|design|breadboard|ad2|bench|history)[.!?]?$/.test(s)||/^how much (does|will) (this|it) cost\??$/.test(s)){
+       if(/breadboard|ad2|bench|code/.test(s)){
+          say(u,'This opens a dedicated tool with the current project.',[[/code/.test(s)?'Controller code':'Open tool',/code/.test(s)?'code':/breadboard/.test(s)?'practice':'classic:lab']]);return
+       }
+       if(/\bhistory/.test(s)){u.modal='history';return}
+       if(/\b(price|parts|bill|bom|budget|cost)/.test(s)){
+          showPage(u,'Parts')
+          const a=stock(f,u.build)
+          say(u,dollars(a.total)+' for '+u.build.count+' filter '+(u.build.count===1?'card':'cards')+' with current estimates.'+(a.pcb===null?' Enter a bare PCB price to include it.':' Includes your PCB price.')+' External devices and labor are separate.',[['Edit prices','page:Parts']]);return
+       }
+       if(/\b(wir|connection)/.test(s))showView(u,'wires')
+       else if(/housing|case/.test(s))showView(u,'case')
+       else if(/copper/.test(s))showView(u,'copper')
+       else if(/system/.test(s))showView(u,'system')
+       else if(/\b(3d|board|pcb)/.test(s))showView(u,'assembled')
+       else showPage(u,/schematic|circuit/.test(s)?'Schematic':/export|release|files/.test(s)?'Release':/brief|design/.test(s)?'Brief':'Simulate')
+       say(u,'Opened '+(u.page==='Board'?viewName(u.view):u.page)+' for '+f.d.name+'.');return
+    }
+    if(/^(?:run|check|run the tests|check the design|run checks|test my board)$/.test(s)){showPage(u,'Release');const r=verify(u);say(u,r.pass?'This draft passed the applicable simulation checks.':'I found items to review. Open the failed checks for a next step.');return}
+    if(/^(?:undo|redo|revert)$/.test(s)){undo(u,s==='redo');say(u,'Reopened the design as revision '+f.rev+'. Review checks need to run again.');return}
+    const rename=raw.match(/^(?:rename|call) (?:it |this |project |my project )?(?:to )?(.+)$/i)
+    if(rename){const d=copyF(f.d);d.name=rename[1];requestTrial(u,d,'Rename the design');return}
+    const out=s.match(/^(?:please )?(?:switch|change|replace|use|make) (?:the |a |an |it |output |to |with |flag |lamp |fan |bell )*(lamp|led|chime|bell|fan|flag)(?: instead)?[.!]?$/)
+    if(out){const next=copyF(f.d);next.output=({chime:'bell',led:'lamp'})[out[1]]||out[1];requestTrial(u,next,'Change the output');return}
+    const add=s.match(/^(add|remove) (?:a |an |the )?([a-z ]+?)(?: sensor| switch)?[.!]?$/)
+    if(add){
+       const key=Object.keys(inputsF).find(k=>[k,inputsF[k].short.toLowerCase(),inputsF[k].title.toLowerCase()].includes(add[2]))
+       requireBG(key,'Use a known input, such as light, motion, door or soil.')
+       const next=copyF(f.d)
+       if(add[1]==='add'){
+          requireBG(next.lanes.length<2,'There are already two inputs. In Brief, choose which one to replace.')
+          next.lanes.push(laneF(key));next.logic='all'
+       }else{
+          const i=next.lanes.findIndex(l=>l.id===key)
+          requireBG(next.lanes.length===2&&i>=0,'Keep at least one input. Choose the one you want to remove.')
+          next.lanes.splice(i,1);next.logic='single';next.moves={};next.locked=[]
+       }
+       requestTrial(u,next,'Change the inputs','edit','Review the updated rule. This resets the patch cords.');return
+    }
+    if(id||/^(?:please )?(?:change|wait|set|delay|hold|use|make|adjust)\b.*\b(?:delay|hold|ms|milliseconds?|seconds?)\b/.test(s)||/^(?:please )?(?:wait|hold|delay)\b/.test(s)){
+       const d=components(raw,f)
+       if(d){requestTrial(u,d,'Update the circuit');return}
+    }
+    newIdea(u,raw)
+ }catch(err){say(u,err.message||'Try a named component or start with an example.',[['Show commands','commands'],['Build with menus','page:Brief']])}
+}
+function shorten(u){
+ const f=product(u),next=autoCardF(f.d)
+ if(same(next,f.d)){say(u,'The local search found no shorter valid route with the current locks. Copper length is '+boardForF(f).length+' mm.');return}
+ requestTrial(u,next,'Shorten the copper','layout','Parts with locks stay in place. Check the new port positions before applying.')
+}
+function undo(u,redo){
+ const f=product(u)
+ revisionBG(f,redo);synchronize(u);u.trial=null;u.picked=false
+}
+
+// Orthographic bench. Only the filter card uses exported dimensions.
+// Outboard transducers and the readout represent the virtual IO model.
+const green='#65e3bc',violet='#baa4ff',orange='#ffbd77',light='#eff4f8',dim='#a0adbb'
+const color=i=>i?violet:green
+function stage(g,w,h,name='scene'){
+ const body=g.body.replaceAll('bgmetal',name+'-metal').replace(/(?:id="|url\(#)clip(\d+)/g,(_,n)=>_.replace('clip',name+'-clip'))
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" class="dg-figure">${body}</svg>`
+}
+function group(g,name){
+ g.add('<g data-aim="'+esc(name)+'" style="cursor:pointer">')
+}
+function glass(g,x,y,w,h,r=1.4){
+ g.rect(x-.3,y-.3,w+.6,h+.6,'#0e191e',r,'#cad7d9',.12)
+ g.rect(x,y,w,h,'#091015',r,'#0e1f22',.1)
+ g.path(`M${x+.28} ${y+h*.8}V${y+r}Q${x+.28} ${y+.28} ${x+r} ${y+.28}H${x+w*.83}Z`,'none',0,'#ffffff09')
+}
+function bolt(g,x,y,mat,r=1){
+ g.circle(x,y,r*1.18,'#121e21')
+ g.circle(x,y,r,mat.aluminium,'#a0b2b8',.12)
+ g.circle(x,y,r*.65,'#40525d')
+ g.line(x-r*.42,y+r*.42,x+r*.42,y-r*.42,'#14242b',.3*r)
+}
+function led(g,x,y,c){
+ g.circle(x,y,.94,'#10131c')
+ g.circle(x,y,.72,c,'#242f39',.08)
+ g.circle(x-.21,y-.22,.26,'#ffffffbb')
+}
+function housing(g,m,x,y,w,h,mat,skin){
+ for(let n=4;n>=0;n--){
+    m.plane(g,-2.8)
+    g.rect(x+1-n*.59,y+2-n*.57,w+n*1.1,h+n*1.1,'#02050724',1+n*.52)
+    endE(g)
+ }
+ prismBG(g,m,x,y,w,h,-1,2,['#0a1116','#0c1013','#233742','#313b43'])
+ prismBG(g,m,x,y,w,h,1,.36,['#cba35a','#967b46','#967b46','#ffeeba'])
+ prismBG(g,m,x,y,w,h,1.36,2.1,skin)
+ m.plane(g,3.46)
+ g.rect(x+.17,y+.17,w-.34,h-.34,skin[3],.6,'#bde7fb77',.12)
+ g.line(x+.4,y+.33,x+w-.4,y+.33,'#ddf6fa88',.1)
+ for(const i of [x+1.5,x+w-1.5])for(const j of [y+1.5,y+h-1.5])bolt(g,i,j,mat,.61)
+ endE(g)
+}
+function devicePort(g,m,x,y,z=3.5){
+ prismBG(g,m,x-1.7,y-1.7,3.4,3.4,z,2,['#263136','#10161f','#12171c','#1b2027'])
+ m.plane(g,z+2)
+ g.rect(x-.88,y-.88,1.76,1.76,'#0e0e0b',.12,'#f1be5b',.25)
+ endE(g)
+}
+function virtualSource(g,m,mat,p,i,l,q){
+ const {x,y:cy}=p,y=cy-7,w=22
+ group(g,'source:'+i)
+ if(l.id==='soil'){
+   m.plane(g)
+   for(const v of [cy-4.25,cy+4.25]){
+      g.path(`M${x+1} ${v-2.2}H${x-10}l-3 2.2 3 2.2H${x+1}Z`,'#697f76',.2,'#142120')
+      for(let k=-1.45;k<2;k+=.93){
+         g.line(x-9.8,v+k,x+2,v+k,mat.pin,.55)
+         g.line(x-11,v+k,x-9.6,v+k,'#f8cb66',.59)
+      }
+   }
+   endE(g)
+ }
+ const paint=i?['#24468a','#1d2a4e','#132346','#3454a4']:['#0c5a57','#122f32','#082328','#146969']
+ housing(g,m,x,y,w,14,mat,paint)
+ m.plane(g,3.49)
+ g.path(`M${x+5} ${y+3}h5l1.7 1.7h7m-12 6.3h4.2l1.4 -1.4h6.4`,'#ffffff36',.21)
+ for(let t=0;t<4;t++){
+    g.rect(x+11.82+t*1.27,cy-2.74,.68,5.46,mat.aluminium,.15)
+    g.rect(x+11.68+t*1.27,cy-2.32,.95,4.64,'#2c343c',.12)
+ }
+ g.rect(x+11.3,cy-2.1,5.56,4.2,'#111b22',.33,'#556366',.08)
+ g.circle(x+12,cy-1.4,.28,'#99a2a4')
+ silkBG(g,x+14.1,cy+.49,'BG',1.52,'#718593')
+ silkBG(g,x+10.5,y+12.8,'IN '+refLetter(i),1.52,'#dfeddf')
+ led(g,x+14.75,y+1.86,readColor(l,q.drive[i]))
+ endE(g)
+ const cx=x+6.18
+ if(l.id==='light'||l.id==='sound'||l.id==='motion'){
+   const dark=l.id==='sound',lens=l.id==='motion'
+   const ring=dark?mat.aluminium:lens?'#e9f8fb':'#e5b68b'
+   const [tx,ty]=m.project(cx,cy,7.7),r=m.k*4.2
+   const [,base]=m.project(cx,cy,3.5)
+   ovalBG(g,tx,base,r,r*m.v0,'#141c27')
+   g.rect(tx-r,ty,r*2,base-ty,dark?mat.aluminium:lens?'#b9d4d4':'#ba7733')
+   ovalBG(g,tx,ty,r,r*m.v0,ring,'#4b4647',.15*m.k)
+   m.plane(g,7.71)
+   if(dark){
+      g.circle(cx,cy,3.23,'#232b36')
+      for(let n=0;n<12;n++)g.circle(cx+2.2*Math.cos(n*.524),cy+2.2*Math.sin(n*.524),.41,'#080d15')
+      g.circle(cx,cy,1.2,'#090f14')
+   }else if(lens){
+      for(let n=0;n<15;n++)g.circle(cx+2.82*Math.cos(n*.419),cy+2.82*Math.sin(n*.419),.54,'#d3eff2','#bdd8da',.07)
+      g.circle(cx,cy,1.95,'#fff')
+   }else{
+      g.circle(cx,cy,3.69,'#f2d8ad','#fff1cf',.14)
+      g.path(`M${cx-2.73} ${cy-1.6}v3.36h1.18v-4.2h1.12v5.13h1.13v-5.13h1.12v4.2H${cx+2.93}v-3.36`,'#aa4629',.5)
+   }
+   endE(g)
+ }else{
+   const metal=l.id==='push'||l.id==='door'
+   prismBG(g,m,cx-3.53,cy-3.5,7,7,3.6,1.62,['#374955','#17262e','#2d3538',metal?'#abb8bc':'#18252a'])
+   m.plane(g,5.23)
+   if(metal){
+      for(const i of [-2.72,2.72])for(const j of [-2.72,2.72])bolt(g,cx+i,cy+j,mat,.33)
+      g.circle(cx,cy,2.31,'#0a151a')
+      g.circle(cx-.23,cy-.25,2.04,q.drive[i]>.5?'#91291c':'#fa6339')
+   }else{
+      for(let a=-2.4;a<2.5;a+=1.6)for(let b=-2.4;b<2.5;b+=1.6)g.circle(cx+a,cy+b,.38,mat.aluminium)
+      silkBG(g,cx,cy+.55,l.id==='heat'?'°C':l.id==='level'?'H2O':'',1.6,light)
+   }
+   endE(g)
+ }
+ for(const sy of [cy-2,cy+2])devicePort(g,m,x+w-2.05,sy)
+ endE(g)
+}
+function readColor(l,v){return (l.side==='high'?v>=l.trip/inputsF[l.id].max:v<=l.trip/inputsF[l.id].max)?'#a2ff96':'#7e6760'}
+function readerUnit(g,m,mat,x,y,b,f,q,complete){
+ const w=33,h=Math.max(34,b.h-2),mid=x+w/2
+ group(g,'code')
+ housing(g,m,x,y,w,h,mat,['#3d515d','#1c2a34','#132029','#52616c'])
+ prismBG(g,m,x+5.25,y+2.1,w-7.25,h-4.2,3.5,4.5,['#293943','#111e26','#0d2029','#273640'])
+ m.plane(g,8)
+ const left=x+5.25,iw=w-7.25,c=left+iw/2
+ g.rect(left+.26,y+2.34,iw-.52,h-4.68,'#25323b',.7,'#7a8990',.15)
+ silkBG(g,c,y+6.5,'BENCHGUIDE',2.04,'#e1e8eb')
+ glass(g,left+2,y+8.6,iw-4,h-20)
+ const glow=complete?(q.on?green:orange):'#84909c'
+ const cy=y+h/2-.6
+ const label=complete?(q.on?'ON':'OFF'):'—'
+ silkBG(g,c,y+12.8,outputName(f.d).toUpperCase(),1.82,'#a2b3bf')
+ silkBG(g,c,cy+2.25,label,h>39?6.8:4.6,glow)
+ if(h>39){
+   const start=left+4,high=y+h-14
+   g.path(`M${start} ${high}h3.8v-3.2h4.4v3.2h5.1v-3.2h4.4`,glow,.45)
+ }
+ for(let i=0;i<6;i++)g.rect(left+2.57+1.72*i,y+h-8.57,.9,3.83,'#0b131b',.38,'#455667',.11)
+ g.circle(left+iw-6.05,y+h-6.8,3.24,'#0e1e24')
+ g.circle(left+iw-6.05,y+h-6.8,2.83,mat.aluminium)
+ g.circle(left+iw-6.05,y+h-6.8,2.2,'#2d404b')
+ g.line(left+iw-6.05,y+h-6.8,left+iw-4.62,y+h-8.33,glow,.42)
+ led(g,left+2.75,y+4.5,glow)
+ for(const [i] of f.d.lanes.entries())silkBG(g,x+2.54,12+20*i-5,refLetter(i),1.86)
+ endE(g)
+ for(const [i] of f.d.lanes.entries())for(const t of [-2,2])devicePort(g,m,x+2.61,12+20*i+t)
+ endE(g)
+}
+function cord(g,m,p,a,b){
+ const base=color(p.i)
+ const dark=p.ground
+ const [x,y]=a,[u,v]=b,k=m.k
+ const arc=(dx,dy)=>{
+   const z=(u-x)*.38
+   return `M${x+dx} ${y+dy}C${x+z+dx} ${y+dy-9*k} ${u-z+dx} ${v+dy-11*k} ${u+dx} ${v+dy}`
+ }
+ g.path(arc(.25*k,3.6*k),'#02060c40',k*1.6)
+ g.path(arc(0,0),dark?'#050c12':'#091414',k*1.57)
+ g.path(arc(0,0),dark?'#394453':p.i?'#8264d7':'#13b58b',k*1.32)
+ g.path(arc(-k*.09,-k*.22),dark?'#657681':base,k*.74)
+ g.path(arc(-k*.16,-k*.31),'#ffffff57',k*.21)
+ for(const [cx,cy] of [a,b]){
+    g.rect(cx-.91*k,cy-.16*k,1.82*k,1.95*k,'#0b121b',.35*k)
+    ovalBG(g,cx,cy,.91*k,.46*k,'#465562')
+    ovalBG(g,cx,cy,.67*k,.34*k,dark?'#28303b':base)
+ }
+}
+function pickLine(g,x,y,label,value,tx,ty,tint,id){
+ const w=Math.max(label.length*7.5,value.length*8)+26
+ tx=clip(tx,w/2+5,g.w-w/2-5)
+ group(g,id)
+ const sx=tx+(tx<x?.42:-.42)*w
+ g.path(`M${x} ${y}L${sx} ${ty}H${tx}`,'#9eabb6a3',1.2)
+ g.circle(x,y,3.6,tint,'#111c24',1.5)
+ g.rect(tx-w/2,ty-20,w,40,'#172027f2',8,'#42505b',1)
+ g.mid(tx,ty-7,label,12,light,590)
+ g.mid(tx,ty+8,value,12,tint,560,true)
+ endE(g)
+}
+function renderScene(u,w=920,h=480){
+ const f=product(u),b=boardForF(f),g=new Canvas(w),q=pointNowF(f)
+ const system=u.view==='system',flat=u.view==='copper'
+ const v=system?u.pose:f.view
+ const mode=flat?({both:'copper',front:'front',back:'back'})[u.layer]:system?'assembled':u.view
+ const a=stateBG(f),box={x:0,y:0,w,h}
+ const margin=Math.min(w*.045,h*.07)
+ let delta=u.shift
+ let m
+ const tilt=v.tilt*Math.PI/180,ang=v.yaw*Math.PI/180
+ if(system){
+    const firstX=-41,lastX=b.w+14,right=lastX+33
+    const width=right-firstX+14,depth=Math.max(b.h,37)
+    const cos=Math.cos(ang),sin=Math.sin(ang),v0=Math.sin(tilt),v1=Math.cos(tilt)
+    const spanX=Math.abs(cos)*width+Math.abs(sin)*depth
+    const spanY=(Math.abs(sin)*width+Math.abs(cos)*depth)*v0+15*v1
+    const k=Math.min((w-2*margin)/spanX,(h-2*margin)/spanY)*v.zoom
+    const midX=(right+firstX-14)/2,midY=b.h*.5
+    const ox=w/2+delta[0]-k*(cos*midX-sin*midY)
+    const oy=h/2+delta[1]-k*((sin*midX+cos*midY)*v0-5*v1)
+    const depthAt=(x,y)=>sin*x+cos*y
+    const project=(x,y,z=0)=>[ox+(cos*x-sin*y)*k,oy+(depthAt(x,y)*v0-z*v1)*k]
+    const plane=(ctx,z=0)=>ctx.add('<g transform="matrix('+[cos*k,sin*v0*k,-sin*k,cos*v0*k,ox,oy-z*k*v1].join(' ')+')">')
+    m={k,v0,v1,depth:depthAt,project,plane,flat:false,explode:0,dx:0,dy:0}
+    const mat=materialsBG(g)
+    const cords=inspect(f,u.build.wires),ends=new Map()
+    const extras=[]
+    for(const [i,l] of f.d.lanes.entries()){
+       const x=firstX+(l.id==='soil'?0:-3),y=12+20*i
+       extras.push({x:x+11,y,paint:()=>virtualSource(g,m,mat,{x,y},i,l,q)})
+       for(const p of cords.points.filter(r=>r.i===i)){
+          const cp=p.out?lastX+2.61:x+19.95,cy=y+(p.ground?2:-2)
+          ends.set(p.remote,m.project(cp,cy,6.1))
+       }
+    }
+    const yc=(b.h-Math.max(34,b.h-2))/2
+    extras.push({x:lastX+16,y:b.h/2,paint:()=>readerUnit(g,m,mat,lastX,yc,b,f,q,cords.complete)})
+    extras.push({x:b.w*.5,y:b.h*.5,paint:()=>boardBG(g,u.s,box,{camera:m,mode,hideCallout:true})})
+    extras.sort((p,r)=>depthAt(p.x,p.y)-depthAt(r.x,r.y))
+    for(const v of extras)v.paint()
+    for(const [pin,remote] of u.build.wires){
+       const p=b.pads.find(r=>r.key===pin),node=cords.points.find(r=>r.remote===remote)
+       cord(g,m,node,m.project(p.x,p.y,13.5),ends.get(remote))
+    }
+    if(a.labels&&v.zoom<=1.16&&!u.turning){
+       for(const [i,l] of f.d.lanes.entries()){
+          const [x,y]=m.project(firstX+10,12+20*i,3)
+          const dir=i?1:-1
+          const val=unitF(l,q.drive[i])
+          const y1=clip(y+dir*(k*10+31),24,h-24)
+          if(Math.abs(y1-y)>31)pickLine(g,x,y,inputsF[l.id].title,val,x-15,y1,color(i),'source:'+i)
+       }
+    }
+ }else{
+    const box={x:delta[0]+margin,y:delta[1]+margin,w:w-margin*2,h:h-margin*2}
+    m=cameraBG(b,v,{x:box.x+10,y:box.y+10,w:box.w-20,h:box.h-20},f,mode)
+    boardBG(g,u.s,box,{camera:m,mode})
+ }
+ if(u.focusNet&&u.view!=='case'){
+    m.plane(g,.07)
+    for(const t of b.tracks.filter(v=>v.net===u.focusNet&&(!flat||mode==='copper'||(mode==='front'?!v.side:v.side)))){
+       g.line(t.x1,t.y1,t.x2,t.y2,orange,.53)
+    }
+    for(const p of b.pads.filter(p=>p.net===u.focusNet))g.circle(p.x,p.y,1.91,'none',orange,.44)
+    endE(g)
+ }
+ u.canvas={w,h,k:m.k,flat,points:u.s.sceneRegion.refs}
+ return stage(g,w,h)
+}
+
+// Selectable nets and parts share one set of reference designators.
+function diagram(u,w=940,h=452){
+ const f=product(u),d=f.d,b=boardForF(f),g=new Canvas(w),q=pointNowF(f)
+ const zoom=u.schematicZoom||1
+ const s=Math.min((w-48)/830,(h-20)/(d.lanes.length>1?402:244))*zoom
+ const y0=d.lanes.length===1?0:97
+ g.add(`<g transform="translate(${w/2+u.shift[0]} ${h/2+u.shift[1]}) scale(${s}) translate(-415 0)">`)
+ for(const [i,l] of d.lanes.entries()){
+    const y=i*194-y0-22,letter=refLetter(i)
+    const pinIn='J'+(1+2*i),pinOut='J'+(2+2*i),res='R'+(1+i),cap='C'+(1+i)
+    const A=letter+'_IN',B=letter+'_OUT',ink='#dae1e6',blue=color(i)
+    const line=(x1,y1,x2,y2,c=ink,t=2)=>g.line(x1,y+y1,x2,y+y2,c,t)
+    const mark=(x,dy,t,c=ink,z=13)=>g.mid(x,y+dy,t,z,c,580,true)
+    mark(96,-52,inputName(d,i),blue,14)
+    mark(732,-52,'Controller '+letter,blue,14)
+    const wire=(key,cb)=>{
+       const c=u.focusNet===key?orange:key==='GND'?'#77909c':blue
+       group(g,'net:'+key);cb(c,(x0,y0,x1,y1)=>{
+         line(x0,y0,x1,y1,'transparent',22);line(x0,y0,x1,y1,c,u.focusNet===key?3.6:2.2)
+       });endE(g)
+    }
+    wire(A,(c,draw)=>{draw(101,0,277,0);mark(197,-17,A,c);mark(197,17,q.drive[i].toFixed(3)+' V',dim,12)})
+    wire(B,(c,draw)=>{
+       draw(355,0,727,0);draw(497,0,497,37);g.circle(497,y,4,c)
+       mark(604,-17,B,c);mark(604,17,q.volts[i].toFixed(3)+' V',dim,12)
+    })
+    wire('GND',(c,draw)=>{
+       draw(101,34,101,86);draw(101,86,727,86);draw(727,86,727,34);draw(497,51,497,98)
+       g.circle(497,y+86,4,c)
+       for(let j=0;j<3;j++)line(481+j*5,98+j*5,513-j*5,98+j*5,c)
+       mark(548,101,'GND',c)
+    })
+    const symbol=(ref,x,dy,w,h,fn)=>{
+       group(g,'part:'+ref)
+       g.rect(x,y+dy,w,h,f.ref===ref?'#253444':'#1a2029',7,f.ref===ref?orange:'#414f5b',1.2)
+       fn();endE(g)
+    }
+    for(const [r,x,direction] of [[pinIn,101,-1],[pinOut,727,1]]){
+       symbol(r,x-17,-16,34,67,()=>{
+          for(const j of [0,1]){
+             g.circle(x,y+34*j,5,'#0b161d',j?'#90a6b1':blue,2)
+             mark(x+direction*30,34*j,j+1,dim)
+          }
+          mark(x+direction*62,15,r)
+       })
+    }
+    symbol(res,270,-40,92,80,()=>{
+       mark(316,-24,res)
+       g.path('M270 '+y+'h10l6 -9 12 18 12 -18 12 18 12 -18 12 18 6 -9h10',ink,2.2)
+       mark(316,25,fmtRF(l.r),blue,12)
+    })
+    symbol(cap,467,23,60,43,()=>{
+       line(497,23,497,38);line(480,38,514,38);line(480,49,514,49);line(497,49,497,66)
+       if(l.polar)mark(480,30,'+',orange,13)
+    })
+    mark(419,36,cap)
+    mark(419,54,fmtCF(l.c),blue,12)
+    if(i===0&&d.lanes.length===2)g.line(0,1,830,1,'#37424f',1,'5 6')
+ }
+ endE(g)
+ u.canvas={w,h,k:s,flat:false,points:[]}
+ return stage(g,w,h,'diagram')
+}
+function patchLayout(u){
+ const f=product(u),{points,bad,missing,complete}=inspect(f,u.build.wires),d=f.d
+ const single=d.lanes.length===1,w=810,h=single?270:434,g=new Canvas(w)
+ const positions=new Map()
+ const cardTop=single?30:28,cardBottom=h-cardTop
+ g.rect(244,cardTop,322,cardBottom-cardTop,'#113a37',17,'#377f70',1.5)
+ g.mid(405,cardTop+24,'Filter board',15,light,620)
+ for(const [i,l] of d.lanes.entries()){
+   const base=single?135:127+i*178,c=color(i),sym=refLetter(i)
+   const node=(x,y,w,h,label,detail)=>{
+      g.rect(x,y,w,h,'#202934',12,'#475565',1.3)
+      g.mid(x+w/2,y+20,label,14,light,620)
+      g.mid(x+w/2,y+h-16,detail,12,c,570,true)
+   }
+   node(8,base-84,162,168,inputName(d,i),'Source '+sym)
+   node(640,base-84,162,168,'Controller '+sym,'Virtual ADC')
+   const row=points.filter(p=>p.i===i)
+   for(const p of row){
+      const x=p.out?542:268,y=base+(p.ground?24:-24)
+      positions.set(p.name,[x,y]);positions.set(p.remote,[p.out?658:152,y])
+      const align=p.out?-1:1
+      g.mid(x+align*45,y,p.name,14,'#e1ebeb',560,true)
+      g.mid((p.out?658:152)-align*52,y,p.ground?'GND':p.out?'ADC '+sym:'SIG '+sym,13,dim,540,true)
+   }
+   g.path(`M344 ${base-24}h24l7 -7 10 14 10 -14 10 14 10 -14 6 7h45`,c,2.2)
+   g.line(344,base+24,466,base+24,'#88a4b5',2)
+   g.line(441,base-24,441,base-5,c,2)
+   g.line(429,base-5,453,base-5,c,2)
+   g.line(429,base+4,453,base+4,c,2)
+   g.line(441,base+4,441,base+24,'#88a4b5',2)
+   g.mid(392,base-47,fmtRF(l.r),12,light,520,true)
+   g.mid(400,base,fmtCF(l.c),12,light,520,true)
+   if(i===0&&!single)g.line(253,216,557,216,'#51877a',1,'6 6')
+ }
+ for(const [a,b] of u.build.wires){
+   const [x0,y0]=positions.get(a),[x1,y1]=positions.get(b),line=points.find(p=>p.name===a)
+   const wrong=bad.some(item=>item.wire[0]===a)
+   const c=wrong?'#ff8e7f':line.ground?'#95a9b5':color(line.i)
+   const dx=Math.sign(x1-x0),curve=`M${x0} ${y0}C${x0+dx*59} ${y0-36} ${x1-dx*59} ${y1-36} ${x1} ${y1}`
+   group(g,'end:'+a)
+   g.path(curve,'#111821',10);g.path(curve,c,6)
+   if(wrong)g.path(curve,'#892423',2.1,'none','4 5')
+   endE(g)
+ }
+ for(const [name,[x,y]] of positions){
+    const p=points.find(p=>p.remote===name||p.name===name)
+    const selected=u.start===name,joined=u.build.wires.some(w=>w.includes(name))
+    group(g,'end:'+name)
+    const tint=bad.some(item=>item.wire.includes(name))?'#ff8a79':p.ground?'#adbac6':color(p.i)
+    g.circle(x,y,selected?19:12,selected?orange:'#151922',selected?light:tint,2)
+    g.circle(x,y,6,joined?tint:'#0a1016','#ccd4d985',1)
+    g.circle(x,y,22,'transparent')
+    endE(g)
+ }
+ u.canvas={w,h,flat:false,points:[],ports:positions}
+ return stage(g,w,h,'wires')
+}
+// A 10 ms step plot is drawn from the controller trace. A target is only
+// meaningful when the recorded drive is selected.
+function waveform(u,large=false){
+ const f=product(u),trace=traceForF(f),recorded=f.mode==='recorded'&&f.csv?.want
+ const raw=u.scope==='logic',t=recorded?target(f):null
+ const rows=f.d.lanes.map((l,i)=>({title:inputsF[l.id].short,c:color(i),get:q=>raw?+q.gates[i]:q.volts[i]}))
+ rows.push({title:outputName(f.d),c:orange,get:q=>+q.on})
+ if(t&&large)rows.push({title:'Goal',c:'#a1b8cf',get:(q,i)=>f.csv.rows[i].want})
+ const w=800,step=large?69:28,h=rows.length*step+18,g=new Canvas(w)
+ for(let i=0;i<=8;i++){
+    const x=i*w/8
+    g.line(x,0,x,h-17,'#35404b',1,'3 4')
+    g.mid(clip(x,15,783),h-6,(i/2)+' s',11,dim,500,true)
+ }
+ for(let j of t?.errors||[])g.rect(j*2,0,2,h-17,'#fa8d542a')
+ const legend=[]
+ for(const [i,r] of rows.entries()){
+    const base=(i+1)*step-5
+    const at=(q,n)=>base-(step-10)*clip(r.get(q,n),0,1)
+    let path=''
+    for(let j=0;j<trace.length;j++){
+       const y=round(at(trace[j],j),3)
+       path+=(j===0?'M0 '+y:'V'+y)+'H'+(j+1)*2
+    }
+    g.line(0,base,800,base,'#93a2b322',1)
+    g.path(path,r.c,large?2.4:1.9)
+    const v=r.get(trace[f.at],f.at),str=(!raw&&i<f.d.lanes.length)?v.toFixed(3)+' V':v?'High':'Low'
+    legend.push(`<span style="--tint:${r.c}"><i></i>${esc(r.title)}<b>${str}</b></span>`)
+ }
+ const x=(f.at+.5)*2
+ g.line(x,0,x,h-16,'#eceff4',1.35)
+ g.path(`M${x-4} 0h8l-4 5Z`,'none',0,light)
+ const art=stage(g,w,h,'time').replace('xMidYMid meet','none')
+ return `<div class="dg-plot ${large?'large':''}"><div class="dg-channels">${legend.join('')}</div><div class="dg-time">${art}<input aria-label="Signal sample" type="range" data-range="sample" min="0" max="399" value="${f.at}" aria-valuetext="${trace[f.at].ms} milliseconds"></div></div>`
+}
+
+// Native controls stay readable at browser zoom. Every gesture has a
+// keyboard or button equivalent in the same workspace.
+const paths={
+  plus:'M12 5v14M5 12h14',minus:'M5 12h14',check:'m4 12 5 5L20 6',x:'M6 6l12 12M18 6 6 18',
+  down:'m6 9 6 6 6-6',up:'m6 15 6-6 6 6',next:'m9 6 6 6-6 6',left:'m11 5-7 7 7 7M4 12h16',
+  right:'m13 5 7 7-7 7M20 12H4',enter:'M12 20V4m-7 7 7-7 7 7',
+  play:'m7 4 13 8-13 8Z',pause:'M8 5v14m8-14v14',
+  reset:'M3 11a9 9 0 1 1 2.5 7M3 4v7h7',
+  undo:'M4 9h11a5.5 5.5 0 1 1 0 11H9M9 4 4 9l5 5',
+  redo:'M20 9H9a5.5 5.5 0 1 0 0 11h6M15 4l5 5-5 5',
+  zoom:'M10.5 18A7.5 7.5 0 1 1 10.5 3a7.5 7.5 0 1 1 0 15M16 16l5 5',
+  fit:'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5',expand:'M4 9V4h5m6 0h5v5M4 15v5h5m11-5v5h-5M10 10 4 4m16 0-6 6M4 20l6-6m4 0 6 6',
+  graph:'M2 12h5l3-8 4 16 3-8h5',box:'m12 2 9 5v10l-9 5-9-5V7Zm0 20V12l9-5M3 7l9 5M8 5l8.5 4.5',
+  shell:'M3 18l9 4 9-4m-18-5 9 4 9-4m-9-11 9 5-9 5-9-5Z',
+  patch:'M4 10V4h6v6Zm10 10v-6h6v6ZM7 10v4q0 3 3 3h4M10 7h4q3 0 3 3v4',
+  aperture:'M12 4a8 8 0 1 0 0 16 8 8 0 1 0 0-16Zm0-2v4m0 12v4M2 12h4m12 0h4m-10-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4',
+  tree:'M5 4h5v5H5zM14 15h6v5h-6zM7 9v6q0 2.5 3 2.5h4M14 6h6M14 10h6',
+  grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  board:'M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2zM7 9h5v6H7zM16 8h1m-1 4h1m-1 4h1M9 7v2m0 6v2',
+  tag:'M4 4h8l9 9-8 8-9-9Zm5 4h.01',
+  back:'M19 6 9 12l10 6zM5 5v14',forward:'M5 6l10 6-10 6zM19 5v14',
+  menu:'M4 6h16M4 12h16M4 18h16',panel:'M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2zM14 4v16',
+  clock:'M12 3a9 9 0 1 1-9 9M3 5v6h6M12 7v5l4 2',
+  edit:'M4 20l4-1L21 6l-3-3L5 16ZM15 6l3 3M12 20h8',
+  folder:'M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v2H6L3 20zm0 14h16l3-9',
+  save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',share:'M12 15V3m-5 5 5-5 5 5M4 12v8h16v-8',
+  code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+  pin:'M8 3h8v5l3 6H5l3-6Zm4 11v7',wire:'M4 5h3v4H3V5Zm13 10h4v4h-4zM5 9v5a3 3 0 0 0 3 3h9m-3-12h6m-3-3v6',
+  tune:'M3 8h5m4 0h9M3 16h9m4 0h5M8 5h4v6H8zM12 13h4v6h-4Z',
+  cap:'M2 12h8m4 0h8M10 5v14m4-14v14',res:'M1 12h4l2-5 3 10 4-10 3 10 2-5h4',
+  book:'M12 6Q8 3 3 5v14q5-2 9 1 4-3 9-1V5q-5-2-9 1v14',
+  log:'M6 4h12q2 0 2 2v14H4V6q0-2 2-2ZM8 9h8m-8 4h8m-8 4h5',
+  chat:'M3 6q0-2 2-2h14q2 0 2 2v9q0 2-2 2h-8l-6 4v-4q-2 0-2-2ZM7 9h10m-10 4h6',
+  help:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20Zm-3 7a3 3 0 1 1 5 2.3q-2 1.2-2 2.7m0 3h.02',
+  warn:'M12 3 1.8 21h20.4ZM12 9v5m0 3v.1',info:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20Zm0 9v5m0-9v.1',
+  axis:'m12 3 4 4m-4-4L8 7m4-4v18m-4-4 4 4 4-4M3 12h18M7 8l-4 4 4 4m10-8 4 4-4 4',
+  attach:'M8 13 16 5a3 3 0 0 1 4 4L9 20a5 5 0 0 1-7-7L13 2m3 7-8 8',
+  repair:'M14 4a5 5 0 0 0-3 7L3 19l2 2 8-8a5 5 0 0 0 7-3l-4 1-3-3z',
+  globe:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20ZM2 12h20M12 2q-9 10 0 20 9-10 0-20',
+  bottom:'M4 10v9h16v-9M8 9l4 4 4-4m-4 4V2'
+}
+function icon(name,size=17){
+ if(!name)return ''
+ return `<svg class="dg-i" width="${size}" height="${size}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${name==='pause'?3.5:1.75}" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[name]}"${name==='play'?' fill="currentColor"':''}/></svg>`
+}
+const brand=`<svg aria-hidden="true" class="dg-mark" width="29" height="29" viewBox="0 0 32 32" fill="none"><path d="M7 26V5h12a5.5 5.5 0 0 1 0 11h-5m4 0h2a5.5 5.5 0 1 1 0 11h-6" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13.9" cy="16" r="3" fill="currentColor"/><circle cx="7" cy="26" r="3.1" fill="#ffc67c"/></svg>`
+const quote=v=>esc(String(v)).replaceAll('"','&quot;').replaceAll("'",'&#39;')
+const btn=(id,label,symbol='',cls='',disabled=false,title='')=>`<button type="button" data-do="${quote(id)}" class="dg-b ${cls}"${title?' title="'+quote(title)+'"':''}${!label?' aria-label="'+quote(title)+'"':''}${disabled?' disabled':''}>${icon(symbol)}${label?'<span>'+esc(String(label))+'</span>':''}</button>`
+const mini=(id,sym,name,cls='',disabled=false)=>btn(id,'',sym,'dg-mini '+cls,disabled,name)
+const on=bool=>bool?'is-on':''
+const lead=(text,copy='')=>`<div class="dg-lead"><h2>${esc(text)}</h2>${copy?'<p>'+esc(copy)+'</p>':''}</div>`
+const pairs=rows=>`<dl class="dg-dl">${rows.map(([k,v])=>`<div><dt>${esc(String(k))}</dt><dd>${esc(String(v))}</dd></div>`).join('')}</dl>`
+const line=(label,sym='')=>`<h3>${icon(sym)}${esc(label)}</h3>`
+const section=(title,html,rest='')=>`<section class="dg-section ${rest}">${line(title)}${html}</section>`
+const links=(actions,cls='dg-link')=>`<div class="dg-actions">${actions.map(([label,id,sym])=>btn(id,label,sym,cls)).join('')}</div>`
+const inp=(key,label,value,opts='')=>`<input data-field="${quote(key)}" aria-label="${quote(label)}" value="${quote(value)}" ${opts}>`
+const sel=(key,title,current,items)=>`<select data-change="${key}" aria-label="${quote(title)}">${items.map(([id,label])=>`<option value="${quote(id)}"${current===id?' selected':''}>${esc(label)}</option>`).join('')}</select>`
+const partIcon=p=>p.type==='resistor'?'res':p.type==='capacitor'?'cap':'board'
+function header(u){
+ const f=product(u)
+ return `<header class="dg-head"><div class="dg-project">
+ <button type="button" class="dg-brand" data-do="project" aria-label="BenchGuide project menu">${brand}<b>BenchGuide</b></button>
+ <button type="button" class="dg-name" data-do="project" aria-label="Projects, ${quote(f.d.name)}"><span>${esc(f.d.name)}</span>${icon('down',14)}</button>
+ ${mini('new','plus','New project','dg-new')}</div>
+ <nav aria-label="Design stages">${pages.map(v=>btn('page:'+v,v,'',on(u.page===v)).replace('<button ',u.page===v?'<button aria-current="page" ':'<button ')).join('')}</nav>
+ <div class="dg-ops">${mini('undo','undo','Undo design change','dg-history',!f.past.length)}${mini('redo','redo','Redo design change','dg-history',!stateBG(f).redo.length)}
+ ${mini('save','save','Save a local design','dg-headsave')}
+ ${btn('run',u.running?'Pause':'Run',u.running?'pause':'play','dg-primary dg-start')}
+ ${mini('tools','grid','All tools')}</div></header>`
+}
+function footer(u){
+ const f=product(u),b=boardForF(f),review=currentReview(u)
+ const pill=review?review.pass?'Checked in simulation':'Review findings':'Run checks'
+ return `<footer class="dg-foot"><span class="dg-local"><i></i>Simulation only</span>
+ ${btn('history','Revision '+f.rev,'clock','dg-flat')}
+ ${btn('page:Parts',b.parts.length+' parts · '+dollars(stock(f,u.build).total),'','dg-flat dg-wide')}
+ <span class="dg-grow"></span>
+ ${btn('classic:lab','Bench & AD2','graph','dg-flat dg-wide')}
+ ${btn('open','Import','folder','dg-flat dg-wide')}
+ ${btn('review',pill,review?.pass?'check':'log','dg-flat dg-wide')}
+ ${btn('commands','Shortcuts','help','dg-flat dg-wide')}
+ ${btn('toggle-guide',u.collapsed?'Show guide':u.drawer?'Hide guide':'Guide','chat','dg-flat dg-mobile')}
+ </footer>`
+}
+function tree(u){
+ const f=product(u),b=boardForF(f)
+ if(!u.tree)return ''
+ return `<aside class="dg-tree"><div class="dg-bar"><strong>Project</strong>${mini('tree','x','Close project panel')}</div>
+ ${f.d.lanes.map((l,i)=>`<div class="dg-tree-group"><h4><em style="color:${color(i)}">${refLetter(i)}</em>${esc(inputsF[l.id].title)}</h4>
+ ${b.parts.filter(p=>p.i===i).map(p=>`<button type="button" class="dg-row ${on(f.ref===p.ref&&!u.focusNet)}" data-do="part:${p.ref}">${icon(partIcon(p))}<strong>${p.ref}</strong><span>${esc(p.value)}</span></button>`).join('')}</div>`).join('')}
+ <div class="dg-tree-group"><h4>Networks</h4>${b.nets.map(n=>btn('net:'+n,n,'patch',on(n===u.focusNet))).join('')}</div>
+ ${btn('practice','Breadboard','grid','dg-flat')}</aside>`
+}
+function render(u){
+ const name=product(u).d.name
+ const main=u.page==='Brief'?briefPage(u):u.page==='Parts'?partsPage(u):u.page==='Simulate'?simulationPage(u):u.page==='Release'?releasePage(u):surface(u)
+ return `<div class="dg-shell${u.collapsed?' dg-hiddenpanel':''}${u.drawer?' dg-drawer':''}${u.focus?' dg-focus':''}">
+   ${header(u)}
+   <div class="dg-split"><main class="dg-center" aria-label="${quote(name+' '+u.page)}">${main}</main>${sidebar(u)}</div>
+   ${footer(u)}
+   ${u.modal?dialog(u):''}
+   ${u.error||u.notice?`<div class="dg-toast ${u.error?'dg-warn':''}" role="${u.error?'alert':'status'}">${icon(u.error?'warn':'info')}<div>${esc(u.error||u.notice)}</div>${mini('close-toast','x','Dismiss message')}</div>`:''}
+ </div>`
+}
+
+function partName(p){
+ return p.type==='header'?p.value:p.type==='resistor'?'Resistor':'Capacitor'
+}
+function welcome(u){
+ const f=product(u),b=boardForF(f),t=target(f),bad=t?.errors.length
+ const ready=inspect(f,u.build.wires).complete
+ const notes={
+    Brief:'Choose what your device reacts to and what it should do. Preview the rule before you change the circuit.',
+    Parts:'These parts go on the input card. Enter prices from your own supplier and the quantity you need.',
+    Schematic:'Follow one signal from its input header through the resistor and capacitor to the controller. Pick a line to trace its whole network.',
+    Board:'Drag to look around. Select a sensor to try an input, or a part to see what it does.',
+    Simulate:'Move the time cursor to inspect the controller at each 10 ms step. Change an input to try a new scenario.',
+    Release:'Run the plan, timing, wiring and clearance checks together. Every finding stays with the draft.'
+ }
+ const source=u.page==='Board'&&u.view==='system'
+ const intro=source?'The two sides of the green board connect the virtual inputs to the readout.':notes[u.page]
+ const prompt=`<div class="dg-prompt">${esc(describe(f.d))}</div>`
+ const mismatch=bad?`<button class="dg-result" type="button" data-do="error"><span class="dg-badge amber">${icon('graph',19)}</span><span><b>Timing needs a look</b><small>${bad} of 400 samples differ</small></span>${icon('next',15)}</button>`:''
+ const generated=`<div class="dg-reply"><div class="dg-sender">${brand}BenchGuide</div>
+ <p>${esc(source?intro:notes[u.page])}</p>
+ ${u.page==='Board'&&source?`<button type="button" class="dg-result" data-do="view:assembled"><span class="dg-badge">${icon('board',19)}</span><span><b>${esc(f.d.name)}</b><small>${b.parts.length} parts · ${sizeOf(b)}</small></span>${icon('next',15)}</button>`:''}
+ ${!ready?`<p>Check the virtual leads before a run.</p>${btn('view:wires','Check wiring','wire','dg-out') }`:mismatch}
+ </div>`
+ let choices=bad&&ready?[['Compare a fix','fit','tune'],['Explain the miss','why']]:[['Try inputs','page:Simulate','graph'],['Run checks','review','check']]
+ if(u.page==='Board'&&u.view==='wires')choices=[['Show next wire','hint','wire'],['Start over','clear']]
+ if(u.page==='Brief')choices=[['Browse examples','new','grid'],['Open a circuit','classic:open']]
+ if(u.page==='Parts')choices=[['Shorten routes','shorten','board'],['Save costs','download:bom','save']]
+ if(u.page==='Release')choices=[['Run checks','review','check'],['Save design','save','save']]
+ if(u.page==='Schematic')choices=[['Explain '+f.ref,'explain','book'],['Find on PCB','view:assembled']]
+ return prompt+generated+(u.chat.length?'':links(choices,'dg-chip'))
+}
+function describe(d){
+ const match=presetsF.find(p=>same(d,presetF(p[0])))
+ if(match)return match[2]
+ const when=d.lanes.map(l=>describeLaneF(l)).join(d.logic==='all'?' and ':' or ')
+ return outputsF[d.output].on+' when '+when+(d.wait?' for '+timeF(d.wait):'')+'.'
+}
+function trialCard(u){
+ const p=u.trial,f=product(u)
+ if(!p)return ''
+ const create=p.kind==='new'
+ const valid=p.card.passed&&p.plan
+ const warnings=[...p.card.issues,...p.fit.issues,...(p.rule.passed?[]:[p.rule.problems+' timing cases fail. Inspect the rule before release.'])]
+ const details=p.change.filter(d=>!d.label.endsWith('pin 1')||p.kind==='layout'||p.label.startsWith('Move'))
+ const after=`<div class="dg-compare">
+   ${details.map(d=>`<div><span>${esc(d.label)}</span><del>${esc(d.from)}</del><b>${esc(d.to)}</b></div>`).join('')}
+   ${p.replay?`<div><span>Misses</span><del>${p.from}</del><b>${p.replay.errors.length} / 400</b></div>`:''}
+   ${p.savedLength?`<div><span>Copper</span><del>${round(boardForF(f).length,1)}</del><b>${round(p.card.length,1)} mm</b></div>`:''}
+ </div>`
+ return `<article class="dg-proposal">
+  <div class="dg-sender">${icon('tune')}Preview</div><h3>${esc(p.label)}</h3>
+  ${create?`<p>${esc(sentenceF(p.next))}</p>${miniBoard(p.next)}<div class="dg-sub">${p.card.parts.length} parts · ${sizeOf(p.card)} · ${dollars(Math.round(100*p.card.cost))}</div>`:after}
+  ${p.note?'<p class="dg-sub">'+esc(p.note)+'</p>':''}
+  ${warnings.length?`<p class="dg-warning">${esc(warnings[0])}</p>`:''}
+  <div class="dg-actions">${btn('accept',create?'Create project':'Apply change','check','dg-primary',!valid)}${btn('discard','Discard','','dg-flat')}</div>
+ </article>`
+}
+function guide(u){
+ const live=u.chat.map(m=>m.me?`<div class="dg-prompt">${esc(m.text)}</div>`:
+ `<div class="dg-reply"><div class="dg-sender">${brand}BenchGuide</div><p>${esc(m.text)}</p>${m.actions?.length?links(m.actions,'dg-chip'):''}</div>`).join('')
+ return `<div class="dg-conversation" data-scroll="chat">
+  ${welcome(u)}${live}${trialCard(u)}
+ </div>
+ <div class="dg-ask">
+  <div class="dg-compose"><textarea aria-label="Ask BenchGuide" data-field="request" rows="2" maxlength="240" placeholder="Describe a device or ask for a change…">${esc(u.draft)}</textarea>
+  <div class="dg-actions">${mini('open','attach','Open design, circuit or trace')}${btn('commands','Local guide','help','dg-light')}<span class="dg-grow"></span>${mini('send','enter','Send request','dg-primary')}</div></div>
+ </div>`
+}
+function inspector(u){
+ const f=product(u),p=partBG(f),pins=stagePinsBG(f,p),b=boardForF(f),l=f.d.lanes[p.i]
+ const partPick=sel('selected','Selected component',p.ref,b.parts.map(a=>[a.ref,a.ref+' · '+partName(a)]))
+ if(u.focusNet){
+   const members=linkedParts(f,u.focusNet)
+   return `<div class="dg-inspect">${section(u.focusNet,`<p>These pads share a connection on the passive card.</p>${members.map(v=>btn('part:'+v.ref,v.pads.filter(q=>q.net===u.focusNet).map(q=>q.key).join(', ')+' · '+partName(v),partIcon(v),'dg-out')).join('')}`)}
+    ${btn('unnet','Clear highlight','x')}</div>`
+ }
+ const how=p.type==='resistor'?'Controls how quickly the capacitor charges. Higher resistance usually slows the response.':p.type==='capacitor'?'Stores charge to smooth the input. '+(l.polar?'Pin 1 is positive. The stripe indicates pin 2, the negative lead.':'This part has no polarity.'):'Connects this filter to the virtual '+(p.pads[0].net.endsWith('_IN')?'sensor.':'controller.')
+ const code=p.type==='header'?'':`<div class="dg-inputline">${inp('component','Component value with unit',u.component??p.value,'maxlength="24"')}${btn('value','Preview','','dg-primary')}</div>`
+ const rows=pins.map(t=>`<button type="button" class="dg-row" data-do="net:${t.net}"><em>${t.id}</em><span>${t.role}</span><b>${t.net}</b></button>`)
+ const padText=p.type==='header'?'Reference nodes':p.ref+' on the practice board'
+ return `<div class="dg-inspect" data-scroll="inspector">
+   <div class="dg-part-top">${partPick}<small>${esc(p.detail)}</small>${code}<p>${esc(how)}</p></div>
+   ${section('Pins',rows.join('')+pairs([['Output at '+pointNowF(f).ms+' ms',pointNowF(f).volts[p.i].toFixed(4)+' V'],['Nominal RC time',round(l.r*l.c/1e6,4)+' ms']]))}
+   ${section('Placement',`<div class="dg-actions">${btn('lock',p.locked?'Unlock':'Lock','pin','dg-out '+on(p.locked))}
+    ${btn('shorten','Optimize','tune','dg-out')}</div><div class="dg-nudge">${[['left','left'],['up','up'],['down','down'],['right','right']].map(([v,i])=>mini('move:'+v,i,'Move '+p.ref+' '+v,'dg-out',p.locked)).join('')}</div><small>Pin 1 at ${mmF(p.x)}, ${mmF(p.y)} mm · 0.635 mm steps</small>`)}
+   ${section(padText,`<p>${pins.map(t=>t.id+' → '+(t.placed||t.target)).join(' · ')}</p>${btn('practice','Guide me on a breadboard','grid','dg-out') }`)}
+  </div>`
+}
+function sidebar(u){
+ const side=u.panel==='guide'?'Guide':'Inspect'
+ return `<aside class="dg-aside" aria-label="Project companion"><div class="dg-aside-head">
+   ${['Guide','Inspect'].map(v=>btn('panel:'+v.toLowerCase(),v,v==='Guide'?'chat':'tune',on(v===side))).join('')}
+   <span class="dg-grow"></span>${mini('history','clock','Revision history')}${mini('hide-guide','panel','Hide sidebar')}
+ </div>${u.panel==='guide'?guide(u):inspector(u)}</aside>`
+}
+function plotBar(u,large){
+ const f=product(u),at=pointNowF(f).ms
+ return `<div class="dg-bar dg-scopebar"><strong>${icon('graph')}${large?'Signal trace':'Scope'}</strong>
+    <div class="dg-seg">${btn('scope:volts','Volts','',on(u.scope==='volts'))}${btn('scope:logic','Logic','',on(u.scope==='logic'))}</div>
+    <span class="dg-grow"></span><em>${at} ms</em>
+    ${mini('cursor:prev','back','Previous transition','dg-wide')}${mini('run',u.running?'pause':'play',u.running?'Pause replay':'Play trace','dg-play')}${mini('cursor:next','forward','Next transition','dg-wide')}
+    ${mini(large?'download:vcd':'page:Simulate',large?'save':'expand',large?'Download VCD':'Open simulation','dg-wide')}
+    ${large?'':mini('plot','down','Collapse scope')}</div>`
+}
+function chart(u,large=false){
+ if(!inspect(product(u),u.build.wires).complete)return `<div class="dg-bar dg-warning">${icon('warn')}Signal paused until the leads match. <span class="dg-grow"></span>${btn('view:wires','Check wiring','wire','dg-out')}</div>`
+ return `<div class="dg-plotdock">${plotBar(u,large)}${waveform(u,large)}</div>`
+}
+function wireTask(u){
+ const f=product(u),q=inspect(f,u.build.wires)
+ const p=q.bad[0],next=q.next
+ const hint=p?'Check '+p.wire.join(' → ')+'. '+p.reason:u.start?'Choose the second end for '+u.start+'.':q.complete?'Every signal and return reaches its expected net.':next?'Connect '+next.remote+' to '+next.name+' · '+next.net:'Remove the incorrect lead first.'
+ return `<div class="dg-wirebar">
+ <div class="dg-bar"><strong>${u.build.wires.length} / ${q.points.length} leads</strong><span class="dg-grow"></span>
+ ${mini('patch-undo','undo','Undo wiring','',!u.patches.length)}${btn('clear','Reset','reset')}${btn('connectall','Complete','','dg-out',q.complete)}</div>
+ <div class="dg-wire-hint ${p?'dg-warning':''}"><span>${esc(hint)}</span>
+ ${q.complete?btn('page:Simulate','Simulate','play','dg-primary'):btn(p?'removebad':'hint',p?'Remove lead':'Connect next',p?'x':'wire','dg-primary')}</div>
+ <details><summary>Choose a pin by name</summary><div class="dg-ports">${q.points.map(p=>[p.remote,p.name].map(key=>btn('end:'+key,key,'',on(u.start===key)+' dg-out')).join('')).join('')}</div></details>
+ </div>`
+}
+function artwork(u){
+ const w=u.width||920,h=u.height||420
+ if(u.page==='Schematic')return diagram(u,w,h)
+ if(u.view==='wires')return patchLayout(u)
+ return renderScene(u,w,h)
+}
+function surface(u){
+ const f=product(u),v=u.view,a=stateBG(f),board=u.page==='Board',wires=board&&v==='wires',flat=board&&v==='copper'
+ const control=board?views.map(id=>btn('view:'+id,viewName(id),id==='wires'?'wire':'',on(v===id))).join(''):btn('view:assembled','Find on PCB','board')+btn('practice','Breadboard','grid')
+ const info=!board?'Select a part or network.':wires?'Tap two pins. Tap a lead to remove it.':flat?'Drag a part to move it.':v==='case'?'Nominal fit only.':v==='system'?'Virtual sensors and controller':'Drag to orbit.'
+ const action=flat?`<div class="dg-layers">${['both','front','back'].map(k=>btn('layer:'+k,k==='both'?'Both':(k==='back'?'Back':'Front'),'',on(u.layer===k))).join('')}</div>`:
+   v==='case'&&board?btn('gap',a.caseGap+' mm gap','tune','dg-dockbtn'):board&&v==='system'?btn('inputs','Try inputs','tune','dg-dockbtn'):btn('panel:inspect',f.ref,'tune','dg-dockbtn')
+ return `<div class="dg-surface">
+ <div class="dg-bar dg-viewbar">
+  ${wires?'':mini('tree','tree','Project parts and networks',on(u.tree))}<div class="dg-modes" data-scroll-x="views">${control}</div>
+  <span class="dg-grow"></span>${!board||wires?'':mini('labels','tag','Show or hide labels',on(a.labels)+' dg-wide')}
+  ${mini('focus','expand',u.focus?'Exit focus view':'Focus the canvas','dg-wide')}
+  ${u.collapsed?mini('toggle-guide','panel','Show sidebar'):''}
+ </div>
+ ${u.lesson&&board?`<div class="dg-lesson"><span>${esc(u.lesson.message)}Find ${u.lesson.refs[u.lesson.index]} · ${u.lesson.index+1} of ${u.lesson.refs.length}</span>${mini('stop-lesson','x','Stop practice')}</div>`:''}
+ <div class="dg-world">${tree(u)}
+ <div class="dg-viewport">
+ <div class="dg-art" role="group" aria-label="${board?viewName(v):'Schematic'} canvas. Use the project list for part selection." tabindex="0" data-canvas>${artwork(u)}</div>
+ ${wires?'':`<div class="dg-float"><div class="dg-float-left">${action}<span>${info}</span></div>
+   <div class="dg-dockbtn dg-zoom">${mini('zoom:-1','minus','Zoom out')}${mini('center','fit','Fit and center')}${mini('zoom:1','plus','Zoom in')}</div></div>`}
+ </div>
+ </div>
+ ${wires?wireTask(u):u.plot?chart(u):`<div class="dg-bar">${btn('plot','Show scope','graph')}<span class="dg-grow"></span>${btn('page:Simulate','Simulate','play')}</div>`}
+ </div>`
+}
+
+function photograph(d,sample,id='device'){
+ const w=540,h=256.5,g=new Canvas(w)
+ sceneF(g,d,sample,0,0,w,h,0,false)
+ // SVG clip paths must stay local to their illustration when a gallery opens.
+ const body=g.body
+ g.body=body.replace(/\bid="([^"]+)"/g,(_,v)=>'id="'+id+'-'+v+'"').replace(/url\(#([^)]+)\)/g,(_,v)=>'url(#'+id+'-'+v+')')
+ return stage(g,w,h,id)
+}
+function miniBoard(d){
+ const f=makeWorkF(d),s={e:{product:f}},g=new Canvas(290)
+ stateBG(f).labels=false
+ boardBG(g,s,{x:0,y:0,w:290,h:150})
+ return '<div class="dg-small-board">'+stage(g,290,150,'small')+'</div>'
+}
+function page(u,contents){
+ return `<div class="dg-document" data-scroll="${u.page}"><div class="dg-paper">${contents}</div></div>`
+}
+const labeled=(label,control,cls='')=>`<label class="dg-formitem ${cls}"><span>${esc(label)}</span>${control}</label>`
+const num=(key,label,value,min,max,step=1)=>labeled(label,inp(key,label,value,`type="number" data-change="${key}" min="${min}" max="${max}" step="${step}"`))
+const choice=(key,label,current,items)=>labeled(label,sel(key,label,current,items))
+const bar=(a,b='')=>`<div class="dg-between">${a}<div class="dg-actions">${b}</div></div>`
+function briefPage(u){
+ const f=product(u),d=u.brief||f.d
+ const pick=Object.entries(inputsF).map(([id,t])=>[id,t.title])
+ const ask=d.lanes.map((l,i)=>{
+   const t=inputsF[l.id]
+   return `<div class="dg-rule"><em style="color:${color(i)}">${refLetter(i)}</em>${choice('sensor:'+i,'Sensor',l.id,pick)}
+    ${choice('side:'+i,'Triggers when',l.side,t.binary?[['high',t.high],['low',t.low]]:[['low','At or below'],['high','At or above']])}
+    ${t.binary?'':num('limit:'+i,'Limit ('+t.unit+')',l.trip,t.max*.1,t.max*.9)}
+    ${d.lanes.length===2?mini('remove:'+i,'x','Remove input '+refLetter(i)):''}</div>`
+ }).join('')
+ return page(u,bar(lead('Project brief','Describe a different idea in Guide, or edit this rule.'),btn('new','Examples','grid','dg-out'))+
+   `<div class="dg-hero"><div class="dg-photo">${photograph(d,pointNowF(makeWorkF(d)),'brief')}</div>
+    <div>${labeled('Project name',inp('name','Project name',d.name,'maxlength="36" data-change="name"'))}<p>${esc(sentenceF(d))}</p></div></div>
+    <section class="dg-section">
+    ${bar(line('Inputs','tune'),d.lanes.length===2?sel('logic','Trigger logic',d.logic,[['all','Both conditions'],['any','Either condition']]):btn('add','Add input','plus','dg-out'))}
+    ${ask}
+    </section><section class="dg-section">${line('Reaction','graph')}
+    <div class="dg-form">${choice('output','Virtual output',d.output,Object.entries(outputsF).map(([id,t])=>[id,t.title]))}${num('wait','Wait (ms)',d.wait,0,2000,10)}
+    ${choice('size','Filter board',d.size,[['small','Compact'],['wide','Wide']])}</div>
+    <p>${esc(outputsF[d.output].why)}</p>
+    <details><summary>Timing tests</summary><div class="dg-form">${num('noise','Ignore pulse (ms)',d.noise,10,1000,10)}${num('deadline','Respond by (ms)',d.deadline,50,3000,10)}${num('release','Turn off by (ms)',d.release,50,1500,10)}</div></details>
+    </section>${bar('<small>Changing sensors resets virtual leads.</small>',btn('page:Parts','Parts','right','dg-out')+btn('plan','Preview rule','tune','dg-primary',same(f.d,d)))}`)
+}
+function partsPage(u){
+ const f=product(u),data=stock(f,u.build),n=u.build.count
+ const counts=data.rows.map((r,i)=>`<tr><td><button class="dg-ref" data-do="part:${r.p.ref}" type="button">${icon(partIcon(r.p))}<b>${esc(r.p.type==='header'?'Header':r.p.value)}</b></button>
+   <small>${esc(r.refs.join(' · '))}</small></td><td>${esc(r.p.detail)}</td>
+   <td>${r.qty}</td><td>${inp('price:'+i,'Unit USD for '+r.refs.join(', '),(r.price/100).toFixed(2),'inputmode="decimal" data-change="price:'+i+'"')}<small>${Object.hasOwn(u.build.prices,r.key)?'Entered':'Estimate'}</small></td><td>${dollars(r.total)}</td></tr>`).join('')
+ const list=`<div class="dg-table"><table><thead><tr><th>Part</th><th>Specification</th><th>Qty</th><th>Each (USD)</th><th>Total</th></tr></thead><tbody>${counts}
+ <tr><td>Bare PCB</td><td>${sizeOf(boardForF(f))}</td><td>${n}</td><td>${inp('bare','Bare PCB unit USD',u.build.bare===null?'':(u.build.bare/100).toFixed(2),'data-change="bare" placeholder="Optional" inputmode="decimal"')}</td><td>${data.pcb===null?'—':dollars(data.pcb)}</td></tr></tbody></table></div>`
+ return page(u,bar(lead('Parts & cost','Editable estimates for the passive input board.'),btn('download:bom','Save CSV','save','dg-out'))+
+   `<div class="dg-budget"><div><span>${data.pcb===null?'Parts subtotal':'Estimated subtotal'}</span><strong>${dollars(data.total)}</strong><small>${dollars(Math.round(data.total/n))} per board</small></div>
+    <div>${num('count','Boards',n,1,1000)}<small>USD · quantity ${n}</small></div></div>
+    <div class="dg-stack">${data.rows.map((v,i)=>`<i style="flex:${v.total||0};background:${[green,violet,orange,'#74b7e9','#bdcf86'][i]}"></i>`).join('')}<i style="flex:${data.pcb||0};background:#8f9cb0"></i></div>
+    ${list}
+    <p class="dg-sub">No supplier lookup. The estimate excludes labor, shipping, tax, case, external sensors and controller. A blank PCB price excludes fabrication.</p>
+    ${bar(btn('reset-budget','Use estimates','reset'),btn('page:Schematic','Trace the circuit','right','dg-primary'))}`)
+}
+function inputs(u){
+ const f=product(u),q=pointNowF(f)
+ return f.d.lanes.map((l,i)=>{
+   const t=inputsF[l.id],value=q.drive[i]
+   return `<div class="dg-slider"><div class="dg-between"><b><em style="color:${color(i)}">${refLetter(i)}</em>${esc(t.title)}</b><em>${esc(unitF(l,value))}</em></div>
+    <div class="dg-range">${btn('drive:'+i+':0',t.low,'','dg-out '+on(value<.5))}
+    ${t.binary?'':`<input type="range" min="0" max="1000" step="1" style="accent-color:${color(i)}" aria-label="${quote(t.title)}" aria-valuetext="${esc(unitF(l,value))}" data-range="input:${i}" value="${Math.round(value*1000)}">`}
+    ${btn('drive:'+i+':1',t.high,'','dg-out '+on(value>=.5))}</div></div>`
+ }).join('')
+}
+function simulationPage(u){
+ const f=product(u),d=f.d,q=pointNowF(f),valid=inspect(f,u.build.wires).complete,rec=f.mode==='recorded',goal=target(f),err=goal?.errors.length
+ if(!valid)return page(u,lead('Reconnect the signal','The model assumes a correct connection. Resolve the patch before you play it.')+btn('view:wires','Check wiring','wire','dg-primary'))
+ const miss=rec&&err>0
+ const card=`<div class="dg-simhero">
+    <div><div class="dg-photo">${photograph(d,q,'demo')}</div>
+    <div class="dg-device"><b>${esc(outputsF[d.output][q.on?'on':'off'])}</b><em>${q.ms} ms</em></div></div>
+    <div>${inputs(u)}</div></div>`
+ const comparison=u.trial?.replay&&rec?trialTrace(u):''
+ return page(u,bar(lead('Simulation','Change a sensor to create a new input step.'),btn('code','Controller','code','dg-out'))+
+   card+`<div class="dg-choice"><div class="dg-seg">${btn('mode:hands','Manual','',on(f.mode==='hands'))}${btn('mode:sweep','Sequence','',on(f.mode==='sweep'))}${f.csv?btn('mode:recorded',f.csv.want?'Goal':'Trace','',on(rec)):''}</div>
+    <span class="dg-grow"></span>${btn('open','Open CSV','folder','dg-light')}</div>
+    <div class="dg-big-scope">${chart(u,true)}</div>
+    ${comparison}
+    ${miss?`<div class="dg-fault">${icon('warn',20)}<div><b>${err} of 400 samples differ</b><small>First difference at ${goal.trace[goal.errors[0]].ms} ms</small></div>${btn('next-error','Next','forward','dg-out')}${btn('fit','Compare fix','tune','dg-primary')}</div>`:
+       rec&&goal?`<div class="dg-good">${icon('check')} All 400 nominal samples match. ${btn('review','Check tolerances','right','dg-out')}</div>`:''}
+    ${section('At this sample',pairs([...d.lanes.map((l,i)=>[describeLaneF(l),q.volts[i].toFixed(4)+' V · '+(q.gates[i]?'true':'false')]),['Condition held',q.held+' / '+d.wait+' ms'],...(rec&&goal?[['Requested state',f.csv.rows[f.at].want?'High':'Low']]:[])]))}
+    ${links([['Make a sequence','classic:timeline'],['Teach by example','classic:teach'],['Probe lab','classic:probe'],['Export CSV','download:csv']],'dg-out')}`)
+}
+function trialTrace(u){
+ const f=product(u),p=u.trial
+ const t=target(f)
+ if(!t?.errors.length)return ''
+ const j=t.errors[0],start=clip(j-10,0,377)
+ const rows=[['Goal',f.csv.rows.map(v=>v.want)],['Now',t.trace.map(v=>+v.on)],['Trial',p.replay.trace.map(v=>+v.on)]]
+ return `<div class="dg-trace-compare"><div class="dg-between"><b>First difference</b><em>${(start+1)*10} – ${(start+23)*10} ms</em></div>
+ ${rows.map(([name,bits])=>`<div class="dg-trace-row"><span>${name}</span>${bits.slice(start,start+23).map((v,n)=>`<i class="${v?'dg-high':''} ${v!==rows[0][1][start+n]?'dg-off':''}" title="${(start+n+1)*10} ms · ${v?'High':'Low'}"></i>`).join('')}</div>`).join('')}<small>Each cell is 10 ms. Orange cells differ from the goal.</small></div>`
+}
+function releasePage(u){
+ const f=product(u),b=boardForF(f),r=currentReview(u),fit=caseBG(f)
+ const title=r?r.pass?'Simulation checks complete':'Review the findings':'Review this revision'
+ const detail=r?r.results.filter(v=>v.passed===true).length+' checks passed · '+r.results.filter(v=>v.passed===false).length+' need attention':'Check both the intended design and your virtual connections.'
+ const rows=r?r.results.map(v=>`<button type="button" data-do="finding:${v.key}" class="dg-finding"><span class="dg-badge ${v.passed===false?'amber':v.passed===null?'gray':''}">${icon(v.passed===null?'minus':v.passed?'check':'warn')}</span><span><b>${esc(v.title)}</b><small>${esc(v.detail)}</small></span>${icon('next')}</button>`).join(''):''
+ return page(u,bar(lead(title,detail),btn('review',r?'Check again':'Run checks','check','dg-primary'))+
+    `<div class="dg-review-card">${miniBoard(f.d)}<div><h3>${esc(f.d.name)} · r${f.rev}</h3>${pairs([['Input board',sizeOf(b)],['Parts',b.parts.length],['Copper',round(b.length,2)+' mm'],['Case',round(fit.outerW)+' × '+round(fit.outerH)+' mm']])}</div></div>
+    ${rows}
+    <section class="dg-section">${line('Draft files','folder')}
+     <p>KiCad, controller source, SPICE, case study, editable project and check results. Only the filter board is laid out. Virtual sensors and the controller stay in the simulator.</p>
+     ${btn('download:packet','Download review ZIP','save','dg-primary',!r||!r.pass||!b.passed)}
+     ${r&&!r.pass?'<small>Resolve failed checks before creating the complete package. You can always save the design.</small>':''}
+     <p>${icon('info')} Simulation only. Hardware, contact sensing, interlocks and physical dimensions still need testing. This draft gives no permission to power a board.</p>
+     ${links([['Save design','save','save'],['Code','code','code'],['Budget','download:bom'],['SPICE '+refLetter(f.lane),'download:input'],['Signals','download:vcd'],...(!fit.issues.length?[['Tray STL','download:tray'],['Cover STL','download:cover']]:[])],'dg-out')}
+    </section>${section('Build and debug',links([['Assembly guide','practice','grid'],['Find a fault','classic:debug','repair'],['AD2 records','classic:records','graph']],'dg-out'))}`)
+}
+
+const drawers={
+ project:'Your project',new:'What would you like to build?',tools:'All tools',history:'Revision history',commands:'Using BenchGuide',
+ open:'Open a project or circuit',code:'Controller source',inputs:'Try the sensors',reviewFile:'Review this import',save:'Save your work',
+ patch:'Restart wiring?',swap:'Switch projects?',learn:'Find a part',recover:'Return to the design?'
+}
+function toolList(list){
+ return `<div class="dg-tool-list">${list.map(([name,id,sym,detail])=>`<button type="button" data-do="${quote(id)}"><span class="dg-badge">${icon(sym,19)}</span><span><b>${esc(name)}</b>${detail?'<small>'+esc(detail)+'</small>':''}</span>${icon('next',14)}</button>`).join('')}</div>`
+}
+function catalog(u){
+ return toolList([
+ ['Project brief','page:Brief','log','Change inputs and outputs'],
+ ['Parts & cost','page:Parts','tag','Estimate a batch'],
+ ['Schematic','page:Schematic','patch','Follow each connection'],
+ ['PCB layout','view:copper','board','Move parts and reroute'],
+ ['3D assembly','view:exploded','box','Inspect the layer stack'],
+ ['Virtual wiring','view:wires','wire','Connect the signal pairs'],
+ ['Breadboard','practice','grid','Place the selected part'],
+ ['Case study','view:case','shell','Check the enclosure'],
+ ['Controller','code','code','Read the generated C++'],
+ ['Signal trace','page:Simulate','graph','Change or replay the input'],
+ ['Review & export','page:Release','check','Check the draft and save files'],
+ ['Find a part','learn','aperture','Practice on your board']
+ ])+line('Measure and repair')+toolList([
+ ['Bench & AD2','classic:lab','graph','Assembly and capture tools'],
+ ['Review evidence','classic:records','log','Inspect separate observations'],
+ ['Find a fault','classic:debug','repair','Diagnose and verify repairs'],
+ ['Probe lab','classic:probe','aperture','Signal and load comparisons'],
+ ['Component tester','walk:tester','tune','Virtual measurements'],
+ ['Circuit import','classic:open','folder','SPICE, ASC and KiCad'],
+ ['Sequence editor','classic:timeline','graph','Make an input trace'],
+ ['Teach by example','classic:teach','book','Specify desired outputs'],
+ ['Filter choices','classic:stock','res','Match available parts'],
+ ['What if?','classic:experiment','tune','Compare alternatives'],
+ ['Review a proposal','classic:agent','log','Inspect local change files'],
+ ['All instrument tools','classic:more','grid','Open the full workbench']
+ ])
+}
+function gallery(u){
+ return `<p>Try one or two inputs with a lamp, flag, fan or silent chime.</p>
+ <div class="dg-inputline"><input aria-label="New project idea" placeholder="A lamp when a door opens in the dark" data-field="idea" value="${quote(u.idea||'')}" maxlength="200">${btn('make','Preview','right','dg-primary')}</div>
+ ${line('Start from an example')}
+ <div class="dg-gallery">${presetsF.map(([id,name,copy])=>{
+    const d=presetF(id),q=pointNowF(makeWorkF(d))
+    return `<button type="button" data-do="preset:${id}"><div class="dg-photo">${photograph(d,q,'gallery'+id)}</div><b>${esc(name)}</b><small>${esc(copy)}</small></button>`
+ }).join('')}</div>`
+}
+function identity(u){
+ const f=product(u)
+ return toolList([['New project','new','plus','Describe an idea or choose an example'],['Open file','open','folder','Design, circuit or signal'],['Save locally','save','save','Get a portable project file'],['Rename or edit','page:Brief','edit',f.d.name],['Review history','history','clock',f.past.length+' previous design edits'],['Classic workbench','classic:bench','grid','Original view and instrument tools']])+
+   (u.older.length?line('Also open this session')+toolList(u.older.map((o,i)=>[o.f.d.name,'older:'+i,'board','Revision '+o.f.rev]).reverse()):'')+
+   '<p class="dg-sub">This session lives in memory. Save a file before reloading. The last eight projects stay in the menu during this session.</p>'
+}
+function history(u){
+ const f=product(u)
+ return `<p>Changes belong to this design. Restoring a revision invalidates previous results.</p>${links([['Undo','undo','undo'],['Redo','redo','redo']],'dg-out')}
+ ${section('Revision '+f.rev,`<p>${esc(sentenceF(f.d))}</p>`)}
+ ${f.past.length?toolList(f.past.map((v,i)=>[v.why,'restore:'+i,'clock','Preview the design before this edit']).reverse()):'<p>No previous edits in this project.</p>'}`
+}
+function commands(){
+ return `<p>BenchGuide runs the circuits and parses requests on this device. The guide uses a small set of rules. Your prompts stay in this tab.</p>
+ ${line('Try a request') }${links([['Why C1?','example:why'],['Move R1 right','example:move'],['Set R1 to 15k and wait 180 ms','example:value'],['How much does it cost?','example:budget'],['Shorten the layout','example:shorten']],'dg-chip')}
+ ${section('Shortcuts',pairs([['Design stages','1 – 6'],['Run or pause','Space'],['Projects','⌘ / Ctrl + K'],['Save design','⌘ / Ctrl + S'],['Undo / redo','⌘ / Ctrl + Z / ⇧ Z'],['Toggle the guide','G'],['Close a dialog or cancel a wire','Esc'],['Canvas orbit or pan','Arrow keys'],['Zoom or fit','+ / − / Home']]))}
+ <p>On the board, drag to orbit or Shift-drag to pan. The mouse wheel zooms. In Copper, drag a part or use placement arrows in Inspect. Select two sockets in Wire to connect them.</p>
+ ${btn('classic:help','Workbench guide','book','dg-out')}`
+}
+function importSummary(u){
+ const q=u.imported
+ const detail=q.project?sentenceF(q.project.f.d):q.kind==='csv'?q.driver.points.length+' rows. Values repeat between rows. '+(q.driver.want?'Includes a target.':'No requested output.'):'The workbench will parse the circuit or observation and show the review before adoption.'
+ return `<h3>${esc(q.name)}</h3><p>${esc(detail)}</p>
+ <p class="dg-sub">${q.project?'Opens a local copy. Previous checks and conversation do not transfer.':q.kind==='csv'?'Replaces the current input trace. Save the design first to keep both.':'This file stays on your device.'}</p>
+ <div class="dg-actions">${btn('confirm-file',q.project?'Open project':q.kind==='csv'?'Load signal':'Open in workbench','right','dg-primary')}${btn('close','Cancel')}</div>`
+}
+function modalContent(u){
+ const f=product(u)
+ switch(u.modal){
+    case 'project':return identity(u)
+    case 'new':return gallery(u)
+    case 'history':return history(u)
+    case 'commands':return commands()
+    case 'tools':return catalog(u)
+    case 'reviewFile':return importSummary(u)
+    case 'code':return `<p>Simulated controller · 10 ms steps · ${esc(outputName(f.d))}. This is portable logic without a physical pin driver.</p>
+     ${links([['Save controller.hpp','download:code','save'],['Inspect controller','classic:code','code'],['Review timing','page:Simulate','graph']],'dg-out')}
+     <pre>${esc(hostF(f.d))}</pre>`
+    case 'inputs':return `<p>Sensor voltages are normalized to 0–1 V. Only this simulation changes.</p>
+    <div class="dg-photo">${photograph(f.d,pointNowF(f),'inputs')}</div>
+    <div class="dg-device"><strong>${esc(outputsF[f.d.output][pointNowF(f).on?'on':'off'])}</strong>
+    ${btn('page:Simulate','See signal','graph','dg-out')}</div>${inputs(u)}`
+    case 'learn':return `<p>Identify each component on the 3D card by selecting it. You can also use the project list.</p>${btn('start-lesson','Find the first part','aperture','dg-primary')}`
+    case 'patch':return `<p>Remove every virtual cord and reconnect the board. You can undo this step.</p>${links([['Remove all cords','clear-now','wire'],['Cancel','close']],'dg-out')}`
+    case 'save':return toolList([
+      ['Save design','download:save','save','Project, input data, placements, wiring and prices'],
+      ['Review package','page:Release','box','Run checks and export the draft files'],
+      ['Download offline app','offline','bottom','The simulator without your project'],
+      ['More formats','classic:files','folder','Project, SPICE, C++ and reports']
+     ])+'<p class="dg-sub">Saved designs include the input trace and any project note. They exclude chat, attached observations, approvals and physical evidence. Keep evidence files separately.</p>'
+    case 'open':return `<p>Drop one local file here or select it from your device. Nothing is uploaded.</p>
+     <div class="dg-file">${icon('folder',34)}${btn('file','Choose a file','','dg-primary')}<small>Design JSON · signal CSV · SPICE · LTspice ASC · KiCad<br>Up to 8 MB</small></div>
+     ${line('Paste a circuit or trace')}
+     <textarea data-field="paste" aria-label="Circuit or trace" rows="5" spellcheck="false" placeholder="Paste a SPICE netlist or CSV here">${esc(u.paste||'')}</textarea>
+     <div class="dg-actions">${btn('review-text','Review text','right','dg-out')}${btn('classic:open','More import options','folder')}</div>`
+    default:throw Error('Choose a tool from the menu.')
+ }
+}
+function dialog(u){
+ const wide=['new','tools','code'].includes(u.modal)
+ return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${wide?'dg-roomy':''}">
+ <div class="dg-bar"><h2 id="dg-title">${esc(drawers[u.modal])}</h2>${mini('close','x','Close dialog')}</div>
+ <div class="dg-scroll" data-scroll="modal:${u.modal}">${modalContent(u)}</div>
+ </section></div>`
+}
+
+function importData(u,raw,name='Pasted text'){
+ const f=product(u)
+ requireBG(typeof raw==='string'&&raw.trim()&&new TextEncoder().encode(raw).length<=8e6,'Choose a nonempty text file up to 8 MB.')
+ const text=raw.trim()
+ const q={name,raw,base:contextKey(f),kind:'workbench'}
+ if(text.startsWith('{')){
+    const data=JSON.parse(text)
+    if(data.format===saveVersion)q.project=restore(data)
+    if(data.format===resumeVersionBG){
+       const next=openDeskBG(data)
+       q.project={f:next,build:defaultBuild(next),page:'Board',view:stateBG(next).scene}
+    }
+    if(data.format===versionF){
+       const loaded=validateBookF(data),next=makeWorkF(loaded.device)
+       Object.assign(next,{rev:loaded.revision,past:loaded.history,pattern:loaded.pattern,note:loaded.note})
+       q.project={f:next,build:defaultBuild(next),page:'Board',view:'system'}
+    }
+    if(data.format===proposalVersionF){
+       requestTrial(u,proposedF(packetF(f.d,f.rev),data),data.reason)
+       return
+    }
+ }else if(/^time_ms\s*,/.test(text)){
+    q.driver=parseDriveF(raw,f.d);q.kind='csv'
+ }
+ u.imported=q;u.modal='reviewFile'
+}
+function confirmImport(u){
+ const q=u.imported,f=product(u)
+ requireBG(q&&q.base===contextKey(f),'This project changed. Open the file again.')
+ if(q.project){
+    const {f:next,build,page,view}=q.project
+    projectSwitch(u,next,build,page,view)
+    u.notice='Opened a local project. Run a fresh review.'
+ }else if(q.kind==='csv'){
+    loadDriveF(f,q.raw,q.name)
+    stateBG(f).fit=null;homeBG(f)
+    synchronize(u);showPage(u,'Simulate')
+ }else{
+    goF(f,'open');f.text=q.raw;f.node='';f.filename=q.name;f.offer=null
+    u.s.alert='';u.s.note='File read. Check and open the contents to continue.'
+    u.modal='';u.imported=null;u.paste=''
+    return {external:'prepared'}
+ }
+ u.imported=null;u.paste='';u.modal=''
+}
+function asUSD(v){
+ requireBG(/^\d{1,4}(\.\d{1,2})?$/.test(v),'Use a price from 0 to 9999.99 in USD.')
+ return Math.round(100*Number(v))
+}
+function change(u,key,value){
+ const f=product(u),[op,at]=key.split(':'),i=+at
+ if(op==='selected'){pick(u,value);return}
+ if(['count','bare','price'].includes(op)){
+    const next=copyF(u.build)
+    if(op==='count')next.count=Number(value)
+    else if(op==='bare')next.bare=value===''?null:asUSD(value)
+    else {
+       const part=stock(f,next).rows[i]
+       requireBG(part,'Choose a part from this list.')
+       if(value==='')delete next.prices[part.key]
+       else next.prices[part.key]=asUSD(value)
+    }
+    u.build=sanitize(f,next);u.check=null
+    return
+ }
+ const d=copyF(u.brief||f.d)
+ if(op==='sensor'){
+    const current=d.lanes[i]
+    d.lanes[i]={...laneF(value),r:current.r,c:current.c,polar:current.polar}
+ }else if(op==='side')d.lanes[i].side=value
+ else if(op==='limit'){requireBG(value.trim(),'Enter a threshold.');d.lanes[i].trip=Number(value)}
+ else if(['name','size','output','logic'].includes(op))d[op]=value
+ else if(['deadline','release','noise','wait'].includes(op)){
+    requireBG(value.trim(),'Enter a time in milliseconds.')
+    d[op]=Number(value)
+ }else throw Error('Choose a setting on this page.')
+ validDeviceF(d);u.brief=d
+}
+function reveal(u,panel='guide'){
+ u.panel=panel;u.drawer=true;u.collapsed=false;u.focus=false
+}
+function pick(u,ref){
+ const f=product(u)
+ setCardPartF(f,ref);u.component=null;u.picked=true;u.focusNet=''
+ if(u.lesson){
+    const r=u.lesson,goal=r.refs[r.index]
+    if(goal!==ref){r.attempts++;r.message='That is '+ref+'. Look for '+goal+'.';return}
+    r.index++;r.attempts++
+    if(r.index<r.refs.length){r.message='Correct. ';return}
+    u.lesson=null;u.notice='You found '+r.refs.length+' parts in '+r.attempts+' tries.'
+ }
+ reveal(u,'inspect')
+}
+function center(u){
+ const f=product(u)
+ u.shift=[0,0];u.schematicZoom=1
+ if(u.view==='system')u.pose={yaw:-15,tilt:48,zoom:1}
+ else f.view={yaw:-28,tilt:53,zoom:1}
+}
+function zoom(u,sign){
+ const f=product(u),v=u.view==='system'?u.pose:f.view
+ const n=x=>clip(round(x+sign*.13,3),.55,2.8)
+ if(u.page==='Schematic')u.schematicZoom=n(u.schematicZoom||1)
+ else v.zoom=n(v.zoom)
+}
+function slide(u,x,y,pan=false){
+ if(u.page==='Schematic'||u.view==='copper'||pan){
+   const w=u.width||840,h=u.height||400
+   u.shift=[clip(u.shift[0]+x,-w*.74,w*.74),clip(u.shift[1]+y,-h*.74,h*.74)]
+ }else{
+   const v=u.view==='system'?u.pose:product(u).view
+   v.yaw=round((v.yaw+x*.44)%360,2)
+   v.tilt=clip(round(v.tilt-y*.35,2),19,90)
+ }
+}
+function movePart(u,ref,dx,dy){
+ const f=product(u),d=shiftedF(f.d,ref,dx,dy)
+ requestTrial(u,d,'Move '+ref,'layout','The circuit is rerouted on the placement grid.')
+}
+function previewValue(u){
+ const f=product(u),p=partBG(f),temp=makeWorkF(f.d)
+ setCardPartF(temp,p.ref)
+ stateBG(temp).draft={id:p.ref,value:u.component??p.value}
+ readPartBG(temp)
+ requestTrial(u,temp.d,'Set '+p.ref+' to '+partBG(temp).value)
+}
+function runReview(u){
+ showPage(u,'Release')
+ verify(u)
+}
+function reviewFinding(u,key){
+ const f=product(u)
+ switch(key){
+    case 'wires':showView(u,'wires');break
+    case 'diagram':showPage(u,'Schematic');break
+    case 'logic':showPage(u,'Brief');break
+    case 'case':showView(u,'case');break
+    case 'copper':showView(u,'copper');break
+    case 'target':
+       if(target(f)){f.mode='recorded';setAtF(f,target(f).errors[0]??0)}
+       showPage(u,'Simulate');break
+ }
+}
+function setMode(u,v){
+ const f=product(u)
+ requireBG(['sweep','recorded','hands'].includes(v)&&(v!=='recorded'||f.csv),'Choose a valid drive.')
+ u.running=false;f.mode=v
+ setAtF(f,v==='recorded'?target(f)?.errors[0]??0:v==='hands'?f.stopAt??155:151)
+}
+function action(u,id,arg){
+ const f=product(u),a=stateBG(f),[op,x,y]=id.split(':'),n=+x
+ u.error=u.notice=''
+ if(!['cursor','zoom','labels','tree','run','plot','focus','toggle-guide','hide-guide','scope','center'].includes(op))u.running=false
+ if(['inputs','drive','source','run','mode'].includes(op)&&!inspect(f,u.build.wires).complete){
+    showView(u,'wires')
+    throw Error('Finish the virtual wiring to run the model.')
+ }
+ if(Object.hasOwn(drawers,op)){
+    u.modal=op
+    if(op==='new')u.idea=''
+    if(op==='open')u.imported=null
+    return
+ }
+ switch(op){
+    case 'page':showPage(u,x);break
+    case 'view':showView(u,x);break
+    case 'tree':u.tree=!u.tree;break
+    case 'plot':u.plot=!u.plot;break
+    case 'layer':u.layer=x;break
+    case 'center':center(u);break
+    case 'zoom':zoom(u,n);break
+    case 'labels':a.labels=!a.labels;break
+    case 'gap':a.caseGap=a.caseGap===1?2:1;u.check=null;break
+    case 'panel':reveal(u,x);break
+    case 'focus':u.focus=!u.focus;break
+    case 'toggle-guide':
+       if(u.compact)u.drawer=!u.drawer
+       else u.collapsed=!u.collapsed
+       if(u.drawer)u.collapsed=false
+       break
+    case 'hide-guide':u.drawer=false;u.collapsed=!u.compact;break
+    case 'close-toast':break
+    case 'close':u.modal='';u.imported=null;break
+    case 'escape':
+       if(u.modal){u.modal='';u.imported=null}
+       else if(u.start)u.start=''
+       else if(u.focus)u.focus=false
+       else if(u.lesson)u.lesson=null
+       else if(u.drawer)u.drawer=false
+       else if(u.tree)u.tree=false
+       else u.focusNet=''
+       break
+    case 'part':pick(u,x);break
+    case 'net':
+       requireBG(boardForF(f).nets.includes(x),'Choose a network on this board.')
+       u.focusNet=x;reveal(u,'inspect');break
+    case 'unnet':u.focusNet='';break
+    case 'move':{
+       const [dx,dy]={left:[-1,0],up:[0,-1],right:[1,0],down:[0,1]}[x]
+       movePart(u,f.ref,dx,dy);break
+    }
+    case 'lock':{
+       const d=copyF(f.d)
+       d.locked=d.locked.includes(f.ref)?d.locked.filter(q=>q!==f.ref):[...d.locked,f.ref]
+       requestTrial(u,d,'Change placement lock');break
+    }
+    case 'value':previewValue(u);break
+    case 'shorten':shorten(u);break
+    case 'undo':case 'redo':undo(u,op==='redo');u.modal='';break
+    case 'fit':matchTrial(u);break
+    case 'why':talk(u,'Why does the output miss the target?');break
+    case 'explain':explain(u,f.ref);break
+    case 'send':talk(u,u.draft);break
+    case 'example':{
+       const text={value:'Set R1 to 15k and wait 180 ms',move:'Move R1 right',why:'Why C1?',budget:'How much does it cost?',shorten:'Shorten the layout'}[x]
+       u.modal='';talk(u,text);break
+    }
+    case 'make':newIdea(u,u.idea||'');ask(u,u.idea);break
+    case 'preset':{
+       const entry=presetsF.find(p=>p[0]===x)
+       requireBG(entry,'Choose an example.')
+       ask(u,entry[2])
+       requestTrial(u,presetF(x),'Start '+entry[1],'new')
+       u.trial.preset=x;break
+    }
+    case 'older':{
+       const o=u.older[n];requireBG(o,'This session has changed.')
+       projectSwitch(u,o.f,o.build,o.page,o.view);break
+    }
+    case 'restore':{
+       const q=f.past[n];requireBG(q,'This revision expired.')
+       requestTrial(u,q.device,'Restore the earlier design','edit','Review before restoring. A new revision will be created.')
+       u.trial.pattern=q.pattern;break
+    }
+    case 'accept':applyTrial(u);u.component=null;break
+    case 'discard':u.trial=null;u.component=null;say(u,'Discarded the preview. Your design is unchanged.');break
+    case 'add':{
+       const d=copyF(u.brief||f.d)
+       d.lanes.push(laneF(d.lanes[0].id==='light'?'motion':'light'));d.logic='all';u.brief=validDeviceF(d);break
+    }
+    case 'remove':{
+       const d=copyF(u.brief||f.d)
+       d.lanes.splice(n,1);d.logic='single';d.moves={};d.locked=[];u.brief=validDeviceF(d);break
+    }
+    case 'plan':requestTrial(u,u.brief,'Update the project brief');break
+    case 'reset-budget':u.build.prices={};u.build.bare=null;u.check=null;break
+    case 'start-lesson':showView(u,'assembled');u.lesson={index:0,attempts:0,refs:boardForF(f).parts.map(p=>p.ref).sort((x,y)=>x[0].localeCompare(y[0])),message:''};break
+    case 'stop-lesson':u.lesson=null;break
+    case 'end':chooseEnd(u,x);break
+    case 'connectall':changedPatch(u,harness(f));break
+    case 'clear':u.modal='patch';break
+    case 'clear-now':changedPatch(u,[]);u.modal='';break
+    case 'removebad':{
+       const bad=inspect(f,u.build.wires).bad[0]
+       requireBG(bad,'No swapped cords found.')
+       changedPatch(u,u.build.wires.filter(p=>p!==bad.wire));break
+    }
+    case 'hint':{
+       const q=inspect(f,u.build.wires)
+       requireBG(!q.bad.length&&q.next,'Remove the incorrect lead before adding another.')
+       changedPatch(u,[...u.build.wires,[q.next.name,q.next.remote]]);break
+    }
+    case 'patch-undo':
+       requireBG(u.patches.length,'There are no earlier wiring edits.')
+       u.build.wires=u.patches.pop();u.start='';u.check=null;break
+    case 'scope':u.scope=x;break
+    case 'mode':setMode(u,x);break
+    case 'cursor':u.running=false;nextStepF(f,x==='prev');break
+    case 'error':case 'next-error':{
+       const t=target(f)
+       requireBG(t?.errors.length,'The current goal has no mismatches.')
+       showPage(u,'Simulate');f.mode='recorded'
+       setAtF(f,op==='error'?t.errors[0]:t.errors.find(i=>i>f.at)??t.errors[0]);u.scope='logic';break
+    }
+    case 'drive':{
+       const l=f.d.lanes[n];presentF(f,n,sourceF(l,(y==='1')===(l.side==='high')),false);break
+    }
+    case 'source':setCardPartF(f,'R'+(n+1));u.modal='inputs';break
+    case 'run':
+       if(!['Board','Schematic','Simulate'].includes(u.page))showPage(u,'Simulate')
+       if(u.view==='wires'&&u.page==='Board')showView(u,'system')
+       u.modal='';u.plot=true;u.running=!u.running
+       if(u.running&&f.at>=399)setAtF(f,0)
+       break
+    case 'review':runReview(u);break
+    case 'finding':reviewFinding(u,x);break
+    case 'download':{
+       const out=file(u,x);u.modal='';return {file:out}
+    }
+    case 'file':return {pick:true}
+    case 'offline':u.modal='';return {offline:true}
+    case 'review-text':importData(u,u.paste||'');break
+    case 'confirm-file':return confirmImport(u)
+    case 'classic':case 'walk':case 'practice':{
+       u.modal='';return {external:op,value:x}
+    }
+    default:throw Error('Choose a control from this project.')
+ }
+}
+
+function attach(s,el,bridge,classic,callbacks){
+ const u=fresh(s)
+ const hash=(window.location?.hash||'').slice(1)
+ const ids=new Map(presetsF.map(p=>['project-'+p[0],p[0]]))
+ let visible=!hash||hash==='design'||ids.has(hash)
+ let showing='',gesture=null,pending=0,clock=null,runningFrame=0,initial=null
+ let returnFocus=null,lastFile=0,noticeTimer
+ const $=selector=>el.querySelector(selector)
+ const all=selector=>Array.from(el.querySelectorAll(selector))
+ const controls=()=>all('input,select,button,textarea,[data-canvas]')
+ const focusId=x=>x?.dataset?.do?'a/'+x.dataset.do:x?.dataset?.field?'f/'+x.dataset.field:
+     x?.dataset?.change?'s/'+x.dataset.change:x?.dataset?.range?'r/'+x.dataset.range:x?.hasAttribute?.('data-canvas')?'drawing':''
+ function focusBy(key){
+   const it=controls().find(x=>focusId(x)===key&&!x.disabled&&x.getClientRects().length)
+   it?.focus({preventScroll:true});return it
+ }
+ function warn(e){
+    u.running=false;u.error=(e?.message||String(e)||'Choose a setting to continue.').slice(0,360)
+ }
+ function scene(){
+    const board=$('[data-canvas]')
+    if(!board)return
+    const w=Math.floor(board.clientWidth),h=Math.floor(board.clientHeight)
+    if(w<1||h<1)return
+    u.width=w;u.height=h
+    board.innerHTML=artwork(u)
+ }
+ function align(){
+    const c=$('[data-canvas]')
+    if(c&&(c.clientWidth!==u.width||c.clientHeight!==u.height))scene()
+ }
+ function present(){
+    const a=document.activeElement,key=focusId(a)
+    const activeModal=showing
+    const begin=a?.selectionStart,end=a?.selectionEnd
+    const pos=new Map(all('[data-scroll]').map(node=>[node.dataset.scroll,node.scrollTop]))
+    const horiz=new Map(all('[data-scroll-x]').map(node=>[node.dataset.scrollX,node.scrollLeft]))
+    const prev=el.dataset.page
+    if(u.modal&&!activeModal)returnFocus=key
+    const nextCompact=window.innerWidth<=960
+    if(u.compact!==nextCompact){u.drawer=false;u.collapsed=false;u.compact=nextCompact}
+    el.innerHTML=render(u);el.dataset.page=u.page
+    document.title=product(u).d.name+' · '+u.page+' · BenchGuide'
+    showing=u.modal
+    for(const node of all('[data-scroll]')){
+       if(node.dataset.scroll==='chat'&&u.scrollLast)node.scrollTop=node.scrollHeight
+       else if(pos.has(node.dataset.scroll))node.scrollTop=pos.get(node.dataset.scroll)
+    }
+    for(const node of all('[data-scroll-x]'))node.scrollLeft=horiz.get(node.dataset.scrollX)||0
+    u.scrollLast=false
+    if(prev!==u.page||u.recenter){
+       const nav=$('nav'),tab=$('nav [aria-current]')
+       if(nav&&tab)nav.scrollLeft=tab.offsetLeft-(nav.clientWidth-tab.clientWidth)/2
+       const menu=$('.dg-modes'),sel=$('.dg-modes .is-on')
+       if(menu&&sel)menu.scrollLeft=sel.offsetLeft-(menu.clientWidth-sel.clientWidth)/2
+       u.recenter=false
+    }
+    if(showing)for(const child of all('.dg-head,.dg-split,.dg-foot'))child.inert=true
+    if(showing!==activeModal){
+       if(showing)($('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
+       else focusBy(returnFocus)
+    }else if(key){
+       const current=focusBy(key)
+       if(current?.setSelectionRange&&begin!=null&&current.value===a.value){
+          try{current.setSelectionRange(begin,end)}catch{}
+       }
+    }
+    if(u.notice||u.error){
+       clearTimeout(noticeTimer)
+       noticeTimer=setTimeout(()=>{u.error=u.notice='';$('.dg-toast')?.remove()},u.error?8000:3800)
+    }
+    align()
+ }
+ function switchMode(next){
+    visible=next
+    el.hidden=!next;classic.hidden=next
+    bridge.hidden=next||!activeF(s)||!!s.live
+    document.getElementById('jump').hidden=next
+    document.documentElement.classList.toggle('dg-mode',next)
+    if(!next){gesture=null;u.running=false;el.innerHTML=''}
+ }
+ function redraw(){
+    if(!visible){
+       bridge.hidden=!activeF(s)||!!s.live
+       return false
+    }
+    try{
+       if(document.hidden)u.running=false
+       synchronize(u);present()
+       return true
+    }catch(err){
+       // A visualization error must never strand a project or bypass the
+       // existing bench session's independent connection checks.
+       switchMode(false)
+       s.alert='Could not draw the designer. '+String(err.message||err).slice(0,120)
+       return false
+    }
+ }
+ function leave(result){
+    requireBG(!s.live&&activeF(s),'Disconnect the board guide first.')
+    const f=product(u),kind=result.external
+    pauseF(f)
+    if(kind!=='prepared'){
+       s.alert=s.note=''
+       if(kind==='practice')beginPracticeBG(f)
+       else if(kind==='walk')enterToolsF(s,result.value)
+       else if(result.value==='bench')homeBG(f)
+       else goF(f,result.value)
+    }
+    switchMode(false)
+    callbacks.paint()
+    window.scrollTo(0,0)
+ }
+ function resume(){
+    if(!activeF(s)||s.live)return
+    const f=product(u)
+    if(f.guide)leaveGuideF(s)
+    pauseF(f);homeBG(f);u.modal=''
+    s.alert=s.note=''
+    synchronize(u);switchMode(true);callbacks.paint()
+    window.scrollTo(0,0)
+ }
+ function immediate(){
+    if(!redraw())callbacks.paint()
+ }
+ async function read(file){
+    if(!file)return
+    const id=++lastFile,f=product(u),stamp=contextKey(f)
+    try{
+       requireBG(file.size<=8000000,'Choose one file up to 8 MB.')
+       const bytes=new Uint8Array(await file.arrayBuffer())
+       if(id!==lastFile||!visible||f!==product(u)||contextKey(f)!==stamp)return
+       importData(u,decodeInput(bytes,file.name),file.name)
+    }catch(e){if(id===lastFile)warn(e)}
+    if(visible&&id===lastFile)immediate()
+ }
+ function send(id,arg){
+    if(!visible)return
+    try{
+       const already=u.running
+       const result=action(u,id,arg)
+       if(id.startsWith('view:')||id.startsWith('page:'))u.recenter=true
+       if(!already&&u.running)clock=null
+       if(result?.external){leave(result);return}
+       if(result?.file){
+          callbacks.exportLocal(result.file);u.notice='Download requested for '+result.file.filename
+       }
+       if(result?.offline){callbacks.offline();u.notice='Requested the offline app. Save your project separately.'}
+       if(result?.pick){callbacks.picker.click();return}
+    }catch(err){warn(err)}
+    immediate()
+ }
+ const uv=(evt,c)=>{
+    const box=c.getBoundingClientRect(),{w,h}=u.canvas
+    const scale=Math.min(box.width/w,box.height/h)
+    return [(evt.clientX-box.left-box.width/2)/scale+w/2,(evt.clientY-box.top-box.height/2)/scale+h/2]
+ }
+ el.addEventListener('pointerdown',ev=>{
+    const c=ev.target.closest('[data-canvas]')
+    if(!c||!visible||ev.button!==0||ev.isPrimary===false)return
+    const [x,y]=uv(ev,c)
+    const target=ev.target.closest('[data-aim]')?.dataset.aim
+    const hit=u.page==='Board'&&u.view!=='wires'?pickBG(s,x,y):null
+    const place=!!(hit&&u.canvas.flat&&!ev.shiftKey)
+    gesture={x,y,px:x,py:y,id:ev.pointerId,c,aim:target,hit,place,pan:ev.shiftKey,moved:false}
+    u.running=false
+    c.focus({preventScroll:true});c.setPointerCapture(ev.pointerId)
+ })
+ el.addEventListener('pointermove',ev=>{
+    const r=gesture
+    if(!r||ev.pointerId!==r.id)return
+    const [x,y]=uv(ev,r.c)
+    if(!r.moved&&Math.hypot(x-r.x,y-r.y)<4)return
+    r.moved=true
+    if(r.place){
+       r.dx=Math.round((x-r.x)/u.canvas.k);r.dy=Math.round((y-r.y)/u.canvas.k)
+       r.c.dataset.delta=r.hit+' · '+r.dx+', '+r.dy+' steps'
+    }else if(u.page!=='Board'||u.view!=='wires'){
+       slide(u,x-r.px,y-r.py,r.pan)
+       u.turning=true
+       if(!pending)pending=requestAnimationFrame(()=>{pending=0;if(gesture&&visible)scene()})
+    }
+    r.px=x;r.py=y
+ })
+ el.addEventListener('pointerup',ev=>{
+    const r=gesture
+    if(!r||ev.pointerId!==r.id)return
+    const [x,y]=uv(ev,r.c)
+    gesture=null;u.turning=false
+    try{
+       if(!r.moved){
+          if(r.aim)return send(r.aim)
+          if(r.hit)return send('part:'+r.hit)
+       }else if(r.place&&(r.dx||r.dy)){
+          setCardPartF(product(u),r.hit);movePart(u,r.hit,r.dx,r.dy)
+       }else if(u.canvas.ports&&r.aim?.startsWith('end:')){
+          const dest=[...u.canvas.ports.entries()].find(([,p])=>Math.hypot(p[0]-x,p[1]-y)<24)
+          const start=r.aim.slice(4)
+          if(dest&&dest[0]!==start){
+             requireBG(!u.build.wires.some(w=>w.includes(start)||w.includes(dest[0])),'Detach the existing lead before dragging a new one.')
+             u.start=start;chooseEnd(u,dest[0])
+          }
+       }
+    }catch(err){warn(err)}
+    immediate()
+ })
+ el.addEventListener('pointercancel',()=>{gesture=null;u.turning=false;if(visible)immediate()})
+ el.addEventListener('wheel',ev=>{
+    if(!ev.target.closest('[data-canvas]')||ev.ctrlKey||ev.metaKey||u.canvas?.ports)return
+    ev.preventDefault()
+    zoom(u,ev.deltaY>0?-1:1);scene()
+ },{passive:false})
+ el.addEventListener('click',ev=>{
+    if(!visible)return
+    if(ev.target.classList.contains('dg-scrim'))return send('close')
+    const b=ev.target.closest('button[data-do]')
+    if(!b||b.disabled)return
+    send(b.dataset.do)
+ })
+ el.addEventListener('input',ev=>{
+    const t=ev.target,k=t.dataset.field,r=t.dataset.range
+    if(r){
+       const f=product(u)
+       try{
+          u.running=false
+          if(r==='sample')setAtF(f,Number(t.value))
+          else{
+             const i=Number(r.split(':')[1])
+             if(!initial)initial={before:pointNowF(f).drive.slice(),key:r}
+             f.dragOrigin=initial.before
+             try{adjustSensorF(f,i,Number(t.value)/1000)}finally{delete f.dragOrigin}
+          }
+          // Keep the native slider alive until release.
+          const a=$('.dg-time svg')
+          if(a){
+             a.outerHTML=waveform(u,u.page==='Simulate').match(/<svg [\s\S]*?<\/svg>/)[0]
+          }
+          t.setAttribute('aria-valuetext',r==='sample'?pointNowF(f).ms+' milliseconds':unitF(f.d.lanes[f.lane],Number(t.value)/1000))
+          if(r!=='sample'){
+             const val=t.closest('.dg-slider')?.querySelector('.dg-between>em')
+             if(val)val.textContent=unitF(f.d.lanes[f.lane],Number(t.value)/1000)
+          }
+       }catch(e){warn(e);immediate()}
+    }else if(k==='request')u.draft=t.value
+    else if(k==='component')u.component=t.value
+    else if(k==='paste')u.paste=t.value
+    else if(k==='idea')u.idea=t.value
+ })
+ el.addEventListener('change',ev=>{
+    if(ev.target.dataset.range){initial=null;immediate();return}
+    const key=ev.target.dataset.change
+    if(!key)return
+    try{change(u,key,ev.target.value)}catch(err){warn(err)}
+    // Defer until a pending click has had a chance to reach its button.
+    if(!ev.target.matches('select'))requestAnimationFrame(()=>{if(visible&&!gesture)immediate()})
+    else immediate()
+ })
+ function key(ev){
+    if(!visible||ev.isComposing||ev.altKey)return
+    const k=ev.key.toLowerCase(),field=ev.target.dataset?.field,cmd=ev.metaKey||ev.ctrlKey
+    if(u.modal&&ev.key==='Tab'){
+       const els=controls().filter(x=>x.closest('.dg-modal')&&!x.disabled&&x.getClientRects().length)
+       if(els.length&&(ev.shiftKey&&ev.target===els[0]||!ev.shiftKey&&ev.target===els.at(-1))){
+          ev.preventDefault();els[ev.shiftKey?els.length-1:0].focus()
+       }
+       return
+    }
+    let id=null
+    if(ev.key==='Escape')id='escape'
+    else if(ev.target.matches?.('input,textarea,select')){
+       if(ev.key==='Enter'&&!ev.shiftKey){
+          id=({request:'send',component:'value',idea:'make'})[field]
+          if(!id&&ev.target.dataset.change&&ev.target.tagName==='INPUT'){ev.preventDefault();ev.target.blur()}
+       }
+    }else if(u.modal)return
+    else if(cmd){
+       if(k==='z')id=ev.shiftKey?'redo':'undo'
+       if(k==='y')id='redo'
+       if(k==='s')id='download:save'
+       if(k==='k')id='project'
+    }else if(ev.target.matches?.('[data-canvas]')&&ev.key.startsWith('Arrow')){
+       ev.preventDefault()
+       const delta={ArrowLeft:[-22,0],ArrowRight:[22,0],ArrowUp:[0,-22],ArrowDown:[0,22]}[ev.key]
+       if(delta){slide(u,...delta,ev.shiftKey);scene()}
+       return
+    }else if(k===' '&&!ev.target.closest?.('button,summary'))id='run'
+    else if(k==='g')id='toggle-guide'
+    else if(k==='?')id='commands'
+    else if(/^[1-6]$/.test(k))id='page:'+pages[+k-1]
+    else if(ev.target.matches?.('[data-canvas]'))id=({'+':'zoom:1','=':'zoom:1','-':'zoom:-1',home:'center'})[k]
+    if(id){ev.preventDefault();send(id)}
+ }
+ function tick(now){
+    if(!visible||!u.running||gesture||document.hidden)return
+    if(clock==null){clock=now;runningFrame=product(u).at;return}
+    const f=product(u)
+    const j=clip(runningFrame+Math.floor((now-clock)/10),0,399)
+    if(j===f.at)return
+    setAtF(f,j)
+    if(j>=399)u.running=false
+    immediate()
+ }
+ bridge.querySelector('button').onclick=resume
+ if(ids.has(hash)){
+    const f=makeWorkF(presetF(ids.get(hash)));exampleBG(f);projectSwitch(u,f);u.older=[]
+ }
+ switchMode(visible)
+ return {active:()=>visible,redraw,key,tick,read,stop(){u.running=false;clock=null}}
+}
+
+return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,activeTarget:target,caseView:caseBG,valid:validDeviceF}
+})()
+
 function mountD(){
  const s=createF(),byId=id=>document.getElementById(id)
  if(window.location?.hash==='#case-01')openCaseF(s)
@@ -19174,6 +21504,9 @@ function mountD(){
  const guide=lampLink(s,paint),camera=cameraIO(s,video,paint),feed=stationFollower(s,paint)
  let view=null,drag=null,last=0,lastTour=0,rendering=false,skipClick=false
  let keyboard=false
+ const designer=byId('designer')
+ const dock=designer?.classList?.contains?.('bdg')?
+   DockBG.attach(s,designer,byId('backToDesign'),root,{paint,exportLocal,picker,offline:()=>dispatch('offline-app')}):null
  const position=(el,box)=>{
    const {x,y,w,h}=box
    Object.assign(el.style,{left:100*x/view.w+'%',top:100*y/view.h+'%',width:100*w/view.w+'%',height:100*h/view.h+'%'})
@@ -19184,6 +21517,7 @@ function mountD(){
     return dest
  }
  function paint(quiet=false,typing=null){
+    if(dock?.redraw())return
     if(rendering)return
     rendering=true
     try{
@@ -19339,7 +21673,12 @@ function mountD(){
    }catch(e){s.alert=e.message;paint();window.scrollTo(0,0)}
  }
  let seq=0
- picker.onchange=()=>readChosen(picker.files[0])
+ picker.onchange=()=>{
+    if(!dock?.active())return readChosen(picker.files[0])
+    const file=picker.files[0]
+    picker.value=''
+    return dock.read(file)
+ }
  const isDrop=e=>Array.from(e.dataTransfer?.types||[]).includes('Files')
  window.addEventListener('dragover',e=>{
     if(!activeF(s)||!isDrop(e))return
@@ -19350,6 +21689,7 @@ function mountD(){
     if(!activeF(s)||!isDrop(e))return
     e.preventDefault()
     const files=e.dataTransfer.files
+    if(dock?.active())return dock.read(files.length===1?files[0]:{size:Infinity})
     if(files.length!==1){s.alert='Drop one project, circuit or data file at a time.';paint();return}
     const f=s.e.product
     leaveGuideF(s)
@@ -19439,6 +21779,7 @@ function mountD(){
    }else dispatch(id)
  }
  window.addEventListener('keydown',e=>{
+   if(dock?.active())return dock.key(e)
    keyboard=true
    const key=e.target?.dataset?.key||''
  if(guidedE(s)){
@@ -19479,7 +21820,7 @@ function mountD(){
  window.addEventListener('resize',()=>{
     if(width!==root.clientWidth||screenHeightF!==window.innerHeight){width=root.clientWidth;screenHeightF=window.innerHeight;drag=null;clearGestureF(s);paint()}
  })
- const closeAll=()=>{drag=null;pauseE(s);camera.stop();feed.close();guide.close();s.playing=false;s.tourPlaying=false}
+ const closeAll=()=>{dock?.stop();drag=null;pauseE(s);camera.stop();feed.close();guide.close();s.playing=false;s.tourPlaying=false}
  window.addEventListener('pagehide',closeAll)
  document.addEventListener('visibilitychange',()=>{if(document.hidden){closeAll();paint()}})
  setInterval(()=>{if(!document.hidden)feed.poll()},100)
@@ -19487,6 +21828,7 @@ function mountD(){
  setInterval(()=>{if(!document.hidden)camera.tick()},50)
  setInterval(()=>{
    if(document.hidden||drag)return
+   if(dock?.active())return dock.tick(performance.now())
  if(guidedE(s)){if(advanceE(s,performance.now())){const next=activeF(s)&&s.e.product.page==='bench'?null:frameUpdateE(s,view,root,imageBox,controls,reader);if(next)view=next;else paint()}return}
    const now=performance.now()
    if(s.playing&&['program','systems','probes'].includes(s.page)&&now-last>=73){

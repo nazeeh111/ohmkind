@@ -5,7 +5,7 @@ const source=fs.readFileSync(path.join(__dirname,'../docs/index.html'),'utf8')
 const body=source.split('<script>')[1].split('</script>')[0]
 if(!/\nmountD\(\)\s*$/.test(body))throw Error('Rebuild the application before testing.')
 const names=[
- 'createF','openBG','renderScreen','renderA11y','handle','assignField','keyMove','pointCommand','shortcutE','advanceE','fileReadE',
+ 'DockBG','createF','openBG','renderScreen','renderA11y','handle','assignField','keyMove','pointCommand','shortcutE','advanceE','fileReadE',
  'makeWorkF','presetF','presetsF','inputsF','outputsF','projectF','copyF','boardForF','practiceF','currentE','traceForF','pointNowF','starterCsvF','loadDriveF',
  'replayF','simulationF','reviewF','recordResultF','parseBench','makeProject','bindingD','diagnosisD','reviewD','provePlan','benchFactsE','validDeviceF','checkedF','stampF','packetF','proposedF','parseDriveF','tuneBG','stateBG','modelChangeF',
  'currentStressBG','testShiftBG','shiftedPlotBG','cueBG','saveDeskBG','openDeskBG','caseBG','housingSTLBG','vcdBG','copperBG','sendBG','stagePinsBG','targetBG','dossierBG','responseF','defaultLoad','widthOf','downloadF','checkCardF','Canvas','sceneF'

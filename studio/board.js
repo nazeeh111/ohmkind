@@ -206,14 +206,14 @@ function maskBG(g,b,f,m,mat,mode){
  for(const p of b.pads)solderBG(g,p.x,p.y,mat,p.no===1,flat)
  endE(g)
 }
-function boardBG(g,s,box){
- const f=s.e.product,a=stateBG(f),b=boardForF(f),mode=a.scene,selected=partBG(f)
+function boardBG(g,s,box,options={}){
+ const f=s.e.product,a=stateBG(f),b=boardForF(f),mode=options.mode||a.scene,selected=partBG(f)
  const mat=materialsBG(g),border=10
  const viewport={x:box.x+border,y:box.y+border,w:box.w-2*border,h:box.h-2*border}
- const m=cameraBG(b,f.view,viewport,f,mode)
+ const m=options.camera||cameraBG(b,f.view,viewport,f,mode)
  const {k,plane,project,depth,explode,flat}=m
  const stack=[...b.parts].sort((p,q)=>depth(p.mx,p.my)-depth(q.mx,q.my))
- stageE(g,box.x,box.y,box.w,box.h)
+ if(!options.camera)stageE(g,box.x,box.y,box.w,box.h)
  if(!flat){
     for(let i=8;i>=0;i--){
        const dif=.25*i
@@ -244,7 +244,7 @@ function boardBG(g,s,box){
     refs.push({ref:p.ref,cx,cy,r:Math.max(14,k*(p.type==='resistor'?8.5:5.7)),p,h})
  }
  if(mode==='case')shellBG(g,b,f,m,true)
- if(a.labels&&mode!=='case'){
+ if(!options.hideCallout&&a.labels&&mode!=='case'){
     const ref=refs.find(p=>p.ref===f.ref)
     const [x,y]=project(selected.mx,selected.my,explode+ref.h)
     const left=x<box.x+box.w*.51,dir=left?-1:1
@@ -257,7 +257,7 @@ function boardBG(g,s,box){
     g.mid(tx,ty,f.ref,13,'#ffffff',600,true)
     refs.push({ref:f.ref,cx:tx,cy:ty,r:22,h:0})
  }
- endE(g)
+ if(!options.camera)endE(g)
  s.sceneRegion={...box,refs}
  g.hit(box.x,box.y,box.w,box.h,'orbit','Select a part or drag to rotate. Use arrow keys to rotate and Home to reset.',4)
 }

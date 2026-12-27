@@ -1,0 +1,299 @@
+function importData(u,raw,name='Pasted text'){
+ const f=product(u)
+ requireBG(typeof raw==='string'&&raw.trim()&&new TextEncoder().encode(raw).length<=8e6,'Choose a nonempty text file up to 8 MB.')
+ const text=raw.trim()
+ const q={name,raw,base:contextKey(f),kind:'workbench'}
+ if(text.startsWith('{')){
+    const data=JSON.parse(text)
+    if(data.format===saveVersion)q.project=restore(data)
+    if(data.format===resumeVersionBG){
+       const next=openDeskBG(data)
+       q.project={f:next,build:defaultBuild(next),page:'Board',view:stateBG(next).scene}
+    }
+    if(data.format===versionF){
+       const loaded=validateBookF(data),next=makeWorkF(loaded.device)
+       Object.assign(next,{rev:loaded.revision,past:loaded.history,pattern:loaded.pattern,note:loaded.note})
+       q.project={f:next,build:defaultBuild(next),page:'Board',view:'system'}
+    }
+    if(data.format===proposalVersionF){
+       requestTrial(u,proposedF(packetF(f.d,f.rev),data),data.reason)
+       return
+    }
+ }else if(/^time_ms\s*,/.test(text)){
+    q.driver=parseDriveF(raw,f.d);q.kind='csv'
+ }
+ u.imported=q;u.modal='reviewFile'
+}
+function confirmImport(u){
+ const q=u.imported,f=product(u)
+ requireBG(q&&q.base===contextKey(f),'This project changed. Open the file again.')
+ if(q.project){
+    const {f:next,build,page,view}=q.project
+    projectSwitch(u,next,build,page,view)
+    u.notice='Opened a local project. Run a fresh review.'
+ }else if(q.kind==='csv'){
+    loadDriveF(f,q.raw,q.name)
+    stateBG(f).fit=null;homeBG(f)
+    synchronize(u);showPage(u,'Simulate')
+ }else{
+    goF(f,'open');f.text=q.raw;f.node='';f.filename=q.name;f.offer=null
+    u.s.alert='';u.s.note='File read. Check and open the contents to continue.'
+    u.modal='';u.imported=null;u.paste=''
+    return {external:'prepared'}
+ }
+ u.imported=null;u.paste='';u.modal=''
+}
+function asUSD(v){
+ requireBG(/^\d{1,4}(\.\d{1,2})?$/.test(v),'Use a price from 0 to 9999.99 in USD.')
+ return Math.round(100*Number(v))
+}
+function change(u,key,value){
+ const f=product(u),[op,at]=key.split(':'),i=+at
+ if(op==='selected'){pick(u,value);return}
+ if(['count','bare','price'].includes(op)){
+    const next=copyF(u.build)
+    if(op==='count')next.count=Number(value)
+    else if(op==='bare')next.bare=value===''?null:asUSD(value)
+    else {
+       const part=stock(f,next).rows[i]
+       requireBG(part,'Choose a part from this list.')
+       if(value==='')delete next.prices[part.key]
+       else next.prices[part.key]=asUSD(value)
+    }
+    u.build=sanitize(f,next);u.check=null
+    return
+ }
+ const d=copyF(u.brief||f.d)
+ if(op==='sensor'){
+    const current=d.lanes[i]
+    d.lanes[i]={...laneF(value),r:current.r,c:current.c,polar:current.polar}
+ }else if(op==='side')d.lanes[i].side=value
+ else if(op==='limit'){requireBG(value.trim(),'Enter a threshold.');d.lanes[i].trip=Number(value)}
+ else if(['name','size','output','logic'].includes(op))d[op]=value
+ else if(['deadline','release','noise','wait'].includes(op)){
+    requireBG(value.trim(),'Enter a time in milliseconds.')
+    d[op]=Number(value)
+ }else throw Error('Choose a setting on this page.')
+ validDeviceF(d);u.brief=d
+}
+function reveal(u,panel='guide'){
+ u.panel=panel;u.drawer=true;u.collapsed=false;u.focus=false
+}
+function pick(u,ref){
+ const f=product(u)
+ setCardPartF(f,ref);u.component=null;u.picked=true;u.focusNet=''
+ if(u.lesson){
+    const r=u.lesson,goal=r.refs[r.index]
+    if(goal!==ref){r.attempts++;r.message='That is '+ref+'. Look for '+goal+'.';return}
+    r.index++;r.attempts++
+    if(r.index<r.refs.length){r.message='Correct. ';return}
+    u.lesson=null;u.notice='You found '+r.refs.length+' parts in '+r.attempts+' tries.'
+ }
+ reveal(u,'inspect')
+}
+function center(u){
+ const f=product(u)
+ u.shift=[0,0];u.schematicZoom=1
+ if(u.view==='system')u.pose={yaw:-15,tilt:48,zoom:1}
+ else f.view={yaw:-28,tilt:53,zoom:1}
+}
+function zoom(u,sign){
+ const f=product(u),v=u.view==='system'?u.pose:f.view
+ const n=x=>clip(round(x+sign*.13,3),.55,2.8)
+ if(u.page==='Schematic')u.schematicZoom=n(u.schematicZoom||1)
+ else v.zoom=n(v.zoom)
+}
+function slide(u,x,y,pan=false){
+ if(u.page==='Schematic'||u.view==='copper'||pan){
+   const w=u.width||840,h=u.height||400
+   u.shift=[clip(u.shift[0]+x,-w*.74,w*.74),clip(u.shift[1]+y,-h*.74,h*.74)]
+ }else{
+   const v=u.view==='system'?u.pose:product(u).view
+   v.yaw=round((v.yaw+x*.44)%360,2)
+   v.tilt=clip(round(v.tilt-y*.35,2),19,90)
+ }
+}
+function movePart(u,ref,dx,dy){
+ const f=product(u),d=shiftedF(f.d,ref,dx,dy)
+ requestTrial(u,d,'Move '+ref,'layout','The circuit is rerouted on the placement grid.')
+}
+function previewValue(u){
+ const f=product(u),p=partBG(f),temp=makeWorkF(f.d)
+ setCardPartF(temp,p.ref)
+ stateBG(temp).draft={id:p.ref,value:u.component??p.value}
+ readPartBG(temp)
+ requestTrial(u,temp.d,'Set '+p.ref+' to '+partBG(temp).value)
+}
+function runReview(u){
+ showPage(u,'Release')
+ verify(u)
+}
+function reviewFinding(u,key){
+ const f=product(u)
+ switch(key){
+    case 'wires':showView(u,'wires');break
+    case 'diagram':showPage(u,'Schematic');break
+    case 'logic':showPage(u,'Brief');break
+    case 'case':showView(u,'case');break
+    case 'copper':showView(u,'copper');break
+    case 'target':
+       if(target(f)){f.mode='recorded';setAtF(f,target(f).errors[0]??0)}
+       showPage(u,'Simulate');break
+ }
+}
+function setMode(u,v){
+ const f=product(u)
+ requireBG(['sweep','recorded','hands'].includes(v)&&(v!=='recorded'||f.csv),'Choose a valid drive.')
+ u.running=false;f.mode=v
+ setAtF(f,v==='recorded'?target(f)?.errors[0]??0:v==='hands'?f.stopAt??155:151)
+}
+function action(u,id,arg){
+ const f=product(u),a=stateBG(f),[op,x,y]=id.split(':'),n=+x
+ u.error=u.notice=''
+ if(!['cursor','zoom','labels','tree','run','plot','focus','toggle-guide','hide-guide','scope','center'].includes(op))u.running=false
+ if(['inputs','drive','source','run','mode'].includes(op)&&!inspect(f,u.build.wires).complete){
+    showView(u,'wires')
+    throw Error('Finish the virtual wiring to run the model.')
+ }
+ if(Object.hasOwn(drawers,op)){
+    u.modal=op
+    if(op==='new')u.idea=''
+    if(op==='open')u.imported=null
+    return
+ }
+ switch(op){
+    case 'page':showPage(u,x);break
+    case 'view':showView(u,x);break
+    case 'tree':u.tree=!u.tree;break
+    case 'plot':u.plot=!u.plot;break
+    case 'layer':u.layer=x;break
+    case 'center':center(u);break
+    case 'zoom':zoom(u,n);break
+    case 'labels':a.labels=!a.labels;break
+    case 'gap':a.caseGap=a.caseGap===1?2:1;u.check=null;break
+    case 'panel':reveal(u,x);break
+    case 'focus':u.focus=!u.focus;break
+    case 'toggle-guide':
+       if(u.compact)u.drawer=!u.drawer
+       else u.collapsed=!u.collapsed
+       if(u.drawer)u.collapsed=false
+       break
+    case 'hide-guide':u.drawer=false;u.collapsed=!u.compact;break
+    case 'close-toast':break
+    case 'close':u.modal='';u.imported=null;break
+    case 'escape':
+       if(u.modal){u.modal='';u.imported=null}
+       else if(u.start)u.start=''
+       else if(u.focus)u.focus=false
+       else if(u.lesson)u.lesson=null
+       else if(u.drawer)u.drawer=false
+       else if(u.tree)u.tree=false
+       else u.focusNet=''
+       break
+    case 'part':pick(u,x);break
+    case 'net':
+       requireBG(boardForF(f).nets.includes(x),'Choose a network on this board.')
+       u.focusNet=x;reveal(u,'inspect');break
+    case 'unnet':u.focusNet='';break
+    case 'move':{
+       const [dx,dy]={left:[-1,0],up:[0,-1],right:[1,0],down:[0,1]}[x]
+       movePart(u,f.ref,dx,dy);break
+    }
+    case 'lock':{
+       const d=copyF(f.d)
+       d.locked=d.locked.includes(f.ref)?d.locked.filter(q=>q!==f.ref):[...d.locked,f.ref]
+       requestTrial(u,d,'Change placement lock');break
+    }
+    case 'value':previewValue(u);break
+    case 'shorten':shorten(u);break
+    case 'undo':case 'redo':undo(u,op==='redo');u.modal='';break
+    case 'fit':matchTrial(u);break
+    case 'why':talk(u,'Why does the output miss the target?');break
+    case 'explain':explain(u,f.ref);break
+    case 'send':talk(u,u.draft);break
+    case 'example':{
+       const text={value:'Set R1 to 15k and wait 180 ms',move:'Move R1 right',why:'Why C1?',budget:'How much does it cost?',shorten:'Shorten the layout'}[x]
+       u.modal='';talk(u,text);break
+    }
+    case 'make':newIdea(u,u.idea||'');ask(u,u.idea);break
+    case 'preset':{
+       const entry=presetsF.find(p=>p[0]===x)
+       requireBG(entry,'Choose an example.')
+       ask(u,entry[2])
+       requestTrial(u,presetF(x),'Start '+entry[1],'new')
+       u.trial.preset=x;break
+    }
+    case 'older':{
+       const o=u.older[n];requireBG(o,'This session has changed.')
+       projectSwitch(u,o.f,o.build,o.page,o.view);break
+    }
+    case 'restore':{
+       const q=f.past[n];requireBG(q,'This revision expired.')
+       requestTrial(u,q.device,'Restore the earlier design','edit','Review before restoring. A new revision will be created.')
+       u.trial.pattern=q.pattern;break
+    }
+    case 'accept':applyTrial(u);u.component=null;break
+    case 'discard':u.trial=null;u.component=null;say(u,'Discarded the preview. Your design is unchanged.');break
+    case 'add':{
+       const d=copyF(u.brief||f.d)
+       d.lanes.push(laneF(d.lanes[0].id==='light'?'motion':'light'));d.logic='all';u.brief=validDeviceF(d);break
+    }
+    case 'remove':{
+       const d=copyF(u.brief||f.d)
+       d.lanes.splice(n,1);d.logic='single';d.moves={};d.locked=[];u.brief=validDeviceF(d);break
+    }
+    case 'plan':requestTrial(u,u.brief,'Update the project brief');break
+    case 'reset-budget':u.build.prices={};u.build.bare=null;u.check=null;break
+    case 'start-lesson':showView(u,'assembled');u.lesson={index:0,attempts:0,refs:boardForF(f).parts.map(p=>p.ref).sort((x,y)=>x[0].localeCompare(y[0])),message:''};break
+    case 'stop-lesson':u.lesson=null;break
+    case 'end':chooseEnd(u,x);break
+    case 'connectall':changedPatch(u,harness(f));break
+    case 'clear':u.modal='patch';break
+    case 'clear-now':changedPatch(u,[]);u.modal='';break
+    case 'removebad':{
+       const bad=inspect(f,u.build.wires).bad[0]
+       requireBG(bad,'No swapped cords found.')
+       changedPatch(u,u.build.wires.filter(p=>p!==bad.wire));break
+    }
+    case 'hint':{
+       const q=inspect(f,u.build.wires)
+       requireBG(!q.bad.length&&q.next,'Remove the incorrect lead before adding another.')
+       changedPatch(u,[...u.build.wires,[q.next.name,q.next.remote]]);break
+    }
+    case 'patch-undo':
+       requireBG(u.patches.length,'There are no earlier wiring edits.')
+       u.build.wires=u.patches.pop();u.start='';u.check=null;break
+    case 'scope':u.scope=x;break
+    case 'mode':setMode(u,x);break
+    case 'cursor':u.running=false;nextStepF(f,x==='prev');break
+    case 'error':case 'next-error':{
+       const t=target(f)
+       requireBG(t?.errors.length,'The current goal has no mismatches.')
+       showPage(u,'Simulate');f.mode='recorded'
+       setAtF(f,op==='error'?t.errors[0]:t.errors.find(i=>i>f.at)??t.errors[0]);u.scope='logic';break
+    }
+    case 'drive':{
+       const l=f.d.lanes[n];presentF(f,n,sourceF(l,(y==='1')===(l.side==='high')),false);break
+    }
+    case 'source':setCardPartF(f,'R'+(n+1));u.modal='inputs';break
+    case 'run':
+       if(!['Board','Schematic','Simulate'].includes(u.page))showPage(u,'Simulate')
+       if(u.view==='wires'&&u.page==='Board')showView(u,'system')
+       u.modal='';u.plot=true;u.running=!u.running
+       if(u.running&&f.at>=399)setAtF(f,0)
+       break
+    case 'review':runReview(u);break
+    case 'finding':reviewFinding(u,x);break
+    case 'download':{
+       const out=file(u,x);u.modal='';return {file:out}
+    }
+    case 'file':return {pick:true}
+    case 'offline':u.modal='';return {offline:true}
+    case 'review-text':importData(u,u.paste||'');break
+    case 'confirm-file':return confirmImport(u)
+    case 'classic':case 'walk':case 'practice':{
+       u.modal='';return {external:op,value:x}
+    }
+    default:throw Error('Choose a control from this project.')
+ }
+}
