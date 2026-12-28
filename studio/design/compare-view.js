@@ -171,7 +171,7 @@ function experimentPanel(u){
    </div>
    <div class="cp-read">${experimentReadout(v)}</div>
    <p class="cp-teach" role="status">${esc(experimentExplanation(v))}</p>
-   ${pathDiagram(d,p.ref,m.node,true,u.narrow)}
+   ${unwrapChain(d)?`<div class="cp-origin"><small>Original circuit · choose a part to compare</small>${pathDiagram(d,p.ref,m.node,true,u.narrow)}</div>`:''}
    <div class="cp-nets">${d.nets.length>3?'Compare at '+netList:''}</div>
   </div>
   <div class="cp-shelf">

@@ -1,6 +1,6 @@
 {
   "application": "BenchGuide",
-  "sha256": "4b84dc19cba77410f96a306aaf19990b7157e825c4e8b06b732ea71e9f99f3cc",
+  "sha256": "03b80c517f27b5479bc2a76b33296c7e981fbfbf5acb65ccb8ec6b9731c83174",
   "hardware": false,
   "participants": 0,
   "evaluation": "Reuse of locked synthetic observations and simulated examples only.",
@@ -51,7 +51,7 @@
     ]
   },
   "replay": {
-    "program": "4b84dc19cba77410f96a306aaf19990b7157e825c4e8b06b732ea71e9f99f3cc",
+    "program": "03b80c517f27b5479bc2a76b33296c7e981fbfbf5acb65ccb8ec6b9731c83174",
     "source": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
     "synthetic": true,
     "participants": 0,
@@ -66,8 +66,8 @@
     "repairHistories": 84,
     "attempts": 96,
     "timing": "All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.",
-    "p50ms": 8.084,
-    "p95ms": 609.556
+    "p50ms": 0.989,
+    "p95ms": 366.385
   },
   "archive": {
     "archiveSHA256": "c2f39cd6d31943c5ca65d5e175b154b63332edbd799b08d0419bf7b4ca8087c0",
@@ -130,7 +130,7 @@
   },
   "designScope": "Production script with synthetic inputs. Additional controls reuse three example repairs and deliberately damage one field at a time. They are separate from the locked blind decisions.",
   "cli": {
-    "groups": 11,
+    "groups": 12,
     "tests": [
       "A proposal leaves the starting revision intact",
       "A failed review keeps the archive off both disk and stdout",
@@ -142,6 +142,7 @@
       "Bench replays accept the matching follow-up and refuse a repeated record",
       "Visual and CLI substitutions agree, and never replace the original observation",
       "Logic recordings retain channel numbers and detect differences",
+      "A command-line explanation matches the designer and rejects unsampled times",
       "A write cannot replace a file or follow a dangling link"
     ],
     "physical": false
@@ -253,8 +254,8 @@
     "physical": false
   },
   "startup": {
-    "coreBytes": 1789864,
-    "offlineBytes": 14589425,
+    "coreBytes": 1808271,
+    "offlineBytes": 14607832,
     "unchangedImages": 181,
     "requestedImages": 2
   },
@@ -290,8 +291,8 @@
     "physical": false
   },
   "interaction": {
-    "presses": 100,
-    "announcements": 10,
+    "presses": 122,
+    "announcements": 12,
     "widths": [
       390,
       1280
@@ -304,6 +305,7 @@
       "Explicit goal creates a saved revision check using current source inputs",
       "A 1 ns pulse inside a four second recording is visible and cannot be rounded into a 10 ms goal",
       "Unknown states, lost same-tick changes and terminal disagreement remain visible",
+      "A difference can be inspected on its own project clock only",
       "The supplied serial file decodes in the same viewer",
       "Reject disorder, oversized declarations, invalid data and analog intake",
       "Dense windows keep every transition and render a bounded overview"
@@ -359,5 +361,17 @@
       "receiver": 4,
       "review": 3
     }
+  },
+  "decision": {
+    "checks": [
+      "Follow a command from both sensors through the hold to the goal",
+      "Timer-only preview stays reversible and repeats the 400-point test",
+      "Unsupported timing and disconnected inputs cannot supply a report",
+      "Every allowed delay against complete runs of all eight examples",
+      "Hysteresis, impossible goals and multiple equally good delays stay distinct"
+    ],
+    "replays": 1608,
+    "samples": 643200,
+    "physical": false
   }
 }

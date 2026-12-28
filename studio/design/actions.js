@@ -186,6 +186,7 @@ function action(u,id,arg){
     return {light:x}
  }
  if(op==='events')return traceAdjust(u,x,y)
+ if(op==='follow')return followDecision(u,x,y)
  if(op==='compare')return experimentOp(u,x,y)
  if(u.modal==='experiment'&&(op==='escape'||op==='close'))return experimentOp(u,'back')
  if(op==='table')return tableAction(u,x)
@@ -201,7 +202,7 @@ function action(u,id,arg){
     throw Error('Finish the virtual wiring to run the model.')
  }
  if(['tests','add-test','test-limit','remove-test','restore-test','inspect-test'].includes(op))return testAction(u,op,x)
- if(Object.hasOwn(drawers,op)&&!['sequence','signals','shifts'].includes(op)){
+ if(Object.hasOwn(drawers,op)&&!['sequence','signals','shifts','decision'].includes(op)){
     u.modal=op
     if(op==='new')u.idea=''
     if(op==='tools')u.search=''

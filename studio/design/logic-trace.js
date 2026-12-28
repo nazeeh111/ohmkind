@@ -59,11 +59,43 @@ function traceReport(v){
 function logicFromProject(u){
  const f=product(u)
  requireBG(inspect(f,u.build.wires).complete,'Finish the virtual wiring before exporting signals.')
- return openEvents(vcdBG(f,true),f.d.name+' · simulated logic')
+ const v=openEvents(vcdBG(f,true),f.d.name+' · simulated logic')
+ v.project={key:contextKey(f),rev:f.rev}
+ return v
 }
 function eventClock(v,t){
  if(t===0)return '0 s'
  return si(t*v.z.ts,'s',5)
+}
+function eventName(v,id){
+ const name=v.z.lanes[id].name
+ if(!v.project)return name
+ return ({req:'Controller output',want:'Goal',met:'Rule satisfied',gate_A:'Input A active',gate_B:'Input B active'})[name]||
+    name.replace(/^adc_([AB])\[(\d+)\]$/,'ADC $1 · bit $2')
+}
+function eventExplanation(v){
+ const {z,signal,ref,t,summary:s}=v,pts=s.states
+ if(ref<0)return ''
+ const i=laneIndex(pts,t),curr=pts[i],before=pts[i-1],after=pts[i+1]
+ if(curr.kind==='unknown')return 'One or both levels are unknown here.'
+ if(curr.kind==='same')return 'Both signals are '+(curr.a==='1'?'high.':'low.')
+ const meaningful=before?.kind==='same'&&after?.kind==='same'&&after.a!==before.a
+ if(!meaningful||z.coincident)return 'The two levels differ here.'
+ const early=curr.a!==before.a,edge=after.a==='1'?'rises':'falls'
+ const name=eventName(v,signal)
+ const amount=eventClock(v,after.t-curr.t)
+ return name+' '+edge+' '+amount+(early?' before ':' after ')+eventName(v,ref)+'.'
+}
+function eventSpoken(v){
+ const q=v.summary.states[laneIndex(v.summary.states,v.t)]
+ const labels={'0':'low','1':'high',x:'unknown',z:'high impedance'}
+ return eventClock(v,v.t)+', '+eventName(v,v.signal)+' '+labels[q.a]+(v.ref<0?'':', '+eventName(v,v.ref)+' '+labels[q.b])
+}
+function eventLink(v){
+ if(!v.project)return ''
+ if(v.t<10)return '<small>The first simulation sample is at 10 ms.</small>'
+ const t=clip(Math.floor(v.t/10),1,400)*10
+ return btn('events:seek','See '+eventClock(v,t)+' in simulation','graph','dg-out')
 }
 function logicGoal(u,v){
  const {z}=v,f=product(u)
@@ -100,19 +132,19 @@ function traceStats(v){
  const {z,signal,ref,t,anchor}=v,pts=v.summary.states
  const stats=laneStats(z,signal),r=pts[laneIndex(pts,t)]
  const word=q=>({0:'Low',1:'High',x:'Unknown',z:'High impedance'})[q]
- const value=[[z.lanes[signal].name,word(r.a)]]
- if(ref>=0)value.push([z.lanes[ref].name,word(r.b)])
+ const value=[[eventName(v,signal),word(r.a)]]
+ if(ref>=0)value.push([eventName(v,ref),word(r.b)])
  return pairs([['Cursor',eventClock(v,t)],...value,['Time from marker',eventClock(v,Math.abs(t-anchor))]])+
     pairs([['Marker',eventClock(v,anchor)],['Transitions',stats.changes],['Known time',round(stats.observed*100,3)+'%'],['Time high',stats.duty==null?'Unknown':round(100*stats.duty,3)+'% of known']])
 }
 function tracePane(u,v){
  const out=traceReport(v),s=v.summary,z=v.z
- const names=out.channels.map(r=>[r.number-1,r.number+' · '+r.name])
- const a=z.lanes[v.signal].name,b=z.lanes[v.ref]?.name
+ const names=out.channels.map(r=>[r.number-1,r.number+' · '+eventName(v,r.number-1)])
+ const a=eventName(v,v.signal),b=z.lanes[v.ref]?.name
  const message=!b?'Choose a reference to compare two channels.':
-   s.different.length?s.different.length+' distinct mismatch'+(s.different.length===1?'':'es')+' · '+eventClock(v,s.difference)+' apart in total':
+   s.different.length?s.different.length+' distinct mismatch'+(s.different.length===1?'':'es')+' · '+eventClock(v,s.difference)+' total':
    s.incomplete?'No difference in the known intervals. The recording has gaps.':'No differences on this recording.'
- const why=s.incomplete?'Unknown or high-impedance states and overwritten changes on a single tick cannot establish agreement.':'The viewer follows the event timestamps stored in the file.'
+ const why=v.project?'This simulation starts at 10 ms. The earlier interval is unknown.':s.incomplete?'Unknown or high-impedance states and overwritten changes on a single tick cannot establish agreement.':'The viewer follows the event timestamps stored in the file.'
  let reason=''
  try{logicGoal(u,v)}catch(e){reason=e.message}
  const next=s.different.some(item=>item.start>v.t)
@@ -128,13 +160,14 @@ function tracePane(u,v){
    <div class="lg-options">${labeled('Signal',sel('logicLane','Signal to inspect',v.signal,names))}
     ${labeled('Compare with',sel('logicRef','Reference signal',v.ref,[[-1,'No reference'],...names.filter(([i])=>v.signal!==i)]))}</div>
    <div class="lg-trace">${logicGraph(v,u.narrow)}
-    <label class="lg-scrub"><span>Move cursor</span><input type="range" aria-label="Logic cursor" data-range="eventTime" aria-valuetext="${quote(eventClock(v,v.t))}" min="${span[0]}" max="${span[1]}" value="${v.t}" step="1"></label>
+    <label class="lg-scrub"><span>Move cursor</span><input type="range" aria-label="Logic cursor" data-range="eventTime" aria-valuetext="${quote(eventSpoken(v))}" min="${span[0]}" max="${span[1]}" value="${v.t}" step="1"></label>
     <div class="lg-tools">${mini('events:zoom:-1','minus','Zoom out in time','dg-out',v.zoom===1)}
      ${btn('events:full',v.zoom+'×','fit','dg-out')}
      ${mini('events:zoom:1','plus','Zoom into the cursor','dg-out',v.zoom>=Math.min(z.end,1048576))}
      <span class="dg-grow"></span>${btn('events:prev','Previous','left','dg-out',!v.t)}${btn('events:next','Next edge','right','dg-out',!s.edges.some(t=>t>v.t))}
     </div></div>
    <div class="lg-state" role="status"><strong>${esc(message)}</strong>${s.different.length?`<div>${btn('events:prior','Earlier difference','left','dg-light',!prev)}${btn('events:later','Next difference','right','dg-light',!next)}</div>`:''}</div>
+   <div class="lg-note"><span>${esc(eventExplanation(v))}</span>${eventLink(v)}</div>
    <div class="lg-points">${traceStats(v)}</div>
    <div class="dg-actions">${btn('events:mark','Mark this time','aperture','dg-out')}${btn('events:report','Save event report','save','dg-out')}${btn('events:source','Save VCD','code','dg-light')}</div>
    <div class="lg-serial"><span>Serial decoder · 8N1</span>${sel('logicBaud','Serial speed',rate,[0,4800,9600,19200,38400,57600,115200].map(n=>[n,n?n+' baud':'Off']))}
@@ -159,7 +192,7 @@ function logicGraph(v,small){
  const start=small?14:26,width=w-2*start,pos=q=>start+width*(q-lo)/(hi-lo)
  const left=laneIndex(s.states,lo),right=laneIndex(s.states,hi)
  const fmt=q=>eventClock(v,q)
- const cols=small?3:6
+ const cols=small&&(hi-lo<4||[lo,hi].some(t=>fmt(t).length>7))?2:4
  for(let i=0;i<=cols;i++){
     const stamp=lo+Math.round((hi-lo)*i/cols)
     g.line(pos(stamp),9,pos(stamp),h-26,'#3b4949',1,'3 5')
@@ -174,9 +207,9 @@ function logicGraph(v,small){
  }
  for(let [i,id] of [v.signal,v.ref].entries()){
     if(id<0)continue
-    const lane=z.lanes[id],key=i?'b':'a',top=42+73*i,c=i?violet:green
+    const key=i?'b':'a',top=42+73*i,c=i?violet:green
     const y=q=>q==='1'?top:q==='0'?top+34:top+17
-    g.label(start,top-11,lane.name.slice(0,small?25:46),13,c,600,'start',true)
+    g.label(start+6,top-11,eventName(v,id).slice(0,small?22:46),13,c,600,'start',true)
     if(!dense){
        for(let j=left;j<=right;j++){
           const val=s.states[j][key],x=pos(Math.max(lo,s.states[j].t))
@@ -214,6 +247,13 @@ function traceAdjust(u,op,value){
  }
  requireBG(v&&u.modal==='eventView','Open the logic viewer first.')
  const {z,t,summary:s}=v
+ if(op==='seek'){
+    const f=product(u)
+    requireBG(v.project&&v.project.key===contextKey(f)&&v.project.rev===f.rev&&t>=10&&
+       !pendingEdit(u)&&!u.lab?.active&&vcdBG(f,true)===z.text,'Only the open design can show its recorded sample.')
+    showPage(u,'Simulate');setAtF(f,clip(Math.floor(t/10)-1,0,399));u.scope='logic';u.top=true
+    return
+ }
  if(op==='baud'){
     requireBG([0,4800,9600,19200,38400,57600,115200].includes(+value),'Choose a supported speed.')
     v.baud=+value;return

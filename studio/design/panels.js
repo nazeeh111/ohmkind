@@ -4,7 +4,7 @@ function partName(p){
 function overview(f,ready){
  const q=pointNowF(f),d=f.d
  if(!ready)return 'Reconnect the leads to try this model. The circuit drawing still shows the intended design.'
- const demo=f.mode==='recorded'&&target(f)
+ const demo=f.mode==='recorded'?target(f):null
  if(demo?.errors.length){
     const n=demo.errors[0],r=demo.trace[n],wanted=f.csv.rows[n].want
     const edge=edgeNear(demo.trace,f.csv.rows,n)

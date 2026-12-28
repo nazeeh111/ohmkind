@@ -2,7 +2,7 @@
 // project so changing a sensor here cannot edit an open design or record.
 const stories=[
  ['device','Design','Plant alarm','Try a sensor','Plant alarm','See when a plant needs water. The flag should rise only when the soil is dry and the room is bright.','Open this design','board'],
- ['build','Assemble','First circuit','Move a lead','One pin, five choices','Build a filter from an LTspice file. The five sockets in a column share a metal strip. Move the pin and watch the next cue follow.','Start assembly','grid'],
+ ['build','Assemble','First circuit','Move a lead','Move a pin. Keep the circuit.','Build a filter from an LTspice file. The five sockets in a column share a metal strip. Move the pin and watch the next cue follow.','Start assembly','grid'],
  ['fault','Repair','Loose connection','Find a fault','Six leads. Five contacts.','A lead can sit in a socket without making a good connection. Find the loose one, then see what the next test reveals.','Inspect the fault','aperture']
 ]
 function tableDevice(u){

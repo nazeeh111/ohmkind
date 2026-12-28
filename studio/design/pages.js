@@ -80,7 +80,7 @@ function simulationPage(u){
  const miss=rec&&err>0
  const card=`<div class="dg-simhero">
     <div><div class="dg-photo">${photograph(d,q,'demo')}</div>
-    <div class="dg-device"><b>${esc(outputStatus(f,q))}</b><em>${q.ms} ms</em></div></div>
+    <div class="dg-device"><b>${esc(outputStatus(f,q))}</b>${btn('follow:open','Why at '+q.ms+' ms?','tree','dg-out ds-explain')}</div></div>
     <div>${inputs(u)}</div></div>`
  const comparison=u.trial?.replay&&rec
  const tests=btn('tests','Saved tests'+(u.tests.length?' · '+u.tests.length:''),'check','dg-out')

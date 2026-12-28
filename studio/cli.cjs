@@ -11,9 +11,11 @@ const dock = api.DockBG
 const presets = api.presetsF.map(([id]) => id)
 const help = `BenchGuide · local simulation
   node studio/cli.cjs preview|check|package [options]
+  node studio/cli.cjs explain [--at-ms N] [--preset ID | --project FILE] [--signal FILE] [--json]
   node studio/cli.cjs logic --capture FILE [--channel N] [--reference N] [--json]
   node studio/cli.cjs bench --circuit FILE [--node NET] [--survey FILE] [--practice] [--meter REF] [--vary REF --value VALUE | --vary REF --target VOLTS] [--json]
 
+  --at-ms N         Explain one simulation sample, 10 through 4000 in 10 ms steps
   --capture FILE    Read a VCD without opening a port or changing a project
   --channel N       One-based lane to inspect, default 1
   --reference N     Compare with a different lane, retaining gaps and short events
@@ -53,7 +55,7 @@ function options(args) {
   let parsed
   try {
     parsed = parseArgs({args, allowPositionals: true, tokens: true, options: {
-      capture: str, channel: str, reference: str,
+      'at-ms': str, capture: str, channel: str, reference: str,
       circuit: str, node: str, practice: bool, meter: str, vary: str, value: str, target: str, survey: {...str, multiple: true},
       preset: str, project: str, signal: str, command: {...str, multiple: true},
       stdin: bool, apply: bool, out: str, json: bool, help: {...bool, short: 'h'}
@@ -68,6 +70,16 @@ function options(args) {
     seen.add(t.name)
   }
   const [mode] = positionals
+  if (mode === 'explain') {
+    if (positionals.length !== 1 || [...seen].some(n => !['json','signal','preset','project','at-ms'].includes(n)))
+      usage('Use explain with optional --preset or --project, --signal, --at-ms and --json.')
+    if (v.project && v.preset) usage('Choose either --project or --preset.')
+    if (v.preset && !presets.includes(v.preset)) usage('Choose a listed preset.')
+    if (seen.has('at-ms') && (!/^[1-9]\d{0,2}0$/.test(v['at-ms']) || Number(v['at-ms']) > 4000))
+      usage('Specify a multiple of 10 from 10 through 4000 ms.')
+    return {...v, mode}
+  }
+  if (seen.has('at-ms')) usage('Use --at-ms with explain.')
   const logicKeys = ['capture','channel','reference']
   if (mode === 'logic') {
     if (positionals.length !== 1 || !v.capture || [...seen].some(n => n !== 'json' && !logicKeys.includes(n)))
@@ -312,6 +324,17 @@ async function main(args) {
   if (v.mode === 'logic') return readLogic(u, v)
   if (v.project) await load(u, v.project, 'project')
   if (v.signal) await load(u, v.signal, 'signal')
+  if (v.mode === 'explain') {
+    let p
+    try { p = dock.decisionReport(u, v['at-ms'] ? Number(v['at-ms']) : undefined) }
+    catch (e) { reject(e.message) }
+    const lines = [p.timeMs + ' ms · ' + p.title, p.reason]
+    for (const s of p.sensors) lines.push(s.name + ' · ' + s.source + ' → ' + s.filteredV.toFixed(4) +
+      ' V at ' + s.capacitor + ' · ' + (s.active ? 'active' : 'inactive'))
+    if (p.delayOnly) lines.push('Wait alone · ' + p.delayOnly.bestWaitMs + ' ms leaves ' +
+      p.delayOnly.remainingMs.length + ' differing sample' + (p.delayOnly.remainingMs.length === 1 ? '' : 's') + ' out of 400.')
+    return process.stdout.write((v.json ? JSON.stringify({ok:true,mode:'explain',...p}) : lines.join('\n')) + '\n')
+  }
   const changes = await edits(u, v)
   const f = dock.product(u), target = dock.activeTarget(f)
   const goal = target && {samples: target.trace.length, mismatches: target.errors.length,

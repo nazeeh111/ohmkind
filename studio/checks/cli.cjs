@@ -198,6 +198,18 @@ try {
     json(3,[...cmd,'--channel','5'])
     json(2,[...cmd,'--practice'])
   })
+  test('A command-line explanation matches the designer and rejects unsampled times', () => {
+    const u = dock.fresh(api.start())
+    const p = json(0,['explain','--at-ms','2220'])
+    assert.deepEqual(p, {ok:true,mode:'explain',...dock.decisionReport(u,2220)})
+    assert.deepEqual(p.delayOnly.remainingMs,[2220])
+    assert.equal(p.matchesGoal,false)
+    assert.equal(json(0,['explain','--at-ms','10','--preset','door']).goal,false)
+    json(2,['explain','--at-ms','971'])
+    json(2,['explain','--at-ms','4010'])
+    json(2,['explain','--command','match timing'])
+    json(2,['check','--at-ms','10'])
+  })
   test('A write cannot replace a file or follow a dangling link', () => {
     const original = fs.readFileSync(inside('design.json'))
     json(4, ['preview', '--out', inside('design.json')])

@@ -136,7 +136,7 @@
  .bdg .lb-board .lb-caption{font-size:12px}
  .bdg .cp-main .cp-map>div{min-width:0}
  .cp-main .cp-map{margin-top:9px}
- .bdg .cp-intro span:last-child{display:none}
+ .bdg .cp-intro>span:last-child{display:none}
  .bdg .cp-shelf{display:contents}
  .bdg .cp-shelf>h3{border-top:1px solid #33413f;padding-top:15px}
  .bdg .cp-main{display:contents}

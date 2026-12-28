@@ -16,6 +16,11 @@
 .lg-state .dg-b{font-size:13px;min-height:33px;color:var(--hi)}
 .lg-state>div{display:flex;align-items:center;flex-wrap:wrap}
 .lg-state strong{font-weight:570}
+.lg-note{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;color:var(--pale);font-size:14px}
+.lg-note:has(span:only-child:empty){display:none}
+.lg-note .dg-b{white-space:normal}
+.bdg .lg-options label,.bdg .lg-options select{max-width:100%;min-width:0}
+@media(max-width:440px){.lg-options{grid-template-columns:minmax(0,1fr)}.lg-state strong{font-size:13px}}
 .lg-state:has(>div){background:#392e23;color:#ffcd95}
 .lg-points .dg-dl{min-width:0;overflow-wrap:anywhere}
 .lg-points dt{min-width:0}

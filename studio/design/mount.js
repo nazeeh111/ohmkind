@@ -2,7 +2,7 @@ function attach(s,el,bridge,classic,callbacks){
  const u=fresh(s)
  const hash=(window.location?.hash||'').slice(1)
  const ids=new Map(presetsF.map(p=>['project-'+p[0],p[0]]))
- let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital'].includes(hash)
+ let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital','explain'].includes(hash)
  let showing='',gesture=null,sceneFrame=0,clock=null,runningFrame=0,initial=null
  let returnFocus=null,lastFile=0,noticeTimer,painted=null,pointerClick=false,afterClick=0
  const lamps=bindLights(u,()=>visible,()=>immediate())
@@ -84,11 +84,12 @@ function attach(s,el,bridge,classic,callbacks){
     document.title=(u.modal==='start'?'Workbench':drawers[u.modal]||currentTitle)+' · BenchGuide'
     showing=u.modal
     for(const node of all('[data-scroll]')){
-       if(node.dataset.scroll==='chat'&&u.scrollLast)node.scrollTop=node.scrollHeight
+       if(node.dataset.scroll==='modal:decision'&&u.sampleJump)node.scrollTop=0
+       else if(node.dataset.scroll==='chat'&&u.scrollLast)node.scrollTop=node.scrollHeight
        else if(pos.has(node.dataset.scroll))node.scrollTop=pos.get(node.dataset.scroll)
     }
     for(const node of all('[data-scroll-x]'))node.scrollLeft=horiz.get(node.dataset.scrollX)||0
-    u.scrollLast=false
+    u.scrollLast=false;u.sampleJump=false
     if(u.top){for(const paper of all('.dg-document,.lb-scroll,.lb-shell .dg-split'))paper.scrollTop=0;u.top=false}
     if(prev!==u.page||u.recenter||u.lab?.active){
        const nav=$('nav'),tab=$('nav [aria-current]')
@@ -103,11 +104,14 @@ function attach(s,el,bridge,classic,callbacks){
     if(showing!==activeModal){
        if(showing)($('.hs-dialog')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
        else if(!focusBy(returnFocus))$('nav [aria-current]')?.focus({preventScroll:true})
+    }else if(u.modal==='decision'&&key?.key==='a/follow:remaining'){
+       $('.ds-head')?.focus({preventScroll:true})
     }else if(u.compact&&u.drawer&&!prevDrawer&&!u.lab?.active){
        $('.dg-aside [data-field="request"],.dg-aside [data-do="hide-guide"]')?.focus({preventScroll:true})
     }else if(key){
        const current=focusBy(key)
-       if(key.key.startsWith('hole/')){
+       if(!current&&u.modal==='decision')$('.ds-head')?.focus({preventScroll:true})
+       else if(key.key.startsWith('hole/')){
           const next=$('[data-grid][tabindex="0"]')
           next?.focus({preventScroll:true})
        }else if(!current&&prevDrawer&&!u.drawer){
@@ -221,7 +225,10 @@ function attach(s,el,bridge,classic,callbacks){
        const last=u.chat.at(-1)
        if(u.trial&&proposal!==u.trial)announce('Change ready to review. '+u.trial.label+'. Apply or discard it in Guide.')
        else if(last&&last!==reply&&!last.me)announce(last.text)
-       else if(id.startsWith('bit:')){
+       else if(id.startsWith('follow:')&&u.modal==='decision'){
+          const v=decisionAt(product(u))
+          announce(v.q.ms+' milliseconds. '+v.title+'. '+v.reason)
+       }else if(id.startsWith('bit:')){
           const v=scenarioData(u)
           if(v.errors)announce(v.errors.length+' of 400 samples differ.')
        }else if(id.startsWith('lab:')&&u.lab?.active&&!u.modal){
@@ -363,7 +370,13 @@ function attach(s,el,bridge,classic,callbacks){
              const v=u.eventView
              $('.lg-trace svg').outerHTML=logicGraph(v,u.narrow)
              $('.lg-points').innerHTML=traceStats(v)
-             t.setAttribute('aria-valuetext',eventClock(v,v.t))
+             $('.lg-note').innerHTML='<span>'+esc(eventExplanation(v))+'</span>'+eventLink(v)
+             for(const [key,enabled] of [['prev',v.t>0],['next',v.summary.edges.some(n=>n>v.t)],
+                ['prior',v.summary.different.some(p=>p.start<v.t)],['later',v.summary.different.some(p=>p.start>v.t)]]){
+                const control=$('[data-do="events:'+key+'"]')
+                if(control)control.disabled=!enabled
+             }
+             t.setAttribute('aria-valuetext',eventSpoken(v))
              return
           }
           if(r==='compare'){
@@ -531,7 +544,7 @@ function attach(s,el,bridge,classic,callbacks){
  }
  bridge.querySelector('button').onclick=resume
  function route(name,first=false){
-    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital'].includes(name)&&!ids.has(name))return
+    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital','explain'].includes(name)&&!ids.has(name))return
     // Never take an action specified by arbitrary URL text. Changing tabs
     // cannot load a file, authorize a guide, or discard a physical record.
     if(!first){
@@ -550,6 +563,7 @@ function attach(s,el,bridge,classic,callbacks){
        }else action(u,'preset:'+ids.get(name))
     }
     if(name==='digital')traceAdjust(u,'project')
+    if(name==='explain')followDecision(u,'open')
     if(name==='tester')labAction(u,'tester')
     if(['bench','repair-lab','assembly','ad2'].includes(name))launchStation(u,name==='assembly'?'passive':name==='ad2'?'ad2':'case')
     if(name==='compare'){launchStation(u,'passive');action(u,'compare:open')}

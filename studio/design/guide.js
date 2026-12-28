@@ -171,7 +171,8 @@ function talk(u,text){
     if(/^((please |can you )?(fix|match|fit|tune|optimise|optimize).*(timing|output|goal|trace|target|delay)|match|tune|repair timing|fix it)\??$/.test(s)){matchTrial(u);return}
     if(/^(?:why\b.*\b(?:miss|failed?|wrong|late|early|mismatch)|why\??$|explain timing)/.test(s)&&target(f)?.errors.length){
        const j=target(f).errors[0],q=target(f).trace[j]
-       say(u,'At '+q.ms+' ms the controller requests '+(q.on?'on':'off')+' but the target asks for '+(q.on?'off':'on')+'. The filter response and '+f.d.wait+' ms wait both affect this edge. I can test alternative values on the same input.',[['See that sample','error'],['Compare fixes','fit']]);return
+       const why=q.met?'See the filtered voltages and the '+f.d.wait+' ms timer together.':'The rule is false. The on-delay cannot change this sample.'
+       say(u,'At '+q.ms+' ms the controller requests '+(q.on?'on':'off')+' but the target asks for '+(q.on?'off':'on')+'. '+why,[['Follow the signal','follow:miss'],['See that sample','error'],['Compare fixes','fit']]);return
     }
     if(/^(?:(?:please |open |show |the )*)(?:component tester|impedance|measure|test part|measure a part|rlc|sweep)(?: [rcl]\d+)?[.?]?$/.test(s)){
        say(u,'You can estimate a passive value on a simulated board. A record needs a calibrated sweep on that exact pair of pins.',[['Try the RC tester','lab:tester'],['Use this input','lab:design']]);return

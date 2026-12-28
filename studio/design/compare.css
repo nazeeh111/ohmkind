@@ -2,7 +2,7 @@
 .cp-dialog .dg-scroll{padding:14px clamp(15px,1.75vw,26px) 23px;min-width:0}
 .cp-intro,.cp-bar,.cp-choices,.cp-field,.cp-diff,.cp-nets,.cp-commit{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .bdg .cp-intro{margin:0 0 14px;gap:13px}
-.cp-intro span:last-child{font-size:13px;color:var(--muted)}
+.cp-intro>span:last-child{font-size:13px;color:var(--muted)}
 .cp-intro b{max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cp-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(286px,32%);gap:clamp(17px,2.2vw,34px)}
 .cp-bar{justify-content:space-between;gap:9px;margin-bottom:10px}
@@ -20,6 +20,8 @@
 .cp-read div:nth-child(2) b,.cp-diff strong{color:var(--mint)}
 .bdg .cp-main .cp-teach{margin:5px 0 14px;padding:10px 13px;border-left:3px solid var(--amber);background:#342e26;color:#fee9ce;font-size:14px;line-height:1.46}
 .cp-map{background-color:#eff4ee;background-image:radial-gradient(#3f614322 .8px,transparent .9px);background-size:16px 16px;border-radius:12px;overflow:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
+.cp-origin small{margin-bottom:7px}
+@media(max-width:780px){.cp-main .cp-origin{order:2;max-width:100%}}
 .cp-map>div{position:relative;margin:auto}
 .cp-map .dg-figure{position:absolute;inset:0}
 .bdg .cp-map button{position:absolute;display:block;min-height:0;padding:0;border:0;background:transparent}

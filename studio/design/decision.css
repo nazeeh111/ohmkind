@@ -1,0 +1,44 @@
+.bdg .dg-modal.ds-dialog{width:min(746px,100%)}
+.ds-dialog .dg-scroll{padding:18px 22px 21px}
+.ds-dialog .dg-scroll>*+*{margin-top:14px}
+.ds-ends,.ds-walk{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ds-ends{flex-wrap:wrap;font-size:14px}
+.ds-ends b{font-weight:600}
+.ds-ends span,.ds-head b{font-variant-numeric:tabular-nums}
+.ds-head b{color:var(--mint)}
+.ds-head span{font-size:13px;color:var(--pale)}
+.bdg .ds-head h3{font-size:clamp(19px,2.2vw,24px);margin:6px 0;line-height:1.18}
+.bdg .ds-dialog p{font-size:14px;line-height:1.46;color:#d2dce3;margin:4px 0;max-width:none}
+.bdg .ds-dialog small{color:#b2c3cd;font-size:13px;line-height:1.4;display:block}
+.ds-time .dg-figure{height:auto}
+.ds-time{border-radius:11px;background:#10181c;padding:5px 6px 10px}
+.ds-walk{padding:5px 5px 8px}
+.ds-time small{padding-inline:6px}
+.ds-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:10px}
+.ds-input,.ds-study{background:#222c34;padding:13px 15px;border-radius:12px}
+.ds-input summary{line-height:1.45}
+.ds-input strong{font-weight:580;color:var(--hi)}
+.bdg .ds-jump{color:var(--mint);display:inline-flex;align-items:center;gap:6px;background:none;min-height:30px;padding:2px 3px;font-size:13px}
+.bdg .ds-jump:hover{background:#b5e4cc0e}
+.ds-bar{height:5px;border-radius:4px;background:#43515b;margin:7px auto}
+.ds-bar i{display:block;height:100%;border-radius:4px;background:var(--mint)}
+.ds-study .dg-actions{margin:12px 0}
+.ds-dialog .dg-actions{flex-wrap:wrap}
+.bdg .ds-dialog .dg-actions button{white-space:normal;max-width:100%}
+.ds-study h3{margin-bottom:6px}
+.bdg .dg-device:has(.ds-explain){flex-wrap:wrap}
+.bdg .dg-device .ds-explain{padding:4px 9px;white-space:normal}
+@media(max-width:690px){
+ .ds-dialog .dg-scroll{padding:13px}
+ .bdg .ds-dialog .ds-walk button{min-height:38px;padding:6px 8px}
+ .ds-time .dg-figure{max-height:245px}
+ .ds-input{padding:11px}
+ .ds-walk .dg-grow{display:none}
+ .ds-dialog .ds-walk .dg-b:not(.dg-mini) svg{display:none}
+ .ds-walk{gap:4px;padding-inline:0}
+ .ds-dialog .ds-walk .dg-b{font-size:12px;white-space:normal;flex-shrink:1}
+ .ds-dialog .ds-walk .dg-mini{min-width:32px}
+ .ds-dialog .ds-walk .dg-b:not(.dg-mini){flex-grow:1;line-height:1.18}
+ .bdg .ds-jump{min-height:38px}
+}
+@media(forced-colors:active){.ds-input,.ds-study,.ds-bar{outline:1px solid ButtonText}.ds-bar i{background:Highlight}}

@@ -1221,7 +1221,7 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
  .bdg .lb-board .lb-caption{font-size:12px}
  .bdg .cp-main .cp-map>div{min-width:0}
  .cp-main .cp-map{margin-top:9px}
- .bdg .cp-intro span:last-child{display:none}
+ .bdg .cp-intro>span:last-child{display:none}
  .bdg .cp-shelf{display:contents}
  .bdg .cp-shelf>h3{border-top:1px solid #33413f;padding-top:15px}
  .bdg .cp-main{display:contents}
@@ -1255,7 +1255,7 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
 .cp-dialog .dg-scroll{padding:14px clamp(15px,1.75vw,26px) 23px;min-width:0}
 .cp-intro,.cp-bar,.cp-choices,.cp-field,.cp-diff,.cp-nets,.cp-commit{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .bdg .cp-intro{margin:0 0 14px;gap:13px}
-.cp-intro span:last-child{font-size:13px;color:var(--muted)}
+.cp-intro>span:last-child{font-size:13px;color:var(--muted)}
 .cp-intro b{max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cp-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(286px,32%);gap:clamp(17px,2.2vw,34px)}
 .cp-bar{justify-content:space-between;gap:9px;margin-bottom:10px}
@@ -1273,6 +1273,8 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
 .cp-read div:nth-child(2) b,.cp-diff strong{color:var(--mint)}
 .bdg .cp-main .cp-teach{margin:5px 0 14px;padding:10px 13px;border-left:3px solid var(--amber);background:#342e26;color:#fee9ce;font-size:14px;line-height:1.46}
 .cp-map{background-color:#eff4ee;background-image:radial-gradient(#3f614322 .8px,transparent .9px);background-size:16px 16px;border-radius:12px;overflow:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
+.cp-origin small{margin-bottom:7px}
+@media(max-width:780px){.cp-main .cp-origin{order:2;max-width:100%}}
 .cp-map>div{position:relative;margin:auto}
 .cp-map .dg-figure{position:absolute;inset:0}
 .bdg .cp-map button{position:absolute;display:block;min-height:0;padding:0;border:0;background:transparent}
@@ -1335,6 +1337,11 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
 .lg-state .dg-b{font-size:13px;min-height:33px;color:var(--hi)}
 .lg-state>div{display:flex;align-items:center;flex-wrap:wrap}
 .lg-state strong{font-weight:570}
+.lg-note{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;color:var(--pale);font-size:14px}
+.lg-note:has(span:only-child:empty){display:none}
+.lg-note .dg-b{white-space:normal}
+.bdg .lg-options label,.bdg .lg-options select{max-width:100%;min-width:0}
+@media(max-width:440px){.lg-options{grid-template-columns:minmax(0,1fr)}.lg-state strong{font-size:13px}}
 .lg-state:has(>div){background:#392e23;color:#ffcd95}
 .lg-points .dg-dl{min-width:0;overflow-wrap:anywhere}
 .lg-points dt{min-width:0}
@@ -1358,6 +1365,51 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
  .bdg .lg-state .dg-b{padding:7px 6px}
  .lg-options{gap:8px}
 }
+
+.bdg .dg-modal.ds-dialog{width:min(746px,100%)}
+.ds-dialog .dg-scroll{padding:18px 22px 21px}
+.ds-dialog .dg-scroll>*+*{margin-top:14px}
+.ds-ends,.ds-walk{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ds-ends{flex-wrap:wrap;font-size:14px}
+.ds-ends b{font-weight:600}
+.ds-ends span,.ds-head b{font-variant-numeric:tabular-nums}
+.ds-head b{color:var(--mint)}
+.ds-head span{font-size:13px;color:var(--pale)}
+.bdg .ds-head h3{font-size:clamp(19px,2.2vw,24px);margin:6px 0;line-height:1.18}
+.bdg .ds-dialog p{font-size:14px;line-height:1.46;color:#d2dce3;margin:4px 0;max-width:none}
+.bdg .ds-dialog small{color:#b2c3cd;font-size:13px;line-height:1.4;display:block}
+.ds-time .dg-figure{height:auto}
+.ds-time{border-radius:11px;background:#10181c;padding:5px 6px 10px}
+.ds-walk{padding:5px 5px 8px}
+.ds-time small{padding-inline:6px}
+.ds-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:10px}
+.ds-input,.ds-study{background:#222c34;padding:13px 15px;border-radius:12px}
+.ds-input summary{line-height:1.45}
+.ds-input strong{font-weight:580;color:var(--hi)}
+.bdg .ds-jump{color:var(--mint);display:inline-flex;align-items:center;gap:6px;background:none;min-height:30px;padding:2px 3px;font-size:13px}
+.bdg .ds-jump:hover{background:#b5e4cc0e}
+.ds-bar{height:5px;border-radius:4px;background:#43515b;margin:7px auto}
+.ds-bar i{display:block;height:100%;border-radius:4px;background:var(--mint)}
+.ds-study .dg-actions{margin:12px 0}
+.ds-dialog .dg-actions{flex-wrap:wrap}
+.bdg .ds-dialog .dg-actions button{white-space:normal;max-width:100%}
+.ds-study h3{margin-bottom:6px}
+.bdg .dg-device:has(.ds-explain){flex-wrap:wrap}
+.bdg .dg-device .ds-explain{padding:4px 9px;white-space:normal}
+@media(max-width:690px){
+ .ds-dialog .dg-scroll{padding:13px}
+ .bdg .ds-dialog .ds-walk button{min-height:38px;padding:6px 8px}
+ .ds-time .dg-figure{max-height:245px}
+ .ds-input{padding:11px}
+ .ds-walk .dg-grow{display:none}
+ .ds-dialog .ds-walk .dg-b:not(.dg-mini) svg{display:none}
+ .ds-walk{gap:4px;padding-inline:0}
+ .ds-dialog .ds-walk .dg-b{font-size:12px;white-space:normal;flex-shrink:1}
+ .ds-dialog .ds-walk .dg-mini{min-width:32px}
+ .ds-dialog .ds-walk .dg-b:not(.dg-mini){flex-grow:1;line-height:1.18}
+ .bdg .ds-jump{min-height:38px}
+}
+@media(forced-colors:active){.ds-input,.ds-study,.ds-bar{outline:1px solid ButtonText}.ds-bar i{background:Highlight}}
 
 #bg-boot:not([hidden]){position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#12171d;color:#b6c2d2;font:15px system-ui,sans-serif}
 #bg-boot span:first-child{font-size:22px;letter-spacing:-.04em;font-weight:670;color:#8ee6c3}
@@ -20928,7 +20980,8 @@ function talk(u,text){
     if(/^((please |can you )?(fix|match|fit|tune|optimise|optimize).*(timing|output|goal|trace|target|delay)|match|tune|repair timing|fix it)\??$/.test(s)){matchTrial(u);return}
     if(/^(?:why\b.*\b(?:miss|failed?|wrong|late|early|mismatch)|why\??$|explain timing)/.test(s)&&target(f)?.errors.length){
        const j=target(f).errors[0],q=target(f).trace[j]
-       say(u,'At '+q.ms+' ms the controller requests '+(q.on?'on':'off')+' but the target asks for '+(q.on?'off':'on')+'. The filter response and '+f.d.wait+' ms wait both affect this edge. I can test alternative values on the same input.',[['See that sample','error'],['Compare fixes','fit']]);return
+       const why=q.met?'See the filtered voltages and the '+f.d.wait+' ms timer together.':'The rule is false. The on-delay cannot change this sample.'
+       say(u,'At '+q.ms+' ms the controller requests '+(q.on?'on':'off')+' but the target asks for '+(q.on?'off':'on')+'. '+why,[['Follow the signal','follow:miss'],['See that sample','error'],['Compare fixes','fit']]);return
     }
     if(/^(?:(?:please |open |show |the )*)(?:component tester|impedance|measure|test part|measure a part|rlc|sweep)(?: [rcl]\d+)?[.?]?$/.test(s)){
        say(u,'You can estimate a passive value on a simulated board. A record needs a calibrated sweep on that exact pair of pins.',[['Try the RC tester','lab:tester'],['Use this input','lab:design']]);return
@@ -21529,7 +21582,7 @@ function partName(p){
 function overview(f,ready){
  const q=pointNowF(f),d=f.d
  if(!ready)return 'Reconnect the leads to try this model. The circuit drawing still shows the intended design.'
- const demo=f.mode==='recorded'&&target(f)
+ const demo=f.mode==='recorded'?target(f):null
  if(demo?.errors.length){
     const n=demo.errors[0],r=demo.trace[n],wanted=f.csv.rows[n].want
     const edge=edgeNear(demo.trace,f.csv.rows,n)
@@ -21801,7 +21854,7 @@ function simulationPage(u){
  const miss=rec&&err>0
  const card=`<div class="dg-simhero">
     <div><div class="dg-photo">${photograph(d,q,'demo')}</div>
-    <div class="dg-device"><b>${esc(outputStatus(f,q))}</b><em>${q.ms} ms</em></div></div>
+    <div class="dg-device"><b>${esc(outputStatus(f,q))}</b>${btn('follow:open','Why at '+q.ms+' ms?','tree','dg-out ds-explain')}</div></div>
     <div>${inputs(u)}</div></div>`
  const comparison=u.trial?.replay&&rec
  const tests=btn('tests','Saved tests'+(u.tests.length?' · '+u.tests.length:''),'check','dg-out')
@@ -21840,7 +21893,7 @@ function releasePage(u){
 }
 
 const drawers={
- eventView:'Logic analyzer',experiment:'Compare component values',lights:'Hole indicators',loading:'Probe loading',start:'Start here',monitor:'Station monitor',sketch:'Draw a circuit',
+ decision:'Follow the signal',eventView:'Logic analyzer',experiment:'Compare component values',lights:'Hole indicators',loading:'Probe loading',start:'Start here',monitor:'Station monitor',sketch:'Draw a circuit',
  tests:'Saved tests',circuits:'Circuit bench',labfiles:'Bench files',project:'Your project',new:'What would you like to build?',tools:'All tools',history:'Revision history',commands:'Using BenchGuide',
  open:'Open a project or circuit',code:'Controller source',inputs:'Try the sensors',reviewFile:'Review this import',save:'Save your work',
  views:'Choose a board view',sequence:'Draw a signal',shifts:'Vary sensor timing',signals:'Input signals',patch:'Restart wiring?',puzzles:'Diagnose a fault',learn:'Find a part'
@@ -21861,6 +21914,7 @@ function catalog(u){
  ['Breadboard','practice','grid','Place the selected part'],
  ['Case study','view:case','shell','Check the enclosure'],
  ['Controller','code','code','Read the generated C++'],
+ ['Follow the signal','follow:open','tree','See why the controller turns on or off'],
  ['Logic analyzer','events:project','graph','Compare digital edges, open VCD or inspect serial data'],
  ['Signal trace','page:Simulate','graph','Change or replay the input'],
  ['Review & export','page:Release','check','Check the draft and save files'],
@@ -21941,6 +21995,7 @@ function modalContent(u){
  const f=product(u)
  switch(u.modal){
     case 'lights':return lampPanel(u)
+    case 'decision':return decisionPanel(u)
     case 'eventView':return tracePane(u,u.eventView)
     case 'experiment':return experimentPanel(u)
     case 'loading':return probePanel(u)
@@ -21987,7 +22042,7 @@ function modalContent(u){
 function dialog(u){
  if(u.modal==='start')return `<div class="dg-scrim hs-screen"><section class="dg-modal hs-dialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dg-title">${studioHome(u)}</section></div>`
  const wide=['new','tools','code','sequence','monitor','loading'].includes(u.modal)
- return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${u.modal==='eventView'?'lg-dialog':u.modal==='monitor'?'dg-roomy wm-station':wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':u.modal==='experiment'?'cp-dialog':''}">
+ return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${u.modal==='decision'?'ds-dialog':u.modal==='eventView'?'lg-dialog':u.modal==='monitor'?'dg-roomy wm-station':wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':u.modal==='experiment'?'cp-dialog':''}">
  <div class="dg-bar"><h2 id="dg-title">${esc(drawers[u.modal])}</h2>${mini('close','x','Close dialog')}</div>
  <div class="dg-scroll" data-scroll="modal:${u.modal}">${modalContent(u)}</div>
  </section></div>`
@@ -22696,7 +22751,7 @@ function sketchView(u){
 // project so changing a sensor here cannot edit an open design or record.
 const stories=[
  ['device','Design','Plant alarm','Try a sensor','Plant alarm','See when a plant needs water. The flag should rise only when the soil is dry and the room is bright.','Open this design','board'],
- ['build','Assemble','First circuit','Move a lead','One pin, five choices','Build a filter from an LTspice file. The five sockets in a column share a metal strip. Move the pin and watch the next cue follow.','Start assembly','grid'],
+ ['build','Assemble','First circuit','Move a lead','Move a pin. Keep the circuit.','Build a filter from an LTspice file. The five sockets in a column share a metal strip. Move the pin and watch the next cue follow.','Start assembly','grid'],
  ['fault','Repair','Loose connection','Find a fault','Six leads. Five contacts.','A lead can sit in a socket without making a good connection. Find the loose one, then see what the next test reveals.','Inspect the fault','aperture']
 ]
 function tableDevice(u){
@@ -24035,7 +24090,7 @@ function experimentPanel(u){
    </div>
    <div class="cp-read">${experimentReadout(v)}</div>
    <p class="cp-teach" role="status">${esc(experimentExplanation(v))}</p>
-   ${pathDiagram(d,p.ref,m.node,true,u.narrow)}
+   ${unwrapChain(d)?`<div class="cp-origin"><small>Original circuit · choose a part to compare</small>${pathDiagram(d,p.ref,m.node,true,u.narrow)}</div>`:''}
    <div class="cp-nets">${d.nets.length>3?'Compare at '+netList:''}</div>
   </div>
   <div class="cp-shelf">
@@ -24367,11 +24422,43 @@ function traceReport(v){
 function logicFromProject(u){
  const f=product(u)
  requireBG(inspect(f,u.build.wires).complete,'Finish the virtual wiring before exporting signals.')
- return openEvents(vcdBG(f,true),f.d.name+' · simulated logic')
+ const v=openEvents(vcdBG(f,true),f.d.name+' · simulated logic')
+ v.project={key:contextKey(f),rev:f.rev}
+ return v
 }
 function eventClock(v,t){
  if(t===0)return '0 s'
  return si(t*v.z.ts,'s',5)
+}
+function eventName(v,id){
+ const name=v.z.lanes[id].name
+ if(!v.project)return name
+ return ({req:'Controller output',want:'Goal',met:'Rule satisfied',gate_A:'Input A active',gate_B:'Input B active'})[name]||
+    name.replace(/^adc_([AB])\[(\d+)\]$/,'ADC $1 · bit $2')
+}
+function eventExplanation(v){
+ const {z,signal,ref,t,summary:s}=v,pts=s.states
+ if(ref<0)return ''
+ const i=laneIndex(pts,t),curr=pts[i],before=pts[i-1],after=pts[i+1]
+ if(curr.kind==='unknown')return 'One or both levels are unknown here.'
+ if(curr.kind==='same')return 'Both signals are '+(curr.a==='1'?'high.':'low.')
+ const meaningful=before?.kind==='same'&&after?.kind==='same'&&after.a!==before.a
+ if(!meaningful||z.coincident)return 'The two levels differ here.'
+ const early=curr.a!==before.a,edge=after.a==='1'?'rises':'falls'
+ const name=eventName(v,signal)
+ const amount=eventClock(v,after.t-curr.t)
+ return name+' '+edge+' '+amount+(early?' before ':' after ')+eventName(v,ref)+'.'
+}
+function eventSpoken(v){
+ const q=v.summary.states[laneIndex(v.summary.states,v.t)]
+ const labels={'0':'low','1':'high',x:'unknown',z:'high impedance'}
+ return eventClock(v,v.t)+', '+eventName(v,v.signal)+' '+labels[q.a]+(v.ref<0?'':', '+eventName(v,v.ref)+' '+labels[q.b])
+}
+function eventLink(v){
+ if(!v.project)return ''
+ if(v.t<10)return '<small>The first simulation sample is at 10 ms.</small>'
+ const t=clip(Math.floor(v.t/10),1,400)*10
+ return btn('events:seek','See '+eventClock(v,t)+' in simulation','graph','dg-out')
 }
 function logicGoal(u,v){
  const {z}=v,f=product(u)
@@ -24408,19 +24495,19 @@ function traceStats(v){
  const {z,signal,ref,t,anchor}=v,pts=v.summary.states
  const stats=laneStats(z,signal),r=pts[laneIndex(pts,t)]
  const word=q=>({0:'Low',1:'High',x:'Unknown',z:'High impedance'})[q]
- const value=[[z.lanes[signal].name,word(r.a)]]
- if(ref>=0)value.push([z.lanes[ref].name,word(r.b)])
+ const value=[[eventName(v,signal),word(r.a)]]
+ if(ref>=0)value.push([eventName(v,ref),word(r.b)])
  return pairs([['Cursor',eventClock(v,t)],...value,['Time from marker',eventClock(v,Math.abs(t-anchor))]])+
     pairs([['Marker',eventClock(v,anchor)],['Transitions',stats.changes],['Known time',round(stats.observed*100,3)+'%'],['Time high',stats.duty==null?'Unknown':round(100*stats.duty,3)+'% of known']])
 }
 function tracePane(u,v){
  const out=traceReport(v),s=v.summary,z=v.z
- const names=out.channels.map(r=>[r.number-1,r.number+' · '+r.name])
- const a=z.lanes[v.signal].name,b=z.lanes[v.ref]?.name
+ const names=out.channels.map(r=>[r.number-1,r.number+' · '+eventName(v,r.number-1)])
+ const a=eventName(v,v.signal),b=z.lanes[v.ref]?.name
  const message=!b?'Choose a reference to compare two channels.':
-   s.different.length?s.different.length+' distinct mismatch'+(s.different.length===1?'':'es')+' · '+eventClock(v,s.difference)+' apart in total':
+   s.different.length?s.different.length+' distinct mismatch'+(s.different.length===1?'':'es')+' · '+eventClock(v,s.difference)+' total':
    s.incomplete?'No difference in the known intervals. The recording has gaps.':'No differences on this recording.'
- const why=s.incomplete?'Unknown or high-impedance states and overwritten changes on a single tick cannot establish agreement.':'The viewer follows the event timestamps stored in the file.'
+ const why=v.project?'This simulation starts at 10 ms. The earlier interval is unknown.':s.incomplete?'Unknown or high-impedance states and overwritten changes on a single tick cannot establish agreement.':'The viewer follows the event timestamps stored in the file.'
  let reason=''
  try{logicGoal(u,v)}catch(e){reason=e.message}
  const next=s.different.some(item=>item.start>v.t)
@@ -24436,13 +24523,14 @@ function tracePane(u,v){
    <div class="lg-options">${labeled('Signal',sel('logicLane','Signal to inspect',v.signal,names))}
     ${labeled('Compare with',sel('logicRef','Reference signal',v.ref,[[-1,'No reference'],...names.filter(([i])=>v.signal!==i)]))}</div>
    <div class="lg-trace">${logicGraph(v,u.narrow)}
-    <label class="lg-scrub"><span>Move cursor</span><input type="range" aria-label="Logic cursor" data-range="eventTime" aria-valuetext="${quote(eventClock(v,v.t))}" min="${span[0]}" max="${span[1]}" value="${v.t}" step="1"></label>
+    <label class="lg-scrub"><span>Move cursor</span><input type="range" aria-label="Logic cursor" data-range="eventTime" aria-valuetext="${quote(eventSpoken(v))}" min="${span[0]}" max="${span[1]}" value="${v.t}" step="1"></label>
     <div class="lg-tools">${mini('events:zoom:-1','minus','Zoom out in time','dg-out',v.zoom===1)}
      ${btn('events:full',v.zoom+'×','fit','dg-out')}
      ${mini('events:zoom:1','plus','Zoom into the cursor','dg-out',v.zoom>=Math.min(z.end,1048576))}
      <span class="dg-grow"></span>${btn('events:prev','Previous','left','dg-out',!v.t)}${btn('events:next','Next edge','right','dg-out',!s.edges.some(t=>t>v.t))}
     </div></div>
    <div class="lg-state" role="status"><strong>${esc(message)}</strong>${s.different.length?`<div>${btn('events:prior','Earlier difference','left','dg-light',!prev)}${btn('events:later','Next difference','right','dg-light',!next)}</div>`:''}</div>
+   <div class="lg-note"><span>${esc(eventExplanation(v))}</span>${eventLink(v)}</div>
    <div class="lg-points">${traceStats(v)}</div>
    <div class="dg-actions">${btn('events:mark','Mark this time','aperture','dg-out')}${btn('events:report','Save event report','save','dg-out')}${btn('events:source','Save VCD','code','dg-light')}</div>
    <div class="lg-serial"><span>Serial decoder · 8N1</span>${sel('logicBaud','Serial speed',rate,[0,4800,9600,19200,38400,57600,115200].map(n=>[n,n?n+' baud':'Off']))}
@@ -24467,7 +24555,7 @@ function logicGraph(v,small){
  const start=small?14:26,width=w-2*start,pos=q=>start+width*(q-lo)/(hi-lo)
  const left=laneIndex(s.states,lo),right=laneIndex(s.states,hi)
  const fmt=q=>eventClock(v,q)
- const cols=small?3:6
+ const cols=small&&(hi-lo<4||[lo,hi].some(t=>fmt(t).length>7))?2:4
  for(let i=0;i<=cols;i++){
     const stamp=lo+Math.round((hi-lo)*i/cols)
     g.line(pos(stamp),9,pos(stamp),h-26,'#3b4949',1,'3 5')
@@ -24482,9 +24570,9 @@ function logicGraph(v,small){
  }
  for(let [i,id] of [v.signal,v.ref].entries()){
     if(id<0)continue
-    const lane=z.lanes[id],key=i?'b':'a',top=42+73*i,c=i?violet:green
+    const key=i?'b':'a',top=42+73*i,c=i?violet:green
     const y=q=>q==='1'?top:q==='0'?top+34:top+17
-    g.label(start,top-11,lane.name.slice(0,small?25:46),13,c,600,'start',true)
+    g.label(start+6,top-11,eventName(v,id).slice(0,small?22:46),13,c,600,'start',true)
     if(!dense){
        for(let j=left;j<=right;j++){
           const val=s.states[j][key],x=pos(Math.max(lo,s.states[j].t))
@@ -24522,6 +24610,13 @@ function traceAdjust(u,op,value){
  }
  requireBG(v&&u.modal==='eventView','Open the logic viewer first.')
  const {z,t,summary:s}=v
+ if(op==='seek'){
+    const f=product(u)
+    requireBG(v.project&&v.project.key===contextKey(f)&&v.project.rev===f.rev&&t>=10&&
+       !pendingEdit(u)&&!u.lab?.active&&vcdBG(f,true)===z.text,'Only the open design can show its recorded sample.')
+    showPage(u,'Simulate');setAtF(f,clip(Math.floor(t/10)-1,0,399));u.scope='logic';u.top=true
+    return
+ }
  if(op==='baud'){
     requireBG([0,4800,9600,19200,38400,57600,115200].includes(+value),'Choose a supported speed.')
     v.baud=+value;return
@@ -24553,6 +24648,216 @@ function traceAdjust(u,op,value){
    u.tests=validateTests([...u.tests,test]);u.check=null;u.modal='tests';u.testName=nextTestName(u);u.testLimit=0
    u.notice='Saved '+test.name+' for the current design. Review the outcome in Saved tests.'
  }else throw Error('Choose a logic viewer command.')
+}
+
+// Explain the active virtual controller. No board readings or permits.
+// Moving the hold time does not affect the filters or the rule. Count
+// disagreements for each delay by adding the samples lost at each step.
+function delayStudy(d,trace,rows){
+ const bins=new Int32Array(201)
+ let initial=0,forced=0,firstForced=-1
+ for(let j=0;j<trace.length;j++){
+    const r=trace[j],wanted=rows[j].want
+    if(+r.met!==wanted)initial++
+    if(!r.met&&wanted){forced++;if(firstForced<0)firstForced=j}
+    if(r.met&&r.held<2000)bins[r.held/tickF]+=wanted?1:-1
+ }
+ const counts=[initial]
+ for(let i=0;i<200;i++)counts.push(counts[i]+bins[i])
+ let best=d.wait/tickF
+ for(let i=0;i<counts.length;i++){
+    if(counts[i]<counts[best]||counts[i]===counts[best]&&Math.abs(i*tickF-d.wait)<Math.abs(best*tickF-d.wait))best=i
+ }
+ const wait=best*tickF
+ const errors=[]
+ for(let j=0;j<trace.length;j++)if(+(trace[j].met&&trace[j].held>=wait)!==rows[j].want)errors.push(j)
+ return {counts,current:counts[d.wait/tickF],wait,errors,forced,firstForced}
+}
+function decisionAt(f,at=f.at){
+ const trace=traceForF(f),d=f.d,q=trace[at]
+ requireBG(Number.isInteger(at)&&q,'Choose an available sample.')
+ const rows=f.mode==='recorded'&&f.csv?.want?f.csv.rows:null
+ const goal=rows?!!rows[at].want:null
+ const edge=rows?edgeNear(trace,rows,at):null
+ const gates=d.lanes.map((l,i)=>{
+    const bounds=boundsF(l),n=q.adc[i],active=q.gates[i]
+    const memory=bounds.high?n<bounds.start&&n>bounds.stop:n>bounds.start&&n<bounds.stop
+    const raw=clip(Math.round(q.drive[i]*4095),0,4095)
+    const sourceTriggers=bounds.high?raw>=bounds.start:raw<=bounds.start
+    const response=inputsF[l.id].binary?q.volts[i].toFixed(3)+' V':unitF(l,q.volts[i])
+    return {active,memory,n,bounds,sourceTriggers,response,drive:q.drive[i],volts:q.volts[i],i,
+       title:inputsF[l.id].title,value:unitF(l,q.drive[i]),when:describeLaneF(l,true)}
+ })
+ let began=at
+ while(began>0&&trace[began-1].met===q.met)began--
+ const multi=gates.length===2
+ const rule=multi?(d.logic==='all'?'Both inputs':'At least one input'):'One input'
+ const output=outputName(d)
+ const diff=goal!==null&&goal!==q.on
+ let title=output+' command '+(q.on?'on':'off')
+ if(edge)title=output+(edge.on?' start':' stop')+' request is '+Math.abs(edge.offset)+' ms '+(edge.offset>0?'late':'early')
+ else if(diff)title=goal?'The goal is on, the command is off':'The goal is off, the command is on'
+ else if(q.met&&!q.on)title=(d.wait-q.held)+' ms left to wait'
+ const beganMs=trace[began].ms
+ const subject=multi?(d.logic==='all'?'Both inputs must be active.':'One active input is enough.'):'The input must be active.'
+ let reason
+ if(!q.met){
+    const stopped=at>0&&trace[at-1].on
+    reason=stopped?'The rule is no longer met. The command turns off immediately.':
+     'The rule is false, so the controller resets its timer.'
+    if(diff)reason+=' Changing the on-delay cannot keep the output on at this sample.'
+    else reason=subject+' '+reason
+ }else if(!d.wait)reason='The rule is met. With no delay, the controller switches on immediately.'
+ else if(!q.on)reason='The rule has held for '+q.held+' ms. It must hold for '+d.wait+' ms before the command turns on.'
+ else if(began>0)reason='The rule became true at '+beganMs+' ms. After the '+d.wait+' ms wait, the command switched on at '+(beganMs+d.wait)+' ms.'
+ else reason='The rule is true. The '+d.wait+' ms wait is complete.'
+ if(edge)reason+=' The goal changes at '+edge.target+' ms.'
+ const events=[0]
+ for(let j=1;j<trace.length;j++){
+    const a=trace[j-1],b=trace[j]
+    if(a.on!==b.on||a.met!==b.met||b.gates.some((g,i)=>g!==a.gates[i]||b.drive[i]!==a.drive[i])||
+       rows&&rows[j].want!==rows[j-1].want)events.push(j)
+ }
+ if(events.at(-1)!==trace.length-1)events.push(trace.length-1)
+ const study=rows?delayStudy(d,trace,rows):null
+ return {q,d,trace,rows,at,edge,title,reason,rule,goal,diff,gates,events,study,
+    prev:events.findLast(n=>n<at),next:events.find(n=>n>at)}
+}
+function decisionReport(u,ms=pointNowF(product(u)).ms){
+ const f=product(u)
+ requireBG(!u.lab?.active&&inspect(f,u.build.wires).complete,'Finish the virtual wiring before tracing the signal.')
+ requireBG(Number.isSafeInteger(ms)&&ms>=tickF&&ms<=4000&&ms%tickF===0,'Choose a 10 ms sample from 10 to 4000 ms.')
+ const v=decisionAt(f,ms/tickF-1),{q,goal,study:s}=v
+ return {format:'BenchGuide-decision-1',simulation:true,physical:false,revision:f.rev,
+   timeMs:q.ms,sampleMs:tickF,output:f.d.output,command:q.on,goal,matchesGoal:goal==null?null:!v.diff,
+   title:v.title,reason:v.reason,sensors:v.gates.map(g=>({name:g.title,source:g.value,
+     sourceV:g.drive,filteredV:g.volts,filteredValue:g.response,sourceTriggers:g.sourceTriggers,resistor:'R'+(g.i+1),capacitor:'C'+(g.i+1),
+     rule:g.when,active:g.active,adc12:g.n,inSwitchingBand:g.memory,
+     trigger:g.bounds.start,release:g.bounds.stop,activeHigh:g.bounds.high})),
+   rule:f.d.logic,met:q.met,heldMs:q.held,waitMs:f.d.wait,
+   delayOnly:s?{candidates:s.counts.length,originalMisses:s.current,bestWaitMs:s.wait,
+     remainingMs:s.errors.map(j=>v.trace[j].ms),offWhenGoalOn:s.forced,
+     firstOffWhenGoalOnMs:s.firstForced===-1?null:v.trace[s.firstForced].ms}:null}
+}
+function decisionGraph(v,small){
+ const {trace,d,at,rows}=v
+ const series=d.lanes.map((l,i)=>[inputsF[l.id].short,color(i),j=>trace[j].gates[i]])
+ series.push(['Rule',light,j=>trace[j].met],['Command',orange,j=>trace[j].on])
+ if(rows)series.push(['Goal','#a9caed',j=>!!rows[j].want])
+ const w=small?316:676,x0=small?81:102,x1=w-(small?10:18),h=series.length*32+32,g=new Canvas(w)
+ const span=small?32:52,lo=clip(at-span/2,0,trace.length-1-span),hi=lo+span
+ const x=j=>x0+(j-lo)*(x1-x0)/span
+ g.rect(0,0,w,h,'#10181c',11)
+ for(let j=lo;j<=hi;j++){
+    if(j<hi&&rows&&rows[j].want!==+trace[j].on)g.rect(x(j),6,x(j+1)-x(j),h-32,'#422f21')
+    if((j-lo)%(span/4)===0)g.line(x(j),7,x(j),h-26,'#384750',.8,'3 4')
+ }
+ for(const i of [lo,(lo+hi)/2,hi])g.label(x(i),h-8,trace[i].ms+' ms',small?11:12,dim,490,i===lo?'start':i===hi?'end':'middle',true)
+ for(const [n,[name,tint,get]] of series.entries()){
+    const y=j=>n*32+(get(j)?10:28)
+    g.label(small?10:16,23+n*32,name,small?12:13,tint,560)
+    let path='M'+x(lo)+' '+y(lo)
+    for(let j=lo+1;j<=hi;j++)if(get(j)!==get(j-1))path+='H'+x(j)+'V'+y(j)
+    g.path(path+'H'+x(hi),tint,2)
+ }
+ g.line(x(at),5,x(at),h-25,'#fdf3da',1.3)
+ series.forEach(([,c,get],i)=>g.circle(x(at),32*i+(get(at)?10:28),3.7,c,'#10181c',1.2))
+ return stage(g,w,h,'logic-path')
+}
+function decisionGate(g){
+ const {i,bounds:b,active,n}=g
+ const turn=b.high?'≥ ':'≤ ',off=b.high?'≤ ':'≥ '
+ const ref='C'+(i+1)
+ return `<section class="ds-input">
+   <div class="ds-ends"><b style="color:${color(i)}">${esc(g.title)}</b><span>${esc(g.value)}</span></div>
+   <p>After the filter <b>${esc(g.response)}</b></p>
+   <p>${esc(g.when)} · <strong>${active?'Active':'Inactive'}</strong></p>
+   ${g.memory?'<small>The previous state holds inside the switching band.</small>':
+     g.sourceTriggers!==active?'<small>The input changed. The filter is still catching up.</small>':''}
+   <small>${g.drive.toFixed(3)} V in → ${g.volts.toFixed(3)} V after R${i+1} and ${ref}</small>
+   <details><summary>${g.memory?'Inside the switching band':'How the sensor is read'}</summary>
+   <p>The controller reads ${n} out of 4095 after filtering. It activates at ${turn}${b.start} and releases at ${off}${b.stop}. Between these values it keeps its previous state to avoid flicker.</p></details>
+   <button type="button" data-do="follow:part:${i}" class="ds-jump">Find ${ref} in the circuit ${icon('right',14)}</button>
+ </section>`
+}
+function decisionStudy(u,v){
+ const {study:s,d}=v
+ if(!s||!s.current)return ''
+ const canChange=s.wait!==d.wait,first=s.firstForced>=0?s.firstForced:s.errors[0]
+ const outcome=canChange?
+   'A '+s.wait+' ms wait reduces the differences from '+s.current+' to '+s.errors.length+' of 400 samples.':
+   'The current wait already gives the fewest differences ('+s.current+' of 400).'
+ const limit=s.forced?' The rule is false at '+v.trace[first].ms+' ms, when the goal is on. A timer alone cannot fix that.':''
+ return `<div class="ds-study">${line('Could the timer fix it?','clock')}
+   <p>${esc(outcome+limit)}</p>
+   <div class="dg-actions">
+    ${first!=null?btn('follow:remaining','Inspect '+v.trace[first].ms+' ms','aperture','dg-out',first===v.at):''}
+    ${!pendingEdit(u)&&canChange?btn('follow:preview','Preview '+s.wait+' ms','tune','dg-out'):''}
+    ${!pendingEdit(u)?btn('follow:fit','Compare a full fix','graph','dg-primary'):''}
+   </div>
+   <small>All 201 on-delays from 0 to 2,000 ms, with fixed parts on this recording. Nominal simulation only.</small>
+ </div>`
+}
+function decisionPanel(u){
+ const f=product(u),v=decisionAt(f),{at,q,d,goal}=v
+ const shown=x=>x?'On':'Off'
+ return `<div class="ds-head" role="group" tabindex="-1" aria-label="Controller decision">
+   <div class="ds-ends"><b>${q.ms} ms</b><span>Command ${shown(q.on)}${goal==null?'':' · Goal '+shown(goal)}</span></div>
+   <h3>${esc(v.title)}</h3><p>${esc(v.reason)}</p>
+ </div>
+ <div class="ds-time">
+   ${decisionGraph(v,u.narrow)}
+   <div class="ds-walk">
+     ${mini('follow:back','left','Back 10 milliseconds','dg-out',!at)}
+     ${btn('follow:prev','Earlier change','back','dg-out',v.prev==null)}
+     <span class="dg-grow"></span>
+     ${btn('follow:next','Next change','forward','dg-out',v.next==null)}
+     ${mini('follow:step','right','Forward 10 milliseconds','dg-out',at===v.trace.length-1)}
+   </div>
+   <small>High means active. White marks this sample.${goal==null?'':' Amber marks differences.'}</small>
+ </div>
+ <div class="ds-inputs">${v.gates.map(decisionGate).join('')}</div>
+ <div class="ds-timer">
+    <div class="ds-ends"><b>${esc(v.rule)} needed</b><span>${q.met?'Rule met':'Rule unmet'}</span></div>
+    <div class="ds-bar"><i style="width:${q.met?(d.wait?Math.min(100,100*q.held/d.wait):100):0}%"></i></div>
+    <small>${!q.met?'Timer reset':q.held+' ms held'} · ${d.wait} ms required before switching on</small>
+ </div>
+ ${decisionStudy(u,v)}
+ <div class="dg-actions">${btn('follow:sample','See this in simulation','graph','dg-out')}
+ ${btn('events:project','Logic analyzer','graph','dg-light')}${btn('follow:report','Save explanation','save','dg-light')}</div>`
+}
+function followDecision(u,op,arg){
+ const f=product(u)
+ requireBG(!u.lab?.active&&inspect(f,u.build.wires).complete,'Finish the virtual wiring before tracing the signal.')
+ u.running=false
+ if(op==='open'||op==='miss'){
+    if(op==='miss')action(u,'error')
+    u.modal='decision';return
+ }
+ requireBG(u.modal==='decision','Open the signal explanation first.')
+ const v=decisionAt(f)
+ if(op==='report')return {file:{filename:'benchguide-decision.json',body:JSON.stringify(decisionReport(u),null,2)+'\n',mime:'application/json'}}
+ if(op==='part'){
+    const i=Number(arg)
+    requireBG(v.gates[i],'Choose a sensor.')
+    showPage(u,'Schematic');pick(u,'C'+(i+1));return
+ }
+ if(op==='sample'){
+    showPage(u,'Simulate');u.top=true;return
+ }
+ if(op==='fit'||op==='preview'){
+    requireBG(!pendingEdit(u)&&v.study?.current,'Finish any changes and choose a recording with a missed goal.')
+    if(op==='fit'){u.modal='';return matchTrial(u)}
+    const next={...f.d,wait:v.study.wait}
+    const check=replayF(next,f.csv)
+    requireBG(next.wait!==f.d.wait&&same(check.errors,v.study.errors),'The recording changed. Inspect it again.')
+    return requestTrial(u,next,'Try a '+next.wait+' ms wait','edit','Only the time the rule must hold changes. Review all timing checks before using this setting.')
+ }
+ const left=v.study?.firstForced
+ const j=({step:v.at+1,back:v.at-1,next:v.next,prev:v.prev,remaining:left>=0?left:v.study?.errors[0]})[op]
+ requireBG(Number.isInteger(j)&&v.trace[j],'No change in this direction.')
+ u.sampleJump=op==='remaining'
+ setAtF(f,j)
 }
 
 // Build the inspection schematic from the qualified graph and its own
@@ -25351,6 +25656,7 @@ function action(u,id,arg){
     return {light:x}
  }
  if(op==='events')return traceAdjust(u,x,y)
+ if(op==='follow')return followDecision(u,x,y)
  if(op==='compare')return experimentOp(u,x,y)
  if(u.modal==='experiment'&&(op==='escape'||op==='close'))return experimentOp(u,'back')
  if(op==='table')return tableAction(u,x)
@@ -25366,7 +25672,7 @@ function action(u,id,arg){
     throw Error('Finish the virtual wiring to run the model.')
  }
  if(['tests','add-test','test-limit','remove-test','restore-test','inspect-test'].includes(op))return testAction(u,op,x)
- if(Object.hasOwn(drawers,op)&&!['sequence','signals','shifts'].includes(op)){
+ if(Object.hasOwn(drawers,op)&&!['sequence','signals','shifts','decision'].includes(op)){
     u.modal=op
     if(op==='new')u.idea=''
     if(op==='tools')u.search=''
@@ -25534,7 +25840,7 @@ function attach(s,el,bridge,classic,callbacks){
  const u=fresh(s)
  const hash=(window.location?.hash||'').slice(1)
  const ids=new Map(presetsF.map(p=>['project-'+p[0],p[0]]))
- let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital'].includes(hash)
+ let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital','explain'].includes(hash)
  let showing='',gesture=null,sceneFrame=0,clock=null,runningFrame=0,initial=null
  let returnFocus=null,lastFile=0,noticeTimer,painted=null,pointerClick=false,afterClick=0
  const lamps=bindLights(u,()=>visible,()=>immediate())
@@ -25616,11 +25922,12 @@ function attach(s,el,bridge,classic,callbacks){
     document.title=(u.modal==='start'?'Workbench':drawers[u.modal]||currentTitle)+' · BenchGuide'
     showing=u.modal
     for(const node of all('[data-scroll]')){
-       if(node.dataset.scroll==='chat'&&u.scrollLast)node.scrollTop=node.scrollHeight
+       if(node.dataset.scroll==='modal:decision'&&u.sampleJump)node.scrollTop=0
+       else if(node.dataset.scroll==='chat'&&u.scrollLast)node.scrollTop=node.scrollHeight
        else if(pos.has(node.dataset.scroll))node.scrollTop=pos.get(node.dataset.scroll)
     }
     for(const node of all('[data-scroll-x]'))node.scrollLeft=horiz.get(node.dataset.scrollX)||0
-    u.scrollLast=false
+    u.scrollLast=false;u.sampleJump=false
     if(u.top){for(const paper of all('.dg-document,.lb-scroll,.lb-shell .dg-split'))paper.scrollTop=0;u.top=false}
     if(prev!==u.page||u.recenter||u.lab?.active){
        const nav=$('nav'),tab=$('nav [aria-current]')
@@ -25635,11 +25942,14 @@ function attach(s,el,bridge,classic,callbacks){
     if(showing!==activeModal){
        if(showing)($('.hs-dialog')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
        else if(!focusBy(returnFocus))$('nav [aria-current]')?.focus({preventScroll:true})
+    }else if(u.modal==='decision'&&key?.key==='a/follow:remaining'){
+       $('.ds-head')?.focus({preventScroll:true})
     }else if(u.compact&&u.drawer&&!prevDrawer&&!u.lab?.active){
        $('.dg-aside [data-field="request"],.dg-aside [data-do="hide-guide"]')?.focus({preventScroll:true})
     }else if(key){
        const current=focusBy(key)
-       if(key.key.startsWith('hole/')){
+       if(!current&&u.modal==='decision')$('.ds-head')?.focus({preventScroll:true})
+       else if(key.key.startsWith('hole/')){
           const next=$('[data-grid][tabindex="0"]')
           next?.focus({preventScroll:true})
        }else if(!current&&prevDrawer&&!u.drawer){
@@ -25753,7 +26063,10 @@ function attach(s,el,bridge,classic,callbacks){
        const last=u.chat.at(-1)
        if(u.trial&&proposal!==u.trial)announce('Change ready to review. '+u.trial.label+'. Apply or discard it in Guide.')
        else if(last&&last!==reply&&!last.me)announce(last.text)
-       else if(id.startsWith('bit:')){
+       else if(id.startsWith('follow:')&&u.modal==='decision'){
+          const v=decisionAt(product(u))
+          announce(v.q.ms+' milliseconds. '+v.title+'. '+v.reason)
+       }else if(id.startsWith('bit:')){
           const v=scenarioData(u)
           if(v.errors)announce(v.errors.length+' of 400 samples differ.')
        }else if(id.startsWith('lab:')&&u.lab?.active&&!u.modal){
@@ -25895,7 +26208,13 @@ function attach(s,el,bridge,classic,callbacks){
              const v=u.eventView
              $('.lg-trace svg').outerHTML=logicGraph(v,u.narrow)
              $('.lg-points').innerHTML=traceStats(v)
-             t.setAttribute('aria-valuetext',eventClock(v,v.t))
+             $('.lg-note').innerHTML='<span>'+esc(eventExplanation(v))+'</span>'+eventLink(v)
+             for(const [key,enabled] of [['prev',v.t>0],['next',v.summary.edges.some(n=>n>v.t)],
+                ['prior',v.summary.different.some(p=>p.start<v.t)],['later',v.summary.different.some(p=>p.start>v.t)]]){
+                const control=$('[data-do="events:'+key+'"]')
+                if(control)control.disabled=!enabled
+             }
+             t.setAttribute('aria-valuetext',eventSpoken(v))
              return
           }
           if(r==='compare'){
@@ -26063,7 +26382,7 @@ function attach(s,el,bridge,classic,callbacks){
  }
  bridge.querySelector('button').onclick=resume
  function route(name,first=false){
-    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital'].includes(name)&&!ids.has(name))return
+    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital','explain'].includes(name)&&!ids.has(name))return
     // Never take an action specified by arbitrary URL text. Changing tabs
     // cannot load a file, authorize a guide, or discard a physical record.
     if(!first){
@@ -26082,6 +26401,7 @@ function attach(s,el,bridge,classic,callbacks){
        }else action(u,'preset:'+ids.get(name))
     }
     if(name==='digital')traceAdjust(u,'project')
+    if(name==='explain')followDecision(u,'open')
     if(name==='tester')labAction(u,'tester')
     if(['bench','repair-lab','assembly','ad2'].includes(name))launchStation(u,name==='assembly'?'passive':name==='ad2'?'ad2':'case')
     if(name==='compare'){launchStation(u,'passive');action(u,'compare:open')}
@@ -26096,7 +26416,7 @@ function attach(s,el,bridge,classic,callbacks){
  return {active:()=>visible,redraw,key,tick,read,watch:stream.poll,light:lamps.tick,stop(){lamps.stop();stream.stop();u.running=false;clock=null}}
 }
 
-return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
+return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
 })()
 
 function mountD(){
