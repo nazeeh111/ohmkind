@@ -1409,7 +1409,108 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
  .ds-dialog .ds-walk .dg-b:not(.dg-mini){flex-grow:1;line-height:1.18}
  .bdg .ds-jump{min-height:38px}
 }
+
+/* Compare two explicit requirements on the same shifted sensor events. */
+.bdg .dg-modal.tm-dialog{width:min(922px,100%)}
+.tm-intro,.tm-foot{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.tm-intro b{color:var(--mint)}
+.tm-intro div{font-size:14px;color:var(--pale)}
+.tm-work{display:grid;grid-template-columns:1fr 1.05fr;gap:24px}
+.tm-work section{min-width:0}
+.tm-switch,.tm-options{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.tm-switch{padding:4px;border-radius:12px;background:#0f1519}
+.bdg .tm-switch button{background:none;border-color:transparent;min-height:36px;white-space:normal}
+.bdg .tm-switch button.is-on{background:#2d3d43;color:#b2ffde;border-color:#3d6057}
+.tm-key{display:flex;justify-content:space-between;color:#cbdae0;font-size:13px;margin:12px 2px 0}
+.tm-work .dg-heat{grid-auto-rows:clamp(35px,5.2vh,49px);margin:0 auto 14px}
+.bdg .tm-work .dg-heat button{font-size:14px;min-width:0;border-radius:8px;padding:0}
+.tm-read{background:#202931;border:1px solid #34434a;padding:16px 19px;border-radius:14px}
+.tm-read b{font-size:16px;line-height:1.4}
+.tm-options{margin-top:14px}
+.tm-options>div{padding:11px 13px;border-radius:9px;background:#151e22;display:grid;gap:6px;color:#cad8dd;border:1px solid transparent}
+.tm-options>div.tm-active{border-color:#739a90;color:var(--mint)}
+.tm-options strong{font-size:21px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.tm-options span{font-size:13px}
+.bdg .tm-read p{font-size:14px;margin:14px auto 1px;color:var(--hi)}
+.tm-read h3{border-top:1px solid #3b484d;margin:10px auto 7px;padding-top:13px}
+.bdg .tm-read .dg-actions{margin-top:11px}
+.bdg .tm-read .dg-actions .dg-b{white-space:normal;min-height:39px}
+.bdg .tm-dialog small{display:block;line-height:1.5;color:#b2c5ce;font-size:13px}
+.bdg .ds-dialog .ds-head .ds-link{min-height:32px;padding:4px 9px}
+.bdg .ds-head p{min-height:2.92em}
+@media(max-width:800px){
+ .tm-work{grid-template-columns:minmax(0,1fr);gap:15px}
+ .tm-work .dg-heat{grid-auto-rows:38px}
+ .tm-read{padding:13px}
+ .tm-options>div{padding:9px}
+ .tm-read .dg-dl>div{gap:5px}
+ .tm-foot{gap:6px}
+ .tm-intro{gap:5px}
+ .tm-work .dg-heat span{font-size:11px}
+ .tm-key{margin-top:8px}
+ .tm-read .dg-actions{display:grid;grid-template-columns:1.12fr 1fr}
+ .bdg .tm-read .dg-actions .dg-b{padding:7px;line-height:1.25}
+ .bdg .tm-read .dg-actions .dg-b svg{display:none}
+}
+@media(max-width:480px){
+ .bdg .ds-head p{min-height:4.38em}
+ .bdg .ds-head{position:relative}
+ .bdg .ds-head .ds-ends{padding-right:105px;min-height:39px;align-items:flex-start;flex-direction:column;gap:3px}
+ .bdg .ds-head .ds-link{position:absolute;right:0;top:0;font-size:12px}
+ .bdg .ds-head .ds-link span{font-size:12px}
+ .bdg .ds-head .ds-link svg{width:12px}
+ .bdg .ds-head h3{font-size:18px}
+}
 @media(forced-colors:active){.ds-input,.ds-study,.ds-bar{outline:1px solid ButtonText}.ds-bar i{background:Highlight}}
+
+/* Socket close-up on the light board mat */
+.bdg .lb-board .sr-toggle{padding:5px 11px;min-height:34px}
+.sr-shell{max-width:504px;margin:14px auto;color:#14322d}
+.sr-label{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;font-size:14px}
+.sr-label b{font-size:17px;color:#005943}
+.sr-cells{display:grid;isolation:isolate;position:relative;border:1px solid #a7b6ae;padding:4px;margin-block:7px 11px;border-radius:16px;background:linear-gradient(155deg,#fcfcf9,#e6ece9);box-shadow:0 3px 0 #9faeaa,0 8px 15px #0e30291c}
+.sr-cells:before{content:"";height:calc(100% - 58px);width:5px;background:#a5b3ae;position:absolute;left:72px;top:29px;z-index:-1}
+.bdg .sr-cell{width:100%;display:grid;grid-template-columns:41px 39px minmax(0,1fr) auto;align-items:center;gap:6px;text-align:left;min-height:51px;border-radius:12px;padding:4px 10px;color:#2f4944;font-size:14px;line-height:1.24;border:1px solid transparent}
+.sr-cell b,.sr-cell strong{font-family:ui-monospace,monospace;font-weight:620}
+.sr-cell span{overflow-wrap:anywhere}
+.sr-cell em{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:570;text-align:right}
+.bdg .sr-cell.sr-current{background:#c4e9d88a;border-color:#1a8061}
+.bdg .sr-cell.sr-poor,.bdg .sr-cell.sr-uncertain{color:#85270f;border-color:#b7582d;background:#ffe9d5b5}
+.bdg button.sr-cell:hover,.bdg button.sr-cell:focus-visible{border-color:#065844;background:#cde9ddbb;outline:2px solid #065844;outline-offset:-1px}
+.sr-jack{display:grid;place-items:center;width:28px;height:28px;border:4px solid #98a7ae;border-bottom-color:#d6deda;background:#12202b;border-radius:6px;box-shadow:0 1px 1px #fff,inset 0 3px 3px #0008}
+.sr-jack i{display:block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 38% 26%,#fff,#b4c7cc 56%,#788f93);border:1px solid white}
+.sr-current .sr-jack{outline:2px solid #09654f;outline-offset:3px}
+.sr-poor .sr-jack{outline:3px solid #b6441d;outline-offset:3px}
+.bdg .sr-shell p{color:#344e45;font-size:13px;line-height:1.42;max-width:none}
+@media(max-width:480px){
+ .bdg .sr-cell{font-size:13px;padding-inline:6px;grid-template-columns:30px 38px minmax(0,1fr) auto}
+ .sr-cell em{font-size:12px;gap:2px}
+ .sr-cells:before{left:57px}
+ .sr-cell strong{display:block}
+ .sr-label{font-size:13px}
+ .sr-label b{font-size:15px}
+ .lb-board .lb-caption:has(.sr-toggle){gap:6px}
+ .lb-assembly .lb-caption:has(.sr-toggle) progress{display:none}
+}
+@media(forced-colors:active){.sr-jack i,.sr-jack{outline:1px solid ButtonText}.bdg .sr-current{outline:2px solid Highlight}}
+.bdg .sr-info{font-size:13px;line-height:1.5;color:var(--pale)}
+@media(max-width:690px){
+ .bdg .dg-viewbar .sr-modes{flex:1;min-width:0;overflow:visible;display:flex}
+ .bdg .dg-viewbar .sr-modes .dg-b{min-width:0;flex:1 1 auto;min-height:35px;padding-inline:6px}
+ .bdg .dg-viewbar .sr-more{min-height:35px;flex-direction:row-reverse;padding-inline:5px;font-size:13px;gap:4px}
+ .bdg .sr-more .dg-i{width:14px}
+ .bdg .dg-viewbar:has(.sr-modes){gap:3px;padding-inline:6px}
+ .bdg .dg-viewbar:has(.sr-modes) .dg-grow{display:none}
+ .bdg .dg-mobile-summary .sr-why{color:#ffca84;white-space:normal;text-align:left;padding-inline:1px}
+}
+@media(max-width:370px){
+ .bdg .sr-modes .dg-b[data-do="view:assembled"]:not(.is-on){display:none}
+ .bdg .dg-viewbar .sr-modes .dg-b{padding-inline:3px;font-size:11.5px}
+ .bdg .dg-viewbar .sr-more{font-size:12px}
+ .bdg .dg-viewbar .sr-more .dg-i{display:none}
+ .bdg .dg-mobile-summary{gap:3px;padding-inline:7px}
+ .bdg .sr-why .dg-i{display:none}
+}
 
 #bg-boot:not([hidden]){position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#12171d;color:#b6c2d2;font:15px system-ui,sans-serif}
 #bg-boot span:first-child{font-size:22px;letter-spacing:-.04em;font-weight:670;color:#8ee6c3}
@@ -21742,21 +21843,25 @@ function artwork(u){
 }
 function mobileSummary(u){
  const f=product(u),n=f.mode==='recorded'&&target(f)?.errors.length
- return `<div class="dg-mobile-summary"><span>${n?'<strong>'+n+' timing misses</strong>':esc(outputStatus(f,pointNowF(f)))} · ${boardForF(f).parts.length} parts</span>
+ if(!inspect(f,u.build.wires).complete)return ''
+ return `<div class="dg-mobile-summary">${n?btn('follow:miss',n===1?'Why 1 sample differs':'Why '+n+' samples differ','tree','dg-light sr-why'):'<span>'+esc(outputStatus(f,pointNowF(f)))+' · '+boardForF(f).parts.length+' parts</span>'}
  ${n?btn('fit','Compare fix','tune','dg-out'):btn('panel:guide','Ask the guide','chat','dg-out')}</div>`
 }
 function surface(u){
  const f=product(u),v=u.view,a=stateBG(f),board=u.page==='Board',wires=board&&v==='wires',flat=board&&v==='copper'
- const control=board?views.map(id=>btn('view:'+id,viewName(id),id==='wires'?'wire':'',on(v===id))).join(''):btn('view:assembled','Find on PCB','board')+btn('practice','Breadboard','grid')
+ // Keep the whole label of each shortcut on small displays. The menu
+ // always offers every view, including the current one.
+ const compactViews=['system',v==='system'||v==='breadboard'?'assembled':v,'breadboard']
+ const control=board?(u.narrow?compactViews:views).map(id=>btn('view:'+id,viewName(id),id==='wires'?'wire':'',on(v===id))).join(''):btn('view:assembled','Find on PCB','board')+btn('practice','Breadboard','grid')
  const info=!board?'Select a part or network.':wires?'Tap two pins. Tap a lead to remove it.':flat?'Drag a part to move it.':v==='case'?'Nominal fit only.':v==='system'?'Drag to rotate · Select a sensor to change it':'Drag to orbit.'
  const action=flat?`<div class="dg-layers">${['both','front','back'].map(k=>btn('layer:'+k,k==='both'?'Both':(k==='back'?'Back':'Front'),'',on(u.layer===k))).join('')}</div>`:
    v==='case'&&board?btn('gap',a.caseGap+' mm gap','tune','dg-dockbtn'):board&&v==='system'?btn('inputs','Try inputs','tune','dg-dockbtn'):btn('panel:inspect',f.ref,'tune','dg-dockbtn')
  return `<div class="dg-surface">
  <div class="dg-bar dg-viewbar">
-  ${wires||board&&v==='breadboard'?'':mini('tree','tree','Project parts and networks',on(u.tree))}<div class="dg-modes" data-scroll-x="views">${control}</div>
+  ${wires||board&&v==='breadboard'?'':mini('tree','tree','Project parts and networks',on(u.tree))}<div class="dg-modes${u.narrow&&board?' sr-modes':''}" data-scroll-x="views">${control}</div>
   <span class="dg-grow"></span>${!board||wires||v==='breadboard'?'':mini('labels','tag','Show or hide labels',on(a.labels)+' dg-wide')}
   ${mini('focus','expand',u.focus?'Exit focus view':'Focus the canvas','dg-wide')}
-  ${board?mini('views','down','Choose a board view','dg-modes-all'):''}
+  ${board?u.narrow?btn('views','More','down','sr-more',false,'Choose a board view'):mini('views','down','Choose a board view','dg-modes-all'):''}
   ${u.collapsed?mini('toggle-guide','panel','Show sidebar'):''}
  </div>
  ${u.lesson&&board?`<div class="dg-lesson"><span>${esc(u.lesson.message)}Find ${u.lesson.refs[u.lesson.index]} · ${u.lesson.index+1} of ${u.lesson.refs.length}</span>${mini('stop-lesson','x','Stop practice')}</div>`:''}
@@ -21867,7 +21972,7 @@ function simulationPage(u){
     <span class="dg-grow"></span>${btn('sequence','Draw','edit','dg-light')}${btn('signals','Signals','folder','dg-light')}</div>
     <div class="dg-big-scope">${chart(u,true)}</div>
     ${compareInterval(u)}
-    ${miss?`<div class="dg-fault">${icon('warn',20)}<div><b>${err} of 400 samples differ</b><small>First difference at ${goal.trace[goal.errors[0]].ms} ms</small></div>${btn('next-error','Next','forward','dg-out')}${btn('fit','Compare fix','tune','dg-primary')}</div>`:
+    ${miss?`<div class="dg-fault">${icon('warn',20)}<div><b>${err===1?'1 sample differs':err+' of 400 samples differ'}</b><small>First difference at ${goal.trace[goal.errors[0]].ms} ms</small></div>${btn('follow:miss','Explain','tree','dg-out')}${btn('fit','Compare fix','tune','dg-primary')}</div>`:
        rec&&goal?`<div class="dg-good">${icon('check')} All 400 nominal samples match. ${btn('review','Check tolerances','right','dg-out')}</div>`:''}
     ${section('At this sample',pairs([...d.lanes.map((l,i)=>[describeLaneF(l),q.volts[i].toFixed(4)+' V · '+(q.gates[i]?'true':'false')]),['Condition held',q.held+' / '+d.wait+' ms'],...(rec&&goal?[['Requested state',f.csv.rows[f.at].want?'High':'Low']]:[])]))}
     ${fernInputBG(f)?btn('shifts','Try 425 timing cases','graph','dg-out'):''}
@@ -21881,8 +21986,8 @@ function releasePage(u){
  return page(u,bar(lead(title,detail),(r?.pass?btn('download:packet','Download ZIP','save','dg-primary'):'')+btn('review',r?'Check again':'Review design','check',r?.pass?'dg-out':'dg-primary'))+
     `<div class="dg-review-card">${miniBoard(f.d)}<div><h3>${esc(f.d.name)} · r${f.rev}</h3>${pairs([['Input board',sizeOf(b)],['Parts',b.parts.length],['Copper',round(b.length,2)+' mm'],['Case',round(fit.outerW)+' × '+round(fit.outerH)+' mm']])}</div></div>
     ${pendingEdit(u)?`<section class="rg-pending">${line('Changes are waiting','edit')}<p>Apply or discard the proposed changes to review this design.</p>${u.trial?btn('panel:guide','Show preview','tune','dg-out'):btn('page:Brief','Open brief','edit','dg-out')}</section>`:''}
-    ${rows}
     ${studyCard(u,r)}
+    ${rows}
     <section class="dg-section">${line('Draft files','folder')}
      <p>KiCad, controller source, SPICE, case study, editable project and check results. Only the filter board is laid out. Virtual sensors and the controller stay in the simulator.</p>
      ${btn('download:packet','Download review ZIP','save','dg-primary',!r||!r.pass||!b.passed)}
@@ -22042,7 +22147,7 @@ function modalContent(u){
 function dialog(u){
  if(u.modal==='start')return `<div class="dg-scrim hs-screen"><section class="dg-modal hs-dialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dg-title">${studioHome(u)}</section></div>`
  const wide=['new','tools','code','sequence','monitor','loading'].includes(u.modal)
- return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${u.modal==='decision'?'ds-dialog':u.modal==='eventView'?'lg-dialog':u.modal==='monitor'?'dg-roomy wm-station':wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':u.modal==='experiment'?'cp-dialog':''}">
+ return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${u.modal==='shifts'?'tm-dialog':u.modal==='decision'?'ds-dialog':u.modal==='eventView'?'lg-dialog':u.modal==='monitor'?'dg-roomy wm-station':wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':u.modal==='experiment'?'cp-dialog':''}">
  <div class="dg-bar"><h2 id="dg-title">${esc(drawers[u.modal])}</h2>${mini('close','x','Close dialog')}</div>
  <div class="dg-scroll" data-scroll="modal:${u.modal}">${modalContent(u)}</div>
  </section></div>`
@@ -22341,31 +22446,61 @@ function shifts(u){
  requireBG(fernInputBG(f),'This timing experiment needs the original Fern friend input channels and example signal.')
  const a=stateBG(f)
  if(!currentStressBG(f))a.stress=testShiftBG(targetBG(f)?.proposal||f.d)
- u.modal='shifts';u.shiftCell=a.stress.cells.reduce((id,row,i,all)=>row.count<all[id].count?i:id,0)
+ u.modal='shifts';u.heatLimit=0;u.shiftCell=a.stress.cells.reduce((id,row,i,all)=>row.count<all[id].count?i:id,0)
+}
+function timingCounts(report,cell){
+ const trials=report.rows.filter(r=>r[0]===cell.start&&r[1]===cell.end)
+ return [cell.count,trials.filter(r=>r[5]!=null&&r[6]!=null&&Math.abs(r[5]-r[3])<=tickF&&Math.abs(r[6]-r[4])<=tickF).length]
 }
 function timingGrid(u){
  const f=product(u),report=currentStressBG(f)
  if(!report)return '<p>Design changed. Open the timing experiment again.</p>'
+ const counts=report.cells.map(c=>timingCounts(report,c))
+ const soft=u.heatLimit===10?1:0
  const headings=startsBG.map(t=>'<span>'+t+'</span>').join('')
  const body=endsBG.map((v,j)=>'<span>'+v+'</span>'+startsBG.map((s,i)=>{
-   const id=i*endsBG.length+j,p=report.cells[id]
-   return `<button type="button" data-do="shift-cell:${id}" title="Light begins ${s} ms, ends ${v} ms relative to soil" aria-label="Start ${s}, end ${v}, ${p.count} of 17 exact" aria-pressed="${u.shiftCell===id}" class="${p.count===17?'all':!p.count?'none':''}">${p.count}</button>`
+   const id=i*endsBG.length+j,matched=counts[id][soft]
+   return `<button type="button" data-do="shift-cell:${id}" title="Light begins ${s} ms, ends ${v} ms relative to soil" aria-label="Start ${s}, end ${v}, ${matched} of 17 ${soft?'within 10 ms':'exact'}" aria-pressed="${u.shiftCell===id}" class="${matched===17?'all':!matched?'none':''}">${matched}</button>`
  }).join('')).join('')
- const c=report.cells[u.shiftCell]
+ const c=report.cells[u.shiftCell],pair=counts[u.shiftCell]
  const entry=report.rows.find(row=>row[0]===c.start&&row[1]===c.end&&row[2]===c.selected)
  const ms=x=>x==null?'No edge':x+' ms'
- const off=report.worst===null?'Some transitions are absent.':'Worst edge difference '+report.worst+' ms.'
- return `<p>${targetBG(f)?.proposal?'Proposed design':'Current design'} · ${report.exact} of ${report.total} simulations match exactly. ${report.within} stay within one 10 ms sample. ${off}</p>
- <p class="dg-sub">Columns shift the light start. Rows shift the light end. Times are relative to soil, in milliseconds. Each cell counts exact matches across 17 settings for the resistors and capacitors.</p>
- <div class="dg-heat"><span>ms</span>${headings}${body}</div>
- <div class="dg-summary"><b>${c.count} of 17 exact · worst setting for this cell</b>
- ${pairs([['Light start / end',c.start+' / '+c.end+' ms'],['Expected on / off',ms(entry[3])+' / '+ms(entry[4])],['Model on / off',ms(entry[5])+' / '+ms(entry[6])],['Samples that differ',entry[7]]])}</div>
- <div class="dg-summary">${line('Make this a test','check')}
- <small>Keep this pair of light changes and replay it at all 17 settings on future revisions. Choose your timing requirement.</small>
- <div class="dg-actions">${btn('pin-timing:0','Require exact timing','plus','dg-out',u.tests.length>=8)}${btn('pin-timing:10','Allow 10 ms','plus','dg-out',u.tests.length>=8)}</div>
- ${u.tests.length>=8?btn('tests','Manage 8 saved tests','check','dg-light'):''}</div>
- ${btn('download:stress','Save all 425 runs','save','dg-light')}
- <small>The shifted input cases are separate from the recording used to fit the design. These are simulation results.</small>`
+ const off=report.worst===null?'Some transitions are absent.':'Largest shift '+report.worst+' ms.'
+ const human=x=>x===0?'at the same time':Math.abs(x)+' ms '+(x<0?'earlier':'later')
+ const desc='Light starts '+human(c.start)+' and ends '+human(c.end)+' compared with soil.'
+ const named=limit=>{
+    const value=timingEntry(f,c,limit)
+    return u.tests.some(t=>same({...t,name:value.name},value))
+ }
+ const saved=limit=>named(limit)||u.tests.length>=8
+ const action=(limit,label)=>btn('pin-timing:'+limit,named(limit)?(limit?'10 ms saved':'Exact saved'):label,named(limit)?'check':'plus','dg-out',saved(limit))
+ return `<div class="tm-intro"><b>${targetBG(f)?.proposal?'Proposed design':'Current design'}</b>
+   <div>${report.exact} of ${report.total} simulations match exactly. ${report.within} are within 10 ms. ${off}</div>
+ </div>
+ <div class="tm-work">
+  <section>
+   <div class="tm-switch" role="group" aria-label="Show results for">
+     ${[0,10].map((n,i)=>btn('heat:'+n,n?'Within 10 ms':'Exact timing','','dg-out '+on(i===soft)).replace('<button ','<button aria-pressed="'+(i===soft)+'" ')).join('')}
+   </div>
+   <div class="tm-key"><span>Light starts →</span><span>Light ends ↓</span></div>
+   <div class="dg-heat"><span>ms</span>${headings}${body}</div>
+   <small>Choose a square. Each number counts passing settings out of 17. Green means every setting passed. Changing the view leaves your requirements alone.</small>
+  </section>
+  <section class="tm-read">
+   <div role="status">
+    <b>${esc(desc)}</b>
+    <div class="tm-options">${pair.map((n,i)=>`<div class="${i===soft?'tm-active':''}"><span>${i?'Within 10 ms':'Exact timing'}</span><strong>${n} / 17</strong></div>`).join('')}</div>
+   </div>
+   <p>Setting with the most differences</p>
+   ${pairs([['Expected on / off',ms(entry[3])+' / '+ms(entry[4])],['Model on / off',ms(entry[5])+' / '+ms(entry[6])],['Samples that differ',entry[7]]])}
+   ${line('Make this a test','check')}
+   <small>Save this light pattern with a timing limit. All 17 component settings must pass before export.</small>
+   <div class="dg-actions">${action(0,'Require exact timing')}${action(10,'Allow 10 ms')}</div>
+   ${u.tests.length>=8||named(0)||named(10)?btn('tests','Manage saved tests','check','dg-light'):''}
+  </section>
+ </div>
+ <div class="tm-foot">${btn('download:stress','Save all 425 runs','save','dg-light')}
+ <small>The original recording is separate. Every result here is a simulation.</small></div>`
 }
 function experimentCommand(u,op,x,y){
  const f=product(u)
@@ -22388,7 +22523,12 @@ function experimentCommand(u,op,x,y){
    case 'use-sequence':commitDrive(u,scenarioData(u).csv,'Custom timeline');break
    case 'sequence-csv':return {file:{body:scenarioData(u).csv,mime:'text/csv',filename:'benchguide-stimulus.csv'}}
    case 'shifts':shifts(u);break
-   case 'shift-cell':u.shiftCell=+x;break
+   case 'heat':
+      requireBG(u.modal==='shifts'&&['0','10'].includes(x),'Open the timing experiment.')
+      u.heatLimit=+x;break
+   case 'shift-cell':
+      requireBG(u.modal==='shifts'&&Number.isInteger(+x)&&currentStressBG(product(u))?.cells[+x],'Choose an available timing pair.')
+      u.shiftCell=+x;break
  }
 }
 
@@ -23010,15 +23150,22 @@ function nextTestName(u){
  while(names.has('test '+n))n++
  return 'Test '+n
 }
-function saveTimingCase(u,limit){
- const f=product(u),report=currentStressBG(f),cell=report?.cells[u.shiftCell]
- requireBG(cell&&u.modal==='shifts','Choose a cell from the timing experiment.')
+function timingEntry(f,cell,limit){
  const {start,end}=cell,{rows}=shiftedInputBG(start,end)
  // CSV samples use the same right-edge times as the simulator.
  const data=rows.filter((r,i)=>!i||r.want!==rows[i-1].want||r.input.some((x,j)=>x!==rows[i-1].input[j]))
  const csv=[csvColumnsF(f.d)+',want',...data.map(v=>[v.ms,...v.input,v.want].join(','))].join('\n')+'\n'
  const name='Light '+start+' / '+end+' ms · '+(limit?'±10 ms':'exact')
- const entry={name,csv,inputs:f.d.lanes.map(l=>l.id),model:benchTestModel,limit}
+ return {name,csv,inputs:f.d.lanes.map(l=>l.id),model:benchTestModel,limit}
+}
+function saveTimingCase(u,limit){
+ const f=product(u),report=currentStressBG(f),cell=report?.cells[u.shiftCell]
+ requireBG(cell&&u.modal==='shifts','Choose a cell from the timing experiment.')
+ const entry=timingEntry(f,cell,limit)
+ requireBG(!u.tests.some(t=>same({...t,name:entry.name},entry)),'This timing requirement is already saved.')
+ let name=entry.name,i=2
+ while(u.tests.some(t=>t.name.toLowerCase()===name.toLowerCase()))name=entry.name+' ('+(i++)+')'
+ entry.name=name
  u.tests=validateTests([...u.tests,entry])
  u.check=null;u.testCache=null;testAction(u,'tests')
  const result=testResults(u,u.trial?.next||f.d).at(-1)
@@ -23080,12 +23227,15 @@ function savedTests(u){
       ${btn('add-test','Save and test','check','dg-primary',u.tests.length>=8)}</section>`:links([['Draw a goal','sequence','edit'],['Choose a signal','signals','folder']],'dg-out')}
     ${u.trial?btn('close','Back to preview','left','dg-out'):u.tests.length?btn('review','Check full design','check','dg-out'):''}`
 }
+function errorStarts(t){
+ return t.errors.filter((n,j,indices)=>!j||indices[j-1]!==n-1||t.trace[n].on!==t.trace[n-1].on)
+}
 function compareInterval(u){
  const f=product(u)
  if(!f.csv?.want||f.mode!=='recorded')return ''
  const t=target(f),j=t.errors.includes(f.at)?f.at:t.errors[0]
  if(j==null)return ''
- const edge=edgeNear(t.trace,f.csv.rows,j)
+ const edge=edgeNear(t.trace,f.csv.rows,j),starts=errorStarts(t)
  const lo=clip(Math.round(j-8),0,373),hi=lo+27
  const w=640,h=u.trial?.replay?145:104,g=new Canvas(w),x=j=>100+(j-lo)*19.3
  const sample=t.trace[j].ms
@@ -23105,7 +23255,7 @@ function compareInterval(u){
  for(let j=lo;j<hi;j+=5)g.mid(x(j),h-8,(j+1)*10+' ms',11,dim,500,true)
  if(f.at>=lo&&f.at<hi)g.line(x(f.at)+9.65,0,x(f.at)+9.65,h-20,light,1.5)
  const note=edge?edge.current+' ms vs '+edge.target+' ms · '+Math.abs(edge.offset)+' ms '+(edge.offset>0?'late':'early'):'Different state at '+sample+' ms'
- return `<section class="rg-edge">${bar(line(note,'graph'),btn('next-error','Next difference','forward','dg-light'))}
+ return `<section class="rg-edge">${bar(line(note,'graph'),starts.length===1&&starts[0]===f.at?'<small>One interval</small>':btn('next-error',starts.length===1?'Go to difference':'Next difference','forward','dg-light'))}
     <div class="rg-chart">${stage(g,w,h,'edge')}</div>
     <small>Each column is 10 ms. The orange band marks disagreements between the current model and the goal.</small></section>`
 }
@@ -23229,7 +23379,7 @@ function newStation(key,core,title,demo='',tab='Plan'){
        if(compileGrid(doc).normalized===core.w.d.normalized)sketch=clone(doc)
     }catch{}
  }
- return {key,core,title,demo,tab,sketch,pick:null,scene:false,
+ return {key,core,title,demo,tab,sketch,pick:null,scene:false,strip:false,
    mode:'step',index:19,net:'',viz:'pins',suppress:false,
    angle:{yaw:-17,tilt:51,zoom:1.045},received:null}
 }
@@ -23327,7 +23477,7 @@ function confirmCircuit(u,offer){
     const q=offer.existing?root.states.get(offer.existing):currentLab(u)
     requireBG(attachmentKey(q)===offer.identity,'The bench changed. Review this file again.')
     addSurveyE(q.core,offer.raw)
-    q.index=19;q.mode='step';q.net='';q.viz='pins';q.scene=false
+    q.index=19;q.mode='step';q.net='';q.viz='pins';q.scene=false;q.strip=false
     openStation(u,q,'Inspect')
  }else{
     const w=offer.candidate
@@ -23413,12 +23563,12 @@ function inspectLab(q){
  requireBG(!waiting&&!w.readOnly&&planned&&pending(w).length===0,'Resolve the placements before simulating an inspection.')
  requireBG(w.d.canSim&&!w.d.acPractice,'A model with one grounded source and a separate output is required for this simulated comparison.')
  benchActionE(s,'e-bench','inspect')
- q.tab='Inspect';q.viz='pins';q.scene=false;s.probes=false
+ q.tab='Inspect';q.viz='pins';q.scene=false;q.strip=false;s.probes=false
 }
 function markStation(q){
  requireBG(q.core.w.readOnly&&reportedE(q.core.w),'There is no current recording to expire.')
  markEditE(q.core)
- q.net='';q.viz='pins';q.scene=false;q.tab='Inspect';q.pick=null;q.received=null
+ q.net='';q.viz='pins';q.scene=false;q.strip=false;q.tab='Inspect';q.pick=null;q.received=null
 }
 function recheckStation(q){
  const {s,waiting}=assessedLab(q)
@@ -23472,25 +23622,26 @@ function labAction(u,task,arg){
  requireBG(q&&root.active,'Open a circuit before using bench controls.')
  const {s,w,facts}=assessedLab(q)
  switch(task){
+   case 'strip':case 'stripPick':stripAction(q,task,arg);u.top=true;break
    case 'follow':{
       const observed=measuredCircuit(w)
       requireBG(observed?.pins.has(arg)&&w.plan.keys.includes(arg),'Choose an identified component lead from this inspection.')
-      labFocus(q,arg);q.viz='pins';q.tab='Inspect';u.top=true;break
+      labFocus(q,arg);q.viz='pins';q.strip=false;q.tab='Inspect';u.top=true;break
    }
    case 'viz':
       requireBG(['measured','pins'].includes(arg)&&facts.current&&!w.waitingE,'A current inspection is required.')
-      q.viz=arg;break
-   case 'tab':requireBG(benchTabs.includes(arg),'Choose a bench tab.');q.tab=arg;q.scene=false;s.probes=false;u.top=true;u.modal='';break
+      q.viz=arg;q.strip=false;break
+   case 'tab':requireBG(benchTabs.includes(arg),'Choose a bench tab.');q.tab=arg;q.scene=false;q.strip=false;s.probes=false;u.top=true;u.modal='';break
    case 'files':u.modal='labfiles';break
    case 'editDrawing':requireBG(q.sketch,'Open a drawn circuit first.');if(!same(ink(u).edit.doc,q.sketch))replaceDrawing(u,q.sketch);u.modal='sketch';break
    case 'save':return {file:labSave(q,arg)}
-   case 'toggle':q.scene=!q.scene;break
+   case 'toggle':q.strip=false;q.scene=!q.scene;break
    case 'rotate':q.angle.yaw=(q.angle.yaw+Number(arg))%360;break
    case 'flat':q.angle.tilt=q.angle.tilt===90?51:90;break
    case 'select':labFocus(q,arg);break
    case 'net':q.net=q.net===arg?'':arg;break
    case 'place':case 'fill':case 'socket':case 'undo':case 'remove':case 'replan':case 'probes':
-      editLab(q,task,arg);break
+      editLab(q,task,arg);if(s.probes||!pending(w).length||w.conflict)q.strip=false;break
    case 'measure':{
       const p=meterTarget(w)
       requireBG(p&&q.tab==='Tester'&&facts.current,'Choose a component on an inspected circuit.')
@@ -24458,7 +24609,7 @@ function eventLink(v){
  if(!v.project)return ''
  if(v.t<10)return '<small>The first simulation sample is at 10 ms.</small>'
  const t=clip(Math.floor(v.t/10),1,400)*10
- return btn('events:seek','See '+eventClock(v,t)+' in simulation','graph','dg-out')
+ return btn('events:seek','See '+t+' ms in simulation','graph','dg-out')
 }
 function logicGoal(u,v){
  const {z}=v,f=product(u)
@@ -24555,11 +24706,11 @@ function logicGraph(v,small){
  const start=small?14:26,width=w-2*start,pos=q=>start+width*(q-lo)/(hi-lo)
  const left=laneIndex(s.states,lo),right=laneIndex(s.states,hi)
  const fmt=q=>eventClock(v,q)
- const cols=small&&(hi-lo<4||[lo,hi].some(t=>fmt(t).length>7))?2:4
+ const cols=small&&(hi-lo<4||[lo,hi].some(t=>fmt(t).length>6))?2:4
  for(let i=0;i<=cols;i++){
     const stamp=lo+Math.round((hi-lo)*i/cols)
     g.line(pos(stamp),9,pos(stamp),h-26,'#3b4949',1,'3 5')
-    if(hi-lo>=cols||!i||i===cols)g.label(pos(stamp),h-7,fmt(stamp),11,dim,470,i===0?'start':i===cols?'end':'middle',true)
+    if(hi-lo>=cols||!i||i===cols)g.label(pos(stamp),h-7,fmt(stamp),small?14:12,dim,490,i===0?'start':i===cols?'end':'middle',true)
  }
  const dense=right-left>width*2
  if(!dense){
@@ -24572,7 +24723,7 @@ function logicGraph(v,small){
     if(id<0)continue
     const key=i?'b':'a',top=42+73*i,c=i?violet:green
     const y=q=>q==='1'?top:q==='0'?top+34:top+17
-    g.label(start+6,top-11,eventName(v,id).slice(0,small?22:46),13,c,600,'start',true)
+    const label=eventName(v,id).slice(0,small?(dense?19:27):46)
     if(!dense){
        for(let j=left;j<=right;j++){
           const val=s.states[j][key],x=pos(Math.max(lo,s.states[j].t))
@@ -24592,12 +24743,14 @@ function logicGraph(v,small){
           const m=bins[k],x=start+k
           g.line(x,m===1?top+32:top,x,m===2?top+2:top+34,m&4?dim:c,1.2)
        }
-       g.label(w-start,top-11,'Activity',11,dim,500,'end',true)
+       g.label(w-start,top-11,'Activity',small?13:12,dim,500,'end',true)
     }
+    // Keep both time markers inside each lane so neither obscures a label.
+    if(anchor>=lo&&anchor<=hi)g.line(pos(anchor),top-5,pos(anchor),top+40,violet,1.45,'5 3')
+    g.line(pos(t),top-5,pos(t),top+40,orange,1.7)
     g.circle(pos(t),y(s.states[laneIndex(s.states,t)][key]),4,c,'#13202a',1.5)
+    g.label(start+4,top-11,label,small?15:13,c,600,'start',true)
  }
- if(anchor>=lo&&anchor<=hi)g.line(pos(anchor),7,pos(anchor),h-26,violet,1.45,'5 3')
- g.line(pos(t),7,pos(t),h-26,orange,1.7)
  return stage(g,w,h,'digital')
 }
 function traceAdjust(u,op,value){
@@ -24695,7 +24848,10 @@ function decisionAt(f,at=f.at){
  const output=outputName(d)
  const diff=goal!==null&&goal!==q.on
  let title=output+' command '+(q.on?'on':'off')
- if(edge)title=output+(edge.on?' start':' stop')+' request is '+Math.abs(edge.offset)+' ms '+(edge.offset>0?'late':'early')
+ if(edge){
+    const command=d.output==='flag'?(edge.on?'raise the flag':'lower the flag'):(edge.on?'turn on the ':'turn off the ')+output.toLowerCase()
+    title='The controller asks to '+command+' '+Math.abs(edge.offset)+' ms '+(edge.offset>0?'late':'early')
+ }
  else if(diff)title=goal?'The goal is on, the command is off':'The goal is off, the command is on'
  else if(q.met&&!q.on)title=(d.wait-q.held)+' ms left to wait'
  const beganMs=trace[began].ms
@@ -24708,7 +24864,7 @@ function decisionAt(f,at=f.at){
     if(diff)reason+=' Changing the on-delay cannot keep the output on at this sample.'
     else reason=subject+' '+reason
  }else if(!d.wait)reason='The rule is met. With no delay, the controller switches on immediately.'
- else if(!q.on)reason='The rule has held for '+q.held+' ms. It must hold for '+d.wait+' ms before the command turns on.'
+ else if(!q.on)reason=(q.held?'The rule has held for '+q.held+' ms.':'The rule just became true.')+' It must hold for '+d.wait+' ms before the command turns on.'
  else if(began>0)reason='The rule became true at '+beganMs+' ms. After the '+d.wait+' ms wait, the command switched on at '+(beganMs+d.wait)+' ms.'
  else reason='The rule is true. The '+d.wait+' ms wait is complete.'
  if(edge)reason+=' The goal changes at '+edge.target+' ms.'
@@ -24773,7 +24929,7 @@ function decisionGate(g){
    <p>After the filter <b>${esc(g.response)}</b></p>
    <p>${esc(g.when)} · <strong>${active?'Active':'Inactive'}</strong></p>
    ${g.memory?'<small>The previous state holds inside the switching band.</small>':
-     g.sourceTriggers!==active?'<small>The input changed. The filter is still catching up.</small>':''}
+     g.sourceTriggers!==active?'<small>The raw input and filtered signal are on different sides of the threshold.</small>':''}
    <small>${g.drive.toFixed(3)} V in → ${g.volts.toFixed(3)} V after R${i+1} and ${ref}</small>
    <details><summary>${g.memory?'Inside the switching band':'How the sensor is read'}</summary>
    <p>The controller reads ${n} out of 4095 after filtering. It activates at ${turn}${b.start} and releases at ${off}${b.stop}. Between these values it keeps its previous state to avoid flicker.</p></details>
@@ -24788,7 +24944,7 @@ function decisionStudy(u,v){
    'A '+s.wait+' ms wait reduces the differences from '+s.current+' to '+s.errors.length+' of 400 samples.':
    'The current wait already gives the fewest differences ('+s.current+' of 400).'
  const limit=s.forced?' The rule is false at '+v.trace[first].ms+' ms, when the goal is on. A timer alone cannot fix that.':''
- return `<div class="ds-study">${line('Could the timer fix it?','clock')}
+ return `<div class="ds-study" role="group" tabindex="-1" aria-label="Try a timing change">${line('Could the timer fix it?','clock')}
    <p>${esc(outcome+limit)}</p>
    <div class="dg-actions">
     ${first!=null?btn('follow:remaining','Inspect '+v.trace[first].ms+' ms','aperture','dg-out',first===v.at):''}
@@ -24802,7 +24958,7 @@ function decisionPanel(u){
  const f=product(u),v=decisionAt(f),{at,q,d,goal}=v
  const shown=x=>x?'On':'Off'
  return `<div class="ds-head" role="group" tabindex="-1" aria-label="Controller decision">
-   <div class="ds-ends"><b>${q.ms} ms</b><span>Command ${shown(q.on)}${goal==null?'':' · Goal '+shown(goal)}</span></div>
+   <div class="ds-ends"><b>${q.ms} ms</b><span>Command ${shown(q.on)}${goal==null?'':' · Goal '+shown(goal)}</span>${v.study?.current?btn('follow:study','Check timer','down','dg-out ds-link'):''}</div>
    <h3>${esc(v.title)}</h3><p>${esc(v.reason)}</p>
  </div>
  <div class="ds-time">
@@ -24824,7 +24980,7 @@ function decisionPanel(u){
  </div>
  ${decisionStudy(u,v)}
  <div class="dg-actions">${btn('follow:sample','See this in simulation','graph','dg-out')}
- ${btn('events:project','Logic analyzer','graph','dg-light')}${btn('follow:report','Save explanation','save','dg-light')}</div>`
+ ${btn('follow:logic','Logic analyzer','graph','dg-light')}${btn('follow:report','Save explanation','save','dg-light')}</div>`
 }
 function followDecision(u,op,arg){
  const f=product(u)
@@ -24837,6 +24993,10 @@ function followDecision(u,op,arg){
  requireBG(u.modal==='decision','Open the signal explanation first.')
  const v=decisionAt(f)
  if(op==='report')return {file:{filename:'benchguide-decision.json',body:JSON.stringify(decisionReport(u),null,2)+'\n',mime:'application/json'}}
+ if(op==='study'){requireBG(v.study?.current,'Choose a missed goal first.');u.jumpToTimer=true;return}
+ if(op==='logic'){
+    traceAdjust(u,'project');traceAdjust(u,'point',v.q.ms);return
+ }
  if(op==='part'){
     const i=Number(arg)
     requireBG(v.gates[i],'Choose a sensor.')
@@ -24851,13 +25011,107 @@ function followDecision(u,op,arg){
     const next={...f.d,wait:v.study.wait}
     const check=replayF(next,f.csv)
     requireBG(next.wait!==f.d.wait&&same(check.errors,v.study.errors),'The recording changed. Inspect it again.')
-    return requestTrial(u,next,'Try a '+next.wait+' ms wait','edit','Only the time the rule must hold changes. Review all timing checks before using this setting.')
+    requestTrial(u,next,'Try a '+next.wait+' ms wait','edit','Only the wait changes. Compare the preview with the goal and check all timing cases before export.')
+    u.page='Simulate';u.scope='logic';u.top=true;return
  }
  const left=v.study?.firstForced
  const j=({step:v.at+1,back:v.at-1,next:v.next,prev:v.prev,remaining:left>=0?left:v.study?.errors[0]})[op]
  requireBG(Number.isInteger(j)&&v.trace[j],'No change in this direction.')
  u.sampleJump=op==='remaining'
  setAtF(f,j)
+}
+
+// A vertical close-up of one actual five-hole strip, with the same A–E
+// order as the board. Planning and recorded evidence use disjoint inputs.
+function stripContext(ctx){
+ const {q,w,lead,s,facts,waiting}=ctx
+ if(waiting||q.scene||s.probes||!['Inspect','Assemble'].includes(q.tab))return null
+ const observing=q.tab==='Inspect'||w.readOnly
+ if(observing){
+    if(!facts.current||q.viz==='measured')return null
+    const r=w.report,g=r.graph,decoded=w.evidence.decoded
+    if(r.assignment?.status==='unresolved'||g.unresolved?.[pinName(lead)])return null
+    const site=g.leads[lead]
+    if(!sockets.includes(site)||!decoded.occupied[site]||decoded.uncertain?.includes(site))return null
+    const keys=Object.keys(g.leads).filter(k=>!g.unresolved?.[pinName(k)]&&w.plan.keys.includes(k))
+    const cells=Array.from('ABCDE',letter=>{
+       const socket=letter+column(site),matches=keys.filter(k=>g.leads[k]===socket)
+       const uncertain=decoded.uncertain?.includes(socket)
+       const seen=!!decoded.occupied[socket]
+       const pin=seen&&!uncertain&&matches.length===1?matches[0]:null
+       const reading=pin&&g.status[pin]
+       const kind=uncertain?'uncertain':!seen?'empty':!pin?'unassigned':
+          reading?.state==='poor'?'poor':reading?.state==='good'?'good':'unconfirmed'
+       const label=({uncertain:'Uncertain',empty:'Not seen',unassigned:'Occupied',poor:'Poor contact',good:'Good contact',unconfirmed:'Contact unknown'})[kind]
+       const detail=finite(reading?.r)?si(reading.r,'Ω',3):''
+       return {socket,pin,kind,label,detail,action:pin&&pin!==lead?'select':''}
+    })
+    const p=labPart(w,lead),piece=surveyPart(w,p)
+    const note=piece?.kind==='C'&&piece.polar==null?'The record identifies a capacitor. Check its markings separately.':
+       'An occupied hole still needs a good electrical contact. A missing reading leaves that contact unknown.'
+    return {cells,site,n:column(site),observing,heading:lead+' · observed at '+site,note}
+ }
+ if(w.conflict||!ctx.planned)return null
+ const site=w.placed[lead]||w.plan.map[lead]
+ if(!sockets.includes(site))return null
+ const p=labPart(w,lead)
+ const cells=Array.from('ABCDE',letter=>{
+    const socket=letter+column(site)
+    const pin=w.plan.keys.find(k=>w.placed[k]===socket)
+    if(pin)return {socket,pin,kind:'placed',label:pin===lead?'Selected':'Placed',detail:'',action:pin===lead?'':'select'}
+    // An empty socket can already have a suggested future lead.
+    // Exchange those two suggestions and prove the complete partition
+    // before calling any alternate equivalent. Keep all anchors fixed.
+    const map={...w.plan.map}
+    const other=w.plan.keys.find(k=>map[k]===socket)
+    if(other)map[other]=map[lead]
+    map[lead]=socket
+    const equivalent=provePlan(w.d,map)
+    const kind=!equivalent?'unconfirmed':socket===site?'suggested':'alternate'
+    return {socket,pin:null,kind,label:!equivalent?'Unavailable':socket===site?'Suggested':'Same strip',
+       detail:equivalent?(w.placed[lead]?'Move here':'Place here'):'',action:equivalent?'socket':''}
+ })
+ return {cells,site,n:column(site),observing,heading:lead+' · '+pinRole(p,pinNo(lead)),
+   note:'Choose any free hole shown here. These five share one strip. Check lead spacing separately.'}
+}
+function stripToggle(ctx){
+ const view=stripContext(ctx)
+ if(!view)return ''
+ return btn('lab:strip',ctx.q.strip?'All strips':'Strip '+view.n,ctx.q.strip?'grid':'zoom','dg-out sr-toggle',false,
+    ctx.q.strip?'Show the full board':'Enlarge strip '+view.n).replace('<button ','<button aria-expanded="'+!!ctx.q.strip+'" ')
+}
+function stripView(ctx){
+ const v=ctx.q.strip&&stripContext(ctx)
+ if(!v)return labMap(ctx)
+ const cells=v.cells.map(({socket,pin,kind,label,detail,action})=>{
+    const current=socket===v.site,filled=kind==='placed'||v.observing&&['good','poor','unassigned','unconfirmed'].includes(kind)
+    const name=[socket,pin,label,detail,action==='socket'?ctx.lead:''].filter(Boolean).join(', ')
+    const tag=action?'button':'div'
+    const control=action?'type="button" data-do="lab:stripPick:'+socket+'" aria-label="'+quote(name)+'"':''
+    return `<${tag} ${control} class="sr-cell sr-${kind}${current?' sr-current':''}">
+       <b>${socket}</b><i class="sr-jack" aria-hidden="true">${filled?'<i></i>':''}</i>
+       <span>${pin?' <strong>'+esc(pin)+'</strong> ':''}${esc(label)}</span>
+       <em>${esc(detail)}${action?icon('next',14):''}</em>
+    </${tag}>`
+ }).join('')
+ return `<section class="sr-shell" aria-label="Strip ${v.n}">
+   <div class="sr-label"><b>Strip ${v.n}</b>${esc(v.heading)}</div>
+   <div class="sr-cells">${cells}</div>
+   <p>${esc(v.note)}</p></section>`
+}
+function stripAction(q,task,site){
+ const ctx=assessedLab(q),v=stripContext(ctx)
+ requireBG(v,'Choose a lead on the board first.')
+ if(task==='strip'){q.strip=!q.strip;return}
+ requireBG(q.strip,'Open the strip first.')
+ const cell=v.cells.find(c=>c.socket===site)
+ requireBG(cell?.action,'Choose a free hole in this strip or select a different lead.')
+ if(cell.action==='select')labFocus(q,cell.pin)
+ else {
+    requireBG(!v.observing&&!q.core.w.readOnly,'Recorded positions cannot be moved.')
+    editLab(q,'socket',site)
+    if(!pending(q.core.w).length||q.core.w.conflict)q.strip=false
+ }
 }
 
 // Build the inspection schematic from the qualified graph and its own
@@ -24938,8 +25192,8 @@ function measuredChoices(ctx){
       ${btn('lab:viz:pins','Board','grid',on(q.viz==='pins'),q.viz==='pins')}
       ${btn('lab:viz:measured','As built','patch',on(q.viz==='measured'),q.viz==='measured')}
     </div>${facts.signals?btn('lab:tab:Signals','View signals','graph','dg-out'):''}</div>
-    ${q.viz==='measured'?measuredSheet(ctx):labMap({...ctx,q:{...q,tab:'Inspect'}})}
-    <div class="lb-caption"><span>${esc(hint)} · r${w.rev}</span><span>${esc(text)}</span></div>
+    ${q.viz==='measured'?measuredSheet(ctx):stripView({...ctx,q:{...q,tab:'Inspect'}})}
+    <div class="lb-caption"><span>${esc(hint)} · r${w.rev}</span><span>${esc(text)}</span>${stripToggle(ctx)}</div>
  </div>`
 }
 function evidenceHelp(ctx){
@@ -25139,7 +25393,9 @@ function labMap(ctx){
        const polar=body.kind==='C'&&body.polar
        g.add(`<g transform="translate(${mx} ${my}) rotate(${angle})">`)
        g.rect(-22,-13,46,29,'#162a3d3b',7)
-       g.rect(-22,-15,44,29,polar?mat.can:mat.ceramic,6,'#384450',1.2)
+       const unknown=observed&&body.kind==='C'&&body.polar==null
+       g.rect(-22,-15,44,29,unknown?'#465966':polar?mat.can:mat.ceramic,6,'#384450',1.2)
+       if(unknown)g.mid(0,4,'C',15,'#ffffff',700,true)
        if(body.kind==='L')for(let i=-16;i<=16;i+=5)g.line(i,-14,i+2,13,'#743823',2.7)
        if(polar){
           g.rect(10,-14,8,27,'#cad6df',1);g.mid(14,0,'−',13,'#1c2735',700)
@@ -25224,8 +25480,8 @@ function assemblySheet(ctx){
      <div class="dg-between"><div class="dg-seg">${btn('lab:toggle','Hole map','grid',on(!q.scene),!q.scene)}${btn('lab:toggle','3D guide','box',on(q.scene),q.scene)}</div>
       ${q.scene?links([['Rotate left','lab:rotate:-20','left'],['Top','lab:flat'],['Rotate right','lab:rotate:20','right']],'dg-light'):btn('lab:replan','Alternate layout','reset','dg-out',done||!!w.conflict)}
      </div>
-     ${q.scene?stationShape(ctx):labMap(ctx)}
-     <div class="lb-caption"><span>${Object.keys(w.placed).length} / ${w.plan.keys.length} leads</span><progress aria-label="Leads placed" value="${Object.keys(w.placed).length}" max="${w.plan.keys.length}"></progress><span>${planned?'Equivalent plan':'Placement conflict'}</span></div>
+     ${q.scene?stationShape(ctx):stripView(ctx)}
+     <div class="lb-caption"><span>${Object.keys(w.placed).length} / ${w.plan.keys.length} leads</span><progress aria-label="Leads placed" value="${Object.keys(w.placed).length}" max="${w.plan.keys.length}"></progress><span>${planned?'Equivalent plan':'Placement conflict'}</span>${stripToggle(ctx)}</div>
     </div>
     <div class="lb-work">${bar('<h3>'+esc(title)+'</h3>',mini('lab:remove','minus','Remove selected lead','dg-out',!filled)+mini('lab:undo','undo','Undo placement','dg-out',!w.undo.length))}
        <p>${esc(note)}</p><div class="dg-actions">${controls}</div>
@@ -25251,7 +25507,7 @@ function surveyPart(w,p){
  const sites=pinsOf(p).map(k=>w.report.graph.leads[k])
  const record=reportedE(w)?.bodies.find(v=>v.kind==='C'&&v.ends.length===sites.length&&v.ends.every((h,i)=>h===sites[i]))
  // Ordered ends and an orientation check are not proof of a polarized package.
- return {...piece,polar:record?.polar===true&&record.orientation===true}
+ return {...piece,polar:typeof record?.polar==='boolean'&&record.orientation===true?record.polar:null}
 }
 function evidenceSheet(ctx){
  const {w,q,facts,waiting,state}=ctx
@@ -25261,7 +25517,7 @@ function evidenceSheet(ctx){
  const body=`<div class="lb-metrics">${statuses.map(([name,result,ok])=>`<div class="${ok?'pass':'needs'}"><span>${esc(name)}</span><strong>${esc(result)}</strong></div>`).join('')}</div>`
  const details=w.plan.pieces.filter(p=>p.kind!=='W').map(p=>{
     const actual=surveyPart(w,p)
-    return [p.ref+' · '+partValue(p),actual?partValue(actual)+(p.kind==='C'&&p.polar&&!actual.polar?' · polarity type unverified':''):'Unresolved']
+    return [p.ref+' · '+partValue(p),actual?partValue(actual)+(actual.kind==='C'&&actual.polar==null?' · package polarity unknown':''):'Unresolved']
  })
  const note=facts.full?'Group numbers come from the observed electrical connections.':'Unknown connections stay blank until the contact and wiring evidence is complete.'
  return `<div class="lb-evidence">
@@ -25417,6 +25673,7 @@ function stationSide(u,ctx){
     ${fit}
     ${section('Lead detail',pairs([['Lead',key],['Seen at',resolved&&w.report.graph.leads[key]||'Unresolved'],['Contact',focus],['Expected net',printableNet(netAtE(w,key))]])+
        pinNumbers(w,part,'observed'))}
+    ${part.kind==='C'&&surveyPart(w,part)?.polar==null?'<p class="sr-info">The record does not establish whether this capacitor is polarized. Verify its markings separately.</p>':''}
     ${physical?'<p>Imported readings are claims in the supplied file. They do not authenticate an instrument or qualify a bench for use.</p>':'<small>Simulated observations only. No physical test ran.</small>'}`
  }
  return `<aside class="dg-aside lb-side" aria-label="Bench guidance"><div class="dg-aside-head">${line(general?'Components':'Next check',general?'tree':'aperture')}<em>r${w.rev}</em></div>
@@ -25801,7 +26058,8 @@ function action(u,id,arg){
        const t=target(f)
        requireBG(t?.errors.length,'The current goal has no mismatches.')
        showPage(u,'Simulate');f.mode='recorded'
-       setAtF(f,op==='error'?t.errors[0]:t.errors.find(i=>i>f.at)??t.errors[0]);u.scope='logic';break
+       const groups=errorStarts(t)
+       setAtF(f,op==='error'?groups[0]:groups.find(i=>i>f.at)??groups[0]);u.scope='logic';break
     }
     case 'drive':{
        const l=f.d.lanes[n];presentF(f,n,sourceF(l,(y==='1')===(l.side==='high')),false);break
@@ -25817,7 +26075,7 @@ function action(u,id,arg){
     case 'pin-timing':saveTimingCase(u,n);return
     case 'sequence':case 'signals':case 'example-signal':case 'signal':case 'goal-toggle':
     case 'bit':case 'flip':case 'clear-track':case 'use-sequence':case 'sequence-csv':
-    case 'shifts':case 'shift-cell':return experimentCommand(u,op,x,y)
+    case 'shifts':case 'shift-cell':case 'heat':return experimentCommand(u,op,x,y)
     case 'review':runReview(u);break
     case 'finding':reviewFinding(u,x);break
     case 'download':{
@@ -25948,7 +26206,10 @@ function attach(s,el,bridge,classic,callbacks){
        $('.dg-aside [data-field="request"],.dg-aside [data-do="hide-guide"]')?.focus({preventScroll:true})
     }else if(key){
        const current=focusBy(key)
-       if(!current&&u.modal==='decision')$('.ds-head')?.focus({preventScroll:true})
+       if(key.key.startsWith('a/lab:stripPick:')){
+          const target=$('.sr-current[data-do]')||$('.sr-cell[data-do]')||$('[data-do="lab:strip"]')||$('[data-do="lab:inspect"]')
+          target?.focus({preventScroll:true})
+       }else if(!current&&u.modal==='decision')$('.ds-head')?.focus({preventScroll:true})
        else if(key.key.startsWith('hole/')){
           const next=$('[data-grid][tabindex="0"]')
           next?.focus({preventScroll:true})
@@ -25960,6 +26221,12 @@ function attach(s,el,bridge,classic,callbacks){
        if(current?.setSelectionRange&&begin!=null&&current.value===a.value){
           try{current.setSelectionRange(begin,end)}catch{}
        }
+    }
+    if(u.jumpToTimer){
+       u.jumpToTimer=false
+       const timer=$('.ds-study')
+       timer?.scrollIntoView({block:'center'})
+       timer?.focus({preventScroll:true})
     }
     if(u.notice||u.error){
        clearTimeout(noticeTimer)
@@ -26071,7 +26338,10 @@ function attach(s,el,bridge,classic,callbacks){
           if(v.errors)announce(v.errors.length+' of 400 samples differ.')
        }else if(id.startsWith('lab:')&&u.lab?.active&&!u.modal){
           const {q,w,state,lead,facts}=assessedLab(currentLab(u))
-          if(q.tab==='Assemble'){
+          if(id==='lab:strip'){
+             const strip=stripContext(assessedLab(q))
+             announce(q.strip&&strip?'Strip '+strip.n+'. '+strip.heading+'. '+strip.note:'All strips.')
+          }else if(q.tab==='Assemble'){
              const remaining=pending(w).length
              announce(lead+' at '+(w.placed[lead]||w.plan.map[lead])+'. '+remaining+(remaining===1?' pin':' pins')+' left.')
           }
@@ -26257,6 +26527,8 @@ function attach(s,el,bridge,classic,callbacks){
              const clock=$('.dg-scopebar em')
              if(clock)clock.textContent=pointNowF(f).ms+' ms'
           }
+          const why=$('.ds-explain span')
+          if(why)why.textContent='Why at '+pointNowF(f).ms+' ms?'
           t.setAttribute('aria-valuetext',r==='sample'?pointNowF(f).ms+' milliseconds':unitF(f.d.lanes[f.lane],Number(t.value)/1000))
           if(r!=='sample'){
              const val=t.closest('.dg-slider')?.querySelector('.dg-between>em')
@@ -26416,7 +26688,7 @@ function attach(s,el,bridge,classic,callbacks){
  return {active:()=>visible,redraw,key,tick,read,watch:stream.poll,light:lamps.tick,stop(){lamps.stop();stream.stop();u.running=false;clock=null}}
 }
 
-return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
+return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,timingCounts,stripContext,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
 })()
 
 function mountD(){

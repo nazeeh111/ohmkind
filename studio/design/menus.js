@@ -148,7 +148,7 @@ function modalContent(u){
 function dialog(u){
  if(u.modal==='start')return `<div class="dg-scrim hs-screen"><section class="dg-modal hs-dialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dg-title">${studioHome(u)}</section></div>`
  const wide=['new','tools','code','sequence','monitor','loading'].includes(u.modal)
- return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${u.modal==='decision'?'ds-dialog':u.modal==='eventView'?'lg-dialog':u.modal==='monitor'?'dg-roomy wm-station':wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':u.modal==='experiment'?'cp-dialog':''}">
+ return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${u.modal==='shifts'?'tm-dialog':u.modal==='decision'?'ds-dialog':u.modal==='eventView'?'lg-dialog':u.modal==='monitor'?'dg-roomy wm-station':wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':u.modal==='experiment'?'cp-dialog':''}">
  <div class="dg-bar"><h2 id="dg-title">${esc(drawers[u.modal])}</h2>${mini('close','x','Close dialog')}</div>
  <div class="dg-scroll" data-scroll="modal:${u.modal}">${modalContent(u)}</div>
  </section></div>`

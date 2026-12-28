@@ -41,4 +41,56 @@
  .ds-dialog .ds-walk .dg-b:not(.dg-mini){flex-grow:1;line-height:1.18}
  .bdg .ds-jump{min-height:38px}
 }
+
+/* Compare two explicit requirements on the same shifted sensor events. */
+.bdg .dg-modal.tm-dialog{width:min(922px,100%)}
+.tm-intro,.tm-foot{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.tm-intro b{color:var(--mint)}
+.tm-intro div{font-size:14px;color:var(--pale)}
+.tm-work{display:grid;grid-template-columns:1fr 1.05fr;gap:24px}
+.tm-work section{min-width:0}
+.tm-switch,.tm-options{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.tm-switch{padding:4px;border-radius:12px;background:#0f1519}
+.bdg .tm-switch button{background:none;border-color:transparent;min-height:36px;white-space:normal}
+.bdg .tm-switch button.is-on{background:#2d3d43;color:#b2ffde;border-color:#3d6057}
+.tm-key{display:flex;justify-content:space-between;color:#cbdae0;font-size:13px;margin:12px 2px 0}
+.tm-work .dg-heat{grid-auto-rows:clamp(35px,5.2vh,49px);margin:0 auto 14px}
+.bdg .tm-work .dg-heat button{font-size:14px;min-width:0;border-radius:8px;padding:0}
+.tm-read{background:#202931;border:1px solid #34434a;padding:16px 19px;border-radius:14px}
+.tm-read b{font-size:16px;line-height:1.4}
+.tm-options{margin-top:14px}
+.tm-options>div{padding:11px 13px;border-radius:9px;background:#151e22;display:grid;gap:6px;color:#cad8dd;border:1px solid transparent}
+.tm-options>div.tm-active{border-color:#739a90;color:var(--mint)}
+.tm-options strong{font-size:21px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.tm-options span{font-size:13px}
+.bdg .tm-read p{font-size:14px;margin:14px auto 1px;color:var(--hi)}
+.tm-read h3{border-top:1px solid #3b484d;margin:10px auto 7px;padding-top:13px}
+.bdg .tm-read .dg-actions{margin-top:11px}
+.bdg .tm-read .dg-actions .dg-b{white-space:normal;min-height:39px}
+.bdg .tm-dialog small{display:block;line-height:1.5;color:#b2c5ce;font-size:13px}
+.bdg .ds-dialog .ds-head .ds-link{min-height:32px;padding:4px 9px}
+.bdg .ds-head p{min-height:2.92em}
+@media(max-width:800px){
+ .tm-work{grid-template-columns:minmax(0,1fr);gap:15px}
+ .tm-work .dg-heat{grid-auto-rows:38px}
+ .tm-read{padding:13px}
+ .tm-options>div{padding:9px}
+ .tm-read .dg-dl>div{gap:5px}
+ .tm-foot{gap:6px}
+ .tm-intro{gap:5px}
+ .tm-work .dg-heat span{font-size:11px}
+ .tm-key{margin-top:8px}
+ .tm-read .dg-actions{display:grid;grid-template-columns:1.12fr 1fr}
+ .bdg .tm-read .dg-actions .dg-b{padding:7px;line-height:1.25}
+ .bdg .tm-read .dg-actions .dg-b svg{display:none}
+}
+@media(max-width:480px){
+ .bdg .ds-head p{min-height:4.38em}
+ .bdg .ds-head{position:relative}
+ .bdg .ds-head .ds-ends{padding-right:105px;min-height:39px;align-items:flex-start;flex-direction:column;gap:3px}
+ .bdg .ds-head .ds-link{position:absolute;right:0;top:0;font-size:12px}
+ .bdg .ds-head .ds-link span{font-size:12px}
+ .bdg .ds-head .ds-link svg{width:12px}
+ .bdg .ds-head h3{font-size:18px}
+}
 @media(forced-colors:active){.ds-input,.ds-study,.ds-bar{outline:1px solid ButtonText}.ds-bar i{background:Highlight}}

@@ -26,11 +26,14 @@ test('Follow a command from both sensors through the hold to the goal',u=>{
  A(p.sensors[0].filteredV>.3&&p.sensors[1].filteredV<.35)
  A.deepEqual(p.sensors.map(s=>s.filteredValue),['37.5%','27.5%'])
  A(p.sensors.every(s=>s.sourceTriggers&&!s.active))
- A.equal(x.render(u).split('still catching up').length,3)
+ A.equal(x.render(u).split('different sides of the threshold').length,3)
  act(u,'follow:step','follow:next','follow:next')
  A.equal(x.decisionReport(u).timeMs,1010);A(x.decisionReport(u).matchesGoal)
  act(u,'follow:remaining')
  const saved=JSON.parse(act(u,'follow:report').file.body)
+ act(u,'follow:logic')
+ A.equal(u.eventView.t,2220)
+ act(u,'events:seek','follow:open')
  A.equal(saved.timeMs,2220);A.equal(saved.command,false);A.equal(saved.goal,true)
  A.match(saved.reason,/cannot keep/);A.equal(saved.physical,false)
  A.equal(a.stampF(f.d),before);A.equal(f.rev,rev)
@@ -90,6 +93,16 @@ test('Every allowed delay against complete runs of all eight examples',()=>{
        act(u,'close')
     }
  }
+})
+test('Next difference visits each interval once instead of every mismatching sample',u=>{
+ const f=x.product(u)
+ act(u,'error')
+ for(const ms of [970,2220,3660,970]){
+    A.equal(x.decisionReport(u).timeMs,ms)
+    act(u,'next-error')
+ }
+ act(u,'follow:open','follow:preview','accept','error')
+ A.doesNotMatch(x.render(u),/data-do="next-error"/)
 })
 test('Hysteresis, impossible goals and multiple equally good delays stay distinct',()=>{
  const u=fresh('door'),f=x.product(u)

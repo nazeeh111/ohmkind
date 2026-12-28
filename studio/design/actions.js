@@ -331,7 +331,8 @@ function action(u,id,arg){
        const t=target(f)
        requireBG(t?.errors.length,'The current goal has no mismatches.')
        showPage(u,'Simulate');f.mode='recorded'
-       setAtF(f,op==='error'?t.errors[0]:t.errors.find(i=>i>f.at)??t.errors[0]);u.scope='logic';break
+       const groups=errorStarts(t)
+       setAtF(f,op==='error'?groups[0]:groups.find(i=>i>f.at)??groups[0]);u.scope='logic';break
     }
     case 'drive':{
        const l=f.d.lanes[n];presentF(f,n,sourceF(l,(y==='1')===(l.side==='high')),false);break
@@ -347,7 +348,7 @@ function action(u,id,arg){
     case 'pin-timing':saveTimingCase(u,n);return
     case 'sequence':case 'signals':case 'example-signal':case 'signal':case 'goal-toggle':
     case 'bit':case 'flip':case 'clear-track':case 'use-sequence':case 'sequence-csv':
-    case 'shifts':case 'shift-cell':return experimentCommand(u,op,x,y)
+    case 'shifts':case 'shift-cell':case 'heat':return experimentCommand(u,op,x,y)
     case 'review':runReview(u);break
     case 'finding':reviewFinding(u,x);break
     case 'download':{

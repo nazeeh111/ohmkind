@@ -85,6 +85,7 @@ test('A difference can be inspected on its own project clock only',u=>{
  A.match(render(u),/first simulation sample/);A.throws(()=>act(u,'seek'))
  act(u,'point:970','later')
  A.match(render(u),/Controller output falls 10 ms before Goal/)
+ A.match(render(u),/See 2220 ms in simulation/)
  act(u,'seek')
  A.equal(u.modal,'');A.equal(u.scope,'logic');A.equal(u.page,'Simulate')
  A.equal(a.pointNowF(x.product(u)).ms,2220)

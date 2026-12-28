@@ -95,7 +95,7 @@ function eventLink(v){
  if(!v.project)return ''
  if(v.t<10)return '<small>The first simulation sample is at 10 ms.</small>'
  const t=clip(Math.floor(v.t/10),1,400)*10
- return btn('events:seek','See '+eventClock(v,t)+' in simulation','graph','dg-out')
+ return btn('events:seek','See '+t+' ms in simulation','graph','dg-out')
 }
 function logicGoal(u,v){
  const {z}=v,f=product(u)
@@ -192,11 +192,11 @@ function logicGraph(v,small){
  const start=small?14:26,width=w-2*start,pos=q=>start+width*(q-lo)/(hi-lo)
  const left=laneIndex(s.states,lo),right=laneIndex(s.states,hi)
  const fmt=q=>eventClock(v,q)
- const cols=small&&(hi-lo<4||[lo,hi].some(t=>fmt(t).length>7))?2:4
+ const cols=small&&(hi-lo<4||[lo,hi].some(t=>fmt(t).length>6))?2:4
  for(let i=0;i<=cols;i++){
     const stamp=lo+Math.round((hi-lo)*i/cols)
     g.line(pos(stamp),9,pos(stamp),h-26,'#3b4949',1,'3 5')
-    if(hi-lo>=cols||!i||i===cols)g.label(pos(stamp),h-7,fmt(stamp),11,dim,470,i===0?'start':i===cols?'end':'middle',true)
+    if(hi-lo>=cols||!i||i===cols)g.label(pos(stamp),h-7,fmt(stamp),small?14:12,dim,490,i===0?'start':i===cols?'end':'middle',true)
  }
  const dense=right-left>width*2
  if(!dense){
@@ -209,7 +209,7 @@ function logicGraph(v,small){
     if(id<0)continue
     const key=i?'b':'a',top=42+73*i,c=i?violet:green
     const y=q=>q==='1'?top:q==='0'?top+34:top+17
-    g.label(start+6,top-11,eventName(v,id).slice(0,small?22:46),13,c,600,'start',true)
+    const label=eventName(v,id).slice(0,small?(dense?19:27):46)
     if(!dense){
        for(let j=left;j<=right;j++){
           const val=s.states[j][key],x=pos(Math.max(lo,s.states[j].t))
@@ -229,12 +229,14 @@ function logicGraph(v,small){
           const m=bins[k],x=start+k
           g.line(x,m===1?top+32:top,x,m===2?top+2:top+34,m&4?dim:c,1.2)
        }
-       g.label(w-start,top-11,'Activity',11,dim,500,'end',true)
+       g.label(w-start,top-11,'Activity',small?13:12,dim,500,'end',true)
     }
+    // Keep both time markers inside each lane so neither obscures a label.
+    if(anchor>=lo&&anchor<=hi)g.line(pos(anchor),top-5,pos(anchor),top+40,violet,1.45,'5 3')
+    g.line(pos(t),top-5,pos(t),top+40,orange,1.7)
     g.circle(pos(t),y(s.states[laneIndex(s.states,t)][key]),4,c,'#13202a',1.5)
+    g.label(start+4,top-11,label,small?15:13,c,600,'start',true)
  }
- if(anchor>=lo&&anchor<=hi)g.line(pos(anchor),7,pos(anchor),h-26,violet,1.45,'5 3')
- g.line(pos(t),7,pos(t),h-26,orange,1.7)
  return stage(g,w,h,'digital')
 }
 function traceAdjust(u,op,value){

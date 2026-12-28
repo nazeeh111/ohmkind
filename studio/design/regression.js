@@ -96,15 +96,22 @@ function nextTestName(u){
  while(names.has('test '+n))n++
  return 'Test '+n
 }
-function saveTimingCase(u,limit){
- const f=product(u),report=currentStressBG(f),cell=report?.cells[u.shiftCell]
- requireBG(cell&&u.modal==='shifts','Choose a cell from the timing experiment.')
+function timingEntry(f,cell,limit){
  const {start,end}=cell,{rows}=shiftedInputBG(start,end)
  // CSV samples use the same right-edge times as the simulator.
  const data=rows.filter((r,i)=>!i||r.want!==rows[i-1].want||r.input.some((x,j)=>x!==rows[i-1].input[j]))
  const csv=[csvColumnsF(f.d)+',want',...data.map(v=>[v.ms,...v.input,v.want].join(','))].join('\n')+'\n'
  const name='Light '+start+' / '+end+' ms · '+(limit?'±10 ms':'exact')
- const entry={name,csv,inputs:f.d.lanes.map(l=>l.id),model:benchTestModel,limit}
+ return {name,csv,inputs:f.d.lanes.map(l=>l.id),model:benchTestModel,limit}
+}
+function saveTimingCase(u,limit){
+ const f=product(u),report=currentStressBG(f),cell=report?.cells[u.shiftCell]
+ requireBG(cell&&u.modal==='shifts','Choose a cell from the timing experiment.')
+ const entry=timingEntry(f,cell,limit)
+ requireBG(!u.tests.some(t=>same({...t,name:entry.name},entry)),'This timing requirement is already saved.')
+ let name=entry.name,i=2
+ while(u.tests.some(t=>t.name.toLowerCase()===name.toLowerCase()))name=entry.name+' ('+(i++)+')'
+ entry.name=name
  u.tests=validateTests([...u.tests,entry])
  u.check=null;u.testCache=null;testAction(u,'tests')
  const result=testResults(u,u.trial?.next||f.d).at(-1)
@@ -166,12 +173,15 @@ function savedTests(u){
       ${btn('add-test','Save and test','check','dg-primary',u.tests.length>=8)}</section>`:links([['Draw a goal','sequence','edit'],['Choose a signal','signals','folder']],'dg-out')}
     ${u.trial?btn('close','Back to preview','left','dg-out'):u.tests.length?btn('review','Check full design','check','dg-out'):''}`
 }
+function errorStarts(t){
+ return t.errors.filter((n,j,indices)=>!j||indices[j-1]!==n-1||t.trace[n].on!==t.trace[n-1].on)
+}
 function compareInterval(u){
  const f=product(u)
  if(!f.csv?.want||f.mode!=='recorded')return ''
  const t=target(f),j=t.errors.includes(f.at)?f.at:t.errors[0]
  if(j==null)return ''
- const edge=edgeNear(t.trace,f.csv.rows,j)
+ const edge=edgeNear(t.trace,f.csv.rows,j),starts=errorStarts(t)
  const lo=clip(Math.round(j-8),0,373),hi=lo+27
  const w=640,h=u.trial?.replay?145:104,g=new Canvas(w),x=j=>100+(j-lo)*19.3
  const sample=t.trace[j].ms
@@ -191,7 +201,7 @@ function compareInterval(u){
  for(let j=lo;j<hi;j+=5)g.mid(x(j),h-8,(j+1)*10+' ms',11,dim,500,true)
  if(f.at>=lo&&f.at<hi)g.line(x(f.at)+9.65,0,x(f.at)+9.65,h-20,light,1.5)
  const note=edge?edge.current+' ms vs '+edge.target+' ms · '+Math.abs(edge.offset)+' ms '+(edge.offset>0?'late':'early'):'Different state at '+sample+' ms'
- return `<section class="rg-edge">${bar(line(note,'graph'),btn('next-error','Next difference','forward','dg-light'))}
+ return `<section class="rg-edge">${bar(line(note,'graph'),starts.length===1&&starts[0]===f.at?'<small>One interval</small>':btn('next-error',starts.length===1?'Go to difference':'Next difference','forward','dg-light'))}
     <div class="rg-chart">${stage(g,w,h,'edge')}</div>
     <small>Each column is 10 ms. The orange band marks disagreements between the current model and the goal.</small></section>`
 }

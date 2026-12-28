@@ -164,21 +164,25 @@ function artwork(u){
 }
 function mobileSummary(u){
  const f=product(u),n=f.mode==='recorded'&&target(f)?.errors.length
- return `<div class="dg-mobile-summary"><span>${n?'<strong>'+n+' timing misses</strong>':esc(outputStatus(f,pointNowF(f)))} · ${boardForF(f).parts.length} parts</span>
+ if(!inspect(f,u.build.wires).complete)return ''
+ return `<div class="dg-mobile-summary">${n?btn('follow:miss',n===1?'Why 1 sample differs':'Why '+n+' samples differ','tree','dg-light sr-why'):'<span>'+esc(outputStatus(f,pointNowF(f)))+' · '+boardForF(f).parts.length+' parts</span>'}
  ${n?btn('fit','Compare fix','tune','dg-out'):btn('panel:guide','Ask the guide','chat','dg-out')}</div>`
 }
 function surface(u){
  const f=product(u),v=u.view,a=stateBG(f),board=u.page==='Board',wires=board&&v==='wires',flat=board&&v==='copper'
- const control=board?views.map(id=>btn('view:'+id,viewName(id),id==='wires'?'wire':'',on(v===id))).join(''):btn('view:assembled','Find on PCB','board')+btn('practice','Breadboard','grid')
+ // Keep the whole label of each shortcut on small displays. The menu
+ // always offers every view, including the current one.
+ const compactViews=['system',v==='system'||v==='breadboard'?'assembled':v,'breadboard']
+ const control=board?(u.narrow?compactViews:views).map(id=>btn('view:'+id,viewName(id),id==='wires'?'wire':'',on(v===id))).join(''):btn('view:assembled','Find on PCB','board')+btn('practice','Breadboard','grid')
  const info=!board?'Select a part or network.':wires?'Tap two pins. Tap a lead to remove it.':flat?'Drag a part to move it.':v==='case'?'Nominal fit only.':v==='system'?'Drag to rotate · Select a sensor to change it':'Drag to orbit.'
  const action=flat?`<div class="dg-layers">${['both','front','back'].map(k=>btn('layer:'+k,k==='both'?'Both':(k==='back'?'Back':'Front'),'',on(u.layer===k))).join('')}</div>`:
    v==='case'&&board?btn('gap',a.caseGap+' mm gap','tune','dg-dockbtn'):board&&v==='system'?btn('inputs','Try inputs','tune','dg-dockbtn'):btn('panel:inspect',f.ref,'tune','dg-dockbtn')
  return `<div class="dg-surface">
  <div class="dg-bar dg-viewbar">
-  ${wires||board&&v==='breadboard'?'':mini('tree','tree','Project parts and networks',on(u.tree))}<div class="dg-modes" data-scroll-x="views">${control}</div>
+  ${wires||board&&v==='breadboard'?'':mini('tree','tree','Project parts and networks',on(u.tree))}<div class="dg-modes${u.narrow&&board?' sr-modes':''}" data-scroll-x="views">${control}</div>
   <span class="dg-grow"></span>${!board||wires||v==='breadboard'?'':mini('labels','tag','Show or hide labels',on(a.labels)+' dg-wide')}
   ${mini('focus','expand',u.focus?'Exit focus view':'Focus the canvas','dg-wide')}
-  ${board?mini('views','down','Choose a board view','dg-modes-all'):''}
+  ${board?u.narrow?btn('views','More','down','sr-more',false,'Choose a board view'):mini('views','down','Choose a board view','dg-modes-all'):''}
   ${u.collapsed?mini('toggle-guide','panel','Show sidebar'):''}
  </div>
  ${u.lesson&&board?`<div class="dg-lesson"><span>${esc(u.lesson.message)}Find ${u.lesson.refs[u.lesson.index]} · ${u.lesson.index+1} of ${u.lesson.refs.length}</span>${mini('stop-lesson','x','Stop practice')}</div>`:''}

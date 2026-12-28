@@ -1,6 +1,6 @@
 {
   "application": "BenchGuide",
-  "sha256": "03b80c517f27b5479bc2a76b33296c7e981fbfbf5acb65ccb8ec6b9731c83174",
+  "sha256": "e24487d038002e3e5acf33e307d7a119235d8288cd69bd8285ae4cbcd2fee0f5",
   "hardware": false,
   "participants": 0,
   "evaluation": "Reuse of locked synthetic observations and simulated examples only.",
@@ -51,7 +51,7 @@
     ]
   },
   "replay": {
-    "program": "03b80c517f27b5479bc2a76b33296c7e981fbfbf5acb65ccb8ec6b9731c83174",
+    "program": "e24487d038002e3e5acf33e307d7a119235d8288cd69bd8285ae4cbcd2fee0f5",
     "source": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
     "synthetic": true,
     "participants": 0,
@@ -66,8 +66,8 @@
     "repairHistories": 84,
     "attempts": 96,
     "timing": "All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.",
-    "p50ms": 0.989,
-    "p95ms": 366.385
+    "p50ms": 1.161,
+    "p95ms": 476.37
   },
   "archive": {
     "archiveSHA256": "c2f39cd6d31943c5ca65d5e175b154b63332edbd799b08d0419bf7b4ca8087c0",
@@ -254,8 +254,8 @@
     "physical": false
   },
   "startup": {
-    "coreBytes": 1808271,
-    "offlineBytes": 14607832,
+    "coreBytes": 1824734,
+    "offlineBytes": 14624295,
     "unchangedImages": 181,
     "requestedImages": 2
   },
@@ -291,8 +291,8 @@
     "physical": false
   },
   "interaction": {
-    "presses": 122,
-    "announcements": 12,
+    "presses": 137,
+    "announcements": 15,
     "widths": [
       390,
       1280
@@ -368,10 +368,457 @@
       "Timer-only preview stays reversible and repeats the 400-point test",
       "Unsupported timing and disconnected inputs cannot supply a report",
       "Every allowed delay against complete runs of all eight examples",
+      "Next difference visits each interval once instead of every mismatching sample",
       "Hysteresis, impossible goals and multiple equally good delays stay distinct"
     ],
     "replays": 1608,
     "samples": 643200,
     "physical": false
+  },
+  "strip": {
+    "checks": [
+      "A different first socket carries the next lead to the same row",
+      "An occupied socket with high resistance is not reported as a good contact",
+      "Every offered placement on the supplied circuits preserves electrical equivalence",
+      "Uncertain optical evidence does not display a known lead or location"
+    ],
+    "choices": 160,
+    "alternates": 128,
+    "physical": false
+  },
+  "isolation": {
+    "acquisitions": [
+      {
+        "firstToLastNs": 3664520000,
+        "input": "reve/data/before-sdk.json",
+        "rejectedMutations": 129,
+        "revision": 7,
+        "rows": [
+          {
+            "block": 1,
+            "captureNs": 20480000,
+            "completionNs": 1081730000,
+            "enableAfterAddressNs": 3100000,
+            "enabledNs": 28580000,
+            "frequencyHz": 0,
+            "kind": "dc",
+            "offToNextOpenNs": 377270000,
+            "postCaptureSlackNs": 1700000,
+            "samplesPerLane": 2048,
+            "settlingNs": 5700000
+          },
+          {
+            "block": 2,
+            "captureNs": 20480000,
+            "completionNs": 1490730000,
+            "enableAfterAddressNs": 3100000,
+            "enabledNs": 28580000,
+            "frequencyHz": 0,
+            "kind": "step",
+            "offToNextOpenNs": 377270000,
+            "postCaptureSlackNs": 1700000,
+            "samplesPerLane": 2048,
+            "settlingNs": 5700000
+          },
+          {
+            "block": 3,
+            "captureNs": 100000000,
+            "completionNs": 1979250000,
+            "enableAfterAddressNs": 3100000,
+            "enabledNs": 108100000,
+            "frequencyHz": 10,
+            "kind": "tone",
+            "offToNextOpenNs": 297750000,
+            "postCaptureSlackNs": 1700000,
+            "samplesPerLane": 100,
+            "settlingNs": 5700000
+          },
+          {
+            "block": 4,
+            "captureNs": 100000000,
+            "completionNs": 2388250000,
+            "enableAfterAddressNs": 3100000,
+            "enabledNs": 108100000,
+            "frequencyHz": 10,
+            "kind": "tone",
+            "offToNextOpenNs": 297750000,
+            "postCaptureSlackNs": 1700000,
+            "samplesPerLane": 100,
+            "settlingNs": 5700000
+          },
+          {
+            "block": 5,
+            "captureNs": 100000000,
+            "completionNs": 2797250000,
+            "enableAfterAddressNs": 3100000,
+            "enabledNs": 108100000,
+            "frequencyHz": 30,
+            "kind": "tone",
+            "offToNextOpenNs": 297750000,
+            "postCaptureSlackNs": 1700000,
+            "samplesPerLane": 200,
+            "settlingNs": 5700000
+          },
+          {
+            "block": 6,
+            "captureNs": 20000000,
+            "completionNs": 3126250000,
+            "enableAfterAddressNs": 3100000,
+            "enabledNs": 28100000,
+            "frequencyHz": 100,
+            "kind": "tone",
+            "offToNextOpenNs": 377750000,
+            "postCaptureSlackNs": 1700000,
+            "samplesPerLane": 200,
+            "settlingNs": 5700000
+          },
+          {
+            "block": 7,
+            "captureNs": 20000000,
+            "completionNs": 3535250000,
+            "enableAfterAddressNs": 3100000,
+            "enabledNs": 28100000,
+            "frequencyHz": 300,
+            "kind": "tone",
+            "offToNextOpenNs": 377750000,
+            "postCaptureSlackNs": 1700000,
+            "samplesPerLane": 200,
+            "settlingNs": 5700000
+          },
+          {
+            "block": 8,
+            "captureNs": 4000000,
+            "completionNs": 3928250000,
+            "enableAfterAddressNs": 3100000,
+            "enabledNs": 12100000,
+            "frequencyHz": 1000,
+            "kind": "tone",
+            "offToNextOpenNs": 393750000,
+            "postCaptureSlackNs": 1700000,
+            "samplesPerLane": 400,
+            "settlingNs": 5700000
+          },
+          {
+            "block": 9,
+            "captureNs": 4000000,
+            "completionNs": 4337250000,
+            "enableAfterAddressNs": 3100000,
+            "enabledNs": 12100000,
+            "frequencyHz": 3000,
+            "kind": "tone",
+            "offToNextOpenNs": 393750000,
+            "postCaptureSlackNs": 1700000,
+            "samplesPerLane": 400,
+            "settlingNs": 5700000
+          },
+          {
+            "block": 10,
+            "captureNs": 4000000,
+            "completionNs": 4746250000,
+            "enableAfterAddressNs": 3100000,
+            "enabledNs": 12100000,
+            "frequencyHz": 10000,
+            "kind": "tone",
+            "offToNextOpenNs": null,
+            "postCaptureSlackNs": 1700000,
+            "samplesPerLane": 400,
+            "settlingNs": 5700000
+          }
+        ],
+        "sha256": "79e0cad0bcfdf5adf263bc7523fe402762ac5eb9c5634d42771de57cb03bfa99"
+      },
+      {
+        "firstToLastNs": 3664520000,
+        "input": "reve/data/after-sdk.json",
+        "rejectedMutations": 129,
+        "revision": 8,
+        "rows": [
+          {
+            "block": 1,
+            "captureNs": 20480000,
+            "completionNs": 6081730000,
+            "enableAfterAddressNs": 3100000,
+            "enabledNs": 28580000,
+            "frequencyHz": 0,
+            "kind": "dc",
+            "offToNextOpenNs": 377270000,
+            "postCaptureSlackNs": 1700000,
+            "samplesPerLane": 2048,
+            "settlingNs": 5700000
+          },
+          {
+            "block": 2,
+            "captureNs": 20480000,
+            "completionNs": 6490730000,
+            "enableAfterAddressNs": 3100000,
+            "enabledNs": 28580000,
+            "frequencyHz": 0,
+            "kind": "step",
+            "offToNextOpenNs": 377270000,
+            "postCaptureSlackNs": 1700000,
+            "samplesPerLane": 2048,
+            "settlingNs": 5700000
+          },
+          {
+            "block": 3,
+            "captureNs": 100000000,
+            "completionNs": 6979250000,
+            "enableAfterAddressNs": 3100000,
+            "enabledNs": 108100000,
+            "frequencyHz": 10,
+            "kind": "tone",
+            "offToNextOpenNs": 297750000,
+            "postCaptureSlackNs": 1700000,
+            "samplesPerLane": 100,
+            "settlingNs": 5700000
+          },
+          {
+            "block": 4,
+            "captureNs": 100000000,
+            "completionNs": 7388250000,
+            "enableAfterAddressNs": 3100000,
+            "enabledNs": 108100000,
+            "frequencyHz": 10,
+            "kind": "tone",
+            "offToNextOpenNs": 297750000,
+            "postCaptureSlackNs": 1700000,
+            "samplesPerLane": 100,
+            "settlingNs": 5700000
+          },
+          {
+            "block": 5,
+            "captureNs": 100000000,
+            "completionNs": 7797250000,
+            "enableAfterAddressNs": 3100000,
+            "enabledNs": 108100000,
+            "frequencyHz": 30,
+            "kind": "tone",
+            "offToNextOpenNs": 297750000,
+            "postCaptureSlackNs": 1700000,
+            "samplesPerLane": 200,
+            "settlingNs": 5700000
+          },
+          {
+            "block": 6,
+            "captureNs": 20000000,
+            "completionNs": 8126250000,
+            "enableAfterAddressNs": 3100000,
+            "enabledNs": 28100000,
+            "frequencyHz": 100,
+            "kind": "tone",
+            "offToNextOpenNs": 377750000,
+            "postCaptureSlackNs": 1700000,
+            "samplesPerLane": 200,
+            "settlingNs": 5700000
+          },
+          {
+            "block": 7,
+            "captureNs": 20000000,
+            "completionNs": 8535250000,
+            "enableAfterAddressNs": 3100000,
+            "enabledNs": 28100000,
+            "frequencyHz": 300,
+            "kind": "tone",
+            "offToNextOpenNs": 377750000,
+            "postCaptureSlackNs": 1700000,
+            "samplesPerLane": 200,
+            "settlingNs": 5700000
+          },
+          {
+            "block": 8,
+            "captureNs": 4000000,
+            "completionNs": 8928250000,
+            "enableAfterAddressNs": 3100000,
+            "enabledNs": 12100000,
+            "frequencyHz": 1000,
+            "kind": "tone",
+            "offToNextOpenNs": 393750000,
+            "postCaptureSlackNs": 1700000,
+            "samplesPerLane": 400,
+            "settlingNs": 5700000
+          },
+          {
+            "block": 9,
+            "captureNs": 4000000,
+            "completionNs": 9337250000,
+            "enableAfterAddressNs": 3100000,
+            "enabledNs": 12100000,
+            "frequencyHz": 3000,
+            "kind": "tone",
+            "offToNextOpenNs": 393750000,
+            "postCaptureSlackNs": 1700000,
+            "samplesPerLane": 400,
+            "settlingNs": 5700000
+          },
+          {
+            "block": 10,
+            "captureNs": 4000000,
+            "completionNs": 9746250000,
+            "enableAfterAddressNs": 3100000,
+            "enabledNs": 12100000,
+            "frequencyHz": 10000,
+            "kind": "tone",
+            "offToNextOpenNs": null,
+            "postCaptureSlackNs": 1700000,
+            "samplesPerLane": 400,
+            "settlingNs": 5700000
+          }
+        ],
+        "sha256": "857f54a74c8c373276a45c82830096dd696a272739cd2afae41770e8862c2e23"
+      }
+    ],
+    "hardwarePermit": false,
+    "minBreakNs": 3100000,
+    "minBudgetRemainingNs": 76900000,
+    "minOffToOpenNs": 297750000,
+    "minSampleSlackNs": 1700000,
+    "minSettlingNs": 5700000,
+    "offCommand": {
+      "commonCausesIncluded": {
+        "minimalPaths": [
+          [
+            "common false demand"
+          ],
+          [
+            "parallel feed"
+          ],
+          [
+            "K1 short",
+            "K2 short",
+            "K3 short"
+          ],
+          [
+            "K1 short",
+            "K2 short",
+            "source disconnect"
+          ],
+          [
+            "K1 short",
+            "K3 short",
+            "driver B"
+          ],
+          [
+            "K1 short",
+            "driver B",
+            "source disconnect"
+          ],
+          [
+            "K2 short",
+            "K3 short",
+            "driver A"
+          ],
+          [
+            "K2 short",
+            "driver A",
+            "source disconnect"
+          ],
+          [
+            "K3 short",
+            "driver A",
+            "driver B"
+          ],
+          [
+            "driver A",
+            "driver B",
+            "source disconnect"
+          ]
+        ],
+        "minimumFailures": 1,
+        "rows": 256
+      },
+      "openLink": {
+        "minimalPaths": [
+          [
+            "K1 short",
+            "K2 short"
+          ]
+        ],
+        "minimumFailures": 2,
+        "rows": 4
+      },
+      "separateDisconnectConcept": {
+        "minimalPaths": [
+          [
+            "K1 short",
+            "K2 short",
+            "K3 short"
+          ],
+          [
+            "K1 short",
+            "K2 short",
+            "source disconnect"
+          ],
+          [
+            "K1 short",
+            "K3 short",
+            "driver B"
+          ],
+          [
+            "K1 short",
+            "driver B",
+            "source disconnect"
+          ],
+          [
+            "K2 short",
+            "K3 short",
+            "driver A"
+          ],
+          [
+            "K2 short",
+            "driver A",
+            "source disconnect"
+          ],
+          [
+            "K3 short",
+            "driver A",
+            "driver B"
+          ],
+          [
+            "driver A",
+            "driver B",
+            "source disconnect"
+          ]
+        ],
+        "minimumFailures": 3,
+        "rows": 64
+      },
+      "sharedDriveHypothesis": {
+        "minimalPaths": [
+          [
+            "shared driver"
+          ],
+          [
+            "K1 short",
+            "K2 short"
+          ]
+        ],
+        "minimumFailures": 1,
+        "rows": 8
+      },
+      "splitDriveConcept": {
+        "minimalPaths": [
+          [
+            "K1 short",
+            "K2 short"
+          ],
+          [
+            "K1 short",
+            "driver B"
+          ],
+          [
+            "K2 short",
+            "driver A"
+          ],
+          [
+            "driver A",
+            "driver B"
+          ]
+        ],
+        "minimumFailures": 2,
+        "rows": 16
+      }
+    },
+    "physical": false,
+    "simulated": true
   }
 }

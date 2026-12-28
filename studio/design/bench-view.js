@@ -101,7 +101,9 @@ function labMap(ctx){
        const polar=body.kind==='C'&&body.polar
        g.add(`<g transform="translate(${mx} ${my}) rotate(${angle})">`)
        g.rect(-22,-13,46,29,'#162a3d3b',7)
-       g.rect(-22,-15,44,29,polar?mat.can:mat.ceramic,6,'#384450',1.2)
+       const unknown=observed&&body.kind==='C'&&body.polar==null
+       g.rect(-22,-15,44,29,unknown?'#465966':polar?mat.can:mat.ceramic,6,'#384450',1.2)
+       if(unknown)g.mid(0,4,'C',15,'#ffffff',700,true)
        if(body.kind==='L')for(let i=-16;i<=16;i+=5)g.line(i,-14,i+2,13,'#743823',2.7)
        if(polar){
           g.rect(10,-14,8,27,'#cad6df',1);g.mid(14,0,'−',13,'#1c2735',700)
@@ -186,8 +188,8 @@ function assemblySheet(ctx){
      <div class="dg-between"><div class="dg-seg">${btn('lab:toggle','Hole map','grid',on(!q.scene),!q.scene)}${btn('lab:toggle','3D guide','box',on(q.scene),q.scene)}</div>
       ${q.scene?links([['Rotate left','lab:rotate:-20','left'],['Top','lab:flat'],['Rotate right','lab:rotate:20','right']],'dg-light'):btn('lab:replan','Alternate layout','reset','dg-out',done||!!w.conflict)}
      </div>
-     ${q.scene?stationShape(ctx):labMap(ctx)}
-     <div class="lb-caption"><span>${Object.keys(w.placed).length} / ${w.plan.keys.length} leads</span><progress aria-label="Leads placed" value="${Object.keys(w.placed).length}" max="${w.plan.keys.length}"></progress><span>${planned?'Equivalent plan':'Placement conflict'}</span></div>
+     ${q.scene?stationShape(ctx):stripView(ctx)}
+     <div class="lb-caption"><span>${Object.keys(w.placed).length} / ${w.plan.keys.length} leads</span><progress aria-label="Leads placed" value="${Object.keys(w.placed).length}" max="${w.plan.keys.length}"></progress><span>${planned?'Equivalent plan':'Placement conflict'}</span>${stripToggle(ctx)}</div>
     </div>
     <div class="lb-work">${bar('<h3>'+esc(title)+'</h3>',mini('lab:remove','minus','Remove selected lead','dg-out',!filled)+mini('lab:undo','undo','Undo placement','dg-out',!w.undo.length))}
        <p>${esc(note)}</p><div class="dg-actions">${controls}</div>
@@ -213,7 +215,7 @@ function surveyPart(w,p){
  const sites=pinsOf(p).map(k=>w.report.graph.leads[k])
  const record=reportedE(w)?.bodies.find(v=>v.kind==='C'&&v.ends.length===sites.length&&v.ends.every((h,i)=>h===sites[i]))
  // Ordered ends and an orientation check are not proof of a polarized package.
- return {...piece,polar:record?.polar===true&&record.orientation===true}
+ return {...piece,polar:typeof record?.polar==='boolean'&&record.orientation===true?record.polar:null}
 }
 function evidenceSheet(ctx){
  const {w,q,facts,waiting,state}=ctx
@@ -223,7 +225,7 @@ function evidenceSheet(ctx){
  const body=`<div class="lb-metrics">${statuses.map(([name,result,ok])=>`<div class="${ok?'pass':'needs'}"><span>${esc(name)}</span><strong>${esc(result)}</strong></div>`).join('')}</div>`
  const details=w.plan.pieces.filter(p=>p.kind!=='W').map(p=>{
     const actual=surveyPart(w,p)
-    return [p.ref+' · '+partValue(p),actual?partValue(actual)+(p.kind==='C'&&p.polar&&!actual.polar?' · polarity type unverified':''):'Unresolved']
+    return [p.ref+' · '+partValue(p),actual?partValue(actual)+(actual.kind==='C'&&actual.polar==null?' · package polarity unknown':''):'Unresolved']
  })
  const note=facts.full?'Group numbers come from the observed electrical connections.':'Unknown connections stay blank until the contact and wiring evidence is complete.'
  return `<div class="lb-evidence">
@@ -379,6 +381,7 @@ function stationSide(u,ctx){
     ${fit}
     ${section('Lead detail',pairs([['Lead',key],['Seen at',resolved&&w.report.graph.leads[key]||'Unresolved'],['Contact',focus],['Expected net',printableNet(netAtE(w,key))]])+
        pinNumbers(w,part,'observed'))}
+    ${part.kind==='C'&&surveyPart(w,part)?.polar==null?'<p class="sr-info">The record does not establish whether this capacitor is polarized. Verify its markings separately.</p>':''}
     ${physical?'<p>Imported readings are claims in the supplied file. They do not authenticate an instrument or qualify a bench for use.</p>':'<small>Simulated observations only. No physical test ran.</small>'}`
  }
  return `<aside class="dg-aside lb-side" aria-label="Bench guidance"><div class="dg-aside-head">${line(general?'Components':'Next check',general?'tree':'aperture')}<em>r${w.rev}</em></div>

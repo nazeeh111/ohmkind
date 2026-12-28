@@ -66,31 +66,61 @@ function shifts(u){
  requireBG(fernInputBG(f),'This timing experiment needs the original Fern friend input channels and example signal.')
  const a=stateBG(f)
  if(!currentStressBG(f))a.stress=testShiftBG(targetBG(f)?.proposal||f.d)
- u.modal='shifts';u.shiftCell=a.stress.cells.reduce((id,row,i,all)=>row.count<all[id].count?i:id,0)
+ u.modal='shifts';u.heatLimit=0;u.shiftCell=a.stress.cells.reduce((id,row,i,all)=>row.count<all[id].count?i:id,0)
+}
+function timingCounts(report,cell){
+ const trials=report.rows.filter(r=>r[0]===cell.start&&r[1]===cell.end)
+ return [cell.count,trials.filter(r=>r[5]!=null&&r[6]!=null&&Math.abs(r[5]-r[3])<=tickF&&Math.abs(r[6]-r[4])<=tickF).length]
 }
 function timingGrid(u){
  const f=product(u),report=currentStressBG(f)
  if(!report)return '<p>Design changed. Open the timing experiment again.</p>'
+ const counts=report.cells.map(c=>timingCounts(report,c))
+ const soft=u.heatLimit===10?1:0
  const headings=startsBG.map(t=>'<span>'+t+'</span>').join('')
  const body=endsBG.map((v,j)=>'<span>'+v+'</span>'+startsBG.map((s,i)=>{
-   const id=i*endsBG.length+j,p=report.cells[id]
-   return `<button type="button" data-do="shift-cell:${id}" title="Light begins ${s} ms, ends ${v} ms relative to soil" aria-label="Start ${s}, end ${v}, ${p.count} of 17 exact" aria-pressed="${u.shiftCell===id}" class="${p.count===17?'all':!p.count?'none':''}">${p.count}</button>`
+   const id=i*endsBG.length+j,matched=counts[id][soft]
+   return `<button type="button" data-do="shift-cell:${id}" title="Light begins ${s} ms, ends ${v} ms relative to soil" aria-label="Start ${s}, end ${v}, ${matched} of 17 ${soft?'within 10 ms':'exact'}" aria-pressed="${u.shiftCell===id}" class="${matched===17?'all':!matched?'none':''}">${matched}</button>`
  }).join('')).join('')
- const c=report.cells[u.shiftCell]
+ const c=report.cells[u.shiftCell],pair=counts[u.shiftCell]
  const entry=report.rows.find(row=>row[0]===c.start&&row[1]===c.end&&row[2]===c.selected)
  const ms=x=>x==null?'No edge':x+' ms'
- const off=report.worst===null?'Some transitions are absent.':'Worst edge difference '+report.worst+' ms.'
- return `<p>${targetBG(f)?.proposal?'Proposed design':'Current design'} · ${report.exact} of ${report.total} simulations match exactly. ${report.within} stay within one 10 ms sample. ${off}</p>
- <p class="dg-sub">Columns shift the light start. Rows shift the light end. Times are relative to soil, in milliseconds. Each cell counts exact matches across 17 settings for the resistors and capacitors.</p>
- <div class="dg-heat"><span>ms</span>${headings}${body}</div>
- <div class="dg-summary"><b>${c.count} of 17 exact · worst setting for this cell</b>
- ${pairs([['Light start / end',c.start+' / '+c.end+' ms'],['Expected on / off',ms(entry[3])+' / '+ms(entry[4])],['Model on / off',ms(entry[5])+' / '+ms(entry[6])],['Samples that differ',entry[7]]])}</div>
- <div class="dg-summary">${line('Make this a test','check')}
- <small>Keep this pair of light changes and replay it at all 17 settings on future revisions. Choose your timing requirement.</small>
- <div class="dg-actions">${btn('pin-timing:0','Require exact timing','plus','dg-out',u.tests.length>=8)}${btn('pin-timing:10','Allow 10 ms','plus','dg-out',u.tests.length>=8)}</div>
- ${u.tests.length>=8?btn('tests','Manage 8 saved tests','check','dg-light'):''}</div>
- ${btn('download:stress','Save all 425 runs','save','dg-light')}
- <small>The shifted input cases are separate from the recording used to fit the design. These are simulation results.</small>`
+ const off=report.worst===null?'Some transitions are absent.':'Largest shift '+report.worst+' ms.'
+ const human=x=>x===0?'at the same time':Math.abs(x)+' ms '+(x<0?'earlier':'later')
+ const desc='Light starts '+human(c.start)+' and ends '+human(c.end)+' compared with soil.'
+ const named=limit=>{
+    const value=timingEntry(f,c,limit)
+    return u.tests.some(t=>same({...t,name:value.name},value))
+ }
+ const saved=limit=>named(limit)||u.tests.length>=8
+ const action=(limit,label)=>btn('pin-timing:'+limit,named(limit)?(limit?'10 ms saved':'Exact saved'):label,named(limit)?'check':'plus','dg-out',saved(limit))
+ return `<div class="tm-intro"><b>${targetBG(f)?.proposal?'Proposed design':'Current design'}</b>
+   <div>${report.exact} of ${report.total} simulations match exactly. ${report.within} are within 10 ms. ${off}</div>
+ </div>
+ <div class="tm-work">
+  <section>
+   <div class="tm-switch" role="group" aria-label="Show results for">
+     ${[0,10].map((n,i)=>btn('heat:'+n,n?'Within 10 ms':'Exact timing','','dg-out '+on(i===soft)).replace('<button ','<button aria-pressed="'+(i===soft)+'" ')).join('')}
+   </div>
+   <div class="tm-key"><span>Light starts →</span><span>Light ends ↓</span></div>
+   <div class="dg-heat"><span>ms</span>${headings}${body}</div>
+   <small>Choose a square. Each number counts passing settings out of 17. Green means every setting passed. Changing the view leaves your requirements alone.</small>
+  </section>
+  <section class="tm-read">
+   <div role="status">
+    <b>${esc(desc)}</b>
+    <div class="tm-options">${pair.map((n,i)=>`<div class="${i===soft?'tm-active':''}"><span>${i?'Within 10 ms':'Exact timing'}</span><strong>${n} / 17</strong></div>`).join('')}</div>
+   </div>
+   <p>Setting with the most differences</p>
+   ${pairs([['Expected on / off',ms(entry[3])+' / '+ms(entry[4])],['Model on / off',ms(entry[5])+' / '+ms(entry[6])],['Samples that differ',entry[7]]])}
+   ${line('Make this a test','check')}
+   <small>Save this light pattern with a timing limit. All 17 component settings must pass before export.</small>
+   <div class="dg-actions">${action(0,'Require exact timing')}${action(10,'Allow 10 ms')}</div>
+   ${u.tests.length>=8||named(0)||named(10)?btn('tests','Manage saved tests','check','dg-light'):''}
+  </section>
+ </div>
+ <div class="tm-foot">${btn('download:stress','Save all 425 runs','save','dg-light')}
+ <small>The original recording is separate. Every result here is a simulation.</small></div>`
 }
 function experimentCommand(u,op,x,y){
  const f=product(u)
@@ -113,6 +143,11 @@ function experimentCommand(u,op,x,y){
    case 'use-sequence':commitDrive(u,scenarioData(u).csv,'Custom timeline');break
    case 'sequence-csv':return {file:{body:scenarioData(u).csv,mime:'text/csv',filename:'benchguide-stimulus.csv'}}
    case 'shifts':shifts(u);break
-   case 'shift-cell':u.shiftCell=+x;break
+   case 'heat':
+      requireBG(u.modal==='shifts'&&['0','10'].includes(x),'Open the timing experiment.')
+      u.heatLimit=+x;break
+   case 'shift-cell':
+      requireBG(u.modal==='shifts'&&Number.isInteger(+x)&&currentStressBG(product(u))?.cells[+x],'Choose an available timing pair.')
+      u.shiftCell=+x;break
  }
 }

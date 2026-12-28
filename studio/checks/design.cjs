@@ -264,7 +264,7 @@ check('Paint, replay and restore a goal, then test unseen edge offsets',()=>{
  send(u,'fit','shifts');clean(u,'shifts')
  const fit=a.currentStressBG(f)
  A.deepEqual([fit.total,fit.within,fit.exact],[425,425,271])
- send(u,'shift-cell:14');A.equal(u.shiftCell,14);A.match(clean(u,'shifts'),/worst setting/)
+ send(u,'shift-cell:14');A.equal(u.shiftCell,14);A.match(clean(u,'shifts'),/Setting with the most differences/);A.match(clean(u,'shifts'),/Require exact timing/)
  send(u,'close','accept','shifts')
  A.equal(a.currentStressBG(f).exact,271)
  A.equal(send(u,'download:stress').file.body.trim().split('\n').length,426)

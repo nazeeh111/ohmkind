@@ -43,7 +43,10 @@ function decisionAt(f,at=f.at){
  const output=outputName(d)
  const diff=goal!==null&&goal!==q.on
  let title=output+' command '+(q.on?'on':'off')
- if(edge)title=output+(edge.on?' start':' stop')+' request is '+Math.abs(edge.offset)+' ms '+(edge.offset>0?'late':'early')
+ if(edge){
+    const command=d.output==='flag'?(edge.on?'raise the flag':'lower the flag'):(edge.on?'turn on the ':'turn off the ')+output.toLowerCase()
+    title='The controller asks to '+command+' '+Math.abs(edge.offset)+' ms '+(edge.offset>0?'late':'early')
+ }
  else if(diff)title=goal?'The goal is on, the command is off':'The goal is off, the command is on'
  else if(q.met&&!q.on)title=(d.wait-q.held)+' ms left to wait'
  const beganMs=trace[began].ms
@@ -56,7 +59,7 @@ function decisionAt(f,at=f.at){
     if(diff)reason+=' Changing the on-delay cannot keep the output on at this sample.'
     else reason=subject+' '+reason
  }else if(!d.wait)reason='The rule is met. With no delay, the controller switches on immediately.'
- else if(!q.on)reason='The rule has held for '+q.held+' ms. It must hold for '+d.wait+' ms before the command turns on.'
+ else if(!q.on)reason=(q.held?'The rule has held for '+q.held+' ms.':'The rule just became true.')+' It must hold for '+d.wait+' ms before the command turns on.'
  else if(began>0)reason='The rule became true at '+beganMs+' ms. After the '+d.wait+' ms wait, the command switched on at '+(beganMs+d.wait)+' ms.'
  else reason='The rule is true. The '+d.wait+' ms wait is complete.'
  if(edge)reason+=' The goal changes at '+edge.target+' ms.'
@@ -121,7 +124,7 @@ function decisionGate(g){
    <p>After the filter <b>${esc(g.response)}</b></p>
    <p>${esc(g.when)} · <strong>${active?'Active':'Inactive'}</strong></p>
    ${g.memory?'<small>The previous state holds inside the switching band.</small>':
-     g.sourceTriggers!==active?'<small>The input changed. The filter is still catching up.</small>':''}
+     g.sourceTriggers!==active?'<small>The raw input and filtered signal are on different sides of the threshold.</small>':''}
    <small>${g.drive.toFixed(3)} V in → ${g.volts.toFixed(3)} V after R${i+1} and ${ref}</small>
    <details><summary>${g.memory?'Inside the switching band':'How the sensor is read'}</summary>
    <p>The controller reads ${n} out of 4095 after filtering. It activates at ${turn}${b.start} and releases at ${off}${b.stop}. Between these values it keeps its previous state to avoid flicker.</p></details>
@@ -136,7 +139,7 @@ function decisionStudy(u,v){
    'A '+s.wait+' ms wait reduces the differences from '+s.current+' to '+s.errors.length+' of 400 samples.':
    'The current wait already gives the fewest differences ('+s.current+' of 400).'
  const limit=s.forced?' The rule is false at '+v.trace[first].ms+' ms, when the goal is on. A timer alone cannot fix that.':''
- return `<div class="ds-study">${line('Could the timer fix it?','clock')}
+ return `<div class="ds-study" role="group" tabindex="-1" aria-label="Try a timing change">${line('Could the timer fix it?','clock')}
    <p>${esc(outcome+limit)}</p>
    <div class="dg-actions">
     ${first!=null?btn('follow:remaining','Inspect '+v.trace[first].ms+' ms','aperture','dg-out',first===v.at):''}
@@ -150,7 +153,7 @@ function decisionPanel(u){
  const f=product(u),v=decisionAt(f),{at,q,d,goal}=v
  const shown=x=>x?'On':'Off'
  return `<div class="ds-head" role="group" tabindex="-1" aria-label="Controller decision">
-   <div class="ds-ends"><b>${q.ms} ms</b><span>Command ${shown(q.on)}${goal==null?'':' · Goal '+shown(goal)}</span></div>
+   <div class="ds-ends"><b>${q.ms} ms</b><span>Command ${shown(q.on)}${goal==null?'':' · Goal '+shown(goal)}</span>${v.study?.current?btn('follow:study','Check timer','down','dg-out ds-link'):''}</div>
    <h3>${esc(v.title)}</h3><p>${esc(v.reason)}</p>
  </div>
  <div class="ds-time">
@@ -172,7 +175,7 @@ function decisionPanel(u){
  </div>
  ${decisionStudy(u,v)}
  <div class="dg-actions">${btn('follow:sample','See this in simulation','graph','dg-out')}
- ${btn('events:project','Logic analyzer','graph','dg-light')}${btn('follow:report','Save explanation','save','dg-light')}</div>`
+ ${btn('follow:logic','Logic analyzer','graph','dg-light')}${btn('follow:report','Save explanation','save','dg-light')}</div>`
 }
 function followDecision(u,op,arg){
  const f=product(u)
@@ -185,6 +188,10 @@ function followDecision(u,op,arg){
  requireBG(u.modal==='decision','Open the signal explanation first.')
  const v=decisionAt(f)
  if(op==='report')return {file:{filename:'benchguide-decision.json',body:JSON.stringify(decisionReport(u),null,2)+'\n',mime:'application/json'}}
+ if(op==='study'){requireBG(v.study?.current,'Choose a missed goal first.');u.jumpToTimer=true;return}
+ if(op==='logic'){
+    traceAdjust(u,'project');traceAdjust(u,'point',v.q.ms);return
+ }
  if(op==='part'){
     const i=Number(arg)
     requireBG(v.gates[i],'Choose a sensor.')
@@ -199,7 +206,8 @@ function followDecision(u,op,arg){
     const next={...f.d,wait:v.study.wait}
     const check=replayF(next,f.csv)
     requireBG(next.wait!==f.d.wait&&same(check.errors,v.study.errors),'The recording changed. Inspect it again.')
-    return requestTrial(u,next,'Try a '+next.wait+' ms wait','edit','Only the time the rule must hold changes. Review all timing checks before using this setting.')
+    requestTrial(u,next,'Try a '+next.wait+' ms wait','edit','Only the wait changes. Compare the preview with the goal and check all timing cases before export.')
+    u.page='Simulate';u.scope='logic';u.top=true;return
  }
  const left=v.study?.firstForced
  const j=({step:v.at+1,back:v.at-1,next:v.next,prev:v.prev,remaining:left>=0?left:v.study?.errors[0]})[op]

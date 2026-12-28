@@ -110,7 +110,10 @@ function attach(s,el,bridge,classic,callbacks){
        $('.dg-aside [data-field="request"],.dg-aside [data-do="hide-guide"]')?.focus({preventScroll:true})
     }else if(key){
        const current=focusBy(key)
-       if(!current&&u.modal==='decision')$('.ds-head')?.focus({preventScroll:true})
+       if(key.key.startsWith('a/lab:stripPick:')){
+          const target=$('.sr-current[data-do]')||$('.sr-cell[data-do]')||$('[data-do="lab:strip"]')||$('[data-do="lab:inspect"]')
+          target?.focus({preventScroll:true})
+       }else if(!current&&u.modal==='decision')$('.ds-head')?.focus({preventScroll:true})
        else if(key.key.startsWith('hole/')){
           const next=$('[data-grid][tabindex="0"]')
           next?.focus({preventScroll:true})
@@ -122,6 +125,12 @@ function attach(s,el,bridge,classic,callbacks){
        if(current?.setSelectionRange&&begin!=null&&current.value===a.value){
           try{current.setSelectionRange(begin,end)}catch{}
        }
+    }
+    if(u.jumpToTimer){
+       u.jumpToTimer=false
+       const timer=$('.ds-study')
+       timer?.scrollIntoView({block:'center'})
+       timer?.focus({preventScroll:true})
     }
     if(u.notice||u.error){
        clearTimeout(noticeTimer)
@@ -233,7 +242,10 @@ function attach(s,el,bridge,classic,callbacks){
           if(v.errors)announce(v.errors.length+' of 400 samples differ.')
        }else if(id.startsWith('lab:')&&u.lab?.active&&!u.modal){
           const {q,w,state,lead,facts}=assessedLab(currentLab(u))
-          if(q.tab==='Assemble'){
+          if(id==='lab:strip'){
+             const strip=stripContext(assessedLab(q))
+             announce(q.strip&&strip?'Strip '+strip.n+'. '+strip.heading+'. '+strip.note:'All strips.')
+          }else if(q.tab==='Assemble'){
              const remaining=pending(w).length
              announce(lead+' at '+(w.placed[lead]||w.plan.map[lead])+'. '+remaining+(remaining===1?' pin':' pins')+' left.')
           }
@@ -419,6 +431,8 @@ function attach(s,el,bridge,classic,callbacks){
              const clock=$('.dg-scopebar em')
              if(clock)clock.textContent=pointNowF(f).ms+' ms'
           }
+          const why=$('.ds-explain span')
+          if(why)why.textContent='Why at '+pointNowF(f).ms+' ms?'
           t.setAttribute('aria-valuetext',r==='sample'?pointNowF(f).ms+' milliseconds':unitF(f.d.lanes[f.lane],Number(t.value)/1000))
           if(r!=='sample'){
              const val=t.closest('.dg-slider')?.querySelector('.dg-between>em')

@@ -42,7 +42,7 @@ function newStation(key,core,title,demo='',tab='Plan'){
        if(compileGrid(doc).normalized===core.w.d.normalized)sketch=clone(doc)
     }catch{}
  }
- return {key,core,title,demo,tab,sketch,pick:null,scene:false,
+ return {key,core,title,demo,tab,sketch,pick:null,scene:false,strip:false,
    mode:'step',index:19,net:'',viz:'pins',suppress:false,
    angle:{yaw:-17,tilt:51,zoom:1.045},received:null}
 }
@@ -140,7 +140,7 @@ function confirmCircuit(u,offer){
     const q=offer.existing?root.states.get(offer.existing):currentLab(u)
     requireBG(attachmentKey(q)===offer.identity,'The bench changed. Review this file again.')
     addSurveyE(q.core,offer.raw)
-    q.index=19;q.mode='step';q.net='';q.viz='pins';q.scene=false
+    q.index=19;q.mode='step';q.net='';q.viz='pins';q.scene=false;q.strip=false
     openStation(u,q,'Inspect')
  }else{
     const w=offer.candidate
@@ -226,12 +226,12 @@ function inspectLab(q){
  requireBG(!waiting&&!w.readOnly&&planned&&pending(w).length===0,'Resolve the placements before simulating an inspection.')
  requireBG(w.d.canSim&&!w.d.acPractice,'A model with one grounded source and a separate output is required for this simulated comparison.')
  benchActionE(s,'e-bench','inspect')
- q.tab='Inspect';q.viz='pins';q.scene=false;s.probes=false
+ q.tab='Inspect';q.viz='pins';q.scene=false;q.strip=false;s.probes=false
 }
 function markStation(q){
  requireBG(q.core.w.readOnly&&reportedE(q.core.w),'There is no current recording to expire.')
  markEditE(q.core)
- q.net='';q.viz='pins';q.scene=false;q.tab='Inspect';q.pick=null;q.received=null
+ q.net='';q.viz='pins';q.scene=false;q.strip=false;q.tab='Inspect';q.pick=null;q.received=null
 }
 function recheckStation(q){
  const {s,waiting}=assessedLab(q)
@@ -285,25 +285,26 @@ function labAction(u,task,arg){
  requireBG(q&&root.active,'Open a circuit before using bench controls.')
  const {s,w,facts}=assessedLab(q)
  switch(task){
+   case 'strip':case 'stripPick':stripAction(q,task,arg);u.top=true;break
    case 'follow':{
       const observed=measuredCircuit(w)
       requireBG(observed?.pins.has(arg)&&w.plan.keys.includes(arg),'Choose an identified component lead from this inspection.')
-      labFocus(q,arg);q.viz='pins';q.tab='Inspect';u.top=true;break
+      labFocus(q,arg);q.viz='pins';q.strip=false;q.tab='Inspect';u.top=true;break
    }
    case 'viz':
       requireBG(['measured','pins'].includes(arg)&&facts.current&&!w.waitingE,'A current inspection is required.')
-      q.viz=arg;break
-   case 'tab':requireBG(benchTabs.includes(arg),'Choose a bench tab.');q.tab=arg;q.scene=false;s.probes=false;u.top=true;u.modal='';break
+      q.viz=arg;q.strip=false;break
+   case 'tab':requireBG(benchTabs.includes(arg),'Choose a bench tab.');q.tab=arg;q.scene=false;q.strip=false;s.probes=false;u.top=true;u.modal='';break
    case 'files':u.modal='labfiles';break
    case 'editDrawing':requireBG(q.sketch,'Open a drawn circuit first.');if(!same(ink(u).edit.doc,q.sketch))replaceDrawing(u,q.sketch);u.modal='sketch';break
    case 'save':return {file:labSave(q,arg)}
-   case 'toggle':q.scene=!q.scene;break
+   case 'toggle':q.strip=false;q.scene=!q.scene;break
    case 'rotate':q.angle.yaw=(q.angle.yaw+Number(arg))%360;break
    case 'flat':q.angle.tilt=q.angle.tilt===90?51:90;break
    case 'select':labFocus(q,arg);break
    case 'net':q.net=q.net===arg?'':arg;break
    case 'place':case 'fill':case 'socket':case 'undo':case 'remove':case 'replan':case 'probes':
-      editLab(q,task,arg);break
+      editLab(q,task,arg);if(s.probes||!pending(w).length||w.conflict)q.strip=false;break
    case 'measure':{
       const p=meterTarget(w)
       requireBG(p&&q.tab==='Tester'&&facts.current,'Choose a component on an inspected circuit.')

@@ -76,8 +76,8 @@ function measuredChoices(ctx){
       ${btn('lab:viz:pins','Board','grid',on(q.viz==='pins'),q.viz==='pins')}
       ${btn('lab:viz:measured','As built','patch',on(q.viz==='measured'),q.viz==='measured')}
     </div>${facts.signals?btn('lab:tab:Signals','View signals','graph','dg-out'):''}</div>
-    ${q.viz==='measured'?measuredSheet(ctx):labMap({...ctx,q:{...q,tab:'Inspect'}})}
-    <div class="lb-caption"><span>${esc(hint)} · r${w.rev}</span><span>${esc(text)}</span></div>
+    ${q.viz==='measured'?measuredSheet(ctx):stripView({...ctx,q:{...q,tab:'Inspect'}})}
+    <div class="lb-caption"><span>${esc(hint)} · r${w.rev}</span><span>${esc(text)}</span>${stripToggle(ctx)}</div>
  </div>`
 }
 function evidenceHelp(ctx){
