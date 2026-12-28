@@ -94,19 +94,43 @@ function sanitize(f,b){
  inspect(f,b.wires)
  return copyF(b)
 }
-const saveVersion='BenchGuide-design-1'
+const saveVersion='BenchGuide-design-2',legacySave='BenchGuide-design-1'
+const desktops=new WeakMap()
+function workspaceId(f){
+ if(!desktops.has(f))desktops.set(f,{})
+ return desktops.get(f)
+}
+function retain(from,to){
+ desktops.set(to,workspaceId(from))
+ return to
+}
+function sessionFor(u){
+ return {f:u.bound,build:u.build,page:u.page,view:u.view,layer:u.layer,tests:u.tests,topology:u.topology}
+}
+function projectList(u,next){
+ const sessions=u.older.filter(o=>workspaceId(o.f)!==workspaceId(next)&&workspaceId(o.f)!==workspaceId(u.bound))
+ return [...sessions.slice(-7),sessionFor(u)]
+}
+function pendingEdit(u){return !!(u.trial||u.brief&&!same(u.brief,product(u).d))}
+function settled(u){
+ requireBG(!pendingEdit(u),'Apply or discard the preview or brief changes first.')
+}
 function portable(u){
+ settled(u)
  const f=product(u)
  const body=JSON.stringify({format:saveVersion,workspace:JSON.parse(saveDeskBG(f).body),
-   build:sanitize(f,u.build),page:u.page,view:u.view},null,2)+'\n'
+   build:sanitize(f,u.build),page:u.page,view:u.view,layer:u.layer,tests:validateTests(u.tests)},null,2)+'\n'
  requireBG(new TextEncoder().encode(body).length<=8e6,'Use a smaller signal or export the project on its own.')
  return {filename:'benchguide-design.json',mime:'application/json',body}
 }
 function restore(data){
- checkKeysF(data,['format','workspace','build','page','view'],'design')
- requireBG(data.format===saveVersion&&pages.includes(data.page)&&views.includes(data.view),'Check the workspace version and view.')
- const f=openDeskBG(data.workspace)
- return {f,build:sanitize(f,data.build),view:data.view,page:data.page}
+ const old=data?.format===legacySave
+ checkKeysF(data,['format','workspace','build','page','view',...(old?[]:['layer','tests'])],'design')
+ requireBG((old||data.format===saveVersion)&&pages.includes(data.page)&&views.includes(data.view),'Check the workspace version and view.')
+ const f=openDeskBG(data.workspace),scene=stateBG(f).scene
+ const layer=old?(['front','back'].includes(scene)?scene:'both'):data.layer
+ requireBG(['front','back','both'].includes(layer),'Choose a copper layer.')
+ return {f,build:sanitize(f,data.build),view:data.view,page:data.page,layer,tests:old?[]:validateTests(data.tests)}
 }
 function sheet(f,b){
  const data=stock(f,b)
@@ -120,15 +144,16 @@ function sheet(f,b){
 }
 function checkContext(u){
  const f=product(u)
- return stampF([contextKey(f),u.build,stateBG(f).caseGap,f.d.lanes.map((l,i)=>{
+ return stampF([contextKey(f),u.build,u.tests,exerciseSummary(f),stateBG(f).caseGap,f.d.lanes.map((l,i)=>{
     const w=f.boards?.[i]?.u&&currentE(f.boards[i].u).s.w
     return w&&w.rev>1?[w.rev,w.placed]:null
  })])
 }
 function currentReview(u){
- return u.check?.id===checkContext(u)&&checkedF(product(u))?u.check:null
+ return !pendingEdit(u)&&u.check?.id===checkContext(u)&&checkedF(product(u))?u.check:null
 }
 function verify(u){
+ settled(u)
  const f=product(u),r=testWorkF(f),patch=inspect(f,u.build.wires),mechanical=caseBG(f)
  const bad=target(f)?.errors.length??null
  const results=[{key:'copper',title:'PCB connections',passed:r.board.passed,detail:r.board.issues[0]||r.board.nets.length+' nets reconstructed from both copper layers.'},
@@ -137,7 +162,11 @@ function verify(u){
    {key:'wires',title:'Virtual wiring',passed:patch.complete,detail:patch.bad[0]?.reason|| (patch.missing.length?patch.missing.length+' missing connections.':u.build.wires.length+' cords traced to the intended nets.')},
    {key:'case',title:'Case clearance',passed:!mechanical.issues.length,detail:mechanical.issues[0]||'Nominal openings and pad clearance checked.'},
    {key:'target',title:'Recorded goal',passed:bad==null?null:bad===0,detail:bad===null?'No desired output supplied.':bad+' of 400 samples differ at nominal values.'}]
- u.check={id:checkContext(u),results,pass:results.every(r=>r.passed!==false)}
+ const named=testResults(u),passed=named.filter(q=>q.pass).length
+ if(named.length)results.push({key:'tests',title:'Saved tests',passed:passed===named.length,
+    detail:passed+' of '+named.length+' meet their timing rule at every modeled setting.'})
+ u.check={id:checkContext(u),results,pass:results.every(r=>r.passed!==false),
+    study:proofSummary(f),practice:exerciseSummary(f),named}
  return u.check
 }
 function file(u,kind){
@@ -145,6 +174,7 @@ function file(u,kind){
  if(kind==='save')return portable(u)
  if(kind==='bom')return {filename:'benchguide-parts.csv',mime:'text/csv',body:sheet(f,u.build)}
  if(kind==='packet'){
+    settled(u)
     const q=currentReview(u)
     requireBG(q?.pass,'Run the checks and resolve findings before exporting the review.')
     const files=dossierBG(f)
@@ -152,9 +182,9 @@ function file(u,kind){
     files['parts-budget.csv']=sheet(f,u.build)
     files['virtual-wiring.json']=JSON.stringify({model:'Simulated connectors only',patch:u.build.wires,trace:inspect(f,u.build.wires).nets},null,2)
     files['design-review.json']=JSON.stringify({revision:f.rev,simulation:true,physical:false,
-       checks:q.results,status:'draft reviewed'},null,2)
+       checks:q.results,savedTests:q.named,timingStudy:q.study,practice:q.practice,status:'draft reviewed'},null,2)
     files['READ-ME-FIRST.txt']+='\nDESIGN REVIEW\n'+'Draft reviewed in simulation.'+
-       ' No manufacturing or power approval. Project traces assume correct virtual wiring. The patch exercise and user-entered parts budget are separate. Open design.json in the design workspace to resume.\n'
+       ' No manufacturing or power approval. Project traces assume correct virtual wiring. The patch exercise and user-entered parts budget are separate. The timing study varies inputs outside the fitted trace. Only saved tests have user-selected timing rules. Practice observations are simulations and are not restored as evidence. Open design.json in the design workspace to resume.\n'
     return {filename:'benchguide-draft-r'+f.rev+'.zip',mime:'application/zip',body:zipF(files)}
  }
  return ['cover','tray','vcd','proposal','stress'].includes(kind)?sendBG(f,kind):downloadF(f,kind)
@@ -162,7 +192,7 @@ function file(u,kind){
 function fresh(s){
  const f=s.e.product
  return {s,bound:f,topology:topology(f),base:contextKey(f),build:defaultBuild(f),page:'Board',view:'system',layer:'both',panel:'guide',
-   tree:false,modal:'',draft:'',chat:[],patches:[],start:'',focusNet:'',
+   tree:false,modal:'',draft:'',chat:[],tests:[],testCache:null,lastTest:null,patches:[],start:'',focusNet:'',
    trial:null,check:null,running:false,error:'',notice:'',plot:true,compact:false,narrow:false,drawer:false,
    pose:{yaw:-15,tilt:48,zoom:1},shift:[0,0],older:[],signals:[],sequence:null,brief:null,scope:'volts',
    focus:false,lesson:null,exercise:false,orbited:false,search:'',component:null,imported:null,
@@ -171,8 +201,12 @@ function fresh(s){
 function synchronize(u){
  const f=product(u),changed=f!==u.bound
  if(changed){
-    const past=u.older
-    Object.assign(u,fresh(u.s),{older:past})
+    if(workspaceId(f)===workspaceId(u.bound))u.bound=f
+    else{
+       const older=projectList(u,f),state=u.older.find(o=>workspaceId(o.f)===workspaceId(f))
+       const saved=state?{build:state.build,page:state.page,view:state.view,layer:state.layer,tests:state.tests,topology:state.topology}:{}
+       Object.assign(u,fresh(u.s),{older,...saved})
+    }
  }
  if(!changed&&contextKey(f)===u.base)return
  u.check=u.trial=u.brief=null;u.lesson=null;u.running=false;u.component=null;u.exercise=false
@@ -180,7 +214,7 @@ function synchronize(u){
  const vars=new Set(boardForF(f).parts.map(partKey))
  u.build.prices=Object.fromEntries(Object.entries(u.build.prices).filter(([k])=>vars.has(k)))
  try{inspect(f,u.build.wires)}catch{u.build.wires=[];u.patches=[]}
- if(!changed&&u.topology!==topology(f)){
+ if(u.topology!==topology(f)){
    u.build.wires=[];u.patches=[];u.view='wires'
  }
  u.topology=topology(f)

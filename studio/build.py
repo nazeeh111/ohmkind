@@ -2,6 +2,12 @@
 """Reproducibly extend the reviewed, self-contained device engine. No network or npm."""
 import argparse
 import hashlib
+import json
+
+if __package__:
+    from . import chronology, import_rules
+else:
+    import chronology, import_rules
 import pathlib
 import re
 
@@ -25,7 +31,7 @@ def build():
     data = (ROOT / 'Ohmkind.html').read_bytes()
     if hashlib.sha256(data).hexdigest() != BASE:
         raise ValueError('Unexpected parent application. Review its engine before rebasing.')
-    text = data.decode()
+    text = chronology.apply(import_rules.apply(data.decode()))
     def edit(old, new, n=1):
         nonlocal text
         if text.count(old) != n:
@@ -91,6 +97,12 @@ def build():
     # Keep serialized schemas, original file names in importers and the old revision intact.
     edit("if(id==='f-return')return returnProductF(s)", "if(id==='f-return'){returnProductF(s);if(s.studioBG)homeBG(s.e.product);return}")
     edit("'f-return','Ohmkind','link','leftF','Return to my device in Ohmkind'", "'f-return','Workspace','link','leftF','Return to my project in BenchGuide'", 2)
+    # Retain session-only build details across classic New / Switch. No
+    # tracking token is serialized and imported names never identify owners.
+    edit("return {doc:projectF(f),poster:", "return DockBG.retain(f,{doc:projectF(f),poster:")
+    edit("boards:f.boards?copyF(f.boards):null}\n}", "boards:f.boards?copyF(f.boards):null})\n}")
+    edit("const back=rememberF(f);switchProjectF(s,p.doc,false)",
+         "const back=rememberF(f);switchProjectF(s,p.doc,false);DockBG.retain(p,s.e.product)")
     edit("function wordmarkF(", "function priorWordmarkF(")
     edit("const next=frameUpdateE(s,view,root,imageBox,controls,reader)", "const next=activeF(s)&&s.e.product.page==='bench'?null:frameUpdateE(s,view,root,imageBox,controls,reader)")
     for old, new in [('Meet Ohmkind','Meet BenchGuide'),('Ohmkind project','BenchGuide project'),('an BenchGuide','a BenchGuide'),
@@ -102,17 +114,22 @@ def build():
     modules = '\n'.join((HERE / (name + '.js')).read_text() for name in sources)
     # Add the project workspace on top of the same state and instrument tools.
     design = HERE / 'design'
-    units = ['model', 'guide', 'render', 'drawing', 'ui', 'panels', 'pages', 'menus', 'practice', 'experiments', 'small', 'actions', 'mount']
+    units = ['model', 'guide', 'render', 'drawing', 'ui', 'panels', 'pages', 'menus', 'practice', 'experiments', 'small', 'home', 'regression', 'response-analysis', 'station', 'bench-view', 'actions', 'mount']
     body = '\n'.join((design / (name+'.js')).read_text() for name in units)
+    samples = {key: (ROOT/'examples'/filename).read_text() for key,filename in
+               [('passive','passive.asc'),('active','active.cir'),('multistage','multistage.cir')]}
+    body = 'const benchFixtures=' + json.dumps(samples, ensure_ascii=True) + '\n' + body
     exposed = ('attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,'
                'stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,'
                'renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,'
-               'file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF')
+               'file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,'
+               'diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,'
+               'edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges')
     modules += '\nconst DockBG=(()=>{\n' + body + '\nreturn {' + exposed + '}\n})()\n'
     edit('<main id="app" aria-label="BenchGuide">', '''<div id="designer" class="bdg" hidden></div>
 <div id="backToDesign" class="bdg" hidden><button type="button" class="dg-b">← Back to designer</button><span>Simulation workbench</span></div>
 <main id="app" aria-label="BenchGuide">''')
-    css = (design / 'design.css').read_text()
+    css = '\n'.join((design / name).read_text() for name in ('design.css', 'bench.css', 'home.css'))
     if '</style' in css.lower():
         raise ValueError('Unsafe style boundary')
     text = text.replace('</style>', css + '\n</style>', 1)

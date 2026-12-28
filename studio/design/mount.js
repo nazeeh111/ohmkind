@@ -2,17 +2,41 @@ function attach(s,el,bridge,classic,callbacks){
  const u=fresh(s)
  const hash=(window.location?.hash||'').slice(1)
  const ids=new Map(presetsF.map(p=>['project-'+p[0],p[0]]))
- let visible=!hash||hash==='design'||ids.has(hash)
+ let visible=!hash||hash==='start'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2'].includes(hash)
  let showing='',gesture=null,pending=0,clock=null,runningFrame=0,initial=null
  let returnFocus=null,lastFile=0,noticeTimer,painted=null,pointerClick=false,afterClick=0
  const $=selector=>el.querySelector(selector)
  const all=selector=>Array.from(el.querySelectorAll(selector))
- const controls=()=>all('input,select,button,textarea,[data-canvas]')
- const focusId=x=>x?.dataset?.do?'a/'+x.dataset.do:x?.dataset?.field?'f/'+x.dataset.field:
+ const controls=()=>all('input,select,button,textarea,summary,[data-canvas]')
+ const keyFor=x=>x?.tagName==='SUMMARY'?'detail/'+x.textContent:x?.dataset?.grid?'hole/'+x.dataset.grid:x?.dataset?.do?'a/'+x.dataset.do:x?.dataset?.field?'f/'+x.dataset.field:
      x?.dataset?.change?'s/'+x.dataset.change:x?.dataset?.range?'r/'+x.dataset.range:x?.hasAttribute?.('data-canvas')?'drawing':''
- function focusBy(key){
-   const it=controls().find(x=>focusId(x)===key&&!x.disabled&&x.getClientRects().length)
+ function region(x){
+   return ['dg-modal','dg-head','dg-aside','dg-foot','dg-plotdock','dg-tree','lb-char','lb-board','dg-center'].find(c=>x?.closest?.('.'+c))||''
+ }
+ function focusId(x){
+   const key=keyFor(x)
+   if(!key)return null
+   const area=region(x)
+   const index=controls().filter(i=>keyFor(i)===key&&region(i)===area).indexOf(x)
+   return {key,area,index}
+ }
+ function focusBy(id){
+   if(!id)return
+   const candidates=controls().filter(x=>keyFor(x)===id.key&&!x.disabled&&!x.closest('[inert]')&&x.getClientRects().length)
+   const local=candidates.filter(x=>region(x)===id.area)
+   const it=local[id.index]||local[0]||candidates[0]
+   if(it?.closest('.dg-paint')){
+      for(const other of all('.dg-paint button[tabindex="0"]'))other.tabIndex=-1
+      it.tabIndex=0
+   }
    it?.focus({preventScroll:true});return it
+ }
+ let lastSpeech=''
+ function announce(message){
+    const node=document.getElementById('announce')
+    if(!node||!message)return
+    lastSpeech=lastSpeech===message?message+' ':message
+    node.textContent=lastSpeech
  }
  function warn(e){
     u.running=false;u.error=(e?.message||String(e)||'Choose a setting to continue.').slice(0,360)
@@ -32,16 +56,28 @@ function attach(s,el,bridge,classic,callbacks){
  function present(){
     const a=document.activeElement,key=focusId(a)
     const activeModal=showing
+    const view=u.lab?.active?'lab/'+u.lab.key+'/'+currentLab(u).tab:u.page+'/'+u.view
+    const expanded=el.dataset.place===view?new Map(all('details').map(it=>[it.querySelector('summary')?.textContent,it.open])):new Map()
+    const prevDrawer=!!$('.dg-drawer')
     const begin=a?.selectionStart,end=a?.selectionEnd
     const pos=new Map(all('[data-scroll]').map(node=>[node.dataset.scroll,node.scrollTop]))
     const horiz=new Map(all('[data-scroll-x]').map(node=>[node.dataset.scrollX,node.scrollLeft]))
     const prev=el.dataset.page
+    const currentTitle=u.lab?.active?currentLab(u).title+' · Circuit bench':product(u).d.name+' · '+u.page
     if(u.modal&&!activeModal)returnFocus=key
     const nextCompact=window.innerWidth<=960
     u.narrow=window.innerWidth<=690
     if(u.compact!==nextCompact){u.drawer=false;u.collapsed=false;u.compact=nextCompact}
-    el.innerHTML=render(u);el.dataset.page=u.page
-    document.title=product(u).d.name+' · '+u.page+' · BenchGuide'
+    el.innerHTML=render(u);el.dataset.page=u.page;el.dataset.place=view
+    for(const item of all('details')){
+       const label=item.querySelector('summary')?.textContent
+       if(expanded.has(label))item.open=expanded.get(label)
+    }
+    if(!$('[data-grid][tabindex="0"]')){
+       const first=$('[data-grid]')
+       if(first)first.tabIndex=0
+    }
+    document.title=currentTitle+' · BenchGuide'
     showing=u.modal
     for(const node of all('[data-scroll]')){
        if(node.dataset.scroll==='chat'&&u.scrollLast)node.scrollTop=node.scrollHeight
@@ -49,8 +85,8 @@ function attach(s,el,bridge,classic,callbacks){
     }
     for(const node of all('[data-scroll-x]'))node.scrollLeft=horiz.get(node.dataset.scrollX)||0
     u.scrollLast=false
-    if(u.top){const paper=$('.dg-document');if(paper)paper.scrollTop=0;u.top=false}
-    if(prev!==u.page||u.recenter){
+    if(u.top){for(const paper of all('.dg-document,.lb-scroll,.lb-shell .dg-split'))paper.scrollTop=0;u.top=false}
+    if(prev!==u.page||u.recenter||u.lab?.active){
        const nav=$('nav'),tab=$('nav [aria-current]')
        if(nav&&tab)nav.scrollLeft=tab.offsetLeft-(nav.clientWidth-tab.clientWidth)/2
        const menu=$('.dg-modes'),sel=$('.dg-modes .is-on')
@@ -61,13 +97,19 @@ function attach(s,el,bridge,classic,callbacks){
     if(u.modal==='tools')searchTools()
     if(showing)for(const child of all('.dg-head,.dg-split,.dg-foot'))child.inert=true
     if(showing!==activeModal){
-       if(showing)($('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
-       else focusBy(returnFocus)
+       if(showing)($('.hs-tabs [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
+       else if(!focusBy(returnFocus))$('nav [aria-current]')?.focus({preventScroll:true})
+    }else if(u.compact&&u.drawer&&!prevDrawer&&!u.lab?.active){
+       $('.dg-aside [data-field="request"],.dg-aside [data-do="hide-guide"]')?.focus({preventScroll:true})
     }else if(key){
        const current=focusBy(key)
-       if(key.startsWith('a/socket:')){
+       if(key.key.startsWith('hole/')){
           const next=$('[data-grid][tabindex="0"]')
           next?.focus({preventScroll:true})
+       }else if(!current&&prevDrawer&&!u.drawer){
+          $('[data-do="toggle-guide"]')?.focus({preventScroll:true})
+       }else if(!current&&!showing){
+          $('nav [aria-current]')?.focus({preventScroll:true})
        }
        if(current?.setSelectionRange&&begin!=null&&current.value===a.value){
           try{current.setSelectionRange(begin,end)}catch{}
@@ -143,6 +185,8 @@ function attach(s,el,bridge,classic,callbacks){
  }
  async function read(file){
     if(!file)return
+    resetImport(u)
+    if(u.modal==='open')immediate()
     const id=++lastFile,f=product(u),stamp=contextKey(f)
     try{
        requireBG(file.size<=8000000,'Choose one file up to 8 MB.')
@@ -155,7 +199,8 @@ function attach(s,el,bridge,classic,callbacks){
  function send(id,arg){
     if(!visible)return
     try{
-       const already=u.running
+       if(['close','escape','open','lab:open','lab:attach','lab:leave','review-text','confirm-file'].includes(id))lastFile++
+       const already=u.running,reply=u.chat.at(-1),proposal=u.trial
        const result=action(u,id,arg)
        if(id.startsWith('view:')||id.startsWith('page:'))u.recenter=true
        if(!already&&u.running)clock=null
@@ -165,6 +210,21 @@ function attach(s,el,bridge,classic,callbacks){
        }
        if(result?.offline){callbacks.offline();u.notice='Requested the offline app. Save your project separately.'}
        if(result?.pick){callbacks.picker.click();return}
+       const last=u.chat.at(-1)
+       if(u.trial&&proposal!==u.trial)announce('Change ready to review. '+u.trial.label+'. Apply or discard it in Guide.')
+       else if(last&&last!==reply&&!last.me)announce(last.text)
+       else if(id.startsWith('bit:')){
+          const v=scenarioData(u)
+          if(v.errors)announce(v.errors.length+' of 400 samples differ.')
+       }else if(id.startsWith('lab:')&&u.lab?.active&&!u.modal){
+          const {q,w,state,lead,facts}=assessedLab(currentLab(u))
+          if(q.tab==='Assemble')announce(lead+' at '+(w.placed[lead]||w.plan.map[lead])+'. '+pending(w).length+' pins left.')
+          else if(q.tab==='Inspect')announce(state+'. Revision '+w.rev+'. '+(facts.finding||''))
+          else announce(q.tab+'. '+q.title)
+       }else if(id==='add-test'||id==='remove-test'||id==='restore-test'){
+          const rows=testResults(u)
+          announce(rows.filter(r=>r.pass).length+' of '+rows.length+' saved tests pass.')
+       }
     }catch(err){warn(err)}
     immediate()
  }
@@ -287,6 +347,20 @@ function attach(s,el,bridge,classic,callbacks){
        const f=product(u)
        try{
           u.running=false
+          if(r==='bench'){
+             const q=currentLab(u)
+             q.index=Number(t.value)
+             const z=prepareSignals(q)
+             if(!z)return
+             const tmp=document.createElement('div')
+             tmp.innerHTML=stationChart(q,z)
+             $('.lb-chart svg').outerHTML=tmp.querySelector('svg').outerHTML
+             $('.lb-readout').innerHTML=tmp.querySelector('.lb-readout').innerHTML
+             $('.lb-scrub span').textContent=z.xLabel(z.i)
+             $('.lb-readout + .dg-sub').textContent=tmp.querySelector('.lb-readout + .dg-sub').textContent
+             t.setAttribute('aria-valuetext',z.xLabel(z.i))
+             return
+          }
           if(r==='sample')setAtF(f,Number(t.value))
           else{
              const i=Number(r.split(':')[1])
@@ -297,7 +371,12 @@ function attach(s,el,bridge,classic,callbacks){
           // Keep the native slider alive until release.
           const a=$('.dg-time svg')
           if(a){
-             a.outerHTML=waveform(u,u.page==='Simulate').match(/<svg [\s\S]*?<\/svg>/)[0]
+             const update=document.createElement('div')
+             update.innerHTML=waveform(u,u.page==='Simulate')
+             a.outerHTML=update.querySelector('svg').outerHTML
+             $('.dg-channels').innerHTML=update.querySelector('.dg-channels').innerHTML
+             const clock=$('.dg-scopebar em')
+             if(clock)clock.textContent=pointNowF(f).ms+' ms'
           }
           t.setAttribute('aria-valuetext',r==='sample'?pointNowF(f).ms+' milliseconds':unitF(f.d.lanes[f.lane],Number(t.value)/1000))
           if(r!=='sample'){
@@ -308,7 +387,9 @@ function attach(s,el,bridge,classic,callbacks){
     }else if(k==='request')u.draft=t.value
     else if(k==='component')u.component=t.value
     else if(k==='paste')u.paste=t.value
+    else if(k==='outNode')u.outNode=t.value
     else if(k==='idea')u.idea=t.value
+    else if(k==='testName')u.testName=t.value
     else if(k==='search'){u.search=t.value;searchTools()}
  })
  el.addEventListener('change',ev=>{
@@ -335,7 +416,7 @@ function attach(s,el,bridge,classic,callbacks){
        return
     }
     if(u.modal&&ev.key==='Tab'){
-       const els=controls().filter(x=>x.closest('.dg-modal')&&!x.disabled&&x.getClientRects().length)
+       const els=controls().filter(x=>x.closest('.dg-modal')&&x.tabIndex>=0&&!x.disabled&&x.getClientRects().length)
        if(els.length&&(ev.shiftKey&&ev.target===els[0]||!ev.shiftKey&&ev.target===els.at(-1))){
           ev.preventDefault();els[ev.shiftKey?els.length-1:0].focus()
        }
@@ -347,19 +428,33 @@ function attach(s,el,bridge,classic,callbacks){
        const h=ev.target.dataset.grid,rows='ABCDE'
        const i=clip(rows.indexOf(h[0])+Number(ev.key==='ArrowDown')-Number(ev.key==='ArrowUp'),0,4)
        const j=clip(column(h)+Number(ev.key==='ArrowRight')-Number(ev.key==='ArrowLeft'),1,12)
-       const cell=$('[data-grid="'+rows[i]+j+'"]')
+       let cell=$('[data-grid="'+rows[i]+j+'"]')
+       if(!cell){
+          // Observations may have unresolved or unoccupied sockets. Move to
+          // the closest selectable point in the requested direction.
+          const dx=j-column(h),dy=i-rows.indexOf(h[0])
+          const distance=c=>{
+             const k=c.dataset.grid,a=column(k)-column(h),b=rows.indexOf(k[0])-rows.indexOf(h[0])
+             return a*dx+b*dy>0?Math.abs(a*dy-b*dx)*15+Math.abs(a*dx+b*dy):Infinity
+          }
+          cell=all('[data-grid]').filter(c=>Number.isFinite(distance(c))).sort((a,b)=>distance(a)-distance(b))[0]
+       }
        if(cell){ev.target.tabIndex=-1;cell.tabIndex=0;cell.focus()}
        return
     }
     if(ev.key==='Escape')id='escape'
     else if(ev.target.matches?.('input,textarea,select')){
        if(ev.key==='Enter'&&!ev.shiftKey){
-          id=({request:'send',component:'value',idea:'make'})[field]
+          id=({request:'send',component:'value',idea:'make',testName:'add-test'})[field]
           if(field==='search')id=all('.dg-modal .dg-tool-list button').find(v=>!v.hidden)?.dataset.do
           if(!id&&ev.target.dataset.change&&ev.target.tagName==='INPUT'){ev.preventDefault();ev.target.blur()}
        }
     }else if(u.modal)return
-    else if(cmd){
+    else if(u.lab?.active){
+       if(cmd&&k==='s')id='lab:files'
+       else if(cmd&&k==='k')id='lab:drawer'
+       else if(!cmd&&!u.noKeys&&/^[1-5]$/.test(k))id='lab:tab:'+benchTabs[+k-1]
+    }else if(cmd){
        if(k==='z')id=ev.shiftKey?'redo':'undo'
        if(k==='y')id='redo'
        if(k==='s')id='download:save'
@@ -369,7 +464,8 @@ function attach(s,el,bridge,classic,callbacks){
        const delta={ArrowLeft:[-22,0],ArrowRight:[22,0],ArrowUp:[0,-22],ArrowDown:[0,22]}[ev.key]
        if(delta){slide(u,...delta,ev.shiftKey);scene()}
        return
-    }else if(k===' '&&!ev.target.closest?.('button,summary'))id='run'
+    }else if(u.noKeys&&k.length===1)return
+    else if(k===' '&&!ev.target.closest?.('button,summary'))id='run'
     else if(k==='g')id='toggle-guide'
     else if(k==='?')id='commands'
     else if(/^[1-6]$/.test(k))id='page:'+pages[+k-1]
@@ -387,9 +483,11 @@ function attach(s,el,bridge,classic,callbacks){
     immediate()
  }
  bridge.querySelector('button').onclick=resume
+ if(hash==='start')u.modal='start'
  if(ids.has(hash)){
     const f=makeWorkF(presetF(ids.get(hash)));exampleBG(f);projectSwitch(u,f);u.older=[]
  }
+ if(['bench','repair-lab','assembly','ad2'].includes(hash))launchStation(u,hash==='assembly'?'passive':hash==='ad2'?'ad2':'case')
  switchMode(visible)
  return {active:()=>visible,redraw,key,tick,read,stop(){u.running=false;clock=null}}
 }

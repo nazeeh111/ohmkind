@@ -47,6 +47,7 @@ function practiceOp(u,cmd){
  }
  if(op==='drill'){
     requireBG(drill,'Open a repair exercise first.')
+    if(id==='signal')requireBG(facts.signals,'Signal tests are unavailable until the connections are resolved.')
     const previous=f.page
     try{
        f.page='debug'
@@ -159,7 +160,7 @@ function reportPanel(ctx){
  <details><summary>Lead readings & reconstructed circuit</summary>
  ${pairs(valves)}${facts.netlist?`<pre>${esc(facts.netlist)}</pre>`:''}
  ${f.lane===1?'<small>The separate input B fixture calls R2 and C2 by the local names R1 and C1.</small>':''}</details>
- ${drill||!facts.netlist?'':btn('practice-file','Save observed SPICE','save','dg-out')}
+ ${drill||!facts.netlist?'':btn('practice-file','Save simulated SPICE','save','dg-out')}
  </div>`
 }
 function faultPanel(ctx){
@@ -169,7 +170,7 @@ function faultPanel(ctx){
  let note='',buttons='',heading=title[1]
  if(q.stage==='look'){
     note=q.last?cluesE(w)[q.last]:title[2]
-    buttons=btn('drill:find','Choose next check','aperture','dg-primary')+btn('drill:look','Look at holes','grid','dg-out')
+    buttons=btn('drill:look','Look at holes','grid','dg-out')+btn('drill:contact','Check contact','aperture','dg-out')+btn('drill:wiring','Trace wiring','wire','dg-out')+btn('drill:signal','Compare signals','graph','dg-out',!ctx.facts.signals)+btn('drill:find','Suggest a check','help','dg-light')
  }else if(q.stage==='found'){
     const [what,why,fix]=explanationD(w)
     const local=text=>text.replace(/\b([RC])1\b/g,(_,c)=>c+(f.lane+1))
@@ -196,7 +197,7 @@ function buildPanel(ctx){
  const body=board.probes?['Input','Output','Return'].map((v,i)=>v+' '+board.probeSites[i]).join(' · '):
     w.conflict?w.conflict.why:names[lead]+'. '+(filled?'Select another lead, or choose an empty hole to move this one.':'The five holes in a column share a strip. An equivalent empty hole works too.')
  const tools=w.conflict?btn('bench:correct','Use suggestion','repair','dg-primary'):
-   complete?btn('bench:inspect',facts.current?'Checked':'Check assembly','aperture','dg-primary',facts.current)+btn('bench:probes',board.probes?'Hide probes':'Probe cues','pin','dg-out'):
+   complete?btn('bench:inspect',facts.current?'Checked':'Simulate scan','aperture','dg-primary',facts.current)+btn('bench:probes',board.probes?'Hide probes':'Probe cues','pin','dg-out'):
    btn('bench:place','Place in '+site,'plus','dg-primary',!!filled)+btn('bench:assemble','Fill remaining','grid','dg-out')
  return `<section class="dg-instruct"><h3>${esc(title)}</h3><p>${esc(body)}</p>
   <div class="dg-actions">${tools}${!board.probes?mini('bench:remove','minus','Remove selected lead','dg-out',!filled)+mini('bench:undo','undo','Undo placement','dg-out',!w.undo.length):''}</div></section>

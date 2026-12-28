@@ -49,6 +49,7 @@ function components(text,f){
 function requestTrial(u,next,label,kind='edit',note=''){
  const f=product(u)
  validDeviceF(next)
+ requireBG(kind==='brief'||!u.brief||same(u.brief,f.d),'Preview or reset the changes in Brief first.')
  requireBG(kind==='new'||!same(f.d,next),'That already matches this revision.')
  const now=boardForF(f),card=cardF(next),change=differenceF(f.d,next)
  const compatible=kind!=='new'&&next.lanes.length===f.d.lanes.length&&next.lanes.every((l,i)=>l.id===f.d.lanes[i].id)
@@ -67,15 +68,14 @@ function newIdea(u,text){
  const seed=ideaF(text)
  requestTrial(u,seed.device,'Start '+seed.device.name,'new',seed.assumptions.filter(t=>!t.includes('Only the rule')).join(' ').replace('in Rule','in Brief'))
 }
-function projectSwitch(u,f,build,go='Board',view='system'){
+function projectSwitch(u,f,build,go='Board',view='system',settings={}){
  const s=u.s,old=product(u)
  requireBG(!s.live&&activeF(s),'Return to the simulator and disconnect the guide first.')
- const session={f:old,build:u.build,page:u.page,view:u.view}
- const older=[...u.older.filter(p=>p.f!==f).slice(-7),session]
+ const older=projectList(u,f)
  pauseF(old);s.e.product=f
  f.checked=null;stateBG(f);homeBG(f)
  s.alert=s.note=''
- Object.assign(u,fresh(s),{older,build:build||defaultBuild(f),page:go,view})
+ Object.assign(u,fresh(s),{older,build:build||defaultBuild(f),page:go,view,layer:settings.layer||'both',tests:settings.tests||[]})
  showPage(u,go)
 }
 function applyTrial(u){
@@ -139,7 +139,7 @@ function talk(u,text){
    say(u,'There is already a change to review. Apply or discard it first.');u.draft=raw;return
  }
  try{
-    if(/^(?:cancel|dismiss|discard)$/.test(s)){u.trial=null;say(u,'The current design is unchanged.');return}
+    if(/^(?:cancel|dismiss|discard)$/.test(s)){action(u,'discard');return}
     if(/\b(mains|medical|charger|ignition|lithium|battery|inverter|relay|robot|solar|camera|raspberry|arduino|esp32|drone|wifi|wi-fi|wireless|bluetooth|sms|internet|motor|usb|heater|smoke|safety|fire)\b|\b\d+(\.\d+)?\s*volts?\b|\b\d+v\b/.test(s)){
        say(u,'That needs hardware or connectivity beyond this local model. I can simulate one or two inputs, passive filters and a lamp, chime, flag or fan. Nothing here drives a device.',[['See examples','new'],['Import a circuit','classic:open']]);return
     }

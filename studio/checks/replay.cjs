@@ -49,8 +49,48 @@ for(const [id,entries] of Object.entries(records)){
 A.deepStrictEqual(JSON.parse(JSON.stringify(traces)),reference('scoring','rechecks.json'))
 A.equal(Object.keys(verdicts).length,114)
 A.equal(Object.keys(traces).length,84)
+// Additional, unblinded regression. Replay one real saved repair per
+// synthetic circuit family, withholding one item at a time from its recheck.
+const tested=new Set(),following={intact:0,damaged:0,falseAccepts:0}
+for(const [id,series] of Object.entries(records)){
+ if(verdicts[id].decision!=='contact')continue
+ const q=inputs[id],baseRecord=observe(q,id),family=baseRecord.d.parts.length
+ if(tested.has(family))continue
+ tested.add(family)
+ const changes=[null,'unsettled','unprobed','charged','missing-identity','old-frame','old-capture']
+ for(const damage of changes){
+    const w=app.makeProject(baseRecord.d),origin=observe(q,id)
+    w.readOnly=true;w.rev=origin.raw.revision
+    A.equal(app.reviewD(w,origin.raw).finding,'contact')
+    const incoming=structuredClone(series.at(-1)),z=incoming.raw
+    const [ref,lead]=verdicts[id].pin.split('.')
+    const hole=z.bodies.find(t=>t.ref===ref).ends[Number(lead)-1]
+    const cell=5*(Number(hole.slice(1))-1)+'ABCDE'.indexOf(hole[0])
+    A(z.contacts[hole]&&cell>=0&&cell<60)
+    if(damage==='unsettled')z.frames[1].scores[cell]=.51
+    if(damage==='unprobed')delete z.contacts[hole]
+    if(damage==='charged')z.cold.discharged=false
+    if(damage==='missing-identity')z.bodies.find(p=>p.ref==='R1').value=null
+    if(damage==='old-frame')z.frames[2].seq=z.frames[1].seq
+    if(damage==='old-capture')incoming.sample_revision=z.revision-1
+    const {raw}=observe(incoming,id)
+    w.rev=raw.revision
+    let accepted
+    try{
+       app.reviewD(w,raw)
+       accepted=!!w.trace?.accepted
+    }catch(err){
+       if(damage!=='old-frame'||!/frames|order/i.test(err.message))throw err
+       accepted=false
+    }
+    if(!damage){A(accepted);following.intact++}
+    else{following.damaged++;if(accepted)following.falseAccepts++}
+ }
+}
+A.deepEqual([...tested].sort(),[3,4,5])
+A.deepEqual(following,{intact:3,damaged:18,falseAccepts:0})
 const percentile=p=>+elapsed.slice().sort((a,b)=>a-b)[Math.ceil(p*elapsed.length)-1].toFixed(3)
 console.log(JSON.stringify({program:hash,source:receipt.input,synthetic:true,participants:0,hardware:false,firstDecisions:Object.keys(verdicts).length,
- differences:0,repairHistories:Object.keys(traces).length,attempts:Object.values(traces).reduce((t,r)=>t+r.changes.length,0),
+ differences:0,additionalControls:following,repairHistories:Object.keys(traces).length,attempts:Object.values(traces).reduce((t,r)=>t+r.changes.length,0),
  timing:'All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.',
  p50ms:percentile(.5),p95ms:percentile(.95)}))

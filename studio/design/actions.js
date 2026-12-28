@@ -1,14 +1,21 @@
 function importData(u,raw,name='Pasted text'){
+ resetImport(u)
  const f=product(u)
  requireBG(typeof raw==='string'&&raw.trim()&&new TextEncoder().encode(raw).length<=8e6,'Choose a nonempty text file up to 8 MB.')
  const text=raw.trim()
  const q={name,raw,base:contextKey(f),kind:'workbench'}
+ const parsed=text.startsWith('{')?JSON.parse(text):null
+ if(u.lab?.attachment)requireBG(parsed?.format==='BenchGuide-D-survey','Choose a converted survey for this circuit.')
+ if(!/^time_ms\s*,/.test(text)&&isCircuitInput(text,parsed)){
+    u.imported={...q,...prepareCircuit(u,raw,name,parsed)};u.modal='reviewFile';return
+ }
  if(text.startsWith('{')){
-    const data=JSON.parse(text)
-    if(data.format===saveVersion)q.project=restore(data)
+    const data=parsed
+    if([saveVersion,legacySave].includes(data.format))q.project=restore(data)
     if(data.format===resumeVersionBG){
        const next=openDeskBG(data)
-       q.project={f:next,build:defaultBuild(next),page:'Board',view:stateBG(next).scene}
+       const scene=stateBG(next).scene
+       q.project={f:next,build:defaultBuild(next),page:'Board',view:['front','back'].includes(scene)?'copper':scene}
     }
     if(data.format===versionF){
        const loaded=validateBookF(data),next=makeWorkF(loaded.device)
@@ -27,9 +34,12 @@ function importData(u,raw,name='Pasted text'){
 function confirmImport(u){
  const q=u.imported,f=product(u)
  requireBG(q&&q.base===contextKey(f),'This project changed. Open the file again.')
+ if(q.kind==='circuit'||q.kind==='attach')return confirmCircuit(u,q)
+ if(u.lab)u.lab.active=u.lab.attachment=false
  if(q.project){
     const {f:next,build,page,view}=q.project
-    projectSwitch(u,next,build,page,view)
+    projectSwitch(u,next,build,page,view,q.project)
+    if(!q.project.layer&&view==='copper'&&['front','back'].includes(stateBG(next).scene))u.layer=stateBG(next).scene
     u.notice='Opened a local project. Run a fresh review.'
  }else if(q.kind==='csv'){
     commitDrive(u,q.raw,q.name)
@@ -72,7 +82,7 @@ function change(u,key,value){
     requireBG(value.trim(),'Enter a time in milliseconds.')
     d[op]=Number(value)
  }else throw Error('Choose a setting on this page.')
- validDeviceF(d);u.brief=d
+ validDeviceF(d);u.brief=d;u.trial=null;stateBG(f).fit=null
 }
 function reveal(u,panel='guide'){
  u.panel=panel;u.drawer=true;u.collapsed=false;u.focus=false
@@ -124,6 +134,7 @@ function previewValue(u){
  requestTrial(u,temp.d,'Set '+p.ref+' to '+partBG(temp).value)
 }
 function runReview(u){
+ settled(u)
  showPage(u,'Release')
  const report=verify(u)
  for(const item of u.chat)if(item.actions?.length)item.archived=true
@@ -138,6 +149,7 @@ function runReview(u){
 function reviewFinding(u,key){
  const f=product(u)
  switch(key){
+    case 'tests':testAction(u,'tests');break
     case 'wires':showView(u,'wires');break
     case 'diagram':showPage(u,'Schematic');break
     case 'logic':showPage(u,'Brief');break
@@ -157,11 +169,15 @@ function setMode(u,v){
 function action(u,id,arg){
  const f=product(u),a=stateBG(f),[op,x,y]=id.split(':'),n=+x
  u.error=u.notice=''
+ if(op==='lab')return labAction(u,x,id.split(':').slice(2).join(':'))
+ if(op==='open')contextLab(u).attachment=false
+ if(op==='close'||op==='escape')contextLab(u).attachment=false
  if(!['cursor','zoom','labels','tree','run','plot','focus','toggle-guide','hide-guide','scope','center'].includes(op))u.running=false
  if(['inputs','drive','source','run','mode'].includes(op)&&!inspect(f,u.build.wires).complete){
     showView(u,'wires')
     throw Error('Finish the virtual wiring to run the model.')
  }
+ if(['tests','add-test','test-limit','remove-test','restore-test','inspect-test'].includes(op))return testAction(u,op,x)
  if(Object.hasOwn(drawers,op)&&!['sequence','signals','shifts'].includes(op)){
     u.modal=op
     if(op==='new')u.idea=''
@@ -170,6 +186,8 @@ function action(u,id,arg){
     return
  }
  switch(op){
+    case 'begin':return enterStory(u,x)
+    case 'story':u.story=x;break
     case 'page':showPage(u,x);break
     case 'view':if(x==='breadboard')goPractice(u);else showView(u,x);break
     case 'tree':u.tree=!u.tree;break
@@ -180,9 +198,10 @@ function action(u,id,arg){
     case 'labels':a.labels=!a.labels;break
     case 'gap':a.caseGap=a.caseGap===1?2:1;u.check=null;break
     case 'panel':reveal(u,x);break
-    case 'focus':u.focus=!u.focus;break
+    case 'focus':u.focus=!u.focus;u.drawer=false;break
     case 'toggle-guide':
-       if(u.compact)u.drawer=!u.drawer
+       if(u.focus){u.focus=false;u.drawer=u.compact;u.collapsed=false}
+       else if(u.compact)u.drawer=!u.drawer
        else u.collapsed=!u.collapsed
        if(u.drawer)u.collapsed=false
        break
@@ -202,6 +221,13 @@ function action(u,id,arg){
     case 'net':
        requireBG(boardForF(f).nets.includes(x),'Choose a network on this board.')
        u.focusNet=x;reveal(u,'inspect');break
+    case 'trace':{
+       const net=refLetter(n)+'_OUT',sameNet=u.focusNet===net
+       requireBG(f.d.lanes[n]&&boardForF(f).nets.includes(net),'Choose a signal.')
+       setCardPartF(f,'R'+(n+1));u.component=null
+       u.focusNet=sameNet?'':net;reveal(u,'inspect');break
+    }
+    case 'shortcuts':u.noKeys=!u.noKeys;break
     case 'unnet':u.focusNet='';break
     case 'move':{
        const [dx,dy]={left:[-1,0],up:[0,-1],right:[1,0],down:[0,1]}[x]
@@ -233,7 +259,7 @@ function action(u,id,arg){
     }
     case 'older':{
        const o=u.older[n];requireBG(o,'This session has changed.')
-       projectSwitch(u,o.f,o.build,o.page,o.view);break
+       projectSwitch(u,o.f,o.build,o.page,o.view,o);break
     }
     case 'restore':{
        const q=f.past[n];requireBG(q,'This revision expired.')
@@ -241,16 +267,17 @@ function action(u,id,arg){
        u.trial.pattern=q.pattern;break
     }
     case 'accept':applyTrial(u);u.component=null;break
-    case 'discard':a.fit=null;u.trial=null;u.component=null;say(u,'Discarded the preview. Your design is unchanged.');break
+    case 'discard':if(u.trial?.kind==='brief')u.brief=copyF(f.d);a.fit=null;u.trial=null;u.component=null;say(u,'Discarded the preview. Your design is unchanged.');break
     case 'add':{
        const d=copyF(u.brief||f.d)
-       d.lanes.push(laneF(d.lanes[0].id==='light'?'motion':'light'));d.logic='all';u.brief=validDeviceF(d);break
+       d.lanes.push(laneF(d.lanes[0].id==='light'?'motion':'light'));d.logic='all';u.brief=validDeviceF(d);u.trial=null;a.fit=null;break
     }
     case 'remove':{
        const d=copyF(u.brief||f.d)
-       d.lanes.splice(n,1);d.logic='single';d.moves={};d.locked=[];u.brief=validDeviceF(d);break
+       d.lanes.splice(n,1);d.logic='single';d.moves={};d.locked=[];u.brief=validDeviceF(d);u.trial=null;a.fit=null;break
     }
-    case 'plan':requestTrial(u,u.brief,'Update the project brief');break
+    case 'plan':requestTrial(u,u.brief,'Update the project brief','brief');break
+    case 'reset-brief':u.brief=copyF(f.d);u.trial=null;a.fit=null;break
     case 'reset-budget':u.build.prices={};u.build.bare=null;u.check=null;break
     case 'start-lesson':showView(u,'assembled');u.lesson={index:0,attempts:0,refs:boardForF(f).parts.map(p=>p.ref).sort((x,y)=>x[0].localeCompare(y[0])),message:''};break
     case 'stop-lesson':u.lesson=null;break
@@ -306,7 +333,7 @@ function action(u,id,arg){
     case 'practice':goPractice(u);break
     case 'puzzle':case 'drill':case 'lead':case 'socket':case 'lane':case 'bench':case 'practice-file':return practiceOp(u,id)
     case 'classic':case 'walk':case 'classic-practice':{
-       u.modal='';return {external:op==='classic-practice'?'practice':op,value:x}
+       contextLab(u).active=false;u.modal='';return {external:op==='classic-practice'?'practice':op,value:x}
     }
     default:throw Error('Choose a control from this project.')
  }

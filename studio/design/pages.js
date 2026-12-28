@@ -40,7 +40,7 @@ function briefPage(u){
     ${choice('size','Filter board',d.size,[['small','Compact'],['wide','Wide']])}</div>
     <p>${esc(outputsF[d.output].why)}</p>
     <details><summary>Timing tests</summary><div class="dg-form">${num('noise','Ignore pulse (ms)',d.noise,10,1000,10)}${num('deadline','Respond by (ms)',d.deadline,50,3000,10)}${num('release','Turn off by (ms)',d.release,50,1500,10)}</div></details>
-    </section>${bar('<small>Changing sensors resets virtual leads.</small>',btn('page:Parts','See parts','right','dg-out')+btn('plan','Preview rule','tune','dg-primary'))}`)
+    </section>${bar('<small>Changing sensors resets virtual leads.</small>',(pendingEdit(u)?btn('reset-brief','Reset changes','','dg-light'):'')+btn('page:Parts','See parts','right','dg-out')+btn('plan','Preview rule','tune','dg-primary'))}`)
 }
 function partsPage(u){
  const f=product(u),data=stock(f,u.build),n=u.build.count
@@ -82,30 +82,22 @@ function simulationPage(u){
     <div><div class="dg-photo">${photograph(d,q,'demo')}</div>
     <div class="dg-device"><b>${esc(outputStatus(f,q))}</b><em>${q.ms} ms</em></div></div>
     <div>${inputs(u)}</div></div>`
- const comparison=u.trial?.replay&&rec?trialTrace(u):''
+ const comparison=u.trial?.replay&&rec
+ const tests=btn('tests','Saved tests'+(u.tests.length?' · '+u.tests.length:''),'check','dg-out')
  if(comparison)return page(u,bar(lead('Compare the change','Preview only. The saved design still drives the scope.'),btn('panel:guide','Review change','tune','dg-out'))+
-   comparison+'<div class="dg-big-scope">'+chart(u,true)+'</div>'+
+   compareInterval(u)+'<div class="dg-big-scope">'+chart(u,true)+'</div>'+tests+
    (fernInputBG(f)?btn('shifts','Vary sensor timing','graph','dg-out'):'')+
    pairs([['Current misses',err+' / 400'],['Proposed misses',u.trial.replay.errors.length+' / 400']]))
- return page(u,bar(lead('Simulation','Change a sensor to create a new input step.'),btn('code','Controller','code','dg-out'))+
+ return page(u,bar(lead('Simulation','Change a sensor to create a new input step.'),tests+btn('code','Controller','code','dg-out'))+
    card+`<div class="dg-choice"><div class="dg-seg">${btn('mode:hands','Manual','',on(f.mode==='hands'))}${btn('mode:sweep','Sequence','',on(f.mode==='sweep'))}${f.csv?btn('mode:recorded',f.csv.want?'Goal':'Trace','',on(rec)):''}</div>
     <span class="dg-grow"></span>${btn('sequence','Draw','edit','dg-light')}${btn('signals','Signals','folder','dg-light')}</div>
     <div class="dg-big-scope">${chart(u,true)}</div>
-    ${comparison}
+    ${compareInterval(u)}
     ${miss?`<div class="dg-fault">${icon('warn',20)}<div><b>${err} of 400 samples differ</b><small>First difference at ${goal.trace[goal.errors[0]].ms} ms</small></div>${btn('next-error','Next','forward','dg-out')}${btn('fit','Compare fix','tune','dg-primary')}</div>`:
        rec&&goal?`<div class="dg-good">${icon('check')} All 400 nominal samples match. ${btn('review','Check tolerances','right','dg-out')}</div>`:''}
     ${section('At this sample',pairs([...d.lanes.map((l,i)=>[describeLaneF(l),q.volts[i].toFixed(4)+' V · '+(q.gates[i]?'true':'false')]),['Condition held',q.held+' / '+d.wait+' ms'],...(rec&&goal?[['Requested state',f.csv.rows[f.at].want?'High':'Low']]:[])]))}
     ${fernInputBG(f)?btn('shifts','Try 425 timing cases','graph','dg-out'):''}
     ${links([['Advanced timeline','classic:timeline'],['Teach by example','classic:teach'],['Probe lab','classic:probe'],['Export CSV','download:csv']],'dg-out')}`)
-}
-function trialTrace(u){
- const f=product(u),p=u.trial
- const t=target(f)
- if(!t?.errors.length)return ''
- const j=t.errors[0],start=clip(j-10,0,377)
- const rows=[['Goal',f.csv.rows.map(v=>v.want)],['Now',t.trace.map(v=>+v.on)],['Trial',p.replay.trace.map(v=>+v.on)]]
- return `<div class="dg-trace-compare"><div class="dg-between"><b>First difference</b><em>${(start+1)*10} – ${(start+23)*10} ms</em></div>
- ${rows.map(([name,bits])=>`<div class="dg-trace-row"><span>${name}</span>${bits.slice(start,start+23).map((v,n)=>`<i class="${v?'dg-high':''} ${v!==rows[0][1][start+n]?'dg-off':''}" title="${(start+n+1)*10} ms · ${v?'High':'Low'}"></i>`).join('')}</div>`).join('')}<small>Each cell is 10 ms. Orange cells differ from the goal.</small></div>`
 }
 function releasePage(u){
  const f=product(u),b=boardForF(f),r=currentReview(u),fit=caseBG(f)
@@ -114,12 +106,14 @@ function releasePage(u){
  const rows=r?r.results.map(v=>`<button type="button" data-do="finding:${v.key}" class="dg-finding"><span class="dg-badge ${v.passed===false?'amber':v.passed===null?'gray':''}">${icon(v.passed===null?'minus':v.passed?'check':'warn')}</span><span><b>${esc(v.title)}</b><small>${esc(v.detail)}</small></span>${icon('next')}</button>`).join(''):''
  return page(u,bar(lead(title,detail),(r?.pass?btn('download:packet','Download ZIP','save','dg-primary'):'')+btn('review',r?'Check again':'Review design','check',r?.pass?'dg-out':'dg-primary'))+
     `<div class="dg-review-card">${miniBoard(f.d)}<div><h3>${esc(f.d.name)} · r${f.rev}</h3>${pairs([['Input board',sizeOf(b)],['Parts',b.parts.length],['Copper',round(b.length,2)+' mm'],['Case',round(fit.outerW)+' × '+round(fit.outerH)+' mm']])}</div></div>
+    ${pendingEdit(u)?`<section class="rg-pending">${line('Changes are waiting','edit')}<p>Apply or discard the proposed changes to review this design.</p>${u.trial?btn('panel:guide','Show preview','tune','dg-out'):btn('page:Brief','Open brief','edit','dg-out')}</section>`:''}
     ${rows}
+    ${studyCard(u,r)}
     <section class="dg-section">${line('Draft files','folder')}
      <p>KiCad, controller source, SPICE, case study, editable project and check results. Only the filter board is laid out. Virtual sensors and the controller stay in the simulator.</p>
      ${btn('download:packet','Download review ZIP','save','dg-primary',!r||!r.pass||!b.passed)}
      ${r&&!r.pass?'<small>Resolve failed checks before creating the complete package. You can always save the design.</small>':''}
      <p>${icon('info')} Simulation only. Hardware, contact sensing, interlocks and physical dimensions still need testing. This draft gives no permission to power a board.</p>
      ${links([['Save design','save','save'],['Code','code','code'],['Budget','download:bom'],['SPICE '+refLetter(f.lane),'download:input'],['Signals','download:vcd'],...(!fit.issues.length?[['Tray STL','download:tray'],['Cover STL','download:cover']]:[])],'dg-out')}
-    </section>${section('Build and debug',links([['Assembly guide','practice','grid'],['Find a fault','classic:debug','repair'],['AD2 records','classic:records','graph']],'dg-out'))}`)
+    </section>${section('Build and debug',links([['Assembly guide','practice','grid'],['Find a fault','classic:debug','repair'],['Bench & AD2','lab:launch','graph'],['Saved tests','tests','check']],'dg-out'))}`)
 }

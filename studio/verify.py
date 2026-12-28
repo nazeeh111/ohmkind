@@ -49,19 +49,33 @@ def verify(native=False, parent=False):
             'Remote dependency in the standalone simulator')
     execute([*PY,'studio/build.py','--check'])
     execute([*PY,'revd/checks/handoff.py'])
-    for name in ['flow','bench','mesh','mount','frames','replay']:
+    for name in ['design','station','regression','cli','imports','chronology','response-analysis',
+                 'flow','bench','mesh','mount','frames','replay']:
         print('Running '+name,flush=True)
         output = execute(['node','studio/checks/'+name+'.cjs'])
-        if name in ('frames','flow'):
+        if name in ('design','frames','flow','station','regression','cli'):
             require(json.loads(output) == checks[name], 'Results changed for '+name)
+        if name in ('bench','mesh','imports','chronology','response-analysis'):
+            require(output == checks[name], 'Results changed for '+name)
+        if name == 'mount':
+            require(output.splitlines() == checks['eventTests'], 'Changed keyboard or guided journeys')
+        if name == 'flow':
+            # flow.cjs compares each row with this independent, frozen table.
+            require(checks['holdout'] == dict(source='revf/data/timing.json',checkedAllRows=True,
+                    runs=425,exact=271,within10ms=425,disagreedSamples=170), 'Timing claims changed')
         if name == 'replay':
             result = json.loads(output)
             for key, value in checks['replay'].items():
                 if key not in ('p50ms','p95ms'):
                     require(result[key] == value, 'Replay changed '+key)
     exported = json.loads(execute([*PY,'studio/checks/export.py',*(['--native'] if native else [])]))
-    for key in ('archiveSHA256','entries','cppTicks','badInputsRejected','physical'):
+    for key in ('archiveSHA256','entries','cppTicks','badInputsRejected','physical','designer'):
         require(exported[key] == checks['archive'][key], 'Review files changed at '+key)
+    if native:
+        require(exported['native']['findings'] == checks['archive']['native']['findings'] == {'erc':0,'drc':0},
+                'CAD findings changed')
+        require(not exported['native']['factoryChecks'] and not checks['archive']['native']['factoryChecks'],
+                'No factory checks were performed')
     if parent:
         execute([*PY,'revf/verify.py'])
     print('BenchGuide checked. No board, instrument, interlock or person tested.')

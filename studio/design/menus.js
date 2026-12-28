@@ -1,5 +1,6 @@
 const drawers={
- project:'Your project',new:'What would you like to build?',tools:'All tools',history:'Revision history',commands:'Using BenchGuide',
+ start:'Start here',
+ tests:'Saved tests',circuits:'Circuit bench',labfiles:'Bench files',project:'Your project',new:'What would you like to build?',tools:'All tools',history:'Revision history',commands:'Using BenchGuide',
  open:'Open a project or circuit',code:'Controller source',inputs:'Try the sensors',reviewFile:'Review this import',save:'Save your work',
  views:'Choose a board view',sequence:'Draw a signal',shifts:'Vary sensor timing',signals:'Input signals',patch:'Restart wiring?',puzzles:'Diagnose a fault',learn:'Find a part'
 }
@@ -21,12 +22,15 @@ function catalog(u){
  ['Review & export','page:Release','check','Check the draft and save files'],
  ['Find a part','learn','aperture','Practice on your board']
  ])+line('Measure and repair')+toolList([
- ['Bench & AD2','classic:lab','graph','Assembly and capture tools'],
+ ['Bench & AD2','lab:launch','graph','Trace contact, connectivity and signals'],
+ ['Circuit examples','lab:drawer','folder','Try a design or a repair replay'],
+ ['Instrument workbench','classic:lab','tune','Advanced tools and file formats'],
  ['Review evidence','classic:records','log','Inspect separate observations'],
  ['Find a fault','classic:debug','repair','Diagnose and verify repairs'],
  ['Probe lab','classic:probe','aperture','Signal and load comparisons'],
  ['Component tester','walk:tester','tune','Virtual measurements'],
- ['Circuit import','classic:open','folder','SPICE, ASC and KiCad'],
+ ['Circuit import','open','folder','SPICE, ASC and KiCad'],
+ ['Saved tests','tests','check','Replay your recordings on each new revision'],
  ['Sequence editor','sequence','graph','Make an input trace'],
  ['Teach by example','classic:teach','book','Specify desired outputs'],
  ['Filter choices','classic:stock','res','Match available parts'],
@@ -46,7 +50,7 @@ function gallery(u){
 }
 function identity(u){
  const f=product(u)
- return toolList([['New project','new','plus','Describe an idea or choose an example'],['Open file','open','folder','Design, circuit or signal'],['Save locally','save','save','Get a portable project file'],['Rename or edit','page:Brief','edit',f.d.name],['Review history','history','clock',f.past.length+' previous design edits'],['Classic workbench','classic:bench','grid','Original view and instrument tools']])+
+ return toolList([['Start here','start','aperture','Try a guided project'],['New project','new','plus','Describe an idea or choose an example'],['Open file','open','folder','Design, circuit or signal'],['Save locally','save','save','Get a portable project file'],['Rename or edit','page:Brief','edit',f.d.name],['Review history','history','clock',f.past.length+' previous design edits'],['Classic workbench','classic:bench','grid','Original view and instrument tools']])+
    (u.older.length?line('Also open this session')+toolList(u.older.map((o,i)=>[o.f.d.name,'older:'+i,'board','Revision '+o.f.rev]).reverse()):'')+
    '<p class="dg-sub">This session lives in memory. Save a file before reloading. The last eight projects stay in the menu during this session.</p>'
 }
@@ -56,15 +60,25 @@ function history(u){
  ${section('Revision '+f.rev,`<p>${esc(sentenceF(f.d))}</p>`)}
  ${f.past.length?toolList(f.past.map((v,i)=>[v.why,'restore:'+i,'clock','Preview the design before this edit']).reverse()):'<p>No previous edits in this project.</p>'}`
 }
-function commands(){
+function commands(u){
  return `<p>BenchGuide runs the circuits and parses requests on this device. The guide uses a small set of rules. Your prompts stay in this tab.</p>
  ${line('Try a request') }${links([['Why C1?','example:why'],['Move R1 right','example:move'],['Set R1 to 15k and wait 180 ms','example:value'],['How much does it cost?','example:budget'],['Shorten the layout','example:shorten']],'dg-chip')}
  ${section('Shortcuts',pairs([['Design stages','1 – 6'],['Run or pause','Space'],['Find a tool','⌘ / Ctrl + K'],['Save design','⌘ / Ctrl + S'],['Undo / redo','⌘ / Ctrl + Z / ⇧ Z'],['Toggle the guide','G'],['Close a dialog or cancel a wire','Esc'],['Canvas orbit or pan','Arrow keys'],['Zoom or fit','+ / − / Home']]))}
+ ${btn('shortcuts',u.noKeys?'Enable single-key shortcuts':'Disable single-key shortcuts','keyboard','dg-out')}
+ <small>Only for this tab. You can still use shortcuts with Ctrl or ⌘.</small>
  <p>On the board, drag to orbit or Shift-drag to pan. The mouse wheel zooms. In Copper, drag a part or use placement arrows in Inspect. Select two sockets in Wire to connect them.</p>
  ${btn('classic:help','Workbench guide','book','dg-out')}`
 }
 function importSummary(u){
  const q=u.imported
+ if(q?.candidate){
+    const w=q.candidate,d=w.d,info=benchFactsE(w)
+    return `<h3>${esc(q.name)}</h3>
+     ${pairs([['Source',d.format],['Parts',d.parts.length],['Networks',d.nets.length],['Planned holes',w.plan.keys.length],['Output',d.out||'Not selected'],['Plan',info.planned?'Equivalent':'Review needed']])}
+     <p>${q.kind==='attach'?'This survey will be checked against the selected circuit and its earlier revisions.':w.waitingE?'A fresh survey is still required.':w.readOnly?'Imported record. The original instrument and calibration remain unverified.':'Open a separate bench for this circuit. Placing a part does not verify contact.'}</p>
+     <pre>${esc(d.normalized)}</pre>
+     <div class="dg-actions">${btn('confirm-file',q.kind==='attach'?'Attach survey':'Open circuit bench','right','dg-primary',!info.planned)}${btn('close','Cancel')}</div>`
+ }
  const detail=q.project?sentenceF(q.project.f.d):q.kind==='csv'?q.driver.points.length+' rows. Values repeat between rows. '+(q.driver.want?'Includes a target.':'No requested output.'):'The workbench will parse the circuit or observation and show the review before adoption.'
  return `<h3>${esc(q.name)}</h3><p>${esc(detail)}</p>
  <p class="dg-sub">${q.project?'Opens a local copy. Previous checks and conversation do not transfer.':q.kind==='csv'?'Replaces the current input trace. Save the design first to keep both.':'This file stays on your device.'}</p>
@@ -73,11 +87,14 @@ function importSummary(u){
 function modalContent(u){
  const f=product(u)
  switch(u.modal){
+    case 'circuits':return labProjectList(u)
+    case 'labfiles':return labFiles(assessedLab(currentLab(u)))
     case 'project':return identity(u)
     case 'new':return gallery(u)
     case 'history':return history(u)
-    case 'commands':return commands()
+    case 'commands':return commands(u)
     case 'puzzles':return cases(u)
+    case 'tests':return savedTests(u)
     case 'sequence':return editSequence(u)
     case 'views':return toolList(views.map((k,i)=>[viewName(k),'view:'+k,['patch','board','tree','shell','box','wire','grid'][i]]))
     case 'shifts':return timingGrid(u)
@@ -99,15 +116,17 @@ function modalContent(u){
       ['Download offline app','offline','bottom','The simulator without your project'],
       ['More formats','classic:files','folder','Project, SPICE, C++ and reports']
      ])+'<p class="dg-sub">Saved designs include the input trace and any project note. They exclude chat, attached observations, approvals and physical evidence. Keep evidence files separately.</p>'
-    case 'open':return `<p>Drop one local file here or select it from your device. Nothing is uploaded.</p>
-     <div class="dg-file">${icon('folder',34)}${btn('file','Choose a file','','dg-primary')}<small>Design JSON · signal CSV · SPICE · LTspice ASC · KiCad<br>Up to 8 MB</small></div>
+    case 'open':return `<p>${u.lab?.attachment?'Select a converted survey with the same circuit, output and fixture. An old recording cannot verify an edit.':'Drop one local file here or select it from your device. Nothing is uploaded.'}</p>
+     ${u.lab?.attachment?'':labeled('Output node for a circuit (optional)',inp('outNode','Output node',u.outNode||'','maxlength="48" placeholder="Auto-detect"'))}
+     <div class="dg-file">${icon('folder',34)}${btn('file','Choose a file','','dg-primary')}<small>${u.lab?.attachment?'BenchGuide survey JSON':'Project or survey JSON · CSV · SPICE · LTspice ASC · KiCad netlist'}<br>Up to 8 MB</small></div>
      ${line('Paste a circuit or trace')}
      <textarea data-field="paste" aria-label="Circuit or trace" rows="5" spellcheck="false" placeholder="Paste a SPICE netlist or CSV here">${esc(u.paste||'')}</textarea>
-     <div class="dg-actions">${btn('review-text','Review text','right','dg-out')}${btn('classic:open','More import options','folder')}</div>`
+     <div class="dg-actions">${btn('review-text','Review text','right','dg-out')}${u.lab?.attachment?'':btn('classic:open','More import options','folder')}</div>`
     default:throw Error('Choose a tool from the menu.')
  }
 }
 function dialog(u){
+ if(u.modal==='start')return `<div class="dg-scrim"><section class="dg-modal hs-dialog" role="dialog" aria-modal="true" aria-labelledby="dg-title">${studioHome(u)}</section></div>`
  const wide=['new','tools','code','sequence'].includes(u.modal)
  return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${wide?'dg-roomy':''}">
  <div class="dg-bar"><h2 id="dg-title">${esc(drawers[u.modal])}</h2>${mini('close','x','Close dialog')}</div>

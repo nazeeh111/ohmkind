@@ -1,0 +1,186 @@
+#!/usr/bin/env node
+'use strict'
+
+// The application and its release gate live in the shipped designer. Only
+// fixed action names cross this boundary. Guide requests remain plain text.
+const fs = require('node:fs')
+const { parseArgs } = require('node:util')
+const { createHash } = require('node:crypto')
+const api = require('./api.cjs')
+const dock = api.DockBG
+const presets = api.presetsF.map(([id]) => id)
+const help = `BenchGuide · local simulation
+  node studio/cli.cjs preview|check|package [options]
+
+  --preset ID       ${presets.join(', ')} (default fern)
+  --project FILE    Open a local project instead of a preset
+  --signal FILE     Load a sensor CSV after opening the project
+  --command TEXT    Preview a Guide edit. Repeat with --apply
+  --stdin           Read Guide edits from stdin, one per line
+  --apply           Accept the proposed edits in memory
+  --out FILE        Create a new design JSON (preview) or ZIP (package)
+  --json            Report as JSON. For package, also supply --out
+
+check and package run a fresh simulation review. Without --out, package
+writes ZIP bytes to piped stdout. See studio/CLI.md for examples.
+`
+
+class Failure extends Error {
+  constructor(status, message) { super(message); this.status = status }
+}
+function usage(message) { throw new Failure(2, message) }
+function reject(message) { throw new Failure(3, message) }
+function io(message, error) { throw new Failure(4, message + (error?.code ? ' (' + error.code + ')' : '')) }
+function clean(text) {
+  return String(text).replace(/[\x00-\x1f\x7f-\x9f\u2028-\u202e\u2066-\u2069]/g, ' ')
+}
+function options(args) {
+  const str = {type: 'string'}, bool = {type: 'boolean'}
+  let parsed
+  try {
+    parsed = parseArgs({args, allowPositionals: true, tokens: true, options: {
+      preset: str, project: str, signal: str, command: {...str, multiple: true},
+      stdin: bool, apply: bool, out: str, json: bool, help: {...bool, short: 'h'}
+    }})
+  } catch (e) { usage(e.message) }
+  const {values: v, positionals, tokens} = parsed
+  if (v.help) return v
+  const seen = new Set()
+  for (const t of tokens) if (t.kind === 'option') {
+    if (seen.has(t.name) && t.name !== 'command') usage('Repeated --' + t.name)
+    if (t.value === '') usage('Empty --' + t.name)
+    seen.add(t.name)
+  }
+  const [mode] = positionals
+  if (positionals.length !== 1 || !['preview', 'check', 'package'].includes(mode))
+    usage('Choose preview, check or package. See --help.')
+  if (v.project && v.preset) usage('Choose either --project or --preset.')
+  if (v.preset && !presets.includes(v.preset)) usage('Choose a preset from ' + presets.join(', ') + '.')
+  if (v.stdin && v.command) usage('Choose either --stdin or --command.')
+  if (v.apply && !v.stdin && !v.command) usage('Supply edits with --apply.')
+  if ((v.stdin || v.command) && !v.apply && (mode !== 'preview' || v.out))
+    usage('Inspect a single proposal with preview or add --apply to accept edits.')
+  if (mode === 'check' && v.out) usage('Use preview to save a design or package to save a ZIP.')
+  if (mode === 'package' && !v.out && (v.json || process.stdout.isTTY))
+    usage('Provide --out NEW.zip or pipe binary stdout without --json.')
+  return {...v, mode}
+}
+
+async function read(file, limit) {
+  const chunks = []
+  let bytes = 0
+  try {
+    if (file && !fs.lstatSync(file).isFile()) reject('Choose a regular input file.')
+    const stream = file ? fs.createReadStream(file, {
+      flags: fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW | fs.constants.O_NONBLOCK
+    }) : process.stdin
+    for await (const chunk of stream) {
+      bytes += chunk.length
+      if (bytes > limit) reject('Input exceeds ' + limit + ' bytes.')
+      chunks.push(chunk)
+    }
+  } catch (e) {
+    if (e instanceof Failure) throw e
+    io('Cannot read ' + (file || 'stdin'), e)
+  }
+  try { return new TextDecoder('utf-8', {fatal: true}).decode(Buffer.concat(chunks)) }
+  catch { reject('Use UTF-8 text.') }
+}
+
+async function load(u, file, kind) {
+  const text = await read(file, 8_000_000)
+  try {
+    dock.importData(u, text, kind === 'project' ? 'design.json' : 'signal.csv')
+    if (kind === 'project' ? !u.imported?.project : u.imported?.kind !== 'csv')
+      reject('Expected a supported ' + (kind === 'project' ? 'project JSON.' : 'sensor CSV.'))
+    dock.action(u, 'confirm-file')
+  } catch (e) { reject('Invalid ' + kind + '. ' + e.message) }
+}
+
+async function edits(u, v) {
+  const lines = v.stdin ? (await read(null, 16_384)).split(/\r?\n/).filter(s => s.trim()) : v.command
+  if (!lines) return []
+  if (!lines.length || lines.length > 16) reject('Supply one to 16 edits.')
+  if (!v.apply && lines.length !== 1) usage('Preview one edit at a time or use --apply.')
+  return lines.map((text, i) => {
+    try {
+      if (!text.trim() || text.length > 240 || clean(text) !== text)
+        reject('Use one line of up to 240 characters.')
+      dock.talk(u, text)
+      const p = u.trial
+      if (!p) {
+        const reply = u.chat.at(-1)
+        reject('No proposed design change.' + (reply && !reply.me ? ' ' + reply.text : ''))
+      }
+      const result = {kind: p.kind, label: p.label, changes: p.change, next: p.next,
+        goalMismatches: p.replay?.errors.length ?? null, applied: !!v.apply}
+      if (v.apply) dock.action(u, 'accept')
+      return result
+    } catch (e) { reject('Edit ' + (i + 1) + '. ' + e.message) }
+  })
+}
+
+function save(file, data) {
+  // Exclusive creation also refuses a dangling symlink at the destination.
+  try { fs.writeFileSync(file, data, {flag: 'wx', mode: 0o600}) }
+  catch (e) { io('Cannot create ' + file, e) }
+  return {bytes: Buffer.byteLength(data), sha256: createHash('sha256').update(data).digest('hex')}
+}
+function describe(report) {
+  const {design, revision, goal, review, artifact} = report
+  const lines = [design.name + ' · revision ' + revision + ' · simulation only',
+    design.lanes.map((l,i) => `${l.id} R${i+1} ${l.r} Ω C${i+1} ${l.c} nF`).join(' · '),
+    `${design.output} · wait ${design.wait} ms · ` + (goal ? goal.mismatches + ' goal mismatches' : 'no recorded goal')]
+  for (const edit of report.edits) {
+    lines.push((edit.applied ? 'Applied ' : 'Proposed ') + edit.label)
+    for (const c of edit.changes) lines.push(`  ${c.label}   ${c.from} → ${c.to}`)
+    if (edit.goalMismatches !== null) lines.push('  Goal mismatches after edit   ' + edit.goalMismatches)
+  }
+  if (review) for (const r of review.results)
+    lines.push((r.passed === null ? 'SKIP' : r.passed ? 'PASS' : 'FAIL') + '  ' + r.title + ' · ' + r.detail)
+  if (review?.study) {
+    const {exact,total,within10ms} = review.study
+    lines.push(`Independent timing study · ${exact}/${total} exact, ${within10ms}/${total} within 10 ms`)
+  }
+  if (artifact) lines.push('Saved ' + artifact.bytes + ' bytes · SHA-256 ' + artifact.sha256)
+  return lines.map(clean).join('\n') + '\n'
+}
+
+async function main(args) {
+  const v = options(args)
+  if (v.help) return process.stdout.write(help)
+  const u = dock.fresh(api.start(v.preset || 'fern'))
+  if (v.project) await load(u, v.project, 'project')
+  if (v.signal) await load(u, v.signal, 'signal')
+  const changes = await edits(u, v)
+  const f = dock.product(u), target = dock.activeTarget(f)
+  const goal = target && {samples: target.trace.length, mismatches: target.errors.length,
+    firstMismatchMs: target.trace[target.errors[0]]?.ms ?? null}
+  const report = {ok: true, mode: v.mode, simulation: true, physical: false, revision: f.rev,
+    design: f.d, goal, edits: changes, review: null, artifact: null}
+  if (v.mode !== 'preview') {
+    dock.action(u, 'review')
+    const {pass, results, study, practice, named} = dock.currentReview(u)
+    report.review = {pass, results, study, practice, named}
+    report.ok = pass
+    if (!pass) process.exitCode = 1
+  }
+  if (v.mode === 'package' && report.ok) {
+    const {body} = dock.action(u, 'download:packet').file
+    if (!v.out) return process.stdout.write(body)
+    report.artifact = save(v.out, body)
+  } else if (v.mode === 'preview' && v.out) {
+    report.artifact = save(v.out, dock.portable(u).body)
+  }
+  const out = v.mode === 'package' && !v.out ? process.stderr : process.stdout
+  out.write(v.json ? JSON.stringify(report) + '\n' : describe(report))
+}
+
+process.stdout.on('error', () => { process.exitCode = 4 })
+main(process.argv.slice(2)).catch(e => {
+  const status = e.status || 70
+  const message = clean(e.message)
+  process.exitCode = status
+  process.stderr.write(process.argv.slice(2).includes('--json')
+    ? JSON.stringify({ok: false, status, error: message}) + '\n' : 'BenchGuide · ' + message + '\n')
+})

@@ -1,0 +1,177 @@
+// A saved test is an input, a goal and a declared acceptance rule. Replay it
+// on every revision. Never accept stored results or use other tests to fit.
+const benchTestModel='BG-RC-10ms-v1'
+function validateTests(data){
+ requireBG(Array.isArray(data)&&data.length<=8,'Save up to eight named tests per design.')
+ const names=new Set()
+ for(const test of data){
+    checkKeysF(test,['model','name','inputs','csv','limit'],'saved test')
+    cleanTextF(test.name,48,'the test name')
+    requireBG(!names.has(test.name.toLowerCase()),'Choose a different name for each test.')
+    names.add(test.name.toLowerCase())
+    requireBG(test.model===benchTestModel&&[0,10].includes(test.limit),'Choose exact edges or a 10 ms tolerance.')
+    requireBG(Array.isArray(test.inputs)&&[1,2].includes(test.inputs.length)&&test.inputs.every(k=>typeof k==='string'&&Object.hasOwn(inputsF,k)),'Unknown test input.')
+    const driver=parseDriveF(test.csv,{lanes:test.inputs.map(id=>laneF(id))})
+    requireBG(driver.want,'A saved test needs a desired output.')
+ }
+ return copyF(data)
+}
+function toggleTimes(bits){
+ const edges=[]
+ for(let i=1;i<bits.length;i++)if(bits[i]!==bits[i-1])edges.push((i+1)*10)
+ return edges
+}
+function measureEdges(trace,rows){
+ const actual=trace.map(q=>Number(q.on)),goal=rows.map(q=>q.want)
+ const a=toggleTimes(actual),b=toggleTimes(goal)
+ const comparable=a.length===b.length&&actual[0]===goal[0]
+ const errors=actual.flatMap((v,j)=>v!==goal[j]?[j]:[])
+ const mismatches=errors.length
+ const peak=comparable?Math.max(0,...a.map((v,i)=>Math.abs(v-b[i]))):null
+ return {mismatches,first:errors.length?trace[errors[0]].ms:null,peak,actual:a,desired:b}
+}
+function edgeNear(trace,rows,index){
+ const sameAt=j=>Number(trace[j].on)===rows[j].want
+ if(!trace[index]||sameAt(index))return null
+ let lo=index,hi=index
+ while(lo>0&&!sameAt(lo-1))lo--
+ while(hi<trace.length&&!sameAt(hi))hi++
+ if(!lo||hi===trace.length)return null
+ // Pair only isolated, same-direction transitions. Ignore pulses where a
+ // channel changes twice or both channels switch together during the gap.
+ const actual=[],goal=[]
+ for(let j=lo;j<=hi;j++){
+   if(trace[j].on!==trace[j-1].on)actual.push(j)
+   if(rows[j].want!==rows[j-1].want)goal.push(j)
+ }
+ if(actual.length!==1||goal.length!==1)return null
+ const time=i=>trace[i].ms
+ return {current:time(actual[0]),target:time(goal[0]),offset:time(actual[0])-time(goal[0]),on:!!trace[actual[0]].on}
+}
+function scoreTest(d,test){
+ if(!same(test.inputs,d.lanes.map(l=>l.id)))return {name:test.name,compatible:false,pass:false}
+ const input=parseDriveF(test.csv,d),corners=combinationsF(d)
+ const results=corners.map((corner,i)=>{
+   const trace=simulationF(d,400,(lane,j)=>input.rows[j].input[lane],corner,true)
+   const {mismatches,first,peak}=measureEdges(trace,input.rows)
+   const pass=peak!=null&&peak<=test.limit
+   return {corner,first,mismatches,peak,pass,index:i}
+ })
+ const misses=results.filter(v=>!v.pass)
+ return {name:test.name,compatible:true,pass:!misses.length,limit:test.limit,settings:results.length,
+    passed:results.length-misses.length,nominal:results[0],firstFailure:misses[0]||null,
+    exact:results.filter(t=>!t.mismatches).length,results}
+}
+function testResults(u,d=product(u).d){
+ const tests=u.tests||[]
+ if(!tests.length)return []
+ if(u.testCache?.d===d&&tests===u.testCache.tests)return u.testCache.rows
+ const rows=tests.map(t=>scoreTest(d,t))
+ u.testCache={d,tests,rows}
+ return rows
+}
+function proofSummary(f){
+ if(!fernInputBG(f))return null
+ const a=stateBG(f)
+ if(a.stress?.key!==stampF(f.d))a.stress=testShiftBG(f.d)
+ const z=a.stress
+ return {scope:'Separate shifts of light start and end, 17 parameter settings per pair',
+    total:z.total,exact:z.exact,within10ms:z.within,missedSamples:z.missed,worstEdgeMs:z.worst,
+    allSettings:z.cells.filter(cell=>cell.count===z.corners.length).length,pairs:z.cells.length}
+}
+function exerciseSummary(f){
+ return f.d.lanes.map((lane,i)=>{
+    const stage=f.boards?.[i]
+    if(!stage||stage.source!==deckF(lane))return {lane:refLetter(i),status:'No current practice scan'}
+    const w=currentE(stage.u).s.w,facts=benchFactsE(w)
+    return {lane:refLetter(i),revision:w.rev,placed:Object.keys(w.placed).length,physical:false,
+       status:facts.current?'Simulation · '+facts.finding:'No current practice scan',
+       occupied:facts.occupied,contacts:facts.current?facts.good:null,connected:facts.current?facts.matched:null,
+       identities:facts.current?facts.identities:null}
+ })
+}
+function testAction(u,op,x){
+ const f=product(u)
+ if(op==='tests'){
+   u.testName='Test '+(u.tests.length+1)
+   u.testLimit=0;u.modal='tests'
+ }else if(op==='add-test'){
+   requireBG(f.csv?.want&&f.mode==='recorded','Select a recording with a goal or draw one first.')
+   const test={name:String(u.testName||'').trim(),csv:f.csv.text,inputs:f.d.lanes.map(l=>l.id),model:benchTestModel,limit:u.testLimit}
+   u.tests=validateTests([...u.tests,test])
+   u.check=null;u.testName='Test '+(u.tests.length+1)
+ }else if(op==='test-limit')u.testLimit=+x
+ else if(op==='remove-test'){
+    requireBG(u.tests[x],'Select a test from this project.')
+    u.lastTest=u.tests[x];u.tests=u.tests.filter((_,i)=>i!==Number(x));u.check=null
+ }else if(op==='restore-test'){
+    requireBG(u.lastTest,'No recent test to restore.')
+    u.tests=validateTests([...u.tests,u.lastTest]);u.lastTest=null;u.check=null
+ }else if(op==='inspect-test'){
+    const t=u.tests[x],r=testResults(u)[x]
+    requireBG(r?.compatible,'This test uses different inputs. Restore those sensors before replaying.')
+    commitDrive(u,t.csv,t.name)
+    setAtF(f,r.nominal.first==null?0:r.nominal.first/10-1);u.scope='logic'
+ }
+}
+function studyCard(u,report){
+ const p=report?.study
+ if(!p)return ''
+ return `<section class="rg-study">
+   ${bar(line('Beyond the recording','graph'),btn('shifts','See variations','right','dg-out'))}
+   <p>We shifted when the light changes relative to the soil reading. Each timing pair was tested at 17 settings for resistance and capacitance.</p>
+   <div class="rg-figures">${[[p.exact,'Exact matches'],[p.within10ms,'Within 10 ms'],[p.allSettings,'Timing pairs exact at all settings']].map(([n,k],i)=>`<div><strong>${n} <em>/ ${i===2?p.pairs:p.total}</em></strong><span>${k}</span></div>`).join('')}</div>
+   <small>${p.worstEdgeMs==null?'Some runs do not have the two expected transitions.':'Largest timing difference was '+p.worstEdgeMs+' ms.'} This separate simulation is informational. Save a test to require a timing limit.</small>
+ </section>`
+}
+function savedTests(u){
+ const f=product(u),q=testResults(u),trial=u.trial&&testResults(u,u.trial.next)
+ const rows=q.map((r,i)=>{
+    const t=u.tests[i],bad=r.firstFailure,delta=trial?.[i]
+    const corner=bad?.corner.map(([a,b],n)=>'R'+(n+1)+' '+(a===0?'nominal':a>0?'+1%':'−1%')+' · C'+(n+1)+' '+(b===0?'nominal':b>0?'+10%':'−10%')).join(', ')
+    const feedback=r.compatible?`<p>${r.passed} of ${r.settings} settings meet ${t.limit?'the 10 ms allowance':'the exact goal'}. ${r.nominal.mismatches} nominal samples differ.</p>
+       ${bad?`<small>First failing setting · ${esc(corner)}. First difference at ${bad.first} ms.</small>`:''}
+       ${delta?`<p>Preview · ${delta.compatible?delta.passed+' of '+delta.settings+' settings meet the goal.':'Different sensors.'}</p>`:''}`:
+       '<p>Input channels changed. Restore the sensors or remove this test.</p>'
+    return `<article class="rg-test">${bar(line(r.name,r.pass?'check':'warn'),mini('remove-test:'+i,'minus','Remove '+r.name))}
+      ${feedback}${btn('inspect-test:'+i,'Replay nominal input','graph','dg-light',!r.compatible||!!u.trial)}
+    </article>`
+ }).join('')
+ return `<p>Keep more than one signal. Each test checks the nominal circuit and every modeled resistance and capacitance limit. Every saved test must pass before a draft ZIP can be exported.</p>
+    ${rows}${u.lastTest?btn('restore-test','Restore '+u.lastTest.name,'undo','dg-out'):''}
+    ${f.csv?.want&&f.mode==='recorded'?`<section class="dg-section">${line('Save current signal','plus')}
+      ${inp('testName','Test name',u.testName,'maxlength="48"')}
+      <div class="dg-seg">${btn('test-limit:0','Exact edges','',on(!u.testLimit))}${btn('test-limit:10','Within 10 ms','',on(!!u.testLimit))}</div>
+      <small>Same starting state and number of transitions required. Small shifts may be allowed at each edge.</small>
+      ${btn('add-test','Save and test','check','dg-primary',u.tests.length>=8)}</section>`:links([['Draw a goal','sequence','edit'],['Choose a signal','signals','folder']],'dg-out')}
+    ${u.tests.length&&!u.trial?btn('review','Check full design','check','dg-out'):''}`
+}
+function compareInterval(u){
+ const f=product(u)
+ if(!f.csv?.want||f.mode!=='recorded')return ''
+ const t=target(f),j=t.errors.includes(f.at)?f.at:t.errors[0]
+ if(j==null)return ''
+ const edge=edgeNear(t.trace,f.csv.rows,j)
+ const lo=clip(Math.round(j-8),0,373),hi=lo+27
+ const w=640,h=u.trial?.replay?145:104,g=new Canvas(w),x=j=>100+(j-lo)*19.3
+ const sample=t.trace[j].ms
+ const rows=[['Command',orange,t.trace.map(k=>+k.on)],['Goal','#c3d5e5',f.csv.rows.map(k=>k.want)]]
+ if(u.trial?.replay)rows.push(['Preview',green,u.trial.replay.trace.map(k=>+k.on)])
+ for(let n=lo;n<hi;n++){
+    g.line(x(n),3,x(n),h-19,'#37414d',.75)
+    if(t.errors.includes(n))g.rect(x(n),2,19.3,h-19,'#f88c3733')
+ }
+ for(const [i,[name,tint,values]] of rows.entries()){
+    const y=35+41*i
+    g.mid(46,y-12,name,13,tint,590)
+    let path=''
+    for(let n=lo;n<hi;n++)path+=(n===lo?'M'+x(n)+' ':'V')+(y-21*values[n])+'H'+x(n+1)
+    g.path(path,tint,2.4)
+ }
+ for(let j=lo;j<hi;j+=5)g.mid(x(j),h-8,(j+1)*10+' ms',11,dim,500,true)
+ if(f.at>=lo&&f.at<hi)g.line(x(f.at)+9.65,0,x(f.at)+9.65,h-20,light,1.5)
+ const note=edge?edge.current+' ms vs '+edge.target+' ms · '+Math.abs(edge.offset)+' ms '+(edge.offset>0?'late':'early'):'Different state at '+sample+' ms'
+ return `<section class="rg-edge">${bar(line(note,'graph'),btn('next-error','Next difference','forward','dg-light'))}
+    <div class="rg-chart">${stage(g,w,h,'edge')}</div>
+    <small>Each column is 10 ms. The orange band marks disagreements between the current model and the goal.</small></section>`
+}

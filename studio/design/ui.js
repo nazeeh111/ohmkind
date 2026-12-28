@@ -1,6 +1,7 @@
 // Native controls stay readable at browser zoom. Every gesture has a
 // keyboard or button equivalent in the same workspace.
 const paths={
+  keyboard:'M2 5h20v14H2zM5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M8 15h8',
   plus:'M12 5v14M5 12h14',minus:'M5 12h14',check:'m4 12 5 5L20 6',x:'M6 6l12 12M18 6 6 18',
   down:'m6 9 6 6 6-6',up:'m6 15 6-6 6 6',next:'m9 6 6 6-6 6',left:'m11 5-7 7 7 7M4 12h16',
   right:'m13 5 7 7-7 7M20 12H4',enter:'M12 20V4m-7 7 7-7 7 7',
@@ -59,12 +60,13 @@ const partIcon=p=>p.type==='resistor'?'res':p.type==='capacitor'?'cap':'board'
 function header(u){
  const f=product(u)
  return `<header class="dg-head"><div class="dg-project">
- <button type="button" class="dg-brand" data-do="project" aria-label="BenchGuide project menu">${brand}<b>BenchGuide</b></button>
+ <button type="button" class="dg-brand" data-do="start" aria-label="BenchGuide start screen" title="Start here">${brand}<b>BenchGuide</b></button>
  <button type="button" class="dg-name" data-do="project" aria-label="Projects, ${quote(f.d.name)}"><span>${esc(f.d.name)}</span>${icon('down',14)}</button>
  ${mini('new','plus','New project','dg-new')}</div>
  <nav aria-label="Design stages">${pages.map(v=>btn('page:'+v,v,'',on(u.page===v)).replace('<button ',u.page===v?'<button aria-current="page" ':'<button ')).join('')}</nav>
  <div class="dg-ops">${mini('undo','undo','Undo design change','dg-history',!f.past.length)}${mini('redo','redo','Redo design change','dg-history',!stateBG(f).redo.length)}
  ${mini('save','save','Save a local design','dg-headsave')}
+ ${btn('lab:launch','Bench','aperture','dg-lab-start',false,'Circuit assembly and AD2 evidence')}
  ${btn('run',u.running?'Pause':'Run',u.running?'pause':'play','dg-primary dg-start')}
  ${mini('tools','grid','All tools')}</div></header>`
 }
@@ -73,9 +75,9 @@ function footer(u){
  const pill=review?review.pass?'Checked in simulation':'Review findings':'Run checks'
  return `<footer class="dg-foot"><span class="dg-local"><i></i>Simulation only</span>
  ${btn('history','Revision '+f.rev,'clock','dg-flat')}
- ${btn('page:Parts',b.parts.length+' parts · '+dollars(stock(f,u.build).total),'','dg-flat dg-wide')}
+ ${btn('page:Parts',b.parts.length+' PCB parts · '+dollars(stock(f,u.build).total),'','dg-flat dg-wide')}
  <span class="dg-grow"></span>
- ${btn('classic:lab','Bench & AD2','graph','dg-flat dg-wide')}
+ ${btn('lab:drawer','Circuit examples','graph','dg-flat dg-wide')}
  ${btn('open','Import','folder','dg-flat dg-wide')}
  ${btn('review',pill,review?.pass?'check':'log','dg-flat dg-wide')}
  ${btn('commands','Shortcuts','help','dg-flat dg-wide')}
@@ -92,6 +94,7 @@ function tree(u){
  ${btn('practice','Breadboard','grid','dg-flat')}</aside>`
 }
 function render(u){
+ if(u.lab?.active)return stationLayout(u)
  const name=product(u).d.name
  const main=u.page==='Brief'?briefPage(u):u.page==='Parts'?partsPage(u):u.page==='Simulate'?simulationPage(u):u.page==='Release'?releasePage(u):surface(u)
  return `<div class="dg-shell${u.collapsed?' dg-hiddenpanel':''}${u.drawer?' dg-drawer':''}${u.focus?' dg-focus':''}">

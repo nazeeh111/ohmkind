@@ -534,6 +534,38 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
  .dg-compose textarea{height:55px}
  .dg-wirebar{max-height:none}
 }
+.rg-test,.rg-study,.rg-edge,.rg-pending{padding:15px 18px;background:#171e26;border:1px solid #34404e;border-radius:13px;min-width:0;margin-block:10px}
+.rg-test h3{overflow-wrap:anywhere;min-width:0}
+.rg-test p,.rg-study p{margin:9px 0;color:var(--pale)}
+.rg-test small,.rg-study small,.rg-edge small{display:block;line-height:1.55}
+.rg-test .dg-light{margin-top:10px}
+.rg-figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:17px 0}
+.rg-figures strong,.rg-figures span{display:block}
+.rg-figures span{color:var(--pale);font-size:13px}
+.rg-figures strong{font-size:27px;color:var(--mint);letter-spacing:-.035em}
+.rg-figures em{color:var(--pale)}
+.rg-pending{border-color:#8a623e}
+.rg-chart{width:100%;overflow-x:auto;margin:8px 0}
+.rg-chart svg{height:auto;min-width:500px}
+.rg-ticks{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;pointer-events:none;font-size:11px;color:#bac4d0;font-variant-numeric:tabular-nums}
+.rg-ticks span:not(:first-child):not(:last-child){width:0;display:flex;justify-content:center;white-space:nowrap}
+.dg-time{container-type:inline-size;min-width:0}
+.dg-time .dg-figure{height:calc(100% - 17px)}
+.dg-channels{grid-auto-rows:1fr}
+.bdg .dg-channels button{border:0;border-radius:4px;padding:0;background:none;min-height:0}
+.bdg .dg-channels button:hover,.bdg .dg-channels button[aria-pressed="true"]{background:#293846;box-shadow:0 0 0 3px #293846}
+.bdg .dg-channels button span{width:100%}
+@container(max-width:420px){.rg-ticks span:nth-child(even){display:none}}
+@container(max-width:195px){.rg-ticks span:nth-child(4n+3){display:none}}
+@media(max-width:600px){
+ .rg-study,.rg-edge,.rg-test{padding:11px 13px}
+ .rg-figures{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rg-figures div:last-child{grid-column:1/-1}
+ .rg-figures span{font-size:12px}
+ .rg-figures strong{font-size:22px}
+ .bdg .dg-plot:not(.large){height:107px}
+ .rg-edge .dg-between,.rg-study .dg-between{flex-wrap:wrap}
+}
 @media(prefers-reduced-motion:reduce){.bdg *{transition:none!important;animation:none!important}}
 @media(forced-colors:active){.bdg .is-on{outline:2px solid Highlight}.bdg .dg-b{border:1px solid ButtonText}.dg-figure{forced-color-adjust:none}}
 @media print{.dg-aside,.dg-head,.dg-foot,.dg-scrim{display:none}.dg-shell,.dg-split,.dg-center,.dg-document{height:auto;overflow:visible}}

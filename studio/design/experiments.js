@@ -33,7 +33,7 @@ function editSequence(u){
     if(goal&&!u.sequence.withGoal)return ''
     const name=goal?'Desired output':describeLaneF(d.lanes[n])
     const tint=goal?orange:color(n)
-    const steps=row.map((state,i)=>`<button class="${state?'lit':''}" type="button" data-do="bit:${n}:${i}" aria-pressed="${!!state}" tabindex="${i===0?0:-1}" aria-label="${quote(name+' at '+i*100+' ms')}" title="${i*100}–${i*100+100} ms"></button>`).join('')
+    const steps=row.map((state,i)=>`<button class="${state?'lit':''}" type="button" data-do="bit:${n}:${i}" aria-pressed="${!!state}" tabindex="${i===0&&n===0?0:-1}" aria-label="${quote(name+' from '+(i*100+10)+' to '+(i*100+100)+' ms')}" title="${i*100+10}–${i*100+100} ms"></button>`).join('')
     return `<div class="dg-track" style="--track:${tint}"><div class="dg-between"><b>${esc(name)}</b><span>${btn('flip:'+n,'Invert','','dg-light')}${btn('clear-track:'+n,'Clear','','dg-light')}</span></div><div class="dg-paint">${steps}</div></div>`
  }).join('')
  const spans=[]
@@ -46,7 +46,7 @@ function editSequence(u){
  const result=t.errors?'The output differs at '+t.errors.length+' of 400 samples.':'The output is on for '+length*10+' ms.'
  return `<p>Paint when each condition is true. Every square lasts 100 ms. The model samples it every 10 ms. Click or drag across a row, or use the arrow keys and Space.</p>
  <div class="dg-between">${btn('goal-toggle',u.sequence.withGoal?'Remove output goal':'Add output goal','graph','dg-out')}<small>4 seconds · preview only</small></div>
- <div class="dg-scroll-tracks"><div class="dg-tracks">
+ <div class="dg-scroll-tracks" data-scroll-x="tracks"><div class="dg-tracks">
  <div class="dg-ruler"><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span><span>4 s</span></div>${tracks}
  <div class="dg-track"><b>Simulated output</b><div class="dg-signalband">${spans.map(([v,k])=>`<i style="flex:${k};background:${v?orange:'#36404b'}"></i>`).join('')}</div></div>
  </div></div>

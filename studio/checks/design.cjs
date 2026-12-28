@@ -165,12 +165,15 @@ check('Part values, sensor actions and evidence states stay separate',()=>{
  send(u,'confirm-file');A.equal(f.csv.text,csv)
  A.equal(u.page,'Simulate')
 })
-check('A pasted netlist enters the existing reviewer with no implied adoption',()=>{
+check('A pasted netlist enters its own circuit bench with no implied adoption',()=>{
  const u=work(),f=x.product(u),deck='* Example\nV1 in 0 1\nR1 in out 10k\nC1 out 0 220n\n.end\n'
  x.importData(u,deck,'filter.cir');A.equal(f.text,'')
- const event=send(u,'confirm-file')
- A.equal(event.external,'prepared');A.equal(f.text,deck)
- a.action(u.s,'f-open');A.equal(f.offer.type,'bench');A.equal(f.rev,1)
+ send(u,'confirm-file')
+ const bench=x.currentLab(u)
+ A(u.lab.active);A.equal(bench.tab,'Plan')
+ A.equal(bench.core.w.d.parts.length,3)
+ A.equal(x.assessedLab(bench).facts.current,false)
+ A.equal(x.product(u),f);A.equal(f.text,'');A.equal(f.rev,1)
 })
 check('Untrusted text cannot add markup or actions',()=>{
  const u=work(),attempt='<img src=x onerror=alert(1)>'

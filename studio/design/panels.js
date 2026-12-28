@@ -7,17 +7,21 @@ function overview(f,ready){
  const demo=f.mode==='recorded'&&target(f)
  if(demo?.errors.length){
     const n=demo.errors[0],r=demo.trace[n],wanted=f.csv.rows[n].want
-    const next=f.csv.rows.findIndex((x,i)=>i>n&&x.want!==wanted)
+    const edge=edgeNear(demo.trace,f.csv.rows,n)
     const state=r.on?'on':'off'
-    const event=d.output==='flag'?(r.on?'raise the flag':'lower the flag'):'turn the '+outputName(d).toLowerCase()+' '+state
-    return 'The controller tries to '+event+' at '+r.ms+' ms. '+(next>n&&next-n<12?'That’s '+(next-n)*10+' ms early.':'The goal is still '+(wanted?'on.':'off.'))+' Compare a fix or change a virtual input.'
+    if(edge){
+       const action=d.output==='flag'?(edge.on?'rises':'falls'):'turns '+(edge.on?'on':'off')
+       const subject=d.output==='flag'?'flag':outputName(d).toLowerCase()
+       return 'The '+subject+' '+action+' at '+edge.current+' ms. The goal is '+edge.target+' ms, so it’s '+Math.abs(edge.offset)+' ms '+(edge.offset<0?'early.':'late.')
+    }
+    return 'At '+r.ms+' ms the model is '+state+' and the goal is '+(wanted?'on.':'off.')+' Inspect both signals before changing the rule.'
  }
  if(demo)return 'All 400 samples now match. Try changing the input timing or run the release checks.'
  const sensors=d.lanes.map((l,i)=>inputsF[l.id].short+' reads '+unitF(l,q.drive[i])).join(' and ')
  return sensors+'. '+outputStatus(f,q)+'. Select a sensor to try a new input.'
 }
 function welcome(u){
- const f=product(u),b=boardForF(f),t=target(f),bad=t?.errors.length
+ const f=product(u),b=boardForF(f),t=f.mode==='recorded'?target(f):null,bad=t?.errors.length
  const ready=inspect(f,u.build.wires).complete
  const notes={
     Brief:'Choose what your device reacts to and what it should do. Preview the rule before you change the circuit.',
@@ -47,8 +51,8 @@ function welcome(u){
  </div>`
  let choices=bad&&ready?[['Compare a fix','fit','tune'],['Explain the miss','why']]:[['Try inputs','page:Simulate','graph'],['Run checks','review','check']]
  if(patch)choices=ready?[['Try inputs','inputs','tune'],['Start over','clear']]:[[inspect(f,u.build.wires).bad.length?'Remove error':'Connect next',inspect(f,u.build.wires).bad.length?'removebad':'hint','wire'],['Start over','clear']]
- if(assembly)choices=[['Choose a fault','puzzles','repair'],['3D workbench','classic-practice','box']]
- if(u.page==='Brief')choices=[['Browse examples','new','grid'],['Open a circuit','classic:open']]
+ if(assembly)choices=[['Choose a fault','puzzles','repair'],['Open in bench','lab:design','box']]
+ if(u.page==='Brief')choices=[['Browse examples','new','grid'],['Open a circuit','open']]
  if(u.page==='Parts')choices=[['Shorten routes','shorten','board'],['Save costs','download:bom','save']]
  if(u.page==='Release')choices=currentReview(u)?.pass?[['Get the draft ZIP','download:packet','save'],['Save design','save','save']]:[['Review this draft','review','check'],['Save design','save','save']]
  if(u.page==='Schematic')choices=[['Explain '+f.ref,'explain','book'],['Find on PCB','view:assembled']]
@@ -153,7 +157,7 @@ function artwork(u){
  return renderScene(u,w,h)
 }
 function mobileSummary(u){
- const f=product(u),n=target(f)?.errors.length
+ const f=product(u),n=f.mode==='recorded'&&target(f)?.errors.length
  return `<div class="dg-mobile-summary"><span>${n?'<strong>'+n+' timing misses</strong>':esc(outputStatus(f,pointNowF(f)))} · ${boardForF(f).parts.length} parts</span>
  ${n?btn('fit','Compare fix','tune','dg-out'):btn('panel:guide','Ask the guide','chat','dg-out')}</div>`
 }

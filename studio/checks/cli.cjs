@@ -1,0 +1,150 @@
+'use strict'
+
+// Run the public command as a process. All input projects and traces come
+// from the shipped application. Keep each run's scratch files distinct.
+const assert = require('node:assert/strict')
+const {spawnSync} = require('node:child_process')
+const {createHash, randomBytes} = require('node:crypto')
+const fs = require('node:fs')
+const path = require('node:path')
+const api = require('../api.cjs')
+const dock = api.DockBG
+const root = path.resolve(__dirname, '../..')
+const cli = path.join(root, 'studio/cli.cjs')
+const source = path.join(root, 'revf/examples')
+const prefix = '.cli-' + randomBytes(8).toString('hex') + '-'
+const inside = name => path.join(__dirname, prefix + name)
+const marker = prefix + 'x'
+const passed = []
+
+function test(label, check) { check(); passed.push(label) }
+function run(status, args, input = '') {
+  const child = spawnSync(process.execPath, [cli, ...args], {
+    cwd: __dirname, input, timeout: 60000, maxBuffer: 8_000_000, shell: false
+  })
+  if (child.error) throw child.error
+  assert.equal(child.status, status, args.join(' ') + '\n' + child.stderr.toString())
+  return child
+}
+function json(status, args, input) {
+  const {stdout, stderr} = run(status, [...args, '--json'], input)
+  const failed = status > 1
+  assert.equal((failed ? stdout : stderr).length, 0)
+  const text = (failed ? stderr : stdout).toString()
+  assert.equal(text.trim().split('\n').length, 1)
+  const data = JSON.parse(text)
+  assert.equal(data.ok, status === 0)
+  if (failed) {
+    assert.equal(data.status, status)
+    assert(data.error)
+  } else {
+    assert.equal(data.physical, false)
+    assert.equal(data.simulation, true)
+  }
+  return data
+}
+const fix = 'R1 13k and R2 15k and wait 180 ms'
+const changes = ['--command', fix, '--apply']
+try {
+  test('A proposal leaves the starting revision intact', () => {
+    const p = json(0, ['preview', '--command', 'match timing'])
+    assert.equal(p.design.wait, 150)
+    assert.equal(p.revision, 1)
+    assert.deepEqual(p.goal, {samples: 400, mismatches: 9, firstMismatchMs: 970})
+    assert.equal(p.edits[0].applied, false)
+    assert.equal(p.edits[0].next.wait, 180)
+    assert.equal(p.edits[0].goalMismatches, 0)
+    assert.equal(p.review, null)
+    assert.match(run(0, ['preview', '--command', 'move R1 right']).stdout.toString(), /Proposed Move R1 right/)
+    assert.deepEqual(fs.readdirSync(__dirname).filter(name => name.startsWith(prefix)), [])
+  })
+  test('A failed review keeps the archive off both disk and stdout', () => {
+    const project = path.join(source, 'fern.json')
+    const noGoal = json(0, ['check', '--project', project])
+    assert.equal(noGoal.goal, null)
+    assert.equal(noGoal.review.results.find(r => r.key === 'target').passed, null)
+    const p = json(1, ['package', '--project', project,
+      '--signal', path.join(source, 'fern-sensors.csv'), '--out', inside('blocked.zip')])
+    assert.equal(p.artifact, null)
+    assert.equal(p.goal.mismatches, 9)
+    assert.equal(p.review.results.find(r => r.key === 'target').passed, false)
+    assert(!fs.existsSync(inside('blocked.zip')))
+    const blocked = run(1, ['package'])
+    assert.equal(blocked.stdout.length, 0)
+    assert.match(blocked.stderr.toString(), /FAIL/)
+  })
+  test('Arguments and UTF-8 stdin give the same ordered design edits', () => {
+    const first = 'R1 13 kΩ', second = 'R2 15k and wait 180 ms'
+    const a = json(0, ['check', '--apply', '--command', first, '--command', second])
+    const b = json(0, ['check', '--apply', '--stdin'], first + '\r\n\r\n' + second + '\r\n')
+    assert.deepEqual(a, b)
+    assert.equal(a.revision, 3)
+    assert.equal(a.goal.mismatches, 0)
+    assert(a.review.pass && a.review.results.every(r => r.passed === true))
+  })
+  test('Reopen the design and detect changed virtual wiring', () => {
+    const saved = json(0, ['preview', '--command', 'match timing', '--apply', '--out', inside('design.json')])
+    const bytes = fs.readFileSync(inside('design.json'))
+    assert.equal(saved.artifact.bytes, bytes.length)
+    const design = JSON.parse(bytes)
+    assert(!api.checkedF(dock.restore(design).f))
+    const p = json(0, ['check', '--project', inside('design.json')])
+    assert.equal(p.revision, 2)
+    assert.deepEqual(p.design, saved.design)
+    design.build.wires.pop()
+    fs.writeFileSync(inside('edited.json'), JSON.stringify(design), {flag: 'wx'})
+    const q = json(1, ['check', '--project', inside('edited.json')])
+    assert.equal(q.review.results.find(r => r.key === 'wires').passed, false)
+    design.checked = true
+    fs.writeFileSync(inside('forged.json'), JSON.stringify(design), {flag: 'wx'})
+    json(3, ['check', '--project', inside('forged.json')])
+  })
+  test('Reproducible ZIP matches the designer byte for byte', () => {
+    const u = dock.fresh(api.start('fern'))
+    dock.talk(u, fix)
+    dock.action(u, 'accept')
+    dock.action(u, 'review')
+    const expected = Buffer.from(dock.action(u, 'download:packet').file.body)
+    const {stdout, stderr} = run(0, ['package', ...changes])
+    assert.equal(stderr.length, 0)
+    assert(stdout.equals(expected), 'CLI bytes differ from the designer')
+    const p = json(0, ['package', ...changes, '--out', inside('draft.zip')])
+    assert(fs.readFileSync(inside('draft.zip')).equals(expected))
+    assert.deepEqual(p.artifact, {bytes: expected.length, sha256: createHash('sha256').update(expected).digest('hex')})
+  })
+  test('Malformed input and script-like text cannot trigger output or actions', () => {
+    json(2, ['check', '--command', fix])
+    json(2, ['preview', '--preset', '__proto__'])
+    json(2, ['preview', '--out', inside('x'), '--out', inside('y')])
+    json(2, ['package'])
+    json(3, ['preview', '--project', path.join(source, 'fern-sensors.csv')])
+    json(3, ['preview', '--signal', path.join(source, 'fern.json')])
+    json(3, ['preview', '--stdin'], Buffer.from([0xff]))
+    json(3, ['preview', '--stdin'], 'a'.repeat(16_385))
+    json(3, ['preview', '--stdin', '--apply'], 'R1 13k\n'.repeat(17))
+    json(3, ['preview', '--stdin'], 'download:packet\n')
+    const failure = json(3, ['preview', '--apply', '--stdin', '--out', inside('partial.json')],
+      'R1 13k\nrequire("fs").writeFileSync("' + marker + '", "bad")\n')
+    assert.match(failure.error, /Edit 2/)
+    assert(!fs.existsSync(inside('partial.json')))
+    assert(!fs.existsSync(inside('x')))
+    const name = '$(touch ' + marker + ')'
+    assert.equal(json(0, ['preview', '--command', 'rename to ' + name, '--apply']).design.name, name)
+    assert(!fs.existsSync(inside('x')))
+  })
+  test('A write cannot replace a file or follow a dangling link', () => {
+    const original = fs.readFileSync(inside('design.json'))
+    json(4, ['preview', '--out', inside('design.json')])
+    assert(fs.readFileSync(inside('design.json')).equals(original))
+    fs.symlinkSync(inside('absent'), inside('link'))
+    json(4, ['preview', '--out', inside('link')])
+    assert(!fs.existsSync(inside('absent')))
+    json(4, ['check', '--project', inside('absent')])
+  })
+} finally {
+  for (const name of ['design.json', 'edited.json', 'forged.json', 'draft.zip', 'link', 'blocked.zip',
+    'partial.json', 'absent', 'x', 'y']) {
+    try { fs.unlinkSync(inside(name)) } catch (e) { if (e.code !== 'ENOENT') throw e }
+  }
+}
+console.log(JSON.stringify({groups: passed.length, tests: passed, physical: false}))

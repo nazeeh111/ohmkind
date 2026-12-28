@@ -1,0 +1,63 @@
+.bdg .hs-dialog{width:min(1160px,calc(100vw - 48px));border:1px solid #37434e;background:#12171d;max-height:calc(100dvh - 50px);border-radius:21px;box-shadow:0 24px 110px #030509aa}
+.hs-dialog .hs-home{display:flex;flex-direction:column;min-height:0}
+.hs-top,.hs-bottom,.hs-tabs,.hs-options button,.hs-caption{display:flex;align-items:center}
+.hs-top{gap:9px;border-bottom:1px solid #303842;padding:17px 25px}
+.hs-top strong{font-size:19px;letter-spacing:-.055em}
+.hs-top .hs-local{margin-left:5px;font-size:13px;color:var(--muted);border-left:1px solid #37414c;padding-left:14px}
+.hs-in{min-height:0;overflow:auto;padding:0 clamp(22px,4vw,52px)}
+.hs-tabs{gap:23px;margin-top:26px}
+.bdg .hs-tabs button{color:#acb7c4;border:0;border-bottom:2px solid transparent;background:none;font-weight:570;font-size:14px;padding:10px 0;white-space:nowrap}
+.hs-tabs button span{font:500 11px ui-monospace,monospace;padding-right:4px;opacity:.85}
+.bdg .hs-tabs button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+.bdg .hs-tabs button:hover{color:#fff}
+.hs-hero{display:grid;grid-template-columns:41fr 59fr;align-items:center;gap:22px;margin:18px 0 35px}
+.hs-headline{padding:14px 0}
+.bdg .hs-headline h2{font-size:clamp(35px,3.85vw,55px);font-weight:635;letter-spacing:-.056em;line-height:1.025;margin:0;max-width:450px;text-wrap:balance}
+.hs-headline h2 span{color:#8fe9c8}
+.bdg .hs-headline p{font-size:16px;color:#c0cbd8;line-height:1.53;margin:20px 0 23px;max-width:355px;text-wrap:pretty}
+.hs-headline .dg-primary{padding:13px 19px;font-size:15px}
+.hs-image{min-width:0;padding:18px 0 0;position:relative;border-radius:12px;isolation:isolate}
+.hs-image::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(#a1b4c332 1px, transparent 1px),radial-gradient(ellipse at 55% 60%,#233744,transparent 66%);background-size:19px 19px,auto;mask-image:radial-gradient(ellipse,#000 36%,transparent 77%);z-index:-1}
+.hs-drawing{aspect-ratio:855/401;pointer-events:none}
+.hs-image.device .hs-drawing{transform:scale(1.105)}
+.hs-caption{justify-content:center;gap:14px;font-size:13px;color:#b3c0cb;padding-top:10px}
+.hs-caption b{font:530 13px ui-monospace,monospace;color:#fff;padding-left:6px}
+.hs-caption span:first-child b{color:#ffc68d}
+.hs-caption span+span{border-left:1px solid #41505f;padding-left:14px}
+.hs-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #303945;border-bottom:1px solid #303945}
+.bdg .hs-options button{padding:24px 13px 24px 8px;justify-content:space-between;gap:13px;background:none;color:#eef3f8;border-radius:0;text-align:left;font-size:15px;font-weight:590;border:0;white-space:normal}
+.bdg .hs-options button+button{border-left:1px solid #303945;padding-left:20px}
+.bdg .hs-options button:hover{background:#1b252e}
+.hs-options button svg{color:#8ee5c7;flex:none}
+.hs-options button svg:last-child{color:#9eacbd}
+.hs-options span{flex:1}
+.bdg .hs-options small{display:block;margin:4px 0 0;font-size:12.6px;color:#adbacc;line-height:1.4;font-weight:440}
+.bdg .hs-bottom{justify-content:space-between;padding:12px 0;font-size:12px;color:#acbaca;gap:12px}
+.hs-bottom .dg-b{overflow:hidden}
+.hs-bottom .dg-b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:880px){
+ .bdg .hs-options button,.bdg .hs-options button+button{padding:16px 9px;gap:7px}
+ .hs-options button svg:last-child{display:none}
+ .hs-hero{grid-template-columns:1fr 1fr}
+ .hs-tabs{margin-top:15px}
+ .bdg .hs-caption,.bdg .hs-caption b{font-size:11px}
+}
+@media(max-width:700px){
+ .bdg .hs-dialog{width:calc(100vw - 14px);max-height:calc(100dvh - 16px);border-radius:15px}
+ .hs-top{padding:11px 14px;gap:5px}
+ .hs-top .hs-local,.hs-bottom>span{display:none}
+ .hs-tabs{justify-content:space-between;gap:6px;margin-top:11px}
+ .bdg .hs-tabs button{font-size:13px}
+ .hs-tabs button span{padding:0}
+ .hs-hero{display:flex;flex-direction:column-reverse;gap:8px;margin:5px 0 12px}
+ .hs-in{padding-inline:17px}
+ .hs-image{width:100%;max-width:390px;padding:7px 0}
+ .hs-caption{padding-top:5px}
+ .hs-headline{width:100%;padding-top:6px}
+ .bdg .hs-headline h2{max-width:none;font-size:clamp(29px,7.5vw,42px)}
+ .bdg .hs-headline p{font-size:14px;margin:12px 0 15px;max-width:none}
+ .hs-options{grid-template-columns:1fr}
+ .bdg .hs-options button,.bdg .hs-options button+button{padding:14px 0;border-left:0;gap:11px}
+ .hs-options button svg:last-child{display:block}
+ .bdg .hs-options button+button{border-top:1px solid #303945}
+}

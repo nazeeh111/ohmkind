@@ -1,6 +1,6 @@
 {
   "application": "BenchGuide",
-  "sha256": "c80b020d345d7cb2aaf4e9410086ee4f57cb86f0e2e84dfc2bfc1cb0fcfa5c73",
+  "sha256": "651072562fd99f2f61ba93fb10839c17762915b48f1f2801a6ca422e3979833b",
   "hardware": false,
   "participants": 0,
   "evaluation": "Reuse of locked synthetic observations and simulated examples only.",
@@ -51,18 +51,23 @@
     ]
   },
   "replay": {
-    "program": "c80b020d345d7cb2aaf4e9410086ee4f57cb86f0e2e84dfc2bfc1cb0fcfa5c73",
+    "program": "651072562fd99f2f61ba93fb10839c17762915b48f1f2801a6ca422e3979833b",
     "source": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
     "synthetic": true,
     "participants": 0,
     "hardware": false,
     "firstDecisions": 114,
     "differences": 0,
+    "additionalControls": {
+      "intact": 3,
+      "damaged": 18,
+      "falseAccepts": 0
+    },
     "repairHistories": 84,
     "attempts": 96,
     "timing": "All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.",
-    "p50ms": 8.634,
-    "p95ms": 400.433
+    "p50ms": 1.367,
+    "p95ms": 87.539
   },
   "archive": {
     "archiveSHA256": "30d6a85e187b7616e3e93121541345b4e41791696b43bbe6919d8eb6e4186562",
@@ -70,6 +75,12 @@
     "cppTicks": 400,
     "badInputsRejected": 5,
     "physical": false,
+    "designer": {
+      "archiveSHA256": "73eed082be7edaa73aabc5273841812a19f9ff4ba75d0d6d102b303bda75b0e0",
+      "entries": 40,
+      "identicalToTestedFiles": 34,
+      "physical": false
+    },
     "native": {
       "version": "10.0.8",
       "findings": {
@@ -94,5 +105,72 @@
       "workbench.jpg": "5dd0d1bc44df29d7f1f6c2b64f69148585721a80e0d9b3abe60a2d4696cf776c"
     },
     "note": "Opening and timing views were inspected on the cited deployment. The later placement fix and chart sizing were retested separately."
-  }
+  },
+  "design": {
+    "groups": 14,
+    "views": 216,
+    "netTrials": 40344,
+    "physical": false,
+    "tests": [
+      "Real presets render in every stage and camera",
+      "All virtual patch permutations use nets rather than wire color or order",
+      "Finish equivalent return swaps and render compact phone controls",
+      "Miswire, block playback, repair and expire a review",
+      "Guide proposals are bounded, inspectable and reversible",
+      "A brief becomes a device, with a local path back",
+      "Sheet totals, prices by specification, adversarial saves and export boundaries",
+      "Part values, sensor actions and evidence states stay separate",
+      "A pasted netlist enters its own circuit bench with no implied adoption",
+      "Untrusted text cannot add markup or actions",
+      "Alternative hole, polarity, independent evidence and probe guides",
+      "Separate repair exercises repeat observations and controller checks",
+      "Paint, replay and restore a goal, then test unseen edge offsets",
+      "Desired output repair and reviewed package"
+    ]
+  },
+  "designScope": "Production script with synthetic inputs. Additional controls reuse three example repairs and deliberately damage one field at a time. They are separate from the locked blind decisions.",
+  "cli": {
+    "groups": 7,
+    "tests": [
+      "A proposal leaves the starting revision intact",
+      "A failed review keeps the archive off both disk and stdout",
+      "Arguments and UTF-8 stdin give the same ordered design edits",
+      "Reopen the design and detect changed virtual wiring",
+      "Reproducible ZIP matches the designer byte for byte",
+      "Malformed input and script-like text cannot trigger output or actions",
+      "A write cannot replace a file or follow a dangling link"
+    ],
+    "physical": false
+  },
+  "station": {
+    "groups": 6,
+    "renders": 91,
+    "tests": [
+      "Six previously supplied examples, all five bench steps, three repair paths",
+      "LTspice to adaptive layout, reconstructed circuit and expired placement",
+      "One occupied hole has poor contact, then DC succeeds while the waveform fails",
+      "Real converted example files stay separate, expire after edits and demand a newer survey",
+      "Moved acquisition pair, wrong fixture, incomplete capture and wrong revision cannot pass",
+      "Copies between bench and designer move the intended stage only, never evidence"
+    ],
+    "physical": false
+  },
+  "regression": {
+    "groups": 9,
+    "tests": [
+      "Match single transitions only, in both directions, and distinguish missing pulses",
+      "The original recording fails first, then all 17 corners match, with a separate shift study",
+      "A saved recording can block packaging even when the current input passes",
+      "Design round trip, legacy files and strict saved test validation",
+      "Classic and designer switches retain missing wires, tests, counts and separate identities",
+      "A preview is never a release, and later brief edits cancel the old preview",
+      "A failed second import cancels the first offer",
+      "Compact focus mode, guide and shortcut preferences never strand the editor",
+      "A fresh visitor can open each illustrated project without replacing the design"
+    ],
+    "physical": false
+  },
+  "imports": "Import checks passed for KiCad values, nets, model overrides, polarity, SPICE node identity and LTspice command groups.",
+  "chronology": "Chronology · recorded pair, impossible span and 1 ns cross-survey boundary passed.",
+  "response-analysis": "Response comparison · shipped · revisions 7 and 8, edit, bounds, phase wrapping, crossing and evidence controls passed."
 }

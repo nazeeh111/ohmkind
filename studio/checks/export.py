@@ -52,6 +52,11 @@ def compare_designer(baseline):
         review = json.loads(z.read('design-review.json'))
         require(review['simulation'] and not review['physical'] and len(review['checks']) == 6 and
                 all(row['passed'] is True for row in review['checks']), 'Incomplete simulation review')
+        study = review['timingStudy']
+        require([study[k] for k in ('exact','total','within10ms','missedSamples','allSettings','pairs','worstEdgeMs')]
+                == [271,425,425,170,9,25,10], 'Shifted timing findings missing from review')
+        require(review['savedTests'] == [] and len(review['practice']) == 2 and
+                all(v['status']=='No current practice scan' for v in review['practice']), 'Unexpected external evidence')
         require(len(json.loads(z.read('virtual-wiring.json'))['patch']) == 8, 'Missing virtual harness')
         expect = {'READ-ME-FIRST.txt', 'reopen-workspace.json', 'review-context.json'}
         changed = {name for name in baseline.namelist() if z.read(name) != baseline.read(name)}
