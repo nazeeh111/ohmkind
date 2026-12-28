@@ -6,6 +6,11 @@ function importData(u,raw,name='Pasted text'){
  const q={name,raw,base:contextKey(f),kind:'workbench'}
  const parsed=text.startsWith('{')?JSON.parse(text):null
  if(u.lab?.attachment)requireBG(parsed?.format==='BenchGuide-D-survey','Choose a converted survey for this circuit.')
+ if(!u.lab?.attachment&&(/^\$(date|version|timescale|var|comment|scope)\b/.test(text)||/[.]vcd$/i.test(name))){
+    // VCD is a passive digital recording. It cannot supply observations.
+    const next=openEvents(raw,name)
+    u.eventView=next;u.modal='eventView';u.running=false;u.paste='';return
+ }
  if(!/^time_ms\s*,/.test(text)&&isCircuitInput(text,parsed)){
     u.imported={...q,...prepareCircuit(u,raw,name,parsed)};u.modal='reviewFile';return
  }
@@ -61,6 +66,9 @@ function asUSD(v){
 }
 function change(u,key,value){
  const f=product(u),[op,at]=key.split(':'),i=+at
+ if(op==='logicLane'||op==='logicRef'||op==='logicBaud'){
+    traceAdjust(u,op==='logicLane'?'lane':op==='logicRef'?'ref':'baud',value);return
+ }
  if(op==='selected'){pick(u,value);return}
  if(['count','bare','price'].includes(op)){
     const next=copyF(u.build)
@@ -177,6 +185,7 @@ function action(u,id,arg){
     requireBG(x==='stop'||x==='connect'&&u.modal==='lights'&&lampState(u).eligible,'Open the indicator preview first.')
     return {light:x}
  }
+ if(op==='events')return traceAdjust(u,x,y)
  if(op==='compare')return experimentOp(u,x,y)
  if(u.modal==='experiment'&&(op==='escape'||op==='close'))return experimentOp(u,'back')
  if(op==='table')return tableAction(u,x)

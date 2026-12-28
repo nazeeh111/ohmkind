@@ -34,7 +34,9 @@ function labMap(ctx){
  for(let j=0;j<5;j++)for(const x of [39,694])g.mid(x,81+j*46,'ABCDE'[j],15,'#536776',620,true)
  for(let i=1;i<=12;i++){
    const x=86+(i-1)*51,active=loc&&column(loc)===i,illum=probes.some(h=>column(h)===i)
-   const inNet=!observed&&net&&w.plan.keys.some(k=>netAtE(w,k)===net&&column(w.plan.map[k])===i)
+   const group=observed&&facts.full&&facts.netlist&&graph.nodes[lead]
+   const inNet=observed?group!=null&&group!==false&&Object.keys(actual).some(k=>graph.nodes[k]===group&&column(actual[k])===i):
+      net&&w.plan.keys.some(k=>netAtE(w,k)===net&&column(w.plan.map[k])===i)
    g.mid(x,40,i,15,active?'#006449':'#536776',660,true)
    g.rect(x-21,58,42,230,active?'#9cdec9':inNet?'#bcd9ff':illum?'#a2cfdd':'url(#lb-well)',10,'#a6b2b4',1)
    g.line(x,81,x,265,active?'#4b9379':'#9da7aa',4)
@@ -159,7 +161,7 @@ function planSheet(ctx){
  }).join('')
  return `<div class="lb-paper">${bar(heading,btn('lab:tab:Assemble',w.readOnly?'View layout':'Start assembly','right','dg-primary'))}
  <div class="lb-status ${planned?'':'late'}">${icon(planned?'check':'warn')}<span>${planned?'Each planned connection matches the source netlist.':'Resolve the conflicting position before continuing.'}</span></div>
- ${!q.sketch?pathDiagram(d,pinName(w.selected),active):''}
+ ${!q.sketch?pathDiagram(d,pinName(w.selected),active,false,ctx.narrow):''}
  ${q.sketch?`<div class="lb-drawing">${gridScene(q.sketch,null,null,pinName(w.selected),false,w)}</div>${btn('lab:editDrawing','Continue drawing','edit','dg-out')}`:''}
  <div class="dg-actions lb-nets">${canExplore(d)&&!ctx.waiting?btn('compare:open','Try a value','tune','dg-out'):''}${marks}${d.canSim&&!d.acPractice?btn('probe:open:project','Probe loading','graph','dg-out'):''}</div>${components}
  <details><summary>Normalized circuit</summary><pre>${esc(d.normalized)}</pre></details>
@@ -172,7 +174,7 @@ function assemblySheet(ctx){
  if(w.readOnly)return evidenceSheet(ctx)
  const filled=w.placed[key],site=filled||w.plan.map[key],done=!pending(w).length&&!w.conflict
  const kind=({V:'source',C:'capacitor',R:'resistor',L:'inductor',W:'wire',E:'ideal amplifier'})[part.kind]||'part'
- const title=w.conflict?'Review '+key+' at '+site:s.probes?'Three unused probe holes':done?'All leads placed':filled?'Selected '+key+' at '+site:'Place '+part.ref+' in '+site
+ const title=w.conflict?'Review '+key+' at '+site:s.probes?'Three unused probe holes':done?'All leads placed':filled?'Selected '+key+' at '+site:'Place '+part.ref+' · lead '+(pinNo(key)+1)+' in '+site
  const note=s.probes?['Input','Output','Return'].map((name,i)=>name+' '+s.probeSites[i]).join(' · '):w.conflict?w.conflict.why:
    done?'The placements are consistent. A separate scan checks contact, connections and identity.':
    partValue(part)+' '+kind+' · '+key+' · '+pinRole(part,pinNo(key))+' · '+printableNet(netAtE(w,key))
@@ -225,11 +227,8 @@ function evidenceSheet(ctx){
  })
  const note=facts.full?'Group numbers come from the observed electrical connections.':'Unknown connections stay blank until the contact and wiring evidence is complete.'
  return `<div class="lb-evidence">
-   <div class="lb-board"><div class="dg-between"><b>${esc(state)} · r${w.rev}</b>${btn('lab:tab:Signals','View signals','graph','dg-out',!facts.signals)}</div>
-    ${labMap({...ctx,q:{...q,tab:'Inspect'}})}
-    <div class="lb-caption"><span>${facts.uncertain?facts.uncertain+' uncertain sites':facts.occupied+' occupied'}</span><span>${facts.poor?facts.poor+' poor contact':'Select an observed lead'}</span></div>
-   </div>
-   <div class="lb-work">${body}${evidenceRows(ctx)}<p class="dg-sub">${esc(note)}</p>
+   <div class="lb-board">${measuredChoices(ctx)}</div>
+   <div class="lb-work">${body}${evidenceHelp(ctx)}${evidenceRows(ctx)}<p class="dg-sub">${esc(note)}</p>
     <details><summary>Component readings</summary>${pairs(details)}${btn('lab:tab:Tester','Component tester','tune','dg-out')}</details>
     ${facts.netlist?`<details><summary>Reconstructed SPICE</summary><pre>${esc(facts.netlist)}</pre>${btn('lab:save:observed','Save reconstructed SPICE','save','dg-out')}</details>`:
      '<p class="lb-blocked">As-built SPICE is withheld until every necessary observation is resolved.</p>'}
@@ -306,7 +305,7 @@ function stationSignals(ctx){
     <div class="dg-actions">${canExplore(w.d)?btn('compare:open','Try a value','tune','dg-out'):''}${btn('probe:open:project','Compare probe loading','graph','dg-out')}</div>
     <details><summary>Load and calibration assumptions</summary>
      ${pairs([['Series resistance',si(load.series,'Ω')],['Input resistance',si(load.rin,'Ω')],['Input capacitance',si(load.cin,'F')],['Stray capacitance',si(load.stray,'F')]])}
-     <p>The comparison uses the receiving circuit in this record. Reported calibration, routing and instrument identity require independent verification. This is a buffered model. A direct scope connection has different loading.</p>
+     <p>Gain is relative to the declared source. The comparison uses the receiving circuit in this record. Reported calibration, routing and instrument identity require independent verification. This is a buffered model. A direct scope connection has different loading.</p>
     </details>
    </div>
  </div>`
@@ -344,11 +343,11 @@ function stationSide(u,ctx){
    ${pinNumbers(w,p)}
  </div>`).join('')
  const body=()=>{
-    if(general)return `<div class="lb-callout">${line(w.d.modelOnly?'Ideal model':'Signal path','board')}
+    if(general)return `${q.tab==='Assemble'&&!w.conflict&&!s.probes&&pending(w).length?assemblyPartGuide(ctx):''}<div class="lb-callout">${line(w.d.modelOnly?'Ideal model':'Signal path','board')}
     <p>${w.d.modelOnly?'An ideal controlled source has no physical pinout. These are simulated model terminals.':'Select a pin to locate it. Each numbered column joins five holes. Try another free socket on the same strip.'}</p>
     ${pairs([['Output node',w.d.out||'None'],['Selected pin',key],['Network',printableNet(netAtE(w,key))]])}
     ${canExplore(w.d)&&!waiting&&q.tab==='Assemble'?btn('compare:open','Try a value','tune','dg-out'):''}
-    ${validLabCircuitE(w.d)?btn('lab:moveTo:'+product(u).lane,'Preview on input '+refLetter(product(u).lane),'tune','dg-out'):''}</div>
+    ${designerTransfers(u,w)}</div>
     ${counts}
     <details><summary>Physical fit limits</summary><p>The proposed 60-light guide targets 0.38–0.56 mm round leads. Confirm lead diameter and spacing separately. Lamps indicate planned positions. The guide alone cannot establish contact.</p></details>`
     if(waiting)return `<div class="lb-callout"><h3>Fresh evidence needed</h3><p>Keep the board unpowered. A file for an earlier revision cannot certify the change.</p></div>`
@@ -364,7 +363,7 @@ function stationSide(u,ctx){
     }
     const metrics=facts.timed?diagnosticMetrics(w):null
     const estimate=metrics?.status==='outside'&&facts.matched?equivalentShuntE(w):null
-    const change=q.demo?facts.accepted?btn('lab:tab:History','See repair history','clock','dg-primary'):btn('lab:edited',q.demo==='case'&&w.rev===6?'Replay reseating R1':'Replay board edit','repair','dg-primary'):
+    const change=q.demo?facts.accepted?(q.tab==='History'?btn('lab:tab:Signals','Compare the signals','graph','dg-primary'):btn('lab:tab:History','See repair history','clock','dg-primary')):btn('lab:edited',q.demo==='case'&&w.rev===6?'Replay reseating R1':'Replay board edit','repair','dg-primary'):
        w.readOnly?btn('lab:edited','Board changed','edit','dg-out'):btn('lab:tab:Assemble','Edit layout','grid','dg-out')
     const fit=estimate?.status==='equivalent'?`<div class="lb-hypothesis"><h3>Equivalent capacitance</h3>
        <strong>${esc(si(estimate.estimate,'F',3))}</strong><p>${esc(si(estimate.range[0],'F',3))} to ${esc(si(estimate.range[1],'F',3))} · design ${esc(si(estimate.design,'F',3))}</p>

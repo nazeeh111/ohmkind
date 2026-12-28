@@ -1,7 +1,7 @@
 /* A full, interactive project table. No translated or flattened board image. */
 .bdg .hs-screen{padding:0;display:block;background:#f7f7f2;backdrop-filter:none}
 .bdg .dg-modal.hs-dialog{width:100%;height:100%;max-height:none;border:0;border-radius:0;background:#f8f8f4;box-shadow:none;animation:none}
-.bdg .hs-home{--ink:#162e2a;--fern:#09654f;--tone:#566763;--wax:#db642b;color:var(--ink);color-scheme:light;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#f8f8f4;line-height:1.42;scrollbar-color:#a0b5aa transparent}
+.bdg .hs-home{--muted:#455f55;--ink:#162e2a;--fern:#09654f;--tone:#566763;--wax:#db642b;color:var(--ink);color-scheme:light;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#f8f8f4;line-height:1.42;scrollbar-color:#a0b5aa transparent}
 .bdg .hs-home :focus-visible{outline:3px solid #165ac2;outline-offset:3px}
 .bdg .hs-home p{color:var(--tone);margin:0}
 .hs-word,.hs-top,.hs-sim,.hs-index,.hs-touch,.hs-enter,.hs-end,.hs-hints,.hs-prompt,.hs-instrument,.hs-power{display:flex;align-items:center}

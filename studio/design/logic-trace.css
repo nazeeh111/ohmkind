@@ -1,0 +1,41 @@
+.bdg .dg-modal.lg-dialog{width:min(910px,calc(100vw - 36px))}
+.lg-dialog .dg-scroll{padding-top:12px}
+.lg-dialog .dg-scroll>*+*{margin-top:14px}
+.lg-top,.lg-tools,.lg-state,.lg-serial,.lg-scrub{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.lg-top>div:first-child{min-width:0;max-width:74%;overflow-wrap:anywhere}
+.lg-top h3{margin-bottom:5px}
+.lg-options,.lg-points{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.lg-options label,.lg-options select{min-width:0;max-width:100%;width:100%}
+.lg-trace{padding:9px 13px;background:#10191b;border:1px solid #344143;border-radius:13px}
+.lg-trace .dg-figure{height:auto}
+.bdg .lg-tools .dg-b{padding:7px 9px;font-size:13px}
+.lg-scrub{flex-wrap:nowrap;margin:6px 0 3px}
+.lg-scrub span{color:#b4c2ca;font-size:12px;flex-shrink:0}
+.lg-scrub input{min-width:60px}
+.lg-state{padding:10px 13px;background:#203b34;color:#c8ffec;border-radius:9px}
+.lg-state .dg-b{font-size:13px;min-height:33px;color:var(--hi)}
+.lg-state>div{display:flex;align-items:center;flex-wrap:wrap}
+.lg-state strong{font-weight:570}
+.lg-state:has(>div){background:#392e23;color:#ffcd95}
+.lg-points .dg-dl{min-width:0;overflow-wrap:anywhere}
+.lg-points dt{min-width:0}
+.lg-serial{padding-top:10px;border-top:1px solid #354342}
+.lg-serial select{width:140px}
+.lg-serial>div{flex-basis:100%;min-width:0}
+.lg-serial pre{overflow:auto;max-height:140px;font-size:13px}
+.lg-goal{background:#232c35;border:1px solid #36434d;border-radius:12px;padding:17px}
+.bdg .lg-goal p,.lg-dialog details p{font-size:14px;line-height:1.53;max-width:none;margin:8px 0}
+@media(max-width:620px){
+ .bdg .dg-modal.lg-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
+ .lg-trace{padding:8px 5px}
+ .lg-dialog .dg-scroll{padding:12px}
+ .lg-top>div:first-child{max-width:none}
+ .lg-points{display:block}
+ .lg-tools{gap:4px}
+ .bdg .lg-tools .dg-b svg{display:none}
+ .bdg .lg-tools .dg-mini svg{display:block}
+ .bdg .lg-tools .dg-b{font-size:12px;padding-inline:7px}
+ .lg-state>div{gap:4px}
+ .bdg .lg-state .dg-b{padding:7px 6px}
+ .lg-options{gap:8px}
+}

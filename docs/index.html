@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#141920">
+<meta name="theme-color" content="#f8f8f4">
 <meta property="og:title" content="BenchGuide · Electronics studio">
 <meta property="og:description" content="From a circuit idea to a verified simulation. Draw a schematic, guide assembly one pin at a time and replay a repair.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141920'/%3E%3Cpath d='M7 26V5h12a5.5 5.5 0 0 1 0 11h-5m4 0h2a5.5 5.5 0 1 1 0 11h-6' stroke='%2389e8c3' stroke-width='3.3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='7' cy='26' r='3.2' fill='%23ffbf76'/%3E%3C/svg%3E">
@@ -915,7 +915,7 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
 /* A full, interactive project table. No translated or flattened board image. */
 .bdg .hs-screen{padding:0;display:block;background:#f7f7f2;backdrop-filter:none}
 .bdg .dg-modal.hs-dialog{width:100%;height:100%;max-height:none;border:0;border-radius:0;background:#f8f8f4;box-shadow:none;animation:none}
-.bdg .hs-home{--ink:#162e2a;--fern:#09654f;--tone:#566763;--wax:#db642b;color:var(--ink);color-scheme:light;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#f8f8f4;line-height:1.42;scrollbar-color:#a0b5aa transparent}
+.bdg .hs-home{--muted:#455f55;--ink:#162e2a;--fern:#09654f;--tone:#566763;--wax:#db642b;color:var(--ink);color-scheme:light;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#f8f8f4;line-height:1.42;scrollbar-color:#a0b5aa transparent}
 .bdg .hs-home :focus-visible{outline:3px solid #165ac2;outline-offset:3px}
 .bdg .hs-home p{color:var(--tone);margin:0}
 .hs-word,.hs-top,.hs-sim,.hs-index,.hs-touch,.hs-enter,.hs-end,.hs-hints,.hs-prompt,.hs-instrument,.hs-power{display:flex;align-items:center}
@@ -1148,6 +1148,109 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
 @media(prefers-reduced-motion:reduce){.bdg .hs-home *,.bdg .dg-art *{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.bdg .dg-head nav [aria-current],.bdg .hs-tabs [aria-pressed=true]{outline:2px solid Highlight}}
 
+.bdg .im-values{border-block:1px solid #37444b;max-height:min(28vh,285px);overflow:auto}
+.im-values>div{display:grid;grid-template-columns:minmax(54px,1fr) 1.4fr 2fr;align-items:center;gap:8px;padding:8px 2px}
+.im-values>div+div{border-top:1px solid #303940}
+.im-values span{color:#8ce6c8}
+.im-values small{text-align:right}
+.im-values>* *{overflow-wrap:anywhere}
+.bdg .im-values+details,.bdg .im-values~.dg-actions{margin-top:15px}
+/* Keep inspection based on its own electrical groups, at every width. */
+.bdg .hs-instrument .hs-orbit{min-height:33px;margin:-8px auto -8px 0;border:1px solid #093f3328;color:#183f33;padding:5px 10px;font-size:12px;background:#ffffff6e;line-height:1}
+.hs-instrument .hs-orbit svg{width:15px;height:15px}
+.bdg .hs-instrument{position:relative;z-index:1}
+@media(max-width:740px){
+ .hs-instrument{gap:7px}
+ .bdg .hs-instrument .hs-orbit{min-height:34px;padding-inline:7px}
+ .hs-instrument .hs-orbit svg{display:none}
+}
+@media(max-width:380px){
+ .bdg .hs-instrument{flex-wrap:wrap}
+ .hs-instrument>.hs-orbit{margin-left:auto}
+ .hs-instrument>span:last-child{font-size:10px}
+}
+@media(max-width:350px){
+ .hs-instrument>span:last-child{flex-basis:100%;text-align:left}
+}
+.bdg .hs-dialog:focus,.bdg .hs-dialog:focus-visible{outline:0;box-shadow:none}
+.bdg .dg-modal.wm-station{height:min(622px,92dvh)}
+.wm-station .wm-steps{margin-bottom:12px}
+.bdg .wm-station .wm-box{min-height:225px}
+.dg-modal .dg-scroll>.dg-drop+h3{margin-top:14px}
+.bdg .lb-observed .dg-between{min-height:36px;flex-wrap:wrap;gap:6px}
+.bdg .lb-observed .lb-caption{margin-top:10px}
+.bdg .lb-observed .lb-map{margin-block:14px}
+.bdg .lb-observed .dg-seg .dg-b.is-on,.bdg .lb-observed .dg-b.dg-out{color:#183b2e}
+.bdg .ab-net,.bdg .ab-missing{padding:8px 0}
+.ab-net .cp-map{background-color:#f6faf6db;box-shadow:inset 0 0 0 1px #2a4a3f1b}
+.bdg .ab-net p,.bdg .ab-missing p{font-size:13px;color:#30493e;line-height:1.51;max-width:none;margin:9px 0 0}
+.ab-nets{margin:13px 0 10px}
+.ab-row{padding:7px 8px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;border:1px solid transparent;border-radius:11px}
+.ab-row strong{min-width:62px;color:#123f37;font:620 14px ui-monospace,monospace}
+.ab-row.is-on{background:#90d9b950;border-color:#398975}
+.ab-row>div{display:flex;gap:6px;flex-wrap:wrap}
+.bdg .ab-row .dg-b.dg-out{border:1px solid #a4bcb1;min-height:36px;padding:6px 10px;font-size:13px}
+.bdg .ab-row .dg-b.is-on,.bdg .ab-row .dg-b.is-on:hover{background:#075f4e;color:#fff}
+.bdg .ab-missing{padding:23px;margin:12px 0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;background:#fbf6ebeb;border:1px solid #e7b882;border-radius:14px}
+.ab-missing>svg{color:#a44d16}
+.ab-missing>div h3{color:#542f18;line-height:1.4}
+.ab-missing .dg-b{grid-column:2;justify-self:start}
+.ab-help{padding:10px 0}
+.ab-help dl>div{border-bottom:1px solid #384047;padding:12px 0;display:grid;grid-template-columns:110px 1fr;gap:6px}
+.ab-help dt{color:#a9e8d0;font-weight:600}
+.ab-help dd{margin:0;color:#d6e0e5;line-height:1.52}
+.bdg .lb-side .ab-key{padding:14px 15px;background:linear-gradient(140deg,#edf4ec,#d3e6dc);margin-bottom:16px;border-radius:15px;color:#0e362c;--muted:#30473e}
+.ab-key>div:first-child{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.bdg .ab-key strong{color:#09604f;font:600 13px ui-monospace,monospace;white-space:nowrap}
+.ab-key b{overflow-wrap:anywhere}
+.ab-key .ab-part{aspect-ratio:288/113;max-width:290px;margin:6px auto}
+.bdg .ab-key p{color:#253e36;font-size:13px;line-height:1.45;margin:5px 0 0}
+.lb-side .lb-callout small{display:block;margin-top:11px}
+.lb-side .lb-callout .dg-actions{margin-top:10px}
+.bdg .lb-board .lb-caption{flex-wrap:wrap}
+.bdg .lb-side>.lb-scroll{scrollbar-gutter:stable}
+@media(max-width:780px){
+ .bdg .ab-help dl>div{grid-template-columns:1fr}
+ .bdg .ab-missing{grid-template-columns:1fr;padding:16px 13px}
+ .bdg .ab-missing>svg{display:none}
+ .bdg .ab-missing .dg-b{grid-column:1}
+ .bdg .ab-row .dg-b.dg-out{padding-inline:7px;min-height:37px}
+ .bdg .lb-observed .dg-between{gap:5px}
+ .bdg .lb-observed .dg-between .dg-b{padding:7px 8px}
+ .bdg .lb-observed .dg-between .dg-b>svg{display:none}
+ .bdg .lb-board .lb-caption{font-size:12px}
+ .bdg .cp-main .cp-map>div{min-width:0}
+ .cp-main .cp-map{margin-top:9px}
+ .bdg .cp-intro span:last-child{display:none}
+ .bdg .cp-shelf{display:contents}
+ .bdg .cp-shelf>h3{border-top:1px solid #33413f;padding-top:15px}
+ .bdg .cp-main{display:contents}
+ .bdg .cp-main .cp-map,.bdg .cp-main .cp-nets{order:2}
+ .bdg .cp-main .cp-nets:not(:empty){order:0;margin-top:0}
+ .bdg .cp-main .cp-teach,.bdg .cp-shelf>*+*,.bdg .cp-bar{margin-top:0;margin-bottom:0}
+ .bdg .cp-read{padding:0}
+ .bdg .cp-layout{gap:12px}
+ .bdg .cp-shelf label{margin-top:5px}
+ .bdg .cp-shelf small{margin-top:-4px}
+ .bdg .cp-shelf .cp-commit small{margin-top:5px}
+ .bdg .cp-shelf .cp-choices{row-gap:8px}
+ .bdg .cp-main .cp-map{order:2}
+}
+@media(max-width:690px){
+ .bdg .lb-head .dg-project .dg-name{max-width:min(44vw,calc(100vw - 201px))}
+ .bdg .lb-head .dg-project .dg-name span{font-size:13px}
+ .bdg .dg-modal.wm-station{height:min(92dvh,665px)}
+ .bdg .hs-touch .dg-b{min-height:41px}
+ .bdg .lb-assembly .lb-work h3{font-size:18px}
+}
+@media(max-width:360px){
+ .bdg .lb-head .dg-project .dg-name{max-width:110px}
+ .bdg .lb-title .dg-b svg{display:none}
+ .lb-title .lb-tag{font-size:10.5px}
+ .bdg .lb-work .lb-metrics span,.bdg .lb-work .lb-metrics strong{font-size:12px}
+ .bdg .cp-main .cp-bar .dg-seg .dg-b{font-size:12px}
+}
+
 .bdg .dg-modal.cp-dialog{width:min(1120px,calc(100vw - 48px));background:#161d22}
 .cp-dialog .dg-scroll{padding:14px clamp(15px,1.75vw,26px) 23px;min-width:0}
 .cp-intro,.cp-bar,.cp-choices,.cp-field,.cp-diff,.cp-nets,.cp-commit{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -1205,7 +1308,6 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
  .cp-intro b{max-width:55%}
  .cp-intro>span:last-child{display:none}
  .cp-chart{padding:8px 5px 4px}
- .cp-main .cp-map>div{min-width:365px}
  .bdg .cp-options .dg-b{min-height:38px}
  .cp-read{gap:5px;flex-wrap:wrap}
  .cp-read b{font-size:clamp(12px,3.6vw,16px)}
@@ -1213,6 +1315,48 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
  .cp-read small:before{width:12px}
  .bdg .cp-shelf .dg-b,.bdg .cp-bar .dg-b{min-height:36px}
  .cp-field input{font-size:16px}
+}
+
+.bdg .dg-modal.lg-dialog{width:min(910px,calc(100vw - 36px))}
+.lg-dialog .dg-scroll{padding-top:12px}
+.lg-dialog .dg-scroll>*+*{margin-top:14px}
+.lg-top,.lg-tools,.lg-state,.lg-serial,.lg-scrub{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.lg-top>div:first-child{min-width:0;max-width:74%;overflow-wrap:anywhere}
+.lg-top h3{margin-bottom:5px}
+.lg-options,.lg-points{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.lg-options label,.lg-options select{min-width:0;max-width:100%;width:100%}
+.lg-trace{padding:9px 13px;background:#10191b;border:1px solid #344143;border-radius:13px}
+.lg-trace .dg-figure{height:auto}
+.bdg .lg-tools .dg-b{padding:7px 9px;font-size:13px}
+.lg-scrub{flex-wrap:nowrap;margin:6px 0 3px}
+.lg-scrub span{color:#b4c2ca;font-size:12px;flex-shrink:0}
+.lg-scrub input{min-width:60px}
+.lg-state{padding:10px 13px;background:#203b34;color:#c8ffec;border-radius:9px}
+.lg-state .dg-b{font-size:13px;min-height:33px;color:var(--hi)}
+.lg-state>div{display:flex;align-items:center;flex-wrap:wrap}
+.lg-state strong{font-weight:570}
+.lg-state:has(>div){background:#392e23;color:#ffcd95}
+.lg-points .dg-dl{min-width:0;overflow-wrap:anywhere}
+.lg-points dt{min-width:0}
+.lg-serial{padding-top:10px;border-top:1px solid #354342}
+.lg-serial select{width:140px}
+.lg-serial>div{flex-basis:100%;min-width:0}
+.lg-serial pre{overflow:auto;max-height:140px;font-size:13px}
+.lg-goal{background:#232c35;border:1px solid #36434d;border-radius:12px;padding:17px}
+.bdg .lg-goal p,.lg-dialog details p{font-size:14px;line-height:1.53;max-width:none;margin:8px 0}
+@media(max-width:620px){
+ .bdg .dg-modal.lg-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
+ .lg-trace{padding:8px 5px}
+ .lg-dialog .dg-scroll{padding:12px}
+ .lg-top>div:first-child{max-width:none}
+ .lg-points{display:block}
+ .lg-tools{gap:4px}
+ .bdg .lg-tools .dg-b svg{display:none}
+ .bdg .lg-tools .dg-mini svg{display:block}
+ .bdg .lg-tools .dg-b{font-size:12px;padding-inline:7px}
+ .lg-state>div{gap:4px}
+ .bdg .lg-state .dg-b{padding:7px 6px}
+ .lg-options{gap:8px}
 }
 
 #bg-boot:not([hidden]){position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#12171d;color:#b6c2d2;font:15px system-ui,sans-serif}
@@ -3763,7 +3907,7 @@ function stationPage(g,s,y){
 
 // A small VCD reader. Digital captures never enter the analog qualification path.
 const logicUnits={s:1,ms:1e-3,us:1e-6,ns:1e-9,ps:1e-12,fs:1e-15}
-function parseVCD(text,title='Digital capture'){
+function parseVCD(text,title='Digital capture',limit=16){
  requireBG(typeof text==='string'&&text.length<=8000000,'Choose a VCD file smaller than 8 MB.')
  const tokens=text.trim().split(/\s+/),symbols=new Map(),lanes=[],scope=[]
  let pos=0,ts=null,ready=false,t=0,edges=0,group=false,events=0
@@ -3803,7 +3947,7 @@ function parseVCD(text,title='Digital capture'){
        else if(token==='$var'){
           const [kind,width,id,name,index]=params,n=Number(width)
           requireBG(['wire','reg','logic','bit','tri','integer'].includes(kind)&&id&&name&&Number.isInteger(n)&&n>=1&&n<=16&&
-             !symbols.has(id)&&n+lanes.length<=16,'Use up to 16 digital lanes with unique VCD identifiers.')
+             !symbols.has(id)&&n+lanes.length<=limit,'Use up to '+limit+' digital lanes with unique VCD identifiers.')
           let first=n-1,dir=-1
           if(index&&n>1){
             const m=/^\[(\d+):(\d+)\]$/.exec(index)
@@ -20774,6 +20918,9 @@ function talk(u,text){
     if(/\b(mains|medical|charger|ignition|lithium|battery|inverter|relay|robot|solar|camera|raspberry|arduino|esp32|drone|wifi|wi-fi|wireless|bluetooth|sms|internet|motor|usb|heater|smoke|safety|fire)\b|\b\d+(\.\d+)?\s*volts?\b|\b\d+v\b/.test(s)){
        say(u,'That needs hardware or connectivity beyond this local model. I can simulate one or two inputs, passive filters and a lamp, chime, flag or fan. Nothing here drives a device.',[['See examples','new'],['Import a circuit','open']]);return
     }
+    if(/^(?:show |open )?(?:logic analyzer|logic analyser|logic trace|vcd|digital timing)\??$/.test(s)){
+       traceAdjust(u,'project');return
+    }
     if(/^(?:draw|sketch|draw a circuit|draw a schematic|sketch a circuit)$/.test(s)){u.modal='sketch';return}
     if(/^(?:help|what can you do|examples|commands)\??$/.test(s)){
        say(u,'Try “A fan when temperature is above 28 °C”, “C1 to 470 nF”, “wait 200 ms”, “move R1 right”, “why C2?” or “show costs”. I use local rules. You review every design change.',hints);return
@@ -20987,9 +21134,14 @@ function readerUnit(g,m,mat,x,y,b,f,q,complete){
  const label=complete?(q.on?'ON':'OFF'):'—'
  silkBG(g,c,y+12.8,outputName(f.d).toUpperCase(),1.82,'#a2b3bf')
  silkBG(g,c,cy+2.25,label,h>39?6.8:4.6,glow)
- if(h>39){
-   const start=left+4,high=y+h-14
-   g.path(`M${start} ${high}h3.8v-3.2h4.4v3.2h5.1v-3.2h4.4`,glow,.45)
+ if(h>39&&complete){
+   const trace=traceForF(f),start=left+4,low=y+h-14
+   const xAt=i=>round(start+i*(iw-8)/Math.max(1,trace.length-1))
+   const yAt=i=>round(low-(trace[i].on?3.1:0))
+   let path='M'+xAt(0)+' '+yAt(0)
+   for(let j=1;j<trace.length;j++)if(trace[j].on!==trace[j-1].on)path+='H'+xAt(j)+'V'+yAt(j)
+   g.path(path+'H'+xAt(trace.length-1),glow,.42)
+   g.circle(xAt(f.at),yAt(f.at),.73,'#fbffd9','#185348',.16)
  }
  for(let i=0;i<6;i++)g.rect(left+2.57+1.72*i,y+h-8.57,.9,3.83,'#0b131b',.38,'#455667',.11)
  g.circle(left+iw-6.05,y+h-6.8,3.24,'#0e1e24')
@@ -21657,7 +21809,7 @@ function simulationPage(u){
    compareInterval(u)+'<div class="dg-big-scope">'+chart(u,true)+'</div>'+tests+
    (fernInputBG(f)?btn('shifts','Vary sensor timing','graph','dg-out'):'')+
    pairs([['Current misses',err+' / 400'],['Proposed misses',u.trial.replay.errors.length+' / 400']]))
- return page(u,bar(lead('Simulation','Change a sensor to create a new input step.'),tests+btn('code','Controller','code','dg-out'))+
+ return page(u,bar(lead('Simulation','Change a sensor to create a new input step.'),tests+btn('events:project','Logic analyzer','graph','dg-out')+btn('code','Controller','code','dg-out'))+
    card+`<div class="dg-choice"><div class="dg-seg">${btn('mode:hands','Manual','',on(f.mode==='hands'))}${btn('mode:sweep','Sequence','',on(f.mode==='sweep'))}${f.csv?btn('mode:recorded',f.csv.want?'Goal':'Trace','',on(rec)):''}</div>
     <span class="dg-grow"></span>${btn('sequence','Draw','edit','dg-light')}${btn('signals','Signals','folder','dg-light')}</div>
     <div class="dg-big-scope">${chart(u,true)}</div>
@@ -21688,7 +21840,7 @@ function releasePage(u){
 }
 
 const drawers={
- experiment:'Compare component values',lights:'Hole indicators',loading:'Probe loading',start:'Start here',monitor:'Station monitor',sketch:'Draw a circuit',
+ eventView:'Logic analyzer',experiment:'Compare component values',lights:'Hole indicators',loading:'Probe loading',start:'Start here',monitor:'Station monitor',sketch:'Draw a circuit',
  tests:'Saved tests',circuits:'Circuit bench',labfiles:'Bench files',project:'Your project',new:'What would you like to build?',tools:'All tools',history:'Revision history',commands:'Using BenchGuide',
  open:'Open a project or circuit',code:'Controller source',inputs:'Try the sensors',reviewFile:'Review this import',save:'Save your work',
  views:'Choose a board view',sequence:'Draw a signal',shifts:'Vary sensor timing',signals:'Input signals',patch:'Restart wiring?',puzzles:'Diagnose a fault',learn:'Find a part'
@@ -21709,6 +21861,7 @@ function catalog(u){
  ['Breadboard','practice','grid','Place the selected part'],
  ['Case study','view:case','shell','Check the enclosure'],
  ['Controller','code','code','Read the generated C++'],
+ ['Logic analyzer','events:project','graph','Compare digital edges, open VCD or inspect serial data'],
  ['Signal trace','page:Simulate','graph','Change or replay the input'],
  ['Review & export','page:Release','check','Check the draft and save files'],
  ['Find a part','learn','aperture','Practice on your board']
@@ -21772,8 +21925,11 @@ function importSummary(u){
     const w=q.candidate,d=w.d,info=benchFactsE(w)
     return `<h3>${esc(q.name)}</h3>
      ${pairs([['Source',d.format],['Parts',d.parts.length],['Networks',d.nets.length],['Planned holes',w.plan.keys.length],['Output',d.out||'Not selected'],['Plan',info.planned?'Equivalent':'Review needed']])}
-     <p>${q.kind==='attach'?'This survey will be checked against the selected circuit and its earlier revisions.':w.waitingE?'A fresh survey is still required.':w.readOnly?'Imported record. The original instrument and calibration remain unverified.':'Open a separate bench for this circuit. Placing a part does not verify contact.'}</p>
-     <pre>${esc(d.normalized)}</pre>
+     <p>${q.kind==='attach'?'This survey will be checked against the selected circuit and its earlier revisions.':w.waitingE?'A fresh survey is still required.':w.readOnly?(info.origin==='simulated'?'Simulated observation. The file contains practice readings for this revision.':'Imported record. The original instrument and calibration remain unverified.'):'Open a separate bench for this circuit. Placing a part does not verify contact.'}</p>
+     <div class="im-values">${d.parts.map(p=>`<div><b>${esc(p.ref)}</b><span>${esc(partValue(p))}</span><small>${esc(p.nets.map(printableNet).join(' → '))}</small></div>`).join('')}</div>
+     ${d.parts.some(p=>p.kind==='C'&&p.polar)?'<p class="dg-sub">The plan treats the first terminal of a polarized capacitor as positive. Plain SPICE values alone cannot verify the package or its markings.</p>':''}
+     ${d.modelOnly?'<p class="dg-sub">An ideal controlled source has no physical package here. Use it in simulation only.</p>':''}
+     <details><summary>Normalized SPICE</summary><pre>${esc(d.normalized)}</pre></details>
      <div class="dg-actions">${btn('confirm-file',q.kind==='attach'?'Attach survey':'Open circuit bench','right','dg-primary',!info.planned)}${btn('close','Cancel')}</div>`
  }
  const detail=q.project?sentenceF(q.project.f.d):q.kind==='csv'?q.driver.points.length+' rows. Values repeat between rows. '+(q.driver.want?'Includes a target.':'No requested output.'):'The workbench will parse the circuit or observation and show the review before adoption.'
@@ -21785,6 +21941,7 @@ function modalContent(u){
  const f=product(u)
  switch(u.modal){
     case 'lights':return lampPanel(u)
+    case 'eventView':return tracePane(u,u.eventView)
     case 'experiment':return experimentPanel(u)
     case 'loading':return probePanel(u)
     case 'monitor':return watchPanel(u)
@@ -21820,17 +21977,17 @@ function modalContent(u){
      ])+'<p class="dg-sub">Saved designs include the input trace and any project note. They exclude chat, attached observations, approvals and physical evidence. Keep evidence files separately.</p>'
     case 'open':return `<p>${u.lab?.attachment?'Select a converted survey with the same circuit, output and fixture. An old recording cannot verify an edit.':'Drop one local file here or select it from your device. Nothing is uploaded.'}</p>
      ${u.lab?.attachment?'':labeled('Output node for a circuit (optional)',inp('outNode','Output node',u.outNode||'','maxlength="48" placeholder="Auto-detect"'))}
-     <div class="dg-file">${icon('folder',34)}${btn('file','Choose a file','','dg-primary')}<small>${u.lab?.attachment?'BenchGuide survey JSON':'Project or survey JSON · CSV · SPICE · LTspice ASC · KiCad netlist'}<br>Up to 8 MB</small></div>
+     <div class="dg-file">${icon('folder',34)}${btn('file','Choose a file','','dg-primary')}<small>${u.lab?.attachment?'BenchGuide survey JSON':'Project or survey JSON · CSV · VCD · SPICE · LTspice ASC · KiCad netlist'}<br>Up to 8 MB</small></div>
      ${line('Paste a circuit or trace')}
-     <textarea data-field="paste" aria-label="Circuit or trace" rows="5" spellcheck="false" placeholder="Paste a SPICE netlist or CSV here">${esc(u.paste||'')}</textarea>
+     <textarea data-field="paste" aria-label="Circuit or trace" rows="5" spellcheck="false" placeholder="Paste SPICE, LTspice, VCD or CSV here">${esc(u.paste||'')}</textarea>
      <div class="dg-actions">${btn('review-text','Review text','right','dg-out')}${u.lab?.attachment?'':btn('classic:open','More import options','folder')}</div>`
     default:throw Error('Choose a tool from the menu.')
  }
 }
 function dialog(u){
- if(u.modal==='start')return `<div class="dg-scrim hs-screen"><section class="dg-modal hs-dialog" role="dialog" aria-modal="true" aria-labelledby="dg-title">${studioHome(u)}</section></div>`
+ if(u.modal==='start')return `<div class="dg-scrim hs-screen"><section class="dg-modal hs-dialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dg-title">${studioHome(u)}</section></div>`
  const wide=['new','tools','code','sequence','monitor','loading'].includes(u.modal)
- return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':u.modal==='experiment'?'cp-dialog':''}">
+ return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${u.modal==='eventView'?'lg-dialog':u.modal==='monitor'?'dg-roomy wm-station':wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':u.modal==='experiment'?'cp-dialog':''}">
  <div class="dg-bar"><h2 id="dg-title">${esc(drawers[u.modal])}</h2>${mini('close','x','Close dialog')}</div>
  <div class="dg-scroll" data-scroll="modal:${u.modal}">${modalContent(u)}</div>
  </section></div>`
@@ -22566,7 +22723,7 @@ function tableDevice(u){
 function homeStudy(u,id){
  const temp=tableDevice(u)
  if(id==='device'){
-    temp.width=900;temp.height=452;temp.pose={yaw:-17,tilt:51,zoom:1.10}
+    temp.width=900;temp.height=452;temp.pose=u.overhead?{yaw:0,tilt:85,zoom:1.04}:{yaw:-17,tilt:51,zoom:1.10}
     const f=product(temp),q=pointNowF(f)
     stateBG(f).labels=false
     return {temp,art:artwork(temp),state:q.on?'Flag up':'Flag down',on:q.on,
@@ -22595,13 +22752,16 @@ function openTable(u){
  const f=product(u)
  if(!u.wet&&!u.shade&&!u.chat.length&&f.rev===1&&same(f.d,presetF('fern'))&&fernInputBG(f)&&!pendingEdit(u)&&inspect(f,u.build.wires).complete){
     u.modal='';u.focus=u.drawer=u.collapsed=false
-    showView(u,'system');u.panel='guide';return
+    showView(u,'system');u.panel='guide'
+    if(u.overhead){u.pose={yaw:0,tilt:85,zoom:1};u.orbited=true}
+    return
  }
  requireBG(!pendingEdit(u),'Finish or discard the preview in your design first.')
  const changed=u.wet||u.shade
  const incoming=product(tableDevice(u))
  projectSwitch(u,incoming)
- if(changed)say(u,'Your sensor choices are in the recording at 1.5 s. Select either signal to see what the controller receives.',[['Try inputs','inputs'],['See the circuit','page:Schematic']])
+ if(u.overhead){u.pose={yaw:0,tilt:85,zoom:1};u.orbited=true}
+ if(changed)say(u,'Your sensor choices are in the recording at 1.5 s. Change the inputs or follow a signal into the circuit.',[['Try inputs','inputs'],['See the circuit','page:Schematic']])
 }
 function enterStory(u,id){
  if(id==='device'){
@@ -22627,8 +22787,8 @@ function tableAction(u,id){
  requireBG(u.modal==='start','Open the project table first.')
  if(id==='studio')return openTable(u)
  if(id==='propose'){
-    const s=u.idea?.trim()
-    requireBG(s,'Describe a device, or choose an example.')
+    const s=u.idea?.trim()||'A fan above 28 °C'
+    u.idea=s
     u.ideaError=''
     try{newIdea(u,s);ask(u,s)}
     catch(err){u.ideaError=String(err.message||err)}
@@ -22639,7 +22799,7 @@ function tableAction(u,id){
     u.ideaError=''
     return
  }
- requireBG(['wet','shade','sideHole','pinReview'].includes(id),'Use the listed controls.')
+ requireBG(['wet','shade','sideHole','pinReview','overhead'].includes(id),'Use the listed controls.')
  u[id]=!u[id]
 }
 function railArt(id){
@@ -22652,7 +22812,7 @@ function railArt(id){
 }
 function studioHome(u){
  const story=stories.find(q=>q[0]===u.story)||stories[0]
- const [id,category,,hint,title,desc,cta,sym]=story
+ const [id,category,,hint,title,desc,cta]=story
  const device=id==='device',build=id==='build',v=homeStudy(u,id)
  // Defs inside a preview must never change the artwork beneath it.
  const art=v.art.replace(/(?:id="|url\(#|(?:xlink:)?href="#)([\w:-]+)/g,(s,key)=>s.slice(0,-key.length)+'hs-'+key).replace(/ data-aim="[^"]*"/g,'')
@@ -22664,7 +22824,7 @@ function studioHome(u){
  return `<div class="hs-home" data-scroll="modal:start">
    <header class="hs-top">
       <div class="hs-word">${brand}<strong>BenchGuide</strong></div>
-      <span class="hs-sim"><i></i> Local simulation</span><span class="dg-grow"></span>
+      <span class="hs-sim"><i></i> Electronics simulator</span><span class="dg-grow"></span>
       ${btn('open','Open file','folder','hs-file')}${btn('sketch','Draw a circuit','edit','hs-draw')}${btn('close',continuing?'Resume design':'Designer','right','hs-editor')}
    </header>
    <div class="hs-in">
@@ -22678,16 +22838,16 @@ function studioHome(u){
       </div>
       <div class="hs-stage ${id}">
        <div class="hs-pad" aria-hidden="true"></div>
-       <div class="hs-instrument"><span class="hs-power ${v.on?'lit':''}"><i></i>${esc(v.state)}</span><span>${esc(v.data.join('  /  '))}</span></div>
+       <div class="hs-instrument"><span class="hs-power ${v.on?'lit':''}"><i></i>${esc(v.state)}</span>${device?btn('table:overhead',u.overhead?'3D view':'Top view','box','hs-orbit'):''}<span>${esc(v.data.join('  /  '))}</span></div>
        <div class="hs-drawing" aria-hidden="true">${art}</div>
        <div class="hs-touch">${toggles.map(([k,label])=>btn('table:'+k,label,device?'':'pin',on(u[k]))).join('')}</div>
        <div class="hs-change" role="status">${esc(v.detail)}</div>
       </div>
      </div>
-     <div class="hs-tabs" role="group" aria-label="Explore the examples">${stories.map(([k,c,n,l],i)=>`<button type="button" data-do="story:${k}" aria-pressed="${k===id}"><span class="hs-icon">${railArt(k)}</span><span><small>0${i+1} · ${c}</small>${n}</span>${icon(k===id?'check':'next',16)}</button>`).join('')}</div>
+     <div class="hs-tabs" role="group" aria-label="Explore the examples">${stories.map(([k,c,n],i)=>`<button type="button" data-do="story:${k}" aria-pressed="${k===id}"><span class="hs-icon">${railArt(k)}</span><span><small>0${i+1} · ${c}</small>${n}</span>${icon(k===id?'check':'next',16)}</button>`).join('')}</div>
      <div class="hs-start">
         <div><h3>Start your own project</h3><p>Describe a device with one or two sensors.</p></div>
-        <div class="hs-new"><div class="hs-prompt">${inp('idea','Describe your device',u.idea||'','maxlength="200" placeholder="A fan when the room gets above 28 °C"')}${btn('table:propose','Preview','right','hs-send')}</div>
+        <div class="hs-new"><div class="hs-prompt">${inp('idea','Describe your device',u.idea||'','maxlength="200" placeholder="A fan above 28 °C"')}${btn('table:propose','Preview','right','hs-send')}</div>
         ${u.ideaError?`<div class="hs-try" role="alert"><p>${esc(u.ideaError)}</p>${btn('table:fan','Try a fan','tune')}${btn('table:door','Try a door light','graph')}</div>`:''}
         <div class="hs-hints">${btn('new','All examples','grid')}${btn('lab:open','Import LTspice or SPICE','folder')}${btn('sketch','Draw','edit','hs-small')}${btn('lab:drawer',circuit?'Open circuits':'Circuit bench','aperture')}</div>
         </div>
@@ -23112,7 +23272,7 @@ function confirmCircuit(u,offer){
     const q=offer.existing?root.states.get(offer.existing):currentLab(u)
     requireBG(attachmentKey(q)===offer.identity,'The bench changed. Review this file again.')
     addSurveyE(q.core,offer.raw)
-    q.index=19;q.mode='step';q.net='';q.scene=false
+    q.index=19;q.mode='step';q.net='';q.viz='pins';q.scene=false
     openStation(u,q,'Inspect')
  }else{
     const w=offer.candidate
@@ -23151,6 +23311,16 @@ function prepareSignals(q){
     const prior=diagnosisD(q.core.w.d,earlier).r.samples?.[q.mode]
     trace.prior=prior?.length===trace.observed.length?prior.map((v,i)=>q.mode==='phase'?trace.ref[i]+radDiff(v,trace.ref[i]):v):null
  }
+ if(q.mode==='db'){
+    // The solver stores dBV. Display and export gain relative to the
+    // declared source, consistently with the substitution view.
+    const source=q.core.w.d.parts.find(p=>p.kind==='V')
+    const offset=20*Math.log10(source.value)
+    const gain=row=>row.map(v=>v-offset)
+    trace.ref=gain(trace.ref);trace.observed=gain(trace.observed)
+    trace.bounds=trace.bounds.map(gain)
+    if(trace.prior)trace.prior=gain(trace.prior)
+ }
  return trace
 }
 function labFocus(q,key){
@@ -23188,12 +23358,12 @@ function inspectLab(q){
  requireBG(!waiting&&!w.readOnly&&planned&&pending(w).length===0,'Resolve the placements before simulating an inspection.')
  requireBG(w.d.canSim&&!w.d.acPractice,'A model with one grounded source and a separate output is required for this simulated comparison.')
  benchActionE(s,'e-bench','inspect')
- q.tab='Inspect';q.scene=false;s.probes=false
+ q.tab='Inspect';q.viz='pins';q.scene=false;s.probes=false
 }
 function markStation(q){
  requireBG(q.core.w.readOnly&&reportedE(q.core.w),'There is no current recording to expire.')
  markEditE(q.core)
- q.net='';q.scene=false;q.tab='Inspect';q.pick=null;q.received=null
+ q.net='';q.viz='pins';q.scene=false;q.tab='Inspect';q.pick=null;q.received=null
 }
 function recheckStation(q){
  const {s,waiting}=assessedLab(q)
@@ -23247,6 +23417,14 @@ function labAction(u,task,arg){
  requireBG(q&&root.active,'Open a circuit before using bench controls.')
  const {s,w,facts}=assessedLab(q)
  switch(task){
+   case 'follow':{
+      const observed=measuredCircuit(w)
+      requireBG(observed?.pins.has(arg)&&w.plan.keys.includes(arg),'Choose an identified component lead from this inspection.')
+      labFocus(q,arg);q.viz='pins';q.tab='Inspect';u.top=true;break
+   }
+   case 'viz':
+      requireBG(['measured','pins'].includes(arg)&&facts.current&&!w.waitingE,'A current inspection is required.')
+      q.viz=arg;break
    case 'tab':requireBG(benchTabs.includes(arg),'Choose a bench tab.');q.tab=arg;q.scene=false;s.probes=false;u.top=true;u.modal='';break
    case 'files':u.modal='labfiles';break
    case 'editDrawing':requireBG(q.sketch,'Open a drawn circuit first.');if(!same(ink(u).edit.doc,q.sketch))replaceDrawing(u,q.sketch);u.modal='sketch';break
@@ -23631,9 +23809,9 @@ function experimentCopy(u,v){
 function experimentOp(u,op,arg){
  if(op==='open')return compareOpen(u,arg)
  const v=u.comparison
+ if(op==='back'){u.modal=v?.from==='drawing'?'sketch':'';return}
  requireBG(u.modal==='experiment'&&v&&v.source.binding===exploreSource(u,v.from).binding,'Reopen the comparison for this circuit.')
  const {m,source}=v,p=m.part,d=source.d
- if(op==='back'){u.modal=v.from==='drawing'?'sketch':'';return}
  if(op==='mode'){
     requireBG(['step','gain','phase'].includes(arg),'Choose a trace.')
     v.mode=arg;v.index=arg==='step'?19:2;return
@@ -23687,7 +23865,7 @@ function experimentOp(u,op,arg){
 // Recognize only an unambiguous chain with zero or one return branch
 // per node. A more general netlist gets the pin view, never invented wire.
 function unwrapChain(d){
- if(!canExplore(d))return null
+ if(!d.observed&&!canExplore(d))return null
  const v=d.parts.find(p=>p.kind==='V')
  const left=new Set(d.parts.filter(p=>p!==v)),chain=[{node:v.nets[0],shunt:v}]
  while(left.size&&chain.length<=5){
@@ -23714,11 +23892,12 @@ function unwrapChain(d){
  }
  return left.size||chain.length<2||chain.length>5?null:chain
 }
-function pathDiagram(d,focus,active,compare=false){
+function pathDiagram(d,focus,active,compare=false,narrow=false){
  const chain=unwrapChain(d)
  if(!chain)return ''
- const w=Math.max(520,chain.length*178+48),h=187,g=new Canvas(w),elements=[]
- const x=i=>67+(w-164)*i/(chain.length-1)
+ const compact=narrow&&chain.length<=3
+ const w=compact?368:Math.max(520,chain.length*178+48),h=187,g=new Canvas(w),elements=[]
+ const x=i=>(compact?50:67)+(w-(compact?145:164))*i/(chain.length-1)
  const ink='#36544d',selected='#096749'
  function symbol(p,a,b,vertical,reverse=false){
     const pass='RCL'.includes(p.kind),chosen=p.ref===focus,c=chosen?selected:ink
@@ -23743,7 +23922,7 @@ function pathDiagram(d,focus,active,compare=false){
        g.label(a+30,b-2,p.ref,14,c,670,'start',true)
        g.label(a+30,b+16,partValue(p),12,ink,480,'start',true)
     }else g.mid(a,b+35,p.ref+'  '+(p.kind==='E'?'ideal':partValue(p)),13,c,650,true)
-    const cmd=compare?'compare:part:'+p.ref:'lab:select:'+p.ref+'.1'
+    const cmd=d.observed?'lab:follow:'+p.ref+'.1':compare?'compare:part:'+p.ref:'lab:select:'+p.ref+'.1'
     const name=(compare?'Try a different value for ':'Select ')+p.ref+', '+partValue(p)
     if(!compare||pass)elements.push(`<button aria-label="${quote(name)}" aria-pressed="${chosen}" type="button" data-do="${quote(cmd)}" style="left:${100*(a-(vertical?25:55))/w}%;top:${100*(b-(vertical?34:22))/h}%;width:${100*104/w}%;height:${100*65/h}%"></button>`)
  }
@@ -23767,10 +23946,10 @@ function pathDiagram(d,focus,active,compare=false){
     g.mid(a,29,r.node.length>11?r.node.slice(0,9)+'…':r.node,13,active===r.node?'#ffffff':ink,620,true)
     g.line(a,38,a,54,c,1.6)
     g.circle(a,54,4,c)
-    const cmd=compare?'compare:net:'+d.nets.indexOf(r.node):'lab:net:'+r.node
+    const cmd=d.observed?'lab:follow:'+d.groups.get(r.node)[0].lead:compare?'compare:net:'+d.nets.indexOf(r.node):'lab:net:'+r.node
     if(!compare||i>0)elements.push(`<button type="button" data-do="${quote(cmd)}" aria-pressed="${active===r.node}" aria-label="${quote('Trace '+r.node)}" style="left:${100*(a-47)/w}%;top:5%;width:${100*94/w}%;height:18%"></button>`)
  }
- return `<div class="cp-map" data-scroll-x="${compare?'compare':'plan'}-diagram"><div style="min-width:${Math.round(w*.76)}px;aspect-ratio:${w}/${h};max-width:${w}px">${stage(g,w,h,compare?'variant':'plan')}${elements.join('')}</div></div>`
+ return `<div class="cp-map" data-scroll-x="${compare?'compare':'plan'}-diagram"><div style="min-width:${compact?0:Math.round(w*.76)}px;aspect-ratio:${w}/${h};max-width:${w}px">${stage(g,w,h,compare?'variant':'plan')}${elements.join('')}</div></div>`
 }
 function experimentUnits(v){return v.mode==='step'?'V':v.mode==='gain'?'dB':'°'}
 function experimentTime(v,n=v.index){
@@ -23843,20 +24022,20 @@ function experimentPanel(u){
  const netList=d.nets.map((node,j)=>node==='0'||node===d.parts.find(t=>t.kind==='V').nets[0]?'':btn('compare:net:'+j,node,'',on(node===m.node))).join('')
  const vary=d.parts.filter(t=>t.tol>0)
  const back=v.from==='drawing'?'Drawing':'Bench'
- const rules=fit?`<div class="cp-answer" role="status">${line(partValue(part)+' at 1 ms','check')}<p>${si(fit.shortlist[0].range[0],'V',4)} to ${si(fit.shortlist[0].range[1],'V',4)} across ${fit.corners} tolerance combinations and the nominal values. Target ${si(fit.target,'V',4)}.</p>
+ const rules=fit?`<div class="cp-answer" role="status">${line('Closest tested · '+partValue(part),'tune')}<p>${si(fit.shortlist[0].range[0],'V',4)} to ${si(fit.shortlist[0].range[1],'V',4)} across ${fit.corners} tolerance combinations and the nominal values. Target ${si(fit.target,'V',4)}. The largest sampled error is ${si(fit.shortlist[0].error,'V',3)}.</p>
  <details><summary>How it was picked</summary><p>${fit.choices} nominal values near the original. The four closest and the original were retested with each part at both tolerance limits. We minimized the largest voltage error in these samples. Intermediate settings may differ.</p>
  ${pairs(fit.shortlist.map(t=>[partValue({...p,value:t.value}),'max. error '+si(t.error,'V',3)]))}</details></div>`:''
  return `<div class="cp-intro">${btn('compare:back',back,'left','dg-out')}<b>${esc(source.label)}</b><span class="dg-grow"></span><span>Simulation only</span></div>
  <div class="cp-layout">
   <div class="cp-main">
-   <div class="cp-bar">${line('Signal at '+m.node,'graph')}<div class="dg-seg">${[['step','Step'],['gain','Gain'],['phase','Phase']].map(([k,n])=>btn('compare:mode:'+k,n,'',on(v.mode===k))).join('')}</div></div>
+   <div class="cp-bar">${line(m.node===d.out?'Output · '+m.node:'Node · '+m.node,'graph')}<div class="dg-seg">${[['step','Step'],['gain','Gain'],['phase','Phase']].map(([k,n])=>btn('compare:mode:'+k,n,'',on(v.mode===k))).join('')}</div></div>
    <div class="cp-chart">
     ${experimentChart(v,u.narrow)}
     <label class="lb-scrub"><span>${esc(experimentTime(v))}</span><input aria-label="Comparison sample" aria-valuetext="${quote(experimentReadout(v,true))}" data-range="compare" type="range" min="0" max="${samples.length-1}" value="${v.index}"></label>
    </div>
    <div class="cp-read">${experimentReadout(v)}</div>
    <p class="cp-teach" role="status">${esc(experimentExplanation(v))}</p>
-   ${pathDiagram(d,p.ref,m.node,true)}
+   ${pathDiagram(d,p.ref,m.node,true,u.narrow)}
    <div class="cp-nets">${d.nets.length>3?'Compare at '+netList:''}</div>
   </div>
   <div class="cp-shelf">
@@ -24127,6 +24306,431 @@ function testerSheet(ctx){
     </details></div>`
 }
 
+// A digital event log is a design aid. It never enters the AD2,
+// continuity, impedance or inspection pipeline.
+const logicBit=v=>v==='0'||v==='1'
+function openEvents(text,title='Logic recording'){
+ requireBG(typeof text==='string'&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(text),'Use a text VCD file.')
+ const z=parseVCD(text,title,32)
+ requireBG(z.lanes.every(l=>l.name.length&&l.points.length),'Choose named channels with data.')
+ const find=name=>z.lanes.findIndex(l=>l.name===name)
+ const signal=Math.max(0,find('req')),ref=find('req')<0?-1:find('want')
+ const v={z,signal,ref,zoom:1,t:0,anchor:0}
+ refreshEvents(v)
+ return v
+}
+function refreshEvents(v){
+ const {z,signal,ref}=v,a=z.lanes[signal],b=z.lanes[ref]
+ requireBG(a&&(!b&&ref===-1||b&&ref!==signal),'Use two different lanes for comparison.')
+ const states=[],spans=[],edges=[]
+ // Merge ordered input events before rendering. No uniform resampling,
+ // and no alignment shift to hide an early or late edge.
+ let ai=0,bi=0,high=0,known=0,difference=0
+ for(;;){
+    const av=a.points[ai],bv=b?.points[bi]
+    const t=Math.max(av.t,bv?.t||0)
+    const stop=Math.min(a.points[ai+1]?.t??z.end,b?.points[bi+1]?.t??z.end)
+    const valid=logicBit(av.v)&&(!bv||logicBit(bv.v))
+    const kind=!valid?'unknown':bv&&av.v!==bv.v?'different':'same'
+    const dt=stop-t
+    if(valid){known+=dt;if(av.v==='1')high+=dt}
+    if(kind==='different')difference+=dt
+    if(t>0&&av.t===t&&a.points[ai-1].v!==av.v)edges.push(t)
+    if(dt>0){
+       const last=spans.at(-1)
+       if(last?.kind===kind&&last.end===t)last.end=stop
+       else spans.push({start:t,end:stop,kind})
+    }
+    states.push({t,a:av.v,b:bv?.v||null,kind})
+    if(t===z.end||stop===z.end&&a.points[ai+1]?.t!==stop&&b?.points[bi+1]?.t!==stop)break
+    if(a.points[ai+1]?.t===stop)ai++
+    if(b?.points[bi+1]?.t===stop)bi++
+ }
+ const different=spans.filter(p=>p.kind==='different')
+ const last=states.at(-1)
+ const terminal=last.t===z.end&&last.kind==='different'&&spans.at(-1)?.kind!=='different'
+ if(terminal)different.push({start:z.end,end:z.end,kind:'different'})
+ const unknown=spans.filter(p=>p.kind==='unknown')
+ const endingUnknown=last.t===z.end&&last.kind==='unknown'
+ const incomplete=!!(unknown.length||endingUnknown||z.coincident)
+ v.summary={states,spans,different,unknown,edges,known,high,difference,incomplete,terminal}
+ v.zoom=1;v.t=different[0]?.start??edges[0]??0;v.anchor=0
+}
+function traceReport(v){
+ const {z,summary:s,signal,ref}=v
+ return {format:'BenchGuide-logic-1',physical:false,secondsPerTick:z.ts,durationTicks:z.end,
+    sameTickChanges:z.coincident,channels:z.lanes.map((q,i)=>({number:i+1,name:q.name,scope:q.scope})),
+    signal:signal+1,reference:ref<0?null:ref+1,knownTicks:s.known,highTicks:s.high,changes:s.edges.length,
+    differentTicks:s.difference,differences:s.different,unknown:s.unknown,incomplete:s.incomplete,
+    final:s.states.at(-1),focus:v.t,marker:v.anchor,statistics:laneStats(z,signal)}
+}
+function logicFromProject(u){
+ const f=product(u)
+ requireBG(inspect(f,u.build.wires).complete,'Finish the virtual wiring before exporting signals.')
+ return openEvents(vcdBG(f,true),f.d.name+' · simulated logic')
+}
+function eventClock(v,t){
+ if(t===0)return '0 s'
+ return si(t*v.z.ts,'s',5)
+}
+function logicGoal(u,v){
+ const {z}=v,f=product(u)
+ requireBG(!pendingEdit(u)&&!u.lab?.active&&inspect(f,u.build.wires).complete,'Return to a fully wired design and finish any pending change before saving a goal.')
+ requireBG(z.coincident===0,'Changes on the same tick could hide a transition.')
+ const period=Math.round(.01/z.ts)
+ requireBG(period>=1&&Math.abs(period*z.ts-.01)<1e-12&&period*400===z.end,
+    'A goal needs exactly four seconds with a time scale that divides 10 ms.')
+ const points=z.lanes[v.signal].points
+ let previous=null
+ for(const p of points){
+    if(!logicBit(p.v)){
+       requireBG(p.t===0&&p.v==='x','Unknown states cannot define a goal.')
+    }else{
+       requireBG(p.t%period===0,'A transition falls between controller samples. Keep the full recording in the viewer.')
+       if(p.t===period&&previous&&logicBit(previous.v)&&previous.v!==p.v)throw Error('A transition before the first pair of samples would be lost.')
+    }
+    previous=p
+ }
+ const source=traceForF(f)
+ requireBG(source.length===400,'The current design needs a four-second input.')
+ const rows=source.map((sample,j)=>{
+    const bit=points[laneIndex(points,(j+1)*period)].v
+    requireBG(logicBit(bit),'Every controller sample needs a known low or high level.')
+    const values=sample.drive.map(x=>/[Ee]/.test(String(x))?x.toFixed(16):String(x))
+    return [(j+1)*10,...values,bit].join(',')
+ })
+ const csv=[csvColumnsF(f.d)+',want',...rows].join('\n')+'\n'
+ const q=parseDriveF(csv,f.d)
+ requireBG(q.rows.every((r,j)=>same(r.input,source[j].drive)),'The input precision cannot be preserved.')
+ return {csv,inputs:f.d.lanes.map(l=>l.id),model:benchTestModel,limit:0}
+}
+function traceStats(v){
+ const {z,signal,ref,t,anchor}=v,pts=v.summary.states
+ const stats=laneStats(z,signal),r=pts[laneIndex(pts,t)]
+ const word=q=>({0:'Low',1:'High',x:'Unknown',z:'High impedance'})[q]
+ const value=[[z.lanes[signal].name,word(r.a)]]
+ if(ref>=0)value.push([z.lanes[ref].name,word(r.b)])
+ return pairs([['Cursor',eventClock(v,t)],...value,['Time from marker',eventClock(v,Math.abs(t-anchor))]])+
+    pairs([['Marker',eventClock(v,anchor)],['Transitions',stats.changes],['Known time',round(stats.observed*100,3)+'%'],['Time high',stats.duty==null?'Unknown':round(100*stats.duty,3)+'% of known']])
+}
+function tracePane(u,v){
+ const out=traceReport(v),s=v.summary,z=v.z
+ const names=out.channels.map(r=>[r.number-1,r.number+' · '+r.name])
+ const a=z.lanes[v.signal].name,b=z.lanes[v.ref]?.name
+ const message=!b?'Choose a reference to compare two channels.':
+   s.different.length?s.different.length+' distinct mismatch'+(s.different.length===1?'':'es')+' · '+eventClock(v,s.difference)+' apart in total':
+   s.incomplete?'No difference in the known intervals. The recording has gaps.':'No differences on this recording.'
+ const why=s.incomplete?'Unknown or high-impedance states and overwritten changes on a single tick cannot establish agreement.':'The viewer follows the event timestamps stored in the file.'
+ let reason=''
+ try{logicGoal(u,v)}catch(e){reason=e.message}
+ const next=s.different.some(item=>item.start>v.t)
+ const prev=s.different.some(item=>item.start<v.t)
+ const span=traceWindow(v)
+ const rate=v.baud||0
+ let bytes=[],decodeError=''
+ if(rate){
+    try{bytes=decodeUART(z,v.signal,rate)}catch(e){decodeError=e.message}
+ }
+ return `<div class="lg-top"><div>${line(z.title,'graph')}<small>${z.lanes.length} channels · ${eventClock(v,z.end)} · ${eventClock(v,1)} per tick</small></div>
+     ${btn('open','Open VCD','folder','dg-out')}</div>
+   <div class="lg-options">${labeled('Signal',sel('logicLane','Signal to inspect',v.signal,names))}
+    ${labeled('Compare with',sel('logicRef','Reference signal',v.ref,[[-1,'No reference'],...names.filter(([i])=>v.signal!==i)]))}</div>
+   <div class="lg-trace">${logicGraph(v,u.narrow)}
+    <label class="lg-scrub"><span>Move cursor</span><input type="range" aria-label="Logic cursor" data-range="eventTime" aria-valuetext="${quote(eventClock(v,v.t))}" min="${span[0]}" max="${span[1]}" value="${v.t}" step="1"></label>
+    <div class="lg-tools">${mini('events:zoom:-1','minus','Zoom out in time','dg-out',v.zoom===1)}
+     ${btn('events:full',v.zoom+'×','fit','dg-out')}
+     ${mini('events:zoom:1','plus','Zoom into the cursor','dg-out',v.zoom>=Math.min(z.end,1048576))}
+     <span class="dg-grow"></span>${btn('events:prev','Previous','left','dg-out',!v.t)}${btn('events:next','Next edge','right','dg-out',!s.edges.some(t=>t>v.t))}
+    </div></div>
+   <div class="lg-state" role="status"><strong>${esc(message)}</strong>${s.different.length?`<div>${btn('events:prior','Earlier difference','left','dg-light',!prev)}${btn('events:later','Next difference','right','dg-light',!next)}</div>`:''}</div>
+   <div class="lg-points">${traceStats(v)}</div>
+   <div class="dg-actions">${btn('events:mark','Mark this time','aperture','dg-out')}${btn('events:report','Save event report','save','dg-out')}${btn('events:source','Save VCD','code','dg-light')}</div>
+   <div class="lg-serial"><span>Serial decoder · 8N1</span>${sel('logicBaud','Serial speed',rate,[0,4800,9600,19200,38400,57600,115200].map(n=>[n,n?n+' baud':'Off']))}
+    ${rate?`<div><b>${decodeError?esc(decodeError):bytes.length+' frames · '+bytes.filter(b=>b.error).length+' errors'}</b>
+    ${bytes.length?`<pre>${esc(bytes.map(b=>b.ascii).join(''))}\n${esc(bytes.map(b=>b.hex).join(' '))}</pre><small>Eight data bits, no parity, one stop bit. Up to 512 frames. A question mark indicates an uncertain byte.</small>`:'<small>Choose a serial transmit channel and check the speed.</small>'}</div>`:''}
+   </div>
+   <div class="dg-actions">${btn('events:serial','Serial example','code','dg-light')}${!u.lab?.active?btn('events:project','Project logic','graph','dg-light'):''}</div>
+   <details><summary>Reading the traces</summary><p>${esc(why)} The vertical amber line is the cursor. The violet line is your marker. Orange shading marks a disagreement and gray means unknown. Dense stretches show activity rather than a single logic state. Zoom or move to an edge for more detail.</p>
+    <p>A difference at the last tick has zero duration. A common timestamp does not establish physical synchronization. This view never supplies a board inspection.</p></details>
+   <div class="lg-goal">${line('Use the selected signal as a goal','check')}
+   <p>${reason?esc(reason):'Pair '+esc(a)+' with the inputs in '+esc(product(u).d.name)+'. The file provides a desired output only. The saved test checks exact transitions on each revision.'}</p>
+   ${reason?'':btn('events:pin','Save as a test','plus','dg-primary')}</div>`
+}
+function traceWindow(v){
+ const width=Math.max(1,Math.ceil(v.z.end/v.zoom))
+ const lo=clip(v.t-Math.floor(width/2),0,v.z.end-width)
+ return [lo,lo+width]
+}
+function logicGraph(v,small){
+ const w=small?338:780,h=v.ref<0?148:217,g=new Canvas(w)
+ const {z,t,anchor,summary:s}=v,[lo,hi]=traceWindow(v)
+ const start=small?14:26,width=w-2*start,pos=q=>start+width*(q-lo)/(hi-lo)
+ const left=laneIndex(s.states,lo),right=laneIndex(s.states,hi)
+ const fmt=q=>eventClock(v,q)
+ const cols=small?3:6
+ for(let i=0;i<=cols;i++){
+    const stamp=lo+Math.round((hi-lo)*i/cols)
+    g.line(pos(stamp),9,pos(stamp),h-26,'#3b4949',1,'3 5')
+    if(hi-lo>=cols||!i||i===cols)g.label(pos(stamp),h-7,fmt(stamp),11,dim,470,i===0?'start':i===cols?'end':'middle',true)
+ }
+ const dense=right-left>width*2
+ if(!dense){
+    for(let i=left;i<=right;i++){
+       const p=s.states[i],x=pos(Math.max(lo,p.t)),end=pos(Math.min(hi,s.states[i+1]?.t??hi))
+       if(p.kind!=='same')g.rect(x,8,Math.max(1,end-x),h-33,p.kind==='unknown'?'#9da9b532':'#ff9f4a38')
+    }
+ }
+ for(let [i,id] of [v.signal,v.ref].entries()){
+    if(id<0)continue
+    const lane=z.lanes[id],key=i?'b':'a',top=42+73*i,c=i?violet:green
+    const y=q=>q==='1'?top:q==='0'?top+34:top+17
+    g.label(start,top-11,lane.name.slice(0,small?25:46),13,c,600,'start',true)
+    if(!dense){
+       for(let j=left;j<=right;j++){
+          const val=s.states[j][key],x=pos(Math.max(lo,s.states[j].t))
+          const end=pos(Math.min(hi,s.states[j+1]?.t??hi))
+          g.line(x,y(val),end,y(val),logicBit(val)?c:dim,2.3,logicBit(val)?'':'2 3')
+          if(j>left)g.line(x,y(s.states[j-1][key]),x,y(val),c,1.65)
+       }
+    }else{
+       const bins=new Uint8Array(width)
+       for(let j=left;j<=right;j++){
+          const val=s.states[j][key],mask=!logicBit(val)?4:val==='1'?2:1
+          const a=clip(Math.floor(pos(s.states[j].t)-start),0,width-1)
+          const b=clip(Math.floor(pos(s.states[j+1]?.t??hi)-start),0,width-1)
+          for(let k=a;k<=b;k++)bins[k]|=mask
+       }
+       for(let k=0;k<bins.length;k++){
+          const m=bins[k],x=start+k
+          g.line(x,m===1?top+32:top,x,m===2?top+2:top+34,m&4?dim:c,1.2)
+       }
+       g.label(w-start,top-11,'Activity',11,dim,500,'end',true)
+    }
+    g.circle(pos(t),y(s.states[laneIndex(s.states,t)][key]),4,c,'#13202a',1.5)
+ }
+ if(anchor>=lo&&anchor<=hi)g.line(pos(anchor),7,pos(anchor),h-26,violet,1.45,'5 3')
+ g.line(pos(t),7,pos(t),h-26,orange,1.7)
+ return stage(g,w,h,'digital')
+}
+function traceAdjust(u,op,value){
+ const v=u.eventView
+ if(op==='project'){
+   u.eventView=logicFromProject(u);u.modal='eventView';u.running=false;return
+ }
+ if(op==='serial'){
+   u.eventView=openEvents(sampleVCD(),'Serial example');u.eventView.baud=9600;u.modal='eventView';u.running=false;return
+ }
+ requireBG(v&&u.modal==='eventView','Open the logic viewer first.')
+ const {z,t,summary:s}=v
+ if(op==='baud'){
+    requireBG([0,4800,9600,19200,38400,57600,115200].includes(+value),'Choose a supported speed.')
+    v.baud=+value;return
+ }
+ if(op==='lane'||op==='ref'){
+    const index=Number(value)
+    requireBG(Number.isInteger(index)&&(z.lanes[index]||op==='ref'&&index===-1),'Choose a channel.')
+    if(op==='lane'){if(v.ref===index)v.ref=v.signal;v.signal=index}
+    else {requireBG(v.signal!==index,'Choose a second signal.');v.ref=index}
+    refreshEvents(v);return
+ }
+ if(op==='next')v.t=s.edges.find(x=>x>t)??t
+ else if(op==='prev')v.t=s.edges.findLast(x=>x<t)??0
+ else if(op==='later')v.t=s.different.find(item=>item.start>t)?.start??t
+ else if(op==='prior')v.t=s.different.findLast(item=>item.start<t)?.start??t
+ else if(op==='zoom')v.zoom=clip(v.zoom*(+value===1?2:.5),1,Math.min(z.end,1048576))
+ else if(op==='full'){v.zoom=1;v.t=s.different[0]?.start??s.edges[0]??0}
+ else if(op==='point'){
+   requireBG(Number.isSafeInteger(+value)&&+value>=0&&+value<=z.end,'Move inside the recording.')
+   v.t=+value
+ }else if(op==='mark')v.anchor=v.t
+ else if(op==='source')return {file:{filename:'benchguide-logic.vcd',body:z.text,mime:'text/plain'}}
+ else if(op==='report')return {file:{filename:'benchguide-events.json',body:JSON.stringify(traceReport(v),null,2)+'\n',mime:'application/json'}}
+ else if(op==='pin'){
+   const test=logicGoal(u,v)
+   let i=1
+   while(u.tests.some(item=>item.name.toLowerCase()==='logic goal '+i))i++
+   test.name='Logic goal '+i
+   u.tests=validateTests([...u.tests,test]);u.check=null;u.modal='tests';u.testName=nextTestName(u);u.testLimit=0
+   u.notice='Saved '+test.name+' for the current design. Review the outcome in Saved tests.'
+ }else throw Error('Choose a logic viewer command.')
+}
+
+// Build the inspection schematic from the qualified graph and its own
+// measured values. The plan is only consulted to enable an existing UI
+// selection, never to fill a missing pin or label a connection.
+function measuredCircuit(w){
+ const facts=benchFactsE(w)
+ if(w.waitingE||!facts.current||!facts.netlist||facts.revision!==w.rev)return null
+ const graph=w.report.graph,raw=reportedE(w)
+ const parts=[],groups=new Map(),pins=new Map()
+ const entries=Object.entries(graph.parts)
+ const supplies=entries.filter(([,p])=>p.kind==='V')
+ if(supplies.length!==1)return null
+ const ground=supplies[0][1].pins[2]?.node
+ if(ground==null)return null
+ const rows=facts.netlist.split('\n').filter(line=>line&&!/^[*.]/.test(line))
+ const byRef=new Map(rows.map(row=>[row.split(' ')[0],row]))
+ for(const [ref,b] of entries){
+    const count=b.kind==='E'?4:2
+    const ends=[],nets=[]
+    for(let i=1;i<=count;i++){
+       const lead=ref+'.'+i,pin=b.pins[i]
+       if(!pin||pin.node==null||pin.contact!=='good'||graph.nodes[lead]!==pin.node||
+          graph.status[lead]?.state!=='good'||graph.leads[lead]!==pin.site)return null
+       const net=pin.node===ground?'0':'N'+pin.node
+       const point={ref,lead,site:pin.site,node:pin.node,net}
+       if(!groups.has(net))groups.set(net,[])
+       groups.get(net).push(point);pins.set(lead,point)
+       nets.push(net);ends.push(pin.site)
+    }
+    if(b.kind==='W'){
+       if(nets[0]!==nets[1])return null
+       continue
+    }
+    if(typeof b.value!=='number'||!finite(b.value))return null
+    const name=ref[0]===b.kind?ref:b.kind+'_'+ref
+    const line=byRef.get(name)?.split(';')[0].trim().split(/\s+/)
+    if(!line||line.length!==count+2||line.at(-1)!==b.value.toExponential(12)||
+       !nets.every((node,j)=>line[j+1]===node))return null
+    byRef.delete(name)
+    const stated=raw.bodies.find(v=>v.kind===b.kind&&v.ends.length===ends.length&&v.ends.every((h,i)=>ends[i]===h))
+    const polar=b.kind==='V'||b.kind==='E'||(b.kind==='C'&&stated?.polar===true&&stated.orientation===true)
+    parts.push({ref,kind:b.kind,nets,value:b.value,polar})
+ }
+ if(byRef.size||!parts.length)return null
+ return {observed:true,parts,nets:[...groups.keys()],groups,pins,ground}
+}
+function measuredSheet(ctx){
+ const {w,lead,facts,narrow}=ctx
+ const actual=measuredCircuit(w)
+ if(!actual){
+    const title=facts.poor?'A lead is present but has poor contact':'Some connections are still unknown'
+    const note=facts.poor?'An occupied socket is not enough to connect a pin. Open the board to locate the contact marked with an exclamation point.':
+       'A complete circuit needs usable contacts, conductor groups and component readings from the same revision. The intended connection plan stays separate.'
+    return `<div class="ab-missing">${icon('warn',30)}${leadMessage(title,note)}${btn('lab:viz:pins','Find on board','grid','dg-out')}</div>`
+ }
+ const active=actual.pins.get(lead)?.net||''
+ const rows=[...actual.groups].map(([name,points])=>`<div class="ab-row ${on(name===active)}">
+    <strong>${esc(name==='0'?'Return':name)}</strong><div>${points.map(p=>btn('lab:follow:'+p.lead,p.lead+' · '+p.site,'',on(lead===p.lead)+' dg-out',!w.plan.keys.includes(p.lead))).join('')}</div>
+ </div>`).join('')
+ const drawing=pathDiagram(actual,pinName(lead),active,false,narrow)
+ const note='Select a pin to find it on the board. Each group comes from the recorded connections. The negative supply terminal defines the return. Verify physical polarity separately.'
+ return `<div class="ab-net">
+  ${drawing||'<p>Follow the observed conductor groups below. This network has branches outside the simple diagram.</p>'}
+  <div class="ab-nets">${rows}</div>
+  <p>${note}</p>
+ </div>`
+}
+function leadMessage(title,note){return `<div><h3>${esc(title)}</h3><p>${esc(note)}</p></div>`}
+function measuredChoices(ctx){
+ const {w,q,facts}=ctx
+ const group=facts.full?measuredCircuit(w)?.pins.get(w.selected)?.net:null
+ const title=group?'Selected '+(group==='0'?'return':group):'Select an observed lead'
+ const hint=facts.uncertain?facts.uncertain+' uncertain sites':facts.occupied+' occupied'
+ const text=facts.poor?facts.poor+' poor contact'+(facts.poor===1?'':'s'):title
+ return `<div class="lb-observed">
+    <div class="dg-between"><div class="dg-seg">
+      ${btn('lab:viz:pins','Board','grid',on(q.viz==='pins'),q.viz==='pins')}
+      ${btn('lab:viz:measured','As built','patch',on(q.viz==='measured'),q.viz==='measured')}
+    </div>${facts.signals?btn('lab:tab:Signals','View signals','graph','dg-out'):''}</div>
+    ${q.viz==='measured'?measuredSheet(ctx):labMap({...ctx,q:{...q,tab:'Inspect'}})}
+    <div class="lb-caption"><span>${esc(hint)} · r${w.rev}</span><span>${esc(text)}</span></div>
+ </div>`
+}
+function evidenceHelp(ctx){
+ const {w,facts}=ctx
+ const message=facts.current&&facts.accepted?'The new observation also passed the earlier failures and the functional response checks.':
+   !facts.full?'Until contact and conductor evidence is complete, this board has no confirmed electrical map.':
+   !facts.matched?'The observed groups differ from the intended wiring.':
+   !facts.netlist?'A connection match still needs resolved part identities and values.':
+   'The observed wiring can now be shown. A matching connection pattern alone cannot establish performance.'
+ return `<details class="ab-help"><summary>What do the four checks mean?</summary><dl>
+  <div><dt>Occupied</dt><dd>Which sockets appear to have a lead? An image alone cannot show whether it makes contact.</dd></div>
+  <div><dt>Contact</dt><dd>Does each lead have a usable electrical connection? A lead can look seated and still fail this check.</dd></div>
+  <div><dt>Connectivity</dt><dd>Do independent continuity readings group the pins the same way as the plan? The hole numbers may differ.</dd></div>
+  <div><dt>Identity</dt><dd>How many components have a resolved type and a numeric reading? Compare their values and polarity separately.</dd></div>
+ </dl><p>${esc(message)}</p></details>`
+}
+function designerTransfers(u,w){
+ if(!validLabCircuitE(w.d))return ''
+ const f=product(u),options=[]
+ for(let i=0;i<f.d.lanes.length;i++){
+   let next
+   try{next=importLaneF(f.d,i,w.d)}catch{continue}
+   if(!same(next,f.d))options.push(btn('lab:moveTo:'+i,'Preview on input '+refLetter(i),'tune','dg-out'))
+ }
+ return options.length?`<div class="dg-actions">${options.join('')}</div>`:'<small>These values match the designer inputs.</small>'
+}
+
+// Show a separate part key with the planned pair of sockets. Do not
+// render an absent part as though it was sitting in the board.
+function assemblyPartGuide(ctx){
+ const {w,part:p,lead}=ctx
+ const g=new Canvas(288),mat=materialsBG(g)
+ const keys=pinsOf(p),sites=keys.map(k=>w.placed[k]||w.plan.map[k])
+ const model=p.kind==='E',jumper=p.kind==='W'
+ const title=({R:'Resistor',C:p.polar?'Polarized capacitor':'Capacitor',L:'Inductor',W:'Jumper',V:'Virtual source',E:'Ideal amplifier'})[p.kind]||'Part'
+ const note=({R:'Either way around. The resistor limits current.',
+   C:p.polar?'Match the negative stripe to the minus sign. Check the marking on the actual part.':'This model is nonpolar. Either end can go first.',
+   L:'This modeled inductor has no polarity. It resists rapid changes in current.',
+   W:'The wire joins two strips. Its color does not affect the circuit.',
+   E:'This controlled source has model terminals only. No package pinout is assigned.',
+   V:'These are reference points in the simulation. Leave real supplies and instruments disconnected.'})[p.kind]
+ const xs=model?[31,105,182,256]:[41,247]
+ const strand=(d,c='#5d777e',glow='#edf6f8')=>{g.path(d,c,5);g.path(d,glow,1.45)}
+ if(model){
+   g.path('M107 8L107 47L180 27Z','#064b42',2.5,'#badfcf')
+   g.mid(132,31,'×'+Number(p.value.toPrecision(3)),13,'#144337',690,true)
+   for(let i=0;i<4;i++)g.mid(xs[i],71,['OUT +','OUT −','IN +','IN −'][i],13,'#142d2a',580,true)
+ }else if(p.kind==='V'){
+   for(let j=0;j<2;j++){
+      const pen=j?'#213643':'#b83e2a'
+      strand('M'+(j?168:120)+' -4Q'+xs[j]+' 8 '+xs[j]+' 51',pen,j?'#769194':'#ffb196')
+      g.rect(xs[j]-5,44,10,20,pen,3)
+      g.rect(xs[j]-2,63,4,14,mat.aluminium,1)
+      g.mid(xs[j]+(j?-24:24),51,j?'−':'+',22,pen,700)
+   }
+   g.mid(144,41,partValue(p),17,'#264a42',620,true)
+   g.mid(144,61,'SIMULATION',11,'#405a50',590,true)
+ }else if(p.kind==='C'){
+   strand('M41 76Q41 49 125 45M247 76Q247 49 163 45')
+   if(p.polar){
+      g.rect(108,7,72,49,mat.can,7,'#293747',1.3)
+      g.rect(156,8,16,46,'#d1d7e0',2,'#8193a6',1)
+      g.mid(164,35,'−',18,'#172e45',730)
+      g.mid(128,36,'+',18,'#fff',650)
+      g.mid(65,38,'+',22,'#166442',720)
+      g.mid(222,38,'−',22,'#274139',720)
+   }else{
+      g.rect(112,14,64,42,mat.ceramic,11,'#805e3a',1.3)
+      g.line(122,20,164,20,'#ffffff6b',2)
+   }
+ }else if(jumper){
+    strand('M41 77V48Q41 20 72 20H215Q247 20 247 48V77','#255c8e','#8ac4f4')
+ }else{
+   strand('M41 77V54Q41 36 59 36H229Q247 36 247 54V77')
+   if(p.kind==='R')resistorBG(g,144,36,0,163,29,p.value,mat)
+   if(p.kind==='L'){
+      g.rect(87,19,114,34,'#41615b',8,'#223b40',2)
+      for(let j=0;j<13;j++){
+        const x=96+7.5*j
+        g.path('M'+x+' 16l5 39','#8d4829',6)
+        g.path('M'+x+' 16l5 39','#ffbf77',2)
+      }
+   }
+ }
+ for(const [i,k] of keys.entries()){
+   const x=xs[i],color=k===lead?'#075f4e':'#e1eae5'
+   g.rect(x-25,81,50,25,color,7,k===lead?'#075f4e':'#7d9b8d',1.1)
+   g.mid(x,98,sites[i],15,k===lead?'#fff':'#203d35',640,true)
+ }
+ return `<div class="ab-key">
+   <div><b>${esc(title)} · ${esc(p.ref)}</b><strong>${esc(partValue(p))}</strong></div>
+   <div class="ab-part">${stage(g,288,113,'leadkey')}</div>
+   <p>${esc(note)}</p>
+ </div>`
+}
+
 // The plan and the survey are rendered from different sources. A missing
 // lead or identity in the survey is never filled from the placement plan.
 function labTitle(d){
@@ -24163,7 +24767,9 @@ function labMap(ctx){
  for(let j=0;j<5;j++)for(const x of [39,694])g.mid(x,81+j*46,'ABCDE'[j],15,'#536776',620,true)
  for(let i=1;i<=12;i++){
    const x=86+(i-1)*51,active=loc&&column(loc)===i,illum=probes.some(h=>column(h)===i)
-   const inNet=!observed&&net&&w.plan.keys.some(k=>netAtE(w,k)===net&&column(w.plan.map[k])===i)
+   const group=observed&&facts.full&&facts.netlist&&graph.nodes[lead]
+   const inNet=observed?group!=null&&group!==false&&Object.keys(actual).some(k=>graph.nodes[k]===group&&column(actual[k])===i):
+      net&&w.plan.keys.some(k=>netAtE(w,k)===net&&column(w.plan.map[k])===i)
    g.mid(x,40,i,15,active?'#006449':'#536776',660,true)
    g.rect(x-21,58,42,230,active?'#9cdec9':inNet?'#bcd9ff':illum?'#a2cfdd':'url(#lb-well)',10,'#a6b2b4',1)
    g.line(x,81,x,265,active?'#4b9379':'#9da7aa',4)
@@ -24288,7 +24894,7 @@ function planSheet(ctx){
  }).join('')
  return `<div class="lb-paper">${bar(heading,btn('lab:tab:Assemble',w.readOnly?'View layout':'Start assembly','right','dg-primary'))}
  <div class="lb-status ${planned?'':'late'}">${icon(planned?'check':'warn')}<span>${planned?'Each planned connection matches the source netlist.':'Resolve the conflicting position before continuing.'}</span></div>
- ${!q.sketch?pathDiagram(d,pinName(w.selected),active):''}
+ ${!q.sketch?pathDiagram(d,pinName(w.selected),active,false,ctx.narrow):''}
  ${q.sketch?`<div class="lb-drawing">${gridScene(q.sketch,null,null,pinName(w.selected),false,w)}</div>${btn('lab:editDrawing','Continue drawing','edit','dg-out')}`:''}
  <div class="dg-actions lb-nets">${canExplore(d)&&!ctx.waiting?btn('compare:open','Try a value','tune','dg-out'):''}${marks}${d.canSim&&!d.acPractice?btn('probe:open:project','Probe loading','graph','dg-out'):''}</div>${components}
  <details><summary>Normalized circuit</summary><pre>${esc(d.normalized)}</pre></details>
@@ -24301,7 +24907,7 @@ function assemblySheet(ctx){
  if(w.readOnly)return evidenceSheet(ctx)
  const filled=w.placed[key],site=filled||w.plan.map[key],done=!pending(w).length&&!w.conflict
  const kind=({V:'source',C:'capacitor',R:'resistor',L:'inductor',W:'wire',E:'ideal amplifier'})[part.kind]||'part'
- const title=w.conflict?'Review '+key+' at '+site:s.probes?'Three unused probe holes':done?'All leads placed':filled?'Selected '+key+' at '+site:'Place '+part.ref+' in '+site
+ const title=w.conflict?'Review '+key+' at '+site:s.probes?'Three unused probe holes':done?'All leads placed':filled?'Selected '+key+' at '+site:'Place '+part.ref+' · lead '+(pinNo(key)+1)+' in '+site
  const note=s.probes?['Input','Output','Return'].map((name,i)=>name+' '+s.probeSites[i]).join(' · '):w.conflict?w.conflict.why:
    done?'The placements are consistent. A separate scan checks contact, connections and identity.':
    partValue(part)+' '+kind+' · '+key+' · '+pinRole(part,pinNo(key))+' · '+printableNet(netAtE(w,key))
@@ -24354,11 +24960,8 @@ function evidenceSheet(ctx){
  })
  const note=facts.full?'Group numbers come from the observed electrical connections.':'Unknown connections stay blank until the contact and wiring evidence is complete.'
  return `<div class="lb-evidence">
-   <div class="lb-board"><div class="dg-between"><b>${esc(state)} · r${w.rev}</b>${btn('lab:tab:Signals','View signals','graph','dg-out',!facts.signals)}</div>
-    ${labMap({...ctx,q:{...q,tab:'Inspect'}})}
-    <div class="lb-caption"><span>${facts.uncertain?facts.uncertain+' uncertain sites':facts.occupied+' occupied'}</span><span>${facts.poor?facts.poor+' poor contact':'Select an observed lead'}</span></div>
-   </div>
-   <div class="lb-work">${body}${evidenceRows(ctx)}<p class="dg-sub">${esc(note)}</p>
+   <div class="lb-board">${measuredChoices(ctx)}</div>
+   <div class="lb-work">${body}${evidenceHelp(ctx)}${evidenceRows(ctx)}<p class="dg-sub">${esc(note)}</p>
     <details><summary>Component readings</summary>${pairs(details)}${btn('lab:tab:Tester','Component tester','tune','dg-out')}</details>
     ${facts.netlist?`<details><summary>Reconstructed SPICE</summary><pre>${esc(facts.netlist)}</pre>${btn('lab:save:observed','Save reconstructed SPICE','save','dg-out')}</details>`:
      '<p class="lb-blocked">As-built SPICE is withheld until every necessary observation is resolved.</p>'}
@@ -24435,7 +25038,7 @@ function stationSignals(ctx){
     <div class="dg-actions">${canExplore(w.d)?btn('compare:open','Try a value','tune','dg-out'):''}${btn('probe:open:project','Compare probe loading','graph','dg-out')}</div>
     <details><summary>Load and calibration assumptions</summary>
      ${pairs([['Series resistance',si(load.series,'Ω')],['Input resistance',si(load.rin,'Ω')],['Input capacitance',si(load.cin,'F')],['Stray capacitance',si(load.stray,'F')]])}
-     <p>The comparison uses the receiving circuit in this record. Reported calibration, routing and instrument identity require independent verification. This is a buffered model. A direct scope connection has different loading.</p>
+     <p>Gain is relative to the declared source. The comparison uses the receiving circuit in this record. Reported calibration, routing and instrument identity require independent verification. This is a buffered model. A direct scope connection has different loading.</p>
     </details>
    </div>
  </div>`
@@ -24473,11 +25076,11 @@ function stationSide(u,ctx){
    ${pinNumbers(w,p)}
  </div>`).join('')
  const body=()=>{
-    if(general)return `<div class="lb-callout">${line(w.d.modelOnly?'Ideal model':'Signal path','board')}
+    if(general)return `${q.tab==='Assemble'&&!w.conflict&&!s.probes&&pending(w).length?assemblyPartGuide(ctx):''}<div class="lb-callout">${line(w.d.modelOnly?'Ideal model':'Signal path','board')}
     <p>${w.d.modelOnly?'An ideal controlled source has no physical pinout. These are simulated model terminals.':'Select a pin to locate it. Each numbered column joins five holes. Try another free socket on the same strip.'}</p>
     ${pairs([['Output node',w.d.out||'None'],['Selected pin',key],['Network',printableNet(netAtE(w,key))]])}
     ${canExplore(w.d)&&!waiting&&q.tab==='Assemble'?btn('compare:open','Try a value','tune','dg-out'):''}
-    ${validLabCircuitE(w.d)?btn('lab:moveTo:'+product(u).lane,'Preview on input '+refLetter(product(u).lane),'tune','dg-out'):''}</div>
+    ${designerTransfers(u,w)}</div>
     ${counts}
     <details><summary>Physical fit limits</summary><p>The proposed 60-light guide targets 0.38–0.56 mm round leads. Confirm lead diameter and spacing separately. Lamps indicate planned positions. The guide alone cannot establish contact.</p></details>`
     if(waiting)return `<div class="lb-callout"><h3>Fresh evidence needed</h3><p>Keep the board unpowered. A file for an earlier revision cannot certify the change.</p></div>`
@@ -24493,7 +25096,7 @@ function stationSide(u,ctx){
     }
     const metrics=facts.timed?diagnosticMetrics(w):null
     const estimate=metrics?.status==='outside'&&facts.matched?equivalentShuntE(w):null
-    const change=q.demo?facts.accepted?btn('lab:tab:History','See repair history','clock','dg-primary'):btn('lab:edited',q.demo==='case'&&w.rev===6?'Replay reseating R1':'Replay board edit','repair','dg-primary'):
+    const change=q.demo?facts.accepted?(q.tab==='History'?btn('lab:tab:Signals','Compare the signals','graph','dg-primary'):btn('lab:tab:History','See repair history','clock','dg-primary')):btn('lab:edited',q.demo==='case'&&w.rev===6?'Replay reseating R1':'Replay board edit','repair','dg-primary'):
        w.readOnly?btn('lab:edited','Board changed','edit','dg-out'):btn('lab:tab:Assemble','Edit layout','grid','dg-out')
     const fit=estimate?.status==='equivalent'?`<div class="lb-hypothesis"><h3>Equivalent capacitance</h3>
        <strong>${esc(si(estimate.estimate,'F',3))}</strong><p>${esc(si(estimate.range[0],'F',3))} to ${esc(si(estimate.range[1],'F',3))} · design ${esc(si(estimate.design,'F',3))}</p>
@@ -24568,6 +25171,11 @@ function importData(u,raw,name='Pasted text'){
  const q={name,raw,base:contextKey(f),kind:'workbench'}
  const parsed=text.startsWith('{')?JSON.parse(text):null
  if(u.lab?.attachment)requireBG(parsed?.format==='BenchGuide-D-survey','Choose a converted survey for this circuit.')
+ if(!u.lab?.attachment&&(/^\$(date|version|timescale|var|comment|scope)\b/.test(text)||/[.]vcd$/i.test(name))){
+    // VCD is a passive digital recording. It cannot supply observations.
+    const next=openEvents(raw,name)
+    u.eventView=next;u.modal='eventView';u.running=false;u.paste='';return
+ }
  if(!/^time_ms\s*,/.test(text)&&isCircuitInput(text,parsed)){
     u.imported={...q,...prepareCircuit(u,raw,name,parsed)};u.modal='reviewFile';return
  }
@@ -24623,6 +25231,9 @@ function asUSD(v){
 }
 function change(u,key,value){
  const f=product(u),[op,at]=key.split(':'),i=+at
+ if(op==='logicLane'||op==='logicRef'||op==='logicBaud'){
+    traceAdjust(u,op==='logicLane'?'lane':op==='logicRef'?'ref':'baud',value);return
+ }
  if(op==='selected'){pick(u,value);return}
  if(['count','bare','price'].includes(op)){
     const next=copyF(u.build)
@@ -24739,6 +25350,7 @@ function action(u,id,arg){
     requireBG(x==='stop'||x==='connect'&&u.modal==='lights'&&lampState(u).eligible,'Open the indicator preview first.')
     return {light:x}
  }
+ if(op==='events')return traceAdjust(u,x,y)
  if(op==='compare')return experimentOp(u,x,y)
  if(u.modal==='experiment'&&(op==='escape'||op==='close'))return experimentOp(u,'back')
  if(op==='table')return tableAction(u,x)
@@ -24922,7 +25534,7 @@ function attach(s,el,bridge,classic,callbacks){
  const u=fresh(s)
  const hash=(window.location?.hash||'').slice(1)
  const ids=new Map(presetsF.map(p=>['project-'+p[0],p[0]]))
- let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare'].includes(hash)
+ let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital'].includes(hash)
  let showing='',gesture=null,sceneFrame=0,clock=null,runningFrame=0,initial=null
  let returnFocus=null,lastFile=0,noticeTimer,painted=null,pointerClick=false,afterClick=0
  const lamps=bindLights(u,()=>visible,()=>immediate())
@@ -25021,7 +25633,7 @@ function attach(s,el,bridge,classic,callbacks){
     if(u.modal==='tools')searchTools()
     if(showing)for(const child of all('.dg-head,.dg-split,.dg-foot'))child.inert=true
     if(showing!==activeModal){
-       if(showing)($('.hs-go')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
+       if(showing)($('.hs-dialog')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
        else if(!focusBy(returnFocus))$('nav [aria-current]')?.focus({preventScroll:true})
     }else if(u.compact&&u.drawer&&!prevDrawer&&!u.lab?.active){
        $('.dg-aside [data-field="request"],.dg-aside [data-do="hide-guide"]')?.focus({preventScroll:true})
@@ -25278,6 +25890,14 @@ function attach(s,el,bridge,classic,callbacks){
        const f=product(u)
        try{
           u.running=false
+          if(r==='eventTime'){
+             traceAdjust(u,'point',t.value)
+             const v=u.eventView
+             $('.lg-trace svg').outerHTML=logicGraph(v,u.narrow)
+             $('.lg-points').innerHTML=traceStats(v)
+             t.setAttribute('aria-valuetext',eventClock(v,v.t))
+             return
+          }
           if(r==='compare'){
              experimentOp(u,'sample',t.value)
              const v=u.comparison
@@ -25443,7 +26063,7 @@ function attach(s,el,bridge,classic,callbacks){
  }
  bridge.querySelector('button').onclick=resume
  function route(name,first=false){
-    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare'].includes(name)&&!ids.has(name))return
+    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital'].includes(name)&&!ids.has(name))return
     // Never take an action specified by arbitrary URL text. Changing tabs
     // cannot load a file, authorize a guide, or discard a physical record.
     if(!first){
@@ -25461,6 +26081,7 @@ function attach(s,el,bridge,classic,callbacks){
           const f=makeWorkF(presetF(ids.get(name)));exampleBG(f);projectSwitch(u,f);u.older=[]
        }else action(u,'preset:'+ids.get(name))
     }
+    if(name==='digital')traceAdjust(u,'project')
     if(name==='tester')labAction(u,'tester')
     if(['bench','repair-lab','assembly','ad2'].includes(name))launchStation(u,name==='assembly'?'passive':name==='ad2'?'ad2':'case')
     if(name==='compare'){launchStation(u,'passive');action(u,'compare:open')}
@@ -25475,7 +26096,7 @@ function attach(s,el,bridge,classic,callbacks){
  return {active:()=>visible,redraw,key,tick,read,watch:stream.poll,light:lamps.tick,stop(){lamps.stop();stream.stop();u.running=false;clock=null}}
 }
 
-return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
+return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
 })()
 
 function mountD(){

@@ -1,6 +1,6 @@
 {
   "application": "BenchGuide",
-  "sha256": "3b571fbda721f73279a0f52609275487876d3a5baf86cb5c426b2de7d75627fe",
+  "sha256": "4b84dc19cba77410f96a306aaf19990b7157e825c4e8b06b732ea71e9f99f3cc",
   "hardware": false,
   "participants": 0,
   "evaluation": "Reuse of locked synthetic observations and simulated examples only.",
@@ -51,7 +51,7 @@
     ]
   },
   "replay": {
-    "program": "3b571fbda721f73279a0f52609275487876d3a5baf86cb5c426b2de7d75627fe",
+    "program": "4b84dc19cba77410f96a306aaf19990b7157e825c4e8b06b732ea71e9f99f3cc",
     "source": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
     "synthetic": true,
     "participants": 0,
@@ -66,8 +66,8 @@
     "repairHistories": 84,
     "attempts": 96,
     "timing": "All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.",
-    "p50ms": 3.794,
-    "p95ms": 554.333
+    "p50ms": 8.084,
+    "p95ms": 609.556
   },
   "archive": {
     "archiveSHA256": "c2f39cd6d31943c5ca65d5e175b154b63332edbd799b08d0419bf7b4ca8087c0",
@@ -130,7 +130,7 @@
   },
   "designScope": "Production script with synthetic inputs. Additional controls reuse three example repairs and deliberately damage one field at a time. They are separate from the locked blind decisions.",
   "cli": {
-    "groups": 10,
+    "groups": 11,
     "tests": [
       "A proposal leaves the starting revision intact",
       "A failed review keeps the archive off both disk and stdout",
@@ -141,6 +141,7 @@
       "Circuit CLI distinguishes the planned drawing, simulated sweep and unavailable result",
       "Bench replays accept the matching follow-up and refuse a repeated record",
       "Visual and CLI substitutions agree, and never replace the original observation",
+      "Logic recordings retain channel numbers and detect differences",
       "A write cannot replace a file or follow a dangling link"
     ],
     "physical": false
@@ -252,8 +253,8 @@
     "physical": false
   },
   "startup": {
-    "coreBytes": 1754225,
-    "offlineBytes": 14553786,
+    "coreBytes": 1789864,
+    "offlineBytes": 14589425,
     "unchangedImages": 181,
     "requestedImages": 2
   },
@@ -289,12 +290,74 @@
     "physical": false
   },
   "interaction": {
-    "presses": 78,
+    "presses": 100,
     "announcements": 10,
     "widths": [
       390,
       1280
     ],
     "physical": false
+  },
+  "logic": {
+    "checks": [
+      "Read the 29-channel studio export and preserve sub-sample differences",
+      "Explicit goal creates a saved revision check using current source inputs",
+      "A 1 ns pulse inside a four second recording is visible and cannot be rounded into a 10 ms goal",
+      "Unknown states, lost same-tick changes and terminal disagreement remain visible",
+      "The supplied serial file decodes in the same viewer",
+      "Reject disorder, oversized declarations, invalid data and analog intake",
+      "Dense windows keep every transition and render a bounded overview"
+    ],
+    "expandedLanes": 29,
+    "minimumEventNs": 1,
+    "physical": false
+  },
+  "as-built": {
+    "groups": 5,
+    "tests": [
+      "Show the cause of an incomplete graph and expire the evidence on both edits",
+      "Editing the independent record or the intended labels cannot supply a missing observation",
+      "Guide pictures use planned terminals. Inspection uses recorded pins, including a moved capacitor.",
+      "No button proposes a change to the same designer input, and a new project can always be previewed",
+      "Mobile planning uses a compact diagram with both ends of the circuit visible"
+    ],
+    "physical": false
+  },
+  "electrical": {
+    "cutoffLogicRows": 4224,
+    "hardwarePermit": false,
+    "independentComparisons": 341,
+    "injectedFaults": 2153,
+    "matchedRecords": 12,
+    "modeledRoutes": 528,
+    "offStateFaults": {
+      "assumption": "Command off. Binary path model only. No external return or bypass.",
+      "hypotheticalClosedLink": [
+        [
+          "shared sink conducts"
+        ],
+        [
+          "K1 shorted",
+          "K2 shorted"
+        ]
+      ],
+      "openLink": [
+        [
+          "K1 shorted",
+          "K2 shorted"
+        ]
+      ]
+    },
+    "physical": false,
+    "qualifiedModelPoints": 504,
+    "refusedReplays": 33,
+    "rejectedModelPoints": 168,
+    "sdkBlocks": 10,
+    "sweepPoints": 30401,
+    "tests": {
+      "hardware": 5,
+      "receiver": 4,
+      "review": 3
+    }
   }
 }

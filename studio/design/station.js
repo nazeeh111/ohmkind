@@ -140,7 +140,7 @@ function confirmCircuit(u,offer){
     const q=offer.existing?root.states.get(offer.existing):currentLab(u)
     requireBG(attachmentKey(q)===offer.identity,'The bench changed. Review this file again.')
     addSurveyE(q.core,offer.raw)
-    q.index=19;q.mode='step';q.net='';q.scene=false
+    q.index=19;q.mode='step';q.net='';q.viz='pins';q.scene=false
     openStation(u,q,'Inspect')
  }else{
     const w=offer.candidate
@@ -179,6 +179,16 @@ function prepareSignals(q){
     const prior=diagnosisD(q.core.w.d,earlier).r.samples?.[q.mode]
     trace.prior=prior?.length===trace.observed.length?prior.map((v,i)=>q.mode==='phase'?trace.ref[i]+radDiff(v,trace.ref[i]):v):null
  }
+ if(q.mode==='db'){
+    // The solver stores dBV. Display and export gain relative to the
+    // declared source, consistently with the substitution view.
+    const source=q.core.w.d.parts.find(p=>p.kind==='V')
+    const offset=20*Math.log10(source.value)
+    const gain=row=>row.map(v=>v-offset)
+    trace.ref=gain(trace.ref);trace.observed=gain(trace.observed)
+    trace.bounds=trace.bounds.map(gain)
+    if(trace.prior)trace.prior=gain(trace.prior)
+ }
  return trace
 }
 function labFocus(q,key){
@@ -216,12 +226,12 @@ function inspectLab(q){
  requireBG(!waiting&&!w.readOnly&&planned&&pending(w).length===0,'Resolve the placements before simulating an inspection.')
  requireBG(w.d.canSim&&!w.d.acPractice,'A model with one grounded source and a separate output is required for this simulated comparison.')
  benchActionE(s,'e-bench','inspect')
- q.tab='Inspect';q.scene=false;s.probes=false
+ q.tab='Inspect';q.viz='pins';q.scene=false;s.probes=false
 }
 function markStation(q){
  requireBG(q.core.w.readOnly&&reportedE(q.core.w),'There is no current recording to expire.')
  markEditE(q.core)
- q.net='';q.scene=false;q.tab='Inspect';q.pick=null;q.received=null
+ q.net='';q.viz='pins';q.scene=false;q.tab='Inspect';q.pick=null;q.received=null
 }
 function recheckStation(q){
  const {s,waiting}=assessedLab(q)
@@ -275,6 +285,14 @@ function labAction(u,task,arg){
  requireBG(q&&root.active,'Open a circuit before using bench controls.')
  const {s,w,facts}=assessedLab(q)
  switch(task){
+   case 'follow':{
+      const observed=measuredCircuit(w)
+      requireBG(observed?.pins.has(arg)&&w.plan.keys.includes(arg),'Choose an identified component lead from this inspection.')
+      labFocus(q,arg);q.viz='pins';q.tab='Inspect';u.top=true;break
+   }
+   case 'viz':
+      requireBG(['measured','pins'].includes(arg)&&facts.current&&!w.waitingE,'A current inspection is required.')
+      q.viz=arg;break
    case 'tab':requireBG(benchTabs.includes(arg),'Choose a bench tab.');q.tab=arg;q.scene=false;s.probes=false;u.top=true;u.modal='';break
    case 'files':u.modal='labfiles';break
    case 'editDrawing':requireBG(q.sketch,'Open a drawn circuit first.');if(!same(ink(u).edit.doc,q.sketch))replaceDrawing(u,q.sketch);u.modal='sketch';break

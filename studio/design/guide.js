@@ -161,6 +161,9 @@ function talk(u,text){
     if(/\b(mains|medical|charger|ignition|lithium|battery|inverter|relay|robot|solar|camera|raspberry|arduino|esp32|drone|wifi|wi-fi|wireless|bluetooth|sms|internet|motor|usb|heater|smoke|safety|fire)\b|\b\d+(\.\d+)?\s*volts?\b|\b\d+v\b/.test(s)){
        say(u,'That needs hardware or connectivity beyond this local model. I can simulate one or two inputs, passive filters and a lamp, chime, flag or fan. Nothing here drives a device.',[['See examples','new'],['Import a circuit','open']]);return
     }
+    if(/^(?:show |open )?(?:logic analyzer|logic analyser|logic trace|vcd|digital timing)\??$/.test(s)){
+       traceAdjust(u,'project');return
+    }
     if(/^(?:draw|sketch|draw a circuit|draw a schematic|sketch a circuit)$/.test(s)){u.modal='sketch';return}
     if(/^(?:help|what can you do|examples|commands)\??$/.test(s)){
        say(u,'Try “A fan when temperature is above 28 °C”, “C1 to 470 nF”, “wait 200 ms”, “move R1 right”, “why C2?” or “show costs”. I use local rules. You review every design change.',hints);return

@@ -40,6 +40,12 @@ def build():
     def hook(signature, insert):
         start = 'function ' + signature + '{'
         edit(start, start + '\n ' + insert + '\n')
+    # Keep the original workbench's 16-bit default. A designer export
+    # includes two twelve-bit buses in addition to the controller bits.
+    edit("function parseVCD(text,title='Digital capture'){",
+         "function parseVCD(text,title='Digital capture',limit=16){")
+    edit("n+lanes.length<=16,'Use up to 16 digital lanes with unique VCD identifiers.'",
+         "n+lanes.length<=limit,'Use up to '+limit+' digital lanes with unique VCD identifiers.'")
     edit('<title>Ohmkind · Device studio</title>', '<title>BenchGuide · Electronics studio</title>')
     edit('<main id="app" aria-label="Ohmkind">', '<main id="app" aria-label="BenchGuide">')
     edit("(activeF(s)?' · Ohmkind':' · BenchGuide')", "' · BenchGuide'")
@@ -122,8 +128,17 @@ def build():
     modules = '\n'.join((HERE / (name + '.js')).read_text() for name in sources)
     # Add the project workspace on top of the same state and instrument tools.
     design = HERE / 'design'
-    units = ['model', 'guide', 'render', 'drawing', 'ui', 'panels', 'pages', 'menus', 'practice', 'experiments', 'small', 'sketch', 'home', 'regression', 'response-analysis', 'station', 'lights', 'probe', 'compare', 'compare-view', 'monitor', 'meter', 'bench-view', 'actions', 'mount']
-    body = '\n'.join((design / (name+'.js')).read_text() for name in units)
+    units = ['model', 'guide', 'render', 'drawing', 'ui', 'panels', 'pages', 'menus', 'practice', 'experiments', 'small', 'sketch', 'home', 'regression', 'response-analysis', 'station', 'lights', 'probe', 'compare', 'compare-view', 'monitor', 'meter', 'logic-trace', 'as-built', 'bench-view', 'actions', 'mount']
+    sources_by_unit = {name: (design / (name+'.js')).read_text() for name in units}
+    # The offline bundle shares a closure. A duplicate top-level function
+    # would silently replace the first definition, even across distant views.
+    bindings = {}
+    for name, unit in sources_by_unit.items():
+        for symbol in re.findall(r'^(?:(?:async )?function|const|let|class) (\w+)', unit, re.M):
+            if symbol in bindings:
+                raise ValueError(f'Duplicate designer binding {symbol} in {bindings[symbol]} and {name}')
+            bindings[symbol] = name
+    body = '\n'.join(sources_by_unit.values())
     samples = {key: (ROOT/'examples'/filename).read_text() for key,filename in
                [('passive','passive.asc'),('active','active.cir'),('multistage','multistage.cir')]}
     body = 'const benchFixtures=' + json.dumps(samples, ensure_ascii=True) + '\n' + body
@@ -133,12 +148,12 @@ def build():
                'file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,'
                'diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,'
                'edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,'
-               'plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights')
+               'openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights')
     modules += '\nconst DockBG=(()=>{\n' + body + '\nreturn {' + exposed + '}\n})()\n'
     edit('<main id="app" aria-label="BenchGuide">', '''<div id="designer" class="bdg" hidden></div>
 <div id="backToDesign" class="bdg" hidden><button type="button" class="dg-b">← Back to designer</button><span>Simulation workbench</span></div>
 <main id="app" aria-label="BenchGuide">''')
-    css = '\n'.join((design / name).read_text() for name in ('design.css', 'bench.css', 'home.css', 'sketch.css', 'worktable.css', 'compare.css'))
+    css = '\n'.join((design / name).read_text() for name in ('design.css', 'bench.css', 'home.css', 'sketch.css', 'worktable.css', 'compare.css', 'logic-trace.css'))
     if '</style' in css.lower():
         raise ValueError('Unsafe style boundary')
     text = text.replace('</style>', css + '\n</style>', 1)

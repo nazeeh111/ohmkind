@@ -1,7 +1,7 @@
 // Recognize only an unambiguous chain with zero or one return branch
 // per node. A more general netlist gets the pin view, never invented wire.
 function unwrapChain(d){
- if(!canExplore(d))return null
+ if(!d.observed&&!canExplore(d))return null
  const v=d.parts.find(p=>p.kind==='V')
  const left=new Set(d.parts.filter(p=>p!==v)),chain=[{node:v.nets[0],shunt:v}]
  while(left.size&&chain.length<=5){
@@ -28,11 +28,12 @@ function unwrapChain(d){
  }
  return left.size||chain.length<2||chain.length>5?null:chain
 }
-function pathDiagram(d,focus,active,compare=false){
+function pathDiagram(d,focus,active,compare=false,narrow=false){
  const chain=unwrapChain(d)
  if(!chain)return ''
- const w=Math.max(520,chain.length*178+48),h=187,g=new Canvas(w),elements=[]
- const x=i=>67+(w-164)*i/(chain.length-1)
+ const compact=narrow&&chain.length<=3
+ const w=compact?368:Math.max(520,chain.length*178+48),h=187,g=new Canvas(w),elements=[]
+ const x=i=>(compact?50:67)+(w-(compact?145:164))*i/(chain.length-1)
  const ink='#36544d',selected='#096749'
  function symbol(p,a,b,vertical,reverse=false){
     const pass='RCL'.includes(p.kind),chosen=p.ref===focus,c=chosen?selected:ink
@@ -57,7 +58,7 @@ function pathDiagram(d,focus,active,compare=false){
        g.label(a+30,b-2,p.ref,14,c,670,'start',true)
        g.label(a+30,b+16,partValue(p),12,ink,480,'start',true)
     }else g.mid(a,b+35,p.ref+'  '+(p.kind==='E'?'ideal':partValue(p)),13,c,650,true)
-    const cmd=compare?'compare:part:'+p.ref:'lab:select:'+p.ref+'.1'
+    const cmd=d.observed?'lab:follow:'+p.ref+'.1':compare?'compare:part:'+p.ref:'lab:select:'+p.ref+'.1'
     const name=(compare?'Try a different value for ':'Select ')+p.ref+', '+partValue(p)
     if(!compare||pass)elements.push(`<button aria-label="${quote(name)}" aria-pressed="${chosen}" type="button" data-do="${quote(cmd)}" style="left:${100*(a-(vertical?25:55))/w}%;top:${100*(b-(vertical?34:22))/h}%;width:${100*104/w}%;height:${100*65/h}%"></button>`)
  }
@@ -81,10 +82,10 @@ function pathDiagram(d,focus,active,compare=false){
     g.mid(a,29,r.node.length>11?r.node.slice(0,9)+'…':r.node,13,active===r.node?'#ffffff':ink,620,true)
     g.line(a,38,a,54,c,1.6)
     g.circle(a,54,4,c)
-    const cmd=compare?'compare:net:'+d.nets.indexOf(r.node):'lab:net:'+r.node
+    const cmd=d.observed?'lab:follow:'+d.groups.get(r.node)[0].lead:compare?'compare:net:'+d.nets.indexOf(r.node):'lab:net:'+r.node
     if(!compare||i>0)elements.push(`<button type="button" data-do="${quote(cmd)}" aria-pressed="${active===r.node}" aria-label="${quote('Trace '+r.node)}" style="left:${100*(a-47)/w}%;top:5%;width:${100*94/w}%;height:18%"></button>`)
  }
- return `<div class="cp-map" data-scroll-x="${compare?'compare':'plan'}-diagram"><div style="min-width:${Math.round(w*.76)}px;aspect-ratio:${w}/${h};max-width:${w}px">${stage(g,w,h,compare?'variant':'plan')}${elements.join('')}</div></div>`
+ return `<div class="cp-map" data-scroll-x="${compare?'compare':'plan'}-diagram"><div style="min-width:${compact?0:Math.round(w*.76)}px;aspect-ratio:${w}/${h};max-width:${w}px">${stage(g,w,h,compare?'variant':'plan')}${elements.join('')}</div></div>`
 }
 function experimentUnits(v){return v.mode==='step'?'V':v.mode==='gain'?'dB':'°'}
 function experimentTime(v,n=v.index){
@@ -157,20 +158,20 @@ function experimentPanel(u){
  const netList=d.nets.map((node,j)=>node==='0'||node===d.parts.find(t=>t.kind==='V').nets[0]?'':btn('compare:net:'+j,node,'',on(node===m.node))).join('')
  const vary=d.parts.filter(t=>t.tol>0)
  const back=v.from==='drawing'?'Drawing':'Bench'
- const rules=fit?`<div class="cp-answer" role="status">${line(partValue(part)+' at 1 ms','check')}<p>${si(fit.shortlist[0].range[0],'V',4)} to ${si(fit.shortlist[0].range[1],'V',4)} across ${fit.corners} tolerance combinations and the nominal values. Target ${si(fit.target,'V',4)}.</p>
+ const rules=fit?`<div class="cp-answer" role="status">${line('Closest tested · '+partValue(part),'tune')}<p>${si(fit.shortlist[0].range[0],'V',4)} to ${si(fit.shortlist[0].range[1],'V',4)} across ${fit.corners} tolerance combinations and the nominal values. Target ${si(fit.target,'V',4)}. The largest sampled error is ${si(fit.shortlist[0].error,'V',3)}.</p>
  <details><summary>How it was picked</summary><p>${fit.choices} nominal values near the original. The four closest and the original were retested with each part at both tolerance limits. We minimized the largest voltage error in these samples. Intermediate settings may differ.</p>
  ${pairs(fit.shortlist.map(t=>[partValue({...p,value:t.value}),'max. error '+si(t.error,'V',3)]))}</details></div>`:''
  return `<div class="cp-intro">${btn('compare:back',back,'left','dg-out')}<b>${esc(source.label)}</b><span class="dg-grow"></span><span>Simulation only</span></div>
  <div class="cp-layout">
   <div class="cp-main">
-   <div class="cp-bar">${line('Signal at '+m.node,'graph')}<div class="dg-seg">${[['step','Step'],['gain','Gain'],['phase','Phase']].map(([k,n])=>btn('compare:mode:'+k,n,'',on(v.mode===k))).join('')}</div></div>
+   <div class="cp-bar">${line(m.node===d.out?'Output · '+m.node:'Node · '+m.node,'graph')}<div class="dg-seg">${[['step','Step'],['gain','Gain'],['phase','Phase']].map(([k,n])=>btn('compare:mode:'+k,n,'',on(v.mode===k))).join('')}</div></div>
    <div class="cp-chart">
     ${experimentChart(v,u.narrow)}
     <label class="lb-scrub"><span>${esc(experimentTime(v))}</span><input aria-label="Comparison sample" aria-valuetext="${quote(experimentReadout(v,true))}" data-range="compare" type="range" min="0" max="${samples.length-1}" value="${v.index}"></label>
    </div>
    <div class="cp-read">${experimentReadout(v)}</div>
    <p class="cp-teach" role="status">${esc(experimentExplanation(v))}</p>
-   ${pathDiagram(d,p.ref,m.node,true)}
+   ${pathDiagram(d,p.ref,m.node,true,u.narrow)}
    <div class="cp-nets">${d.nets.length>3?'Compare at '+netList:''}</div>
   </div>
   <div class="cp-shelf">

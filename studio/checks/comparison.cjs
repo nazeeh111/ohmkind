@@ -94,6 +94,16 @@ test('Branch labels, source scaling and unsupported connections stay explicit',(
  const out=v.comparison.m.before
  action(v,'compare:net:'+d.nets.indexOf('mid'))
  A.notDeepEqual(out,v.comparison.m.before);render(v)
+ x.action(v,'close')
+ action(v,'lab:tab:Assemble','lab:fill','lab:inspect','lab:tab:Signals','lab:plot:db')
+ const trace=x.prepareSignals(q)
+ A(trace)
+ const raw=q.core.w.report.model.nominal.db
+ for(let i=0;i<7;i++)close(trace.ref[i],raw[i]-20*Math.log10(2),1e-8)
+ A.equal(q.core.w.report.model.nominal.db,raw)
+ const csv=action(v,'lab:save:readings').file.body.trim().split('\n')
+ close(Number(csv[1].split(',')[1]),trace.ref[0],1e-8)
+ action(v,'compare:open')
  const unit=api.parseBench(d.source.replace('in 0 2','in 0 1'),'one','out')
  const ref=x.studyResponse(unit,api.defaultLoad,'out')
  out.gain.forEach((db,i)=>close(db,ref.gain[i],1e-7))

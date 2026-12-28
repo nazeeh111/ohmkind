@@ -87,6 +87,23 @@ still determines the exit code. The prediction never edits observation files,
 drives an instrument or constitutes a new inspection. [See the model
 limits](README.md#what-if-you-changed-one-part).
 
+## Read a digital recording
+
+```sh
+node studio/cli.cjs logic --capture revd/examples/greeting.vcd --channel 1
+node studio/cli.cjs logic --capture revd/examples/greeting.vcd --channel 2 --reference 3 --json
+```
+
+Channels are numbered from 1 in declaration order after expanding vectors.
+The first command lists the duration and transition count. The second
+intentionally exits 1 because the signals differ. With a reference, a
+difference, unknown interval, unknown final state or changes overwritten at
+the same tick prevent a match. Without a reference, success means the
+recording was parsed. Multiply a tick count by `secondsPerTick` to get
+seconds. A difference solely at the last sample has zero duration and is
+still reported. `simulation` is null because a VCD file cannot authenticate
+its origin. No timing offset is applied.
+
 ## Bring a project, sensor trace or edits
 
 Each run starts fresh. Select a preset with `--preset ID` or load design,
@@ -124,6 +141,7 @@ or virtual wiring. Inspect the review before using a draft.
 | `preview` | Current design and any proposed changes. Optional `--out FILE` saves the current design. |
 | `check` | Fresh review of the applicable simulator checks. |
 | `bench` | Circuit plan, available observations, optional component check, substitution comparison and repair history. |
+| `logic` | Digital event counts, differences, unknown intervals and time base. |
 | `package` | Same review, followed by a draft ZIP only if it passes. |
 
 `--out` uses exclusive creation. Existing paths, including dangling symlinks,

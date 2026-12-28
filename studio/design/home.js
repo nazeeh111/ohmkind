@@ -29,7 +29,7 @@ function tableDevice(u){
 function homeStudy(u,id){
  const temp=tableDevice(u)
  if(id==='device'){
-    temp.width=900;temp.height=452;temp.pose={yaw:-17,tilt:51,zoom:1.10}
+    temp.width=900;temp.height=452;temp.pose=u.overhead?{yaw:0,tilt:85,zoom:1.04}:{yaw:-17,tilt:51,zoom:1.10}
     const f=product(temp),q=pointNowF(f)
     stateBG(f).labels=false
     return {temp,art:artwork(temp),state:q.on?'Flag up':'Flag down',on:q.on,
@@ -58,13 +58,16 @@ function openTable(u){
  const f=product(u)
  if(!u.wet&&!u.shade&&!u.chat.length&&f.rev===1&&same(f.d,presetF('fern'))&&fernInputBG(f)&&!pendingEdit(u)&&inspect(f,u.build.wires).complete){
     u.modal='';u.focus=u.drawer=u.collapsed=false
-    showView(u,'system');u.panel='guide';return
+    showView(u,'system');u.panel='guide'
+    if(u.overhead){u.pose={yaw:0,tilt:85,zoom:1};u.orbited=true}
+    return
  }
  requireBG(!pendingEdit(u),'Finish or discard the preview in your design first.')
  const changed=u.wet||u.shade
  const incoming=product(tableDevice(u))
  projectSwitch(u,incoming)
- if(changed)say(u,'Your sensor choices are in the recording at 1.5 s. Select either signal to see what the controller receives.',[['Try inputs','inputs'],['See the circuit','page:Schematic']])
+ if(u.overhead){u.pose={yaw:0,tilt:85,zoom:1};u.orbited=true}
+ if(changed)say(u,'Your sensor choices are in the recording at 1.5 s. Change the inputs or follow a signal into the circuit.',[['Try inputs','inputs'],['See the circuit','page:Schematic']])
 }
 function enterStory(u,id){
  if(id==='device'){
@@ -90,8 +93,8 @@ function tableAction(u,id){
  requireBG(u.modal==='start','Open the project table first.')
  if(id==='studio')return openTable(u)
  if(id==='propose'){
-    const s=u.idea?.trim()
-    requireBG(s,'Describe a device, or choose an example.')
+    const s=u.idea?.trim()||'A fan above 28 °C'
+    u.idea=s
     u.ideaError=''
     try{newIdea(u,s);ask(u,s)}
     catch(err){u.ideaError=String(err.message||err)}
@@ -102,7 +105,7 @@ function tableAction(u,id){
     u.ideaError=''
     return
  }
- requireBG(['wet','shade','sideHole','pinReview'].includes(id),'Use the listed controls.')
+ requireBG(['wet','shade','sideHole','pinReview','overhead'].includes(id),'Use the listed controls.')
  u[id]=!u[id]
 }
 function railArt(id){
@@ -115,7 +118,7 @@ function railArt(id){
 }
 function studioHome(u){
  const story=stories.find(q=>q[0]===u.story)||stories[0]
- const [id,category,,hint,title,desc,cta,sym]=story
+ const [id,category,,hint,title,desc,cta]=story
  const device=id==='device',build=id==='build',v=homeStudy(u,id)
  // Defs inside a preview must never change the artwork beneath it.
  const art=v.art.replace(/(?:id="|url\(#|(?:xlink:)?href="#)([\w:-]+)/g,(s,key)=>s.slice(0,-key.length)+'hs-'+key).replace(/ data-aim="[^"]*"/g,'')
@@ -127,7 +130,7 @@ function studioHome(u){
  return `<div class="hs-home" data-scroll="modal:start">
    <header class="hs-top">
       <div class="hs-word">${brand}<strong>BenchGuide</strong></div>
-      <span class="hs-sim"><i></i> Local simulation</span><span class="dg-grow"></span>
+      <span class="hs-sim"><i></i> Electronics simulator</span><span class="dg-grow"></span>
       ${btn('open','Open file','folder','hs-file')}${btn('sketch','Draw a circuit','edit','hs-draw')}${btn('close',continuing?'Resume design':'Designer','right','hs-editor')}
    </header>
    <div class="hs-in">
@@ -141,16 +144,16 @@ function studioHome(u){
       </div>
       <div class="hs-stage ${id}">
        <div class="hs-pad" aria-hidden="true"></div>
-       <div class="hs-instrument"><span class="hs-power ${v.on?'lit':''}"><i></i>${esc(v.state)}</span><span>${esc(v.data.join('  /  '))}</span></div>
+       <div class="hs-instrument"><span class="hs-power ${v.on?'lit':''}"><i></i>${esc(v.state)}</span>${device?btn('table:overhead',u.overhead?'3D view':'Top view','box','hs-orbit'):''}<span>${esc(v.data.join('  /  '))}</span></div>
        <div class="hs-drawing" aria-hidden="true">${art}</div>
        <div class="hs-touch">${toggles.map(([k,label])=>btn('table:'+k,label,device?'':'pin',on(u[k]))).join('')}</div>
        <div class="hs-change" role="status">${esc(v.detail)}</div>
       </div>
      </div>
-     <div class="hs-tabs" role="group" aria-label="Explore the examples">${stories.map(([k,c,n,l],i)=>`<button type="button" data-do="story:${k}" aria-pressed="${k===id}"><span class="hs-icon">${railArt(k)}</span><span><small>0${i+1} · ${c}</small>${n}</span>${icon(k===id?'check':'next',16)}</button>`).join('')}</div>
+     <div class="hs-tabs" role="group" aria-label="Explore the examples">${stories.map(([k,c,n],i)=>`<button type="button" data-do="story:${k}" aria-pressed="${k===id}"><span class="hs-icon">${railArt(k)}</span><span><small>0${i+1} · ${c}</small>${n}</span>${icon(k===id?'check':'next',16)}</button>`).join('')}</div>
      <div class="hs-start">
         <div><h3>Start your own project</h3><p>Describe a device with one or two sensors.</p></div>
-        <div class="hs-new"><div class="hs-prompt">${inp('idea','Describe your device',u.idea||'','maxlength="200" placeholder="A fan when the room gets above 28 °C"')}${btn('table:propose','Preview','right','hs-send')}</div>
+        <div class="hs-new"><div class="hs-prompt">${inp('idea','Describe your device',u.idea||'','maxlength="200" placeholder="A fan above 28 °C"')}${btn('table:propose','Preview','right','hs-send')}</div>
         ${u.ideaError?`<div class="hs-try" role="alert"><p>${esc(u.ideaError)}</p>${btn('table:fan','Try a fan','tune')}${btn('table:door','Try a door light','graph')}</div>`:''}
         <div class="hs-hints">${btn('new','All examples','grid')}${btn('lab:open','Import LTspice or SPICE','folder')}${btn('sketch','Draw','edit','hs-small')}${btn('lab:drawer',circuit?'Open circuits':'Circuit bench','aperture')}</div>
         </div>

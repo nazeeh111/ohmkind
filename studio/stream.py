@@ -34,7 +34,7 @@ def apply(text):
         <div id="bg-media-warning" role="status" hidden>Illustrations unavailable. Reopen the complete file.</div><svg width="0"'''),
         (" paint()\n}\nmountD()", " paint()\n const boot=byId('bg-boot')\n if(boot)boot.hidden=true\n}\nmountD()"),
         ('<meta name="color-scheme" content="light">', '''<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#141920">
+<meta name="theme-color" content="#f8f8f4">
 <meta property="og:title" content="BenchGuide · Electronics studio">
 <meta property="og:description" content="From a circuit idea to a verified simulation. Draw a schematic, guide assembly one pin at a time and replay a repair.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141920'/%3E%3Cpath d='M7 26V5h12a5.5 5.5 0 0 1 0 11h-5m4 0h2a5.5 5.5 0 1 1 0 11h-6' stroke='%2389e8c3' stroke-width='3.3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='7' cy='26' r='3.2' fill='%23ffbf76'/%3E%3C/svg%3E">

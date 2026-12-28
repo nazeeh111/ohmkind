@@ -129,9 +129,14 @@ function readerUnit(g,m,mat,x,y,b,f,q,complete){
  const label=complete?(q.on?'ON':'OFF'):'—'
  silkBG(g,c,y+12.8,outputName(f.d).toUpperCase(),1.82,'#a2b3bf')
  silkBG(g,c,cy+2.25,label,h>39?6.8:4.6,glow)
- if(h>39){
-   const start=left+4,high=y+h-14
-   g.path(`M${start} ${high}h3.8v-3.2h4.4v3.2h5.1v-3.2h4.4`,glow,.45)
+ if(h>39&&complete){
+   const trace=traceForF(f),start=left+4,low=y+h-14
+   const xAt=i=>round(start+i*(iw-8)/Math.max(1,trace.length-1))
+   const yAt=i=>round(low-(trace[i].on?3.1:0))
+   let path='M'+xAt(0)+' '+yAt(0)
+   for(let j=1;j<trace.length;j++)if(trace[j].on!==trace[j-1].on)path+='H'+xAt(j)+'V'+yAt(j)
+   g.path(path+'H'+xAt(trace.length-1),glow,.42)
+   g.circle(xAt(f.at),yAt(f.at),.73,'#fbffd9','#185348',.16)
  }
  for(let i=0;i<6;i++)g.rect(left+2.57+1.72*i,y+h-8.57,.9,3.83,'#0b131b',.38,'#455667',.11)
  g.circle(left+iw-6.05,y+h-6.8,3.24,'#0e1e24')

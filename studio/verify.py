@@ -50,11 +50,14 @@ def verify(native=False, parent=False):
     execute([*PY,'studio/build.py','--check'])
     execute([*PY,'revd/checks/handoff.py'])
     execute([*PY,'reve/checks/sdk_pair.py'])
-    for name in ['comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','station','meter','regression','cli','imports','chronology','response-analysis',
+    electrical = json.loads(execute([*PY,'studio/checks/electrical.py']))
+    require(electrical == checks['electrical'] and not electrical['hardwarePermit'],
+            'Switching, receiver or calibration rehearsal changed')
+    for name in ['logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','station','meter','regression','cli','imports','chronology','response-analysis',
                  'flow','bench','mesh','mount','frames','replay']:
         print('Running '+name,flush=True)
         output = execute(['node','studio/checks/'+name+'.cjs'])
-        if name in ('comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','frames','flow','station','meter','regression','cli'):
+        if name in ('logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','frames','flow','station','meter','regression','cli'):
             require(json.loads(output) == checks[name], 'Results changed for '+name)
         if name in ('bench','mesh','imports','chronology','response-analysis'):
             require(output == checks[name], 'Results changed for '+name)

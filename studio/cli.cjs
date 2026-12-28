@@ -11,8 +11,12 @@ const dock = api.DockBG
 const presets = api.presetsF.map(([id]) => id)
 const help = `BenchGuide · local simulation
   node studio/cli.cjs preview|check|package [options]
+  node studio/cli.cjs logic --capture FILE [--channel N] [--reference N] [--json]
   node studio/cli.cjs bench --circuit FILE [--node NET] [--survey FILE] [--practice] [--meter REF] [--vary REF --value VALUE | --vary REF --target VOLTS] [--json]
 
+  --capture FILE    Read a VCD without opening a port or changing a project
+  --channel N       One-based lane to inspect, default 1
+  --reference N     Compare with a different lane, retaining gaps and short events
   --circuit FILE    SPICE, LTspice, supported KiCad netlist, project or converted survey
   --node NET        Select output when importing circuit text
   --survey FILE     Append a converted observation, in chronological order. Repeatable
@@ -49,6 +53,7 @@ function options(args) {
   let parsed
   try {
     parsed = parseArgs({args, allowPositionals: true, tokens: true, options: {
+      capture: str, channel: str, reference: str,
       circuit: str, node: str, practice: bool, meter: str, vary: str, value: str, target: str, survey: {...str, multiple: true},
       preset: str, project: str, signal: str, command: {...str, multiple: true},
       stdin: bool, apply: bool, out: str, json: bool, help: {...bool, short: 'h'}
@@ -63,6 +68,16 @@ function options(args) {
     seen.add(t.name)
   }
   const [mode] = positionals
+  const logicKeys = ['capture','channel','reference']
+  if (mode === 'logic') {
+    if (positionals.length !== 1 || !v.capture || [...seen].some(n => n !== 'json' && !logicKeys.includes(n)))
+      usage('Use logic with --capture FILE and optional --channel and --reference.')
+    for (const k of ['channel','reference']) if (v[k] && !/^(?:[1-9]|[12]\d|3[0-2])$/.test(v[k]))
+      usage('Use one-based channel numbers from 1 to 32.')
+    if (v.reference === (v.channel || '1')) usage('Use different channels.')
+    return {...v, mode}
+  }
+  if (logicKeys.some(k => seen.has(k))) usage('Use --capture, --channel and --reference only with logic.')
   const benchKeys = ['circuit','node','practice','survey','meter','vary','value','target']
   if (mode === 'bench') {
     if (positionals.length !== 1 || !v.circuit || [...seen].some(n => n !== 'json' && !benchKeys.includes(n)))
@@ -264,11 +279,37 @@ async function bench(u, v) {
   return process.stdout.write(lines.map(clean).join('\n') + '\n')
 }
 
+async function readLogic(u, v) {
+  const name = require('node:path').basename(v.capture)
+  const text = await read(v.capture, 8_000_000, name)
+  let result
+  try {
+    u.modal = 'eventView'
+    u.eventView = dock.openEvents(text, name)
+    dock.traceAdjust(u, 'ref', '-1')
+    dock.traceAdjust(u, 'lane', String(Number(v.channel || 1) - 1))
+    if (v.reference) dock.traceAdjust(u, 'ref', String(Number(v.reference) - 1))
+    result = dock.traceReport(u.eventView)
+  } catch (e) { reject('Digital capture. ' + e.message) }
+  const same = !result.incomplete && result.differences.length === 0
+  result = {mode:'logic',ok:!v.reference || same,source:'supplied-vcd',simulation:null,...result}
+  if (!result.ok) process.exitCode = 1
+  if (v.json) return process.stdout.write(JSON.stringify(result) + '\n')
+  const lines = ['Logic recording · ' + result.channels.length + ' lanes · ' +
+      result.durationTicks + ' ticks at ' + result.secondsPerTick + ' seconds per tick',
+    'Lane ' + result.signal + ' · ' + result.changes + ' transitions']
+  if (v.reference) lines.push('Compared with ' + result.reference + ' · ' +
+    result.differences.length + ' disagreements · ' + result.differentTicks + ' ticks')
+  if (result.incomplete) lines.push('Incomplete coverage or same-tick changes. No agreement claim.')
+  process.stdout.write(lines.join('\n') + '\n')
+}
+
 async function main(args) {
   const v = options(args)
   if (v.help) return process.stdout.write(help)
   const u = dock.fresh(api.start(v.preset || 'fern'))
   if (v.mode === 'bench') return bench(u, v)
+  if (v.mode === 'logic') return readLogic(u, v)
   if (v.project) await load(u, v.project, 'project')
   if (v.signal) await load(u, v.signal, 'signal')
   const changes = await edits(u, v)

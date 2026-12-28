@@ -141,9 +141,9 @@ function experimentCopy(u,v){
 function experimentOp(u,op,arg){
  if(op==='open')return compareOpen(u,arg)
  const v=u.comparison
+ if(op==='back'){u.modal=v?.from==='drawing'?'sketch':'';return}
  requireBG(u.modal==='experiment'&&v&&v.source.binding===exploreSource(u,v.from).binding,'Reopen the comparison for this circuit.')
  const {m,source}=v,p=m.part,d=source.d
- if(op==='back'){u.modal=v.from==='drawing'?'sketch':'';return}
  if(op==='mode'){
     requireBG(['step','gain','phase'].includes(arg),'Choose a trace.')
     v.mode=arg;v.index=arg==='step'?19:2;return

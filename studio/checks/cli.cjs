@@ -39,7 +39,11 @@ function json(status, args, input) {
     assert(data.error)
   } else {
     assert.equal(data.physical, false)
-    assert.equal(data.simulation, true)
+    if (args[0] === 'logic') {
+      assert.equal(data.simulation, null)
+      assert.equal(data.source, 'supplied-vcd')
+      assert.equal(data.mode, 'logic')
+    } else assert.equal(data.simulation, true)
   }
   return data
 }
@@ -180,6 +184,19 @@ try {
     json(2,[...base,'--vary','R1','--target','1','--value','1k'])
     json(2,[...base,'--vary','V1','--value','2'])
     json(3,[...base,'--vary','R1','--value=-19'])
+  })
+  test('Logic recordings retain channel numbers and detect differences', () => {
+    const cmd = ['logic','--capture',path.join(root,'revd/examples/greeting.vcd')]
+    const a = json(0,cmd)
+    assert.equal(a.signal,1)
+    assert.equal(a.reference,null)
+    assert.equal(a.channels.length,4)
+    const b = json(1,[...cmd,'--channel','2','--reference','3'])
+    assert(b.differentTicks>0)
+    assert.equal(b.physical,false)
+    json(2,[...cmd,'--channel','2','--reference','2'])
+    json(3,[...cmd,'--channel','5'])
+    json(2,[...cmd,'--practice'])
   })
   test('A write cannot replace a file or follow a dangling link', () => {
     const original = fs.readFileSync(inside('design.json'))

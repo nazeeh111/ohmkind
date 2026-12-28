@@ -88,7 +88,7 @@ function simulationPage(u){
    compareInterval(u)+'<div class="dg-big-scope">'+chart(u,true)+'</div>'+tests+
    (fernInputBG(f)?btn('shifts','Vary sensor timing','graph','dg-out'):'')+
    pairs([['Current misses',err+' / 400'],['Proposed misses',u.trial.replay.errors.length+' / 400']]))
- return page(u,bar(lead('Simulation','Change a sensor to create a new input step.'),tests+btn('code','Controller','code','dg-out'))+
+ return page(u,bar(lead('Simulation','Change a sensor to create a new input step.'),tests+btn('events:project','Logic analyzer','graph','dg-out')+btn('code','Controller','code','dg-out'))+
    card+`<div class="dg-choice"><div class="dg-seg">${btn('mode:hands','Manual','',on(f.mode==='hands'))}${btn('mode:sweep','Sequence','',on(f.mode==='sweep'))}${f.csv?btn('mode:recorded',f.csv.want?'Goal':'Trace','',on(rec)):''}</div>
     <span class="dg-grow"></span>${btn('sequence','Draw','edit','dg-light')}${btn('signals','Signals','folder','dg-light')}</div>
     <div class="dg-big-scope">${chart(u,true)}</div>
