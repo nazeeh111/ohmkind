@@ -1,5 +1,5 @@
 const drawers={
- start:'Start here',
+ lights:'Hole indicators',loading:'Probe loading',start:'Start here',monitor:'Station monitor',sketch:'Draw a circuit',
  tests:'Saved tests',circuits:'Circuit bench',labfiles:'Bench files',project:'Your project',new:'What would you like to build?',tools:'All tools',history:'Revision history',commands:'Using BenchGuide',
  open:'Open a project or circuit',code:'Controller source',inputs:'Try the sensors',reviewFile:'Review this import',save:'Save your work',
  views:'Choose a board view',sequence:'Draw a signal',shifts:'Vary sensor timing',signals:'Input signals',patch:'Restart wiring?',puzzles:'Diagnose a fault',learn:'Find a part'
@@ -11,6 +11,7 @@ function catalog(u){
  return toolList([
  ['Project brief','page:Brief','log','Change inputs and outputs'],
  ['Parts & cost','page:Parts','tag','Estimate a batch'],
+ ['Draw a circuit','sketch','edit','Create a passive schematic, then build it'],
  ['Schematic','page:Schematic','patch','Follow each connection'],
  ['PCB layout','view:copper','board','Move parts and reroute'],
  ['3D assembly','view:exploded','box','Inspect the layer stack'],
@@ -23,12 +24,16 @@ function catalog(u){
  ['Find a part','learn','aperture','Practice on your board']
  ])+line('Measure and repair')+toolList([
  ['Bench & AD2','lab:launch','graph','Trace contact, connectivity and signals'],
+ ['Station monitor','monitor','aperture','Follow a local board survey or replay an edit'],
  ['Circuit examples','lab:drawer','folder','Try a design or a repair replay'],
  ['Instrument workbench','classic:lab','tune','Advanced tools and file formats'],
  ['Review evidence','classic:records','log','Inspect separate observations'],
  ['Find a fault','classic:debug','repair','Diagnose and verify repairs'],
+ ['Probe loading','probe:open:project','aperture','Compare a circuit with and without the receiver'],
+ ['High-impedance study','probe:open:receiver','graph','Explore hidden phase errors and channel skew'],
  ['Probe lab','classic:probe','aperture','Signal and load comparisons'],
- ['Component tester','walk:tester','tune','Virtual measurements'],
+ ['Component tester','lab:tester','tune','Simulate resistance, capacitance and inductance'],
+ ['Sweep examples','walk:tester','tune','Inspect recorded ratios and unknown paths'],
  ['Circuit import','open','folder','SPICE, ASC and KiCad'],
  ['Saved tests','tests','check','Replay your recordings on each new revision'],
  ['Sequence editor','sequence','graph','Make an input trace'],
@@ -42,6 +47,7 @@ function catalog(u){
 function gallery(u){
  return `<p>Try one or two inputs with a lamp, flag, fan or silent chime.</p>
  <div class="dg-inputline"><input aria-label="New project idea" placeholder="A lamp when a door opens in the dark" data-field="idea" value="${quote(u.idea||'')}" maxlength="200">${btn('make','Preview','right','dg-primary')}</div>
+ ${btn('sketch','Draw a circuit','edit','dg-out')}
  ${line('Start from an example')}
  <div class="dg-gallery">${presetsF.map(([id,name,copy])=>{
     const d=presetF(id),q=pointNowF(makeWorkF(d))
@@ -71,6 +77,7 @@ function commands(u){
 }
 function importSummary(u){
  const q=u.imported
+ if(q?.drawing)return `<h3>${esc(q.drawing.name)}</h3><p>${q.drawing.pieces.length} lines and components. The previous drawing will be available with Undo.</p>${btn('confirm-file','Open drawing','edit','dg-primary')}`
  if(q?.candidate){
     const w=q.candidate,d=w.d,info=benchFactsE(w)
     return `<h3>${esc(q.name)}</h3>
@@ -87,6 +94,10 @@ function importSummary(u){
 function modalContent(u){
  const f=product(u)
  switch(u.modal){
+    case 'lights':return lampPanel(u)
+    case 'loading':return probePanel(u)
+    case 'monitor':return watchPanel(u)
+    case 'sketch':return sketchView(u)
     case 'circuits':return labProjectList(u)
     case 'labfiles':return labFiles(assessedLab(currentLab(u)))
     case 'project':return identity(u)
@@ -127,8 +138,8 @@ function modalContent(u){
 }
 function dialog(u){
  if(u.modal==='start')return `<div class="dg-scrim"><section class="dg-modal hs-dialog" role="dialog" aria-modal="true" aria-labelledby="dg-title">${studioHome(u)}</section></div>`
- const wide=['new','tools','code','sequence'].includes(u.modal)
- return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${wide?'dg-roomy':''}">
+ const wide=['new','tools','code','sequence','monitor','loading'].includes(u.modal)
+ return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':''}">
  <div class="dg-bar"><h2 id="dg-title">${esc(drawers[u.modal])}</h2>${mini('close','x','Close dialog')}</div>
  <div class="dg-scroll" data-scroll="modal:${u.modal}">${modalContent(u)}</div>
  </section></div>`

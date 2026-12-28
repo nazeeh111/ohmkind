@@ -5,9 +5,9 @@ import hashlib
 import json
 
 if __package__:
-    from . import chronology, import_rules
+    from . import chronology, import_rules, stream
 else:
-    import chronology, import_rules
+    import chronology, import_rules, stream
 import pathlib
 import re
 
@@ -104,6 +104,14 @@ def build():
     edit("const back=rememberF(f);switchProjectF(s,p.doc,false)",
          "const back=rememberF(f);switchProjectF(s,p.doc,false);DockBG.retain(p,s.e.product)")
     edit("function wordmarkF(", "function priorWordmarkF(")
+    # Keep legacy library and file identifiers stable for old projects.
+    for old, new in [('Use the current Ohmkind format.', 'Use a matching BenchGuide file.'),
+                     ('Ohmkind   /   Passive input card', 'BenchGuide   /   Passive input card'),
+                     ('G04 Ohmkind passive draft.', 'G04 BenchGuide passive draft.'),
+                     ('; Ohmkind draft plated holes', '; BenchGuide draft plated holes'),
+                     ('>Ohmkind</h1>', '>BenchGuide</h1>'),
+                     ('>Ohmkind</text>', '>BenchGuide</text>')]:
+        text = text.replace(old, new)
     edit("const next=frameUpdateE(s,view,root,imageBox,controls,reader)", "const next=activeF(s)&&s.e.product.page==='bench'?null:frameUpdateE(s,view,root,imageBox,controls,reader)")
     for old, new in [('Meet Ohmkind','Meet BenchGuide'),('Ohmkind project','BenchGuide project'),('an BenchGuide','a BenchGuide'),
                      ('Ohmkind. Give your idea','BenchGuide. Give your idea'),('Ohmkind. Portable','BenchGuide. Portable'),
@@ -114,7 +122,7 @@ def build():
     modules = '\n'.join((HERE / (name + '.js')).read_text() for name in sources)
     # Add the project workspace on top of the same state and instrument tools.
     design = HERE / 'design'
-    units = ['model', 'guide', 'render', 'drawing', 'ui', 'panels', 'pages', 'menus', 'practice', 'experiments', 'small', 'home', 'regression', 'response-analysis', 'station', 'bench-view', 'actions', 'mount']
+    units = ['model', 'guide', 'render', 'drawing', 'ui', 'panels', 'pages', 'menus', 'practice', 'experiments', 'small', 'sketch', 'home', 'regression', 'response-analysis', 'station', 'lights', 'probe', 'monitor', 'meter', 'bench-view', 'actions', 'mount']
     body = '\n'.join((design / (name+'.js')).read_text() for name in units)
     samples = {key: (ROOT/'examples'/filename).read_text() for key,filename in
                [('passive','passive.asc'),('active','active.cir'),('multistage','multistage.cir')]}
@@ -124,12 +132,13 @@ def build():
                'renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,'
                'file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,'
                'diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,'
-               'edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges')
+               'edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,'
+               'drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights')
     modules += '\nconst DockBG=(()=>{\n' + body + '\nreturn {' + exposed + '}\n})()\n'
     edit('<main id="app" aria-label="BenchGuide">', '''<div id="designer" class="bdg" hidden></div>
 <div id="backToDesign" class="bdg" hidden><button type="button" class="dg-b">← Back to designer</button><span>Simulation workbench</span></div>
 <main id="app" aria-label="BenchGuide">''')
-    css = '\n'.join((design / name).read_text() for name in ('design.css', 'bench.css', 'home.css'))
+    css = '\n'.join((design / name).read_text() for name in ('design.css', 'bench.css', 'home.css', 'sketch.css'))
     if '</style' in css.lower():
         raise ValueError('Unsafe style boundary')
     text = text.replace('</style>', css + '\n</style>', 1)
@@ -150,13 +159,20 @@ def build():
     edit("window.addEventListener('keydown',e=>{\n   keyboard=true", """window.addEventListener('keydown',e=>{
    if(dock?.active())return dock.key(e)
    keyboard=true""")
+    # A closed native view cannot adopt a late port selection.
+    edit("const port=await navigator.serial.requestPort()", """const port=await navigator.serial.requestPort()
+   if(s.acceptLampSelection&&!s.acceptLampSelection())return""")
+    edit('setInterval(()=>{if(!document.hidden&&!guidedE(s))guide.send()},200)',
+         'setInterval(()=>{if(!document.hidden){if(!guidedE(s))guide.send();dock?.light()}},200)')
+    edit('setInterval(()=>{if(!document.hidden)feed.poll()},100)',
+         'setInterval(()=>{if(!document.hidden){feed.poll();dock?.watch()}},100)')
     edit('const closeAll=()=>{drag=null;', 'const closeAll=()=>{dock?.stop();drag=null;')
     edit('if(document.hidden||drag)return', '''if(document.hidden||drag)return
    if(dock?.active())return dock.tick(performance.now())''')
     if '</script' in modules.lower():
         raise ValueError('Unsafe script boundary')
     edit('function mountD(){', tuner() + '\n' + modules + '\nfunction mountD(){')
-    return text.encode()
+    return stream.apply(text).encode()
 
 
 def main():

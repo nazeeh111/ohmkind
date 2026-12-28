@@ -273,6 +273,10 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
 .dg-conversation,.dg-inspect{flex:1;overflow:auto;overscroll-behavior:contain;padding:20px 17px}
 .dg-conversation{display:flex;flex-direction:column;gap:18px}
 .dg-conversation>*{flex:none}
+.dg-archived{padding:6px 0 12px;border-bottom:1px solid var(--edge)}
+.dg-archived summary{cursor:pointer;font-size:13px;color:var(--muted)}
+.dg-archived .dg-reply,.dg-archived .dg-prompt{margin:14px 0 0}
+.dg-archived .dg-prompt{margin-left:auto}
 .dg-prompt{align-self:flex-end;white-space:pre-wrap;max-width:91%;padding:11px 14px;border-radius:14px 14px 4px 14px;background:#2d3541;color:#f2f5fb;font-size:14.5px;line-height:1.47;overflow-wrap:anywhere}
 .dg-sender{color:var(--hi);font-size:13px;font-weight:610;display:flex;gap:8px;align-items:center}
 .dg-sender .dg-mark{width:24px;height:24px;border:1px solid #3d665b;background:#1d3a34;border-radius:7px;padding:2px}

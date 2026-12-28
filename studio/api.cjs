@@ -8,9 +8,15 @@ const names=[
  'DockBG','createF','openBG','renderScreen','renderA11y','handle','assignField','keyMove','pointCommand','shortcutE','advanceE','fileReadE',
  'makeWorkF','presetF','presetsF','inputsF','outputsF','projectF','copyF','boardForF','practiceF','currentE','traceForF','pointNowF','starterCsvF','loadDriveF',
  'replayF','simulationF','reviewF','recordResultF','parseBench','makeProject','bindingD','diagnosisD','reviewD','provePlan','benchFactsE','validDeviceF','checkedF','stampF','packetF','proposedF','parseDriveF','tuneBG','stateBG','modelChangeF',
- 'currentStressBG','testShiftBG','shiftedPlotBG','cueBG','saveDeskBG','openDeskBG','caseBG','housingSTLBG','vcdBG','copperBG','sendBG','stagePinsBG','targetBG','dossierBG','responseF','defaultLoad','widthOf','downloadF','checkCardF','Canvas','sceneF'
+ 'currentStressBG','testShiftBG','shiftedPlotBG','cueBG','saveDeskBG','openDeskBG','caseBG','housingSTLBG','vcdBG','copperBG','sendBG','stagePinsBG','targetBG','dossierBG','responseF','defaultLoad','widthOf','downloadF','checkCardF','Canvas','sceneF','practiceSweep','identifyD','measureD','decodeInput','acceptArtworkBG'
 ]
 const api=new Function(body.replace(/\nmountD\(\)\s*$/,'')+'\nreturn {'+names.join(',')+'}')()
+// The CLI does not need the illustrations until it renders a scene.
+function loadIllustrations(){
+ const payload=source.split('<script type="application/json" id="benchguide-illustrations">')[1]?.split('</script>')[0]
+ if(!payload)throw Error('Rebuild the single-file app and its illustration bank.')
+ api.acceptArtworkBG(payload)
+}
 function start(id='fern',hash=''){
  const s=api.createF(id)
  api.openBG(s,hash)
@@ -25,4 +31,4 @@ function render(s,width=1440,height=900){
  s.screenHeight=height
  return api.renderScreen(s,width,true)
 }
-module.exports=Object.freeze({...api,start,action,render})
+module.exports=Object.freeze({...api,start,action,render,loadIllustrations})

@@ -150,7 +150,7 @@ function checkContext(u){
  })])
 }
 function currentReview(u){
- return !pendingEdit(u)&&u.check?.id===checkContext(u)&&checkedF(product(u))?u.check:null
+ return u.check&&!pendingEdit(u)&&u.check.id===checkContext(u)&&checkedF(product(u))?u.check:null
 }
 function verify(u){
  settled(u)
@@ -196,7 +196,7 @@ function fresh(s){
    trial:null,check:null,running:false,error:'',notice:'',plot:true,compact:false,narrow:false,drawer:false,
    pose:{yaw:-15,tilt:48,zoom:1},shift:[0,0],older:[],signals:[],sequence:null,brief:null,scope:'volts',
    focus:false,lesson:null,exercise:false,orbited:false,search:'',component:null,imported:null,
-   schematicZoom:1,shiftCell:0,paste:'',idea:'',top:false}
+   pad:null,schematicZoom:1,shiftCell:0,paste:'',idea:'',top:false}
 }
 function synchronize(u){
  const f=product(u),changed=f!==u.bound
@@ -205,7 +205,7 @@ function synchronize(u){
     else{
        const older=projectList(u,f),state=u.older.find(o=>workspaceId(o.f)===workspaceId(f))
        const saved=state?{build:state.build,page:state.page,view:state.view,layer:state.layer,tests:state.tests,topology:state.topology}:{}
-       Object.assign(u,fresh(u.s),{older,...saved})
+       Object.assign(u,fresh(u.s),{older,...saved,pad:u.pad,noKeys:u.noKeys})
     }
  }
  if(!changed&&contextKey(f)===u.base)return

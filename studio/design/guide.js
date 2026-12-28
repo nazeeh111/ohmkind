@@ -75,7 +75,7 @@ function projectSwitch(u,f,build,go='Board',view='system',settings={}){
  pauseF(old);s.e.product=f
  f.checked=null;stateBG(f);homeBG(f)
  s.alert=s.note=''
- Object.assign(u,fresh(s),{older,build:build||defaultBuild(f),page:go,view,layer:settings.layer||'both',tests:settings.tests||[]})
+ Object.assign(u,fresh(s),{older,pad:u.pad,noKeys:u.noKeys,build:build||defaultBuild(f),page:go,view,layer:settings.layer||'both',tests:settings.tests||[]})
  showPage(u,go)
 }
 function applyTrial(u){
@@ -141,8 +141,9 @@ function talk(u,text){
  try{
     if(/^(?:cancel|dismiss|discard)$/.test(s)){action(u,'discard');return}
     if(/\b(mains|medical|charger|ignition|lithium|battery|inverter|relay|robot|solar|camera|raspberry|arduino|esp32|drone|wifi|wi-fi|wireless|bluetooth|sms|internet|motor|usb|heater|smoke|safety|fire)\b|\b\d+(\.\d+)?\s*volts?\b|\b\d+v\b/.test(s)){
-       say(u,'That needs hardware or connectivity beyond this local model. I can simulate one or two inputs, passive filters and a lamp, chime, flag or fan. Nothing here drives a device.',[['See examples','new'],['Import a circuit','classic:open']]);return
+       say(u,'That needs hardware or connectivity beyond this local model. I can simulate one or two inputs, passive filters and a lamp, chime, flag or fan. Nothing here drives a device.',[['See examples','new'],['Import a circuit','open']]);return
     }
+    if(/^(?:draw|sketch|draw a circuit|draw a schematic|sketch a circuit)$/.test(s)){u.modal='sketch';return}
     if(/^(?:help|what can you do|examples|commands)\??$/.test(s)){
        say(u,'Try “A fan when temperature is above 28 °C”, “C1 to 470 nF”, “wait 200 ms”, “move R1 right”, “why C2?” or “show costs”. I use local rules. You review every design change.',hints);return
     }
@@ -150,6 +151,9 @@ function talk(u,text){
     if(/^(?:why\b.*\b(?:miss|failed?|wrong|late|early|mismatch)|why\??$|explain timing)/.test(s)&&target(f)?.errors.length){
        const j=target(f).errors[0],q=target(f).trace[j]
        say(u,'At '+q.ms+' ms the controller requests '+(q.on?'on':'off')+' but the target asks for '+(q.on?'off':'on')+'. The filter response and '+f.d.wait+' ms wait both affect this edge. I can test alternative values on the same input.',[['See that sample','error'],['Compare fixes','fit']]);return
+    }
+    if(/^(?:(?:please |open |show |the )*)(?:component tester|impedance|measure|test part|measure a part|rlc|sweep)(?: [rcl]\d+)?[.?]?$/.test(s)){
+       say(u,'You can estimate a passive value on a simulated board. A record needs a calibrated sweep on that exact pair of pins.',[['Try the RC tester','lab:tester'],['Use this input','lab:design']]);return
     }
     const id=s.match(/\b([rcj]\d+)\b/)?.[1]?.toUpperCase()
     if(id&&/\b(what|why|role|locate|find|where|show|explain|inspect|highlight)\b/.test(s)){
@@ -163,7 +167,10 @@ function talk(u,text){
     }
     if(/\b(shorten|compact|optimise|optimize|autoroute|auto-route)\b.*\b(board|tracks?|copper|routes?|layout|pcb)\b/.test(s)){shorten(u);return}
     if(/^(\b(?:please|can you|open|go to|show me|show|view|see|review|switch to|let me see|the|my)\b\s*)*(the )?(schematic|circuit|case|housing|3d|pcb|board|system|connections|wiring|wires|copper|parts|bill of materials|bom|budget|price|costs?|code|output|simulation|simulate|waveform|signals?|export|release|files|test|brief|design|breadboard|ad2|bench|history)[.!?]?$/.test(s)||/^how much (does|will) (this|it) cost\??$/.test(s)){
-       if(/breadboard|ad2|bench|code/.test(s)){
+       if(/ad2|bench/.test(s)){
+          say(u,'Choose an existing inspection or copy the selected input into a separate bench. The copy keeps the circuit and layout. Measurements stay on their original board.',[['Open bench','lab:launch'],['Copy input '+refLetter(f.lane),'lab:design'],['Choose a survey','lab:open']]);return
+       }
+       if(/breadboard|code/.test(s)){
           say(u,'This opens a dedicated tool with the current project.',[[/code/.test(s)?'Controller code':'Open tool',/code/.test(s)?'code':/breadboard/.test(s)?'practice':'classic:lab']]);return
        }
        if(/\bhistory/.test(s)){u.modal='history';return}

@@ -90,16 +90,36 @@ function exerciseSummary(f){
        identities:facts.current?facts.identities:null}
  })
 }
+function nextTestName(u){
+ const names=new Set(u.tests.map(t=>t.name.toLowerCase()))
+ let n=1
+ while(names.has('test '+n))n++
+ return 'Test '+n
+}
+function saveTimingCase(u,limit){
+ const f=product(u),report=currentStressBG(f),cell=report?.cells[u.shiftCell]
+ requireBG(cell&&u.modal==='shifts','Choose a cell from the timing experiment.')
+ const {start,end}=cell,{rows}=shiftedInputBG(start,end)
+ // CSV samples use the same right-edge times as the simulator.
+ const data=rows.filter((r,i)=>!i||r.want!==rows[i-1].want||r.input.some((x,j)=>x!==rows[i-1].input[j]))
+ const csv=[csvColumnsF(f.d)+',want',...data.map(v=>[v.ms,...v.input,v.want].join(','))].join('\n')+'\n'
+ const name='Light '+start+' / '+end+' ms · '+(limit?'±10 ms':'exact')
+ const entry={name,csv,inputs:f.d.lanes.map(l=>l.id),model:benchTestModel,limit}
+ u.tests=validateTests([...u.tests,entry])
+ u.check=null;u.testCache=null;testAction(u,'tests')
+ const result=testResults(u,u.trial?.next||f.d).at(-1)
+ u.notice='Saved '+name+'. '+result.passed+' of '+result.settings+' settings pass'+(u.trial?' in the preview.':'.')
+}
 function testAction(u,op,x){
  const f=product(u)
  if(op==='tests'){
-   u.testName='Test '+(u.tests.length+1)
+   u.testName=nextTestName(u)
    u.testLimit=0;u.modal='tests'
  }else if(op==='add-test'){
    requireBG(f.csv?.want&&f.mode==='recorded','Select a recording with a goal or draw one first.')
    const test={name:String(u.testName||'').trim(),csv:f.csv.text,inputs:f.d.lanes.map(l=>l.id),model:benchTestModel,limit:u.testLimit}
    u.tests=validateTests([...u.tests,test])
-   u.check=null;u.testName='Test '+(u.tests.length+1)
+   u.check=null;u.testName=nextTestName(u)
  }else if(op==='test-limit')u.testLimit=+x
  else if(op==='remove-test'){
     requireBG(u.tests[x],'Select a test from this project.')
@@ -137,14 +157,14 @@ function savedTests(u){
       ${feedback}${btn('inspect-test:'+i,'Replay nominal input','graph','dg-light',!r.compatible||!!u.trial)}
     </article>`
  }).join('')
- return `<p>Keep more than one signal. Each test checks the nominal circuit and every modeled resistance and capacitance limit. Every saved test must pass before a draft ZIP can be exported.</p>
+ return `<p>Keep signals you care about. Every saved test must pass at the planned values and at each modeled tolerance limit before you can export a ZIP.</p>
     ${rows}${u.lastTest?btn('restore-test','Restore '+u.lastTest.name,'undo','dg-out'):''}
     ${f.csv?.want&&f.mode==='recorded'?`<section class="dg-section">${line('Save current signal','plus')}
       ${inp('testName','Test name',u.testName,'maxlength="48"')}
       <div class="dg-seg">${btn('test-limit:0','Exact edges','',on(!u.testLimit))}${btn('test-limit:10','Within 10 ms','',on(!!u.testLimit))}</div>
-      <small>Same starting state and number of transitions required. Small shifts may be allowed at each edge.</small>
+      <small>The output must start in the right state and switch the right number of times. Choose how early or late each switch can be.</small>
       ${btn('add-test','Save and test','check','dg-primary',u.tests.length>=8)}</section>`:links([['Draw a goal','sequence','edit'],['Choose a signal','signals','folder']],'dg-out')}
-    ${u.tests.length&&!u.trial?btn('review','Check full design','check','dg-out'):''}`
+    ${u.trial?btn('close','Back to preview','left','dg-out'):u.tests.length?btn('review','Check full design','check','dg-out'):''}`
 }
 function compareInterval(u){
  const f=product(u)

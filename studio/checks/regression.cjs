@@ -144,4 +144,26 @@ check('A fresh visitor can open each illustrated project without replacing the d
     A.equal(x.product(u),f);A.equal(f.rev,1)
  }
 })
+check('Pin a timing variation as a real test, compare all 425 trials and enforce its chosen limit',()=>{
+ const u=w(),f=x.product(u)
+ send(u,'fit','shifts')
+ const proposed=u.trial.next,report=a.currentStressBG(f)
+ const bad=report.cells.findIndex(c=>c.count<17)
+ A(bad>=0)
+ for(let i=0;i<report.cells.length;i++){
+    const c=report.cells[i]
+    send(u,'shift-cell:'+i,'pin-timing:0')
+    const r=x.scoreTest(proposed,u.tests[0])
+    A.equal(r.exact,c.count)
+    A.equal(r.passed,c.count)
+    const rows=report.rows.filter(row=>row[0]===c.start&&row[1]===c.end)
+    A.deepEqual(r.results.map(t=>t.mismatches),rows.map(t=>t[7]))
+    send(u,'remove-test:0','shifts')
+ }
+ send(u,'shift-cell:'+bad,'pin-timing:0','close','accept','review')
+ A(!x.currentReview(u).pass);A.throws(()=>send(u,'download:packet'))
+ send(u,'tests','remove-test:0','close','shifts','shift-cell:'+bad,'pin-timing:10','review')
+ A(x.currentReview(u).pass);A.equal(x.currentReview(u).named[0].passed,17)
+ A.equal(x.currentReview(u).study.exact,271)
+})
 console.log(JSON.stringify({groups:tests.length,tests,physical:false}))

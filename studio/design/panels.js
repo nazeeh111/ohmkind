@@ -70,6 +70,8 @@ function trialCard(u){
  const create=p.kind==='new'
  const valid=p.card.passed&&p.plan
  const warnings=[...p.card.issues,...p.fit.issues,...(p.rule.passed?[]:[p.rule.problems+' timing cases fail. Inspect the rule before release.'])]
+ const tests=!create&&u.tests.length?testResults(u,p.next):[]
+ if(tests.some(r=>!r.pass))warnings.push('The proposed settings still fail '+tests.filter(t=>!t.pass).length+' saved tests. Review those cases before exporting.')
  const detailValue=(name,v)=>/^R\d$/.test(name)&&v.endsWith(' Ω')?fmtRF(parseFloat(v)):v
  const details=p.change.filter(d=>!d.label.endsWith('pin 1')||p.kind==='layout'||p.label.startsWith('Move'))
  const after=`<div class="dg-compare">
@@ -82,16 +84,20 @@ function trialCard(u){
   ${create?`<p>${esc(sentenceF(p.next))}</p>${miniBoard(p.next)}<div class="dg-sub">${p.card.parts.length} parts · ${sizeOf(p.card)} · ${dollars(Math.round(100*p.card.cost))}</div>`:after}
   ${p.note?'<p class="dg-sub">'+esc(p.note)+'</p>':''}
   ${warnings.length?`<p class="dg-warning">${esc(warnings[0])}</p>`:''}
+  ${tests.length?btn('tests','Saved tests · '+tests.filter(t=>t.pass).length+' / '+tests.length+' pass','check','dg-out'):''}
   ${p.kind==='fit'&&fernInputBG(f)?btn('shifts','Try different sensor timing','graph','dg-out'):''}
   <div class="dg-actions">${btn('accept',create?'Create project':'Apply change','check','dg-primary',!valid)}${btn('discard','Discard','','dg-flat')}</div>
  </article>`
 }
 function guide(u){
  const log=u.chat.filter(m=>m.kind!=='verdict'||currentReview(u))
- const live=log.map(m=>m.me?`<div class="dg-prompt">${esc(m.text)}</div>`:
- `<div class="dg-reply"><div class="dg-sender">${brand}BenchGuide</div><p>${esc(m.text)}</p>${m.actions?.length&&!m.archived?links(m.actions,'dg-chip'):''}</div>`).join('')
+ const renderReply=m=>m.me?`<div class="dg-prompt">${esc(m.text)}</div>`:
+ `<div class="dg-reply"><div class="dg-sender">${brand}BenchGuide</div><p>${esc(m.text)}</p>${m.actions?.length&&!m.archived?links(m.actions,'dg-chip'):''}</div>`
+ const end=log.length-(u.trial&&!log.at(-1)?.me?0:!u.trial&&log.at(-2)?.me?2:1)
+ const older=log.slice(0,Math.max(0,end)),current=log.slice(Math.max(0,end))
+ const live=(older.length?`<details class="dg-archived"><summary>Earlier messages (${older.length})</summary>${older.map(renderReply).join('')}</details>`:'')+current.map(renderReply).join('')
  return `<div class="dg-conversation" data-scroll="chat">
-  ${welcome(u)}${live}${trialCard(u)}
+  ${!log.length&&!u.trial?welcome(u):''}${live}${trialCard(u)}
  </div>
  <div class="dg-ask">
   <div class="dg-compose"><textarea aria-label="Ask BenchGuide" data-field="request" rows="2" maxlength="240" placeholder="Describe a device or ask for a change…">${esc(u.draft)}</textarea>

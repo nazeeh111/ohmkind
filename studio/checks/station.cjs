@@ -24,9 +24,9 @@ const clean=()=>{
  }
  renders++;return h
 }
-const tabs=['Plan','Assemble','Inspect','Signals','History']
-check('Six previously supplied examples, all five bench steps, three repair paths',()=>{
- for(const sample of ['case','contact','ad2','passive','active','multistage']){
+const tabs=['Plan','Assemble','Inspect','Signals','Tester','History']
+check('Seven example circuits, all six bench steps, three repair paths',()=>{
+ for(const sample of ['case','contact','ad2','passive','active','multistage','coil']){
     task('launch:'+sample)
     const {q,facts}=now()
     A(facts.planned)
@@ -156,5 +156,22 @@ check('Copies between bench and designer move the intended stage only, never evi
  A(!x.currentReview(u));task('resume:'+key);A(now().facts.current)
  task('leave','design');A.notEqual(now().q.key,key);A(!now().facts.current)
  task('launch:multistage');A.throws(()=>task('moveTo:0'))
+})
+check('Repeated replanning stays portable and the 3D guide stays active between pins',()=>{
+ task('launch:passive')
+ for(let i=1;i<=4;i++){
+    task('replan')
+    const current=now(),project=save('project')
+    A.equal(current.w.variant,i%2)
+    const other=x.fresh(a.start())
+    x.importData(other,project);x.action(other,'confirm-file')
+    A.deepEqual(x.currentLab(other).core.w.plan.map,current.w.plan.map)
+ }
+ task('toggle','place');A(now().q.scene)
+ task('tab:Assemble','fill','inspect');const wide=clean()
+ A(wide.includes('lb-evidence'))
+ u.narrow=u.compact=true
+ task('launch:case');A(clean().includes('lb-mobile-action'))
+ task('edited','newscan');A(clean().includes('viewBox="0 0 360 200"'))
 })
 console.log(JSON.stringify({groups:tests.length,renders,tests,physical:false}))

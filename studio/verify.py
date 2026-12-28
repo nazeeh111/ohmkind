@@ -49,11 +49,12 @@ def verify(native=False, parent=False):
             'Remote dependency in the standalone simulator')
     execute([*PY,'studio/build.py','--check'])
     execute([*PY,'revd/checks/handoff.py'])
-    for name in ['design','station','regression','cli','imports','chronology','response-analysis',
+    execute([*PY,'reve/checks/sdk_pair.py'])
+    for name in ['startup','watch','cues','indicators','loading','sketch','design','station','meter','regression','cli','imports','chronology','response-analysis',
                  'flow','bench','mesh','mount','frames','replay']:
         print('Running '+name,flush=True)
         output = execute(['node','studio/checks/'+name+'.cjs'])
-        if name in ('design','frames','flow','station','regression','cli'):
+        if name in ('startup','watch','cues','indicators','loading','sketch','design','frames','flow','station','meter','regression','cli'):
             require(json.loads(output) == checks[name], 'Results changed for '+name)
         if name in ('bench','mesh','imports','chronology','response-analysis'):
             require(output == checks[name], 'Results changed for '+name)

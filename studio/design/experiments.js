@@ -85,7 +85,11 @@ function timingGrid(u){
  <div class="dg-heat"><span>ms</span>${headings}${body}</div>
  <div class="dg-summary"><b>${c.count} of 17 exact · worst setting for this cell</b>
  ${pairs([['Light start / end',c.start+' / '+c.end+' ms'],['Expected on / off',ms(entry[3])+' / '+ms(entry[4])],['Model on / off',ms(entry[5])+' / '+ms(entry[6])],['Samples that differ',entry[7]]])}</div>
- ${btn('download:stress','Save all 425 runs','save','dg-out')}
+ <div class="dg-summary">${line('Make this a test','check')}
+ <small>Keep this pair of light changes and replay it at all 17 settings on future revisions. Choose your timing requirement.</small>
+ <div class="dg-actions">${btn('pin-timing:0','Require exact timing','plus','dg-out',u.tests.length>=8)}${btn('pin-timing:10','Allow 10 ms','plus','dg-out',u.tests.length>=8)}</div>
+ ${u.tests.length>=8?btn('tests','Manage 8 saved tests','check','dg-light'):''}</div>
+ ${btn('download:stress','Save all 425 runs','save','dg-light')}
  <small>The shifted input cases are separate from the recording used to fit the design. These are simulation results.</small>`
 }
 function experimentCommand(u,op,x,y){

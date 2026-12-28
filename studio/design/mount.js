@@ -2,9 +2,11 @@ function attach(s,el,bridge,classic,callbacks){
  const u=fresh(s)
  const hash=(window.location?.hash||'').slice(1)
  const ids=new Map(presetsF.map(p=>['project-'+p[0],p[0]]))
- let visible=!hash||hash==='start'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2'].includes(hash)
+ let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading'].includes(hash)
  let showing='',gesture=null,pending=0,clock=null,runningFrame=0,initial=null
  let returnFocus=null,lastFile=0,noticeTimer,painted=null,pointerClick=false,afterClick=0
+ const lamps=bindLights(u,()=>visible,()=>immediate())
+ const stream=bindMonitor(u,()=>visible,()=>immediate())
  const $=selector=>el.querySelector(selector)
  const all=selector=>Array.from(el.querySelectorAll(selector))
  const controls=()=>all('input,select,button,textarea,summary,[data-canvas]')
@@ -55,7 +57,9 @@ function attach(s,el,bridge,classic,callbacks){
  }
  function present(){
     const a=document.activeElement,key=focusId(a)
+    lamps.sync()
     const activeModal=showing
+    if(showing==='monitor'&&u.modal!=='monitor')stream.stop()
     const view=u.lab?.active?'lab/'+u.lab.key+'/'+currentLab(u).tab:u.page+'/'+u.view
     const expanded=el.dataset.place===view?new Map(all('details').map(it=>[it.querySelector('summary')?.textContent,it.open])):new Map()
     const prevDrawer=!!$('.dg-drawer')
@@ -93,11 +97,11 @@ function attach(s,el,bridge,classic,callbacks){
        if(menu&&sel)menu.scrollLeft=sel.offsetLeft-(menu.clientWidth-sel.clientWidth)/2
        u.recenter=false
     }
-    if(u.compact&&u.drawer&&$('.dg-center'))$('.dg-center').inert=true
+    if(u.compact&&u.drawer&&!u.lab?.active&&$('.dg-center'))$('.dg-center').inert=true
     if(u.modal==='tools')searchTools()
     if(showing)for(const child of all('.dg-head,.dg-split,.dg-foot'))child.inert=true
     if(showing!==activeModal){
-       if(showing)($('.hs-tabs [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
+       if(showing)($('.hs-tabs [aria-pressed="true"]')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
        else if(!focusBy(returnFocus))$('nav [aria-current]')?.focus({preventScroll:true})
     }else if(u.compact&&u.drawer&&!prevDrawer&&!u.lab?.active){
        $('.dg-aside [data-field="request"],.dg-aside [data-do="hide-guide"]')?.focus({preventScroll:true})
@@ -127,7 +131,7 @@ function attach(s,el,bridge,classic,callbacks){
     bridge.hidden=next||!activeF(s)||!!s.live
     document.getElementById('jump').hidden=next
     document.documentElement.classList.toggle('dg-mode',next)
-    if(!next){gesture=null;u.running=false;el.innerHTML=''}
+    if(!next){lamps.stop();stream.stop();gesture=null;u.running=false;el.innerHTML=''}
  }
  function redraw(){
     if(!visible){
@@ -204,6 +208,10 @@ function attach(s,el,bridge,classic,callbacks){
        const result=action(u,id,arg)
        if(id.startsWith('view:')||id.startsWith('page:'))u.recenter=true
        if(!already&&u.running)clock=null
+       if(result?.light==='connect'){lamps.connect().catch(e=>{warn(e);immediate()});return}
+       if(result?.light==='stop'){lamps.stop();u.modal=''}
+       if(result?.monitor==='start'){stream.start();return}
+       if(result?.monitor==='stop')stream.stop()
        if(result?.external){leave(result);return}
        if(result?.file){
           callbacks.exportLocal(result.file);u.notice='Download requested for '+result.file.filename
@@ -353,7 +361,7 @@ function attach(s,el,bridge,classic,callbacks){
              const z=prepareSignals(q)
              if(!z)return
              const tmp=document.createElement('div')
-             tmp.innerHTML=stationChart(q,z)
+             tmp.innerHTML=stationChart(q,z,u.narrow)
              $('.lb-chart svg').outerHTML=tmp.querySelector('svg').outerHTML
              $('.lb-readout').innerHTML=tmp.querySelector('.lb-readout').innerHTML
              $('.lb-scrub span').textContent=z.xLabel(z.i)
@@ -389,6 +397,7 @@ function attach(s,el,bridge,classic,callbacks){
     else if(k==='paste')u.paste=t.value
     else if(k==='outNode')u.outNode=t.value
     else if(k==='idea')u.idea=t.value
+    else if(k==='draftValue')ink(u).edit.value=t.value
     else if(k==='testName')u.testName=t.value
     else if(k==='search'){u.search=t.value;searchTools()}
  })
@@ -406,6 +415,18 @@ function attach(s,el,bridge,classic,callbacks){
  function key(ev){
     if(!visible||ev.isComposing||ev.altKey)return
     const k=ev.key.toLowerCase(),field=ev.target.dataset?.field,cmd=ev.metaKey||ev.ctrlKey
+    if(u.modal==='sketch'&&ev.target.dataset?.dot!=null&&ev.key.startsWith('Arrow')){
+       ev.preventDefault()
+       const [x,y]=xyDot(+ev.target.dataset.dot)
+       const a=clip(x+Number(ev.key==='ArrowRight')-Number(ev.key==='ArrowLeft'),0,10)
+       const b=clip(y+Number(ev.key==='ArrowDown')-Number(ev.key==='ArrowUp'),0,6)
+       const id=ptDot(a,b),dot=$('[data-dot="'+id+'"]')
+       if(dot){ev.target.tabIndex=-1;dot.tabIndex=0;ink(u).edit.focus=id;dot.focus()}
+       return
+    }
+    if(u.modal==='sketch'&&cmd&&!ev.target.matches?.('input,textarea,select')&&(k==='z'||k==='y')){
+       ev.preventDefault();return send(k==='y'||ev.shiftKey?'draft:redo':'draft:undo')
+    }
     if(ev.target.closest?.('.dg-paint')&&ev.key.startsWith('Arrow')){
        ev.preventDefault()
        const [,i,j]=ev.target.dataset.do.split(':').map(Number)
@@ -446,6 +467,7 @@ function attach(s,el,bridge,classic,callbacks){
     else if(ev.target.matches?.('input,textarea,select')){
        if(ev.key==='Enter'&&!ev.shiftKey){
           id=({request:'send',component:'value',idea:'make',testName:'add-test'})[field]
+          if(field==='draftValue'&&ink(u).ref)id='draft:change'
           if(field==='search')id=all('.dg-modal .dg-tool-list button').find(v=>!v.hidden)?.dataset.do
           if(!id&&ev.target.dataset.change&&ev.target.tagName==='INPUT'){ev.preventDefault();ev.target.blur()}
        }
@@ -453,7 +475,7 @@ function attach(s,el,bridge,classic,callbacks){
     else if(u.lab?.active){
        if(cmd&&k==='s')id='lab:files'
        else if(cmd&&k==='k')id='lab:drawer'
-       else if(!cmd&&!u.noKeys&&/^[1-5]$/.test(k))id='lab:tab:'+benchTabs[+k-1]
+       else if(!cmd&&!u.noKeys&&/^[1-6]$/.test(k))id='lab:tab:'+benchTabs[+k-1]
     }else if(cmd){
        if(k==='z')id=ev.shiftKey?'redo':'undo'
        if(k==='y')id='redo'
@@ -484,10 +506,14 @@ function attach(s,el,bridge,classic,callbacks){
  }
  bridge.querySelector('button').onclick=resume
  if(hash==='start')u.modal='start'
+ if(hash==='draw')u.modal='sketch'
+ if(hash==='loading')openProbe(u,'receiver')
+ if(hash==='monitor'){u.modal='monitor';monitorOp(u,'example','0')}
  if(ids.has(hash)){
     const f=makeWorkF(presetF(ids.get(hash)));exampleBG(f);projectSwitch(u,f);u.older=[]
  }
+ if(hash==='tester')labAction(u,'tester')
  if(['bench','repair-lab','assembly','ad2'].includes(hash))launchStation(u,hash==='assembly'?'passive':hash==='ad2'?'ad2':'case')
  switchMode(visible)
- return {active:()=>visible,redraw,key,tick,read,stop(){u.running=false;clock=null}}
+ return {active:()=>visible,redraw,key,tick,read,watch:stream.poll,light:lamps.tick,stop(){lamps.stop();stream.stop();u.running=false;clock=null}}
 }

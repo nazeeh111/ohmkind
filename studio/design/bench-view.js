@@ -16,7 +16,8 @@ function labHeader(u,ctx){
 function labMap(ctx){
  const {w,s,q,facts,lead,part}=ctx,observed=facts.current&&q.tab==='Inspect'
  const graph=observed?w.report.graph:null,decoded=observed?w.evidence.decoded:null
- const actual=observed?graph.leads:w.placed
+ const anonymous=w.report?.assignment?.status==='unresolved'
+ const actual=observed?(anonymous?{}:graph.leads):w.placed
  const loc=observed?actual[lead]:actual[lead]||w.plan.map[lead]
  const map=new Map(Object.entries(actual).map(([id,h])=>[h,id]))
  const W=734,H=343,g=new Canvas(W),mat=materialsBG(g)
@@ -68,13 +69,13 @@ function labMap(ctx){
     if(!probes.length&&((!observed&&!w.readOnly)||id)){
        const action=observed||w.readOnly?'lab:select:'+id:'lab:socket:'+h
        const text=h+(id?' · '+id+(sense?' · '+sense.state:' inserted'):', place '+lead)
-       controls+=`<button type="button" data-do="${quote(action)}" data-grid="${h}" aria-label="${quote(text)}" title="${quote(text)}" tabindex="${next?0:-1}" style="left:${(x-24)/W*100}%;top:${(y-22)/H*100}%;width:${48/W*100}%;height:${44/H*100}%"></button>`
+       if(!observed||w.plan.keys.includes(id))controls+=`<button type="button" data-do="${quote(action)}" data-grid="${h}" aria-label="${quote(text)}" title="${quote(text)}" tabindex="${next?0:-1}" style="left:${(x-24)/W*100}%;top:${(y-22)/H*100}%;width:${48/W*100}%;height:${44/H*100}%"></button>`
     }
  }
  for(const p of w.plan.pieces){
     const keys=pinsOf(p)
     if(!keys.every(k=>sockets.includes(actual[k])))continue
-    const body=observed?evidencePartE(w,p):p
+    const body=observed?surveyPart(w,p):p
     // A package rendered on evidence must have resolved identity and value.
     if(!body||body.kind==='V')continue
     const positions=keys.map(k=>at(actual[k]))
@@ -128,9 +129,10 @@ function stationShape(ctx){
 function pinNumbers(w,p,mode='plan'){
  return `<div class="lb-leads">${pinsOf(p).map((k,i)=>{
     const observed=mode==='observed'
-    const site=observed?w.report.graph.leads[k]:w.placed[k]||w.plan.map[k]
+    const blocked=observed&&(w.report.assignment?.status==='unresolved'||w.report.graph.unresolved?.[p.ref])
+    const site=blocked?null:observed?w.report.graph.leads[k]:w.placed[k]||w.plan.map[k]
     const where=observed?site||'Unseen':w.placed[k]?'✓ '+site:site
-    return `<button type="button" data-do="lab:select:${quote(k)}" aria-pressed="${w.selected===k}" class="${on(w.selected===k)}"><b>${esc(k)}</b> <span>${esc(pinRole(p,i))}</span><em>${esc(where)}</em></button>`
+    return `<button type="button" data-do="lab:select:${quote(k)}" aria-pressed="${w.selected===k}" class="${on(w.selected===k)}"><b>${esc(k)}</b> <span>${esc(observed&&p.kind==='C'&&!surveyPart(w,p)?.polar?'Lead '+(i+1):pinRole(p,i))}</span><em>${esc(where)}</em></button>`
  }).join('')}</div>`
 }
 function planSheet(ctx){
@@ -148,7 +150,8 @@ function planSheet(ctx){
  }).join('')
  return `<div class="lb-paper">${bar(heading,btn('lab:tab:Assemble',w.readOnly?'View layout':'Start assembly','right','dg-primary'))}
  <div class="lb-status ${planned?'':'late'}">${icon(planned?'check':'warn')}<span>${planned?'Each planned connection matches the source netlist.':'Resolve the conflicting position before continuing.'}</span></div>
- <div class="dg-actions lb-nets">${marks}</div>${components}
+ ${q.sketch?`<div class="lb-drawing">${gridScene(q.sketch,null,null,pinName(w.selected),false,w)}</div>${btn('lab:editDrawing','Continue drawing','edit','dg-out')}`:''}
+ <div class="dg-actions lb-nets">${marks}${d.canSim&&!d.acPractice?btn('probe:open:project','Probe loading','graph','dg-out'):''}</div>${components}
  <details><summary>Normalized circuit</summary><pre>${esc(d.normalized)}</pre></details>
  <details><summary>Original source</summary><pre>${esc(d.source)}</pre></details>
  </div>`
@@ -191,6 +194,14 @@ function evidenceRows(ctx){
  })
  return `<div class="dg-table"><table><thead><tr><th>Pin</th><th>Plan</th><th>Seen</th><th>Contact</th><th>Group</th></tr></thead><tbody>${entries.join('')}</tbody></table></div>`
 }
+function surveyPart(w,p){
+ const piece=evidencePartE(w,p)
+ if(!piece||p.kind!=='C')return piece
+ const sites=pinsOf(p).map(k=>w.report.graph.leads[k])
+ const record=reportedE(w)?.bodies.find(v=>v.kind==='C'&&v.ends.length===sites.length&&v.ends.every((h,i)=>h===sites[i]))
+ // Ordered ends and an orientation check are not proof of a polarized package.
+ return {...piece,polar:record?.polar===true&&record.orientation===true}
+}
 function evidenceSheet(ctx){
  const {w,q,facts,waiting,state}=ctx
  if(waiting)return pendingSheet(ctx)
@@ -198,8 +209,8 @@ function evidenceSheet(ctx){
  const statuses=[['Occupied',facts.occupied+' / '+facts.n,!facts.uncertain&&facts.occupied===facts.n],['Contact',facts.good+' / '+facts.n,!facts.poor&&facts.good===facts.n],['Connectivity',facts.full?facts.matched?'Matches':'Differs':'Unresolved',facts.matched],['Identity',facts.identities+' / '+facts.expected,facts.identities===facts.expected]]
  const body=`<div class="lb-metrics">${statuses.map(([name,result,ok])=>`<div class="${ok?'pass':'needs'}"><span>${esc(name)}</span><strong>${esc(result)}</strong></div>`).join('')}</div>`
  const details=w.plan.pieces.filter(p=>p.kind!=='W').map(p=>{
-    const actual=evidencePartE(w,p)
-    return [p.ref+' · '+partValue(p),actual?partValue(actual):'Unresolved']
+    const actual=surveyPart(w,p)
+    return [p.ref+' · '+partValue(p),actual?partValue(actual)+(p.kind==='C'&&p.polar&&!actual.polar?' · polarity type unverified':''):'Unresolved']
  })
  const note=facts.full?'Group numbers come from the observed electrical connections.':'Unknown connections stay blank until the contact and wiring evidence is complete.'
  return `<div class="lb-evidence">
@@ -208,7 +219,7 @@ function evidenceSheet(ctx){
     <div class="lb-caption"><span>${facts.uncertain?facts.uncertain+' uncertain sites':facts.occupied+' occupied'}</span><span>${facts.poor?facts.poor+' poor contact':'Select an observed lead'}</span></div>
    </div>
    <div class="lb-work">${body}${evidenceRows(ctx)}<p class="dg-sub">${esc(note)}</p>
-    <details><summary>Component readings</summary>${pairs(details)}</details>
+    <details><summary>Component readings</summary>${pairs(details)}${btn('lab:tab:Tester','Component tester','tune','dg-out')}</details>
     ${facts.netlist?`<details><summary>Reconstructed SPICE</summary><pre>${esc(facts.netlist)}</pre>${btn('lab:save:observed','Save reconstructed SPICE','save','dg-out')}</details>`:
      '<p class="lb-blocked">As-built SPICE is withheld until every necessary observation is resolved.</p>'}
    </div></div>`
@@ -225,11 +236,11 @@ function absentSheet(ctx){
  <div class="dg-actions">${btn('lab:tab:Assemble','Open assembly','grid','dg-primary')}${btn('lab:attach','Attach survey','folder','dg-out')}</div></div>`
 }
 
-function stationChart(q,z){
+function stationChart(q,z,narrow=false){
  const {i,at,bounds,ref,observed,prior,format,xLabel,unit}=z
  const data=[...bounds.flat(),...ref,...observed,...(prior||[])],mn=Math.min(...data),mx=Math.max(...data)
  const margin=Math.max(1e-6,(mx-mn)*.09),lo=mn-margin,hi=mx+margin
- const W=710,H=259,g=new Canvas(W),left=55,width=W-80
+ const W=narrow?360:710,H=narrow?200:236,g=new Canvas(W),left=narrow?43:55,width=W-left-(narrow?22:25)
  const X=j=>left+width*(q.mode==='step'?j/(at.length-1):Math.log(at[j]/at[0])/Math.log(at.at(-1)/at[0]))
  const Y=n=>H-35-(n-lo)/(hi-lo)*(H-57)
  const path=(a,back=false)=>{
@@ -241,7 +252,7 @@ function stationChart(q,z){
     g.line(left,Y(value),W-21,Y(value),'#38434f',1,'3 4')
     g.label(left-9,Y(value)+4,round(value,2),11.5,dim,450,'end',true)
  }
- const ticks=q.mode==='step'?[0,9,19,29,39,49,59]:at.map((_,n)=>n)
+ const ticks=q.mode==='step'?(narrow?[0,19,39,59]:[0,9,19,29,39,49,59]):narrow?[0,2,4,6]:at.map((_,n)=>n)
  for(const n of ticks){
     g.line(X(n),17,X(n),H-30,'#374451',1,'3 5')
     g.mid(clip(X(n),38,W-34),H-14,xLabel(n),11.5,dim,500,true)
@@ -255,7 +266,7 @@ function stationChart(q,z){
  for(const [arr,c] of [[ref,light],[observed,green],[prior,orange]])if(arr)g.circle(X(i),Y(arr[i]),4.8,c,'#101821',1.8)
  g.mid(26,11,unit,12,dim,510,true)
  const range=`<label class="lb-scrub"><span>${esc(xLabel(i))}</span><input type="range" min="0" max="${at.length-1}" value="${i}" data-range="bench" aria-label="Response sample" aria-valuetext="${quote(xLabel(i))}"></label>`
- return `<div class="lb-chart">${stage(g,W,H,'labplot')}${range}</div>
+ return `<div class="lb-chart" style="--ratio:${W}/${H}">${stage(g,W,H,'labplot')}${range}</div>
    <div class="lb-readout">${[['Model',ref,light],['This record',observed,green],['Before edit',prior,orange]].filter(([,x])=>x).map(([name,a,c])=>`<div style="--line:${c}"><small>${name}</small><b>${esc(format(a[i]))}</b></div>`).join('')}</div>
    <p class="dg-sub">Model band at ${esc(xLabel(i))} · ${esc(format(bounds[i][0]))} to ${esc(format(bounds[i][1]))}. Includes tolerance and comparison allowances.</p>`
 }
@@ -278,9 +289,10 @@ function stationSignals(ctx){
  return `<div class="lb-paper"><div class="lb-chart-head">${line('Response · r'+w.rev,'graph')}
     <div class="dg-seg">${[['step','Step'],['db','Gain'],['phase','Phase']].map(([k,n])=>btn('lab:plot:'+k,n,'',on(q.mode===k))).join('')}</div></div>
    <div class="lb-checks">${tags}</div>
-   ${stationChart(q,z)}
+   ${stationChart(q,z,ctx.narrow)}
    ${bar(pairs(summary),metric?btn('lab:peak','Peak difference','aperture','dg-out'):'')}
    <div class="lb-load"><h3>${facts.timed?'Acquisition timing':'Simulation timing'}</h3><p>${esc(timing)}</p>
+    ${btn('probe:open:project','Compare probe loading','graph','dg-out')}
     <details><summary>Load and calibration assumptions</summary>
      ${pairs([['Series resistance',si(load.series,'Ω')],['Input resistance',si(load.rin,'Ω')],['Input capacitance',si(load.cin,'F')],['Stray capacitance',si(load.stray,'F')]])}
      <p>The comparison uses the receiving circuit in this record. Reported calibration, routing and instrument identity require independent verification. This is a buffered model. A direct scope connection has different loading.</p>
@@ -302,6 +314,17 @@ function stationHistory(ctx){
  return `<div class="lb-paper">${lead('Repair history',text)}<ol class="lb-log">${rows}</ol>
  ${waiting?btn('lab:tab:Inspect','Continue recheck','right','dg-primary'):btn('lab:save:sheet','Save inspection report','save','dg-primary')}</div>`
 }
+function meterSide(ctx){
+ const {q,w}=ctx,p=meterTarget(w),r=currentMeter(q)
+ if(!p)return '<p>Choose a circuit with at least one passive part.</p>'
+ const notes={R:'Resistance opposes current. An ideal resistor has the same impedance at every frequency.',C:'A capacitor stores charge. Its impedance falls as frequency increases.',L:'An inductor stores energy in a magnetic field. Its impedance rises as frequency increases.'}
+ const tips=r?.status==='ambiguous'?'Several paths lead between these pins. Try R1 and compare the result.':
+    r?.status==='identified'?notes[r.estimated]:w.readOnly?'Use the record attached to this revision. An earlier sweep cannot identify a part after a repair.':'Select a part and simulate the readings for this layout.'
+ return `<div class="lb-callout">${line(p.ref+' on this board','aperture')}<p>${esc(tips)}</p>
+    ${pinNumbers(w,p,'observed')}
+    <p>${btn('lab:tab:Inspect','Locate on board','grid','dg-out')}</p></div>
+    <small>Impedance uses different calibration standards from the voltage receiver. Neither calibration verifies a physical instrument here.</small>`
+}
 function stationSide(u,ctx){
  const {q,w,s,lead:key,part,facts,waiting,physical,planned}=ctx
  const general=['Plan','Assemble'].includes(q.tab)&&!w.readOnly
@@ -318,22 +341,32 @@ function stationSide(u,ctx){
     <details><summary>Physical fit limits</summary><p>The proposed 60-light guide targets 0.38–0.56 mm round leads. Confirm lead diameter and spacing separately. Lamps indicate planned positions. The guide alone cannot establish contact.</p></details>`
     if(waiting)return `<div class="lb-callout"><h3>Fresh evidence needed</h3><p>Keep the board unpowered. A file for an earlier revision cannot certify the change.</p></div>`
     if(!facts.current)return btn('lab:tab:Assemble','Place components','grid','dg-primary')
-    const [title,why]=benchMessageE(s)
+    if(q.tab==='Tester')return meterSide(ctx)
+    let [title,why]=benchMessageE(s)
+    if(q.demo==='case'&&facts.accepted){
+       title='Both faults cleared in simulation'
+       why='The contact at E9 now passes. The new record also passes the step, gain and phase checks that failed at revision 7. All four signal checks passed.'
+    }else if(q.demo==='case'&&w.rev===7){
+       title='The lead is fixed. The output is slow.'
+       why='All six contacts pass. Steady voltage also passes, but the output rises too slowly. Compare the part reading with the total capacitance seen by the circuit.'
+    }
     const metrics=facts.timed?diagnosticMetrics(w):null
     const estimate=metrics?.status==='outside'&&facts.matched?equivalentShuntE(w):null
     const change=q.demo?facts.accepted?btn('lab:tab:History','See repair history','clock','dg-primary'):btn('lab:edited',q.demo==='case'&&w.rev===6?'Replay reseating R1':'Replay board edit','repair','dg-primary'):
        w.readOnly?btn('lab:edited','Board changed','edit','dg-out'):btn('lab:tab:Assemble','Edit layout','grid','dg-out')
-    const fit=estimate?.status==='equivalent'?`<div class="lb-hypothesis"><h3>Capacitance estimate</h3>
+    const fit=estimate?.status==='equivalent'?`<div class="lb-hypothesis"><h3>Equivalent capacitance</h3>
        <strong>${esc(si(estimate.estimate,'F',3))}</strong><p>${esc(si(estimate.range[0],'F',3))} to ${esc(si(estimate.range[1],'F',3))} · design ${esc(si(estimate.design,'F',3))}</p>
-       <small>The response fits this equivalent capacitance. A parallel path can look identical. Confirm the component independently.</small></div>`:''
-    const actual=w.report.graph.status[key]
-    const focus=!actual?'No contact reading':!finite(actual.r)?actual.state:si(actual.r,'Ω',3)+(finite(actual.u)?' ± '+si(actual.u,'Ω',2):'')
+       ${pairs([['Part reading',si(w.evidence.readings[estimate.ref],'F',4)],['Tones used',estimate.rows.length+' / 7'],['Peak step residual',si(estimate.peakError,'V',3)]])}
+       <small>The frequency response behaves like this much total capacitance. A parallel path can look identical. Confirm the component independently.</small></div>`:''
+    const resolved=w.report.assignment?.status!=='unresolved'&&!w.report.graph.unresolved?.[part.ref]
+    const actual=resolved?w.report.graph.status[key]:null
+    const focus=!actual?'No contact reading':!finite(actual.r)?actual.state:finite(actual.u)?(round(actual.r,3)+' ± '+round(actual.u,3)+' Ω'):si(actual.r,'Ω',3)
     return `<div class="lb-callout"><div class="dg-sender">${brand}BenchGuide</div>
      <h3>${esc(title)}</h3><p>${esc(why)}</p>
      <div class="dg-actions">${change}${!q.demo&&w.readOnly?btn('lab:attach','Add survey','folder','dg-out'):''}</div>
     </div>
     ${fit}
-    ${section('Lead detail',pairs([['Lead',key],['Seen at',w.report.graph.leads[key]||'Unresolved'],['Contact',focus],['Expected net',printableNet(netAtE(w,key))]])+
+    ${section('Lead detail',pairs([['Lead',key],['Seen at',resolved&&w.report.graph.leads[key]||'Unresolved'],['Contact',focus],['Expected net',printableNet(netAtE(w,key))]])+
        pinNumbers(w,part,'observed'))}
     ${physical?'<p>Imported readings are claims in the supplied file. They do not authenticate an instrument or qualify a bench for use.</p>':'<small>Simulated observations only. No physical test ran.</small>'}`
  }
@@ -341,9 +374,9 @@ function stationSide(u,ctx){
  <div class="lb-scroll" data-scroll="lab-side-${q.tab}-${w.rev}">${body()}</div></aside>`
 }
 function labProjectList(u){
- const root=contextLab(u),user=[...root.states.values()].filter(q=>q.key.startsWith('file-')||q.key.startsWith('stage-'))
+ const root=contextLab(u),user=[...root.states.values()].filter(q=>q.key.startsWith('file-')||q.key.startsWith('stage-')||q.key.startsWith('drawing-'))
  return `<p>Open a design or follow a recorded example from first fault to recheck.</p>
-    ${links([['Open file','lab:open','folder'],['Copy designer input '+refLetter(product(u).lane),'lab:design','board']],'dg-out')}
+    ${links([['Open file','lab:open','folder'],['Draw circuit','sketch','edit'],['Station monitor','monitor','aperture'],['Copy designer input '+refLetter(product(u).lane),'lab:design','board']],'dg-out')}
     ${user.length?line('This session')+toolList(user.map(q=>[q.title,'lab:resume:'+q.key,'clock','Revision '+q.core.w.rev]).reverse()):''}
     ${currentLab(u)?.demo?btn('lab:restart','Restart this replay','reset','dg-out'):''}
     ${line('Simulated inspections')}${toolList(replays.map(([k,name,note])=>[name,'lab:launch:'+k,'graph',note]))}
@@ -360,16 +393,25 @@ function labFiles(ctx){
  }
  return `<p>${esc(q.title)} · r${w.rev}. Review file contents for sensitive information before sharing.</p>${toolList(files.map(([a,b,c])=>[a,'lab:save:'+b,'save',c]))}`
 }
+function smallBenchHelp(ctx){
+ const {w,q,facts,waiting,s}=ctx
+ if(!q.demo||!['Assemble','Inspect','Signals'].includes(q.tab)||waiting||!facts.current)return ''
+ const title=facts.accepted?'Recheck passed in simulation':facts.finding==='performance'?'DC passes. The signal changes too slowly.':benchMessageE(s)[0]
+ const action=facts.accepted?btn('lab:tab:History','See history','clock','dg-out'):btn('lab:edited',facts.poor?'Replay reseat':'Replay edit','repair','dg-primary')
+ return `<div class="lb-mobile-action"><b>${esc(title)}</b>${action}</div>`
+}
 function stationLayout(u){
- const q=currentLab(u),ctx=assessedLab(q),{w,state,facts,waiting}=ctx
- const body=({Plan:planSheet,Assemble:assemblySheet,Inspect:evidenceSheet,Signals:stationSignals,History:stationHistory})[q.tab](ctx)
- const actions=btn('lab:drawer','Circuits','grid','dg-light')+(!q.demo&&!waiting?btn('lab:attach','Attach survey','attach','dg-light'):'')
+ const q=currentLab(u),ctx={...assessedLab(q),narrow:u.narrow},{w,state,facts,waiting,physical}=ctx
+ const body=({Plan:planSheet,Assemble:assemblySheet,Inspect:evidenceSheet,Signals:stationSignals,Tester:testerSheet,History:stationHistory})[q.tab](ctx)
+ const lamps=q.tab==='Assemble'&&lampState(u).eligible?(u.lightState?btn('light:stop',u.lightState==='linked'?'Stop lights':'Cancel link','x','dg-out'):btn('lights','Hole lights','aperture','dg-out')):''
+ const actions=btn('lab:drawer','Circuits','grid','dg-light')+lamps+(!q.demo&&!waiting?btn('lab:attach','Attach survey','attach','dg-light'):'')
  return `<div class="dg-shell lb-shell">${labHeader(u,ctx)}
  <div class="dg-split"><main class="dg-center" aria-label="Circuit bench">
    <div class="lb-title">${actions}<span class="dg-grow"></span><span class="lb-tag">${esc(state)}</span></div>
+   ${u.compact?smallBenchHelp(ctx):''}
    <div class="lb-scroll" data-scroll="lab-${q.key}-${q.tab}-${w.rev}">${body}</div>
  </main>${stationSide(u,ctx)}</div>
- <footer class="dg-foot"><span class="dg-local"><i></i>Hardware off</span><span>r${w.rev}</span><span class="dg-grow"></span>
+ <footer class="dg-foot"><span class="dg-local"><i></i>${u.lightState==='linked'?'Lamps only':u.lightState?'Link pending':physical?'Record only':'Simulation only'}</span><span>r${w.rev}</span><span class="dg-grow"></span>
  ${btn('lab:leave','Designer','left','dg-flat')}${btn('lab:drawer','Circuits','grid','dg-flat')}
  ${btn('lab:files','Files','save','dg-flat dg-wide')}</footer>
  ${u.modal?dialog(u):''}

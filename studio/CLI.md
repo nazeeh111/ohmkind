@@ -2,7 +2,8 @@
 
 Run these commands from the project root with Node.js 22 or newer. The CLI uses
 [the designer API](api.cjs) and the local `docs/index.html` build. It needs no
-package install, account or instrument. All results describe a simulation.
+package install, account or instrument. It simulates a design or checks a local
+record supplied by you. It never commands a device.
 An exported draft gives no manufacturing or power approval.
 
 ## Reproduce the Fern friend example
@@ -17,7 +18,8 @@ node studio/cli.cjs check --command 'R1 13k and R2 15k and wait 180 ms' --apply 
 ```
 
 The second command checks the changed design in memory. It should report
-revision 2 and zero goal mismatches. To save and reopen the fitted design,
+revision 2 and zero goal mismatches. In JSON, inspect `review.study` for the
+425 shifted input cases and `review.named` for any saved test requirements. To save and reopen the fitted design,
 choose new paths for the design and draft.
 
 ```sh
@@ -29,6 +31,42 @@ node studio/cli.cjs package --project fern-fixed.json --out fern-draft.zip --jso
 The JSON save opens in the designer. It carries no review verdict. The ZIP
 includes a fresh simulation review and a resumable `design.json`. Open the
 archive only after a successful exit. Inspect its notes and signals before sharing.
+
+## Go from an LTspice plan to a checked record
+
+Read the connection plan first. A successful plan has no observed circuit yet.
+The second command places the remaining pins in simulation, checks the
+connections and estimates C1 from a simulated, calibrated sweep.
+
+```sh
+node studio/cli.cjs bench --circuit examples/passive.asc
+node studio/cli.cjs bench --circuit examples/passive.asc --practice --meter C1 --json
+node studio/cli.cjs bench --circuit examples/multistage.cir --practice --meter R2
+```
+
+The last command intentionally exits 1. The other branches make R2 ambiguous.
+An active stage also blocks a passive measurement. The CLI never generates
+a sweep for a supplied recording. Choose `--node NAME` to select the output
+of a text circuit. An LTspice file may be UTF-8, a Unicode file with a byte
+order mark or a Windows-1252 drawing. Other supported text formats use UTF-8
+or a Unicode byte order mark.
+
+Replay two supplied converted surveys in order.
+
+```sh
+node studio/cli.cjs bench --circuit reve/examples/before.json --survey reve/examples/after.json --json
+```
+
+The starting record has a response failure. The second record must match
+the circuit, output, fixture and origin and advance the revision. The supplied
+pair is simulated. Inspect `recheck`, `observed.checks`, `observed.analysis` and
+`observed.netlist`. A missing netlist means the evidence was insufficient.
+A standalone healthy record cannot prove a repair without an earlier failure.
+
+`bench` reads files of up to 8,000,000 bytes each. It accepts up to 23
+follow-up surveys. Keep snapshots separate from `--practice`. The command
+does not write files. It never reads a raw oscilloscope file as a converted
+survey. See the [WaveForms conversion path](../revd/DEVELOPER.md) for context.
 
 ## Bring a project, sensor trace or edits
 
@@ -66,6 +104,7 @@ or virtual wiring. Inspect the review before using a draft.
 | --- | --- |
 | `preview` | Current design and any proposed changes. Optional `--out FILE` saves the current design. |
 | `check` | Fresh review of the applicable simulator checks. |
+| `bench` | Circuit plan, available observations, optional component check and repair history. |
 | `package` | Same review, followed by a draft ZIP only if it passes. |
 
 `--out` uses exclusive creation. Existing paths, including dangling symlinks,
@@ -80,14 +119,16 @@ preview makes no claim about passing review. `design` describes the active
 revision. `edits` includes each proposed design and whether it was accepted.
 `goal` is null without a desired trace. A review row with `passed: null`
 means that check was skipped. `artifact` gives the saved byte count and SHA-256
-digest, or null when nothing was saved. The report omits local paths and
-timestamps. Usage, input and I/O errors return a JSON object with `ok: false`,
+digest, or null when nothing was saved. The design report omits local paths and
+timestamps. Bench results use SI units, decibels and degrees. A null analysis
+means the timed comparison was unavailable. The flags `physical` and
+`hardwareVerified` never authorize hardware. Usage, input and I/O errors return a JSON object with `ok: false`,
 `status` and `error` on stderr.
 
 | Exit | Meaning |
 | --- | --- |
 | 0 | Requested operation succeeded |
-| 1 | Simulation review found a failure |
+| 1 | Review found a failure, incomplete evidence or an ambiguous requested reading |
 | 2 | Invalid options or missing consent to apply an edit |
 | 3 | Rejected input or edit |
 | 4 | File or output error, including an existing destination |

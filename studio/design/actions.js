@@ -11,6 +11,7 @@ function importData(u,raw,name='Pasted text'){
  }
  if(text.startsWith('{')){
     const data=parsed
+    if(data.format===sketchVersion){q.drawing=readSketch(data);q.kind='sketch'}
     if([saveVersion,legacySave].includes(data.format))q.project=restore(data)
     if(data.format===resumeVersionBG){
        const next=openDeskBG(data)
@@ -34,6 +35,9 @@ function importData(u,raw,name='Pasted text'){
 function confirmImport(u){
  const q=u.imported,f=product(u)
  requireBG(q&&q.base===contextKey(f),'This project changed. Open the file again.')
+ if(q.kind==='sketch'){
+    replaceDrawing(u,q.drawing);u.modal='sketch';u.imported=null;u.paste='';return
+ }
  if(q.kind==='circuit'||q.kind==='attach')return confirmCircuit(u,q)
  if(u.lab)u.lab.active=u.lab.attachment=false
  if(q.project){
@@ -169,6 +173,13 @@ function setMode(u,v){
 function action(u,id,arg){
  const f=product(u),a=stateBG(f),[op,x,y]=id.split(':'),n=+x
  u.error=u.notice=''
+ if(op==='light'){
+    requireBG(x==='stop'||x==='connect'&&u.modal==='lights'&&lampState(u).eligible,'Open the indicator preview first.')
+    return {light:x}
+ }
+ if(op==='probe')return probeOp(u,x,y)
+ if(op==='watch')return monitorOp(u,x,y)
+ if(op==='draft')return drawingOp(u,x,y)
  if(op==='lab')return labAction(u,x,id.split(':').slice(2).join(':'))
  if(op==='open')contextLab(u).attachment=false
  if(op==='close'||op==='escape')contextLab(u).attachment=false
@@ -209,6 +220,7 @@ function action(u,id,arg){
     case 'close-toast':break
     case 'close':u.modal='';u.imported=null;break
     case 'escape':
+       if(u.modal==='sketch'&&ink(u).edit.first!=null){ink(u).edit.first=null;break}
        if(u.modal){u.modal='';u.imported=null}
        else if(u.start)u.start=''
        else if(u.focus)u.focus=false
@@ -318,6 +330,7 @@ function action(u,id,arg){
        u.modal='';u.plot=true;u.running=!u.running
        if(u.running&&f.at>=399)setAtF(f,0)
        break
+    case 'pin-timing':saveTimingCase(u,n);return
     case 'sequence':case 'signals':case 'example-signal':case 'signal':case 'goal-toggle':
     case 'bit':case 'flip':case 'clear-track':case 'use-sequence':case 'sequence-csv':
     case 'shifts':case 'shift-cell':return experimentCommand(u,op,x,y)

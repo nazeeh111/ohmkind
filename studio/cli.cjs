@@ -11,6 +11,13 @@ const dock = api.DockBG
 const presets = api.presetsF.map(([id]) => id)
 const help = `BenchGuide · local simulation
   node studio/cli.cjs preview|check|package [options]
+  node studio/cli.cjs bench --circuit FILE [--node NET] [--survey FILE] [--practice] [--meter REF] [--json]
+
+  --circuit FILE    SPICE, LTspice, supported KiCad netlist, project or converted survey
+  --node NET        Select output when importing circuit text
+  --survey FILE     Append a converted observation, in chronological order. Repeatable
+  --practice        Fill a practice layout and simulate an inspection
+  --meter REF       Check an in-circuit passive sweep, such as C1
 
   --preset ID       ${presets.join(', ')} (default fern)
   --project FILE    Open a local project instead of a preset
@@ -39,6 +46,7 @@ function options(args) {
   let parsed
   try {
     parsed = parseArgs({args, allowPositionals: true, tokens: true, options: {
+      circuit: str, node: str, practice: bool, meter: str, survey: {...str, multiple: true},
       preset: str, project: str, signal: str, command: {...str, multiple: true},
       stdin: bool, apply: bool, out: str, json: bool, help: {...bool, short: 'h'}
     }})
@@ -47,11 +55,21 @@ function options(args) {
   if (v.help) return v
   const seen = new Set()
   for (const t of tokens) if (t.kind === 'option') {
-    if (seen.has(t.name) && t.name !== 'command') usage('Repeated --' + t.name)
+    if (seen.has(t.name) && t.name !== 'command' && t.name !== 'survey') usage('Repeated --' + t.name)
     if (t.value === '') usage('Empty --' + t.name)
     seen.add(t.name)
   }
   const [mode] = positionals
+  const benchKeys = ['circuit','node','practice','survey','meter']
+  if (mode === 'bench') {
+    if (positionals.length !== 1 || !v.circuit || [...seen].some(n => n !== 'json' && !benchKeys.includes(n)))
+      usage('Use bench with --circuit FILE. See --help.')
+    if (v.practice && v.survey) usage('A supplied survey and a practice simulation are separate.')
+    if (v.survey?.length > 23) usage('Provide up to 23 follow-up surveys.')
+    if (v.meter && !/^[RLC][A-Za-z0-9_]{1,30}$/i.test(v.meter)) usage('Use a passive reference such as C1.')
+    return {...v, mode}
+  }
+  if (benchKeys.some(k => seen.has(k))) usage('Use --circuit, --node, --survey, --practice or --meter only with bench.')
   if (positionals.length !== 1 || !['preview', 'check', 'package'].includes(mode))
     usage('Choose preview, check or package. See --help.')
   if (v.project && v.preset) usage('Choose either --project or --preset.')
@@ -66,7 +84,7 @@ function options(args) {
   return {...v, mode}
 }
 
-async function read(file, limit) {
+async function read(file, limit, name='') {
   const chunks = []
   let bytes = 0
   try {
@@ -83,6 +101,7 @@ async function read(file, limit) {
     if (e instanceof Failure) throw e
     io('Cannot read ' + (file || 'stdin'), e)
   }
+  if (name) return api.decodeInput(Buffer.concat(chunks),name)
   try { return new TextDecoder('utf-8', {fatal: true}).decode(Buffer.concat(chunks)) }
   catch { reject('Use UTF-8 text.') }
 }
@@ -146,10 +165,83 @@ function describe(report) {
   return lines.map(clean).join('\n') + '\n'
 }
 
+// Read a planned circuit or existing survey with the very same intake and
+// revision rules as the visual bench. There is no hardware or export command.
+async function bench(u, v) {
+  const openRecord = async (file, attach) => {
+    const name = require('node:path').basename(file)
+    const text = await read(file, 8_000_000, name)
+    if (attach) dock.action(u, 'lab:attach')
+    dock.importData(u, text, name)
+    if (u.imported?.kind !== (attach ? 'attach' : 'circuit'))
+      reject('Choose a supported circuit, bench or converted survey.')
+    dock.action(u, 'confirm-file')
+  }
+  let value
+  try {
+    u.outNode = v.node || ''
+    await openRecord(v.circuit, false)
+    for (const file of v.survey || []) await openRecord(file, true)
+    if (v.practice) {
+      const q = dock.currentLab(u)
+      if (q.core.w.readOnly || q.core.w.waitingE || q.core.w.conflict || dock.assessedLab(q).facts.current)
+        reject('Practice requires an uninspected circuit without a placement conflict.')
+      dock.action(u, 'lab:fill')
+      dock.action(u, 'lab:inspect')
+    }
+    const q = dock.currentLab(u)
+    const {w, facts, waiting, planned, state, raw} = dock.assessedLab(q)
+    const analysis = facts.signals && facts.timed ? dock.diagnosticMetrics(w) : null
+    const meter = v.meter ? dock.meterResult(q, v.meter.toUpperCase()) : null
+    const observed = !facts.current ? null : {
+      origin: facts.origin, finding: facts.finding, occupied: facts.occupied,
+      uncertain: facts.uncertain, contacts: facts.good, poor: facts.poor,
+      identified: facts.identities, connected: !!facts.matched, netlist: facts.netlist,
+      leads: w.report.graph.leads, checks: w.report.checks,
+      timing: facts.timed ? {pair: raw.capture.pair, simultaneousWithinBlock: true,
+        sequentialBlocks: raw.capture.blockTimes.length} : null, analysis
+    }
+    const ok = !!(planned && !waiting && (!w.readOnly || facts.current) &&
+      (!facts.current || (facts.finding === 'healthy' && facts.matched && facts.netlist &&
+      facts.signals && (!analysis || analysis.status === 'inside') &&
+      (w.observed.length < 2 || !w.trace || facts.accepted))) &&
+      (!meter || meter.status === 'identified' && meter.decision === 'Within design tolerance'))
+    value = {mode: 'bench', ok, physical: false, simulation: facts.origin !== 'external',
+      hardwareVerified: false, state, revision: w.rev,
+      plan: {equivalent: planned, ideal: !!w.d.modelOnly, parts: facts.expected, pins: facts.n,
+        output: w.d.out, netlist: w.d.normalized, layout: w.plan.map},
+      observed, meter, waiting, recheck: facts.current && w.trace ? {
+         before: w.trace.from, after: w.trace.to, repeated: w.trace.repeat, accepted: facts.accepted
+      } : null}
+  } catch (err) {
+    if (err instanceof Failure) throw err
+    reject('Bench intake. ' + err.message)
+  }
+  if (!value.ok) process.exitCode = 1
+  if (v.json) return process.stdout.write(JSON.stringify(value) + '\n')
+  const {plan, observed, recheck, meter} = value
+  const lines = [value.state + ' · revision ' + value.revision + ' · hardware unverified',
+    'Plan ' + (plan.equivalent ? 'matches' : 'conflict') + ' · ' + plan.parts + ' parts · ' +
+    plan.pins + ' pins' + (plan.ideal ? ' · ideal model' : '')]
+  if (observed) {
+    lines.push(observed.finding + ' · occupied ' + observed.occupied + ' · good contacts ' +
+      observed.contacts + ' · identified parts ' + observed.identified +
+      ' · connectivity ' + (observed.connected ? 'matches' : 'unresolved or different'))
+    if (observed.analysis) lines.push(observed.analysis.reason)
+    if (observed.netlist) lines.push('Reconstructed SPICE', ...observed.netlist.trim().split('\n'))
+  } else lines.push('No current observation.')
+  if (meter) lines.push(meter.ref + ' · ' + (meter.status === 'identified'
+    ? meter.value.toPrecision(5) + ' ' + ({C:'F',R:'Ω',L:'H'})[meter.estimated] + ' · ' + meter.decision
+    : meter.status + ' · ' + meter.reason))
+  if (recheck) lines.push('Recheck ' + recheck.before + ' → ' + recheck.after + (recheck.accepted ? ' passed' : ' incomplete or failed'))
+  return process.stdout.write(lines.map(clean).join('\n') + '\n')
+}
+
 async function main(args) {
   const v = options(args)
   if (v.help) return process.stdout.write(help)
   const u = dock.fresh(api.start(v.preset || 'fern'))
+  if (v.mode === 'bench') return bench(u, v)
   if (v.project) await load(u, v.project, 'project')
   if (v.signal) await load(u, v.signal, 'signal')
   const changes = await edits(u, v)

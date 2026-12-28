@@ -77,6 +77,7 @@ function footer(u){
  ${btn('history','Revision '+f.rev,'clock','dg-flat')}
  ${btn('page:Parts',b.parts.length+' PCB parts · '+dollars(stock(f,u.build).total),'','dg-flat dg-wide')}
  <span class="dg-grow"></span>
+ ${btn('start','Start here','book','dg-flat dg-wide')}
  ${btn('lab:drawer','Circuit examples','graph','dg-flat dg-wide')}
  ${btn('open','Import','folder','dg-flat dg-wide')}
  ${btn('review',pill,review?.pass?'check':'log','dg-flat dg-wide')}

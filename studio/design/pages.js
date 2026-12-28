@@ -97,7 +97,7 @@ function simulationPage(u){
        rec&&goal?`<div class="dg-good">${icon('check')} All 400 nominal samples match. ${btn('review','Check tolerances','right','dg-out')}</div>`:''}
     ${section('At this sample',pairs([...d.lanes.map((l,i)=>[describeLaneF(l),q.volts[i].toFixed(4)+' V · '+(q.gates[i]?'true':'false')]),['Condition held',q.held+' / '+d.wait+' ms'],...(rec&&goal?[['Requested state',f.csv.rows[f.at].want?'High':'Low']]:[])]))}
     ${fernInputBG(f)?btn('shifts','Try 425 timing cases','graph','dg-out'):''}
-    ${links([['Advanced timeline','classic:timeline'],['Teach by example','classic:teach'],['Probe lab','classic:probe'],['Export CSV','download:csv']],'dg-out')}`)
+    ${links([['Advanced timeline','classic:timeline'],['Teach by example','classic:teach'],['Probe loading','probe:open:project'],['Export CSV','download:csv']],'dg-out')}`)
 }
 function releasePage(u){
  const f=product(u),b=boardForF(f),r=currentReview(u),fit=caseBG(f)

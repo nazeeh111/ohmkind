@@ -1,11 +1,12 @@
 // One non-driving bench for imported projects, separate from the virtual
 // controller and its patch diagram. All captures pass the existing D/E
 // importer and revision checks. No DOM control here opens an instrument.
-const benchTabs=['Plan','Assemble','Inspect','Signals','History']
+const benchTabs=['Plan','Assemble','Inspect','Signals','Tester','History']
 const samples=[
  ['passive','RC filter','LTspice drawing · 3 components'],
  ['active','Buffered filter','SPICE · ideal controlled source'],
- ['multistage','Two-stage filter','SPICE · 5 components']
+ ['multistage','Two-stage filter','SPICE · 5 components'],
+ ['coil','Inductor test','SPICE · 10 mH inductor and series resistor']
 ]
 const replays=[
  ['case','Two faults, one board','Three inspections · bad contact, slow response and repair'],
@@ -32,7 +33,16 @@ function newStation(key,core,title,demo='',tab='Plan'){
  const c=benchFactsE(core.w)
  const fault=c.current&&c.finding!=='healthy'?faultPin(core.w):null
  if(fault&&core.w.plan.keys.includes(fault))core.w.selected=fault
- return {key,core,title,demo,tab,forecast:false,pick:null,scene:false,
+  let sketch=null
+ // Earlier workspaces may contain a matching drawing. Only expose a
+ // validated, round-trippable drawing to the editable grid.
+ if(core.drawing){
+    try{
+       const doc=checkDrawing(core.drawing)
+       if(compileGrid(doc).normalized===core.w.d.normalized)sketch=clone(doc)
+    }catch{}
+ }
+ return {key,core,title,demo,tab,sketch,pick:null,scene:false,
    mode:'step',index:19,net:'',viz:'pins',suppress:false,
    angle:{yaw:-17,tilt:51,zoom:1},received:null}
 }
@@ -50,7 +60,8 @@ function launchStation(u,name){
     const source=samples.find(v=>v[0]===name)
     requireBG(source,'Choose a listed example.')
     const st=initial()
-    openFileD(st,benchFixtures[name],name+(name==='passive'?'.asc':'.cir'),'out')
+    const sourceText=name==='coil'?'* Inductor test\nV1 in 0 1\nR1 in out 100\nL1 out 0 10m\n.end\n':benchFixtures[name]
+    openFileD(st,sourceText,name+(name==='passive'?'.asc':'.cir'),'out')
     startBenchE(s,st)
     openStation(u,newStation(name,s,source[1]))
  }
@@ -184,15 +195,16 @@ function editLab(q,op,value){
     if(!s.probes)s.probeSites=probePoints(w)
     s.probes=!s.probes;return
  }
- s.probes=false;q.scene=false
+ s.probes=false
  if(op==='socket'){
+    requireBG(sockets.includes(value),'Choose a labeled socket on the board.')
     const filled=w.plan.keys.find(k=>w.placed[k]===value)
     if(filled){labFocus(q,filled);return}
     place(w,lead,value)
  }else if(op==='place')place(w,lead,w.plan.map[lead])
  else if(op==='remove')removeLead(w,lead)
  else if(op==='undo')undoEvent(w)
- else if(op==='replan')adjustLayout(w,(w.variant+1)%3)
+ else if(op==='replan')adjustLayout(w,w.variant?0:1)
  else if(op==='fill')benchActionE(s,'e-bench','assemble')
  else throw Error('Choose a placement tool.')
  if(w.conflict)w.selected=w.conflict.key
@@ -223,6 +235,7 @@ function recheckStation(q){
 function labSave(q,kind){
  const {s,w,facts,waiting}=assessedLab(q)
  requireBG(!waiting||kind==='pending','Save the pending check. Earlier evidence has expired.')
+ if(kind==='meter')return meterDownload(q)
  if(kind==='observed')requireBG(facts.current&&facts.netlist,'The record has insufficient independent evidence to export an as-built netlist.')
  if(kind==='sheet'||kind==='survey')requireBG(facts.current,'No valid current survey.')
  if(kind==='readings'){
@@ -237,6 +250,12 @@ function labSave(q,kind){
 function labAction(u,task,arg){
  const root=contextLab(u)
  u.running=false
+ if(task==='tester'){
+    launchStation(u,'passive')
+    const q=currentLab(u),w=q.core.w
+    if(!w.readOnly&&!Object.keys(w.placed).length){editLab(q,'fill');inspectLab(q)}
+    q.tab='Tester';u.top=true;return
+ }
  if(task==='launch'){launchStation(u,arg);return}
  if(task==='restart'){
     const entry=currentLab(u)
@@ -258,6 +277,7 @@ function labAction(u,task,arg){
  switch(task){
    case 'tab':requireBG(benchTabs.includes(arg),'Choose a bench tab.');q.tab=arg;q.scene=false;s.probes=false;u.top=true;u.modal='';break
    case 'files':u.modal='labfiles';break
+   case 'editDrawing':requireBG(q.sketch,'Open a drawn circuit first.');if(!same(ink(u).edit.doc,q.sketch))replaceDrawing(u,q.sketch);u.modal='sketch';break
    case 'save':return {file:labSave(q,arg)}
    case 'toggle':q.scene=!q.scene;break
    case 'rotate':q.angle.yaw=(q.angle.yaw+Number(arg))%360;break
@@ -266,6 +286,11 @@ function labAction(u,task,arg){
    case 'net':q.net=q.net===arg?'':arg;break
    case 'place':case 'fill':case 'socket':case 'undo':case 'remove':case 'replan':case 'probes':
       editLab(q,task,arg);break
+   case 'measure':{
+      const p=meterTarget(w)
+      requireBG(p&&q.tab==='Tester'&&facts.current,'Choose a component on an inspected circuit.')
+      labFocus(q,p.ref+'.1');readMeter(q,p.ref);break
+   }
    case 'inspect':inspectLab(q);u.top=true;break
    case 'edited':requireBG(!q.demo||!facts.accepted,'This replay is complete. Start the example again to repeat the repair.');markStation(q);u.top=true;break
    case 'newscan':recheckStation(q);u.top=true;break
