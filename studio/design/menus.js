@@ -1,5 +1,5 @@
 const drawers={
- lights:'Hole indicators',loading:'Probe loading',start:'Start here',monitor:'Station monitor',sketch:'Draw a circuit',
+ experiment:'Compare component values',lights:'Hole indicators',loading:'Probe loading',start:'Start here',monitor:'Station monitor',sketch:'Draw a circuit',
  tests:'Saved tests',circuits:'Circuit bench',labfiles:'Bench files',project:'Your project',new:'What would you like to build?',tools:'All tools',history:'Revision history',commands:'Using BenchGuide',
  open:'Open a project or circuit',code:'Controller source',inputs:'Try the sensors',reviewFile:'Review this import',save:'Save your work',
  views:'Choose a board view',sequence:'Draw a signal',shifts:'Vary sensor timing',signals:'Input signals',patch:'Restart wiring?',puzzles:'Diagnose a fault',learn:'Find a part'
@@ -11,6 +11,7 @@ function catalog(u){
  return toolList([
  ['Project brief','page:Brief','log','Change inputs and outputs'],
  ['Parts & cost','page:Parts','tag','Estimate a batch'],
+ ['Try a component value','try-value','tune','Predict the effect on the selected sensor input'],
  ['Draw a circuit','sketch','edit','Create a passive schematic, then build it'],
  ['Schematic','page:Schematic','patch','Follow each connection'],
  ['PCB layout','view:copper','board','Move parts and reroute'],
@@ -95,6 +96,7 @@ function modalContent(u){
  const f=product(u)
  switch(u.modal){
     case 'lights':return lampPanel(u)
+    case 'experiment':return experimentPanel(u)
     case 'loading':return probePanel(u)
     case 'monitor':return watchPanel(u)
     case 'sketch':return sketchView(u)
@@ -137,9 +139,9 @@ function modalContent(u){
  }
 }
 function dialog(u){
- if(u.modal==='start')return `<div class="dg-scrim"><section class="dg-modal hs-dialog" role="dialog" aria-modal="true" aria-labelledby="dg-title">${studioHome(u)}</section></div>`
+ if(u.modal==='start')return `<div class="dg-scrim hs-screen"><section class="dg-modal hs-dialog" role="dialog" aria-modal="true" aria-labelledby="dg-title">${studioHome(u)}</section></div>`
  const wide=['new','tools','code','sequence','monitor','loading'].includes(u.modal)
- return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':''}">
+ return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':u.modal==='experiment'?'cp-dialog':''}">
  <div class="dg-bar"><h2 id="dg-title">${esc(drawers[u.modal])}</h2>${mini('close','x','Close dialog')}</div>
  <div class="dg-scroll" data-scroll="modal:${u.modal}">${modalContent(u)}</div>
  </section></div>`

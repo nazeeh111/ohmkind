@@ -66,7 +66,7 @@ function header(u){
  <nav aria-label="Design stages">${pages.map(v=>btn('page:'+v,v,'',on(u.page===v)).replace('<button ',u.page===v?'<button aria-current="page" ':'<button ')).join('')}</nav>
  <div class="dg-ops">${mini('undo','undo','Undo design change','dg-history',!f.past.length)}${mini('redo','redo','Redo design change','dg-history',!stateBG(f).redo.length)}
  ${mini('save','save','Save a local design','dg-headsave')}
- ${btn('lab:launch','Bench','aperture','dg-lab-start',false,'Circuit assembly and AD2 evidence')}
+ ${btn(currentLab(u)?'lab:launch':'lab:design','Bench','aperture','dg-lab-start',false,currentLab(u)?'Return to the last circuit':'Build the selected input on the circuit bench')}
  ${btn('run',u.running?'Pause':'Run',u.running?'pause':'play','dg-primary dg-start')}
  ${mini('tools','grid','All tools')}</div></header>`
 }
@@ -95,6 +95,7 @@ function tree(u){
  ${btn('practice','Breadboard','grid','dg-flat')}</aside>`
 }
 function render(u){
+ if(u.modal==='start')return `<div class="dg-shell">${dialog(u)}${u.error?`<div class="dg-toast dg-warn" role="alert"><div>${esc(u.error)}</div>${mini('close-toast','x','Dismiss message')}</div>`:''}</div>`
  if(u.lab?.active)return stationLayout(u)
  const name=product(u).d.name
  const main=u.page==='Brief'?briefPage(u):u.page==='Parts'?partsPage(u):u.page==='Simulate'?simulationPage(u):u.page==='Release'?releasePage(u):surface(u)

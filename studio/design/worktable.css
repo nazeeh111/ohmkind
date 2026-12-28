@@ -1,0 +1,64 @@
+.bdg .hs-try{border-left:3px solid #cf6630;background:#fff5e8;padding:12px 14px;margin:8px 0}
+.bdg .hs-try p{color:#6a3517}
+.bdg .hs-try .dg-b{border:1px solid #c2c9bf;background:white;margin:10px 8px 0 0}
+/* The work surface is lighter than the scope so the board and the
+   instrument are easy to distinguish, in the designer and on the bench. */
+.bdg .dg-shell{background:#e8ede9}
+.bdg .dg-center,.bdg .dg-aside{border-color:#293836;box-shadow:0 2px 3px #152d241a}
+.bdg .dg-head,.bdg .dg-foot{background:#f9faf7;color:#233931;border-color:#d4ddd8}
+.bdg .dg-head .dg-b,.bdg .dg-head .dg-name,.bdg .dg-head .dg-brand,.bdg .dg-foot .dg-b,.bdg .dg-foot .dg-local{color:#304d43}
+.bdg .dg-head .dg-mark{color:#097059}
+.bdg .dg-head .dg-mark circle:last-child{fill:#d4622d}
+.bdg .dg-head .dg-name{border-color:#d0d8d2}
+.bdg .dg-head nav{background:#ecf0ec;border-color:#d5dcd7}
+.bdg .dg-head .dg-out,.bdg .dg-head .dg-new{background:#fff;border-color:#c5d1c9}
+.bdg .dg-head .dg-b:hover:not(:disabled),.bdg .dg-foot .dg-b:hover:not(:disabled),.bdg .dg-head .dg-name:hover,.bdg .dg-head .dg-brand:hover{background:#e1ebe6;color:#054e3f}
+.bdg .dg-head nav .dg-b.is-on{color:#0c493a;background:#fff;border-color:#c0d2c8;box-shadow:0 1px 3px #0c332915}
+.bdg .dg-head .dg-lab-start{color:#0b604f;background:#e1f1ea;border-color:#c2dfd3}
+.bdg .dg-head .dg-primary{color:white;background:#07644e;border-color:#095d48;box-shadow:0 1px 2px #033c2920}
+.bdg .dg-head .dg-primary:hover:not(:disabled){background:#034938;color:white}
+.bdg .dg-foot .dg-local i{background:#077753;box-shadow:0 0 0 3px #08725116}
+.bdg .dg-head :focus-visible,.bdg .dg-foot :focus-visible,.bdg .lb-board :focus-visible,.bdg .dg-mat :focus-visible{outline:3px solid #2265c6;outline-offset:1px}
+.bdg .dg-foot{min-height:38px}
+.bdg .dg-mat,.bdg .lb-board{background-color:#cedbd5;background-image:radial-gradient(ellipse at 36% 12%,#ffffff79,transparent 77%),linear-gradient(116deg,#ffffff12,transparent 33%,#ffffff37 55%,transparent 75%),linear-gradient(167deg,#35514414 1px,transparent 1px),linear-gradient(77deg,#35514414 1px,transparent 1px);background-position:50% 50%;background-size:auto,auto,138px 32px,32px 138px}
+.bdg .lb-board{color:#213d34;background-image:linear-gradient(135deg,#ffffff63,transparent 72%),linear-gradient(#46685b12 1px,transparent 1px),linear-gradient(90deg,#46685b12 1px,transparent 1px);background-size:auto,25px 25px,25px 25px}
+.bdg .lb-board .lb-map .dg-figure,.bdg .dg-mat .dg-art>svg,.bdg .lb-board .lb-shape .dg-figure{filter:drop-shadow(0 5px 4px #122c271e) drop-shadow(4px 12px 10px #20352e24)}
+.bdg .dg-mat .dg-float-left>span{font-weight:510;color:#395349}
+.bdg .dg-mat .dg-dockbtn{background:#fffffff2;box-shadow:0 1px 3px #0e291a16;border-color:#20392d25;backdrop-filter:none}
+.bdg .dg-mat .dg-dockbtn,.bdg .dg-mat .dg-zoom button{color:#153d31}
+.bdg .dg-mat .dg-dockbtn:hover:not(:disabled){background:white;color:#0b5947}
+.bdg .dg-mat .dg-zoom button:hover:not(:disabled){background:#deeae5;color:#0c4937}
+.bdg .lb-board .dg-seg{background:#c1d0c9aa;border-color:#213f3426}
+.bdg .lb-board .dg-b{color:#243e35}
+.bdg .lb-board .dg-seg .dg-b.is-on,.bdg .lb-board .dg-out{background:#fffefaf2;border-color:#274d4024;opacity:1;color:#10392e}
+.bdg .lb-board .dg-out:disabled{opacity:.56}
+.bdg .lb-board .dg-b:hover:not(:disabled){background:#ffffffdb;color:#09533e}
+.lb-board .lb-caption{color:#2f4e44;font-size:13px;font-weight:550}
+.lb-caption progress{appearance:none;border:0;border-radius:4px;height:6px;flex:1;min-width:26px;width:44px;margin:0 5px;background:#18382b22;accent-color:#087959;overflow:hidden}
+.lb-caption progress::-webkit-progress-bar{background:#18382b12}
+.lb-caption progress::-webkit-progress-value{background:#087959;border-radius:4px}
+.lb-caption progress::-moz-progress-bar{background:#087959;border-radius:4px}
+.bdg .lb-board .lb-map button:focus-visible{outline:3px solid #1251a1;outline-offset:-1px}
+.bdg .lb-board .lb-map button:hover{background:#00735b2e;box-shadow:inset 0 0 0 2px #005f4c8c}
+.bdg .lb-board .lb-shape{height:clamp(250px,44vh,580px)}
+.bdg .lb-board .lb-shape .dg-figure{overflow:visible}
+.bdg .dg-aside .dg-conversation,.bdg .dg-aside .dg-ask{padding-left:17px;padding-right:17px}
+.bdg .dg-aside .dg-prompt{line-height:1.53;background:#304039;color:#e0f1e9}
+.bdg .dg-aside .dg-reply p,.bdg .lb-side p{line-height:1.54;color:#d4dee6}
+.bdg .dg-shell .dg-toast{max-width:min(465px,92vw)}
+@media(max-width:960px){
+ .bdg .dg-shell:not(.lb-shell) .dg-split.dg-with-dialog{background:#151a1e}
+ .bdg .dg-drawer .dg-aside{box-shadow:0 10px 24px #0b22193b}
+}
+@media(max-width:690px){
+ .bdg .dg-head nav{background:transparent;border:none}
+ .bdg .dg-head nav .dg-b.is-on{background:#d8eee5;color:#094f3c}
+ .bdg .lb-board .dg-seg .dg-b,.bdg .lb-board .dg-b{font-size:12px;min-height:35px}
+ .bdg .lb-board .lb-shape{height:220px}
+ .lb-board .lb-caption{font-size:12px}
+ .bdg .dg-head .dg-name{max-width:38vw}
+ .bdg .dg-shell .dg-foot{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:390px){.bdg .lb-board .dg-b{padding-inline:6px}.bdg .lb-board .dg-out svg{display:none}.bdg .dg-head .dg-name{max-width:31vw}}
+@media(prefers-reduced-motion:reduce){.bdg .hs-home *,.bdg .dg-art *{animation:none!important;transition:none!important}}
+@media(forced-colors:active){.bdg .dg-head nav [aria-current],.bdg .hs-tabs [aria-pressed=true]{outline:2px solid Highlight}}

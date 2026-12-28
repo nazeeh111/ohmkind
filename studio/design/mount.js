@@ -2,8 +2,8 @@ function attach(s,el,bridge,classic,callbacks){
  const u=fresh(s)
  const hash=(window.location?.hash||'').slice(1)
  const ids=new Map(presetsF.map(p=>['project-'+p[0],p[0]]))
- let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading'].includes(hash)
- let showing='',gesture=null,pending=0,clock=null,runningFrame=0,initial=null
+ let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare'].includes(hash)
+ let showing='',gesture=null,sceneFrame=0,clock=null,runningFrame=0,initial=null
  let returnFocus=null,lastFile=0,noticeTimer,painted=null,pointerClick=false,afterClick=0
  const lamps=bindLights(u,()=>visible,()=>immediate())
  const stream=bindMonitor(u,()=>visible,()=>immediate())
@@ -81,7 +81,7 @@ function attach(s,el,bridge,classic,callbacks){
        const first=$('[data-grid]')
        if(first)first.tabIndex=0
     }
-    document.title=currentTitle+' · BenchGuide'
+    document.title=(u.modal==='start'?'Workbench':drawers[u.modal]||currentTitle)+' · BenchGuide'
     showing=u.modal
     for(const node of all('[data-scroll]')){
        if(node.dataset.scroll==='chat'&&u.scrollLast)node.scrollTop=node.scrollHeight
@@ -101,7 +101,7 @@ function attach(s,el,bridge,classic,callbacks){
     if(u.modal==='tools')searchTools()
     if(showing)for(const child of all('.dg-head,.dg-split,.dg-foot'))child.inert=true
     if(showing!==activeModal){
-       if(showing)($('.hs-tabs [aria-pressed="true"]')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
+       if(showing)($('.hs-go')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
        else if(!focusBy(returnFocus))$('nav [aria-current]')?.focus({preventScroll:true})
     }else if(u.compact&&u.drawer&&!prevDrawer&&!u.lab?.active){
        $('.dg-aside [data-field="request"],.dg-aside [data-do="hide-guide"]')?.focus({preventScroll:true})
@@ -226,7 +226,10 @@ function attach(s,el,bridge,classic,callbacks){
           if(v.errors)announce(v.errors.length+' of 400 samples differ.')
        }else if(id.startsWith('lab:')&&u.lab?.active&&!u.modal){
           const {q,w,state,lead,facts}=assessedLab(currentLab(u))
-          if(q.tab==='Assemble')announce(lead+' at '+(w.placed[lead]||w.plan.map[lead])+'. '+pending(w).length+' pins left.')
+          if(q.tab==='Assemble'){
+             const remaining=pending(w).length
+             announce(lead+' at '+(w.placed[lead]||w.plan.map[lead])+'. '+remaining+(remaining===1?' pin':' pins')+' left.')
+          }
           else if(q.tab==='Inspect')announce(state+'. Revision '+w.rev+'. '+(facts.finding||''))
           else announce(q.tab+'. '+q.title)
        }else if(id==='add-test'||id==='remove-test'||id==='restore-test'){
@@ -297,7 +300,7 @@ function attach(s,el,bridge,classic,callbacks){
     }else if(u.page!=='Board'||u.view!=='wires'){
        slide(u,x-r.px,y-r.py,r.pan)
        u.turning=true
-       if(!pending)pending=requestAnimationFrame(()=>{pending=0;if(gesture&&visible)scene()})
+       if(!sceneFrame)sceneFrame=requestAnimationFrame(()=>{sceneFrame=0;if(gesture&&visible)scene()})
     }
     r.px=x;r.py=y
  })
@@ -355,6 +358,15 @@ function attach(s,el,bridge,classic,callbacks){
        const f=product(u)
        try{
           u.running=false
+          if(r==='compare'){
+             experimentOp(u,'sample',t.value)
+             const v=u.comparison
+             $('.cp-chart svg').outerHTML=experimentChart(v,u.narrow)
+             $('.cp-read').innerHTML=experimentReadout(v)
+             $('.cp-chart .lb-scrub span').textContent=experimentTime(v)
+             t.setAttribute('aria-valuetext',experimentReadout(v,true))
+             return
+          }
           if(r==='bench'){
              const q=currentLab(u)
              q.index=Number(t.value)
@@ -396,8 +408,10 @@ function attach(s,el,bridge,classic,callbacks){
     else if(k==='component')u.component=t.value
     else if(k==='paste')u.paste=t.value
     else if(k==='outNode')u.outNode=t.value
-    else if(k==='idea')u.idea=t.value
+    else if(k==='idea'){u.idea=t.value;u.ideaError='';$('.hs-try')?.remove()}
     else if(k==='draftValue')ink(u).edit.value=t.value
+    else if(k==='comparison')u.comparison.text=t.value
+    else if(k==='compareGoal')u.comparison.goal=t.value
     else if(k==='testName')u.testName=t.value
     else if(k==='search'){u.search=t.value;searchTools()}
  })
@@ -467,6 +481,9 @@ function attach(s,el,bridge,classic,callbacks){
     else if(ev.target.matches?.('input,textarea,select')){
        if(ev.key==='Enter'&&!ev.shiftKey){
           id=({request:'send',component:'value',idea:'make',testName:'add-test'})[field]
+          if(field==='comparison')id='compare:value'
+          if(field==='compareGoal')id='compare:fit'
+          if(field==='idea'&&u.modal==='start')id='table:propose'
           if(field==='draftValue'&&ink(u).ref)id='draft:change'
           if(field==='search')id=all('.dg-modal .dg-tool-list button').find(v=>!v.hidden)?.dataset.do
           if(!id&&ev.target.dataset.change&&ev.target.tagName==='INPUT'){ev.preventDefault();ev.target.blur()}
@@ -505,15 +522,35 @@ function attach(s,el,bridge,classic,callbacks){
     immediate()
  }
  bridge.querySelector('button').onclick=resume
- if(hash==='start')u.modal='start'
- if(hash==='draw')u.modal='sketch'
- if(hash==='loading')openProbe(u,'receiver')
- if(hash==='monitor'){u.modal='monitor';monitorOp(u,'example','0')}
- if(ids.has(hash)){
-    const f=makeWorkF(presetF(ids.get(hash)));exampleBG(f);projectSwitch(u,f);u.older=[]
+ function route(name,first=false){
+    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare'].includes(name)&&!ids.has(name))return
+    // Never take an action specified by arbitrary URL text. Changing tabs
+    // cannot load a file, authorize a guide, or discard a physical record.
+    if(!first){
+       if(!visible||s.live)return
+       lastFile++;u.running=false;gesture=null;u.modal='';u.error='';u.notice=''
+       lamps.stop();stream.stop();resetImport(u)
+       if(u.lab){u.lab.attachment=false;u.lab.active=false}
+    }
+    if(!name||name==='start')u.modal='start'
+    if(name==='draw')u.modal='sketch'
+    if(name==='loading')openProbe(u,'receiver')
+    if(name==='monitor'){u.modal='monitor';monitorOp(u,'example','0')}
+    if(ids.has(name)){
+       if(first){
+          const f=makeWorkF(presetF(ids.get(name)));exampleBG(f);projectSwitch(u,f);u.older=[]
+       }else action(u,'preset:'+ids.get(name))
+    }
+    if(name==='tester')labAction(u,'tester')
+    if(['bench','repair-lab','assembly','ad2'].includes(name))launchStation(u,name==='assembly'?'passive':name==='ad2'?'ad2':'case')
+    if(name==='compare'){launchStation(u,'passive');action(u,'compare:open')}
+    if(!first)immediate()
  }
- if(hash==='tester')labAction(u,'tester')
- if(['bench','repair-lab','assembly','ad2'].includes(hash))launchStation(u,hash==='assembly'?'passive':hash==='ad2'?'ad2':'case')
+ route(hash,true)
+ window.addEventListener('hashchange',()=>{
+    try{route((window.location?.hash||'').slice(1))}
+    catch(e){warn(e);immediate()}
+ })
  switchMode(visible)
  return {active:()=>visible,redraw,key,tick,read,watch:stream.poll,light:lamps.tick,stop(){lamps.stop();stream.stop();u.running=false;clock=null}}
 }

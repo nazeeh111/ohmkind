@@ -11,13 +11,16 @@ const dock = api.DockBG
 const presets = api.presetsF.map(([id]) => id)
 const help = `BenchGuide · local simulation
   node studio/cli.cjs preview|check|package [options]
-  node studio/cli.cjs bench --circuit FILE [--node NET] [--survey FILE] [--practice] [--meter REF] [--json]
+  node studio/cli.cjs bench --circuit FILE [--node NET] [--survey FILE] [--practice] [--meter REF] [--vary REF --value VALUE | --vary REF --target VOLTS] [--json]
 
   --circuit FILE    SPICE, LTspice, supported KiCad netlist, project or converted survey
   --node NET        Select output when importing circuit text
   --survey FILE     Append a converted observation, in chronological order. Repeatable
   --practice        Fill a practice layout and simulate an inspection
   --meter REF       Check an in-circuit passive sweep, such as C1
+  --vary REF        Explore a single passive in the planned circuit
+  --value VALUE     Compare a proposed substitution, such as 22k or 470nF
+  --target VOLTS    Search nearby standard values for the output at 1 ms
 
   --preset ID       ${presets.join(', ')} (default fern)
   --project FILE    Open a local project instead of a preset
@@ -46,7 +49,7 @@ function options(args) {
   let parsed
   try {
     parsed = parseArgs({args, allowPositionals: true, tokens: true, options: {
-      circuit: str, node: str, practice: bool, meter: str, survey: {...str, multiple: true},
+      circuit: str, node: str, practice: bool, meter: str, vary: str, value: str, target: str, survey: {...str, multiple: true},
       preset: str, project: str, signal: str, command: {...str, multiple: true},
       stdin: bool, apply: bool, out: str, json: bool, help: {...bool, short: 'h'}
     }})
@@ -60,12 +63,16 @@ function options(args) {
     seen.add(t.name)
   }
   const [mode] = positionals
-  const benchKeys = ['circuit','node','practice','survey','meter']
+  const benchKeys = ['circuit','node','practice','survey','meter','vary','value','target']
   if (mode === 'bench') {
     if (positionals.length !== 1 || !v.circuit || [...seen].some(n => n !== 'json' && !benchKeys.includes(n)))
       usage('Use bench with --circuit FILE. See --help.')
     if (v.practice && v.survey) usage('A supplied survey and a practice simulation are separate.')
     if (v.survey?.length > 23) usage('Provide up to 23 follow-up surveys.')
+    if (seen.has('vary') || seen.has('value') || seen.has('target')) {
+      if (!/^[RLC][A-Za-z0-9_]{1,30}$/i.test(v.vary || '') || seen.has('value') === seen.has('target'))
+        usage('Choose a passive with --vary REF and exactly one of --value and --target.')
+    }
     if (v.meter && !/^[RLC][A-Za-z0-9_]{1,30}$/i.test(v.meter)) usage('Use a passive reference such as C1.')
     return {...v, mode}
   }
@@ -193,6 +200,19 @@ async function bench(u, v) {
     const {w, facts, waiting, planned, state, raw} = dock.assessedLab(q)
     const analysis = facts.signals && facts.timed ? dock.diagnosticMetrics(w) : null
     const meter = v.meter ? dock.meterResult(q, v.meter.toUpperCase()) : null
+    let comparison
+    if (v.vary) {
+      dock.action(u, 'compare:open')
+      dock.action(u, 'compare:part:' + v.vary.toUpperCase())
+      if (v.target !== undefined) {
+        u.comparison.goal = v.target
+        dock.action(u, 'compare:fit')
+      } else {
+        u.comparison.text = v.value
+        dock.action(u, 'compare:value')
+      }
+      comparison = dock.comparisonData(u.comparison)
+    }
     const observed = !facts.current ? null : {
       origin: facts.origin, finding: facts.finding, occupied: facts.occupied,
       uncertain: facts.uncertain, contacts: facts.good, poor: facts.poor,
@@ -210,7 +230,7 @@ async function bench(u, v) {
       hardwareVerified: false, state, revision: w.rev,
       plan: {equivalent: planned, ideal: !!w.d.modelOnly, parts: facts.expected, pins: facts.n,
         output: w.d.out, netlist: w.d.normalized, layout: w.plan.map},
-      observed, meter, waiting, recheck: facts.current && w.trace ? {
+      observed, meter, comparison, waiting, recheck: facts.current && w.trace ? {
          before: w.trace.from, after: w.trace.to, repeated: w.trace.repeat, accepted: facts.accepted
       } : null}
   } catch (err) {
@@ -230,6 +250,13 @@ async function bench(u, v) {
     if (observed.analysis) lines.push(observed.analysis.reason)
     if (observed.netlist) lines.push('Reconstructed SPICE', ...observed.netlist.trim().split('\n'))
   } else lines.push('No current observation.')
+  if (value.comparison) {
+    const m = value.comparison
+    lines.push('Simulation · ' + m.part + ' ' + m.original + ' → ' + m.proposed + ' ' + m.unit.value,
+        'At 1 ms, ' + m.node + ' ' + m.before.step[19].toPrecision(5) + ' → ' + m.after.step[19].toPrecision(5) + ' V')
+    if (m.search) lines.push('Target ' + m.search.target + ' V · ' + m.search.choices +
+        ' nominal choices · ' + m.search.corners + ' corners per finalist')
+  }
   if (meter) lines.push(meter.ref + ' · ' + (meter.status === 'identified'
     ? meter.value.toPrecision(5) + ' ' + ({C:'F',R:'Ω',L:'H'})[meter.estimated] + ' · ' + meter.decision
     : meter.status + ' · ' + meter.reason))

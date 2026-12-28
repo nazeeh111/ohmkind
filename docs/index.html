@@ -912,69 +912,126 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
  .lb-head .dg-ops .dg-b{padding-inline:9px}
 }
 
-.bdg .hs-dialog{width:min(1160px,calc(100vw - 48px));border:1px solid #37434e;background:#12171d;max-height:calc(100dvh - 50px);border-radius:21px;box-shadow:0 24px 110px #030509aa}
-.hs-dialog .hs-home{display:flex;flex-direction:column;min-height:0}
-.hs-top,.hs-bottom,.hs-tabs,.hs-options button,.hs-caption{display:flex;align-items:center}
-.hs-top{gap:9px;border-bottom:1px solid #303842;padding:17px 25px}
-.hs-top strong{font-size:19px;letter-spacing:-.055em}
-.hs-top .hs-local{margin-left:5px;font-size:13px;color:var(--muted);border-left:1px solid #37414c;padding-left:14px}
-.hs-in{min-height:0;overflow:auto;padding:0 clamp(22px,4vw,52px)}
-.hs-tabs{gap:23px;margin-top:26px}
-.bdg .hs-tabs button{color:#acb7c4;border:0;border-bottom:2px solid transparent;background:none;font-weight:570;font-size:14px;padding:10px 0;white-space:nowrap}
-.hs-tabs button span{font:500 11px ui-monospace,monospace;padding-right:4px;opacity:.85}
-.bdg .hs-tabs button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
-.bdg .hs-tabs button:hover{color:#fff}
-.hs-hero{display:grid;grid-template-columns:41fr 59fr;align-items:center;gap:22px;margin:18px 0 35px}
-.hs-headline{padding:14px 0}
-.bdg .hs-headline h2{font-size:clamp(35px,3.85vw,55px);font-weight:635;letter-spacing:-.056em;line-height:1.025;margin:0;max-width:450px;text-wrap:balance}
-.hs-headline h2 span{color:#8fe9c8}
-.bdg .hs-headline p{font-size:16px;color:#c0cbd8;line-height:1.53;margin:20px 0 23px;max-width:355px;text-wrap:pretty}
-.hs-headline .dg-primary{padding:13px 19px;font-size:15px}
-.hs-image{min-width:0;padding:18px 0 0;position:relative;border-radius:12px;isolation:isolate}
-.hs-image::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(#a1b4c332 1px, transparent 1px),radial-gradient(ellipse at 55% 60%,#233744,transparent 66%);background-size:19px 19px,auto;mask-image:radial-gradient(ellipse,#000 36%,transparent 77%);z-index:-1}
-.hs-drawing{aspect-ratio:855/401;pointer-events:none}
-.hs-image.device .hs-drawing{transform:scale(1.105)}
-.hs-caption{justify-content:center;gap:14px;font-size:13px;color:#b3c0cb;padding-top:10px}
-.hs-caption b{font:530 13px ui-monospace,monospace;color:#fff;padding-left:6px}
-.hs-caption span:first-child b{color:#ffc68d}
-.hs-caption span+span{border-left:1px solid #41505f;padding-left:14px}
-.hs-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #303945;border-bottom:1px solid #303945}
-.bdg .hs-options button{padding:24px 13px 24px 8px;justify-content:space-between;gap:13px;background:none;color:#eef3f8;border-radius:0;text-align:left;font-size:15px;font-weight:590;border:0;white-space:normal}
-.bdg .hs-options button+button{border-left:1px solid #303945;padding-left:20px}
-.bdg .hs-options button:hover{background:#1b252e}
-.hs-options button svg{color:#8ee5c7;flex:none}
-.hs-options button svg:last-child{color:#9eacbd}
-.hs-options span{flex:1}
-.bdg .hs-options small{display:block;margin:4px 0 0;font-size:12.6px;color:#adbacc;line-height:1.4;font-weight:440}
-.bdg .hs-bottom{justify-content:space-between;padding:12px 0;font-size:12px;color:#acbaca;gap:12px}
-.hs-bottom .dg-b{overflow:hidden}
-.hs-bottom .dg-b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media(max-width:880px){
- .bdg .hs-options button,.bdg .hs-options button+button{padding:16px 9px;gap:7px}
- .hs-options button svg:last-child{display:none}
- .hs-hero{grid-template-columns:1fr 1fr}
- .hs-tabs{margin-top:15px}
- .bdg .hs-caption,.bdg .hs-caption b{font-size:11px}
+/* A full, interactive project table. No translated or flattened board image. */
+.bdg .hs-screen{padding:0;display:block;background:#f7f7f2;backdrop-filter:none}
+.bdg .dg-modal.hs-dialog{width:100%;height:100%;max-height:none;border:0;border-radius:0;background:#f8f8f4;box-shadow:none;animation:none}
+.bdg .hs-home{--ink:#162e2a;--fern:#09654f;--tone:#566763;--wax:#db642b;color:var(--ink);color-scheme:light;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#f8f8f4;line-height:1.42;scrollbar-color:#a0b5aa transparent}
+.bdg .hs-home :focus-visible{outline:3px solid #165ac2;outline-offset:3px}
+.bdg .hs-home p{color:var(--tone);margin:0}
+.hs-word,.hs-top,.hs-sim,.hs-index,.hs-touch,.hs-enter,.hs-end,.hs-hints,.hs-prompt,.hs-instrument,.hs-power{display:flex;align-items:center}
+.hs-top{margin:auto;max-width:1650px;padding:16px clamp(22px,5vw,82px);gap:8px}
+.hs-word{gap:8px;font-weight:660;font-size:23px;letter-spacing:-.058em}
+.bdg .hs-word strong{color:var(--ink);font:inherit}
+.hs-word .dg-mark{width:33px;height:33px;color:var(--fern)}
+.hs-word circle:last-child{fill:var(--wax)}
+.hs-sim{margin-left:16px;padding-left:20px;border-left:1px solid #cdd5ce;gap:8px;font-size:13px;color:#445b55}
+.hs-sim i,.hs-power i{width:7px;height:7px;background:var(--fern);border-radius:50%}
+.bdg .hs-home .dg-b{color:var(--ink);background:transparent;border-radius:10px;font-size:14px;min-height:40px;padding:10px 14px;gap:8px;font-weight:550;letter-spacing:-.018em}
+.bdg .hs-home .dg-b:hover:not(:disabled){color:var(--fern);background:#e5eee8}
+.bdg .hs-home .hs-editor{border-color:#bccbc5;background:#fff}
+.hs-in{max-width:1650px;margin:auto;padding:0 clamp(22px,5vw,82px) 18px}
+.hs-hero{border-top:1px solid #d4dcd6;display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:clamp(24px,4vw,76px);align-items:center;padding-top:clamp(20px,3.65vh,52px)}
+.hs-intro{padding:10px 0 14px}
+.hs-index{font-size:13px;font-weight:500;color:#50665e;gap:9px;margin-bottom:17px}
+.bdg .hs-index span:first-child{border:1px solid #89a69b;border-radius:50%;font:600 12px ui-monospace,monospace;width:31px;height:31px;display:grid;place-items:center;color:var(--fern)}
+.hs-index span+span{font-weight:680;color:#114338;padding-right:11px;margin-right:2px;border-right:1px solid #cbd4cd}
+.bdg .hs-intro h2{margin:0;font:500 clamp(47px,5.5vw,90px)/.99 Georgia,'Times New Roman',serif;letter-spacing:-.062em;color:#172e27;text-wrap:balance}
+.bdg .hs-intro h2 span{color:var(--wax)}
+.bdg .hs-intro p{font-size:clamp(16px,1.39vw,21px);line-height:1.55;max-width:27em;margin:18px 0 24px;letter-spacing:-.014em;color:#445951;text-wrap:pretty}
+.hs-enter{flex-wrap:wrap;gap:6px}
+.bdg .hs-home .hs-go,.bdg .hs-home .hs-send{background:var(--fern);color:#fff;box-shadow:0 1px 2px #033c2929,inset 0 -2px 0 #002c2540}
+.bdg .hs-home .hs-go{padding:15px 20px;font-size:15px;gap:13px;border-radius:12px}
+.hs-go svg,.hs-send svg{order:2}
+.bdg .hs-home .hs-go:hover:not(:disabled),.bdg .hs-home .hs-send:hover:not(:disabled){background:#064736;color:white}
+.hs-stage{--mat:#d3e6db;--rule:#557c6719;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border:1px solid #0b493121;border-radius:24px;isolation:isolate;background:var(--mat);padding:17px 20px 15px;min-height:clamp(326px,47vh,545px);box-shadow:0 1px 2px #1f3c2510}
+.hs-stage.build{--mat:#dfebf3;--rule:#3e697c1b}
+.hs-stage.fault{--mat:#f2e4cf;--rule:#91713f1f}
+.hs-pad{position:absolute;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 40% 0%,#ffffff88,transparent 75%),linear-gradient(123deg,transparent 38%,#ffffff45 50%,#ffffff00 67%,#2141330f)}
+.hs-pad:before{content:"";position:absolute;inset:-60%;background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:33px 33px;transform:scaleY(.78) rotate(-17deg);mask-image:radial-gradient(#000 10%,#0008 56%,transparent 80%)}
+.hs-pad:after{content:"";position:absolute;inset:0;background:linear-gradient(123deg,#ffffff32,transparent 25%,transparent 67%,#05533f0a);pointer-events:none}
+.hs-instrument{justify-content:space-between;color:#28493f;gap:14px;font:500 12px/1.3 ui-monospace,'SF Mono',monospace}
+.hs-instrument>span:last-child{text-align:right}
+.hs-power{border-radius:6px;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;white-space:nowrap;gap:8px}
+.hs-power i{width:10px;height:10px;box-shadow:0 0 0 4px #9f541419,inset 0 0 0 1px #91451642;background:#d47030}
+.hs-power.lit i{background:#087553;box-shadow:0 0 0 4px #16745419,inset 0 0 0 1px #00513022}
+.hs-drawing{position:relative;min-height:clamp(204px,20.4vw,340px);flex:1;pointer-events:none}
+.hs-drawing svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 5px 3px #17312924) drop-shadow(2px 13px 12px #1731292a)}
+.hs-stage.device .hs-drawing svg{transform:scale(1.13)}
+.hs-stage:not(.device) .hs-drawing svg{transform:scale(.92)}
+.hs-touch{gap:8px;justify-content:center;position:relative}
+.bdg .hs-touch .dg-b{padding:9px 16px;line-height:1.25;min-height:38px;color:#173b32;background:#fffef9ed;border:1px solid #244e381f;box-shadow:0 2px 2px #22392a13,0 1px 0 #1a322728}
+.bdg .hs-touch .dg-b.is-on{background:#153d34;color:#fff}
+.bdg .hs-touch .dg-b:hover:not(:disabled){background:#fff;border-color:#4b8173;color:#075c49}
+.hs-change{margin-top:11px;font-size:13px;line-height:1.4;text-align:center;color:#304d45;font-weight:480}
+.hs-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:clamp(16px,3.2vh,32px) 0}
+.bdg .hs-tabs button{padding:13px 17px 13px 8px;display:flex;align-items:center;gap:clamp(9px,1.5vw,23px);border:1px solid #d4ddd7;min-height:87px;background:#ffffff7a;border-radius:15px;color:#142d27;font-size:clamp(15px,1.32vw,20px);font-weight:620;letter-spacing:-.027em}
+.bdg .hs-tabs button[aria-pressed=true]{background:#eef5ee;border-color:#13715d;box-shadow:inset 0 0 0 .65px #13715d}
+.bdg .hs-tabs button:hover{background:#e8f0eb;border-color:#7e9c8b}
+.hs-tabs button>svg{color:#4e665a;margin-left:auto;flex:none}
+.bdg .hs-tabs small{display:block;color:#4e655b;font-size:12px;margin-bottom:5px;font-weight:500;letter-spacing:.005em}
+.hs-icon{display:grid;place-items:center;width:25%;flex:none}
+.hs-icon svg{max-width:100%;filter:drop-shadow(2px 4px 2px #1633291c)}
+.hs-start{display:grid;grid-template-columns:35fr 65fr;gap:12px;border-top:1px solid #d4dcd6;padding-top:clamp(18px,3.3vh,30px)}
+.bdg .hs-start h3{font-size:clamp(18px,1.67vw,26px);margin:4px 0 6px;color:var(--ink);font-weight:615;letter-spacing:-.035em}
+.bdg .hs-start p{max-width:95%;font-size:14px}
+.hs-new{min-width:0}
+.hs-prompt{padding:7px;gap:4px;border-radius:14px;background:white;box-shadow:inset 0 0 0 1px #c7d3ca,0 2px 4px #17342907}
+.hs-prompt:focus-within{box-shadow:inset 0 0 0 1.5px #09654f,0 0 0 3px #147a530f}
+.bdg .hs-prompt input:not([type=range]){padding:7px 10px;background:transparent;box-shadow:none;outline:0;min-width:60px;flex:1;color:#192e27;font-size:16px;border:none}
+.bdg .hs-prompt input::placeholder{color:#677570}
+.bdg .hs-home .hs-small{display:none}
+.hs-hints{flex-wrap:wrap;padding:3px 0;gap:0 10px}
+.bdg .hs-hints .dg-b,.bdg .hs-end .dg-b{font-size:13px;min-height:35px;padding:7px 8px;color:#38574c}
+.hs-hints svg{width:15px}
+.hs-end{justify-content:space-between;font-size:12px;color:#56655c}
+@media(min-width:1550px){.hs-stage{min-height:510px}.hs-in{padding-top:18px}.hs-top{padding-top:24px}}
+@media(max-width:1030px){
+ .hs-hero{gap:22px;grid-template-columns:39fr 61fr}
+ .bdg .hs-intro h2{font-size:clamp(44px,5.3vw,60px)}
+ .bdg .hs-home .hs-more{padding-inline:8px}
+ .bdg .hs-intro p{font-size:16px;margin-block:15px}
+ .bdg .hs-home .hs-go{font-size:14px;padding:13px}
+ .hs-stage{padding-inline:16px;min-height:315px}
+ .hs-sim{display:none}
+ .hs-icon{width:23%}
+ .hs-tabs button>svg{display:none}
+ .hs-start{grid-template-columns:31fr 69fr}
 }
-@media(max-width:700px){
- .bdg .hs-dialog{width:calc(100vw - 14px);max-height:calc(100dvh - 16px);border-radius:15px}
- .hs-top{padding:11px 14px;gap:5px}
- .hs-top .hs-local,.hs-bottom>span{display:none}
- .hs-tabs{justify-content:space-between;gap:6px;margin-top:11px}
- .bdg .hs-tabs button{font-size:13px}
- .hs-tabs button span{padding:0}
- .hs-hero{display:flex;flex-direction:column-reverse;gap:8px;margin:5px 0 12px}
- .hs-in{padding-inline:17px}
- .hs-image{width:100%;max-width:390px;padding:7px 0}
- .hs-caption{padding-top:5px}
- .hs-headline{width:100%;padding-top:6px}
- .bdg .hs-headline h2{max-width:none;font-size:clamp(29px,7.5vw,42px)}
- .bdg .hs-headline p{font-size:14px;margin:12px 0 15px;max-width:none}
- .hs-options{grid-template-columns:1fr}
- .bdg .hs-options button,.bdg .hs-options button+button{padding:14px 0;border-left:0;gap:11px}
- .hs-options button svg:last-child{display:block}
- .bdg .hs-options button+button{border-top:1px solid #303945}
+@media(max-width:740px){
+ .hs-top,.hs-in{padding-inline:16px}
+ .hs-top{padding-block:11px;gap:5px}
+ .hs-word{font-size:19px;gap:4px}
+ .hs-word .dg-mark{width:27px;height:27px}
+ .bdg .hs-top .dg-b{font-size:13px;padding:8px 10px}
+ .bdg .hs-top .hs-draw{display:none}
+ .hs-hero{grid-template-columns:1fr;gap:11px;padding-top:14px}
+ .hs-intro{display:contents}
+ .hs-index{display:none}
+ .bdg .hs-intro h2{font-size:clamp(34px,8.5vw,47px);line-height:1.07;letter-spacing:-.052em}
+ .bdg .hs-intro p{font-size:15px;margin:0;line-height:1.45;max-width:41em}
+ .hs-stage{grid-row:3;min-height:0;padding:14px 13px 12px;border-radius:18px}
+ .hs-drawing{min-height:clamp(144px,39vw,240px)}
+ .hs-stage.device .hs-drawing svg{transform:scale(1.08)}
+ .hs-instrument{font-size:11px}
+ .hs-enter{justify-content:space-between}
+ .bdg .hs-enter .hs-go{flex:1;min-height:46px}
+ .bdg .hs-home .hs-small{display:inline-flex}
+ .hs-tabs{gap:6px;margin:15px 0 18px}
+ .bdg .hs-tabs button{display:flex;flex-direction:column;justify-content:center;min-height:98px;padding:7px 3px 10px;text-align:center;line-height:1.2;font-size:13px;border-radius:12px;gap:4px}
+ .hs-icon{width:63px;height:40px}
+ .hs-icon svg{height:100%}
+ .bdg .hs-tabs small{font-size:11px;margin:0 0 4px}
+ .hs-start{display:block;padding-top:13px}
+ .hs-prompt{margin-top:12px;gap:0}
+ .bdg .hs-home .hs-send{font-size:13px;padding-inline:10px}
+ .hs-change{font-size:12px;text-wrap:balance}
+ .bdg .hs-start p{font-size:14px}
+ .bdg .hs-hints .dg-b{padding-inline:5px}
+ .hs-hints{gap:0 5px}
+ .hs-end{flex-wrap:wrap}
 }
+@media(max-width:430px){.bdg .hs-top .dg-b svg,.hs-send svg{display:none}.bdg .hs-top .dg-b{padding-inline:7px}.bdg .hs-touch .dg-b{padding-inline:12px;font-size:13px;min-height:41px}.bdg .hs-prompt input:not([type=range]){font-size:16px}}
+@media(max-width:365px){.bdg .hs-top .dg-b{font-size:12px;padding-inline:5px}.hs-word{font-size:17px}.hs-instrument{font-size:10px}.bdg .hs-touch .dg-b{padding-inline:8px;font-size:12px}.bdg .hs-enter .dg-b{font-size:13px}.bdg .hs-tabs button{font-size:12px}}
 
 .bdg .dg-modal.sk-dialog{width:min(1160px,calc(100vw - 44px));background:#181e25}
 .sk-dialog .dg-scroll{padding:14px clamp(16px,2vw,28px) 24px}
@@ -1024,6 +1081,138 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
  .sk-command{font-size:13px;margin-bottom:7px}
  .sk-dialog .dg-scroll{padding:12px}
  .sk-dialog .dg-modal>.dg-bar{padding:12px 13px}
+}
+
+.bdg .hs-try{border-left:3px solid #cf6630;background:#fff5e8;padding:12px 14px;margin:8px 0}
+.bdg .hs-try p{color:#6a3517}
+.bdg .hs-try .dg-b{border:1px solid #c2c9bf;background:white;margin:10px 8px 0 0}
+/* The work surface is lighter than the scope so the board and the
+   instrument are easy to distinguish, in the designer and on the bench. */
+.bdg .dg-shell{background:#e8ede9}
+.bdg .dg-center,.bdg .dg-aside{border-color:#293836;box-shadow:0 2px 3px #152d241a}
+.bdg .dg-head,.bdg .dg-foot{background:#f9faf7;color:#233931;border-color:#d4ddd8}
+.bdg .dg-head .dg-b,.bdg .dg-head .dg-name,.bdg .dg-head .dg-brand,.bdg .dg-foot .dg-b,.bdg .dg-foot .dg-local{color:#304d43}
+.bdg .dg-head .dg-mark{color:#097059}
+.bdg .dg-head .dg-mark circle:last-child{fill:#d4622d}
+.bdg .dg-head .dg-name{border-color:#d0d8d2}
+.bdg .dg-head nav{background:#ecf0ec;border-color:#d5dcd7}
+.bdg .dg-head .dg-out,.bdg .dg-head .dg-new{background:#fff;border-color:#c5d1c9}
+.bdg .dg-head .dg-b:hover:not(:disabled),.bdg .dg-foot .dg-b:hover:not(:disabled),.bdg .dg-head .dg-name:hover,.bdg .dg-head .dg-brand:hover{background:#e1ebe6;color:#054e3f}
+.bdg .dg-head nav .dg-b.is-on{color:#0c493a;background:#fff;border-color:#c0d2c8;box-shadow:0 1px 3px #0c332915}
+.bdg .dg-head .dg-lab-start{color:#0b604f;background:#e1f1ea;border-color:#c2dfd3}
+.bdg .dg-head .dg-primary{color:white;background:#07644e;border-color:#095d48;box-shadow:0 1px 2px #033c2920}
+.bdg .dg-head .dg-primary:hover:not(:disabled){background:#034938;color:white}
+.bdg .dg-foot .dg-local i{background:#077753;box-shadow:0 0 0 3px #08725116}
+.bdg .dg-head :focus-visible,.bdg .dg-foot :focus-visible,.bdg .lb-board :focus-visible,.bdg .dg-mat :focus-visible{outline:3px solid #2265c6;outline-offset:1px}
+.bdg .dg-foot{min-height:38px}
+.bdg .dg-mat,.bdg .lb-board{background-color:#cedbd5;background-image:radial-gradient(ellipse at 36% 12%,#ffffff79,transparent 77%),linear-gradient(116deg,#ffffff12,transparent 33%,#ffffff37 55%,transparent 75%),linear-gradient(167deg,#35514414 1px,transparent 1px),linear-gradient(77deg,#35514414 1px,transparent 1px);background-position:50% 50%;background-size:auto,auto,138px 32px,32px 138px}
+.bdg .lb-board{color:#213d34;background-image:linear-gradient(135deg,#ffffff63,transparent 72%),linear-gradient(#46685b12 1px,transparent 1px),linear-gradient(90deg,#46685b12 1px,transparent 1px);background-size:auto,25px 25px,25px 25px}
+.bdg .lb-board .lb-map .dg-figure,.bdg .dg-mat .dg-art>svg,.bdg .lb-board .lb-shape .dg-figure{filter:drop-shadow(0 5px 4px #122c271e) drop-shadow(4px 12px 10px #20352e24)}
+.bdg .dg-mat .dg-float-left>span{font-weight:510;color:#395349}
+.bdg .dg-mat .dg-dockbtn{background:#fffffff2;box-shadow:0 1px 3px #0e291a16;border-color:#20392d25;backdrop-filter:none}
+.bdg .dg-mat .dg-dockbtn,.bdg .dg-mat .dg-zoom button{color:#153d31}
+.bdg .dg-mat .dg-dockbtn:hover:not(:disabled){background:white;color:#0b5947}
+.bdg .dg-mat .dg-zoom button:hover:not(:disabled){background:#deeae5;color:#0c4937}
+.bdg .lb-board .dg-seg{background:#c1d0c9aa;border-color:#213f3426}
+.bdg .lb-board .dg-b{color:#243e35}
+.bdg .lb-board .dg-seg .dg-b.is-on,.bdg .lb-board .dg-out{background:#fffefaf2;border-color:#274d4024;opacity:1;color:#10392e}
+.bdg .lb-board .dg-out:disabled{opacity:.56}
+.bdg .lb-board .dg-b:hover:not(:disabled){background:#ffffffdb;color:#09533e}
+.lb-board .lb-caption{color:#2f4e44;font-size:13px;font-weight:550}
+.lb-caption progress{appearance:none;border:0;border-radius:4px;height:6px;flex:1;min-width:26px;width:44px;margin:0 5px;background:#18382b22;accent-color:#087959;overflow:hidden}
+.lb-caption progress::-webkit-progress-bar{background:#18382b12}
+.lb-caption progress::-webkit-progress-value{background:#087959;border-radius:4px}
+.lb-caption progress::-moz-progress-bar{background:#087959;border-radius:4px}
+.bdg .lb-board .lb-map button:focus-visible{outline:3px solid #1251a1;outline-offset:-1px}
+.bdg .lb-board .lb-map button:hover{background:#00735b2e;box-shadow:inset 0 0 0 2px #005f4c8c}
+.bdg .lb-board .lb-shape{height:clamp(250px,44vh,580px)}
+.bdg .lb-board .lb-shape .dg-figure{overflow:visible}
+.bdg .dg-aside .dg-conversation,.bdg .dg-aside .dg-ask{padding-left:17px;padding-right:17px}
+.bdg .dg-aside .dg-prompt{line-height:1.53;background:#304039;color:#e0f1e9}
+.bdg .dg-aside .dg-reply p,.bdg .lb-side p{line-height:1.54;color:#d4dee6}
+.bdg .dg-shell .dg-toast{max-width:min(465px,92vw)}
+@media(max-width:960px){
+ .bdg .dg-shell:not(.lb-shell) .dg-split.dg-with-dialog{background:#151a1e}
+ .bdg .dg-drawer .dg-aside{box-shadow:0 10px 24px #0b22193b}
+}
+@media(max-width:690px){
+ .bdg .dg-head nav{background:transparent;border:none}
+ .bdg .dg-head nav .dg-b.is-on{background:#d8eee5;color:#094f3c}
+ .bdg .lb-board .dg-seg .dg-b,.bdg .lb-board .dg-b{font-size:12px;min-height:35px}
+ .bdg .lb-board .lb-shape{height:220px}
+ .lb-board .lb-caption{font-size:12px}
+ .bdg .dg-head .dg-name{max-width:38vw}
+ .bdg .dg-shell .dg-foot{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:390px){.bdg .lb-board .dg-b{padding-inline:6px}.bdg .lb-board .dg-out svg{display:none}.bdg .dg-head .dg-name{max-width:31vw}}
+@media(prefers-reduced-motion:reduce){.bdg .hs-home *,.bdg .dg-art *{animation:none!important;transition:none!important}}
+@media(forced-colors:active){.bdg .dg-head nav [aria-current],.bdg .hs-tabs [aria-pressed=true]{outline:2px solid Highlight}}
+
+.bdg .dg-modal.cp-dialog{width:min(1120px,calc(100vw - 48px));background:#161d22}
+.cp-dialog .dg-scroll{padding:14px clamp(15px,1.75vw,26px) 23px;min-width:0}
+.cp-intro,.cp-bar,.cp-choices,.cp-field,.cp-diff,.cp-nets,.cp-commit{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bdg .cp-intro{margin:0 0 14px;gap:13px}
+.cp-intro span:last-child{font-size:13px;color:var(--muted)}
+.cp-intro b{max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cp-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(286px,32%);gap:clamp(17px,2.2vw,34px)}
+.cp-bar{justify-content:space-between;gap:9px;margin-bottom:10px}
+.cp-bar h3{max-width:100%;overflow-wrap:anywhere}
+.cp-main{min-width:0}
+.cp-chart{padding:12px 9px 6px;border:1px solid #35453f;border-radius:13px;background:radial-gradient(ellipse at 72% 10%,#182e28,transparent 76%),#101b1a}
+.cp-chart svg.dg-figure{height:auto;position:static}
+.cp-chart .lb-scrub{margin:2px 10px 0;min-height:36px}
+.cp-read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 2px 9px;gap:10px}
+.cp-read small{display:flex;align-items:center;color:var(--pale);gap:7px;font-size:13px}
+.cp-read small:before{content:"";width:20px;border-top:2px dashed #edf6f0}
+.cp-read div:nth-child(2) small:before{border-top:3px solid var(--mint)}
+.cp-read div:last-child small:before{display:none}
+.cp-read b{display:block;margin-top:3px;font:530 clamp(15px,1.48vw,21px)/1.25 ui-monospace,monospace;letter-spacing:-.05em}
+.cp-read div:nth-child(2) b,.cp-diff strong{color:var(--mint)}
+.bdg .cp-main .cp-teach{margin:5px 0 14px;padding:10px 13px;border-left:3px solid var(--amber);background:#342e26;color:#fee9ce;font-size:14px;line-height:1.46}
+.cp-map{background-color:#eff4ee;background-image:radial-gradient(#3f614322 .8px,transparent .9px);background-size:16px 16px;border-radius:12px;overflow:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
+.cp-map>div{position:relative;margin:auto}
+.cp-map .dg-figure{position:absolute;inset:0}
+.bdg .cp-map button{position:absolute;display:block;min-height:0;padding:0;border:0;background:transparent}
+.bdg .cp-map button:hover,.bdg .cp-map button:focus-visible{background:#69b39d29;outline:2.5px solid #09644c;outline-offset:-2px}
+.cp-shelf{border-left:1px solid #33413f;padding-left:clamp(15px,1.9vw,28px);min-width:0}
+.cp-shelf>*+*{margin-top:12px}
+.cp-shelf label{display:block;margin-top:20px;font-size:14px;font-weight:580}
+.cp-shelf .cp-field{flex-wrap:nowrap}
+.cp-field input{min-width:0;flex:1}
+.bdg .cp-shelf small{display:block;font-size:12.5px;color:#b8c5ce;line-height:1.48;margin-top:5px}
+.cp-shelf .cp-diff{margin-top:19px;font-size:16px}
+.cp-diff b{margin-right:auto}
+.cp-choices{gap:6px}
+.cp-nets{font-size:13px;color:var(--muted)}
+.bdg .cp-choices .dg-b,.bdg .cp-nets .dg-b{white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%}
+.cp-main .cp-nets:not(:empty){margin-top:10px}
+.bdg .cp-options{gap:2px}
+.bdg .cp-options .dg-b{font-size:12.5px;padding:6px 7px;background:#202a31;min-height:33px}
+.bdg .cp-options .dg-b.is-on{background:#25443a}
+.cp-commit{border-top:1px solid #394344;padding-top:16px;margin-top:19px;gap:6px}
+.cp-commit .dg-primary{width:100%;min-height:42px}
+.cp-commit small{flex-basis:100%;margin-bottom:5px}
+.cp-answer{padding:12px;background:#1e3832;border:1px solid #33594c;border-radius:11px}
+.cp-answer h3{color:var(--mint);font-size:14px}
+.bdg .cp-answer p{font-size:13px;margin-top:6px}
+.cp-answer details{margin-top:9px}
+@media(max-width:780px){
+ .bdg .dg-modal.cp-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
+ .cp-layout{display:flex;flex-direction:column;gap:15px}
+ .cp-map .dg-figure{width:100%}
+ .cp-shelf{padding-left:0;border:0}
+ .cp-bar h3{font-size:14px}
+ .cp-intro b{max-width:55%}
+ .cp-intro>span:last-child{display:none}
+ .cp-chart{padding:8px 5px 4px}
+ .cp-main .cp-map>div{min-width:365px}
+ .bdg .cp-options .dg-b{min-height:38px}
+ .cp-read{gap:5px;flex-wrap:wrap}
+ .cp-read b{font-size:clamp(12px,3.6vw,16px)}
+ .cp-read small{font-size:12px;gap:4px}
+ .cp-read small:before{width:12px}
+ .bdg .cp-shelf .dg-b,.bdg .cp-bar .dg-b{min-height:36px}
+ .cp-field input{font-size:16px}
 }
 
 #bg-boot:not([hidden]){position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#12171d;color:#b6c2d2;font:15px system-ui,sans-serif}
@@ -20488,8 +20677,26 @@ function requestTrial(u,next,label,kind='edit',note=''){
     from:target(f)?.errors.length??null}
  reveal(u);u.scrollLast=true;u.modal='';u.pop='';u.running=false
 }
+function plainIdea(text){
+ // Accept familiar room-temperature phrases only when their units make
+ // the sensor explicit. Keep the original limits and safety checks.
+ const source=cleanTextF(text.trim(),200,'the idea')
+ requireBG(!/\b(turn|switch|keep|shut)\b[^,;]*\boff\b|\bturns off\b/i.test(source),'Describe when the output turns on. For example, “Run the fan above 28 °C”.')
+ requireBG(!/\b(?:pump|sprinkler|servo|valve|motor|robot|high.voltage|arduino|esp32|multimeter|mains|outlet|socket|batter(?:y|ies)|medical|heaters?|chargers?)s?\b|\b\d+\s*(?:v|volts?)\b/i.test(source),
+   'Try a lamp, fan, silent chime or flag. This simulator cannot build a power circuit or motor driver.')
+ let s=source.replace(/\b(?:switch|turn|put)\s+(?:on\s+)?(?:a |the )?(?:lights?|bulbs?)\s*(?:on\b)?(?=\s*(?:if|when|once|in|after|as soon as)\b)/ig,'lamp ')
+   .replace(/\b(?:a|the) (?:light|bulb) (when|if|once)\b/ig,'a lamp $1')
+   .replace(/\b(?:outside|it|(?:the |my )?(?:room|bedroom|office|kitchen|air|house))\s+(?:gets?|is|goes|falls|drops|rises|climbs|reaches)\s+(?=(?:(?:to|above|over|under|below|at least|at most|higher than|less than|greater than)\s+)?\d+(?:[.]\d+)?\s*(?:°\s*C|C\b|degrees?\b))/ig,'temperature ')
+   .replace(/\b(?:(?:temperature|temp)\s+)(?=\d+(?:[.]\d+)?\s*(?:°\s*C|C\b|degrees?\b))/ig,'temperature above ')
+   .replace(/\b(?:temp|temperature)\s*(?:>|≥|<|≤)\s*(?=\d)/ig,t=>/</.test(t)||t.includes('≤')?'temperature below ':'temperature above ')
+   .replace(/\b(?:motion is detected|someone walks in|somebody walks in|people walk by)\b/ig,'motion')
+ if(!/\b(?:temperature|temp|cool|warm|hot|cold|heat)\b/i.test(s)){
+    s=s.replace(/\b(above|over|under|below|at least|at most)\s+(\d+(?:[.]\d+)?\s*(?:°\s*c|c\b|degrees?\b))/i,'temperature $1 $2')
+ }
+ return ideaF(s.replace(/\s+/g,' ').trim())
+}
 function newIdea(u,text){
- const seed=ideaF(text)
+ const seed=plainIdea(text)
  requestTrial(u,seed.device,'Start '+seed.device.name,'new',seed.assumptions.filter(t=>!t.includes('Only the rule')).join(' ').replace('in Rule','in Brief'))
 }
 function projectSwitch(u,f,build,go='Board',view='system',settings={}){
@@ -21122,7 +21329,7 @@ function header(u){
  <nav aria-label="Design stages">${pages.map(v=>btn('page:'+v,v,'',on(u.page===v)).replace('<button ',u.page===v?'<button aria-current="page" ':'<button ')).join('')}</nav>
  <div class="dg-ops">${mini('undo','undo','Undo design change','dg-history',!f.past.length)}${mini('redo','redo','Redo design change','dg-history',!stateBG(f).redo.length)}
  ${mini('save','save','Save a local design','dg-headsave')}
- ${btn('lab:launch','Bench','aperture','dg-lab-start',false,'Circuit assembly and AD2 evidence')}
+ ${btn(currentLab(u)?'lab:launch':'lab:design','Bench','aperture','dg-lab-start',false,currentLab(u)?'Return to the last circuit':'Build the selected input on the circuit bench')}
  ${btn('run',u.running?'Pause':'Run',u.running?'pause':'play','dg-primary dg-start')}
  ${mini('tools','grid','All tools')}</div></header>`
 }
@@ -21151,6 +21358,7 @@ function tree(u){
  ${btn('practice','Breadboard','grid','dg-flat')}</aside>`
 }
 function render(u){
+ if(u.modal==='start')return `<div class="dg-shell">${dialog(u)}${u.error?`<div class="dg-toast dg-warn" role="alert"><div>${esc(u.error)}</div>${mini('close-toast','x','Dismiss message')}</div>`:''}</div>`
  if(u.lab?.active)return stationLayout(u)
  const name=product(u).d.name
  const main=u.page==='Brief'?briefPage(u):u.page==='Parts'?partsPage(u):u.page==='Simulate'?simulationPage(u):u.page==='Release'?releasePage(u):surface(u)
@@ -21335,7 +21543,7 @@ function mobileSummary(u){
 function surface(u){
  const f=product(u),v=u.view,a=stateBG(f),board=u.page==='Board',wires=board&&v==='wires',flat=board&&v==='copper'
  const control=board?views.map(id=>btn('view:'+id,viewName(id),id==='wires'?'wire':'',on(v===id))).join(''):btn('view:assembled','Find on PCB','board')+btn('practice','Breadboard','grid')
- const info=!board?'Select a part or network.':wires?'Tap two pins. Tap a lead to remove it.':flat?'Drag a part to move it.':v==='case'?'Nominal fit only.':v==='system'?'Virtual sensors and controller':'Drag to orbit.'
+ const info=!board?'Select a part or network.':wires?'Tap two pins. Tap a lead to remove it.':flat?'Drag a part to move it.':v==='case'?'Nominal fit only.':v==='system'?'Drag to rotate · Select a sensor to change it':'Drag to orbit.'
  const action=flat?`<div class="dg-layers">${['both','front','back'].map(k=>btn('layer:'+k,k==='both'?'Both':(k==='back'?'Back':'Front'),'',on(u.layer===k))).join('')}</div>`:
    v==='case'&&board?btn('gap',a.caseGap+' mm gap','tune','dg-dockbtn'):board&&v==='system'?btn('inputs','Try inputs','tune','dg-dockbtn'):btn('panel:inspect',f.ref,'tune','dg-dockbtn')
  return `<div class="dg-surface">
@@ -21348,7 +21556,7 @@ function surface(u){
  </div>
  ${u.lesson&&board?`<div class="dg-lesson"><span>${esc(u.lesson.message)}Find ${u.lesson.refs[u.lesson.index]} · ${u.lesson.index+1} of ${u.lesson.refs.length}</span>${mini('stop-lesson','x','Stop practice')}</div>`:''}
  ${board&&v==='breadboard'?practicePage(u):wires&&u.narrow?smallPatch(u)+wireTask(u):`<div class="dg-world">${tree(u)}
- <div class="dg-viewport">
+ <div class="dg-viewport ${board&&['system','assembled','exploded','case'].includes(v)?'dg-mat':''}">
  <div class="dg-art" role="group" aria-label="${board?viewName(v):'Schematic'} canvas. Use the project list for part selection." tabindex="0" data-canvas>${artwork(u)}</div>
  ${wires?'':`<div class="dg-float"><div class="dg-float-left">${action}<span>${info}</span></div>
    <div class="dg-dockbtn dg-zoom">${mini('zoom:-1','minus','Zoom out')}${mini('center','fit','Fit and center')}${mini('zoom:1','plus','Zoom in')}</div></div>`}
@@ -21480,7 +21688,7 @@ function releasePage(u){
 }
 
 const drawers={
- lights:'Hole indicators',loading:'Probe loading',start:'Start here',monitor:'Station monitor',sketch:'Draw a circuit',
+ experiment:'Compare component values',lights:'Hole indicators',loading:'Probe loading',start:'Start here',monitor:'Station monitor',sketch:'Draw a circuit',
  tests:'Saved tests',circuits:'Circuit bench',labfiles:'Bench files',project:'Your project',new:'What would you like to build?',tools:'All tools',history:'Revision history',commands:'Using BenchGuide',
  open:'Open a project or circuit',code:'Controller source',inputs:'Try the sensors',reviewFile:'Review this import',save:'Save your work',
  views:'Choose a board view',sequence:'Draw a signal',shifts:'Vary sensor timing',signals:'Input signals',patch:'Restart wiring?',puzzles:'Diagnose a fault',learn:'Find a part'
@@ -21492,6 +21700,7 @@ function catalog(u){
  return toolList([
  ['Project brief','page:Brief','log','Change inputs and outputs'],
  ['Parts & cost','page:Parts','tag','Estimate a batch'],
+ ['Try a component value','try-value','tune','Predict the effect on the selected sensor input'],
  ['Draw a circuit','sketch','edit','Create a passive schematic, then build it'],
  ['Schematic','page:Schematic','patch','Follow each connection'],
  ['PCB layout','view:copper','board','Move parts and reroute'],
@@ -21576,6 +21785,7 @@ function modalContent(u){
  const f=product(u)
  switch(u.modal){
     case 'lights':return lampPanel(u)
+    case 'experiment':return experimentPanel(u)
     case 'loading':return probePanel(u)
     case 'monitor':return watchPanel(u)
     case 'sketch':return sketchView(u)
@@ -21618,9 +21828,9 @@ function modalContent(u){
  }
 }
 function dialog(u){
- if(u.modal==='start')return `<div class="dg-scrim"><section class="dg-modal hs-dialog" role="dialog" aria-modal="true" aria-labelledby="dg-title">${studioHome(u)}</section></div>`
+ if(u.modal==='start')return `<div class="dg-scrim hs-screen"><section class="dg-modal hs-dialog" role="dialog" aria-modal="true" aria-labelledby="dg-title">${studioHome(u)}</section></div>`
  const wide=['new','tools','code','sequence','monitor','loading'].includes(u.modal)
- return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':''}">
+ return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':u.modal==='experiment'?'cp-dialog':''}">
  <div class="dg-bar"><h2 id="dg-title">${esc(drawers[u.modal])}</h2>${mini('close','x','Close dialog')}</div>
  <div class="dg-scroll" data-scroll="modal:${u.modal}">${modalContent(u)}</div>
  </section></div>`
@@ -22317,6 +22527,7 @@ function sketchView(u){
       ${result.valid?pairs([['Components',result.d.parts.length],['Networks',result.d.nets.length],['Modeled DC',si(result.model.dc[0],'V',4)],['Step at 1 ms',si(result.model.step[19],'V',4)]])
          :'<p>'+esc(result.why)+'</p>'}
       ${btn('draft:assemble','Open in bench','right','dg-primary',!result.valid)}
+      ${result.valid&&canExplore(drawingStatus(u).d)?btn('compare:open:drawing','Try a value','graph','dg-out'):''}
       <small>The bench keeps its own layout and inspections.</small>
     </div>
     <div class="sk-lines">${pieces||'<p>Choose a source to begin.</p>'}</div>
@@ -22324,37 +22535,73 @@ function sketchView(u){
  </div>`
 }
 
-// An optional home for first-time visitors. Each illustration is rendered
-// from a fresh example. Nothing replaces an open project until approved.
+// First contact with the actual simulator. A preview owns an isolated
+// project so changing a sensor here cannot edit an open design or record.
 const stories=[
- ['device','Design','Why did the flag go up','40 ms early?','Follow two sensors into a plant alarm. Compare its output with the goal, preview a change, then test it on new inputs.','Inspect the timing','graph'],
- ['build','Assemble','Can you move a lead','and keep the circuit?','Start with an LTspice filter. Place a lead in a different hole and see whether it still reaches the right connection.','Place the first lead','grid'],
- ['fault','Repair','Six leads are in.','Why do only five work?','Find a poor contact, replay the repair and check what happens when a second fault passes a steady voltage test.','Investigate the board','aperture']
+ ['device','Design','Plant alarm','Try a sensor','Plant alarm','See when a plant needs water. The flag should rise only when the soil is dry and the room is bright.','Open this design','board'],
+ ['build','Assemble','First circuit','Move a lead','One pin, five choices','Build a filter from an LTspice file. The five sockets in a column share a metal strip. Move the pin and watch the next cue follow.','Start assembly','grid'],
+ ['fault','Repair','Loose connection','Find a fault','Six leads. Five contacts.','A lead can sit in a socket without making a good connection. Find the loose one, then see what the next test reveals.','Inspect the fault','aperture']
 ]
-const previews=new Map()
-function storyArt(id){
- if(previews.has(id))return previews.get(id)
+function tableDevice(u){
  const s=createF('fern')
  openBG(s,'')
- const temp=fresh(s)
- let graphic='',caption=''
+ const temp=fresh(s),f=product(temp)
+ // The two toggles only change the illustrated stretch of the recording.
+ // A custom stimulus has no independent desired trace.
+ if(u.wet||u.shade){
+   const data=parseDriveF(starterCsvF(f.d),f.d),text=[csvColumnsF(f.d)]
+   for(const row of data.points){
+     const v=row.input.slice()
+     if(row.ms>=810&&row.ms<2210){
+        if(u.wet)v[0]=.70
+        if(u.shade)v[1]=.10
+     }
+     text.push([row.ms,...v].join(','))
+   }
+   loadDriveF(f,text.join('\n')+'\n','Plant alarm experiment')
+   setAtF(f,149)
+ }else exampleBG(f)
+ return temp
+}
+function homeStudy(u,id){
+ const temp=tableDevice(u)
  if(id==='device'){
-    temp.width=855;temp.height=401
-    graphic=artwork(temp)
-    const f=product(temp),r=target(f),j=r.errors[0],edge=edgeNear(r.trace,f.csv.rows,j)
-    caption=`<span>Flag rises <b>${edge.current} ms</b></span><span>Goal <b>${edge.target} ms</b></span>`
- }else{
-    launchStation(temp,id==='build'?'passive':'case')
-    const q=currentLab(temp)
-    if(id==='build'){q.tab='Assemble';labFocus(q,'R1.1')}
-    const ctx=assessedLab(q)
-    graphic=labMap(ctx).match(/<svg [\s\S]*?<\/svg>/)[0]
-    caption=id==='build'?`<span>Resistor <b>R1 · 10 kΩ</b></span><span>First pin <b>${ctx.w.plan.map['R1.1']}</b></span>`:
-     `<span>Occupied <b>${ctx.facts.occupied} / ${ctx.facts.n}</b></span><span>Good contacts <b>${ctx.facts.good} / ${ctx.facts.n}</b></span>`
+    temp.width=900;temp.height=452;temp.pose={yaw:-17,tilt:51,zoom:1.10}
+    const f=product(temp),q=pointNowF(f)
+    stateBG(f).labels=false
+    return {temp,art:artwork(temp),state:q.on?'Flag up':'Flag down',on:q.on,
+      detail:q.on?'Dry soil and enough light. Both conditions hold.':u.wet?'The soil is wet, so the alarm stays off.':'The soil is dry, but the alarm waits for daylight.',
+      data:['Soil '+unitF(f.d.lanes[0],q.drive[0]),'Light '+unitF(f.d.lanes[1],q.drive[1])]}
  }
- const html=`<div class="hs-drawing" aria-hidden="true">${graphic}</div><div class="hs-caption">${caption}</div>`
- previews.set(id,html)
- return html
+ launchStation(temp,id==='build'?'passive':'case')
+ const q=currentLab(temp)
+ if(id==='build'){
+    q.tab='Assemble'
+    editLab(q,'place');editLab(q,'place')
+    if(u.sideHole)editLab(q,'socket','E7')
+    else labFocus(q,'C1.1')
+ }else if(u.pinReview)labFocus(q,'R1.2')
+ const ctx=assessedLab(q),w=ctx.w
+ const art=labMap(ctx).match(/<svg [\s\S]*?<\/svg>/)[0]
+ if(id==='build')return {temp,art,state:u.sideHole?'Same connection':'Choose a socket',on:!!u.sideHole,
+    detail:u.sideHole?'E7 shares the strip with D7. The next pin moves to E9.':'C1 is the capacitor. Its first pin can also use E7.',
+    data:['C1 · 100 nF','Next '+w.plan.map[w.selected]]}
+ const k=w.selected,r=w.report.graph.status[k],h=w.report.graph.leads[k]
+ return {temp,art,state:r.state==='good'?'Good contact':'Poor contact',on:r.state==='good',
+   detail:r.state==='good'?'The second lead has good contact. Compare it with the other end.':'The first lead is occupied but has too much resistance.',
+   data:[k+' · '+h,si(r.r,'Ω',3)]}
+}
+function openTable(u){
+ const f=product(u)
+ if(!u.wet&&!u.shade&&!u.chat.length&&f.rev===1&&same(f.d,presetF('fern'))&&fernInputBG(f)&&!pendingEdit(u)&&inspect(f,u.build.wires).complete){
+    u.modal='';u.focus=u.drawer=u.collapsed=false
+    showView(u,'system');u.panel='guide';return
+ }
+ requireBG(!pendingEdit(u),'Finish or discard the preview in your design first.')
+ const changed=u.wet||u.shade
+ const incoming=product(tableDevice(u))
+ projectSwitch(u,incoming)
+ if(changed)say(u,'Your sensor choices are in the recording at 1.5 s. Select either signal to see what the controller receives.',[['Try inputs','inputs'],['See the circuit','page:Schematic']])
 }
 function enterStory(u,id){
  if(id==='device'){
@@ -22370,32 +22617,83 @@ function enterStory(u,id){
  const q=currentLab(u)
  if(id==='build'){
     q.tab='Assemble'
-    if(!Object.keys(q.core.w.placed).length)labFocus(q,'R1.1')
+    if(!Object.keys(q.core.w.placed).length){
+       if(u.sideHole){editLab(q,'place');editLab(q,'place');editLab(q,'socket','E7')}
+       else labFocus(q,'R1.1')
+    }
  }else if(assessedLab(q).facts.accepted)labAction(u,'restart')
 }
+function tableAction(u,id){
+ requireBG(u.modal==='start','Open the project table first.')
+ if(id==='studio')return openTable(u)
+ if(id==='propose'){
+    const s=u.idea?.trim()
+    requireBG(s,'Describe a device, or choose an example.')
+    u.ideaError=''
+    try{newIdea(u,s);ask(u,s)}
+    catch(err){u.ideaError=String(err.message||err)}
+    return
+ }
+ if(id==='fan'||id==='door'){
+    u.idea=id==='fan'?'A fan when the room gets above 28 °C':'Turn on a light when the door opens in the dark'
+    u.ideaError=''
+    return
+ }
+ requireBG(['wet','shade','sideHole','pinReview'].includes(id),'Use the listed controls.')
+ u[id]=!u[id]
+}
+function railArt(id){
+ const art={
+   device:'<g transform="rotate(-14 40 26)"><rect x="8" y="6" width="64" height="42" rx="4" fill="#185343"/><rect x="8" y="4" width="64" height="41" rx="4" fill="#257663"/><path d="M16 14h15l9 10h23M16 36h14l11-12V11h23M51 23v13h12" stroke="#65a993" stroke-width="1.7" fill="none"/><path d="M14 14h5m-5 21h5M61 14h5m-5 21h5" stroke="#122a26" stroke-width="9"/><path d="M14 14h5m-5 21h5M61 14h5m-5 21h5" stroke="#eec172" stroke-width="4" stroke-dasharray="2 1"/><rect x="22" y="12" width="15" height="6" rx="2" fill="#acdce2"/><path d="M25 12v6m4-6v6m4-6v6" stroke="#96452e" stroke-width="2"/><circle cx="46" cy="30" r="8" fill="#152a39"/><circle cx="46" cy="27" r="7" fill="#d2e1e5" stroke="#386069"/><path d="M42 23l8 8m0-8-8 8" stroke="#718389"/></g>',
+   build:'<g transform="rotate(-11 40 26)"><rect x="4" y="9" width="72" height="37" rx="5" fill="#849897"/><rect x="4" y="6" width="72" height="37" rx="5" fill="#fcfaf3" stroke="#c2c8c3"/><path d="M10 13h61m-61 8h61m-61 8h61m-61 8h61" stroke="#465652" stroke-dasharray="3 4.5" stroke-width="3"/><path d="M18 20v-5Q18 1 31 2H48Q62 2 62 14V30" fill="none" stroke="#ce5b34" stroke-width="4" stroke-linecap="round"/><path d="M26 29h22" stroke="#646565" stroke-width="2"/><rect x="30" y="25" width="14" height="8" rx="3" fill="#e3b465" stroke="#ab6a36"/></g>',
+   fault:'<g transform="rotate(-10 40 25)"><rect x="12" y="4" width="57" height="45" rx="7" fill="#253a3b"/><rect x="12" y="2" width="57" height="44" rx="6" fill="#e9b056"/><rect x="17" y="7" width="47" height="24" rx="4" fill="#142b2d"/><path d="M20 24h11l4-12 6 14 7-9 6 4h7" stroke="#a4edd0" stroke-width="2" fill="none"/><circle cx="57" cy="38" r="5" fill="#223636"/><path d="M19 38h17" stroke="#764b1d" stroke-width="5" stroke-dasharray="2 2"/></g>'
+ }
+ return `<svg viewBox="0 0 80 52" width="76" height="50" aria-hidden="true">${art[id]}</svg>`
+}
 function studioHome(u){
- const step=stories.find(v=>v[0]===u.story)||stories[0]
- const [id,,a,b,desc,call,symbol]=step
- const f=product(u)
- return `<div class="hs-home">
-  <div class="hs-top">${brand}<strong>BenchGuide</strong><span class="hs-local">Offline simulator</span><span class="dg-grow"></span>${btn('open','Open file','folder','dg-out')}${mini('close','x','Close start screen')}</div>
-  <div class="hs-in" data-scroll="modal:start">
-   <div class="hs-tabs" role="group" aria-label="Choose an activity">${stories.map(([k,title],i)=>`<button type="button" aria-pressed="${id===k}" data-do="story:${k}"><span>0${i+1}</span> ${title}</button>`).join('')}</div>
-   <div class="hs-hero">
-    <div class="hs-headline">
-     <h2 id="dg-title">${esc(a)} <span>${esc(b)}</span></h2>
-     <p>${esc(desc)}</p>
-     ${btn('begin:'+id,call,symbol,'dg-primary')}
-    </div>
-    <div class="hs-image ${id}">${storyArt(id)}</div>
+ const story=stories.find(q=>q[0]===u.story)||stories[0]
+ const [id,category,,hint,title,desc,cta,sym]=story
+ const device=id==='device',build=id==='build',v=homeStudy(u,id)
+ // Defs inside a preview must never change the artwork beneath it.
+ const art=v.art.replace(/(?:id="|url\(#|(?:xlink:)?href="#)([\w:-]+)/g,(s,key)=>s.slice(0,-key.length)+'hs-'+key).replace(/ data-aim="[^"]*"/g,'')
+ const toggles=device?[['wet',u.wet?'Dry the soil':'Water the soil'],['shade',u.shade?'Let in light':'Block the light']]:
+   build?[['sideHole',u.sideHole?'Try D7 instead':'Try E7 instead']]:[['pinReview',u.pinReview?'Check first lead':'Check other lead']]
+ const circuit=!!currentLab(u)
+ const active=product(u)
+ const continuing=active.rev>1||u.older.length||u.chat.length||pendingEdit(u)
+ return `<div class="hs-home" data-scroll="modal:start">
+   <header class="hs-top">
+      <div class="hs-word">${brand}<strong>BenchGuide</strong></div>
+      <span class="hs-sim"><i></i> Local simulation</span><span class="dg-grow"></span>
+      ${btn('open','Open file','folder','hs-file')}${btn('sketch','Draw a circuit','edit','hs-draw')}${btn('close',continuing?'Resume design':'Designer','right','hs-editor')}
+   </header>
+   <div class="hs-in">
+     <div class="hs-hero">
+      <div class="hs-intro">
+       <div class="hs-index"><span>0${stories.indexOf(story)+1}</span><span>${category}</span>${hint}</div>
+       <h2 id="dg-title">${esc(title)}<span>${device?'.':''}</span></h2>
+       <p>${esc(desc)}</p>
+       <div class="hs-enter">${btn(device?'table:studio':'begin:'+id,build&&u.sideHole?'Continue assembly':cta,'right','hs-go')}
+       ${device?btn('begin:device','Inspect timing','graph','hs-more'):build?btn('lab:open','Import a circuit','folder','hs-more'):btn('monitor','Station monitor','graph','hs-more')}</div>
+      </div>
+      <div class="hs-stage ${id}">
+       <div class="hs-pad" aria-hidden="true"></div>
+       <div class="hs-instrument"><span class="hs-power ${v.on?'lit':''}"><i></i>${esc(v.state)}</span><span>${esc(v.data.join('  /  '))}</span></div>
+       <div class="hs-drawing" aria-hidden="true">${art}</div>
+       <div class="hs-touch">${toggles.map(([k,label])=>btn('table:'+k,label,device?'':'pin',on(u[k]))).join('')}</div>
+       <div class="hs-change" role="status">${esc(v.detail)}</div>
+      </div>
+     </div>
+     <div class="hs-tabs" role="group" aria-label="Explore the examples">${stories.map(([k,c,n,l],i)=>`<button type="button" data-do="story:${k}" aria-pressed="${k===id}"><span class="hs-icon">${railArt(k)}</span><span><small>0${i+1} · ${c}</small>${n}</span>${icon(k===id?'check':'next',16)}</button>`).join('')}</div>
+     <div class="hs-start">
+        <div><h3>Start your own project</h3><p>Describe a device with one or two sensors.</p></div>
+        <div class="hs-new"><div class="hs-prompt">${inp('idea','Describe your device',u.idea||'','maxlength="200" placeholder="A fan when the room gets above 28 °C"')}${btn('table:propose','Preview','right','hs-send')}</div>
+        ${u.ideaError?`<div class="hs-try" role="alert"><p>${esc(u.ideaError)}</p>${btn('table:fan','Try a fan','tune')}${btn('table:door','Try a door light','graph')}</div>`:''}
+        <div class="hs-hints">${btn('new','All examples','grid')}${btn('lab:open','Import LTspice or SPICE','folder')}${btn('sketch','Draw','edit','hs-small')}${btn('lab:drawer',circuit?'Open circuits':'Circuit bench','aperture')}</div>
+        </div>
+     </div>
+     <div class="hs-end"><span>Runs in your browser · No hardware needed</span>${btn('tools','All tools','grid')}</div>
    </div>
-   <div class="hs-options">
-    <button type="button" data-do="new">${icon('plus',21)}<span>Start a project<small>Describe a device or choose an example</small></span>${icon('next')}</button>
-    <button type="button" data-do="lab:open">${icon('folder',21)}<span>Bring a circuit<small>LTspice, SPICE or a KiCad netlist</small></span>${icon('next')}</button>
-    <button type="button" data-do="lab:drawer">${icon('aperture',21)}<span>Open the bench<small>Practice assembly or review AD2 data</small></span>${icon('next')}</button>
-   </div>
-   <div class="hs-bottom">${btn('close','Return to '+f.d.name,'left','dg-flat')}<span>Simulation only · No hardware is connected</span></div>
-  </div>
  </div>`
 }
 
@@ -22718,7 +23016,7 @@ function newStation(key,core,title,demo='',tab='Plan'){
  }
  return {key,core,title,demo,tab,sketch,pick:null,scene:false,
    mode:'step',index:19,net:'',viz:'pins',suppress:false,
-   angle:{yaw:-17,tilt:51,zoom:1},received:null}
+   angle:{yaw:-17,tilt:51,zoom:1.045},received:null}
 }
 function launchStation(u,name){
  const root=contextLab(u)
@@ -22927,7 +23225,7 @@ function labAction(u,task,arg){
  if(task==='tester'){
     launchStation(u,'passive')
     const q=currentLab(u),w=q.core.w
-    if(!w.readOnly&&!Object.keys(w.placed).length){editLab(q,'fill');inspectLab(q)}
+    if(!w.readOnly&&w.rev===1&&!w.conflict&&!Object.keys(w.placed).length){editLab(q,'fill');inspectLab(q)}
     q.tab='Tester';u.top=true;return
  }
  if(task==='launch'){launchStation(u,arg);return}
@@ -23188,6 +23486,398 @@ function probePanel(u){
     <p>This is a linear model. No physical calibration, switch timing or contact is qualified by the comparison. The study leaves every observation unchanged.</p>
    </details>
    ${btn('probe:export','Save seven frequencies','save','dg-out')}`
+}
+
+// A sandbox for one controlled substitution. Both curves use the same
+// receiver and source. No observation is reassigned to the alternative.
+const preferredValues=[1,1.2,1.5,1.8,2.2,2.7,3.3,3.9,4.7,5.6,6.8,8.2]
+const canExplore=d=>d.canSim&&!d.acPractice&&d.parts.some(p=>'RCL'.includes(p.kind))
+function exploreSource(u,where){
+ if(where==='drawing'){
+    const src=drawingStatus(u)
+    requireBG(src.valid,src.why||'Finish the drawing first.')
+    return {d:src.d,label:src.d.name,ref:ink(u).ref,plan:src.plan,load:defaultLoad,doc:clone(ink(u).edit.doc),binding:src.stamp}
+ }
+ requireBG(where==='bench'&&u.lab?.active,'Open a circuit first.')
+ const {q,w,part,facts,raw,waiting}=assessedLab(currentLab(u))
+ requireBG(!waiting,'The previous readings expired. Complete the recheck first.')
+ const recorded=!!(facts.current&&validLoad(raw?.load||{}))
+ const load=recorded?Object.fromEntries(Object.keys(defaultLoad).map(k=>[k,raw.load[k]])):defaultLoad
+ return {d:w.d,label:q.title,ref:part.ref,plan:w.plan,load,recorded,doc:q.sketch,
+    binding:stampF([q.key,w.rev,w.d.normalized,w.d.out,w.plan.map,load,facts.id,facts.current])}
+}
+function numericTrial(p,value){
+ const v=Number(value.toPrecision(11))
+ requireBG(finite(v)&&v>=1e-15&&v<=1e12&&'RCL'.includes(p.kind),'Choose a positive component value in the supported range.')
+ return v
+}
+function passives(d){return d.parts.filter(p=>'RCL'.includes(p.kind))}
+function trialSettings(p){
+ const list=[],s=Math.floor(Math.log10(p.value))
+ for(let decades=s-1;decades<=s+1;decades++)for(const n of preferredValues){
+    const v=Number((n*10**decades).toPrecision(11))
+    if(v>=1e-15&&v<=1e12&&v>=p.value*.099999999&&v<=p.value*10.0000001)list.push(v)
+ }
+ return [...new Set([numericTrial(p,p.value),...list])].sort((a,b)=>a-b)
+}
+function studyResponse(d,load,node){
+ requireBG(canExplore(d)&&d.nets.includes(node)&&node!=='0','Choose a modeled signal away from ground.')
+ const m=prediction({...d,out:node},load)
+ const a=d.parts.find(p=>p.kind==='V').value
+ const response={dc:m.dc[0],step:m.step,hz:tones.slice(),gain:m.db.map(z=>z-20*Math.log10(a)),phase:m.phase}
+ requireBG([response.dc,...response.step,...response.gain,...response.phase].every(finite),'The model is unresolved at one of the requested points.')
+ // A very low level cannot support a meaningful phase reading.
+ for(let i=0;i<m.db.length;i++)if(m.db[i]<=-220||response.gain[i]<-160)response.phase[i]=null
+ return response
+}
+function oneSample(d,load,node){
+ const sys=loadedModel({...d,out:node},load)
+ return stepD(sys,50e-6,20).out[19]
+}
+function componentSearch(d,load,node,ref,target){
+ const p=passives(d).find(p=>p.ref===ref)
+ requireBG(p&&canExplore(d)&&node!=='0'&&d.nets.includes(node)&&node!==d.parts.find(k=>k.kind==='V').nets[0],'Choose an internal node or the output.')
+ requireBG(finite(target)&&Math.abs(target)<=10,'Enter a target between −10 and 10 V for the model.')
+ const parts=d.parts.filter(k=>k.tol>0)
+ requireBG(parts.length<=5,'Automatic selection supports five varying parts. Try a value directly instead.')
+ const tested=trialSettings(p)
+ requireBG(Math.abs(numericTrial(p,p.value)-p.value)<=4*Number.EPSILON*Math.abs(p.value),'The original value exceeds the search precision. Try a value explicitly.')
+ const diff=q=>Math.abs(q.nominal-target)
+ const sorted=tested.map(value=>{
+    const nominal=oneSample(withValues(d,{[ref]:value}),load,node)
+    return {value,nominal}
+ }).sort((a,b)=>diff(a)-diff(b)||Math.abs(Math.log(a.value/p.value))-Math.abs(Math.log(b.value/p.value))||a.value-b.value)
+ const shortlist=sorted.slice(0,4),base=sorted.find(q=>q.value===numericTrial(p,p.value))
+ if(!shortlist.includes(base))shortlist.push(base)
+ const corners=2**parts.length
+ for(const q of shortlist){
+    const sampled=[q.nominal]
+    for(let mask=0;mask<corners;mask++){
+       const changes=Object.fromEntries(parts.map((t,j)=>[t.ref,(t.ref===ref?q.value:t.value)*(1+((mask>>j)&1?1:-1)*t.tol)]))
+       sampled.push(oneSample(withValues(d,changes),load,node))
+    }
+    q.range=[Math.min(...sampled),Math.max(...sampled)]
+    q.error=Math.max(...q.range.map(x=>Math.abs(x-target)))
+ }
+ shortlist.sort((a,b)=>a.error-b.error||diff(a)-diff(b)||Number(b===base)-Number(a===base)||a.value-b.value)
+ return {target,ref,node,choices:tested.length,corners,shortlist}
+}
+function studyModel(src,ref,node,value){
+ const {d,load}=src,part=passives(d).find(p=>p.ref===ref)
+ requireBG(part,'Choose a resistor, capacitor or inductor.')
+ value=numericTrial(part,value)
+ const next=withValues(d,{[part.ref]:value})
+ const before=studyResponse(d,load,node),after=studyResponse(next,load,node)
+ return {part,node,value,before,after}
+}
+function setExperiment(v,ref,node,value){
+ const m=studyModel(v.source,ref,node,value)
+ v.m=m;v.text=partValue({...m.part,value:m.value})
+ // Display-only engineering prefixes can lose precision. Preserve the
+ // exact number when a value cannot be round-tripped through the editor.
+ try{if(inkValue({tool:m.part.kind,value:v.text})!==m.value)v.text=String(m.value)}
+ catch{v.text=String(m.value)}
+ v.fit=null
+}
+function compareOpen(u,where){
+ const from=where==='drawing'?'drawing':'bench'
+ const source=exploreSource(u,from),d=source.d
+ requireBG(canExplore(d),'Choose a single grounded DC input, a passive part and a separate output.')
+ const choices=passives(d),p=choices.find(p=>p.ref===source.ref)||choices[0]
+ const v={from,source,index:19,mode:'step',goal:'0.35',fit:null}
+ const settings=trialSettings(p)
+ const value=settings.filter(n=>n!==numericTrial(p,p.value)).sort((a,b)=>Math.abs(Math.log(a/p.value/2.2))-Math.abs(Math.log(b/p.value/2.2)))[0]
+ requireBG(value,'No alternative in the model range.')
+ setExperiment(v,p.ref,d.out,value)
+ v.goal=String(Number(v.m.after.step[19].toPrecision(2)))
+ if(Math.abs(v.m.after.step[19])>10)v.goal='1'
+ u.comparison=v;u.modal='experiment';u.running=false
+}
+function comparisonData(v){
+ const {m,fit,source}=v
+ return {format:'BenchGuide-comparison-1',model:'Buffered receiver at each strip',simulation:true,hardware:false,
+     source:source.d.normalized,output:source.d.out,receiver:{...source.load},receiverFromRecord:!!source.recorded,
+     sourceVolts:source.d.parts.find(p=>p.kind==='V').value,intervalSeconds:50e-6,firstSampleSeconds:50e-6,
+     unit:{step:'V',dc:'V',gain:'dB relative to the source',phase:'degrees',value:({R:'ohm',L:'H',C:'F'})[m.part.kind]},
+     part:m.part.ref,original:m.part.value,proposed:m.value,node:m.node,before:m.before,after:m.after,search:fit}
+}
+function experimentCopy(u,v){
+ const {d,doc}=v.source,{part,value}=v.m
+ requireBG(value!==numericTrial(part,part.value),'Try a different value to build a variation.')
+ const proposed=withValues(d,{[part.ref]:value}),deck=writeDesign(proposed.parts)+'\n'
+ const core=createE(),project=initial()
+ openFileD(project,deck,'variation.cir',d.out)
+ const w=project.w
+ const shape=p=>[p.ref,p.kind,p.nets,p.polar,p.tol,!!p.acOnly]
+ requireBG(w.d.out===d.out&&w.d.normalized===proposed.parts.map(netlistLine).join('\n')&&w.d.parts.length===d.parts.length&&
+   w.d.parts.every((p,i)=>same(shape(p),shape(d.parts[i]))&&Math.abs(p.value-proposed.parts[i].value)<=4*Number.EPSILON*Math.abs(p.value))&&provePlan(w.d,w.plan.map),
+   'This circuit needs a more precise export. No new layout was created.')
+ let drawing=null
+ if(doc){
+    drawing=clone(doc)
+    const p=drawing.pieces.find(p=>p.ref===part.ref)
+    requireBG(p,'The source drawing changed.')
+    p.value=value
+    requireBG(compileGrid(drawing).normalized===w.d.normalized,'The new drawing did not preserve the circuit.')
+ }
+ startBenchE(core,project)
+ const name=part.ref+' · '+partValue({...part,value})+' · variation'
+ const q=newStation('file-'+ ++contextLab(u).seq,core,name,'','Assemble')
+ if(drawing){q.sketch=drawing;core.drawing=clone(drawing)}
+ labFocus(q,part.ref+'.1')
+ openStation(u,q)
+ u.notice='A new plan is ready. The original circuit keeps its own readings.'
+}
+function experimentOp(u,op,arg){
+ if(op==='open')return compareOpen(u,arg)
+ const v=u.comparison
+ requireBG(u.modal==='experiment'&&v&&v.source.binding===exploreSource(u,v.from).binding,'Reopen the comparison for this circuit.')
+ const {m,source}=v,p=m.part,d=source.d
+ if(op==='back'){u.modal=v.from==='drawing'?'sketch':'';return}
+ if(op==='mode'){
+    requireBG(['step','gain','phase'].includes(arg),'Choose a trace.')
+    v.mode=arg;v.index=arg==='step'?19:2;return
+ }
+ if(op==='sample'){
+    requireBG(Number.isInteger(Number(arg))&&Number(arg)>=0&&Number(arg)<m.before[v.mode].length,'Choose an existing sample.')
+    v.index=+arg;return
+ }
+ if(op==='part'){
+    const newPart=passives(d).find(k=>k.ref===arg)
+    requireBG(newPart,'Choose a modeled part.')
+    const settings=trialSettings(newPart).filter(z=>z!==numericTrial(newPart,newPart.value))
+    const value=settings.sort((a,b)=>Math.abs(Math.log(a/newPart.value/2.2))-Math.abs(Math.log(b/newPart.value/2.2)))[0]
+    setExperiment(v,arg,m.node,value);return
+ }
+ if(op==='net'){
+    const node=d.nets[Number(arg)]
+    requireBG(node&&node!=='0'&&node!==d.parts.find(k=>k.kind==='V').nets[0],'Choose an internal node or the output.')
+    setExperiment(v,p.ref,node,m.value);return
+ }
+ if(op==='value'){setExperiment(v,p.ref,m.node,inkValue({tool:p.kind,value:v.text}));return}
+ if(op==='preset'){
+    const value=trialSettings(p)[Number(arg)]
+    requireBG(finite(value),'Choose an available value.')
+    setExperiment(v,p.ref,m.node,value);return
+ }
+ if(op==='fit'){
+    const text=v.goal.trim().replace(/\s*V$/i,'')
+    requireBG(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d{1,3})?$/i.test(text),'Enter a voltage, such as 0.35.')
+    const fit=componentSearch(d,source.load,m.node,p.ref,Number(text))
+    setExperiment(v,p.ref,m.node,fit.shortlist[0].value)
+    v.fit=fit;v.mode='step';v.index=19;return
+ }
+ if(['copy','adopt','export'].includes(op)){
+    requireBG(inkValue({tool:p.kind,value:v.text})===m.value,'Choose Try value to preview the typed value first.')
+    if(v.fit)requireBG(Number(v.goal.trim().replace(/\s*V$/i,''))===v.fit.target,'Choose Find a value to review your new target first.')
+ }
+ if(op==='export')return {file:{filename:'benchguide-comparison.json',body:JSON.stringify(comparisonData(v),null,2)+'\n',mime:'application/json'}}
+ if(op==='copy')return experimentCopy(u,v)
+ if(op==='adopt'){
+    requireBG(v.from==='drawing','Open the drawing to update it.')
+    const doc=clone(ink(u).edit.doc)
+    const part=doc.pieces.find(k=>k.ref===p.ref)
+    part.value=m.value
+    checkDrawing(doc);compileGrid(doc)
+    replaceDrawing(u,doc);setInk(ink(u),part.kind,part);u.modal='sketch';return
+ }
+ throw Error('Choose a comparison control.')
+}
+
+// Recognize only an unambiguous chain with zero or one return branch
+// per node. A more general netlist gets the pin view, never invented wire.
+function unwrapChain(d){
+ if(!canExplore(d))return null
+ const v=d.parts.find(p=>p.kind==='V')
+ const left=new Set(d.parts.filter(p=>p!==v)),chain=[{node:v.nets[0],shunt:v}]
+ while(left.size&&chain.length<=5){
+    const row=chain.at(-1),connected=[...left].filter(p=>p.nets.includes(row.node))
+    if(!connected.length)return null
+    for(const p of connected){
+       const m=p.nets
+       if(p.kind==='E'){
+          if(m[1]!=='0'||m[2]!==row.node||m[3]!=='0'||row.next)return null
+          row.next=p
+       }else if(m.includes('0')){
+          if(row.shunt)return null
+          row.shunt=p
+       }else{
+          if(row.next)return null
+          row.next=p
+       }
+       left.delete(p)
+    }
+    if(!row.next)break
+    const m=row.next.nets,node=m[0]===row.node?m[1]:m[0]
+    if(chain.some(k=>k.node===node))return null
+    chain.push({node})
+ }
+ return left.size||chain.length<2||chain.length>5?null:chain
+}
+function pathDiagram(d,focus,active,compare=false){
+ const chain=unwrapChain(d)
+ if(!chain)return ''
+ const w=Math.max(520,chain.length*178+48),h=187,g=new Canvas(w),elements=[]
+ const x=i=>67+(w-164)*i/(chain.length-1)
+ const ink='#36544d',selected='#096749'
+ function symbol(p,a,b,vertical,reverse=false){
+    const pass='RCL'.includes(p.kind),chosen=p.ref===focus,c=chosen?selected:ink
+    if(chosen)g.rect(a-(vertical?24:50),b-(vertical?33:19),vertical?48:100,vertical?66:38,'#c1e6d3',10,'#4e9880',1)
+    g.add(`<g transform="translate(${a} ${b}) rotate(${(vertical?90:0)+(reverse?180:0)})" stroke-linejoin="round" stroke-linecap="round">`)
+    if(p.kind==='V'){
+       g.circle(0,0,19,'#fcfcf8',ink,2)
+       g.path('M-12 0h8 M-8-4v8 M8-4v8',ink,2)
+    }
+    if(p.kind==='R')g.path('M-26 0h5l4-8 7 16 7-16 7 16 7-16 7 16 4-8h4',c,2.45)
+    if(p.kind==='C'){
+       g.path('M-25 0H-5 M-5-14V14 M5-14V14 M5 0H25',c,2.45)
+       if(p.polar)g.path('M-19-9h8 M-15-13v8',c,1.7)
+    }
+    if(p.kind==='L')g.path('M-25 0h5a5 8 0 0 1 10 0 5 8 0 0 1 10 0 5 8 0 0 1 10 0 5 8 0 0 1 10 0h5',c,2.25)
+    if(p.kind==='E'){
+       g.path('M-23-20V20L23 0Z',c,2,'#e1e9e3')
+       g.mid(-8,5,'×'+Number(p.value.toPrecision(3)),11,c,650,true)
+    }
+    endE(g)
+    if(vertical){
+       g.label(a+30,b-2,p.ref,14,c,670,'start',true)
+       g.label(a+30,b+16,partValue(p),12,ink,480,'start',true)
+    }else g.mid(a,b+35,p.ref+'  '+(p.kind==='E'?'ideal':partValue(p)),13,c,650,true)
+    const cmd=compare?'compare:part:'+p.ref:'lab:select:'+p.ref+'.1'
+    const name=(compare?'Try a different value for ':'Select ')+p.ref+', '+partValue(p)
+    if(!compare||pass)elements.push(`<button aria-label="${quote(name)}" aria-pressed="${chosen}" type="button" data-do="${quote(cmd)}" style="left:${100*(a-(vertical?25:55))/w}%;top:${100*(b-(vertical?34:22))/h}%;width:${100*104/w}%;height:${100*65/h}%"></button>`)
+ }
+ for(const [i,r] of chain.entries()){
+    const a=x(i),b=x(i+1),m=(a+b)/2
+    const c=active===r.node?selected:ink
+    if(r.next){
+       const gap=r.next.kind==='E'?23:25
+       g.line(a,54,m-gap,54,c,2)
+       g.line(m+gap,54,b,54,ink,2)
+       symbol(r.next,m,54,false,r.next.nets[1]===r.node&&r.next.kind!=='E')
+    }
+    if(r.shunt){
+       const p=r.shunt,t=p.kind==='V'?19:25
+       g.line(a,54,a,109-t,c,2)
+       g.line(a,109+t,a,158,ink,2)
+       g.path(`M${a-14} 158h28m-23 6h18m-13 6h8`,ink,2.1)
+       symbol(p,a,109,true,p.nets[0]==='0')
+    }
+    g.rect(a-47,10,94,28,active===r.node?selected:'#d7e4de',8)
+    g.mid(a,29,r.node.length>11?r.node.slice(0,9)+'…':r.node,13,active===r.node?'#ffffff':ink,620,true)
+    g.line(a,38,a,54,c,1.6)
+    g.circle(a,54,4,c)
+    const cmd=compare?'compare:net:'+d.nets.indexOf(r.node):'lab:net:'+r.node
+    if(!compare||i>0)elements.push(`<button type="button" data-do="${quote(cmd)}" aria-pressed="${active===r.node}" aria-label="${quote('Trace '+r.node)}" style="left:${100*(a-47)/w}%;top:5%;width:${100*94/w}%;height:18%"></button>`)
+ }
+ return `<div class="cp-map" data-scroll-x="${compare?'compare':'plan'}-diagram"><div style="min-width:${Math.round(w*.76)}px;aspect-ratio:${w}/${h};max-width:${w}px">${stage(g,w,h,compare?'variant':'plan')}${elements.join('')}</div></div>`
+}
+function experimentUnits(v){return v.mode==='step'?'V':v.mode==='gain'?'dB':'°'}
+function experimentTime(v,n=v.index){
+ return v.mode==='step'?Number(((n+1)*.05).toFixed(2))+' ms':si(tones[n],'Hz',3)
+}
+function experimentReadout(v,spoken=false){
+ const {before,after}=v.m,values=[before[v.mode][v.index],after[v.mode][v.index]]
+ const delta=values.includes(null)?null:v.mode==='phase'?radDiff(values[1],values[0]):values[1]-values[0]
+ const format=n=>n==null?'Too small':v.mode==='step'?si(n,'V',4):round(n,3)+' '+experimentUnits(v)
+ const rows=[['Original',format(values[0])],['Proposed',format(values[1])],['Change',delta==null?'Unknown':(delta>0?'+':'')+format(delta)]]
+ if(spoken)return experimentTime(v)+'. '+rows.map(row=>row.join(' ')).join('. ')
+ return rows.map(([k,val])=>`<div><small>${k}</small><b>${esc(val)}</b></div>`).join('')
+}
+function experimentChart(v,small){
+ const h=small?190:216,w=small?362:650,g=new Canvas(w)
+ const {mode,index:i}=v,rows=[v.m.before[mode],v.m.after[mode]]
+ const axis=mode==='step',goal=axis?v.fit?.target:null
+ const values=rows.flat().filter(finite)
+ if(finite(goal))values.push(goal)
+ if(axis||!values.length)values.push(0)
+ const low=Math.min(...values),high=Math.max(...values),span=Math.max(high-low,Math.abs(high)*.1,.001)
+ const lo=low-span*.1,hi=high+span*.13
+ const left=small?58:69,right=w-(small?18:25),base=h-31
+ const x=t=>left+(right-left)*(axis?t/59:Math.log10(tones[t]/10)/3)
+ const y=a=>base-(a-lo)/(hi-lo)*(base-14)
+ for(let j=0;j<=4;j++){
+    const a=low+(high===low?span*(j-2)*.05:(high-low)*j/4)
+    g.line(left,y(a),right,y(a),'#435249',.85,'4 4')
+    g.label(left-8,y(a)+4,Number(a.toPrecision(3)),11,dim,470,'end',true)
+ }
+ for(let j of axis?small?[0,19,39,59]:[0,9,19,29,39,49,59]:small?[0,2,4,6]:[0,1,2,3,4,5,6]){
+    g.line(x(j),11,x(j),base,'#3a4845',1,'4 4')
+    g.mid(clip(x(j),40,w-32),h-10,experimentTime(v,j),11.5,dim,460,true)
+ }
+ if(finite(goal))g.line(left,y(goal),right,y(goal),orange,1.25,'3 3')
+ for(const [j,row] of rows.entries()){
+    let path='',pen=false
+    for(const [n,a] of row.entries()){
+       if(!finite(a)){pen=false;continue}
+       if(mode==='phase'&&n&&Math.abs(a-row[n-1])>180)pen=false
+       path+=(pen?'L':'M')+round(x(n))+' '+round(y(a));pen=true
+    }
+    if(path)g.path(path,j?green:light,j?2.8:1.85,'none',j?'':'6 5')
+    if(!axis)for(let t=0;t<row.length;t++)if(finite(row[t]))g.circle(x(t),y(row[t]),3.4,j?green:light,'#12201c',1)
+ }
+ g.line(x(i),8,x(i),base,orange,1.4)
+ for(const [j,row] of rows.entries())if(finite(row[i]))g.circle(x(i),y(row[i]),5,j?green:light,'#10211c',2)
+ g.mid(20,11,experimentUnits(v),11.5,dim,500,true)
+ return stage(g,w,h,'experiment')
+}
+function experimentExplanation(v){
+ const {before:a,after:b,part:p,value}=v.m,up=value>p.value
+ const delta=b.step[19]-a.step[19]
+ const absolute=Math.abs(delta)
+ let text=absolute<.00005?'The two predictions are almost the same at 1 ms.':`At 1 ms, the signal is ${si(absolute,'V',3)} ${delta<0?'lower':'higher'}.`
+ const d=v.source.d,chain=unwrapChain(d)
+ if(chain?.length===2&&chain[0].next.kind==='R'&&chain[1].shunt?.kind==='C'&&value!==p.value){
+    const reason=p.kind==='R'?(up?'More resistance limits the charging current.':'Less resistance lets the capacitor charge faster.'):
+      up?'A larger capacitor needs more charge to reach the same voltage.':'A smaller capacitor needs less charge to reach the same voltage.'
+    text=reason+' '+text
+ }
+ if(absolute>.01&&Math.abs(a.dc-b.dc)<.001)text+=' The steady voltage changes by less than 1 mV.'
+ return text
+}
+function experimentPanel(u){
+ const v=u.comparison,{source,m,fit}=v,{d,plan}=source,p=m.part,part={...p,value:m.value}
+ const samples=m.before[v.mode],positions=pinsOf(p).map(k=>plan.map[k])
+ const settings=trialSettings(p),i=settings.indexOf(numericTrial(p,p.value))
+ const indices=[i-4,i-1,i,i+1,i+4].filter(n=>settings[n]!=null)
+ const netList=d.nets.map((node,j)=>node==='0'||node===d.parts.find(t=>t.kind==='V').nets[0]?'':btn('compare:net:'+j,node,'',on(node===m.node))).join('')
+ const vary=d.parts.filter(t=>t.tol>0)
+ const back=v.from==='drawing'?'Drawing':'Bench'
+ const rules=fit?`<div class="cp-answer" role="status">${line(partValue(part)+' at 1 ms','check')}<p>${si(fit.shortlist[0].range[0],'V',4)} to ${si(fit.shortlist[0].range[1],'V',4)} across ${fit.corners} tolerance combinations and the nominal values. Target ${si(fit.target,'V',4)}.</p>
+ <details><summary>How it was picked</summary><p>${fit.choices} nominal values near the original. The four closest and the original were retested with each part at both tolerance limits. We minimized the largest voltage error in these samples. Intermediate settings may differ.</p>
+ ${pairs(fit.shortlist.map(t=>[partValue({...p,value:t.value}),'max. error '+si(t.error,'V',3)]))}</details></div>`:''
+ return `<div class="cp-intro">${btn('compare:back',back,'left','dg-out')}<b>${esc(source.label)}</b><span class="dg-grow"></span><span>Simulation only</span></div>
+ <div class="cp-layout">
+  <div class="cp-main">
+   <div class="cp-bar">${line('Signal at '+m.node,'graph')}<div class="dg-seg">${[['step','Step'],['gain','Gain'],['phase','Phase']].map(([k,n])=>btn('compare:mode:'+k,n,'',on(v.mode===k))).join('')}</div></div>
+   <div class="cp-chart">
+    ${experimentChart(v,u.narrow)}
+    <label class="lb-scrub"><span>${esc(experimentTime(v))}</span><input aria-label="Comparison sample" aria-valuetext="${quote(experimentReadout(v,true))}" data-range="compare" type="range" min="0" max="${samples.length-1}" value="${v.index}"></label>
+   </div>
+   <div class="cp-read">${experimentReadout(v)}</div>
+   <p class="cp-teach" role="status">${esc(experimentExplanation(v))}</p>
+   ${pathDiagram(d,p.ref,m.node,true)}
+   <div class="cp-nets">${d.nets.length>3?'Compare at '+netList:''}</div>
+  </div>
+  <div class="cp-shelf">
+    ${line('Try a different value','tune')}
+    <div class="cp-choices">${passives(d).map(t=>btn('compare:part:'+t.ref,t.ref,t.kind==='R'?'res':t.kind==='C'?'cap':'axis',on(p.ref===t.ref)+' dg-out')).join('')}</div>
+    <div class="cp-diff"><b>${esc(p.ref)}</b> ${esc(partValue(p))} ${icon('right',15)} <strong>${esc(partValue(part))}</strong></div>
+    <div class="cp-field">${inp('comparison','Proposed '+p.ref+' value',v.text,'maxlength="24" spellcheck="false"')}${btn('compare:value','Try value','','dg-out')}</div>
+    <div class="cp-choices cp-options">${indices.map(n=>btn('compare:preset:'+n,partValue({...p,value:settings[n]}),'',on(settings[n]===part.value))).join('')}</div>
+    ${vary.length<=5?`<label for="cp-target">Or choose a voltage at 1 ms</label><div class="cp-field">${inp('compareGoal','Target in volts',v.goal,'id="cp-target" maxlength="14" inputmode="decimal"')}${btn('compare:fit','Find a value','aperture','dg-out')}</div><small>In volts · searches nearby standard values</small>${rules}`:'<small>Automatic search supports up to five varying parts.</small>'}
+    <div class="cp-commit">${btn('compare:copy','Build a separate copy','grid','dg-primary',m.value===numericTrial(p,p.value))}
+      <small>${esc(p.ref)} · ${esc(positions.join(' → '))} in this plan. The copy starts with empty sockets and no readings.</small>
+      ${v.from==='drawing'?btn('compare:adopt','Use in drawing','edit','dg-out',m.value===numericTrial(p,p.value)):''}
+      ${btn('compare:export','Save comparison','save','dg-light')}
+    </div>
+  </div>
+ </div>
+ <details><summary>Model, component limits and units</summary>
+ <p>${source.recorded?'Using the receiver load from the current survey.':'Using the standard buffered receiver.'} These are predictions at the receiver, with a load at every strip. The curves use the intended circuit and nominal part values. A copy uses the standard load until it receives its own record.</p>
+ <p>The step starts at zero and uses a ${si(d.parts.find(t=>t.kind==='V').value,'V')} source. The first sample is at 50 µs. Gain compares the output with the source. Seven separate frequencies are connected with guide lines. The phase display omits very small responses.</p>
+ ${pairs([['Series resistance',si(source.load.series,'Ω')],['Input resistance',si(source.load.rin,'Ω')],['Input capacitance',si(source.load.cin,'F')],['Stray capacitance',si(source.load.stray,'F')],...vary.map(t=>[t.ref+' tolerance','±'+round(t.tol*100,2)+'%'])])}
+ <p>The proposed change is a model. Check component availability, ratings, pin spacing and real performance separately.</p></details>`
 }
 
 // Read-only Rev D station. This transient view owns no instrument, source or
@@ -23551,6 +24241,15 @@ function labMap(ctx){
     g.circle(x,y,18,'none',pen,3)
     if(sign){g.circle(x+12,y-13,8,pen,'#ffffff',1.4);g.mid(x+12,y-13,sign,12,'#fff',700)}
  }
+ if(loc&&!observed&&!actual[lead]&&!w.conflict&&!probes.length){
+    // A hollow outline represents a suggestion. It is never part of the
+    // observation map, and it never occupies a hole in the electrical model.
+    const [x,y]=at(loc)
+    const tip=cue%2?'−':'+',label=loc+(part.polar?' '+tip:'')
+    g.rect(x-24,23,48,31,'#074938',8,'#e6fff1',1.7)
+    g.mid(x,43,label,15,'#f3fff5',670,true)
+    g.add('<path d="M'+(x-5)+' 52h10l-5 7Z" fill="#074938"/>')
+ }
  if(loc&&!observed&&!actual[lead]&&part.polar){
     const [x,y]=at(loc)
     g.circle(x,y,10,'#073e36')
@@ -23589,8 +24288,9 @@ function planSheet(ctx){
  }).join('')
  return `<div class="lb-paper">${bar(heading,btn('lab:tab:Assemble',w.readOnly?'View layout':'Start assembly','right','dg-primary'))}
  <div class="lb-status ${planned?'':'late'}">${icon(planned?'check':'warn')}<span>${planned?'Each planned connection matches the source netlist.':'Resolve the conflicting position before continuing.'}</span></div>
+ ${!q.sketch?pathDiagram(d,pinName(w.selected),active):''}
  ${q.sketch?`<div class="lb-drawing">${gridScene(q.sketch,null,null,pinName(w.selected),false,w)}</div>${btn('lab:editDrawing','Continue drawing','edit','dg-out')}`:''}
- <div class="dg-actions lb-nets">${marks}${d.canSim&&!d.acPractice?btn('probe:open:project','Probe loading','graph','dg-out'):''}</div>${components}
+ <div class="dg-actions lb-nets">${canExplore(d)&&!ctx.waiting?btn('compare:open','Try a value','tune','dg-out'):''}${marks}${d.canSim&&!d.acPractice?btn('probe:open:project','Probe loading','graph','dg-out'):''}</div>${components}
  <details><summary>Normalized circuit</summary><pre>${esc(d.normalized)}</pre></details>
  <details><summary>Original source</summary><pre>${esc(d.source)}</pre></details>
  </div>`
@@ -23600,10 +24300,11 @@ function assemblySheet(ctx){
  if(waiting)return pendingSheet(ctx)
  if(w.readOnly)return evidenceSheet(ctx)
  const filled=w.placed[key],site=filled||w.plan.map[key],done=!pending(w).length&&!w.conflict
- const title=w.conflict?'Review '+key+' at '+site:s.probes?'Three unused probe holes':done?'All leads placed':(filled?'Selected ':'Place ')+key+(filled?' at ':' in ')+site
+ const kind=({V:'source',C:'capacitor',R:'resistor',L:'inductor',W:'wire',E:'ideal amplifier'})[part.kind]||'part'
+ const title=w.conflict?'Review '+key+' at '+site:s.probes?'Three unused probe holes':done?'All leads placed':filled?'Selected '+key+' at '+site:'Place '+part.ref+' in '+site
  const note=s.probes?['Input','Output','Return'].map((name,i)=>name+' '+s.probeSites[i]).join(' · '):w.conflict?w.conflict.why:
    done?'The placements are consistent. A separate scan checks contact, connections and identity.':
-   partValue(part)+' · '+pinRole(part,pinNo(key))+' · '+printableNet(netAtE(w,key))
+   partValue(part)+' '+kind+' · '+key+' · '+pinRole(part,pinNo(key))+' · '+printableNet(netAtE(w,key))
  const controls=w.conflict?btn('lab:place','Use '+w.plan.map[key],'repair','dg-primary'):done?
     btn('lab:inspect','Simulate scan','aperture','dg-primary',!w.d.canSim||w.d.acPractice)+btn('lab:probes',s.probes?'Hide probes':'Probe cues','pin','dg-out',!w.d.canSim):
     btn('lab:place','Place in '+site,'plus','dg-primary',!!filled)+btn('lab:fill','Fill remaining','grid','dg-out')
@@ -23613,7 +24314,7 @@ function assemblySheet(ctx){
       ${q.scene?links([['Rotate left','lab:rotate:-20','left'],['Top','lab:flat'],['Rotate right','lab:rotate:20','right']],'dg-light'):btn('lab:replan','Alternate layout','reset','dg-out',done||!!w.conflict)}
      </div>
      ${q.scene?stationShape(ctx):labMap(ctx)}
-     <div class="lb-caption"><span>${Object.keys(w.placed).length} / ${w.plan.keys.length} leads</span><span>${planned?'Equivalent plan':'Placement conflict'}</span></div>
+     <div class="lb-caption"><span>${Object.keys(w.placed).length} / ${w.plan.keys.length} leads</span><progress aria-label="Leads placed" value="${Object.keys(w.placed).length}" max="${w.plan.keys.length}"></progress><span>${planned?'Equivalent plan':'Placement conflict'}</span></div>
     </div>
     <div class="lb-work">${bar('<h3>'+esc(title)+'</h3>',mini('lab:remove','minus','Remove selected lead','dg-out',!filled)+mini('lab:undo','undo','Undo placement','dg-out',!w.undo.length))}
        <p>${esc(note)}</p><div class="dg-actions">${controls}</div>
@@ -23672,7 +24373,7 @@ function pendingSheet(ctx){
 function absentSheet(ctx){
  const {w}=ctx
  return `<div class="lb-empty">${icon('aperture',38)}${lead('A plan needs an observation.','Place the leads and simulate a scan, or attach a compatible survey. No component is marked present just because it appears in the source.')}
- <div class="dg-actions">${btn('lab:tab:Assemble','Open assembly','grid','dg-primary')}${btn('lab:attach','Attach survey','folder','dg-out')}</div></div>`
+ <div class="dg-actions">${btn('lab:tab:Assemble','Open assembly','grid','dg-primary')}${canExplore(w.d)?btn('compare:open','Compare predictions','graph','dg-out'):''}${btn('lab:attach','Attach survey','folder','dg-out')}</div></div>`
 }
 
 function stationChart(q,z,narrow=false){
@@ -23731,7 +24432,7 @@ function stationSignals(ctx){
    ${stationChart(q,z,ctx.narrow)}
    ${bar(pairs(summary),metric?btn('lab:peak','Peak difference','aperture','dg-out'):'')}
    <div class="lb-load"><h3>${facts.timed?'Acquisition timing':'Simulation timing'}</h3><p>${esc(timing)}</p>
-    ${btn('probe:open:project','Compare probe loading','graph','dg-out')}
+    <div class="dg-actions">${canExplore(w.d)?btn('compare:open','Try a value','tune','dg-out'):''}${btn('probe:open:project','Compare probe loading','graph','dg-out')}</div>
     <details><summary>Load and calibration assumptions</summary>
      ${pairs([['Series resistance',si(load.series,'Ω')],['Input resistance',si(load.rin,'Ω')],['Input capacitance',si(load.cin,'F')],['Stray capacitance',si(load.stray,'F')]])}
      <p>The comparison uses the receiving circuit in this record. Reported calibration, routing and instrument identity require independent verification. This is a buffered model. A direct scope connection has different loading.</p>
@@ -23775,6 +24476,7 @@ function stationSide(u,ctx){
     if(general)return `<div class="lb-callout">${line(w.d.modelOnly?'Ideal model':'Signal path','board')}
     <p>${w.d.modelOnly?'An ideal controlled source has no physical pinout. These are simulated model terminals.':'Select a pin to locate it. Each numbered column joins five holes. Try another free socket on the same strip.'}</p>
     ${pairs([['Output node',w.d.out||'None'],['Selected pin',key],['Network',printableNet(netAtE(w,key))]])}
+    ${canExplore(w.d)&&!waiting&&q.tab==='Assemble'?btn('compare:open','Try a value','tune','dg-out'):''}
     ${validLabCircuitE(w.d)?btn('lab:moveTo:'+product(u).lane,'Preview on input '+refLetter(product(u).lane),'tune','dg-out'):''}</div>
     ${counts}
     <details><summary>Physical fit limits</summary><p>The proposed 60-light guide targets 0.38–0.56 mm round leads. Confirm lead diameter and spacing separately. Lamps indicate planned positions. The guide alone cannot establish contact.</p></details>`
@@ -24037,6 +24739,9 @@ function action(u,id,arg){
     requireBG(x==='stop'||x==='connect'&&u.modal==='lights'&&lampState(u).eligible,'Open the indicator preview first.')
     return {light:x}
  }
+ if(op==='compare')return experimentOp(u,x,y)
+ if(u.modal==='experiment'&&(op==='escape'||op==='close'))return experimentOp(u,'back')
+ if(op==='table')return tableAction(u,x)
  if(op==='probe')return probeOp(u,x,y)
  if(op==='watch')return monitorOp(u,x,y)
  if(op==='draft')return drawingOp(u,x,y)
@@ -24057,6 +24762,7 @@ function action(u,id,arg){
     return
  }
  switch(op){
+    case 'try-value':stationFromDesign(u);return compareOpen(u,'bench')
     case 'begin':return enterStory(u,x)
     case 'story':u.story=x;break
     case 'page':showPage(u,x);break
@@ -24216,8 +24922,8 @@ function attach(s,el,bridge,classic,callbacks){
  const u=fresh(s)
  const hash=(window.location?.hash||'').slice(1)
  const ids=new Map(presetsF.map(p=>['project-'+p[0],p[0]]))
- let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading'].includes(hash)
- let showing='',gesture=null,pending=0,clock=null,runningFrame=0,initial=null
+ let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare'].includes(hash)
+ let showing='',gesture=null,sceneFrame=0,clock=null,runningFrame=0,initial=null
  let returnFocus=null,lastFile=0,noticeTimer,painted=null,pointerClick=false,afterClick=0
  const lamps=bindLights(u,()=>visible,()=>immediate())
  const stream=bindMonitor(u,()=>visible,()=>immediate())
@@ -24295,7 +25001,7 @@ function attach(s,el,bridge,classic,callbacks){
        const first=$('[data-grid]')
        if(first)first.tabIndex=0
     }
-    document.title=currentTitle+' · BenchGuide'
+    document.title=(u.modal==='start'?'Workbench':drawers[u.modal]||currentTitle)+' · BenchGuide'
     showing=u.modal
     for(const node of all('[data-scroll]')){
        if(node.dataset.scroll==='chat'&&u.scrollLast)node.scrollTop=node.scrollHeight
@@ -24315,7 +25021,7 @@ function attach(s,el,bridge,classic,callbacks){
     if(u.modal==='tools')searchTools()
     if(showing)for(const child of all('.dg-head,.dg-split,.dg-foot'))child.inert=true
     if(showing!==activeModal){
-       if(showing)($('.hs-tabs [aria-pressed="true"]')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
+       if(showing)($('.hs-go')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
        else if(!focusBy(returnFocus))$('nav [aria-current]')?.focus({preventScroll:true})
     }else if(u.compact&&u.drawer&&!prevDrawer&&!u.lab?.active){
        $('.dg-aside [data-field="request"],.dg-aside [data-do="hide-guide"]')?.focus({preventScroll:true})
@@ -24440,7 +25146,10 @@ function attach(s,el,bridge,classic,callbacks){
           if(v.errors)announce(v.errors.length+' of 400 samples differ.')
        }else if(id.startsWith('lab:')&&u.lab?.active&&!u.modal){
           const {q,w,state,lead,facts}=assessedLab(currentLab(u))
-          if(q.tab==='Assemble')announce(lead+' at '+(w.placed[lead]||w.plan.map[lead])+'. '+pending(w).length+' pins left.')
+          if(q.tab==='Assemble'){
+             const remaining=pending(w).length
+             announce(lead+' at '+(w.placed[lead]||w.plan.map[lead])+'. '+remaining+(remaining===1?' pin':' pins')+' left.')
+          }
           else if(q.tab==='Inspect')announce(state+'. Revision '+w.rev+'. '+(facts.finding||''))
           else announce(q.tab+'. '+q.title)
        }else if(id==='add-test'||id==='remove-test'||id==='restore-test'){
@@ -24511,7 +25220,7 @@ function attach(s,el,bridge,classic,callbacks){
     }else if(u.page!=='Board'||u.view!=='wires'){
        slide(u,x-r.px,y-r.py,r.pan)
        u.turning=true
-       if(!pending)pending=requestAnimationFrame(()=>{pending=0;if(gesture&&visible)scene()})
+       if(!sceneFrame)sceneFrame=requestAnimationFrame(()=>{sceneFrame=0;if(gesture&&visible)scene()})
     }
     r.px=x;r.py=y
  })
@@ -24569,6 +25278,15 @@ function attach(s,el,bridge,classic,callbacks){
        const f=product(u)
        try{
           u.running=false
+          if(r==='compare'){
+             experimentOp(u,'sample',t.value)
+             const v=u.comparison
+             $('.cp-chart svg').outerHTML=experimentChart(v,u.narrow)
+             $('.cp-read').innerHTML=experimentReadout(v)
+             $('.cp-chart .lb-scrub span').textContent=experimentTime(v)
+             t.setAttribute('aria-valuetext',experimentReadout(v,true))
+             return
+          }
           if(r==='bench'){
              const q=currentLab(u)
              q.index=Number(t.value)
@@ -24610,8 +25328,10 @@ function attach(s,el,bridge,classic,callbacks){
     else if(k==='component')u.component=t.value
     else if(k==='paste')u.paste=t.value
     else if(k==='outNode')u.outNode=t.value
-    else if(k==='idea')u.idea=t.value
+    else if(k==='idea'){u.idea=t.value;u.ideaError='';$('.hs-try')?.remove()}
     else if(k==='draftValue')ink(u).edit.value=t.value
+    else if(k==='comparison')u.comparison.text=t.value
+    else if(k==='compareGoal')u.comparison.goal=t.value
     else if(k==='testName')u.testName=t.value
     else if(k==='search'){u.search=t.value;searchTools()}
  })
@@ -24681,6 +25401,9 @@ function attach(s,el,bridge,classic,callbacks){
     else if(ev.target.matches?.('input,textarea,select')){
        if(ev.key==='Enter'&&!ev.shiftKey){
           id=({request:'send',component:'value',idea:'make',testName:'add-test'})[field]
+          if(field==='comparison')id='compare:value'
+          if(field==='compareGoal')id='compare:fit'
+          if(field==='idea'&&u.modal==='start')id='table:propose'
           if(field==='draftValue'&&ink(u).ref)id='draft:change'
           if(field==='search')id=all('.dg-modal .dg-tool-list button').find(v=>!v.hidden)?.dataset.do
           if(!id&&ev.target.dataset.change&&ev.target.tagName==='INPUT'){ev.preventDefault();ev.target.blur()}
@@ -24719,20 +25442,40 @@ function attach(s,el,bridge,classic,callbacks){
     immediate()
  }
  bridge.querySelector('button').onclick=resume
- if(hash==='start')u.modal='start'
- if(hash==='draw')u.modal='sketch'
- if(hash==='loading')openProbe(u,'receiver')
- if(hash==='monitor'){u.modal='monitor';monitorOp(u,'example','0')}
- if(ids.has(hash)){
-    const f=makeWorkF(presetF(ids.get(hash)));exampleBG(f);projectSwitch(u,f);u.older=[]
+ function route(name,first=false){
+    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare'].includes(name)&&!ids.has(name))return
+    // Never take an action specified by arbitrary URL text. Changing tabs
+    // cannot load a file, authorize a guide, or discard a physical record.
+    if(!first){
+       if(!visible||s.live)return
+       lastFile++;u.running=false;gesture=null;u.modal='';u.error='';u.notice=''
+       lamps.stop();stream.stop();resetImport(u)
+       if(u.lab){u.lab.attachment=false;u.lab.active=false}
+    }
+    if(!name||name==='start')u.modal='start'
+    if(name==='draw')u.modal='sketch'
+    if(name==='loading')openProbe(u,'receiver')
+    if(name==='monitor'){u.modal='monitor';monitorOp(u,'example','0')}
+    if(ids.has(name)){
+       if(first){
+          const f=makeWorkF(presetF(ids.get(name)));exampleBG(f);projectSwitch(u,f);u.older=[]
+       }else action(u,'preset:'+ids.get(name))
+    }
+    if(name==='tester')labAction(u,'tester')
+    if(['bench','repair-lab','assembly','ad2'].includes(name))launchStation(u,name==='assembly'?'passive':name==='ad2'?'ad2':'case')
+    if(name==='compare'){launchStation(u,'passive');action(u,'compare:open')}
+    if(!first)immediate()
  }
- if(hash==='tester')labAction(u,'tester')
- if(['bench','repair-lab','assembly','ad2'].includes(hash))launchStation(u,hash==='assembly'?'passive':hash==='ad2'?'ad2':'case')
+ route(hash,true)
+ window.addEventListener('hashchange',()=>{
+    try{route((window.location?.hash||'').slice(1))}
+    catch(e){warn(e);immediate()}
+ })
  switchMode(visible)
  return {active:()=>visible,redraw,key,tick,read,watch:stream.poll,light:lamps.tick,stop(){lamps.stop();stream.stop();u.running=false;clock=null}}
 }
 
-return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
+return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
 })()
 
 function mountD(){

@@ -112,6 +112,15 @@ function labMap(ctx){
     g.circle(x,y,18,'none',pen,3)
     if(sign){g.circle(x+12,y-13,8,pen,'#ffffff',1.4);g.mid(x+12,y-13,sign,12,'#fff',700)}
  }
+ if(loc&&!observed&&!actual[lead]&&!w.conflict&&!probes.length){
+    // A hollow outline represents a suggestion. It is never part of the
+    // observation map, and it never occupies a hole in the electrical model.
+    const [x,y]=at(loc)
+    const tip=cue%2?'−':'+',label=loc+(part.polar?' '+tip:'')
+    g.rect(x-24,23,48,31,'#074938',8,'#e6fff1',1.7)
+    g.mid(x,43,label,15,'#f3fff5',670,true)
+    g.add('<path d="M'+(x-5)+' 52h10l-5 7Z" fill="#074938"/>')
+ }
  if(loc&&!observed&&!actual[lead]&&part.polar){
     const [x,y]=at(loc)
     g.circle(x,y,10,'#073e36')
@@ -150,8 +159,9 @@ function planSheet(ctx){
  }).join('')
  return `<div class="lb-paper">${bar(heading,btn('lab:tab:Assemble',w.readOnly?'View layout':'Start assembly','right','dg-primary'))}
  <div class="lb-status ${planned?'':'late'}">${icon(planned?'check':'warn')}<span>${planned?'Each planned connection matches the source netlist.':'Resolve the conflicting position before continuing.'}</span></div>
+ ${!q.sketch?pathDiagram(d,pinName(w.selected),active):''}
  ${q.sketch?`<div class="lb-drawing">${gridScene(q.sketch,null,null,pinName(w.selected),false,w)}</div>${btn('lab:editDrawing','Continue drawing','edit','dg-out')}`:''}
- <div class="dg-actions lb-nets">${marks}${d.canSim&&!d.acPractice?btn('probe:open:project','Probe loading','graph','dg-out'):''}</div>${components}
+ <div class="dg-actions lb-nets">${canExplore(d)&&!ctx.waiting?btn('compare:open','Try a value','tune','dg-out'):''}${marks}${d.canSim&&!d.acPractice?btn('probe:open:project','Probe loading','graph','dg-out'):''}</div>${components}
  <details><summary>Normalized circuit</summary><pre>${esc(d.normalized)}</pre></details>
  <details><summary>Original source</summary><pre>${esc(d.source)}</pre></details>
  </div>`
@@ -161,10 +171,11 @@ function assemblySheet(ctx){
  if(waiting)return pendingSheet(ctx)
  if(w.readOnly)return evidenceSheet(ctx)
  const filled=w.placed[key],site=filled||w.plan.map[key],done=!pending(w).length&&!w.conflict
- const title=w.conflict?'Review '+key+' at '+site:s.probes?'Three unused probe holes':done?'All leads placed':(filled?'Selected ':'Place ')+key+(filled?' at ':' in ')+site
+ const kind=({V:'source',C:'capacitor',R:'resistor',L:'inductor',W:'wire',E:'ideal amplifier'})[part.kind]||'part'
+ const title=w.conflict?'Review '+key+' at '+site:s.probes?'Three unused probe holes':done?'All leads placed':filled?'Selected '+key+' at '+site:'Place '+part.ref+' in '+site
  const note=s.probes?['Input','Output','Return'].map((name,i)=>name+' '+s.probeSites[i]).join(' · '):w.conflict?w.conflict.why:
    done?'The placements are consistent. A separate scan checks contact, connections and identity.':
-   partValue(part)+' · '+pinRole(part,pinNo(key))+' · '+printableNet(netAtE(w,key))
+   partValue(part)+' '+kind+' · '+key+' · '+pinRole(part,pinNo(key))+' · '+printableNet(netAtE(w,key))
  const controls=w.conflict?btn('lab:place','Use '+w.plan.map[key],'repair','dg-primary'):done?
     btn('lab:inspect','Simulate scan','aperture','dg-primary',!w.d.canSim||w.d.acPractice)+btn('lab:probes',s.probes?'Hide probes':'Probe cues','pin','dg-out',!w.d.canSim):
     btn('lab:place','Place in '+site,'plus','dg-primary',!!filled)+btn('lab:fill','Fill remaining','grid','dg-out')
@@ -174,7 +185,7 @@ function assemblySheet(ctx){
       ${q.scene?links([['Rotate left','lab:rotate:-20','left'],['Top','lab:flat'],['Rotate right','lab:rotate:20','right']],'dg-light'):btn('lab:replan','Alternate layout','reset','dg-out',done||!!w.conflict)}
      </div>
      ${q.scene?stationShape(ctx):labMap(ctx)}
-     <div class="lb-caption"><span>${Object.keys(w.placed).length} / ${w.plan.keys.length} leads</span><span>${planned?'Equivalent plan':'Placement conflict'}</span></div>
+     <div class="lb-caption"><span>${Object.keys(w.placed).length} / ${w.plan.keys.length} leads</span><progress aria-label="Leads placed" value="${Object.keys(w.placed).length}" max="${w.plan.keys.length}"></progress><span>${planned?'Equivalent plan':'Placement conflict'}</span></div>
     </div>
     <div class="lb-work">${bar('<h3>'+esc(title)+'</h3>',mini('lab:remove','minus','Remove selected lead','dg-out',!filled)+mini('lab:undo','undo','Undo placement','dg-out',!w.undo.length))}
        <p>${esc(note)}</p><div class="dg-actions">${controls}</div>
@@ -233,7 +244,7 @@ function pendingSheet(ctx){
 function absentSheet(ctx){
  const {w}=ctx
  return `<div class="lb-empty">${icon('aperture',38)}${lead('A plan needs an observation.','Place the leads and simulate a scan, or attach a compatible survey. No component is marked present just because it appears in the source.')}
- <div class="dg-actions">${btn('lab:tab:Assemble','Open assembly','grid','dg-primary')}${btn('lab:attach','Attach survey','folder','dg-out')}</div></div>`
+ <div class="dg-actions">${btn('lab:tab:Assemble','Open assembly','grid','dg-primary')}${canExplore(w.d)?btn('compare:open','Compare predictions','graph','dg-out'):''}${btn('lab:attach','Attach survey','folder','dg-out')}</div></div>`
 }
 
 function stationChart(q,z,narrow=false){
@@ -292,7 +303,7 @@ function stationSignals(ctx){
    ${stationChart(q,z,ctx.narrow)}
    ${bar(pairs(summary),metric?btn('lab:peak','Peak difference','aperture','dg-out'):'')}
    <div class="lb-load"><h3>${facts.timed?'Acquisition timing':'Simulation timing'}</h3><p>${esc(timing)}</p>
-    ${btn('probe:open:project','Compare probe loading','graph','dg-out')}
+    <div class="dg-actions">${canExplore(w.d)?btn('compare:open','Try a value','tune','dg-out'):''}${btn('probe:open:project','Compare probe loading','graph','dg-out')}</div>
     <details><summary>Load and calibration assumptions</summary>
      ${pairs([['Series resistance',si(load.series,'Ω')],['Input resistance',si(load.rin,'Ω')],['Input capacitance',si(load.cin,'F')],['Stray capacitance',si(load.stray,'F')]])}
      <p>The comparison uses the receiving circuit in this record. Reported calibration, routing and instrument identity require independent verification. This is a buffered model. A direct scope connection has different loading.</p>
@@ -336,6 +347,7 @@ function stationSide(u,ctx){
     if(general)return `<div class="lb-callout">${line(w.d.modelOnly?'Ideal model':'Signal path','board')}
     <p>${w.d.modelOnly?'An ideal controlled source has no physical pinout. These are simulated model terminals.':'Select a pin to locate it. Each numbered column joins five holes. Try another free socket on the same strip.'}</p>
     ${pairs([['Output node',w.d.out||'None'],['Selected pin',key],['Network',printableNet(netAtE(w,key))]])}
+    ${canExplore(w.d)&&!waiting&&q.tab==='Assemble'?btn('compare:open','Try a value','tune','dg-out'):''}
     ${validLabCircuitE(w.d)?btn('lab:moveTo:'+product(u).lane,'Preview on input '+refLetter(product(u).lane),'tune','dg-out'):''}</div>
     ${counts}
     <details><summary>Physical fit limits</summary><p>The proposed 60-light guide targets 0.38–0.56 mm round leads. Confirm lead diameter and spacing separately. Lamps indicate planned positions. The guide alone cannot establish contact.</p></details>`

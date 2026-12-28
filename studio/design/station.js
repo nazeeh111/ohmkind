@@ -44,7 +44,7 @@ function newStation(key,core,title,demo='',tab='Plan'){
  }
  return {key,core,title,demo,tab,sketch,pick:null,scene:false,
    mode:'step',index:19,net:'',viz:'pins',suppress:false,
-   angle:{yaw:-17,tilt:51,zoom:1},received:null}
+   angle:{yaw:-17,tilt:51,zoom:1.045},received:null}
 }
 function launchStation(u,name){
  const root=contextLab(u)
@@ -253,7 +253,7 @@ function labAction(u,task,arg){
  if(task==='tester'){
     launchStation(u,'passive')
     const q=currentLab(u),w=q.core.w
-    if(!w.readOnly&&!Object.keys(w.placed).length){editLab(q,'fill');inspectLab(q)}
+    if(!w.readOnly&&w.rev===1&&!w.conflict&&!Object.keys(w.placed).length){editLab(q,'fill');inspectLab(q)}
     q.tab='Tester';u.top=true;return
  }
  if(task==='launch'){launchStation(u,arg);return}

@@ -1,0 +1,66 @@
+.bdg .dg-modal.cp-dialog{width:min(1120px,calc(100vw - 48px));background:#161d22}
+.cp-dialog .dg-scroll{padding:14px clamp(15px,1.75vw,26px) 23px;min-width:0}
+.cp-intro,.cp-bar,.cp-choices,.cp-field,.cp-diff,.cp-nets,.cp-commit{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bdg .cp-intro{margin:0 0 14px;gap:13px}
+.cp-intro span:last-child{font-size:13px;color:var(--muted)}
+.cp-intro b{max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cp-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(286px,32%);gap:clamp(17px,2.2vw,34px)}
+.cp-bar{justify-content:space-between;gap:9px;margin-bottom:10px}
+.cp-bar h3{max-width:100%;overflow-wrap:anywhere}
+.cp-main{min-width:0}
+.cp-chart{padding:12px 9px 6px;border:1px solid #35453f;border-radius:13px;background:radial-gradient(ellipse at 72% 10%,#182e28,transparent 76%),#101b1a}
+.cp-chart svg.dg-figure{height:auto;position:static}
+.cp-chart .lb-scrub{margin:2px 10px 0;min-height:36px}
+.cp-read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 2px 9px;gap:10px}
+.cp-read small{display:flex;align-items:center;color:var(--pale);gap:7px;font-size:13px}
+.cp-read small:before{content:"";width:20px;border-top:2px dashed #edf6f0}
+.cp-read div:nth-child(2) small:before{border-top:3px solid var(--mint)}
+.cp-read div:last-child small:before{display:none}
+.cp-read b{display:block;margin-top:3px;font:530 clamp(15px,1.48vw,21px)/1.25 ui-monospace,monospace;letter-spacing:-.05em}
+.cp-read div:nth-child(2) b,.cp-diff strong{color:var(--mint)}
+.bdg .cp-main .cp-teach{margin:5px 0 14px;padding:10px 13px;border-left:3px solid var(--amber);background:#342e26;color:#fee9ce;font-size:14px;line-height:1.46}
+.cp-map{background-color:#eff4ee;background-image:radial-gradient(#3f614322 .8px,transparent .9px);background-size:16px 16px;border-radius:12px;overflow:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
+.cp-map>div{position:relative;margin:auto}
+.cp-map .dg-figure{position:absolute;inset:0}
+.bdg .cp-map button{position:absolute;display:block;min-height:0;padding:0;border:0;background:transparent}
+.bdg .cp-map button:hover,.bdg .cp-map button:focus-visible{background:#69b39d29;outline:2.5px solid #09644c;outline-offset:-2px}
+.cp-shelf{border-left:1px solid #33413f;padding-left:clamp(15px,1.9vw,28px);min-width:0}
+.cp-shelf>*+*{margin-top:12px}
+.cp-shelf label{display:block;margin-top:20px;font-size:14px;font-weight:580}
+.cp-shelf .cp-field{flex-wrap:nowrap}
+.cp-field input{min-width:0;flex:1}
+.bdg .cp-shelf small{display:block;font-size:12.5px;color:#b8c5ce;line-height:1.48;margin-top:5px}
+.cp-shelf .cp-diff{margin-top:19px;font-size:16px}
+.cp-diff b{margin-right:auto}
+.cp-choices{gap:6px}
+.cp-nets{font-size:13px;color:var(--muted)}
+.bdg .cp-choices .dg-b,.bdg .cp-nets .dg-b{white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%}
+.cp-main .cp-nets:not(:empty){margin-top:10px}
+.bdg .cp-options{gap:2px}
+.bdg .cp-options .dg-b{font-size:12.5px;padding:6px 7px;background:#202a31;min-height:33px}
+.bdg .cp-options .dg-b.is-on{background:#25443a}
+.cp-commit{border-top:1px solid #394344;padding-top:16px;margin-top:19px;gap:6px}
+.cp-commit .dg-primary{width:100%;min-height:42px}
+.cp-commit small{flex-basis:100%;margin-bottom:5px}
+.cp-answer{padding:12px;background:#1e3832;border:1px solid #33594c;border-radius:11px}
+.cp-answer h3{color:var(--mint);font-size:14px}
+.bdg .cp-answer p{font-size:13px;margin-top:6px}
+.cp-answer details{margin-top:9px}
+@media(max-width:780px){
+ .bdg .dg-modal.cp-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
+ .cp-layout{display:flex;flex-direction:column;gap:15px}
+ .cp-map .dg-figure{width:100%}
+ .cp-shelf{padding-left:0;border:0}
+ .cp-bar h3{font-size:14px}
+ .cp-intro b{max-width:55%}
+ .cp-intro>span:last-child{display:none}
+ .cp-chart{padding:8px 5px 4px}
+ .cp-main .cp-map>div{min-width:365px}
+ .bdg .cp-options .dg-b{min-height:38px}
+ .cp-read{gap:5px;flex-wrap:wrap}
+ .cp-read b{font-size:clamp(12px,3.6vw,16px)}
+ .cp-read small{font-size:12px;gap:4px}
+ .cp-read small:before{width:12px}
+ .bdg .cp-shelf .dg-b,.bdg .cp-bar .dg-b{min-height:36px}
+ .cp-field input{font-size:16px}
+}

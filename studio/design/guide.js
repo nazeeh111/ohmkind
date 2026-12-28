@@ -64,8 +64,26 @@ function requestTrial(u,next,label,kind='edit',note=''){
     from:target(f)?.errors.length??null}
  reveal(u);u.scrollLast=true;u.modal='';u.pop='';u.running=false
 }
+function plainIdea(text){
+ // Accept familiar room-temperature phrases only when their units make
+ // the sensor explicit. Keep the original limits and safety checks.
+ const source=cleanTextF(text.trim(),200,'the idea')
+ requireBG(!/\b(turn|switch|keep|shut)\b[^,;]*\boff\b|\bturns off\b/i.test(source),'Describe when the output turns on. For example, “Run the fan above 28 °C”.')
+ requireBG(!/\b(?:pump|sprinkler|servo|valve|motor|robot|high.voltage|arduino|esp32|multimeter|mains|outlet|socket|batter(?:y|ies)|medical|heaters?|chargers?)s?\b|\b\d+\s*(?:v|volts?)\b/i.test(source),
+   'Try a lamp, fan, silent chime or flag. This simulator cannot build a power circuit or motor driver.')
+ let s=source.replace(/\b(?:switch|turn|put)\s+(?:on\s+)?(?:a |the )?(?:lights?|bulbs?)\s*(?:on\b)?(?=\s*(?:if|when|once|in|after|as soon as)\b)/ig,'lamp ')
+   .replace(/\b(?:a|the) (?:light|bulb) (when|if|once)\b/ig,'a lamp $1')
+   .replace(/\b(?:outside|it|(?:the |my )?(?:room|bedroom|office|kitchen|air|house))\s+(?:gets?|is|goes|falls|drops|rises|climbs|reaches)\s+(?=(?:(?:to|above|over|under|below|at least|at most|higher than|less than|greater than)\s+)?\d+(?:[.]\d+)?\s*(?:°\s*C|C\b|degrees?\b))/ig,'temperature ')
+   .replace(/\b(?:(?:temperature|temp)\s+)(?=\d+(?:[.]\d+)?\s*(?:°\s*C|C\b|degrees?\b))/ig,'temperature above ')
+   .replace(/\b(?:temp|temperature)\s*(?:>|≥|<|≤)\s*(?=\d)/ig,t=>/</.test(t)||t.includes('≤')?'temperature below ':'temperature above ')
+   .replace(/\b(?:motion is detected|someone walks in|somebody walks in|people walk by)\b/ig,'motion')
+ if(!/\b(?:temperature|temp|cool|warm|hot|cold|heat)\b/i.test(s)){
+    s=s.replace(/\b(above|over|under|below|at least|at most)\s+(\d+(?:[.]\d+)?\s*(?:°\s*c|c\b|degrees?\b))/i,'temperature $1 $2')
+ }
+ return ideaF(s.replace(/\s+/g,' ').trim())
+}
 function newIdea(u,text){
- const seed=ideaF(text)
+ const seed=plainIdea(text)
  requestTrial(u,seed.device,'Start '+seed.device.name,'new',seed.assumptions.filter(t=>!t.includes('Only the rule')).join(' ').replace('in Rule','in Brief'))
 }
 function projectSwitch(u,f,build,go='Board',view='system',settings={}){

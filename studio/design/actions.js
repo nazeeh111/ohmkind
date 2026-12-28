@@ -177,6 +177,9 @@ function action(u,id,arg){
     requireBG(x==='stop'||x==='connect'&&u.modal==='lights'&&lampState(u).eligible,'Open the indicator preview first.')
     return {light:x}
  }
+ if(op==='compare')return experimentOp(u,x,y)
+ if(u.modal==='experiment'&&(op==='escape'||op==='close'))return experimentOp(u,'back')
+ if(op==='table')return tableAction(u,x)
  if(op==='probe')return probeOp(u,x,y)
  if(op==='watch')return monitorOp(u,x,y)
  if(op==='draft')return drawingOp(u,x,y)
@@ -197,6 +200,7 @@ function action(u,id,arg){
     return
  }
  switch(op){
+    case 'try-value':stationFromDesign(u);return compareOpen(u,'bench')
     case 'begin':return enterStory(u,x)
     case 'story':u.story=x;break
     case 'page':showPage(u,x);break

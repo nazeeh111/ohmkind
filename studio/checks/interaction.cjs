@@ -1,0 +1,93 @@
+'use strict'
+// Exercise attach() and the delegated listeners in the shipped script.
+// This stub records live announcements, it cannot assess visual layout.
+const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
+const html=fs.readFileSync(path.join(__dirname,'../../docs/index.html'),'utf8')
+const body=html.split('<script>')[1].split('</script>')[0].replace(/\nmountD\(\)\s*$/,'')
+let presses=0,announcements=0
+function session(hash,width){
+ const listen={},on={},say={},files=[]
+ const win={location:{hash},innerWidth:width,innerHeight:800,scrollTo(){},addEventListener:(k,v)=>on[k]=v}
+ const doc={hidden:false,documentElement:{classList:{toggle(){}}},getElementById(id){return id==='announce'?say:{}}}
+ const app={dataset:{},addEventListener:(k,v)=>listen[k]=v,querySelector(){return null},querySelectorAll(){return []}}
+ const props={paint(){A.fail('Unexpected fallback to a different app')},exportLocal(f){files.push(f)}}
+ const mounted=new Function('window','document','el','props','setTimeout','clearTimeout',body+
+  '\nconst state=createF();openBG(state,"");return DockBG.attach(state,el,{querySelector:()=>({})},{},props)')(win,doc,app,props,()=>1,()=>{})
+ A(mounted.redraw())
+ function press(...ids){
+    for(const id of ids){
+       const controls=app.innerHTML.match(/<button\b[^>]*>/g)||[]
+       A(controls.some(q=>q.includes('data-do="'+id+'"')&&!q.includes(' disabled')),'Missing button '+id)
+       const b={dataset:{do:id}}
+       listen.click({target:{closest:key=>key==='button[data-do]'?b:null,classList:{contains:()=>false}}})
+       const bad=app.innerHTML.match(/dg-toast dg-warn.{0,360}|is not a function|\bNaN\b|undefined/)
+       A(!bad,id+' produced '+bad?.[0].slice(-120))
+       presses++
+    }
+ }
+ function heard(pattern){
+    A.match(say.textContent,pattern)
+    announcements++
+ }
+ function type(field,value){listen.input({target:{dataset:{field},value}})}
+ return {app,win,doc,on,press,heard,files,type,mounted}
+}
+for(const width of [390,1280]){
+ const {press,heard,app}=session('#assembly',width)
+ press('lab:tab:Assemble')
+ heard(/6 pins left/)
+ press('lab:place','lab:place','lab:socket:E7')
+ heard(/C1.2 at E9. 3 pins left/)
+ press('lights','close','lab:fill','lab:toggle','lab:probes')
+ heard(/0 pins left/)
+ press('lab:inspect')
+ heard(/Simulated survey/)
+ press('lab:tab:Tester','lab:select:C1.1','lab:measure')
+ A.match(app.innerHTML,/100 nF/)
+ press('lab:tab:Assemble','lab:select:C1.1','lab:remove')
+ heard(/1 pin left/)
+ press('lab:tab:Signals')
+ A.doesNotMatch(app.innerHTML,/data-range="bench"/)
+}
+for(const width of [390,1280]){
+ const {press,app,win,on,doc,type}=session('',width)
+ A.match(app.innerHTML,/hs-power lit[^>]*><i><\/i>Flag up/)
+ press('table:wet')
+ A.match(app.innerHTML,/Flag down/)
+ press('table:wet','table:shade')
+ A.match(app.innerHTML,/Flag down/)
+ press('story:build','table:sideHole')
+ A.match(app.innerHTML,/Next E9/)
+ press('story:fault')
+ A.match(app.innerHTML,/Poor contact/)
+ press('table:pinReview')
+ A.match(app.innerHTML,/Good contact/)
+ press('story:device','table:studio')
+ A.match(app.innerHTML,/sensor choices/)
+ const route=h=>{win.location.hash='#'+h;on.hashchange()}
+ route('assembly')
+ press('lab:tab:Assemble','lab:place')
+ route('draw');A.match(doc.title,/Draw a circuit/)
+ route('assembly');A.match(app.innerHTML,/1 \/ 6 leads/)
+ route('start')
+ type('idea','Build a motor driver for mains power')
+ press('table:propose')
+ A.match(app.innerHTML,/hs-try/)
+ press('table:fan','table:propose')
+ A.match(app.innerHTML,/fan/i)
+ A.doesNotMatch(app.innerHTML,/hs-screen/)
+ route('not-a-command');A.doesNotMatch(app.innerHTML,/hs-screen/)
+}
+for(const width of [390,1280]){
+ const {press,app,doc,type,files}=session('#compare',width)
+ A.match(doc.title,/Compare component values/)
+ type('compareGoal','0.35');press('compare:fit')
+ A.match(app.innerHTML,/22 kΩ at 1 ms/)
+ press('compare:mode:gain','compare:mode:phase','compare:mode:step','compare:export')
+ A.equal(JSON.parse(files.at(-1).body).search.choices,25)
+ press('compare:copy')
+ A.match(app.innerHTML,/0 \/ 6 leads/)
+ press('lab:fill','lab:inspect')
+ A.match(app.innerHTML,/Reconstructed SPICE/)
+}
+console.log(JSON.stringify({presses,announcements,widths:[390,1280],physical:false}))

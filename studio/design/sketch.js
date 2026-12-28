@@ -267,6 +267,7 @@ function sketchView(u){
       ${result.valid?pairs([['Components',result.d.parts.length],['Networks',result.d.nets.length],['Modeled DC',si(result.model.dc[0],'V',4)],['Step at 1 ms',si(result.model.step[19],'V',4)]])
          :'<p>'+esc(result.why)+'</p>'}
       ${btn('draft:assemble','Open in bench','right','dg-primary',!result.valid)}
+      ${result.valid&&canExplore(drawingStatus(u).d)?btn('compare:open:drawing','Try a value','graph','dg-out'):''}
       <small>The bench keeps its own layout and inspections.</small>
     </div>
     <div class="sk-lines">${pieces||'<p>Choose a source to begin.</p>'}</div>

@@ -170,7 +170,7 @@ function mobileSummary(u){
 function surface(u){
  const f=product(u),v=u.view,a=stateBG(f),board=u.page==='Board',wires=board&&v==='wires',flat=board&&v==='copper'
  const control=board?views.map(id=>btn('view:'+id,viewName(id),id==='wires'?'wire':'',on(v===id))).join(''):btn('view:assembled','Find on PCB','board')+btn('practice','Breadboard','grid')
- const info=!board?'Select a part or network.':wires?'Tap two pins. Tap a lead to remove it.':flat?'Drag a part to move it.':v==='case'?'Nominal fit only.':v==='system'?'Virtual sensors and controller':'Drag to orbit.'
+ const info=!board?'Select a part or network.':wires?'Tap two pins. Tap a lead to remove it.':flat?'Drag a part to move it.':v==='case'?'Nominal fit only.':v==='system'?'Drag to rotate · Select a sensor to change it':'Drag to orbit.'
  const action=flat?`<div class="dg-layers">${['both','front','back'].map(k=>btn('layer:'+k,k==='both'?'Both':(k==='back'?'Back':'Front'),'',on(u.layer===k))).join('')}</div>`:
    v==='case'&&board?btn('gap',a.caseGap+' mm gap','tune','dg-dockbtn'):board&&v==='system'?btn('inputs','Try inputs','tune','dg-dockbtn'):btn('panel:inspect',f.ref,'tune','dg-dockbtn')
  return `<div class="dg-surface">
@@ -183,7 +183,7 @@ function surface(u){
  </div>
  ${u.lesson&&board?`<div class="dg-lesson"><span>${esc(u.lesson.message)}Find ${u.lesson.refs[u.lesson.index]} · ${u.lesson.index+1} of ${u.lesson.refs.length}</span>${mini('stop-lesson','x','Stop practice')}</div>`:''}
  ${board&&v==='breadboard'?practicePage(u):wires&&u.narrow?smallPatch(u)+wireTask(u):`<div class="dg-world">${tree(u)}
- <div class="dg-viewport">
+ <div class="dg-viewport ${board&&['system','assembled','exploded','case'].includes(v)?'dg-mat':''}">
  <div class="dg-art" role="group" aria-label="${board?viewName(v):'Schematic'} canvas. Use the project list for part selection." tabindex="0" data-canvas>${artwork(u)}</div>
  ${wires?'':`<div class="dg-float"><div class="dg-float-left">${action}<span>${info}</span></div>
    <div class="dg-dockbtn dg-zoom">${mini('zoom:-1','minus','Zoom out')}${mini('center','fit','Fit and center')}${mini('zoom:1','plus','Zoom in')}</div></div>`}

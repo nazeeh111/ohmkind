@@ -68,6 +68,25 @@ follow-up surveys. Keep snapshots separate from `--practice`. The command
 does not write files. It never reads a raw oscilloscope file as a converted
 survey. See the [WaveForms conversion path](../revd/DEVELOPER.md) for context.
 
+## Compare a substitution
+
+```sh
+node studio/cli.cjs bench --circuit examples/passive.asc --vary R1 --value 22k
+node studio/cli.cjs bench --circuit examples/passive.asc --vary R1 --target 0.35 --json
+```
+
+The first command predicts the response to a 22 kΩ resistor. The second
+chooses from nearby standard values for 0.35 V at 1 ms. `comparison` contains
+the before and after model traces and the receiver load. `comparison.search`
+records the finalists, tolerance sample ranges and largest errors in volts.
+The output of the original circuit remains selected. `--node` can select
+a different output of a text circuit.
+
+A prediction can accompany a failed recorded repair. The original failure
+still determines the exit code. The prediction never edits observation files,
+drives an instrument or constitutes a new inspection. [See the model
+limits](README.md#what-if-you-changed-one-part).
+
 ## Bring a project, sensor trace or edits
 
 Each run starts fresh. Select a preset with `--preset ID` or load design,
@@ -104,7 +123,7 @@ or virtual wiring. Inspect the review before using a draft.
 | --- | --- |
 | `preview` | Current design and any proposed changes. Optional `--out FILE` saves the current design. |
 | `check` | Fresh review of the applicable simulator checks. |
-| `bench` | Circuit plan, available observations, optional component check and repair history. |
+| `bench` | Circuit plan, available observations, optional component check, substitution comparison and repair history. |
 | `package` | Same review, followed by a draft ZIP only if it passes. |
 
 `--out` uses exclusive creation. Existing paths, including dangling symlinks,

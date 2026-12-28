@@ -1,6 +1,6 @@
 {
   "application": "BenchGuide",
-  "sha256": "30631558a45cccf410ace2bdd2ec3b0d8b502f9559aa5de4912bf1b9090763ad",
+  "sha256": "3b571fbda721f73279a0f52609275487876d3a5baf86cb5c426b2de7d75627fe",
   "hardware": false,
   "participants": 0,
   "evaluation": "Reuse of locked synthetic observations and simulated examples only.",
@@ -51,7 +51,7 @@
     ]
   },
   "replay": {
-    "program": "30631558a45cccf410ace2bdd2ec3b0d8b502f9559aa5de4912bf1b9090763ad",
+    "program": "3b571fbda721f73279a0f52609275487876d3a5baf86cb5c426b2de7d75627fe",
     "source": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
     "synthetic": true,
     "participants": 0,
@@ -66,8 +66,8 @@
     "repairHistories": 84,
     "attempts": 96,
     "timing": "All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.",
-    "p50ms": 1.595,
-    "p95ms": 286.995
+    "p50ms": 3.794,
+    "p95ms": 554.333
   },
   "archive": {
     "archiveSHA256": "c2f39cd6d31943c5ca65d5e175b154b63332edbd799b08d0419bf7b4ca8087c0",
@@ -130,7 +130,7 @@
   },
   "designScope": "Production script with synthetic inputs. Additional controls reuse three example repairs and deliberately damage one field at a time. They are separate from the locked blind decisions.",
   "cli": {
-    "groups": 9,
+    "groups": 10,
     "tests": [
       "A proposal leaves the starting revision intact",
       "A failed review keeps the archive off both disk and stdout",
@@ -140,6 +140,7 @@
       "Malformed input and script-like text cannot trigger output or actions",
       "Circuit CLI distinguishes the planned drawing, simulated sweep and unavailable result",
       "Bench replays accept the matching follow-up and refuse a repeated record",
+      "Visual and CLI substitutions agree, and never replace the original observation",
       "A write cannot replace a file or follow a dangling link"
     ],
     "physical": false
@@ -251,8 +252,8 @@
     "physical": false
   },
   "startup": {
-    "coreBytes": 1703345,
-    "offlineBytes": 14502906,
+    "coreBytes": 1754225,
+    "offlineBytes": 14553786,
     "unchangedImages": 181,
     "requestedImages": 2
   },
@@ -263,6 +264,36 @@
       "Isolate the inference from the design and withhold values hidden by the other stage",
       "Active, unresolved, uncalibrated and expired scenarios do not yield practice readings",
       "A recording needs its own standards, fixture, board sequence, route and neighbor observations"
+    ],
+    "physical": false
+  },
+  "comparison": {
+    "tests": [
+      "Same effective load on both model traces and a separate plan without readings",
+      "At 1 ms the RC example responds to a new resistor even when DC barely changes",
+      "An editable drawing supports a reversible choice and a separate assembly",
+      "Branch labels, source scaling and unsupported connections stay explicit",
+      "Room temperature and light commands use the stated thresholds, unsupported requests stay editable",
+      "Loaded comparison matches the 12 retained ngspice networks and 36 baseline, larger and parallel traces"
+    ],
+    "rendered": 42,
+    "references": 36,
+    "stepSamples": 2160,
+    "tones": 252,
+    "within": {
+      "stepVolts": 0.0001,
+      "db": 1e-05,
+      "phaseDegrees": 0.0001,
+      "dcVolts": 1e-06
+    },
+    "physical": false
+  },
+  "interaction": {
+    "presses": 78,
+    "announcements": 10,
+    "widths": [
+      390,
+      1280
     ],
     "physical": false
   }
