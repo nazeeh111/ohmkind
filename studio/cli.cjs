@@ -11,10 +11,18 @@ const dock = api.DockBG
 const presets = api.presetsF.map(([id]) => id)
 const help = `BenchGuide · local simulation
   node studio/cli.cjs preview|check|package [options]
+  node studio/cli.cjs pulse [--input A|B] [--duration-ms N] [--expect-off] [--preset ID | --project FILE] [--out NEW.csv] [--json]
+  node studio/cli.cjs layout --circuit FILE [--node NET] [--board mini|guide] [--min-mm N] [--pick N --out NEW.json] [--json]
   node studio/cli.cjs explain [--at-ms N] [--preset ID | --project FILE] [--signal FILE] [--json]
   node studio/cli.cjs logic --capture FILE [--channel N] [--reference N] [--json]
   node studio/cli.cjs bench --circuit FILE [--node NET] [--survey FILE] [--practice] [--meter REF] [--vary REF --value VALUE | --vary REF --target VOLTS] [--json]
 
+  --input A|B       Sensor to exercise, default A
+  --duration-ms N   Pulse length from 10 to 3000 ms in 10 ms steps
+  --expect-off      Require no output command during the simulated test
+  --board NAME      Choose a guide or mini layout before placing leads
+  --min-mm N        Minimum resistor spacing in mm, 0, 7.62, 10.16 or 12.7
+  --pick N          Save a listed layout by its zero-based index
   --at-ms N         Explain one simulation sample, 10 through 4000 in 10 ms steps
   --capture FILE    Read a VCD without opening a port or changing a project
   --channel N       One-based lane to inspect, default 1
@@ -34,7 +42,7 @@ const help = `BenchGuide · local simulation
   --command TEXT    Preview a Guide edit. Repeat with --apply
   --stdin           Read Guide edits from stdin, one per line
   --apply           Accept the proposed edits in memory
-  --out FILE        Create a new design JSON (preview) or ZIP (package)
+  --out FILE        Create new design or layout JSON, pulse CSV or draft ZIP
   --json            Report as JSON. For package, also supply --out
 
 check and package run a fresh simulation review. Without --out, package
@@ -55,6 +63,7 @@ function options(args) {
   let parsed
   try {
     parsed = parseArgs({args, allowPositionals: true, tokens: true, options: {
+      input: str, 'duration-ms': str, 'expect-off': bool, board: str, 'min-mm': str, pick: str,
       'at-ms': str, capture: str, channel: str, reference: str,
       circuit: str, node: str, practice: bool, meter: str, vary: str, value: str, target: str, survey: {...str, multiple: true},
       preset: str, project: str, signal: str, command: {...str, multiple: true},
@@ -70,6 +79,30 @@ function options(args) {
     seen.add(t.name)
   }
   const [mode] = positionals
+  const pulseKeys = ['input','duration-ms','expect-off']
+  if (mode === 'pulse') {
+    if (positionals.length !== 1 || [...seen].some(n => ![...pulseKeys,'json','preset','project','out'].includes(n)))
+      usage('Use pulse with a project or preset and a single input change. See --help.')
+    if (v.project && v.preset) usage('Choose either --project or --preset.')
+    if (v.preset && !presets.includes(v.preset)) usage('Choose a listed preset.')
+    if (v.input && !['A','B'].includes(v.input)) usage('Choose input A or B.')
+    if (v['duration-ms'] && (!/^[1-9]\d{0,2}0$/.test(v['duration-ms']) || +v['duration-ms'] > 3000))
+      usage('Choose a multiple of 10 from 10 through 3000 ms.')
+    return {...v, mode}
+  }
+  if (pulseKeys.some(k => seen.has(k))) usage('Use --input, --duration-ms and --expect-off with pulse.')
+  const layoutKeys = ['board','min-mm','pick']
+  if (mode === 'layout') {
+    if (positionals.length !== 1 || !v.circuit || [...seen].some(n => ![...layoutKeys,'json','circuit','node','out'].includes(n)))
+      usage('Use layout with --circuit FILE and optional layout settings. See --help.')
+    if (v.board && !['guide','mini'].includes(v.board)) usage('Choose guide or mini.')
+    if (v['min-mm'] && !['0','7.62','10.16','12.7'].includes(v['min-mm']))
+      usage('Choose 0, 7.62, 10.16 or 12.7 mm.')
+    if (seen.has('pick') !== seen.has('out') || v.pick && !/^[012]$/.test(v.pick))
+      usage('Specify --pick 0, 1 or 2 and a new --out destination together.')
+    return {...v, mode}
+  }
+  if (layoutKeys.some(k => seen.has(k))) usage('Use --board, --min-mm and --pick with layout.')
   if (mode === 'explain') {
     if (positionals.length !== 1 || [...seen].some(n => !['json','signal','preset','project','at-ms'].includes(n)))
       usage('Use explain with optional --preset or --project, --signal, --at-ms and --json.')
@@ -201,21 +234,130 @@ function describe(report) {
 
 // Read a planned circuit or existing survey with the very same intake and
 // revision rules as the visual bench. There is no hardware or export command.
-async function bench(u, v) {
-  const openRecord = async (file, attach) => {
-    const name = require('node:path').basename(file)
-    const text = await read(file, 8_000_000, name)
-    if (attach) dock.action(u, 'lab:attach')
-    dock.importData(u, text, name)
-    if (u.imported?.kind !== (attach ? 'attach' : 'circuit'))
-      reject('Choose a supported circuit, bench or converted survey.')
-    dock.action(u, 'confirm-file')
+function pulse(u, v) {
+  let result, csv
+  try {
+    const f = dock.product(u)
+    dock.action(u, 'pulse:open')
+    dock.action(u, 'pulse:lane:' + (v.input === 'B' ? 1 : 0))
+    if (v['duration-ms']) dock.action(u, 'pulse:set:' + v['duration-ms'])
+    const p = u.pulse.v
+    csv = p.csv
+    const sense = f.d.lanes[p.lane]
+    const entry = {input:v.input || 'A', sensor:sense.id, durationMs:p.ms, waitMs:f.d.wait,
+      resistorOhms:sense.r, capacitanceNf:sense.c, sampleMs:10, stimulusStartMs:100, recordMs:4000,
+      minimumTriggerMs:p.edge, searchMaxMs:3000, gateMs:p.gateMs, ruleMs:p.met,
+      firstCommandMs:p.on, commandOffMs:p.off, peakRuleMs:p.held, longestTestedRuleMs:p.peak,
+      combinations:p.hits.length, activated:p.count, requestedOff:!!v['expect-off']}
+    let trial = null
+    if (entry.requestedOff) {
+      // Give the hypothetical test its own list. No saved requirement,
+      // recording, attached evidence or input project is replaced.
+      const isolated = {...u, tests: [], testCache: null}
+      dock.action(isolated, 'pulse:test')
+      csv = isolated.tests[0].csv
+      const test = dock.testResults(isolated)[0]
+      if (test.pass === p.trips) reject('The pulse and saved replay disagree.')
+      if (p.trips && p.peak < 2000) {
+        dock.action(isolated, 'pulse:delay')
+        const t = isolated.trial, replay = dock.testResults(isolated, t.next)[0]
+        if (!replay.pass) reject('The candidate wait failed replay.')
+        trial = {waitMs:t.next.wait, passed:replay.passed, settings:replay.settings, applied:false,
+          originalRecordingMismatches:t.replay?.errors.length ?? null}
+      }
+    }
+    result = {ok:!entry.requestedOff || !p.trips, mode:'pulse', simulation:true, physical:false,
+      hardwareVerified:false, revision:f.rev, pulse:entry, trial, csv, artifact:null}
+  } catch (e) { reject(e.message) }
+  if (v.out) result.artifact = save(v.out, csv)
+  const p = result.pulse
+  const lines = [
+    'Simulation · input ' + p.input + ' · ' + p.sensor + ' for ' + p.durationMs + ' ms',
+    p.minimumTriggerMs == null ? 'No nominal trigger through 3000 ms.' :
+      'Shortest nominal pulse that triggers the command · ' + p.minimumTriggerMs + ' ms',
+    p.firstCommandMs == null ? 'The nominal command stays off.' :
+      'First nominal on command · ' + p.firstCommandMs + ' ms after the sensor change',
+    'On in ' + p.activated + ' of ' + p.combinations + ' part tolerance combinations.'
+  ]
+  if (p.requestedOff) lines.push(result.ok ? 'Stay-off test passed.' : 'Stay-off test failed.')
+  if (result.trial) lines.push('Preview only · wait ' + result.trial.waitMs + ' ms. Recheck other goals before applying.')
+  if (result.artifact) lines.push('Created pulse CSV · ' + result.artifact.bytes + ' bytes')
+  if (!result.ok) process.exitCode = 1
+  process.stdout.write((v.json ? JSON.stringify(result) : lines.join('\n')) + '\n')
+}
+
+async function openBenchFile(u, file, attach) {
+  const name = require('node:path').basename(file)
+  const text = await read(file, 8_000_000, name)
+  if (attach) dock.action(u, 'lab:attach')
+  dock.importData(u, text, name)
+  if (u.imported?.kind !== (attach ? 'attach' : 'circuit'))
+    reject('Choose a supported circuit, bench or converted survey.')
+  dock.action(u, 'confirm-file')
+}
+
+async function layout(u, v) {
+  let result, data
+  try {
+    u.outNode = v.node || ''
+    await openBenchFile(u, v.circuit, false)
+    const original = dock.currentLab(u).core.w
+    if (original.readOnly || original.waitingE || original.conflict || original.report || original.evidence)
+      reject('Layout comparison needs an editable plan without a current inspection or placement conflict.')
+    const surface = original.surface || 'guide'
+    if (v.board && v.board !== surface) {
+      if (Object.keys(original.placed).length) reject('Use the original board to keep the installed leads fixed.')
+      dock.action(u, 'lab:surface')
+    }
+    const w = dock.currentLab(u).core.w
+    dock.action(u, 'arrange:open')
+    const min = Number(v['min-mm'] || '0')
+    if (min) dock.action(u, 'arrange:space:' + ['0','7.62','10.16','12.7'].indexOf(v['min-mm']))
+    const options = u.arrange.options.map(({kind,map,metrics,changed,probes}, index) => {
+      if (!api.provePlan(w.d,map) || Object.entries(w.placed).some(([pin,site]) => map[pin] !== site))
+        reject('A candidate changed the circuit or moved a fixed lead.')
+      return {index,kind,equivalent:true,meetsMinimum:metrics.resistor == null || metrics.resistor >= min,
+        layout:map, changed, probes, width:metrics.width, totalSpanMm:metrics.span, crossings:metrics.crossings,
+        shortestResistorMm:metrics.resistor, underSpan:metrics.blocked}
+    })
+    const ok = options.some(p => p.meetsMinimum)
+    let picked = null
+    if (v.out) {
+      const item = options[Number(v.pick)]
+      if (!item?.meetsMinimum) reject('Choose a listed layout that meets the requested spacing.')
+      if (item.index) {
+        dock.action(u, 'arrange:choose:' + item.index)
+        dock.action(u, 'arrange:apply')
+      } else dock.action(u, 'close')
+      picked = item.index
+      data = dock.action(u, 'lab:save:project').file.body
+    }
+    result = {ok, mode:'layout', simulation:true, physical:false, hardwareVerified:false,
+      board:w.surface || 'guide', revision:w.rev, fixed:w.placed, minimumResistorMm:min,
+      options, picked, artifact:null}
+  } catch (e) {
+    if (e instanceof Failure) throw e
+    reject(e.message)
   }
+  if (data) result.artifact = save(v.out, data)
+  const lines = ['Plan only · ' + result.board + ' · ' + Object.keys(result.fixed).length + ' fixed leads']
+  for (const p of result.options) {
+    lines.push(p.index + ' · ' + p.kind + ' · ' + p.width + ' columns · ' + p.totalSpanMm + ' mm total span' +
+      (p.shortestResistorMm == null ? '' : ' · shortest resistor ' + p.shortestResistorMm + ' mm') +
+      (p.meetsMinimum ? '' : ' · below minimum'))
+  }
+  lines.push('Geometric suggestions only. Check the body and lead spacing separately.')
+  if (result.artifact) lines.push('Created a separate plan · option ' + result.picked)
+  if (!result.ok) process.exitCode = 1
+  process.stdout.write((v.json ? JSON.stringify(result) : lines.join('\n')) + '\n')
+}
+
+async function bench(u, v) {
   let value
   try {
     u.outNode = v.node || ''
-    await openRecord(v.circuit, false)
-    for (const file of v.survey || []) await openRecord(file, true)
+    await openBenchFile(u, v.circuit, false)
+    for (const file of v.survey || []) await openBenchFile(u, file, true)
     if (v.practice) {
       const q = dock.currentLab(u)
       if (q.core.w.readOnly || q.core.w.waitingE || q.core.w.conflict || dock.assessedLab(q).facts.current)
@@ -329,9 +471,11 @@ async function main(args) {
   const v = options(args)
   if (v.help) return process.stdout.write(help)
   const u = dock.fresh(api.start(v.preset || 'fern'))
+  if (v.mode === 'layout') return layout(u, v)
   if (v.mode === 'bench') return bench(u, v)
   if (v.mode === 'logic') return readLogic(u, v)
   if (v.project) await load(u, v.project, 'project')
+  if (v.mode === 'pulse') return pulse(u, v)
   if (v.signal) await load(u, v.signal, 'signal')
   if (v.mode === 'explain') {
     let p

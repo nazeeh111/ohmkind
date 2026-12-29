@@ -147,12 +147,6 @@ function labMap(ctx){
  g.mid(367,298,w.surface==='mini'?'MINI   /   A – E   ·   1 – 12':'B E N C H G U I D E    /    1 2   S T R I P S',9,'#718083',640,true)
  return `<div class="dg-plan lb-map">${stage(g,W,H,'lab')}${controls}</div>`
 }
-function stationShape(ctx){
- const {q,w}=ctx,g=new Canvas(810)
- const world={w,view:q.angle,layer:'scope',explode:false,probes:ctx.s.probes,probeSites:ctx.s.probeSites}
- modelView(g,world,0,0,810,415,'build')
- return `<div class="lb-shape">${stage(g,810,415,'assembly')}</div>`
-}
 function pinNumbers(w,p,mode='plan'){
  return `<div class="lb-leads">${pinsOf(p).map((k,i)=>{
     const observed=mode==='observed'
@@ -200,20 +194,27 @@ function assemblySheet(ctx){
  }
  const miniBoard=w.surface==='mini'
  const checkFit=fitD(w)
+ const preview=scenePoint(q)
  const controls=w.conflict?btn('lab:place','Use '+w.plan.map[key],'repair','dg-primary'):done?
     btn('lab:inspect','Simulate scan','aperture','dg-primary',!w.d.canSim||w.d.acPractice)+btn('lab:probes',s.probes?'Hide probes':'Probe cues','pin','dg-out',!w.d.canSim||!!noProbes):
     btn('lab:place','Place in '+site,'plus','dg-primary',!!filled)+btn('lab:fill','Fill remaining','grid','dg-out')
  return `<div class="lb-assembly">
     <div class="lb-board">
      <div class="dg-between"><div class="dg-seg">${btn('lab:toggle','Hole map','grid',on(!q.scene),!q.scene)}${btn('lab:toggle','3D guide','box',on(q.scene),q.scene)}</div>
-      ${q.scene?links([['Rotate left','lab:rotate:-20','left'],['Top','lab:flat'],['Rotate right','lab:rotate:20','right']],'dg-light'):(!done?btn('arrange:open','Compare layouts','grid','dg-out',!layoutReady(q)):'')}
+      ${q.scene?`<div class="od-tools">
+      ${mini('lab:rotate:-20','left','Rotate left','dg-light')}
+      ${btn('lab:flat',q.angle.tilt===90?'Angle':'Top','','dg-light')}
+      ${mini('lab:rotate:20','right','Rotate right','dg-light')}
+      ${s.probes?'':btn('orbit:closeup',q.closeup?'Full board':'Close up',q.closeup?'minus':'plus','dg-out')}
+      ${mini('orbit:home','fit','Reset 3D view','dg-light')}
+      </div>`:(!done?btn('arrange:open','Compare layouts','grid','dg-out',!layoutReady(q)):'')}
      </div>
      ${miniBoard?'<div class="mb-bank"><b>170-point mini breadboard</b><span>Use A–E, strips 1–12 · Manual practice</span></div>':''}
      ${q.scene?stationShape(ctx):stripView(ctx)}
      <div class="lb-caption"><span>${Object.keys(w.placed).length} / ${w.plan.keys.length} leads</span><progress aria-label="Leads placed" value="${Object.keys(w.placed).length}" max="${w.plan.keys.length}"></progress><span>${planned?'Equivalent plan':'Placement conflict'}</span>${stripToggle(ctx)}</div>
     </div>
-    <div class="lb-work">${bar('<h3>'+esc(title)+'</h3>',mini('lab:remove','minus','Remove selected lead','dg-out',!filled)+mini('lab:undo','undo','Undo placement','dg-out',!w.undo.length))}
-       <p>${esc(note)}</p><div class="dg-actions">${controls}</div>
+    <div class="lb-work">${bar('<h3>'+esc(preview?'Current plan · '+key+' at '+site:title)+'</h3>',mini('lab:remove','minus','Remove selected lead','dg-out',!filled)+mini('lab:undo','undo','Undo placement','dg-out',!w.undo.length))}
+       <p>${esc(note)}</p><div class="dg-actions">${preview?'':controls}</div>
        ${noProbes?`<p class="mb-fit">${esc(noProbes)}</p>`:''}
        ${checkFit.length?`<p class="mb-fit">Check the spacing. ${esc(checkFit.slice(0,3).join(' · '))}. Measure between the bends before choosing a layout.</p>`:''}
        ${pinNumbers(w,part)}

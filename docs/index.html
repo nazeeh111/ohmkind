@@ -1869,7 +1869,83 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
 }
 .pu-risk{display:flex;gap:9px;padding:10px 11px;background:#3a2e20;color:#ffdcaa;border-radius:9px;font-size:14px;line-height:1.45;margin-top:10px}
 .pu-risk .dg-i{flex:none;margin-top:2px}
-.pu-risk b{font-weight:620;color:#ffe8c5}
+.pu-miss{color:#ffcc8e}
+.pu-pass{color:var(--mint)}
+.pu-story li:before{content:counter(step) / ""}
+@media(min-width:781px) and (max-height:820px){
+ .bdg .dg-modal.pu-dialog{max-height:calc(100dvh - 24px)}
+ .bdg .pu-dialog>.dg-bar{padding-block:8px}
+ .pu-dialog .dg-scroll{padding-block:12px}
+ .pu-dial{margin-top:11px}
+ .bdg .pu-grid input.pu-slider{height:31px;margin-block:0 4px}
+ .pu-read{padding:11px 15px}
+ .pu-legend{margin-top:7px}
+ .bdg .pu-dialog .pu-grid p.pu-why{min-height:0;padding-top:6px;margin-top:2px}
+ .pu-grid .dg-actions.pu-links{margin-top:9px}
+ .pu-risk{margin-top:6px;padding:7px 10px}
+ .pu-story ol{margin-top:12px}
+ .pu-story li{padding-bottom:7px}
+ .pu-keep{margin-top:10px;padding:13px}
+}
+@media(max-width:440px) and (max-height:750px){
+ .pu-dialog .dg-scroll{padding:10px}
+ .pu-dial{margin-top:8px;gap:5px}
+ .pu-read{padding:11px}
+ .pu-legend{gap:7px;margin:10px 0 3px}
+ .bdg .pu-grid input.pu-slider{margin:0 0 4px}
+ .pu-risk{padding:8px;margin-top:8px}
+ .pu-status>span{font-size:13px}
+ .bdg .pu-dialog .pu-grid p.pu-why{min-height:0;margin-top:2px;padding-top:6px}
+}
+
+.fg-box{margin-top:12px;border-top:1px solid #3b4c51;padding-block:8px 0}
+.fg-box summary{color:var(--mint);font-size:14px;font-weight:570;cursor:pointer;padding-block:7px}
+.fg-body{display:grid;gap:11px;font-size:14px;line-height:1.46;max-width:480px}
+.fg-body .dg-figure{width:min(100%,362px);height:auto;position:static;margin:6px auto 0}
+.bdg .fg-box .fg-body p{font-size:14px;margin:0;color:#d3dfe3}
+.fg-body>div[role=group]{display:flex;gap:6px;flex-wrap:wrap}
+.fg-body>div[role=group] .dg-b{flex:1 0 auto;min-height:40px;padding-inline:8px;font-size:13px}
+.fg-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fg-fields label,.fg-fields input{width:100%;min-width:0}
+.fg-status{padding:11px 13px;background:#233237;border-radius:10px}
+.fg-status .fg-line{display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:4px;flex-wrap:wrap}
+.fg-status .fg-line+.fg-line{margin-top:6px}
+.bdg .fg-box p.fg-note{border-top:1px solid #3c5359;margin-top:10px;padding-top:9px}
+.bdg .fg-box p.fg-warn{color:#ffcb86}
+.fg-box small{font-size:12px;color:#b4c4ce}
+.bdg .ar-map .dg-figure{max-height:330px}
+@media(max-width:520px){
+ .fg-body>div[role=group] .dg-b{font-size:12px;padding-inline:5px}
+ .fg-fields label{font-size:13px}
+}
+
+.bdg .lb-board .od-view{position:relative;cursor:grab;touch-action:none;user-select:none;outline-offset:2px;overflow:hidden;border-radius:12px;-webkit-touch-callout:none}
+.bdg .lb-board .od-view:active{cursor:grabbing}
+.bdg .lb-board .od-view:focus-visible{outline:3px solid #086254}
+.bdg .lb-board .od-view .dg-figure{overflow:hidden;display:block;width:100%;height:100%;pointer-events:none}
+.od-hint{text-align:center;font-size:13px;color:#35534c;padding:3px 0 6px;line-height:1.4}
+.od-peek,.od-peek>div:last-child,.od-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.od-peek{justify-content:space-between;background:#fffefae8;padding:10px 12px;border-radius:10px;color:#153d34;font-size:14px;line-height:1.4;margin-block:3px 10px;border:1px solid #9dbcb0}
+.od-peek>div:first-child{display:grid;gap:3px}
+.od-peek.od-bad{color:#823615;border-color:#cb8656;background:#fff4e6}
+.bdg .lb-board .od-peek .dg-out{background:#115b49;color:#fff}
+.bdg .lb-board .od-peek .dg-out:hover:not(:disabled){background:#0e4a3a;color:#fff}
+.od-tools .dg-mini{border:1px solid #9bb2aa}
+.bdg .lb-board .od-tools .dg-b{min-height:36px}
+.bdg .lb-board .od-tools .dg-mini{min-width:36px}
+@media(max-width:700px){
+  .od-tools{gap:4px;flex:auto;justify-content:flex-end}
+  .bdg .lb-board .od-tools .dg-b{padding:5px 8px;min-height:40px}
+  .bdg .lb-board .od-tools .dg-mini{min-width:40px}
+  .bdg .lb-board .od-peek .dg-b{min-height:42px}
+  .od-peek>div:last-child{margin-left:auto}
+  .od-peek{font-size:13px}
+  .od-hint{font-size:12px}
+}
+@media(max-width:445px){
+  .od-tools{flex-basis:100%;justify-content:space-between}
+  .bdg .lb-board .od-tools .dg-b:not(.dg-mini){flex:1 1 auto}
+}
 
 #bg-boot:not([hidden]){position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#12171d;color:#b6c2d2;font:15px system-ui,sans-serif}
 #bg-boot span:first-child{font-size:22px;letter-spacing:-.04em;font-weight:670;color:#8ee6c3}
@@ -5783,7 +5859,7 @@ function modelView(g,s,x,y,w,h,flavor='design'){
  }
  todo.sort((a,b)=>a.depth-b.depth).forEach(item=>drawPiece3(v,item.p,item.hs,focus===item.p,item.ghost))
  if(large&&s.probes&&flavor!=='hardware')probeLabelsE(g,s.probeSites,v,x,y,w,h)
- else if(large&&flavor!=='hardware'){
+ else if(large&&flavor!=='hardware'&&!s.interactive){
    let p=v.point(v.site(hole)),a=clip(p[0],x+27,x+w-27),b=clip(p[1]-52,y+19,y+h-20)
    if(p[0]>x&&p[0]<x+w&&p[1]>y&&p[1]<y+h){
      const ok=v.practice&&s.w.report?.finding==='healthy'&&s.w.report.revision===s.w.rev
@@ -21604,6 +21680,13 @@ function shorten(u){
 function undo(u,redo){
  const f=product(u)
  revisionBG(f,redo);synchronize(u);u.trial=null;u.picked=false
+ const t=target(f)
+ const text=(redo?'Redone':'Undone')+' · revision '+f.rev+'. '+(t?'This design differs from the recording goal at '+t.errors.length+' of 400 samples. ':'')+'Run a fresh review before export.'
+ if(u.chat.length){
+    const prior=u.chat.at(-1)?.revision
+    u.chat=[...u.chat.slice(-29,prior?-1:undefined),{revision:f.rev,text,actions:[['Check this revision','review']]}]
+    u.scrollLast=true
+ }else u.notice=text
 }
 
 // Orthographic bench. Only the filter card uses exported dimensions.
@@ -23839,6 +23922,7 @@ function openStation(u,entry,tab){
  const root=contextLab(u)
  pauseF(product(u));u.running=false;u.focus=u.drawer=false;u.modal=''
  root.active=true;root.attachment=false;root.key=entry.key
+ entry.inspected=null
  root.states.set(entry.key,entry)
  if(tab)entry.tab=tab
  u.top=true;u.error='';u.notice=''
@@ -24071,11 +24155,12 @@ function prepareSignals(q){
 function labFocus(q,key){
  const s=q.core,w=s.w
  requireBG(w.plan.keys.includes(key),'Select a known pin.')
- w.selected=key;q.net='';s.probes=false
+ w.selected=key;q.net='';s.probes=false;q.inspected=null
 }
 function editLab(q,op,value){
  const s=q.core,w=s.w
  requireBG(!w.readOnly&&!w.waitingE,'This is a recording. Declare a board edit and attach a fresh inspection.')
+ q.inspected=null
  const lead=w.selected,group=pinsOf(activePart(w)),rev=w.rev
  if(op==='probes'){
     requireBG(!pending(w).length&&provePlan(w.d,w.plan.map)&&!w.conflict,'Complete a consistent layout before locating probes.')
@@ -24172,12 +24257,12 @@ function labAction(u,task,arg){
    case 'viz':
       requireBG(['measured','pins'].includes(arg)&&facts.current&&!w.waitingE,'A current inspection is required.')
       q.viz=arg;q.strip=false;break
-   case 'tab':requireBG(benchTabs.includes(arg),'Choose a bench tab.');q.tab=arg;q.scene=false;q.strip=false;s.probes=false;u.top=true;u.modal='';break
+   case 'tab':requireBG(benchTabs.includes(arg),'Choose a bench tab.');q.tab=arg;q.inspected=null;q.scene=false;q.strip=false;s.probes=false;u.top=true;u.modal='';break
    case 'files':u.modal='labfiles';break
    case 'editDrawing':requireBG(q.sketch,'Open a drawn circuit first.');if(!same(ink(u).edit.doc,q.sketch))replaceDrawing(u,q.sketch);u.modal='sketch';break
    case 'save':return {file:labSave(q,arg)}
-   case 'toggle':q.strip=false;q.scene=!q.scene;break
-   case 'rotate':q.angle.yaw=(q.angle.yaw+Number(arg))%360;break
+   case 'toggle':q.inspected=null;q.strip=false;q.scene=!q.scene;break
+   case 'rotate':requireBG(sceneReady(q)&&['-20','20'].includes(arg),'Choose a rotation.');q.angle.yaw=(q.angle.yaw+Number(arg))%360;break
    case 'flat':q.angle.tilt=q.angle.tilt===90?51:90;break
    case 'select':labFocus(q,arg);break
    case 'net':q.net=q.net===arg?'':arg;break
@@ -25855,7 +25940,7 @@ function pulseAction(u,op,arg){
     for(let n=2;u.tests.some(x=>x.name.toLowerCase()===t.name.toLowerCase());n++)t.name=base+' ('+n+')'
     u.tests=validateTests([...u.tests,t])
     u.check=null
-    u.notice=t.name+' added to Saved tests.'
+    u.notice=''
     return
  }
  if(op==='delay'){
@@ -25915,10 +26000,10 @@ function pulseSpoken(d,v){
 }
 function pulseChart(d,v,narrow){
  const {trace,lane:i,ms,gateMs,met,on,off}=v
- const w=narrow?320:572,h=narrow?220:226,g=new Canvas(w),l=d.lanes[i]
+ const w=narrow?320:572,h=narrow?206:193,g=new Canvas(w),l=d.lanes[i]
  const first=pulseStart/tickF-1
  const end=Math.min(3900,Math.ceil(Math.max(300,ms+100,(gateMs||0)+100,(met||0)+100,(off||on||0)+100)/100)*100)
- const x0=narrow?78:98,x1=w-15,x=t=>x0+(x1-x0)*t/end,y=n=>93-77*n
+ const x0=narrow?81:95,x1=w-15,x=t=>x0+(x1-x0)*t/end,y=n=>78-63*n
  const sample=t=>trace[first+t/tickF]
  const faint='#445861',ink='#d5e1e5',source='#a4bbd9',c=color(i)
  g.rect(0,0,w,h,'#0e161b',12)
@@ -25926,10 +26011,10 @@ function pulseChart(d,v,narrow){
  for(let k=0;k<5;k++){
     const time=k*end/4
     g.line(x(time),10,x(time),h-29,faint,.85,'3 4')
-    if(!narrow||k%2===0)g.label(x(time),h-10,time+' ms',12,ink,530,k===4?'end':k?'middle':'start',true)
+    if(!narrow||k%2===0)g.label(x(time),h-10,time+' ms',13,ink,530,k===4?'end':k?'middle':'start',true)
  }
- const axis=(label,b,tint)=>g.label(narrow?9:15,b,label,narrow?12:13,tint,585)
- axis('1 V',21,ink);axis('0 V',96,ink)
+ const axis=(label,b,tint)=>g.label(narrow?9:15,b,label,13,tint,585)
+ axis('1 V',21,ink);axis('0 V',81,ink)
  const trigger=boundsF(l).start/4095
  g.line(x0,y(trigger),x1,y(trigger),'#a6b0bb',1.15,'5 5')
  g.line(x0,y(0),x1,y(0),faint,.7)
@@ -25972,17 +26057,18 @@ function pulseReadout(d,v,narrow){
  const risk=pulseSurprise(v)
  return `<div class="pu-status"><h3>${esc(pulseHeadline(d,v))}</h3><span>${v.on==null?'At design values':'At +'+v.on+' ms'}</span></div>
   <p>${esc(pulseDescription(d,v))}</p>
+  ${risk?`<div class="pu-risk">${icon('warn',17)}<span>${esc(risk)}</span></div>`:''}
   <div class="pu-legend"><span>Sensor</span><span style="--lane:${color(v.lane)}">After filter</span><span>Threshold</span></div>
   <div class="pu-graph">${pulseChart(d,v,narrow)}</div>
-  <p class="pu-why">${esc(pulseExplanation(d,v))}</p>
-   ${risk?`<div class="pu-risk">${icon('warn',17)}<span><b>Part tolerances change the answer.</b> ${esc(risk)}</span></div>`:''}`
+  <p class="pu-why">${esc(pulseExplanation(d,v))}</p>`
 }
 function pulseWalk(u){
  const p=pulseActive(u),d=p.owner.d,v=p.v,{lane:i,edge,gateMs,held,ms}=v
  const l=d.lanes[i],one=i+1,recipe=pulseOffTest(p),saved=pulseSaved(u,recipe)
- const boundary=edge==null?'No tested length triggers the command in four seconds.':'The shortest change that triggers the command is '+edge+' ms.'
+ const boundary=edge==null?'No tested length triggers the command in four seconds.':
+    edge===10?'Even the shortest pulse produces an on command.':'Try '+(edge-tickF)+' ms, then '+edge+' ms. One more sample changes the command.'
  const endpoints=v.count+' of '+v.hits.length
- const stored=saved?(v.trips?'Fails the stay-off test':'Passes the stay-off test'):'Should the device ignore this?'
+ const stored=saved?(v.trips?'Saved test · Fails':'Saved test · Passes'):'Should the device ignore this?'
  const hint=!v.trips?'The command stays off for four seconds in all tested settings.':
     v.peak<2000?'A '+(v.peak+tickF)+' ms wait would outlast the longest hold in these tests. Check that useful events still get through.':
     'Even the longest allowed wait would let this pulse through at a tested setting.'
@@ -25992,9 +26078,9 @@ function pulseWalk(u){
     <li><b>R${one} and C${one} smooth the input</b>
       <p>${si(l.r,'Ω')} and ${si(l.c*1e-9,'F')} slow the change. ${gateMs==null?'The controller never sees this input as active.':'The controller sees it as active after '+gateMs+' ms.'}</p></li>
     <li><b>${d.logic==='all'?'Both inputs must be active':d.logic==='any'?'Either input can start the timer':'The input starts the timer'}</b>
-      <p>${esc(describeLaneF(l,true))} is the trigger. ${d.wait?'The rule must hold for '+d.wait+' ms.':'The command starts as soon as the rule is true.'}</p></li>
-    <li><b>${edge==null?'No trigger found':edge+' ms to get through'}</b>
-      <p>${esc(boundary)} ${pulseSurprise(v)?'This limit uses the design values. Parts near their limits can behave differently.':'For this '+ms+' ms pulse, '+endpoints+' tolerance combinations switch on.'}</p></li>
+      <p>${esc(d.lanes.map(t=>describeLaneF(t,true)).join(d.logic==='any'?' or ':' and '))}. ${d.wait?'The rule must hold for '+d.wait+' ms.':'The command starts as soon as the rule is true.'}</p></li>
+    <li><b>${edge==null?'No trigger found':edge+' ms triggers the command'}</b>
+      <p>${esc(boundary)} ${pulseSurprise(v)?'That boundary is for the design values.':endpoints+' combinations switch on at '+ms+' ms.'}</p></li>
    </ol>
    <details><summary>What the simulation checks</summary>
     <p>Starting with the filters at rest, we hold the other input constant if there is one. After 100 ms we change the selected sensor, then return it to its starting value. Time on the chart starts at the change. The shaded area is the pulse.</p>
@@ -26003,7 +26089,7 @@ function pulseWalk(u){
    </details>
  </div>
  <div class="pu-keep">
-    <b>${stored}</b>
+    <b class="${saved?(v.trips?'pu-miss':'pu-pass'):''}">${stored}</b>
     <p>${saved?hint:u.tests.length>=8?'All eight slots are full. Open Saved tests to review them.':'Add a test that requires the command to stay off for all four seconds, including after the pulse.'}</p>
     <div class="dg-actions">
       ${!saved&&u.tests.length<8?btn('pulse:test','Save stay-off test','plus','dg-out'):''}
@@ -26564,7 +26650,7 @@ function arrangeOption(w,kind,map){
  if(w.d.canSim&&!w.d.modelOnly&&!w.d.acPractice)try{probes=probePoints(future)}catch{}
  return {kind,map,changed,metrics,probes}
 }
-function arrangeStart(u,min=0,part=''){
+function arrangeStart(u,min=0,part='',rulers=new Map()){
  const q=currentLab(u)
  requireBG(u.lab?.active&&layoutReady(q),'Finish the placement conflict or open a plan with unplaced leads.')
  const w=q.core.w,options=[arrangeOption(w,'current',{...w.plan.map})]
@@ -26584,7 +26670,7 @@ function arrangeStart(u,min=0,part=''){
     add('alternate',map)
  }
  const index=!meetsSpacing(options[0].metrics,min)&&options.length>1?1:0
- u.arrange={q,stamp:arrangementKey(q),options,index,focus:part||pinName(w.selected),min}
+ u.arrange={q,stamp:arrangementKey(q),options,index,focus:part||pinName(w.selected),min,rulers}
  u.modal='arrange';u.running=false
 }
 function arrangeValid(u){
@@ -26595,9 +26681,10 @@ function arrangeAction(u,op,arg){
  if(op==='open')return arrangeStart(u,currentLab(u)?.minimum||0)
  requireBG(arrangeValid(u),'This plan changed. Reopen layout comparison.')
  const a=u.arrange,q=a.q,w=q.core.w
+ if(op==='package')return sizingChoose(a,arg)
  if(op==='space'){
     requireBG(/^[0-3]$/.test(arg),'Choose a minimum resistor spacing.')
-    return arrangeStart(u,resistorLimits[Number(arg)],a.focus)
+    return arrangeStart(u,resistorLimits[Number(arg)],a.focus,a.rulers)
  }
  if(op==='choose'){
     requireBG(/^[0-2]$/.test(arg)&&a.options[arg],'Choose an available layout.')
@@ -26722,6 +26809,7 @@ function arrangePanel(u){
       <div class="ar-focus" role="group" aria-label="Highlight a part">${w.plan.pieces.map(p=>`<button class="dg-b dg-out" type="button" aria-pressed="${p.ref===focus}" data-do="arrange:focus:${quote(p.ref)}">${esc(p.ref)}</button>`).join('')}</div>
       <b>${esc(name+' · '+part.ref+' · '+partValue(part))}</b>
       ${pairs(places)}
+      ${sizingPanel(a)}
     </div>
    </div>
    <div class="ar-why">
@@ -26747,6 +26835,226 @@ function arrangeFooter(u){
  if(!arrangeValid(u))return ''
  const a=u.arrange,v=a.options[a.index]
  return `<div class="ar-footer">${btn('close','Keep current','','dg-out')}${btn('arrange:apply','Use this layout','right','dg-primary',!v.changed.length||!meetsSpacing(v.metrics,a.min))}</div>`
+}
+
+// A dimensional screen for one axial resistor, separate from the
+// simulation, component identity, contact and the layout optimizer.
+// Source drawings and the meaning of each reference are in RESEARCH.md.
+const packageNumbers={mrs16:['0.50','5'],mrs25:['0.60','10']}
+function sizingData(a){
+ const w=a.q.core.w,map=a.options[a.index].map,mini=w.surface==='mini'
+ const bars=w.plan.pieces.filter(p=>p.kind==='R').map(part=>{
+    const [h,k]=pinsOf(part).map(id=>map[id])
+    const distance=2.54*Math.hypot((column(h)-column(k))*(mini?1:2),rowOf(h)-rowOf(k))
+    return {part,h,k,distance}
+ }).sort((a,b)=>a.distance-b.distance)
+ if(!bars.length)return null
+ const pin=bars.find(v=>v.part.ref===a.focus)||bars[0]
+ const range=mini?[.40,.70]:[.38,.56]
+ const profile=a.rulers?.get(pin.part.ref)?.current||{model:'mine',lead:'',pitch:''}
+ function read(s){
+    if(s.trim()==='')return null
+    const n=Number(s.trim().replace(',','.'))
+    return /^(?:\d+(?:[.,]\d*)?|[.,]\d+)$/.test(s.trim())&&finite(n)&&n>0?n:false
+ }
+ const dia=read(profile.lead),gap=read(profile.pitch)
+ const leadOk=dia===false||dia==null?null:dia>=range[0]&&dia<=range[1]
+ const spanOk=gap===false||gap==null?null:pin.distance+1e-10>=gap
+ return {...pin,profile,mini,range,dia,gap,leadOk,spanOk,error:dia===false||gap===false}
+}
+function sizingTable(a){
+ const item=sizingData(a)
+ if(!item)return ''
+ const {part,h,k,distance,mini,range,dia,gap,leadOk,spanOk,error}=item
+ const ref=mini?'BB170 example':'SS-105-T-2'
+ const label=ref+' · '+range.map(n=>n.toFixed(2)).join('–')+' mm'
+ const result=error?'Use positive millimeters, for example 0.5 or 10.':leadOk===false?'The lead is outside the listed diameter range. Do not force it.':
+    spanOk===false?'The holes are too close for this spacing. Try a wider layout.':
+    leadOk&&spanOk?'Both dimensions are within the listed limits. Body clearance and grip need separate checks.':
+    'Check a lead diameter and the minimum distance between bends, or choose an example.'
+ const state=error||leadOk===false||spanOk===false?'fg-warn':''
+ const mark=ok=>ok==null?'Unchecked':ok?'In range':'Outside'
+ return `<div class="fg-line"><span>${esc(label)}</span><b>${mark(leadOk)}</b></div>
+ <div class="fg-line"><span>${esc(part.ref+' · '+h+' to '+k)} · ${distance.toFixed(2)} mm</span><b>${spanOk==null?'Unchecked':spanOk?'Enough space':'Too short'}</b></div>
+ <p class="fg-note ${state}">${esc(result)}</p>`
+}
+function sizingPanel(a){
+ const item=sizingData(a)
+ if(!item)return ''
+ const {part,profile,mini}=item
+ const g=new Canvas(362),mat=materialsBG(g)
+ g.rect(0,0,362,109,'#e4eee8',11)
+ g.path('M63 71V34Q63 27 70 27H292Q299 27 299 34V71','#405860',5.3)
+ g.path('M62 70V34Q62 26 70 26H292Q298 26 298 34V70','#ccdde1',1.3)
+ resistorBG(g,181,27,0,191,30,part.value,mat)
+ g.path('M63 77V97 M299 77V97 M63 88H114 M248 88H299 M69 84L63 88L69 92 M293 84L299 88L293 92','#1c5849',1.5)
+ g.mid(181,88,'Bend spacing',14,'#164438',620)
+ g.path('M93 57H85L69 57M76 53L69 57L76 61 M46 57H57M50 53L57 57L50 61','#1c5849',1.4)
+ g.label(99,62,'Lead diameter',14,'#164438',600)
+ return `<details class="fg-box">
+    <summary>Check the leads on ${esc(part.ref)}</summary>
+    <div class="fg-body">
+      ${stage(g,362,109,'fit-guide')}
+      <p>Axial resistor with a lead at each end. Enter your dimensions in millimeters or try an example.</p>
+      <div role="group" aria-label="Example package dimensions">${[['mine','My part'],['mrs16','MRS16'],['mrs25','MRS25']].map(([id,title])=>`<button type="button" data-do="arrange:package:${id}" aria-pressed="${profile.model===id}" class="dg-b dg-out">${title}</button>`).join('')}</div>
+      <div class="fg-fields">
+        ${labeled('Lead diameter',inp('fitLead','Lead diameter in mm',profile.lead,'inputmode="decimal" maxlength="12" placeholder="mm"'))}
+        ${labeled('Min. spacing',inp('fitPitch','Minimum spacing in mm',profile.pitch,'inputmode="decimal" maxlength="12" placeholder="mm"'))}
+      </div>
+      <div class="fg-status" role="status">${sizingTable(a)}</div>
+      <small>${mini?'BusBoard BB170 wire range shown as an example. Check the actual board markings.':'Samtec SS socket range for round leads.'} Vishay MRS examples use nominal diameters and minimum mounting distances. This drawing is illustrative. Only the plan changes when you choose a layout.</small>
+    </div></details>`
+}
+function sizingChoose(a,model){
+ const info=sizingData(a)
+ requireBG(info&&(model==='mine'||Object.hasOwn(packageNumbers,model)),'Choose a resistor example.')
+ const code=info.part.ref,manual=a.rulers.get(code)?.manual||{model:'mine',lead:'',pitch:''}
+ const [lead,pitch]=packageNumbers[model]||[]
+ a.rulers.set(code,{manual,current:model==='mine'?manual:{model,lead,pitch}})
+}
+function sizingEdit(u,field,value){
+ requireBG(arrangeValid(u),'Reopen the layout comparison.')
+ const a=u.arrange,info=sizingData(a)
+ requireBG(info&&['fitLead','fitPitch'].includes(field)&&typeof value==='string'&&value.length<=12,'Check the requested measurement.')
+ const manual={...info.profile,model:'mine',[field==='fitLead'?'lead':'pitch']:value}
+ a.rulers.set(info.part.ref,{manual,current:manual})
+}
+
+// Projected socket previews share the model's camera. They never place a
+// lead, change a measurement or send indicator commands on their own.
+const lastProjection=new WeakMap()
+function sceneReady(q){
+ const w=q?.core.w
+ return !!(q?.scene&&q.tab==='Assemble'&&w&&!w.readOnly&&!w.waitingE)
+}
+function orbitAction(u,op,arg){
+ const q=currentLab(u)
+ requireBG(u.lab?.active&&!u.modal&&sceneReady(q),'Return to an active 3D assembly.')
+ return peekAction(q,op,arg)
+}
+function sceneStep(q,k){
+ const w=q.core.w,site=scenePoint(q)?.h||w.placed[w.selected]||w.plan.map[w.selected]
+ const i=clip(rowOf(site)+(k==='ArrowDown')-(k==='ArrowUp'),0,4)
+ const j=clip(column(site)+(k==='ArrowRight')-(k==='ArrowLeft'),1,12)
+ return 'ABCDE'[i]+j
+}
+function sceneSample(q,h){
+ const w=q.core.w,k=w.selected
+ requireBG(sceneReady(q)&&!q.core.probes&&sockets.includes(h),'Choose a socket in the assembly view.')
+ const found=w.plan.keys.find(id=>w.placed[id]===h)
+ let note='',ok=false
+ if(found)note=found+' already uses '+h+'.'
+ else if(w.conflict)note='Resolve the conflicting lead first.'
+ else if(w.placed[k])note=k+' is seated in '+w.placed[k]+'. Remove it first to change the position.'
+ else{
+    try{
+       const trial=adapt(w.d,{...w.placed,[k]:h},w.plan)
+       requireBG(provePlan(w.d,trial.map),'This socket changes the circuit.')
+       ok=true
+       note=trial.map[k]===w.plan.map[k]?'This is the suggested socket.':'The connections can stay the same.'
+    }catch(e){note='This placement would change the connections.'}
+ }
+ return {h,found,k,ok,note,rev:w.rev}
+}
+function scenePoint(q){
+ const p=q.inspected,w=q.core.w
+ if(!p||!sceneReady(q)||q.core.probes||p.k!==w.selected||p.rev!==w.rev)return null
+ return sceneSample(q,p.h)
+}
+function peekAction(q,op,arg){
+ requireBG(sceneReady(q),'Open the 3D assembly first.')
+ if(op==='closeup'){
+    requireBG(!q.core.probes,'Hide probe cues to zoom in.')
+    q.closeup=!q.closeup;return
+ }
+ if(op==='home'){
+    q.angle={yaw:-17,tilt:51,zoom:1.045}
+    q.inspected=null;q.closeup=false;return
+ }
+ if(op==='clear'){q.inspected=null;return}
+ if(op==='peek'){
+    q.inspected=sceneSample(q,arg);return
+ }
+ const here=scenePoint(q)
+ requireBG(here&&here.h===arg,'Select the socket again.')
+ if(op==='focus'){
+    requireBG(here.found,'Choose an occupied socket.')
+    labFocus(q,here.found)
+ }else{
+    requireBG(op==='place'&&here.ok,'Preview an available socket for the selected lead.')
+    editLab(q,'socket',here.h)
+ }
+ q.inspected=null
+}
+function turnBoard(q,dx,dy){
+ requireBG(sceneReady(q)&&[dx,dy].every(finite),'The assembly view changed.')
+ q.angle.yaw=(q.angle.yaw+dx*.44)%360
+ q.angle.tilt=clip(q.angle.tilt-dy*.36,29,90)
+}
+function projectedSocket(q,rect,clientX,clientY){
+ const data=lastProjection.get(q)
+ if(!data||q.core.probes||!sceneReady(q)||!rect.width||!rect.height)return null
+ const {spots,w,h,x,y}=data
+ const zoom=Math.min(rect.width/w,rect.height/h)
+ const a=(clientX-rect.left-rect.width*.5)/zoom+x+w*.5
+ const b=(clientY-rect.top-rect.height*.5)/zoom+y+h*.5
+ if(!(a>=x&&a<=x+w&&b>=y&&b<=y+h))return null
+ // A tap between two almost equally close sockets stays unassigned.
+ const nearest=spots.map(([site,c,r])=>[site,Math.hypot(c-a,r-b)]).sort((a,b)=>a[1]-b[1])
+ if(nearest[0][1]>.99*nearest[1][1]||nearest[0][1]>1.7*data.scale)return null
+ return nearest[0][0]
+}
+function sceneDrawing(q,narrow=false){
+ const {w}=q.core,g=new Canvas(810)
+ const world={w,view:q.angle,layer:'scope',explode:false,probes:q.core.probes,probeSites:q.core.probeSites,interactive:true}
+ modelView(g,world,0,0,810,415,'build')
+ const {holes:spots,scale}=world.sceneRegion
+ const sample=scenePoint(q)
+ const target=sample?.h||w.placed[w.selected]||w.plan.map[w.selected]
+ const [,ax,ay]=spots.find(s=>s[0]===target)
+ const close=q.closeup&&!world.probes
+ const W=close?(narrow?205:342):narrow&&w.surface==='mini'?576:810,H=close?(narrow?149:187):415
+ const x=close?ax-W/2:(810-W)/2,y=close?ay-H/2:0
+ // A new callout is drawn after the components so the label and ring
+ // correspond to the previewed hole, even when the part spans that hole.
+ if(world.probes){
+    for(const [j,site] of world.probeSites.entries()){
+       const [,cx,cy]=spots.find(s=>s[0]===site)
+       const ink=[orange,green,'#adc9ff'][j]
+       g.circle(cx,cy,Math.max(6,scale*1.48),'#182328',ink,2)
+       g.mid(cx,cy,['I','O','0'][j],Math.max(8,scale*1.6),ink,660,true)
+    }
+ }else{
+    const ink=sample?sample.found?'#345574':sample.ok?'#087356':'#a33f16':'#9f431e'
+    const mult=close ? .68 : narrow ? 1.24 : 1
+    const radius=clip(scale*1.3,6,15)
+    const xc=clip(ax,x+27*mult,x+W-27*mult),yc=clip(ay-47*mult,y+15*mult,y+H-18*mult)
+    g.circle(ax,ay,radius,'none','#f9fffc',3.8*mult)
+    g.circle(ax,ay,radius,'none',ink,2.4*mult)
+    g.line(xc,yc+10*mult,ax,ay-radius,ink,2*mult,'4 3')
+    g.rect(xc-21*mult,yc-13*mult,42*mult,26*mult,ink,6*mult,'#f5fffc',1.3*mult)
+    g.mid(xc,yc,target,15*mult,'#fff',650,true)
+ }
+ lastProjection.set(q,{spots,w:W,h:H,x,y,scale})
+ return stage(g,810,415,'assembly').replace('viewBox="0 0 810 415"','viewBox="'+[x,y,W,H].join(' ')+'"')
+}
+function sceneRibbon(q){
+ const p=scenePoint(q)
+ const hint=q.core.probes?'Input · I      Output · O      Return · 0':q.closeup?'Drag to rotate. Select a hole to check it.':'Drag to rotate or select a hole to preview it.'
+ if(!p)return `<div class="od-hint">${esc(hint)}</div>`
+ const action=p.found?btn('orbit:focus:'+p.h,'Select '+p.found,'aperture','dg-out'):
+    p.ok?btn('orbit:place:'+p.h,'Place in '+p.h,'plus','dg-out'):''
+ return `<div class="od-peek ${!p.ok&&!p.found?'od-bad':''}">
+   <div><b>${esc(p.found?'Socket '+p.h:p.k+' → '+p.h)}</b><span>${esc(p.note)}</span></div>
+   <div>${action}${mini('orbit:clear','x','Close socket preview','dg-light')}</div></div>`
+}
+function stationShape(ctx){
+ const {q,w}=ctx
+ const p=scenePoint(q),site=p?.h||w.placed[w.selected]||w.plan.map[w.selected]
+ const title=q.core.probes?'Probe positions. Use Rotate left or Rotate right to turn the board.':
+   '3D assembly at '+site+'. Arrow keys preview nearby holes. Tab to review the action or choose Hole map. Escape clears the preview.'
+ return `<div class="lb-shape od-view" tabindex="0" role="group" aria-label="${quote(title)}" data-orbit>${sceneDrawing(q,ctx.narrow)}</div>
+  ${sceneRibbon(q)}`
 }
 
 // Build the inspection schematic from the qualified graph and its own
@@ -27075,12 +27383,6 @@ function labMap(ctx){
  g.mid(367,298,w.surface==='mini'?'MINI   /   A – E   ·   1 – 12':'B E N C H G U I D E    /    1 2   S T R I P S',9,'#718083',640,true)
  return `<div class="dg-plan lb-map">${stage(g,W,H,'lab')}${controls}</div>`
 }
-function stationShape(ctx){
- const {q,w}=ctx,g=new Canvas(810)
- const world={w,view:q.angle,layer:'scope',explode:false,probes:ctx.s.probes,probeSites:ctx.s.probeSites}
- modelView(g,world,0,0,810,415,'build')
- return `<div class="lb-shape">${stage(g,810,415,'assembly')}</div>`
-}
 function pinNumbers(w,p,mode='plan'){
  return `<div class="lb-leads">${pinsOf(p).map((k,i)=>{
     const observed=mode==='observed'
@@ -27128,20 +27430,27 @@ function assemblySheet(ctx){
  }
  const miniBoard=w.surface==='mini'
  const checkFit=fitD(w)
+ const preview=scenePoint(q)
  const controls=w.conflict?btn('lab:place','Use '+w.plan.map[key],'repair','dg-primary'):done?
     btn('lab:inspect','Simulate scan','aperture','dg-primary',!w.d.canSim||w.d.acPractice)+btn('lab:probes',s.probes?'Hide probes':'Probe cues','pin','dg-out',!w.d.canSim||!!noProbes):
     btn('lab:place','Place in '+site,'plus','dg-primary',!!filled)+btn('lab:fill','Fill remaining','grid','dg-out')
  return `<div class="lb-assembly">
     <div class="lb-board">
      <div class="dg-between"><div class="dg-seg">${btn('lab:toggle','Hole map','grid',on(!q.scene),!q.scene)}${btn('lab:toggle','3D guide','box',on(q.scene),q.scene)}</div>
-      ${q.scene?links([['Rotate left','lab:rotate:-20','left'],['Top','lab:flat'],['Rotate right','lab:rotate:20','right']],'dg-light'):(!done?btn('arrange:open','Compare layouts','grid','dg-out',!layoutReady(q)):'')}
+      ${q.scene?`<div class="od-tools">
+      ${mini('lab:rotate:-20','left','Rotate left','dg-light')}
+      ${btn('lab:flat',q.angle.tilt===90?'Angle':'Top','','dg-light')}
+      ${mini('lab:rotate:20','right','Rotate right','dg-light')}
+      ${s.probes?'':btn('orbit:closeup',q.closeup?'Full board':'Close up',q.closeup?'minus':'plus','dg-out')}
+      ${mini('orbit:home','fit','Reset 3D view','dg-light')}
+      </div>`:(!done?btn('arrange:open','Compare layouts','grid','dg-out',!layoutReady(q)):'')}
      </div>
      ${miniBoard?'<div class="mb-bank"><b>170-point mini breadboard</b><span>Use A–E, strips 1–12 · Manual practice</span></div>':''}
      ${q.scene?stationShape(ctx):stripView(ctx)}
      <div class="lb-caption"><span>${Object.keys(w.placed).length} / ${w.plan.keys.length} leads</span><progress aria-label="Leads placed" value="${Object.keys(w.placed).length}" max="${w.plan.keys.length}"></progress><span>${planned?'Equivalent plan':'Placement conflict'}</span>${stripToggle(ctx)}</div>
     </div>
-    <div class="lb-work">${bar('<h3>'+esc(title)+'</h3>',mini('lab:remove','minus','Remove selected lead','dg-out',!filled)+mini('lab:undo','undo','Undo placement','dg-out',!w.undo.length))}
-       <p>${esc(note)}</p><div class="dg-actions">${controls}</div>
+    <div class="lb-work">${bar('<h3>'+esc(preview?'Current plan · '+key+' at '+site:title)+'</h3>',mini('lab:remove','minus','Remove selected lead','dg-out',!filled)+mini('lab:undo','undo','Undo placement','dg-out',!w.undo.length))}
+       <p>${esc(note)}</p><div class="dg-actions">${preview?'':controls}</div>
        ${noProbes?`<p class="mb-fit">${esc(noProbes)}</p>`:''}
        ${checkFit.length?`<p class="mb-fit">Check the spacing. ${esc(checkFit.slice(0,3).join(' · '))}. Measure between the bends before choosing a layout.</p>`:''}
        ${pinNumbers(w,part)}
@@ -27746,6 +28055,7 @@ function action(u,id,arg){
     requireBG(x==='stop'||x==='connect'&&u.modal==='lights'&&lampState(u).eligible,'Open the indicator preview first.')
     return {light:x}
  }
+ if(op==='orbit')return orbitAction(u,x,y)
  if(op==='arrange')return arrangeAction(u,x,y)
  if(u.modal==='arrange'&&['close','escape'].includes(op))u.arrange=null
  if(op==='split')return splitAction(u,x,y)
@@ -27951,8 +28261,8 @@ function attach(s,el,bridge,classic,callbacks){
  const stream=bindMonitor(u,()=>visible,()=>immediate())
  const $=selector=>el.querySelector(selector)
  const all=selector=>Array.from(el.querySelectorAll(selector))
- const controls=()=>all('input,select,button,textarea,summary,[data-canvas]')
- const keyFor=x=>x?.tagName==='SUMMARY'?'detail/'+x.textContent:x?.dataset?.grid?'hole/'+x.dataset.grid:x?.dataset?.do?'a/'+x.dataset.do:x?.dataset?.field?'f/'+x.dataset.field:
+ const controls=()=>all('input,select,button,textarea,summary,[data-canvas],[data-orbit]')
+ const keyFor=x=>x?.hasAttribute?.('data-orbit')?'orbit':x?.tagName==='SUMMARY'?'detail/'+x.textContent:x?.dataset?.grid?'hole/'+x.dataset.grid:x?.dataset?.do?'a/'+x.dataset.do:x?.dataset?.field?'f/'+x.dataset.field:
      x?.dataset?.change?'s/'+x.dataset.change:x?.dataset?.range?'r/'+x.dataset.range:x?.hasAttribute?.('data-canvas')?'drawing':''
  function region(x){
    return ['dg-modal','dg-head','dg-aside','dg-foot','dg-plotdock','dg-tree','lb-char','lb-board','dg-center'].find(c=>x?.closest?.('.'+c))||''
@@ -28061,7 +28371,9 @@ function attach(s,el,bridge,classic,callbacks){
        if(key.key.startsWith('a/lab:stripPick:')){
           const target=$('.sr-current[data-do]')||$('.sr-cell[data-do]')||$('[data-do="lab:strip"]')||$('[data-do="lab:inspect"]')
           target?.focus({preventScroll:true})
-       }else if(!current&&u.modal==='decision')$('.ds-head')?.focus({preventScroll:true})
+       }else if(!current&&key.key.startsWith('a/orbit:'))$('[data-orbit]')?.focus({preventScroll:true})
+       else if(!current&&u.modal==='pulse')$('.pu-slider')?.focus({preventScroll:true})
+       else if(!current&&u.modal==='decision')$('.ds-head')?.focus({preventScroll:true})
        else if(key.key.startsWith('hole/')){
           const next=$('[data-grid][tabindex="0"]')
           next?.focus({preventScroll:true})
@@ -28201,8 +28513,18 @@ function attach(s,el,bridge,classic,callbacks){
        const last=u.chat.at(-1)
        if(u.trial&&proposal!==u.trial)announce('Change ready to review. '+u.trial.label+'. Apply or discard it in Guide.')
        else if(last&&last!==reply&&!last.me)announce(last.text)
+       else if(id.startsWith('orbit:')&&u.lab?.active){
+          const q=currentLab(u),w=q.core.w,p=scenePoint(q)
+          announce(p?p.k+' at '+p.h+'. '+p.note:w.selected+' at '+(w.placed[w.selected]||w.plan.map[w.selected])+'. '+pending(w).length+' pins left.')
+       }
+       else if(id.startsWith('arrange:')&&u.modal==='arrange'){
+          const a=u.arrange,v=a.options[a.index]
+          if(id.startsWith('arrange:package:'))announce($('.fg-status')?.textContent)
+          else if(v)announce(layoutName(v,a.index,a.options)+'. '+a.focus+' at '+
+             pinsOf(labPart(a.q.core.w,a.focus+'.1')).map(k=>v.map[k]).join(' and ')+'. '+v.changed.length+' holes change.')
+       }
        else if(id.startsWith('pulse:')&&u.modal==='pulse'){
-          announce(id==='pulse:test'?u.notice:pulseSpoken(product(u).d,u.pulse.v))
+          announce(id==='pulse:test'?'Stay-off test saved. '+(u.pulse.v.trips?'This design fails the test.':'This design passes the test.'):pulseSpoken(product(u).d,u.pulse.v))
        }
        else if(id==='compare:separate'){
           const study=currentSeparation(u,u.comparison),p=study?.selected
@@ -28247,6 +28569,14 @@ function attach(s,el,bridge,classic,callbacks){
  }
  el.addEventListener('pointerdown',ev=>{
     pointerClick=!!ev.target.closest('button,select,input,textarea')
+    const part=ev.target.closest('[data-orbit]')
+    if(part&&visible&&!u.modal&&u.lab?.active&&ev.button===0&&ev.isPrimary!==false){
+       const q=currentLab(u)
+       if(!sceneReady(q))return
+       gesture={orbit:q,id:ev.pointerId,c:part,x:ev.clientX,y:ev.clientY,px:ev.clientX,py:ev.clientY,moved:false}
+       part.focus({preventScroll:true});part.setPointerCapture(ev.pointerId)
+       return
+    }
     const bit=ev.target.closest('.dg-paint button')
     if(bit&&ev.button===0&&ev.pointerType!=='touch'){
        const [,track,cell]=bit.dataset.do.split(':').map(Number)
@@ -28282,6 +28612,18 @@ function attach(s,el,bridge,classic,callbacks){
     }
     const r=gesture
     if(!r||ev.pointerId!==r.id)return
+    if(r.orbit){
+       if(!sceneReady(r.orbit)||r.orbit!==currentLab(u)||u.modal||!r.c.isConnected){gesture=null;return}
+       if(Math.hypot(ev.clientX-r.x,ev.clientY-r.y)<5&&!r.moved)return
+       r.moved=true
+       turnBoard(r.orbit,ev.clientX-r.px,ev.clientY-r.py)
+       r.px=ev.clientX;r.py=ev.clientY
+       if(!sceneFrame)sceneFrame=requestAnimationFrame(()=>{
+          sceneFrame=0
+          if(gesture===r&&visible&&r.c.isConnected&&sceneReady(r.orbit))r.c.innerHTML=sceneDrawing(r.orbit,u.narrow)
+       })
+       return
+    }
     const [x,y]=uv(ev,r.c)
     if(!r.moved&&Math.hypot(x-r.x,y-r.y)<4)return
     r.moved=true
@@ -28320,6 +28662,15 @@ function attach(s,el,bridge,classic,callbacks){
     }
     const r=gesture
     if(!r||ev.pointerId!==r.id)return
+    if(r.orbit){
+       gesture=null
+       if(!visible||u.modal||!u.lab?.active||r.orbit!==currentLab(u)||!sceneReady(r.orbit)||!r.c.isConnected)return
+       if(!r.moved&&Math.hypot(ev.clientX-r.x,ev.clientY-r.y)<5){
+          const site=projectedSocket(r.orbit,r.c.getBoundingClientRect(),ev.clientX,ev.clientY)
+          if(site)return send('orbit:peek:'+site)
+       }
+       r.c.innerHTML=sceneDrawing(r.orbit,u.narrow);return
+    }
     const [x,y]=uv(ev,r.c)
     gesture=null;u.turning=false
     try{
@@ -28443,6 +28794,13 @@ function attach(s,el,bridge,classic,callbacks){
              if(val)val.textContent=unitF(f.d.lanes[f.lane],Number(t.value)/1000)
           }
        }catch(e){warn(e);immediate()}
+    }else if(k==='fitLead'||k==='fitPitch'){
+       try{
+          sizingEdit(u,k,t.value)
+          const status=$('.fg-status')
+          if(status)status.innerHTML=sizingTable(u.arrange)
+          for(const button of all('.fg-box [data-do]'))button.setAttribute('aria-pressed',String(button.dataset.do==='arrange:package:mine'))
+       }catch(e){warn(e);immediate()}
     }else if(k==='request')u.draft=t.value
     else if(k==='component')u.component=t.value
     else if(k==='paste'||k==='outNode'){
@@ -28505,6 +28863,15 @@ function attach(s,el,bridge,classic,callbacks){
        return
     }
     let id=null
+    if(ev.target.hasAttribute?.('data-orbit')&&!u.modal&&u.lab?.active&&!cmd){
+       const q=currentLab(u)
+       if('ArrowLeft ArrowRight ArrowDown ArrowUp'.split(' ').includes(ev.key)&&!q.core.probes){
+          ev.preventDefault();return send('orbit:peek:'+sceneStep(q,ev.key))
+       }
+       if(k==='escape'||k==='home'){
+          ev.preventDefault();return send(k==='escape'?'orbit:clear':'orbit:home')
+       }
+    }
     if(ev.target.dataset?.grid&&ev.key.startsWith('Arrow')){
        ev.preventDefault()
        const h=ev.target.dataset.grid,rows='ABCDE'
@@ -28608,7 +28975,7 @@ function attach(s,el,bridge,classic,callbacks){
  return {active:()=>visible,redraw,key,tick,read,watch:stream.poll,light:lamps.tick,stop(){lamps.stop();stream.stop();u.running=false;clock=null}}
 }
 
-return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,arrangeValid,outlinePlan,layoutCandidate,anchoredLayoutBG,rangeGap,compareChecks,currentSeparation,splitResponse,splitView,captureMap,timingCounts,stripContext,pulseEdge,pulseResult,pulseRows,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
+return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,projectedSocket,sceneStep,scenePoint,turnBoard,sizingData,sizingEdit,arrangeValid,outlinePlan,layoutCandidate,anchoredLayoutBG,rangeGap,compareChecks,currentSeparation,splitResponse,splitView,captureMap,timingCounts,stripContext,pulseEdge,pulseResult,pulseRows,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
 })()
 
 function mountD(){

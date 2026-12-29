@@ -248,4 +248,11 @@ function shorten(u){
 function undo(u,redo){
  const f=product(u)
  revisionBG(f,redo);synchronize(u);u.trial=null;u.picked=false
+ const t=target(f)
+ const text=(redo?'Redone':'Undone')+' · revision '+f.rev+'. '+(t?'This design differs from the recording goal at '+t.errors.length+' of 400 samples. ':'')+'Run a fresh review before export.'
+ if(u.chat.length){
+    const prior=u.chat.at(-1)?.revision
+    u.chat=[...u.chat.slice(-29,prior?-1:undefined),{revision:f.rev,text,actions:[['Check this revision','review']]}]
+    u.scrollLast=true
+ }else u.notice=text
 }

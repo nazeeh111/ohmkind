@@ -9,8 +9,8 @@ function attach(s,el,bridge,classic,callbacks){
  const stream=bindMonitor(u,()=>visible,()=>immediate())
  const $=selector=>el.querySelector(selector)
  const all=selector=>Array.from(el.querySelectorAll(selector))
- const controls=()=>all('input,select,button,textarea,summary,[data-canvas]')
- const keyFor=x=>x?.tagName==='SUMMARY'?'detail/'+x.textContent:x?.dataset?.grid?'hole/'+x.dataset.grid:x?.dataset?.do?'a/'+x.dataset.do:x?.dataset?.field?'f/'+x.dataset.field:
+ const controls=()=>all('input,select,button,textarea,summary,[data-canvas],[data-orbit]')
+ const keyFor=x=>x?.hasAttribute?.('data-orbit')?'orbit':x?.tagName==='SUMMARY'?'detail/'+x.textContent:x?.dataset?.grid?'hole/'+x.dataset.grid:x?.dataset?.do?'a/'+x.dataset.do:x?.dataset?.field?'f/'+x.dataset.field:
      x?.dataset?.change?'s/'+x.dataset.change:x?.dataset?.range?'r/'+x.dataset.range:x?.hasAttribute?.('data-canvas')?'drawing':''
  function region(x){
    return ['dg-modal','dg-head','dg-aside','dg-foot','dg-plotdock','dg-tree','lb-char','lb-board','dg-center'].find(c=>x?.closest?.('.'+c))||''
@@ -119,7 +119,9 @@ function attach(s,el,bridge,classic,callbacks){
        if(key.key.startsWith('a/lab:stripPick:')){
           const target=$('.sr-current[data-do]')||$('.sr-cell[data-do]')||$('[data-do="lab:strip"]')||$('[data-do="lab:inspect"]')
           target?.focus({preventScroll:true})
-       }else if(!current&&u.modal==='decision')$('.ds-head')?.focus({preventScroll:true})
+       }else if(!current&&key.key.startsWith('a/orbit:'))$('[data-orbit]')?.focus({preventScroll:true})
+       else if(!current&&u.modal==='pulse')$('.pu-slider')?.focus({preventScroll:true})
+       else if(!current&&u.modal==='decision')$('.ds-head')?.focus({preventScroll:true})
        else if(key.key.startsWith('hole/')){
           const next=$('[data-grid][tabindex="0"]')
           next?.focus({preventScroll:true})
@@ -259,8 +261,18 @@ function attach(s,el,bridge,classic,callbacks){
        const last=u.chat.at(-1)
        if(u.trial&&proposal!==u.trial)announce('Change ready to review. '+u.trial.label+'. Apply or discard it in Guide.')
        else if(last&&last!==reply&&!last.me)announce(last.text)
+       else if(id.startsWith('orbit:')&&u.lab?.active){
+          const q=currentLab(u),w=q.core.w,p=scenePoint(q)
+          announce(p?p.k+' at '+p.h+'. '+p.note:w.selected+' at '+(w.placed[w.selected]||w.plan.map[w.selected])+'. '+pending(w).length+' pins left.')
+       }
+       else if(id.startsWith('arrange:')&&u.modal==='arrange'){
+          const a=u.arrange,v=a.options[a.index]
+          if(id.startsWith('arrange:package:'))announce($('.fg-status')?.textContent)
+          else if(v)announce(layoutName(v,a.index,a.options)+'. '+a.focus+' at '+
+             pinsOf(labPart(a.q.core.w,a.focus+'.1')).map(k=>v.map[k]).join(' and ')+'. '+v.changed.length+' holes change.')
+       }
        else if(id.startsWith('pulse:')&&u.modal==='pulse'){
-          announce(id==='pulse:test'?u.notice:pulseSpoken(product(u).d,u.pulse.v))
+          announce(id==='pulse:test'?'Stay-off test saved. '+(u.pulse.v.trips?'This design fails the test.':'This design passes the test.'):pulseSpoken(product(u).d,u.pulse.v))
        }
        else if(id==='compare:separate'){
           const study=currentSeparation(u,u.comparison),p=study?.selected
@@ -305,6 +317,14 @@ function attach(s,el,bridge,classic,callbacks){
  }
  el.addEventListener('pointerdown',ev=>{
     pointerClick=!!ev.target.closest('button,select,input,textarea')
+    const part=ev.target.closest('[data-orbit]')
+    if(part&&visible&&!u.modal&&u.lab?.active&&ev.button===0&&ev.isPrimary!==false){
+       const q=currentLab(u)
+       if(!sceneReady(q))return
+       gesture={orbit:q,id:ev.pointerId,c:part,x:ev.clientX,y:ev.clientY,px:ev.clientX,py:ev.clientY,moved:false}
+       part.focus({preventScroll:true});part.setPointerCapture(ev.pointerId)
+       return
+    }
     const bit=ev.target.closest('.dg-paint button')
     if(bit&&ev.button===0&&ev.pointerType!=='touch'){
        const [,track,cell]=bit.dataset.do.split(':').map(Number)
@@ -340,6 +360,18 @@ function attach(s,el,bridge,classic,callbacks){
     }
     const r=gesture
     if(!r||ev.pointerId!==r.id)return
+    if(r.orbit){
+       if(!sceneReady(r.orbit)||r.orbit!==currentLab(u)||u.modal||!r.c.isConnected){gesture=null;return}
+       if(Math.hypot(ev.clientX-r.x,ev.clientY-r.y)<5&&!r.moved)return
+       r.moved=true
+       turnBoard(r.orbit,ev.clientX-r.px,ev.clientY-r.py)
+       r.px=ev.clientX;r.py=ev.clientY
+       if(!sceneFrame)sceneFrame=requestAnimationFrame(()=>{
+          sceneFrame=0
+          if(gesture===r&&visible&&r.c.isConnected&&sceneReady(r.orbit))r.c.innerHTML=sceneDrawing(r.orbit,u.narrow)
+       })
+       return
+    }
     const [x,y]=uv(ev,r.c)
     if(!r.moved&&Math.hypot(x-r.x,y-r.y)<4)return
     r.moved=true
@@ -378,6 +410,15 @@ function attach(s,el,bridge,classic,callbacks){
     }
     const r=gesture
     if(!r||ev.pointerId!==r.id)return
+    if(r.orbit){
+       gesture=null
+       if(!visible||u.modal||!u.lab?.active||r.orbit!==currentLab(u)||!sceneReady(r.orbit)||!r.c.isConnected)return
+       if(!r.moved&&Math.hypot(ev.clientX-r.x,ev.clientY-r.y)<5){
+          const site=projectedSocket(r.orbit,r.c.getBoundingClientRect(),ev.clientX,ev.clientY)
+          if(site)return send('orbit:peek:'+site)
+       }
+       r.c.innerHTML=sceneDrawing(r.orbit,u.narrow);return
+    }
     const [x,y]=uv(ev,r.c)
     gesture=null;u.turning=false
     try{
@@ -501,6 +542,13 @@ function attach(s,el,bridge,classic,callbacks){
              if(val)val.textContent=unitF(f.d.lanes[f.lane],Number(t.value)/1000)
           }
        }catch(e){warn(e);immediate()}
+    }else if(k==='fitLead'||k==='fitPitch'){
+       try{
+          sizingEdit(u,k,t.value)
+          const status=$('.fg-status')
+          if(status)status.innerHTML=sizingTable(u.arrange)
+          for(const button of all('.fg-box [data-do]'))button.setAttribute('aria-pressed',String(button.dataset.do==='arrange:package:mine'))
+       }catch(e){warn(e);immediate()}
     }else if(k==='request')u.draft=t.value
     else if(k==='component')u.component=t.value
     else if(k==='paste'||k==='outNode'){
@@ -563,6 +611,15 @@ function attach(s,el,bridge,classic,callbacks){
        return
     }
     let id=null
+    if(ev.target.hasAttribute?.('data-orbit')&&!u.modal&&u.lab?.active&&!cmd){
+       const q=currentLab(u)
+       if('ArrowLeft ArrowRight ArrowDown ArrowUp'.split(' ').includes(ev.key)&&!q.core.probes){
+          ev.preventDefault();return send('orbit:peek:'+sceneStep(q,ev.key))
+       }
+       if(k==='escape'||k==='home'){
+          ev.preventDefault();return send(k==='escape'?'orbit:clear':'orbit:home')
+       }
+    }
     if(ev.target.dataset?.grid&&ev.key.startsWith('Arrow')){
        ev.preventDefault()
        const h=ev.target.dataset.grid,rows='ABCDE'

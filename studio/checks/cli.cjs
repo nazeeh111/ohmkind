@@ -214,6 +214,48 @@ try {
     json(2,['explain','--command','match timing'])
     json(2,['check','--at-ms','10'])
   })
+  test('A pulse can pass at nominal values and fail its explicit stay-off goal', () => {
+    const args = ['pulse','--input','A','--duration-ms','150']
+    const p = json(1,[...args,'--expect-off','--out',inside('pulse.csv')])
+    assert.equal(p.pulse.minimumTriggerMs,160)
+    assert.equal(p.pulse.firstCommandMs,null)
+    assert.equal(p.pulse.activated,8)
+    assert.equal(p.trial.passed,17)
+    assert.equal(p.trial.waitMs,160)
+    assert(!p.trial.applied)
+    const csv = fs.readFileSync(inside('pulse.csv'),'utf8')
+    assert.equal(csv,p.csv)
+    const design = api.presetF('fern')
+    assert.equal(api.replayF(design,api.parseDriveF(csv,design)).errors.length,0)
+    const t = json(0,['pulse','--preset','door','--duration-ms','510'])
+    assert.equal(t.pulse.minimumTriggerMs,510)
+    assert.equal(t.pulse.combinations,4)
+    assert.equal(t.pulse.firstCommandMs,520)
+    assert(!t.csv.includes('want'))
+    json(2,['pulse','--duration-ms','151'])
+    json(3,['pulse','--preset','door','--input','B'])
+    json(4,[...args,'--out',inside('pulse.csv')])
+    assert.equal(fs.readFileSync(inside('pulse.csv'),'utf8'),csv)
+  })
+  test('Choose and reopen an equivalent layout without transferring observations', () => {
+    const base = ['layout','--circuit',path.join(root,'examples/passive.asc')]
+    const p = json(0,[...base,'--min-mm','10.16','--pick','1','--out',inside('layout.json')])
+    assert.equal(p.board,'guide')
+    assert.equal(p.options[1].width,3)
+    assert.equal(p.options[1].shortestResistorMm,10.16)
+    assert.deepEqual(p.options[1].probes,['C5','A7','C6'])
+    const reopened = json(0,['bench','--circuit',inside('layout.json')])
+    assert.deepEqual(reopened.plan.layout,p.options[1].layout)
+    assert.equal(reopened.observed,null)
+    const m = json(0,[...base,'--board','mini'])
+    assert.equal(m.board,'mini')
+    assert.equal(m.options[0].width,12)
+    json(2,[...base,'--min-mm','-2'])
+    json(2,[...base,'--pick','1'])
+    json(3,['layout','--circuit',path.join(root,'reve/examples/before.json')])
+    json(3,[...base,'--min-mm','12.7','--pick','0','--out',inside('rejected.json')])
+    assert(!fs.existsSync(inside('rejected.json')))
+  })
   test('A write cannot replace a file or follow a dangling link', () => {
     const original = fs.readFileSync(inside('design.json'))
     json(4, ['preview', '--out', inside('design.json')])
@@ -225,7 +267,7 @@ try {
   })
 } finally {
   for (const name of ['design.json', 'edited.json', 'forged.json', 'draft.zip', 'link', 'blocked.zip',
-    'partial.json', 'absent', 'x', 'y']) {
+    'partial.json', 'absent', 'x', 'y', 'pulse.csv', 'layout.json', 'rejected.json']) {
     try { fs.unlinkSync(inside(name)) } catch (e) { if (e.code !== 'ENOENT') throw e }
   }
 }

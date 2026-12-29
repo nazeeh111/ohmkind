@@ -195,6 +195,7 @@ function action(u,id,arg){
     requireBG(x==='stop'||x==='connect'&&u.modal==='lights'&&lampState(u).eligible,'Open the indicator preview first.')
     return {light:x}
  }
+ if(op==='orbit')return orbitAction(u,x,y)
  if(op==='arrange')return arrangeAction(u,x,y)
  if(u.modal==='arrange'&&['close','escape'].includes(op))u.arrange=null
  if(op==='split')return splitAction(u,x,y)

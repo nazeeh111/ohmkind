@@ -11,7 +11,7 @@ const render=u=>{
  const bad=content.match(/NaN|Infinity|\bundefined\b/)
  A(!bad,bad?.[0]);return content
 }
-let copied=0,saved=0,refused=0
+let copied=0,saved=0,refused=0,mechanical=0
 for(const id of ['passive','active','multistage','coil']){
  const u=fresh(id)
  act(u,'lab:tab:Assemble','lab:place')
@@ -133,4 +133,46 @@ let shown
  A.match(render(u),/No free hole for 0 clears the planned spans/)
  refused++
 }
-console.log(JSON.stringify({copied,saved,refused,shown,physical:false}))
+for(const board of ['passive','mini']){
+ const u=fresh(board),{w}=info(u),original=JSON.stringify(w)
+ act(u,'arrange:open','arrange:focus:R1','arrange:package:mrs25')
+ const peek=()=>x.sizingData(u.arrange)
+ const mini=board==='mini'
+ A.equal(peek().leadOk,mini);A(peek().spanOk)
+ act(u,'arrange:package:mrs16')
+ A(peek().leadOk&&peek().spanOk)
+ act(u,'arrange:package:mine')
+ A.equal(peek().leadOk,null);A.equal(peek().spanOk,null)
+ x.sizingEdit(u,'fitPitch','10,16')
+ const [low,high]=mini?[.4,.7]:[.38,.56]
+ for(const v of [low-.001,low,high,high+.001]){
+    x.sizingEdit(u,'fitLead',String(v))
+    A.equal(peek().leadOk,v>=low&&v<=high)
+    mechanical++
+ }
+ for(const s of ['0','-0.3','0.5x','4e-1','...','0x5']){
+    x.sizingEdit(u,'fitLead',s);A(peek().error)
+    mechanical++
+ }
+ x.sizingEdit(u,'fitLead','0.44')
+ act(u,'arrange:package:mrs25','arrange:space:2','arrange:package:mine')
+ A.equal(peek().dia,.44);A.equal(peek().gap,10.16)
+ A(!peek().error)
+ act(u,'arrange:space:0')
+ const index=u.arrange.options.findIndex(v=>v.kind==='short')
+ A(index>0)
+ act(u,'arrange:choose:'+index)
+ A.equal(peek().spanOk,false)
+ A.throws(()=>act(u,'arrange:package:unknown'))
+ act(u,'close')
+ A.throws(()=>x.sizingEdit(u,'fitLead','0.4'))
+ A.equal(JSON.stringify(w),original)
+}
+{
+ const u=fresh('multistage')
+ act(u,'arrange:open','arrange:focus:R1','arrange:package:mrs16','arrange:focus:R2')
+ A.equal(x.sizingData(u.arrange).dia,null)
+ act(u,'arrange:package:mrs25','arrange:focus:R1')
+ A.equal(x.sizingData(u.arrange).profile.model,'mrs16')
+}
+console.log(JSON.stringify({copied,saved,refused,shown,mechanical,physical:false}))

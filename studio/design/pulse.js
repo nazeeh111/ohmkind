@@ -93,7 +93,7 @@ function pulseAction(u,op,arg){
     for(let n=2;u.tests.some(x=>x.name.toLowerCase()===t.name.toLowerCase());n++)t.name=base+' ('+n+')'
     u.tests=validateTests([...u.tests,t])
     u.check=null
-    u.notice=t.name+' added to Saved tests.'
+    u.notice=''
     return
  }
  if(op==='delay'){
@@ -153,10 +153,10 @@ function pulseSpoken(d,v){
 }
 function pulseChart(d,v,narrow){
  const {trace,lane:i,ms,gateMs,met,on,off}=v
- const w=narrow?320:572,h=narrow?220:226,g=new Canvas(w),l=d.lanes[i]
+ const w=narrow?320:572,h=narrow?206:193,g=new Canvas(w),l=d.lanes[i]
  const first=pulseStart/tickF-1
  const end=Math.min(3900,Math.ceil(Math.max(300,ms+100,(gateMs||0)+100,(met||0)+100,(off||on||0)+100)/100)*100)
- const x0=narrow?78:98,x1=w-15,x=t=>x0+(x1-x0)*t/end,y=n=>93-77*n
+ const x0=narrow?81:95,x1=w-15,x=t=>x0+(x1-x0)*t/end,y=n=>78-63*n
  const sample=t=>trace[first+t/tickF]
  const faint='#445861',ink='#d5e1e5',source='#a4bbd9',c=color(i)
  g.rect(0,0,w,h,'#0e161b',12)
@@ -164,10 +164,10 @@ function pulseChart(d,v,narrow){
  for(let k=0;k<5;k++){
     const time=k*end/4
     g.line(x(time),10,x(time),h-29,faint,.85,'3 4')
-    if(!narrow||k%2===0)g.label(x(time),h-10,time+' ms',12,ink,530,k===4?'end':k?'middle':'start',true)
+    if(!narrow||k%2===0)g.label(x(time),h-10,time+' ms',13,ink,530,k===4?'end':k?'middle':'start',true)
  }
- const axis=(label,b,tint)=>g.label(narrow?9:15,b,label,narrow?12:13,tint,585)
- axis('1 V',21,ink);axis('0 V',96,ink)
+ const axis=(label,b,tint)=>g.label(narrow?9:15,b,label,13,tint,585)
+ axis('1 V',21,ink);axis('0 V',81,ink)
  const trigger=boundsF(l).start/4095
  g.line(x0,y(trigger),x1,y(trigger),'#a6b0bb',1.15,'5 5')
  g.line(x0,y(0),x1,y(0),faint,.7)
@@ -210,17 +210,18 @@ function pulseReadout(d,v,narrow){
  const risk=pulseSurprise(v)
  return `<div class="pu-status"><h3>${esc(pulseHeadline(d,v))}</h3><span>${v.on==null?'At design values':'At +'+v.on+' ms'}</span></div>
   <p>${esc(pulseDescription(d,v))}</p>
+  ${risk?`<div class="pu-risk">${icon('warn',17)}<span>${esc(risk)}</span></div>`:''}
   <div class="pu-legend"><span>Sensor</span><span style="--lane:${color(v.lane)}">After filter</span><span>Threshold</span></div>
   <div class="pu-graph">${pulseChart(d,v,narrow)}</div>
-  <p class="pu-why">${esc(pulseExplanation(d,v))}</p>
-   ${risk?`<div class="pu-risk">${icon('warn',17)}<span><b>Part tolerances change the answer.</b> ${esc(risk)}</span></div>`:''}`
+  <p class="pu-why">${esc(pulseExplanation(d,v))}</p>`
 }
 function pulseWalk(u){
  const p=pulseActive(u),d=p.owner.d,v=p.v,{lane:i,edge,gateMs,held,ms}=v
  const l=d.lanes[i],one=i+1,recipe=pulseOffTest(p),saved=pulseSaved(u,recipe)
- const boundary=edge==null?'No tested length triggers the command in four seconds.':'The shortest change that triggers the command is '+edge+' ms.'
+ const boundary=edge==null?'No tested length triggers the command in four seconds.':
+    edge===10?'Even the shortest pulse produces an on command.':'Try '+(edge-tickF)+' ms, then '+edge+' ms. One more sample changes the command.'
  const endpoints=v.count+' of '+v.hits.length
- const stored=saved?(v.trips?'Fails the stay-off test':'Passes the stay-off test'):'Should the device ignore this?'
+ const stored=saved?(v.trips?'Saved test · Fails':'Saved test · Passes'):'Should the device ignore this?'
  const hint=!v.trips?'The command stays off for four seconds in all tested settings.':
     v.peak<2000?'A '+(v.peak+tickF)+' ms wait would outlast the longest hold in these tests. Check that useful events still get through.':
     'Even the longest allowed wait would let this pulse through at a tested setting.'
@@ -230,9 +231,9 @@ function pulseWalk(u){
     <li><b>R${one} and C${one} smooth the input</b>
       <p>${si(l.r,'Ω')} and ${si(l.c*1e-9,'F')} slow the change. ${gateMs==null?'The controller never sees this input as active.':'The controller sees it as active after '+gateMs+' ms.'}</p></li>
     <li><b>${d.logic==='all'?'Both inputs must be active':d.logic==='any'?'Either input can start the timer':'The input starts the timer'}</b>
-      <p>${esc(describeLaneF(l,true))} is the trigger. ${d.wait?'The rule must hold for '+d.wait+' ms.':'The command starts as soon as the rule is true.'}</p></li>
-    <li><b>${edge==null?'No trigger found':edge+' ms to get through'}</b>
-      <p>${esc(boundary)} ${pulseSurprise(v)?'This limit uses the design values. Parts near their limits can behave differently.':'For this '+ms+' ms pulse, '+endpoints+' tolerance combinations switch on.'}</p></li>
+      <p>${esc(d.lanes.map(t=>describeLaneF(t,true)).join(d.logic==='any'?' or ':' and '))}. ${d.wait?'The rule must hold for '+d.wait+' ms.':'The command starts as soon as the rule is true.'}</p></li>
+    <li><b>${edge==null?'No trigger found':edge+' ms triggers the command'}</b>
+      <p>${esc(boundary)} ${pulseSurprise(v)?'That boundary is for the design values.':endpoints+' combinations switch on at '+ms+' ms.'}</p></li>
    </ol>
    <details><summary>What the simulation checks</summary>
     <p>Starting with the filters at rest, we hold the other input constant if there is one. After 100 ms we change the selected sensor, then return it to its starting value. Time on the chart starts at the change. The shaded area is the pulse.</p>
@@ -241,7 +242,7 @@ function pulseWalk(u){
    </details>
  </div>
  <div class="pu-keep">
-    <b>${stored}</b>
+    <b class="${saved?(v.trips?'pu-miss':'pu-pass'):''}">${stored}</b>
     <p>${saved?hint:u.tests.length>=8?'All eight slots are full. Open Saved tests to review them.':'Add a test that requires the command to stay off for all four seconds, including after the pulse.'}</p>
     <div class="dg-actions">
       ${!saved&&u.tests.length<8?btn('pulse:test','Save stay-off test','plus','dg-out'):''}

@@ -1,6 +1,6 @@
 {
   "application": "BenchGuide",
-  "sha256": "913e15691c05334018fe476139544b6ae2c42ef4cda8ffbfc4d9c9da2541984f",
+  "sha256": "821a58426fad1d2a8bbbaf05bd868ebcfb0ae0b082c6398337d4fd6ace03b5c3",
   "hardware": false,
   "participants": 0,
   "evaluation": "Reuse of locked synthetic observations and simulated examples only.",
@@ -51,7 +51,7 @@
     ]
   },
   "replay": {
-    "program": "913e15691c05334018fe476139544b6ae2c42ef4cda8ffbfc4d9c9da2541984f",
+    "program": "821a58426fad1d2a8bbbaf05bd868ebcfb0ae0b082c6398337d4fd6ace03b5c3",
     "source": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
     "synthetic": true,
     "participants": 0,
@@ -66,8 +66,8 @@
     "repairHistories": 84,
     "attempts": 96,
     "timing": "All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.",
-    "p50ms": 0.97,
-    "p95ms": 337.814
+    "p50ms": 1.029,
+    "p95ms": 270.868
   },
   "archive": {
     "archiveSHA256": "c2f39cd6d31943c5ca65d5e175b154b63332edbd799b08d0419bf7b4ca8087c0",
@@ -130,7 +130,7 @@
   },
   "designScope": "Production script with synthetic inputs. Additional controls reuse three example repairs and deliberately damage one field at a time. They are separate from the locked blind decisions.",
   "cli": {
-    "groups": 12,
+    "groups": 14,
     "tests": [
       "A proposal leaves the starting revision intact",
       "A failed review keeps the archive off both disk and stdout",
@@ -143,6 +143,8 @@
       "Visual and CLI substitutions agree, and never replace the original observation",
       "Logic recordings retain channel numbers and detect differences",
       "A command-line explanation matches the designer and rejects unsampled times",
+      "A pulse can pass at nominal values and fail its explicit stay-off goal",
+      "Choose and reopen an equivalent layout without transferring observations",
       "A write cannot replace a file or follow a dangling link"
     ],
     "physical": false
@@ -254,8 +256,8 @@
     "physical": false
   },
   "startup": {
-    "coreBytes": 1933119,
-    "offlineBytes": 14732680,
+    "coreBytes": 1952741,
+    "offlineBytes": 14752302,
     "unchangedImages": 181,
     "requestedImages": 2
   },
@@ -291,8 +293,8 @@
     "physical": false
   },
   "interaction": {
-    "presses": 255,
-    "announcements": 26,
+    "presses": 271,
+    "announcements": 29,
     "widths": [
       320,
       390,
@@ -889,7 +891,7 @@
     "original": "25f19b4d98aa0ac6ef783aca51c4906a1b2895d5f34f6ed21ffd6ead0b845359",
     "participants": 0,
     "physical": false,
-    "program": "913e15691c05334018fe476139544b6ae2c42ef4cda8ffbfc4d9c9da2541984f",
+    "program": "821a58426fad1d2a8bbbaf05bd868ebcfb0ae0b082c6398337d4fd6ace03b5c3",
     "scores": {
       "active": {
         "accuracy": 1.0,
@@ -1056,6 +1058,7 @@
       "A7",
       "C6"
     ],
+    "mechanical": 20,
     "physical": false
   },
   "pulse": {
@@ -1069,6 +1072,13 @@
     "trialWait": 160,
     "nominalActivations": 0,
     "endpointActivations": 8,
+    "hardware": false
+  },
+  "orbit": {
+    "angles": 72,
+    "picks": 4320,
+    "closeups": 16,
+    "refused": 12,
     "hardware": false
   }
 }

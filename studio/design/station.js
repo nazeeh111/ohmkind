@@ -25,6 +25,7 @@ function openStation(u,entry,tab){
  const root=contextLab(u)
  pauseF(product(u));u.running=false;u.focus=u.drawer=false;u.modal=''
  root.active=true;root.attachment=false;root.key=entry.key
+ entry.inspected=null
  root.states.set(entry.key,entry)
  if(tab)entry.tab=tab
  u.top=true;u.error='';u.notice=''
@@ -257,11 +258,12 @@ function prepareSignals(q){
 function labFocus(q,key){
  const s=q.core,w=s.w
  requireBG(w.plan.keys.includes(key),'Select a known pin.')
- w.selected=key;q.net='';s.probes=false
+ w.selected=key;q.net='';s.probes=false;q.inspected=null
 }
 function editLab(q,op,value){
  const s=q.core,w=s.w
  requireBG(!w.readOnly&&!w.waitingE,'This is a recording. Declare a board edit and attach a fresh inspection.')
+ q.inspected=null
  const lead=w.selected,group=pinsOf(activePart(w)),rev=w.rev
  if(op==='probes'){
     requireBG(!pending(w).length&&provePlan(w.d,w.plan.map)&&!w.conflict,'Complete a consistent layout before locating probes.')
@@ -358,12 +360,12 @@ function labAction(u,task,arg){
    case 'viz':
       requireBG(['measured','pins'].includes(arg)&&facts.current&&!w.waitingE,'A current inspection is required.')
       q.viz=arg;q.strip=false;break
-   case 'tab':requireBG(benchTabs.includes(arg),'Choose a bench tab.');q.tab=arg;q.scene=false;q.strip=false;s.probes=false;u.top=true;u.modal='';break
+   case 'tab':requireBG(benchTabs.includes(arg),'Choose a bench tab.');q.tab=arg;q.inspected=null;q.scene=false;q.strip=false;s.probes=false;u.top=true;u.modal='';break
    case 'files':u.modal='labfiles';break
    case 'editDrawing':requireBG(q.sketch,'Open a drawn circuit first.');if(!same(ink(u).edit.doc,q.sketch))replaceDrawing(u,q.sketch);u.modal='sketch';break
    case 'save':return {file:labSave(q,arg)}
-   case 'toggle':q.strip=false;q.scene=!q.scene;break
-   case 'rotate':q.angle.yaw=(q.angle.yaw+Number(arg))%360;break
+   case 'toggle':q.inspected=null;q.strip=false;q.scene=!q.scene;break
+   case 'rotate':requireBG(sceneReady(q)&&['-20','20'].includes(arg),'Choose a rotation.');q.angle.yaw=(q.angle.yaw+Number(arg))%360;break
    case 'flat':q.angle.tilt=q.angle.tilt===90?51:90;break
    case 'select':labFocus(q,arg);break
    case 'net':q.net=q.net===arg?'':arg;break

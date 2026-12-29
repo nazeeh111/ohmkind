@@ -124,7 +124,7 @@ function arrangeOption(w,kind,map){
  if(w.d.canSim&&!w.d.modelOnly&&!w.d.acPractice)try{probes=probePoints(future)}catch{}
  return {kind,map,changed,metrics,probes}
 }
-function arrangeStart(u,min=0,part=''){
+function arrangeStart(u,min=0,part='',rulers=new Map()){
  const q=currentLab(u)
  requireBG(u.lab?.active&&layoutReady(q),'Finish the placement conflict or open a plan with unplaced leads.')
  const w=q.core.w,options=[arrangeOption(w,'current',{...w.plan.map})]
@@ -144,7 +144,7 @@ function arrangeStart(u,min=0,part=''){
     add('alternate',map)
  }
  const index=!meetsSpacing(options[0].metrics,min)&&options.length>1?1:0
- u.arrange={q,stamp:arrangementKey(q),options,index,focus:part||pinName(w.selected),min}
+ u.arrange={q,stamp:arrangementKey(q),options,index,focus:part||pinName(w.selected),min,rulers}
  u.modal='arrange';u.running=false
 }
 function arrangeValid(u){
@@ -155,9 +155,10 @@ function arrangeAction(u,op,arg){
  if(op==='open')return arrangeStart(u,currentLab(u)?.minimum||0)
  requireBG(arrangeValid(u),'This plan changed. Reopen layout comparison.')
  const a=u.arrange,q=a.q,w=q.core.w
+ if(op==='package')return sizingChoose(a,arg)
  if(op==='space'){
     requireBG(/^[0-3]$/.test(arg),'Choose a minimum resistor spacing.')
-    return arrangeStart(u,resistorLimits[Number(arg)],a.focus)
+    return arrangeStart(u,resistorLimits[Number(arg)],a.focus,a.rulers)
  }
  if(op==='choose'){
     requireBG(/^[0-2]$/.test(arg)&&a.options[arg],'Choose an available layout.')
@@ -282,6 +283,7 @@ function arrangePanel(u){
       <div class="ar-focus" role="group" aria-label="Highlight a part">${w.plan.pieces.map(p=>`<button class="dg-b dg-out" type="button" aria-pressed="${p.ref===focus}" data-do="arrange:focus:${quote(p.ref)}">${esc(p.ref)}</button>`).join('')}</div>
       <b>${esc(name+' · '+part.ref+' · '+partValue(part))}</b>
       ${pairs(places)}
+      ${sizingPanel(a)}
     </div>
    </div>
    <div class="ar-why">

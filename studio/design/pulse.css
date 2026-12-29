@@ -85,4 +85,31 @@
 }
 .pu-risk{display:flex;gap:9px;padding:10px 11px;background:#3a2e20;color:#ffdcaa;border-radius:9px;font-size:14px;line-height:1.45;margin-top:10px}
 .pu-risk .dg-i{flex:none;margin-top:2px}
-.pu-risk b{font-weight:620;color:#ffe8c5}
+.pu-miss{color:#ffcc8e}
+.pu-pass{color:var(--mint)}
+.pu-story li:before{content:counter(step) / ""}
+@media(min-width:781px) and (max-height:820px){
+ .bdg .dg-modal.pu-dialog{max-height:calc(100dvh - 24px)}
+ .bdg .pu-dialog>.dg-bar{padding-block:8px}
+ .pu-dialog .dg-scroll{padding-block:12px}
+ .pu-dial{margin-top:11px}
+ .bdg .pu-grid input.pu-slider{height:31px;margin-block:0 4px}
+ .pu-read{padding:11px 15px}
+ .pu-legend{margin-top:7px}
+ .bdg .pu-dialog .pu-grid p.pu-why{min-height:0;padding-top:6px;margin-top:2px}
+ .pu-grid .dg-actions.pu-links{margin-top:9px}
+ .pu-risk{margin-top:6px;padding:7px 10px}
+ .pu-story ol{margin-top:12px}
+ .pu-story li{padding-bottom:7px}
+ .pu-keep{margin-top:10px;padding:13px}
+}
+@media(max-width:440px) and (max-height:750px){
+ .pu-dialog .dg-scroll{padding:10px}
+ .pu-dial{margin-top:8px;gap:5px}
+ .pu-read{padding:11px}
+ .pu-legend{gap:7px;margin:10px 0 3px}
+ .bdg .pu-grid input.pu-slider{margin:0 0 4px}
+ .pu-risk{padding:8px;margin-top:8px}
+ .pu-status>span{font-size:13px}
+ .bdg .pu-dialog .pu-grid p.pu-why{min-height:0;margin-top:2px;padding-top:6px}
+}

@@ -1,0 +1,20 @@
+.fg-box{margin-top:12px;border-top:1px solid #3b4c51;padding-block:8px 0}
+.fg-box summary{color:var(--mint);font-size:14px;font-weight:570;cursor:pointer;padding-block:7px}
+.fg-body{display:grid;gap:11px;font-size:14px;line-height:1.46;max-width:480px}
+.fg-body .dg-figure{width:min(100%,362px);height:auto;position:static;margin:6px auto 0}
+.bdg .fg-box .fg-body p{font-size:14px;margin:0;color:#d3dfe3}
+.fg-body>div[role=group]{display:flex;gap:6px;flex-wrap:wrap}
+.fg-body>div[role=group] .dg-b{flex:1 0 auto;min-height:40px;padding-inline:8px;font-size:13px}
+.fg-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fg-fields label,.fg-fields input{width:100%;min-width:0}
+.fg-status{padding:11px 13px;background:#233237;border-radius:10px}
+.fg-status .fg-line{display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:4px;flex-wrap:wrap}
+.fg-status .fg-line+.fg-line{margin-top:6px}
+.bdg .fg-box p.fg-note{border-top:1px solid #3c5359;margin-top:10px;padding-top:9px}
+.bdg .fg-box p.fg-warn{color:#ffcb86}
+.fg-box small{font-size:12px;color:#b4c4ce}
+.bdg .ar-map .dg-figure{max-height:330px}
+@media(max-width:520px){
+ .fg-body>div[role=group] .dg-b{font-size:12px;padding-inline:5px}
+ .fg-fields label{font-size:13px}
+}

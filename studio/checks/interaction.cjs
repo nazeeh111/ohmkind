@@ -30,14 +30,24 @@ function session(hash,width){
     announcements++
  }
  function type(field,value){listen.input({target:{dataset:{field},value}})}
- return {app,win,doc,on,press,heard,files,type,mounted}
+ function orbitKey(key){
+    let stopped=false
+    mounted.key({key,target:{dataset:{orbit:''},hasAttribute:k=>k==='data-orbit'},preventDefault(){stopped=true}})
+    A(stopped)
+ }
+ return {app,win,doc,on,press,heard,files,type,mounted,orbitKey}
 }
 for(const width of [390,1280]){
- const {press,heard,app}=session('#assembly',width)
+ const {press,heard,app,type}=session('#assembly',width)
  press('lab:tab:Assemble')
  heard(/6 pins left/)
  press('arrange:open','arrange:choose:1','arrange:space:3','arrange:focus:R1')
  A.match(app.innerHTML,/Minimum resistor spacing/)
+ press('arrange:package:mrs25')
+ A.match(app.innerHTML,/outside the listed diameter/)
+ type('fitLead','0.49')
+ press('arrange:focus:R1')
+ A.match(app.innerHTML,/Both dimensions are within/)
  press('arrange:apply','lab:undo')
  press('lab:strip');heard(/Strip 5/);press('lab:strip')
  press('lab:place','lab:place','lab:strip','lab:stripPick:E7')
@@ -137,6 +147,10 @@ for(const width of [390,1280]){
 for(const width of [320,390,1280]){
  const pocket=session('#mini',width)
  A.match(pocket.app.innerHTML,/170-point mini breadboard/)
+ pocket.press('orbit:closeup')
+ pocket.orbitKey('ArrowDown');pocket.heard(/R1.1 at C1/)
+ A.match(pocket.app.innerHTML,/data-do="orbit:place:C1"/)
+ pocket.press('orbit:place:C1','lab:undo','orbit:home')
  pocket.press('lab:toggle','lab:place','arrange:open','close','lab:surface')
  A.match(pocket.app.innerHTML,/Hole lights/)
  pocket.press('lab:surface')
