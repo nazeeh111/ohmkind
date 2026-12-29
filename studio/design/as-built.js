@@ -67,8 +67,9 @@ function measuredSheet(ctx){
 function leadMessage(title,note){return `<div><h3>${esc(title)}</h3><p>${esc(note)}</p></div>`}
 function measuredChoices(ctx){
  const {w,q,facts}=ctx
- const group=facts.full?measuredCircuit(w)?.pins.get(w.selected)?.net:null
- const title=group?'Selected '+(group==='0'?'return':group):'Select an observed lead'
+ const point=facts.full?measuredCircuit(w)?.pins.get(w.selected):null
+ const group=point?.net
+ const title=point?point.lead+' at '+point.site+' · '+(group==='0'?'return':group):'Select an observed lead'
  const hint=facts.uncertain?facts.uncertain+' uncertain sites':facts.occupied+' occupied'
  const text=facts.poor?facts.poor+' poor contact'+(facts.poor===1?'':'s'):title
  return `<div class="lb-observed">

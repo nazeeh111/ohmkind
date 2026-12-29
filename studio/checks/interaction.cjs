@@ -53,7 +53,7 @@ for(const width of [390,1280]){
  A.doesNotMatch(app.innerHTML,/data-range="bench"/)
 }
 for(const width of [390,1280]){
- const {press,app,win,on,doc,type}=session('',width)
+ const {press,app,win,on,doc,type,heard}=session('',width)
  A.match(app.innerHTML,/hs-power lit[^>]*><i><\/i>Flag up/)
  press('table:overhead')
  A.match(app.innerHTML,/3D view/)
@@ -72,7 +72,7 @@ for(const width of [390,1280]){
  const route=h=>{win.location.hash='#'+h;on.hashchange()}
  route('assembly')
  press('lab:tab:Assemble','lab:place')
- route('draw');A.match(doc.title,/Draw a circuit/)
+ route('draw');A.match(doc.title,/Draw a circuit/);heard(/Draw a circuit/)
  route('assembly');A.match(app.innerHTML,/1 \/ 6 leads/)
  route('start')
  type('idea','Build a motor driver for mains power')
@@ -129,8 +129,20 @@ for(const width of [390,1280]){
  A.match(app.innerHTML,/Logic goal 1/)
 }
 for(const width of [320,390,1280]){
+ const split=session('#parallel',width)
+ A.match(split.doc.title,/One trace, two circuits/)
+ split.press('split:share:0')
+ A.match(split.app.innerHTML,/One capacitor fits/)
+ split.press('split:share:100','split:omit','split:export')
+ A.equal(JSON.parse(split.files.at(-1).body).omit,true)
+ split.press('split:omit','split:pin','lab:tab:Signals','split:open','close','lab:edited')
+ A.doesNotMatch(split.app.innerHTML,/data-do="split:open"/)
  const bench=session('#ad2',width)
- bench.press('capture:open','capture:pick:2','capture:plot:phase','capture:open','capture:pin:C1.1','lab:strip')
+ bench.press('capture:open','capture:pick:2','capture:plot:phase')
+ bench.heard(/Phase[.] 10 Hz.*this record/)
+ bench.press('capture:open','capture:pin:C1.1')
+ bench.heard(/C1[.]1 at C7[.] Group N7/)
+ bench.press('lab:strip')
  A.match(bench.app.innerHTML,/Strip 7/)
  bench.press('lab:tab:Signals','lab:edited')
  A.doesNotMatch(bench.app.innerHTML,/data-do="capture:open"/)

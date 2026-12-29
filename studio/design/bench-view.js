@@ -116,6 +116,20 @@ function labMap(ctx){
     g.circle(x,y,18,'none',pen,3)
     if(sign){g.circle(x+12,y-13,8,pen,'#ffffff',1.4);g.mid(x+12,y-13,sign,12,'#fff',700)}
  }
+ if(observed&&loc&&map.get(loc)===lead&&decoded.occupied[loc]&&!decoded.uncertain?.includes(loc)&&
+    !graph.unresolved?.[pinName(lead)]&&Object.values(actual).filter(h=>h===loc).length===1){
+    // The socket and its matching row are both marked. Use the observed
+    // pin only, never a suggested address from the plan.
+    const [x,y]=at(loc)
+    const ink=graph.status[lead]?.state==='poor'?'#983217':'#084b3d'
+    g.rect(x-24,23,48,31,ink,8,'#fff',1.5)
+    g.mid(x,44,loc,17,'#fff',690,true)
+    g.add('<path d="M'+(x-5)+' 52h10l-5 7Z" fill="'+ink+'"/>')
+    for(const edge of [39,694]){
+       g.rect(edge-14,y-15,28,30,ink,7,'#fff',1)
+       g.mid(edge,y+5,loc[0],16,'#fff',690,true)
+    }
+ }
  if(loc&&!observed&&!actual[lead]&&!w.conflict&&!probes.length){
     // A hollow outline represents a suggestion. It is never part of the
     // observation map, and it never occupies a hole in the electrical model.
@@ -301,7 +315,7 @@ function stationSignals(ctx){
  return `<div class="lb-paper"><div class="lb-chart-head">${line('Response · r'+w.rev,'graph')}
     ${facts.timed&&captureMap(w)?btn('capture:open','Capture map','clock','dg-out cq-access'):''}
     <div class="dg-seg">${[['step','Step'],['db','Gain'],['phase','Phase']].map(([k,n])=>btn('lab:plot:'+k,n,'',on(q.mode===k))).join('')}</div></div>
-   <div class="lb-checks">${tags}</div>
+   <div class="lb-checks">${tags}${stats.status==='outside'&&splitResponse(w)?btn('split:open','Why two circuits fit','patch','dg-out sp-open'):''}</div>
    ${stationChart(q,z,ctx.narrow)}
    ${bar(pairs(summary),metric?btn('lab:peak','Peak difference','aperture','dg-out'):'')}
    <div class="lb-load"><h3>${facts.timed?'Acquisition timing':'Simulation timing'}</h3><p>${esc(timing)}</p>
@@ -372,7 +386,8 @@ function stationSide(u,ctx){
     const fit=estimate?.status==='equivalent'?`<div class="lb-hypothesis"><h3>Equivalent capacitance</h3>
        <strong>${esc(si(estimate.estimate,'F',3))}</strong><p>${esc(si(estimate.range[0],'F',3))} to ${esc(si(estimate.range[1],'F',3))} · design ${esc(si(estimate.design,'F',3))}</p>
        ${pairs([['Part reading',si(w.evidence.readings[estimate.ref],'F',4)],['Tones used',estimate.rows.length+' / 7'],['Peak step residual',si(estimate.peakError,'V',3)]])}
-       <small>The frequency response behaves like this much total capacitance. A parallel path can look identical. Confirm the component independently.</small></div>`:''
+       <small>The frequency response behaves like this much total capacitance. A parallel path can look identical. Confirm the component independently.</small>
+       ${q.tab!=='Signals'&&canSplit(w,estimate)&&splitResponse(w)?btn('split:open','Why two circuits fit','patch','dg-out sp-open'):''}</div>`:''
     const resolved=w.report.assignment?.status!=='unresolved'&&!w.report.graph.unresolved?.[part.ref]
     const actual=resolved?w.report.graph.status[key]:null
     const focus=!actual?'No contact reading':!finite(actual.r)?actual.state:finite(actual.u)?(round(actual.r,3)+' ± '+round(actual.u,3)+' Ω'):si(actual.r,'Ω',3)

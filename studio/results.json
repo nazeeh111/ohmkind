@@ -1,6 +1,6 @@
 {
   "application": "BenchGuide",
-  "sha256": "3425520f361ff74f6f5960593578f1e19cb0d43960ba70d5dc8cb0cfeec4b2c4",
+  "sha256": "88890821abed27cc4541d7bf256a9f6760a289c5dad79df088924b80c45625d7",
   "hardware": false,
   "participants": 0,
   "evaluation": "Reuse of locked synthetic observations and simulated examples only.",
@@ -51,7 +51,7 @@
     ]
   },
   "replay": {
-    "program": "3425520f361ff74f6f5960593578f1e19cb0d43960ba70d5dc8cb0cfeec4b2c4",
+    "program": "88890821abed27cc4541d7bf256a9f6760a289c5dad79df088924b80c45625d7",
     "source": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
     "synthetic": true,
     "participants": 0,
@@ -66,8 +66,8 @@
     "repairHistories": 84,
     "attempts": 96,
     "timing": "All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.",
-    "p50ms": 0.946,
-    "p95ms": 283.508
+    "p50ms": 0.933,
+    "p95ms": 278.485
   },
   "archive": {
     "archiveSHA256": "c2f39cd6d31943c5ca65d5e175b154b63332edbd799b08d0419bf7b4ca8087c0",
@@ -254,8 +254,8 @@
     "physical": false
   },
   "startup": {
-    "coreBytes": 1836148,
-    "offlineBytes": 14635709,
+    "coreBytes": 1853284,
+    "offlineBytes": 14652845,
     "unchangedImages": 181,
     "requestedImages": 2
   },
@@ -291,8 +291,8 @@
     "physical": false
   },
   "interaction": {
-    "presses": 170,
-    "announcements": 15,
+    "presses": 200,
+    "announcements": 23,
     "widths": [
       320,
       390,
@@ -889,7 +889,7 @@
     "original": "25f19b4d98aa0ac6ef783aca51c4906a1b2895d5f34f6ed21ffd6ead0b845359",
     "participants": 0,
     "physical": false,
-    "program": "3425520f361ff74f6f5960593578f1e19cb0d43960ba70d5dc8cb0cfeec4b2c4",
+    "program": "88890821abed27cc4541d7bf256a9f6760a289c5dad79df088924b80c45625d7",
     "scores": {
       "active": {
         "accuracy": 1.0,
@@ -940,5 +940,13 @@
         "p95ms": 18.002
       }
     }
+  },
+  "parallel": {
+    "positions": 202,
+    "negative": 34,
+    "frequencies": 2814,
+    "steps": 24120,
+    "suppliedPairs": 1,
+    "physical": false
   }
 }

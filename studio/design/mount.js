@@ -2,7 +2,7 @@ function attach(s,el,bridge,classic,callbacks){
  const u=fresh(s)
  const hash=(window.location?.hash||'').slice(1)
  const ids=new Map(presetsF.map(p=>['project-'+p[0],p[0]]))
- let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital','explain'].includes(hash)
+ let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital','explain','parallel'].includes(hash)
  let showing='',gesture=null,sceneFrame=0,clock=null,runningFrame=0,initial=null
  let returnFocus=null,lastFile=0,noticeTimer,painted=null,pointerClick=false,afterClick=0
  const lamps=bindLights(u,()=>visible,()=>immediate())
@@ -240,7 +240,7 @@ function attach(s,el,bridge,classic,callbacks){
        }else if(id.startsWith('bit:')){
           const v=scenarioData(u)
           if(v.errors)announce(v.errors.length+' of 400 samples differ.')
-       }else if(id.startsWith('lab:')&&u.lab?.active&&!u.modal){
+       }else if((id.startsWith('lab:')||id.startsWith('capture:')||id==='split:pin')&&u.lab?.active&&!u.modal){
           const {q,w,state,lead,facts}=assessedLab(currentLab(u))
           if(id==='lab:strip'){
              const strip=stripContext(assessedLab(q))
@@ -249,7 +249,14 @@ function attach(s,el,bridge,classic,callbacks){
              const remaining=pending(w).length
              announce(lead+' at '+(w.placed[lead]||w.plan.map[lead])+'. '+remaining+(remaining===1?' pin':' pins')+' left.')
           }
-          else if(q.tab==='Inspect')announce(state+'. Revision '+w.rev+'. '+(facts.finding||''))
+          else if(q.tab==='Inspect'){
+             const pin=facts.current&&facts.full?measuredCircuit(w)?.pins.get(lead):null
+             const location=pin?pin.lead+' at '+pin.site+'. '+(pin.net==='0'?'Return':'Group '+pin.net)+'. ':''
+             announce(state+'. Revision '+w.rev+'. '+location+(facts.finding||''))
+          }else if(q.tab==='Signals'&&id.startsWith('capture:plot:')){
+             const curve=prepareSignals(q)
+             if(curve)announce((q.mode==='step'?'Step':q.mode==='phase'?'Phase':'Gain')+'. '+spokenSample(curve))
+          }
           else announce(q.tab+'. '+q.title)
        }else if(id==='add-test'||id==='remove-test'||id==='restore-test'){
           const rows=testResults(u)
@@ -389,6 +396,20 @@ function attach(s,el,bridge,classic,callbacks){
                 if(control)control.disabled=!enabled
              }
              t.setAttribute('aria-valuetext',eventSpoken(v))
+             return
+          }
+          if(r==='split'){
+             splitAction(u,'share',t.value)
+             const v=splitView(u)
+             requireBG(v,'Use a current inspection.')
+             $('.sp-figures').innerHTML=splitFigures(v)
+             const expanded=$('.sp-detail')?.open
+             $('.sp-result').innerHTML=splitFinding(v)
+             if(expanded)$('.sp-detail').open=true
+             const omit=$('[data-do="split:omit"]')
+             omit.disabled=!v.extra
+             omit.innerHTML=icon('minus')+'<span>Exclude extra path</span>'
+             t.setAttribute('aria-valuetext',splitSpoken(v))
              return
           }
           if(r==='compare'){
@@ -558,7 +579,7 @@ function attach(s,el,bridge,classic,callbacks){
  }
  bridge.querySelector('button').onclick=resume
  function route(name,first=false){
-    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital','explain'].includes(name)&&!ids.has(name))return
+    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital','explain','parallel'].includes(name)&&!ids.has(name))return
     // Never take an action specified by arbitrary URL text. Changing tabs
     // cannot load a file, authorize a guide, or discard a physical record.
     if(!first){
@@ -577,11 +598,12 @@ function attach(s,el,bridge,classic,callbacks){
        }else action(u,'preset:'+ids.get(name))
     }
     if(name==='digital')traceAdjust(u,'project')
+    if(name==='parallel')splitAction(u,'example')
     if(name==='explain')followDecision(u,'open')
     if(name==='tester')labAction(u,'tester')
     if(['bench','repair-lab','assembly','ad2'].includes(name))launchStation(u,name==='assembly'?'passive':name==='ad2'?'ad2':'case')
     if(name==='compare'){launchStation(u,'passive');action(u,'compare:open')}
-    if(!first)immediate()
+    if(!first){immediate();if(visible)announce(document.title)}
  }
  route(hash,true)
  window.addEventListener('hashchange',()=>{

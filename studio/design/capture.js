@@ -42,7 +42,8 @@ function blockGraphic(data,index,narrow){
    g.label(narrow?8:17,48+39*j,'CH '+(j+1),13,c,660)
    g.line(lo,43+j*39,hi,43+j*39,'#425453',2)
  }
- const x=k=>lo+(hi-lo)*Number(data.blocks[k].elapsedNs)/scale
+ const crowded=data.blocks.slice(1).some(b=>Number(b.intervalNs)/scale*(hi-lo)<20)
+ const x=k=>lo+(hi-lo)*(crowded?k/(data.blocks.length-1):Number(data.blocks[k].elapsedNs)/scale)
  const selected=x(index)
  g.rect(selected-9,8,18,91,'#4e3725',7)
  for(const [i] of data.blocks.entries()){
@@ -53,14 +54,14 @@ function blockGraphic(data,index,narrow){
  }
  g.label(lo,115,'0 ms',12,dim,500,'start',true)
  g.label(hi,115,captureText(data.blocks.at(-1).elapsedNs),12,dim,500,'end',true)
- return stage(g,W,H,'capture')
+ return {drawing:stage(g,W,H,'capture'),crowded}
 }
 function capturePanel(u){
  const q=currentLab(u),data=captureMap(q?.core.w)
  if(!data)return '<p>The old capture is unavailable. Open a current paired recording.</p>'
  const k=q.blockIndex,b=data.blocks[k]
  if(!b)return '<p>Choose a current acquisition block.</p>'
- const tone=b.mode==='tone'
+ const tone=b.mode==='tone',graphic=blockGraphic(data,k,u.narrow)
  const lanes=data.lanes.map(l=>`<div>
    <b>CH ${l.channel} · ${l.role} · strip ${l.strip}</b>
    <div class="dg-actions">${l.members.map(p=>btn('capture:pin:'+p.pin,p.pin+' · '+p.site,'','dg-out')).join('')}</div>
@@ -76,10 +77,10 @@ function capturePanel(u){
  return `<div class="cq-intro"><b>${data.origin==='simulated'?'Simulated pair':'Imported pair'} · r${data.revision}</b>
     <p>Read down for two channels sampled together. Read across for ten blocks captured one after another.</p></div>
    <div class="cq-lanes">${lanes}</div>
-   <div class="cq-chart">${blockGraphic(data,k,u.narrow)}
-     <small>Block completion times relative to the first. The dots show when a block ended.</small>
+   <div class="cq-chart">${graphic.drawing}
+     <small>${graphic.crowded?'Blocks shown in order with equal spacing because the delays vary widely. Select one for its timing.':'Block completion times relative to the first. The dots show when a block ended.'}</small>
    </div>
-   <div class="cq-picks" role="group" aria-label="Acquisition blocks">${data.blocks.map((v,i)=>`<button type="button" data-do="capture:pick:${i}" aria-pressed="${i===k}"><span>${v.number}</span>${esc(v.title)}</button>`).join('')}</div>
+   <div class="cq-picks" role="group" aria-label="Acquisition blocks">${data.blocks.map((v,i)=>`<button type="button" data-do="capture:pick:${i}" aria-pressed="${i===k}"><span>${v.number}</span><b>${v.frequency===10?'10 Hz<i> #'+(v.number-2)+'</i>':esc(v.title)}</b></button>`).join('')}</div>
    <div class="cq-summary" role="status"><b>Block ${b.number} · ${esc(b.title)} · +${captureText(b.elapsedNs)}</b>
      <p>${esc(notes)}</p>
      ${b.intervalNs?'<small>Since the previous completion · '+captureText(b.intervalNs)+'</small>':''}

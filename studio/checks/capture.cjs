@@ -46,12 +46,25 @@ function confirm(tag){
        A.equal(w.selected,point.pin);A.equal(q.tab,'Inspect')
        A.equal(q.viz,'pins');A.equal(w.report.graph.leads[w.selected],point.site)
        A.equal(w.report.graph.nodes[w.selected],row.strip);links++
+       const board=x.render(u)
+       A(board.includes(point.pin+' at '+point.site+' · N'+row.strip))
+       A(board.includes('>'+point.site+'</text>'))
        act('lab:tab:Signals');open()
     }
  }
  A.throws(()=>act('capture:pin:V1.2'))
  act('close')
  const old=raw.capture
+ // A long wait is legal. It must not make the nine earlier timestamps pile up.
+ const gap=old.blockTimes.slice()
+ gap[9]=String(BigInt(gap[9])+120000000000n)
+ raw.capture={...old,blockTimes:gap}
+ open()
+ A.match(x.render(u),/equal spacing/)
+ act('capture:pick:9')
+ A.equal(groups().blocks[9].elapsedNs,String(BigInt(gap[9])-BigInt(gap[0])))
+ act('close')
+ raw.capture=old
  for(const patch of [{pair:[7,9]},{blockTimes:[...old.blockTimes].reverse()},{sequential:false},
     {simultaneous:false},{revision:w.rev-1},{activePairs:2},{calibrated:false}]){
     raw.capture={...old,...patch}

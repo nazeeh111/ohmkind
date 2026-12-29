@@ -1540,6 +1540,8 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
 .cq-picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .bdg .cq-picks button{display:flex;gap:6px;align-items:center;justify-content:center;background:#202930;border:1px solid #45535b;color:#e3ecee;border-radius:8px;font-size:13px;font-weight:550;min-height:40px;padding:6px}
 .cq-picks button span{font-size:12px;font-weight:500;color:#b6c6cd}
+.cq-picks button b,.cq-picks button i{font:inherit;color:inherit;white-space:nowrap}
+.cq-summary{overflow-wrap:anywhere}
 .bdg .cq-picks button:hover{border-color:#b5ead6}
 .bdg .cq-picks button[aria-pressed=true]{color:#ffddab;background:#402e22;border-color:#efb472}
 .cq-dialog .dg-dl{flex:1;margin:0}
@@ -1553,6 +1555,68 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
  .bdg .cq-picks button{display:grid;font-size:12px;gap:4px;line-height:1.15;padding:5px 2px;min-height:48px}
  .bdg .lb-chart-head .cq-access{margin-left:0;font-size:12px;padding-inline:7px}
  .bdg .cq-summary b{font-size:14px}
+}
+@media(max-width:375px){
+ .bdg .cq-picks button{place-content:center;justify-items:center}
+ .cq-picks button i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(min-width:691px) and (max-height:765px){
+ .cq-dialog .dg-scroll>*+*{margin-top:8px}
+ .bdg .cq-dialog .dg-scroll{padding-block:12px}
+ .bdg .cq-dialog .dg-bar{min-height:46px;padding-block:6px}
+ .cq-lanes>div,.cq-summary{padding-block:9px}
+ .bdg .cq-dialog p{margin:3px auto}
+ .cq-chart .dg-figure{max-height:110px}
+}
+
+.bdg .dg-modal.sp-dialog{width:min(832px,100%);background:#171f24}
+.sp-dialog .dg-scroll{padding:12px clamp(14px,2.1vw,26px) 22px;min-width:0}
+.sp-dialog .dg-scroll>*+*{margin-top:14px}
+.bdg .sp-dialog p{font-size:14px;line-height:1.46;max-width:none;margin-bottom:0}
+.bdg .sp-intro p{font-size:16px;line-height:1.48;color:var(--pale);margin-top:5px}
+.sp-intro b{color:#fff;white-space:nowrap}
+.sp-intro small{color:var(--mint);font-size:13px}
+.sp-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sp-figures>div{background:#111c21;border:1px solid var(--edge);border-radius:13px;padding:13px 12px 12px}
+.bdg .sp-figures h3{font-weight:550;letter-spacing:0;font-size:14px;overflow-wrap:anywhere}
+.sp-figures .dg-figure{height:auto;position:static;margin:5px 0 7px;display:block}
+.sp-read{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sp-read span{font-size:13px;color:var(--pale);padding-top:8px;border-top:2px solid var(--mint);overflow-wrap:anywhere}
+.sp-read span+span{border-color:var(--amber)}
+.sp-read b{display:block;font:560 clamp(14px,1.45vw,18px)/1.3 ui-monospace,monospace;letter-spacing:-.035em;margin-top:4px;color:var(--mint)}
+.sp-read span+span b{color:var(--amber)}
+.sp-plot .sp-read span+span{border-top-style:dotted}
+.sp-controls label{display:flex;gap:15px;align-items:center;font-size:14px;font-weight:550}
+.sp-controls input{flex:1;min-width:0;min-height:34px;accent-color:var(--mint)}
+.bdg .sp-dialog .sp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:4px}
+.bdg .sp-dialog .sp-actions .dg-b:last-child{margin-left:auto}
+.sp-finding{border-left:3px solid var(--mint);background:#1b322f;border-radius:2px 11px 11px 2px;padding:11px 15px;color:#caf4df}
+.bdg .sp-finding h3{font-size:16px;color:#abf8d5;line-height:1.3}
+.bdg .sp-finding p{color:#d9ede8;margin-top:4px}
+.bdg .sp-dialog .sp-detail{margin-top:8px;font-size:14px}
+.bdg .sp-dialog summary{cursor:pointer;padding:6px 0}
+.bdg .sp-dialog .sp-guide{font-size:13px;line-height:1.5;color:#becbd1;margin-top:8px}
+.bdg .lb-checks .sp-open{margin-left:auto;color:#ffe1b4;border-color:#78644c;background:#372e25}
+.bdg .lb-hypothesis .sp-open{margin-top:10px}
+@media(max-width:685px){
+ .sp-figures{grid-template-columns:minmax(0,1fr);gap:9px}
+ .sp-figures .dg-figure{max-height:178px}
+ .sp-figures>div{padding:10px 11px}
+ .sp-controls label{display:block}
+ .sp-controls input{width:100%;margin:4px 0 0;min-height:40px}
+ .bdg .sp-dialog .sp-actions .dg-b{flex:1 1 auto;white-space:normal;min-height:44px;padding:7px 10px}
+ .bdg .sp-dialog .dg-actions .dg-b{white-space:normal}
+ .bdg .sp-dialog .dg-dl>div{flex-wrap:wrap}
+ .bdg .sp-dialog .dg-dl dd{margin-left:auto}
+ .bdg .lb-checks .sp-open{margin-left:0;font-size:13px;min-height:38px}
+ .bdg .sp-intro p{font-size:15px}
+}
+@media(max-width:480px){
+ .sp-dialog .dg-scroll>*+*{margin-top:10px}
+ .sp-figures .sp-circuit .dg-figure{max-height:114px}
+ .sp-figures .sp-plot .dg-figure{max-height:138px}
+ .sp-read span,.sp-read b{font-size:13px}
+ .sp-read b{margin-top:2px}
 }
 
 #bg-boot:not([hidden]){position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#12171d;color:#b6c2d2;font:15px system-ui,sans-serif}
@@ -22079,7 +22143,7 @@ function releasePage(u){
 }
 
 const drawers={
- captureMap:'Capture map',decision:'Follow the signal',eventView:'Logic analyzer',experiment:'Compare component values',lights:'Hole indicators',loading:'Probe loading',start:'Start here',monitor:'Station monitor',sketch:'Draw a circuit',
+ parallel:'One trace, two circuits',captureMap:'Capture map',decision:'Follow the signal',eventView:'Logic analyzer',experiment:'Compare component values',lights:'Hole indicators',loading:'Probe loading',start:'Start here',monitor:'Station monitor',sketch:'Draw a circuit',
  tests:'Saved tests',circuits:'Circuit bench',labfiles:'Bench files',project:'Your project',new:'What would you like to build?',tools:'All tools',history:'Revision history',commands:'Using BenchGuide',
  open:'Open a project or circuit',code:'Controller source',inputs:'Try the sensors',reviewFile:'Review this import',save:'Save your work',
  views:'Choose a board view',sequence:'Draw a signal',shifts:'Vary sensor timing',signals:'Input signals',patch:'Restart wiring?',puzzles:'Diagnose a fault',learn:'Find a part'
@@ -22107,6 +22171,7 @@ function catalog(u){
  ['Find a part','learn','aperture','Practice on your board']
  ])+line('Measure and repair')+toolList([
  ['Bench & AD2','lab:launch','graph','Trace contact, connectivity and signals'],
+ ['One trace, two circuits','split:example','patch','Try two explanations for a slow signal'],
  ['Station monitor','monitor','aperture','Follow a local board survey or replay an edit'],
  ['Circuit examples','lab:drawer','folder','Try a design or a repair replay'],
  ['Instrument workbench','classic:lab','tune','Advanced tools and file formats'],
@@ -22181,6 +22246,7 @@ function modalContent(u){
  const f=product(u)
  switch(u.modal){
     case 'lights':return lampPanel(u)
+    case 'parallel':return splitPanel(u)
     case 'captureMap':return capturePanel(u)
     case 'decision':return decisionPanel(u)
     case 'eventView':return tracePane(u,u.eventView)
@@ -22229,7 +22295,7 @@ function modalContent(u){
 function dialog(u){
  if(u.modal==='start')return `<div class="dg-scrim hs-screen"><section class="dg-modal hs-dialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dg-title">${studioHome(u)}</section></div>`
  const wide=['new','tools','code','sequence','monitor','loading'].includes(u.modal)
- return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${u.modal==='captureMap'?'cq-dialog':u.modal==='shifts'?'tm-dialog':u.modal==='decision'?'ds-dialog':u.modal==='eventView'?'lg-dialog':u.modal==='monitor'?'dg-roomy wm-station':wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':u.modal==='experiment'?'cp-dialog':''}">
+ return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${u.modal==='parallel'?'sp-dialog':u.modal==='captureMap'?'cq-dialog':u.modal==='shifts'?'tm-dialog':u.modal==='decision'?'ds-dialog':u.modal==='eventView'?'lg-dialog':u.modal==='monitor'?'dg-roomy wm-station':wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':u.modal==='experiment'?'cp-dialog':''}">
  <div class="dg-bar"><h2 id="dg-title">${esc(drawers[u.modal])}</h2>${mini('close','x','Close dialog')}</div>
  <div class="dg-scroll" data-scroll="modal:${u.modal}">${modalContent(u)}</div>
  </section></div>`
@@ -25240,7 +25306,8 @@ function blockGraphic(data,index,narrow){
    g.label(narrow?8:17,48+39*j,'CH '+(j+1),13,c,660)
    g.line(lo,43+j*39,hi,43+j*39,'#425453',2)
  }
- const x=k=>lo+(hi-lo)*Number(data.blocks[k].elapsedNs)/scale
+ const crowded=data.blocks.slice(1).some(b=>Number(b.intervalNs)/scale*(hi-lo)<20)
+ const x=k=>lo+(hi-lo)*(crowded?k/(data.blocks.length-1):Number(data.blocks[k].elapsedNs)/scale)
  const selected=x(index)
  g.rect(selected-9,8,18,91,'#4e3725',7)
  for(const [i] of data.blocks.entries()){
@@ -25251,14 +25318,14 @@ function blockGraphic(data,index,narrow){
  }
  g.label(lo,115,'0 ms',12,dim,500,'start',true)
  g.label(hi,115,captureText(data.blocks.at(-1).elapsedNs),12,dim,500,'end',true)
- return stage(g,W,H,'capture')
+ return {drawing:stage(g,W,H,'capture'),crowded}
 }
 function capturePanel(u){
  const q=currentLab(u),data=captureMap(q?.core.w)
  if(!data)return '<p>The old capture is unavailable. Open a current paired recording.</p>'
  const k=q.blockIndex,b=data.blocks[k]
  if(!b)return '<p>Choose a current acquisition block.</p>'
- const tone=b.mode==='tone'
+ const tone=b.mode==='tone',graphic=blockGraphic(data,k,u.narrow)
  const lanes=data.lanes.map(l=>`<div>
    <b>CH ${l.channel} · ${l.role} · strip ${l.strip}</b>
    <div class="dg-actions">${l.members.map(p=>btn('capture:pin:'+p.pin,p.pin+' · '+p.site,'','dg-out')).join('')}</div>
@@ -25274,10 +25341,10 @@ function capturePanel(u){
  return `<div class="cq-intro"><b>${data.origin==='simulated'?'Simulated pair':'Imported pair'} · r${data.revision}</b>
     <p>Read down for two channels sampled together. Read across for ten blocks captured one after another.</p></div>
    <div class="cq-lanes">${lanes}</div>
-   <div class="cq-chart">${blockGraphic(data,k,u.narrow)}
-     <small>Block completion times relative to the first. The dots show when a block ended.</small>
+   <div class="cq-chart">${graphic.drawing}
+     <small>${graphic.crowded?'Blocks shown in order with equal spacing because the delays vary widely. Select one for its timing.':'Block completion times relative to the first. The dots show when a block ended.'}</small>
    </div>
-   <div class="cq-picks" role="group" aria-label="Acquisition blocks">${data.blocks.map((v,i)=>`<button type="button" data-do="capture:pick:${i}" aria-pressed="${i===k}"><span>${v.number}</span>${esc(v.title)}</button>`).join('')}</div>
+   <div class="cq-picks" role="group" aria-label="Acquisition blocks">${data.blocks.map((v,i)=>`<button type="button" data-do="capture:pick:${i}" aria-pressed="${i===k}"><span>${v.number}</span><b>${v.frequency===10?'10 Hz<i> #'+(v.number-2)+'</i>':esc(v.title)}</b></button>`).join('')}</div>
    <div class="cq-summary" role="status"><b>Block ${b.number} · ${esc(b.title)} · +${captureText(b.elapsedNs)}</b>
      <p>${esc(notes)}</p>
      ${b.intervalNs?'<small>Since the previous completion · '+captureText(b.intervalNs)+'</small>':''}
@@ -25308,6 +25375,188 @@ function captureAction(u,op,key){
  labAction(u,'plot',key)
  q.index=key==='step'?19:tones.indexOf(b.frequency)
  u.modal='';u.top=true
+}
+
+// Which part of a shunt can a voltage trace identify? Keep the exercise
+// separate from the project, observed graph, measurement and repair trace.
+function canSplit(w,fit){
+ if(!w||w.waitingE||fit?.status!=='equivalent'||!fit.excess)return false
+ const reading=w.evidence?.readings?.[fit.ref]
+ return finite(reading)&&reading>0&&reading<fit.range[0]&&fit.range[0]<=fit.estimate&&fit.estimate<=fit.range[1]
+}
+function splitResponse(w,share=100,omit=false){
+ if(!w?.report?.graph||w.waitingE||!w.evidence?.capture||!Number.isInteger(share)||share<0||share>100||typeof omit!=='boolean')return null
+ if(diagnosticMetrics(w).status!=='outside'||!captureMap(w))return null
+ const fit=equivalentShuntE(w)
+ if(!canSplit(w,fit))return null
+ const {r,c}=partsE(w.d),observed=measuredCircuit(w)
+ const reading=w.evidence.readings[c.ref],resistance=w.evidence.readings[r.ref]
+ const match=p=>observed?.parts.find(t=>t.ref===p.ref&&t.kind===p.kind)?.value===w.evidence.readings[p.ref]
+ if(!match(r)||!match(c)||!observed.pins.has(c.ref+'.1'))return null
+ const raw=reportedE(w),total=fit.estimate
+ const part=share===100?reading:total-(total-reading)*share/100
+ const extra=total-part
+ if(!(part>0)||extra<0||(omit&&extra===0))return null
+ // Add an actual second branch on the same pair of nodes. Grouping taps
+ // by node preserves the receiver load instead of duplicating it per part.
+ const proposed=withValues(w.d,{[r.ref]:resistance,[c.ref]:part})
+ if(extra>0&&!omit)proposed.parts.push({...c,ref:c.ref==='C_ALT'?'C_AUX':'C_ALT',value:extra})
+ const result=prediction(proposed,raw.load,raw.dt)
+ const single=fit.predicted,record=w.report.samples
+ const differences=base=>Object.fromEntries(['dc','step','db','phase'].map(k=>[k,Math.max(...result[k].map((v,j)=>
+   Math.abs(k==='phase'?radDiff(v,base[k][j]):v-base[k][j])))]))
+ const vsSingle=differences(single),vsRecord=differences(record)
+ if(![...Object.values(vsSingle),...Object.values(vsRecord)].every(finite))return null
+ return {revision:w.rev,origin:raw.origin,dt:raw.dt,hz:tones.slice(),ref:c.ref,lead:c.ref+'.1',
+   site:observed.pins.get(c.ref+'.1').site,reading,resistance,load:{...raw.load},total,range:fit.range,part,extra,
+   share,omit,result,single,record,vsSingle,vsRecord}
+}
+function splitView(u){
+ const q=currentLab(u),t=u.split,w=q?.core.w
+ if(!u.lab?.active||u.modal!=='parallel'||!w||!t||t.board!==w||t.rev!==w.rev||
+    t.raw!==reportedE(w)||t.id!==w.evidence?.capture?.id)return null
+ return splitResponse(w,t.share,t.omit)
+}
+function splitAction(u,op,value){
+ if(op==='example'){
+    launchStation(u,'ad2')
+    const q=currentLab(u)
+    if(!q.core.w.waitingE&&splitResponse(q.core.w)){
+       labAction(u,'tab','Signals')
+       return splitAction(u,'open')
+    }
+    u.notice='This replay has moved on. Choose Circuits → Restart this replay to see the earlier comparison.'
+    return
+ }
+ const w=currentLab(u)?.core.w
+ if(op==='open'){
+    requireBG(u.lab?.active&&w&&splitResponse(w),'Choose a current recording with excess capacitance and a separate part reading.')
+    u.split={board:w,rev:w.rev,raw:reportedE(w),id:w.evidence.capture.id,share:100,omit:false}
+    u.modal='parallel';u.running=false;return
+ }
+ const v=splitView(u)
+ requireBG(v,'The comparison has expired. Open a current inspection.')
+ if(op==='share'){
+    const n=Number(value)
+    requireBG(/^\d{1,3}$/.test(String(value))&&Number.isInteger(n)&&n>=0&&n<=100,'Choose how much to move into the extra path.')
+    u.split.share=n;u.split.omit=false
+ }else if(op==='omit'){
+    requireBG(v.extra>0,'Move some capacitance to the extra path first.')
+    u.split.omit=!v.omit
+ }else if(op==='pin'){
+    labAction(u,'follow',v.lead);u.modal='';u.split=null
+ }else if(op==='export'){
+    const {record,lead,site,...model}=v
+    const payload={format:'BenchGuide-parallel-model-1',modelOnly:true,hardwarePermit:false,repairEvidence:false,
+       units:{capacitance:'F',resistance:'ohm',dt:'s',dc:'V',step:'V',db:'dB',phase:'degrees'},
+       assumptions:'Ideal shunts across one output. Peak differences use the recorded load. A fit cannot identify a physical part.',...model}
+    return {file:{body:JSON.stringify(payload,null,2)+'\n',mime:'application/json',filename:'benchguide-parallel-r'+v.revision+'.json'}}
+ }else throw Error('Use the comparison controls.')
+}
+function splitPicture(v){
+ const W=336,H=176,g=new Canvas(W),ink='#9fb3ba',muted='#81919a'
+ const extra=v.extra>0&&!v.omit
+ const railEnd=extra?264:151
+ g.rect(0,0,W,H,'#111c21',13)
+ for(let x=14;x<W;x+=14)for(let y=12;y<163;y+=14)g.circle(x,y,.8,'#223439')
+ // Simplified output shunt. The physical receiver is deliberately omitted
+ // from the drawing but retained on both non-ground nets in the solver.
+ g.label(17,30,'In',14,ink,600)
+ g.path('M19 48H47l5-8 8 16 8-16 8 16 8-16 8 16 5-8H'+railEnd,ink,2.1)
+ g.mid(72,27,si(v.resistance,'Ω',3),12,light,560,true)
+ g.path('M19 137H'+railEnd,ink,2)
+ g.circle(19,48,4,ink);g.circle(19,137,4,ink)
+ g.label(17,160,'Return',12,ink,550)
+ g.mid(151,28,'Out',14,green,610)
+ for(const [x,live,hue] of [[151,true,green],[264,extra,orange]]){
+    const c=live?hue:muted
+    if(live){
+       g.circle(x,48,4,hue);g.circle(x,137,4,hue)
+       g.path('M'+x+' 48v38m0 11v40',c,2.4)
+    }else{
+       g.path('M'+x+' 63v23m0 11v25',c,1.6,'none','3 5')
+       g.mid(x,28,v.omit?'Excluded':'No extra',13,dim,550)
+    }
+    for(const y of [86,97])g.line(x-21,y,x+21,y,c,4)
+ }
+ const part=si(v.part,'F'),other=si(v.extra,'F')
+ g.mid(151,160,part,14.5,green,620,true)
+ g.mid(264,160,extra?other:'—',14.5,extra?orange:dim,620,true)
+ return stage(g,W,H,'split-diagram')
+}
+function splitPlot(v){
+ const W=336,H=176,g=new Canvas(W),steps=v.result.step,record=v.record.step
+ const left=52,right=W-13,top=16,bottom=143
+ const high=Math.max(.001,...steps,...record,...v.single.step)*1.12
+ const low=Math.min(0,...steps,...record,...v.single.step)
+ const X=j=>left+(right-left)*j/(steps.length-1),Y=n=>bottom-(bottom-top)*(n-low)/(high-low)
+ g.rect(0,0,W,H,'#111c21',13)
+ for(const r of [1,.5,0]){
+    const value=high*r+low*(1-r)
+    g.line(left,Y(value),right,Y(value),'#3b515b',1,'3 4')
+    g.label(left-7,Y(value)+4,si(value,'V',2),10.7,dim,460,'end',true)
+ }
+ const path=s=>'M'+s.map((y,i)=>round(X(i),2)+' '+round(Y(y),2)).join('L')
+ const mid=19
+ g.line(X(mid),top,X(mid),bottom,'#b7c9ce',1,'3 3')
+ g.path(path(steps),green,2.6)
+ for(let i=0;i<record.length;i++)if(i===0||i%4===3)g.circle(X(i),Y(record[i]),2.45,orange,'#111c21',.9)
+ g.circle(X(mid),Y(steps[mid]),5,green,'#111c21',1.7)
+ g.circle(X(mid),Y(record[mid]),2.6,orange,'#111c21',1)
+ for(const i of [0,mid,39,59])g.mid(clip(X(i),36,W-28),164,si((i+1)*v.dt,'s',3),11.7,dim,500,true)
+ return stage(g,W,H,'split-trace')
+}
+function splitSpoken(v){
+ const other=v.omit?'extra path excluded':si(v.extra,'F',4)+' in parallel'
+ return [v.ref+' '+si(v.part,'F',4),other,si(v.result.step[19],'V',4)+' at '+si(20*v.dt,'s',3),
+   'record '+si(v.record.step[19],'V',4)].join(', ')
+}
+function splitFigures(v){
+ return `<div class="sp-circuit">
+    <h3>${esc(v.ref)} and a possible extra path</h3>${splitPicture(v)}
+    <div class="sp-read"><span>${esc(v.ref)} <b>${esc(si(v.part,'F',4))}</b></span><span>Extra <b>${v.omit?'Excluded':esc(si(v.extra,'F',4))}</b></span></div>
+  </div><div class="sp-plot">
+    <h3>Voltage at ${esc(si(v.dt*20,'s',3))}</h3>${splitPlot(v)}
+    <div class="sp-read"><span>Model <b>${esc(si(v.result.step[19],'V',4))}</b></span><span>Record <b>${esc(si(v.record.step[19],'V',4))}</b></span></div>
+  </div>`
+}
+function splitFinding(v){
+ const single=v.share===0,same=v.vsSingle.step<1e-8
+ const title=v.omit?'Only '+v.ref+' is in the model':single?'One capacitor fits the trace':same?'Two paths give the same curve':'Compare the two predictions'
+ const detail=v.omit?'The model now has less capacitance, so the voltage rises faster. The recording has stayed the same.':
+    single?'That large value fits the signal but disagrees with the separate part reading. Try spreading it across two paths.':
+    'Both paths share the same two connections. Their capacitances add together. The signal alone cannot say how much belongs to each.'
+ const delta=(n,u)=>n===0?'0 '+u:n<.001?'under 0.001 '+u:round(n,4)+' '+u
+ const voltage=n=>n===0?'0 V':n<1e-9?'under 1 nV':si(n,'V',3)
+ return `<div class="sp-finding" role="status">
+      <h3>${esc(title)}</h3><p>${esc(detail)}</p>
+    </div>
+    <details class="sp-detail"><summary>Compare 60 samples and seven tones</summary>
+      <p>Largest absolute differences from the one-capacitor model. Each run keeps the receiver load, resistance and timing from this record.</p>
+      ${pairs([['DC',voltage(v.vsSingle.dc)],['Step',voltage(v.vsSingle.step)],
+        ['Gain',delta(v.vsSingle.db,'dB')],['Phase',delta(v.vsSingle.phase,'°')],['Peak step difference from record',voltage(v.vsRecord.step)]])}
+      <p>The total estimate is ${esc(si(v.range[0],'F'))} to ${esc(si(v.range[1],'F'))} for ±1% resistance variation across the fitted tones. This range excludes other sources of error. The drawing omits the receiver.</p>
+    </details>`
+}
+function splitPanel(u){
+ const v=splitView(u)
+ if(!v)return '<p>This record has changed. Open a current inspection before comparing explanations.</p>'
+ return `<div class="sp-intro">
+   <small>${v.origin==='simulated'?'Simulated':'Imported'} record · r${v.revision} · Model only</small>
+   <p>The signal fits <b>${esc(si(v.total,'F',3))}</b> in total. The separate reading for ${esc(v.ref)} is <b>${esc(si(v.reading,'F',4))}</b>. Can both be right?</p>
+ </div>
+ <div class="sp-figures">${splitFigures(v)}</div>
+ <div class="sp-controls">
+   <label><span>Move capacitance to the extra path</span>
+   <input type="range" min="0" max="100" value="${v.share}" data-range="split" aria-label="Move capacitance to the extra path" aria-valuetext="${quote(splitSpoken(v))}"></label>
+   <div class="sp-actions">
+   ${btn('split:share:0','One part','','dg-out')}
+   ${btn('split:share:100','Match part reading','','dg-out')}
+   ${btn('split:omit',v.omit?'Restore extra path':'Exclude extra path',v.omit?'plus':'minus','dg-out',!v.extra)}</div>
+ </div>
+ <div class="sp-result">${splitFinding(v)}</div>
+ <p class="sp-guide">A part reading helps only if it isolates the part. Check the markings, other connections and receiver assumptions. No physical cause is confirmed.</p>
+ <div class="dg-actions">${btn('split:pin','Find '+v.ref+' at '+v.site,'pin','dg-primary')}${btn('split:export','Save model comparison','save','dg-out')}</div>`
 }
 
 // Build the inspection schematic from the qualified graph and its own
@@ -25379,8 +25628,9 @@ function measuredSheet(ctx){
 function leadMessage(title,note){return `<div><h3>${esc(title)}</h3><p>${esc(note)}</p></div>`}
 function measuredChoices(ctx){
  const {w,q,facts}=ctx
- const group=facts.full?measuredCircuit(w)?.pins.get(w.selected)?.net:null
- const title=group?'Selected '+(group==='0'?'return':group):'Select an observed lead'
+ const point=facts.full?measuredCircuit(w)?.pins.get(w.selected):null
+ const group=point?.net
+ const title=point?point.lead+' at '+point.site+' · '+(group==='0'?'return':group):'Select an observed lead'
  const hint=facts.uncertain?facts.uncertain+' uncertain sites':facts.occupied+' occupied'
  const text=facts.poor?facts.poor+' poor contact'+(facts.poor===1?'':'s'):title
  return `<div class="lb-observed">
@@ -25604,6 +25854,20 @@ function labMap(ctx){
     g.circle(x,y,18,'none',pen,3)
     if(sign){g.circle(x+12,y-13,8,pen,'#ffffff',1.4);g.mid(x+12,y-13,sign,12,'#fff',700)}
  }
+ if(observed&&loc&&map.get(loc)===lead&&decoded.occupied[loc]&&!decoded.uncertain?.includes(loc)&&
+    !graph.unresolved?.[pinName(lead)]&&Object.values(actual).filter(h=>h===loc).length===1){
+    // The socket and its matching row are both marked. Use the observed
+    // pin only, never a suggested address from the plan.
+    const [x,y]=at(loc)
+    const ink=graph.status[lead]?.state==='poor'?'#983217':'#084b3d'
+    g.rect(x-24,23,48,31,ink,8,'#fff',1.5)
+    g.mid(x,44,loc,17,'#fff',690,true)
+    g.add('<path d="M'+(x-5)+' 52h10l-5 7Z" fill="'+ink+'"/>')
+    for(const edge of [39,694]){
+       g.rect(edge-14,y-15,28,30,ink,7,'#fff',1)
+       g.mid(edge,y+5,loc[0],16,'#fff',690,true)
+    }
+ }
  if(loc&&!observed&&!actual[lead]&&!w.conflict&&!probes.length){
     // A hollow outline represents a suggestion. It is never part of the
     // observation map, and it never occupies a hole in the electrical model.
@@ -25789,7 +26053,7 @@ function stationSignals(ctx){
  return `<div class="lb-paper"><div class="lb-chart-head">${line('Response · r'+w.rev,'graph')}
     ${facts.timed&&captureMap(w)?btn('capture:open','Capture map','clock','dg-out cq-access'):''}
     <div class="dg-seg">${[['step','Step'],['db','Gain'],['phase','Phase']].map(([k,n])=>btn('lab:plot:'+k,n,'',on(q.mode===k))).join('')}</div></div>
-   <div class="lb-checks">${tags}</div>
+   <div class="lb-checks">${tags}${stats.status==='outside'&&splitResponse(w)?btn('split:open','Why two circuits fit','patch','dg-out sp-open'):''}</div>
    ${stationChart(q,z,ctx.narrow)}
    ${bar(pairs(summary),metric?btn('lab:peak','Peak difference','aperture','dg-out'):'')}
    <div class="lb-load"><h3>${facts.timed?'Acquisition timing':'Simulation timing'}</h3><p>${esc(timing)}</p>
@@ -25860,7 +26124,8 @@ function stationSide(u,ctx){
     const fit=estimate?.status==='equivalent'?`<div class="lb-hypothesis"><h3>Equivalent capacitance</h3>
        <strong>${esc(si(estimate.estimate,'F',3))}</strong><p>${esc(si(estimate.range[0],'F',3))} to ${esc(si(estimate.range[1],'F',3))} · design ${esc(si(estimate.design,'F',3))}</p>
        ${pairs([['Part reading',si(w.evidence.readings[estimate.ref],'F',4)],['Tones used',estimate.rows.length+' / 7'],['Peak step residual',si(estimate.peakError,'V',3)]])}
-       <small>The frequency response behaves like this much total capacitance. A parallel path can look identical. Confirm the component independently.</small></div>`:''
+       <small>The frequency response behaves like this much total capacitance. A parallel path can look identical. Confirm the component independently.</small>
+       ${q.tab!=='Signals'&&canSplit(w,estimate)&&splitResponse(w)?btn('split:open','Why two circuits fit','patch','dg-out sp-open'):''}</div>`:''
     const resolved=w.report.assignment?.status!=='unresolved'&&!w.report.graph.unresolved?.[part.ref]
     const actual=resolved?w.report.graph.status[key]:null
     const focus=!actual?'No contact reading':!finite(actual.r)?actual.state:finite(actual.u)?(round(actual.r,3)+' ± '+round(actual.u,3)+' Ω'):si(actual.r,'Ω',3)
@@ -26110,6 +26375,8 @@ function action(u,id,arg){
     requireBG(x==='stop'||x==='connect'&&u.modal==='lights'&&lampState(u).eligible,'Open the indicator preview first.')
     return {light:x}
  }
+ if(op==='split')return splitAction(u,x,y)
+ if(u.modal==='parallel'&&(op==='close'||op==='escape'))u.split=null
  if(op==='capture')return captureAction(u,x,id.split(':').slice(2).join(':'))
  if(op==='events')return traceAdjust(u,x,y)
  if(op==='follow')return followDecision(u,x,y)
@@ -26128,7 +26395,7 @@ function action(u,id,arg){
     throw Error('Finish the virtual wiring to run the model.')
  }
  if(['tests','add-test','test-limit','remove-test','restore-test','inspect-test'].includes(op))return testAction(u,op,x)
- if(Object.hasOwn(drawers,op)&&!['sequence','signals','shifts','decision','captureMap'].includes(op)){
+ if(Object.hasOwn(drawers,op)&&!['sequence','signals','shifts','decision','captureMap','parallel'].includes(op)){
     u.modal=op
     if(op==='new')u.idea=''
     if(op==='tools')u.search=''
@@ -26297,7 +26564,7 @@ function attach(s,el,bridge,classic,callbacks){
  const u=fresh(s)
  const hash=(window.location?.hash||'').slice(1)
  const ids=new Map(presetsF.map(p=>['project-'+p[0],p[0]]))
- let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital','explain'].includes(hash)
+ let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital','explain','parallel'].includes(hash)
  let showing='',gesture=null,sceneFrame=0,clock=null,runningFrame=0,initial=null
  let returnFocus=null,lastFile=0,noticeTimer,painted=null,pointerClick=false,afterClick=0
  const lamps=bindLights(u,()=>visible,()=>immediate())
@@ -26535,7 +26802,7 @@ function attach(s,el,bridge,classic,callbacks){
        }else if(id.startsWith('bit:')){
           const v=scenarioData(u)
           if(v.errors)announce(v.errors.length+' of 400 samples differ.')
-       }else if(id.startsWith('lab:')&&u.lab?.active&&!u.modal){
+       }else if((id.startsWith('lab:')||id.startsWith('capture:')||id==='split:pin')&&u.lab?.active&&!u.modal){
           const {q,w,state,lead,facts}=assessedLab(currentLab(u))
           if(id==='lab:strip'){
              const strip=stripContext(assessedLab(q))
@@ -26544,7 +26811,14 @@ function attach(s,el,bridge,classic,callbacks){
              const remaining=pending(w).length
              announce(lead+' at '+(w.placed[lead]||w.plan.map[lead])+'. '+remaining+(remaining===1?' pin':' pins')+' left.')
           }
-          else if(q.tab==='Inspect')announce(state+'. Revision '+w.rev+'. '+(facts.finding||''))
+          else if(q.tab==='Inspect'){
+             const pin=facts.current&&facts.full?measuredCircuit(w)?.pins.get(lead):null
+             const location=pin?pin.lead+' at '+pin.site+'. '+(pin.net==='0'?'Return':'Group '+pin.net)+'. ':''
+             announce(state+'. Revision '+w.rev+'. '+location+(facts.finding||''))
+          }else if(q.tab==='Signals'&&id.startsWith('capture:plot:')){
+             const curve=prepareSignals(q)
+             if(curve)announce((q.mode==='step'?'Step':q.mode==='phase'?'Phase':'Gain')+'. '+spokenSample(curve))
+          }
           else announce(q.tab+'. '+q.title)
        }else if(id==='add-test'||id==='remove-test'||id==='restore-test'){
           const rows=testResults(u)
@@ -26684,6 +26958,20 @@ function attach(s,el,bridge,classic,callbacks){
                 if(control)control.disabled=!enabled
              }
              t.setAttribute('aria-valuetext',eventSpoken(v))
+             return
+          }
+          if(r==='split'){
+             splitAction(u,'share',t.value)
+             const v=splitView(u)
+             requireBG(v,'Use a current inspection.')
+             $('.sp-figures').innerHTML=splitFigures(v)
+             const expanded=$('.sp-detail')?.open
+             $('.sp-result').innerHTML=splitFinding(v)
+             if(expanded)$('.sp-detail').open=true
+             const omit=$('[data-do="split:omit"]')
+             omit.disabled=!v.extra
+             omit.innerHTML=icon('minus')+'<span>Exclude extra path</span>'
+             t.setAttribute('aria-valuetext',splitSpoken(v))
              return
           }
           if(r==='compare'){
@@ -26853,7 +27141,7 @@ function attach(s,el,bridge,classic,callbacks){
  }
  bridge.querySelector('button').onclick=resume
  function route(name,first=false){
-    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital','explain'].includes(name)&&!ids.has(name))return
+    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital','explain','parallel'].includes(name)&&!ids.has(name))return
     // Never take an action specified by arbitrary URL text. Changing tabs
     // cannot load a file, authorize a guide, or discard a physical record.
     if(!first){
@@ -26872,11 +27160,12 @@ function attach(s,el,bridge,classic,callbacks){
        }else action(u,'preset:'+ids.get(name))
     }
     if(name==='digital')traceAdjust(u,'project')
+    if(name==='parallel')splitAction(u,'example')
     if(name==='explain')followDecision(u,'open')
     if(name==='tester')labAction(u,'tester')
     if(['bench','repair-lab','assembly','ad2'].includes(name))launchStation(u,name==='assembly'?'passive':name==='ad2'?'ad2':'case')
     if(name==='compare'){launchStation(u,'passive');action(u,'compare:open')}
-    if(!first)immediate()
+    if(!first){immediate();if(visible)announce(document.title)}
  }
  route(hash,true)
  window.addEventListener('hashchange',()=>{
@@ -26887,7 +27176,7 @@ function attach(s,el,bridge,classic,callbacks){
  return {active:()=>visible,redraw,key,tick,read,watch:stream.poll,light:lamps.tick,stop(){lamps.stop();stream.stop();u.running=false;clock=null}}
 }
 
-return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,captureMap,timingCounts,stripContext,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
+return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,splitResponse,splitView,captureMap,timingCounts,stripContext,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
 })()
 
 function mountD(){

@@ -12,6 +12,8 @@
 .cq-picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .bdg .cq-picks button{display:flex;gap:6px;align-items:center;justify-content:center;background:#202930;border:1px solid #45535b;color:#e3ecee;border-radius:8px;font-size:13px;font-weight:550;min-height:40px;padding:6px}
 .cq-picks button span{font-size:12px;font-weight:500;color:#b6c6cd}
+.cq-picks button b,.cq-picks button i{font:inherit;color:inherit;white-space:nowrap}
+.cq-summary{overflow-wrap:anywhere}
 .bdg .cq-picks button:hover{border-color:#b5ead6}
 .bdg .cq-picks button[aria-pressed=true]{color:#ffddab;background:#402e22;border-color:#efb472}
 .cq-dialog .dg-dl{flex:1;margin:0}
@@ -25,4 +27,16 @@
  .bdg .cq-picks button{display:grid;font-size:12px;gap:4px;line-height:1.15;padding:5px 2px;min-height:48px}
  .bdg .lb-chart-head .cq-access{margin-left:0;font-size:12px;padding-inline:7px}
  .bdg .cq-summary b{font-size:14px}
+}
+@media(max-width:375px){
+ .bdg .cq-picks button{place-content:center;justify-items:center}
+ .cq-picks button i{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(min-width:691px) and (max-height:765px){
+ .cq-dialog .dg-scroll>*+*{margin-top:8px}
+ .bdg .cq-dialog .dg-scroll{padding-block:12px}
+ .bdg .cq-dialog .dg-bar{min-height:46px;padding-block:6px}
+ .cq-lanes>div,.cq-summary{padding-block:9px}
+ .bdg .cq-dialog p{margin:3px auto}
+ .cq-chart .dg-figure{max-height:110px}
 }
