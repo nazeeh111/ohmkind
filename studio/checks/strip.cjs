@@ -72,6 +72,7 @@ test('Every offered placement on the supplied circuits preserves electrical equi
           A(!xw.conflict)
           A.equal(xw.placed[key],cell.socket)
           A(a.provePlan(xw.d,xw.plan.map))
+          for(const k of w.plan.keys)A.equal(xw.plan.map[k].slice(1),w.plan.map[k].slice(1))
           A(!info(u).facts.current)
           choices++;if(cell.kind==='alternate')alternates++
        }

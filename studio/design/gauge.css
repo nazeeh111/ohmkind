@@ -12,6 +12,10 @@
 .fg-status .fg-line+.fg-line{margin-top:6px}
 .bdg .fg-box p.fg-note{border-top:1px solid #3c5359;margin-top:10px;padding-top:9px}
 .bdg .fg-box p.fg-warn{color:#ffcb86}
+.bdg .fg-status .dg-b{margin-top:9px;min-height:40px;white-space:normal}
+@media(min-width:801px){
+ .bdg .ar-work .ar-why{align-self:start;position:sticky;top:0}
+}
 .fg-box small{font-size:12px;color:#b4c4ce}
 .bdg .ar-map .dg-figure{max-height:330px}
 @media(max-width:520px){

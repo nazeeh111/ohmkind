@@ -23,11 +23,17 @@ function sizingData(a){
  const spanOk=gap===false||gap==null?null:pin.distance+1e-10>=gap
  return {...pin,profile,mini,range,dia,gap,leadOk,spanOk,error:dia===false||gap===false}
 }
+function sizingLimit(a){
+ const info=sizingData(a)
+ if(!info||!info.gap||info.error||info.leadOk===false||info.spanOk!==false)return null
+ return resistorLimits.find(n=>n>=info.gap&&n>=a.min)||null
+}
 function sizingTable(a){
  const item=sizingData(a)
  if(!item)return ''
  const {part,h,k,distance,mini,range,dia,gap,leadOk,spanOk,error}=item
  const ref=mini?'BB170 example':'SS-105-T-2'
+ const needed=sizingLimit(a)
  const label=ref+' · '+range.map(n=>n.toFixed(2)).join('–')+' mm'
  const result=error?'Use positive millimeters, for example 0.5 or 10.':leadOk===false?'The lead is outside the listed diameter range. Do not force it.':
     spanOk===false?'The holes are too close for this spacing. Try a wider layout.':
@@ -37,7 +43,8 @@ function sizingTable(a){
  const mark=ok=>ok==null?'Unchecked':ok?'In range':'Outside'
  return `<div class="fg-line"><span>${esc(label)}</span><b>${mark(leadOk)}</b></div>
  <div class="fg-line"><span>${esc(part.ref+' · '+h+' to '+k)} · ${distance.toFixed(2)} mm</span><b>${spanOk==null?'Unchecked':spanOk?'Enough space':'Too short'}</b></div>
- <p class="fg-note ${state}">${esc(result)}</p>`
+ <p class="fg-note ${state}">${esc(result)}</p>
+ ${needed?btn('arrange:room','Look for '+needed+' mm spacing','grid','dg-out'):''}`
 }
 function sizingPanel(a){
  const item=sizingData(a)

@@ -173,7 +173,7 @@ function planSheet(ctx){
  <div class="lb-status ${planned?'':'late'}">${icon(planned?'check':'warn')}<span>${planned?'Each planned connection matches the source netlist.':'Resolve the conflicting position before continuing.'}</span></div>
  ${!q.sketch?pathDiagram(d,pinName(w.selected),active,false,ctx.narrow):''}
  ${q.sketch?`<div class="lb-drawing">${gridScene(q.sketch,null,null,pinName(w.selected),false,w)}</div>${btn('lab:editDrawing','Continue drawing','edit','dg-out')}`:''}
- <div class="dg-actions lb-nets">${canExplore(d)&&!ctx.waiting?btn('compare:open','Try a value','tune','dg-out'):''}${marks}${d.canSim&&!d.acPractice?btn('probe:open:project','Probe loading','graph','dg-out'):''}</div>${components}
+ <div class="dg-actions lb-nets">${canExplore(d)&&!ctx.waiting?btn('compare:open','Try a value','tune','dg-out'):''}${fxLink(ctx)}${marks}${d.canSim&&!d.acPractice?btn('probe:open:project','Probe loading','graph','dg-out'):''}</div>${components}
  <details><summary>Normalized circuit</summary><pre>${esc(d.normalized)}</pre></details>
  <details><summary>Original source</summary><pre>${esc(d.source)}</pre></details>
  </div>`
@@ -325,7 +325,7 @@ function stationSignals(ctx){
  return `<div class="lb-paper"><div class="lb-chart-head">${line('Response · r'+w.rev,'graph')}
     ${ctx.map?btn('capture:open','Capture map','clock','dg-out cq-access'):''}
     <div class="dg-seg">${[['step','Step'],['db','Gain'],['phase','Phase']].map(([k,n])=>btn('lab:plot:'+k,n,'',on(q.mode===k))).join('')}</div></div>
-   <div class="lb-checks">${tags}${ctx.splittable?btn('split:open','Why two circuits fit','patch','dg-out sp-open'):''}</div>
+   <div class="lb-checks">${tags}${fxLink(ctx)}${ctx.splittable?btn('split:open','Why two circuits fit','patch','dg-out sp-open'):''}</div>
    ${stationChart(q,z,ctx.narrow)}
    ${bar(pairs(summary),metric?btn('lab:peak','Peak difference','aperture','dg-out'):'')}
    <div class="lb-load"><h3>${facts.timed?'Acquisition timing':'Simulation timing'}</h3><p>${esc(timing)}</p>

@@ -1,0 +1,159 @@
+// Explicit pasted notes are a separate experiment. They never create
+// station evidence, assert that a component is isolated or permit power.
+function fxParse(d,text,load=defaultLoad,previous=null){
+ const {nodes,parts,src}=fxParts(d)
+ const lines=text.trim().split(/\r?\n/).filter(s=>s.trim())
+ requireBG(text.length<=4096&&lines.length>0&&lines.length<=32,'Add 1 to 32 readings, one per line.')
+ const keys=new Set(),extra=[]
+ const rows=lines.map((s,i)=>{
+    const cells=s.split(',').map(x=>x.trim()),[tag,key,a,b,c]=cells,label='Line '+(i+1)+'. '
+    const number=x=>{
+       requireBG(/^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i.test(x)&&finite(+x),label+'Use a number without units.')
+       return +x
+    }
+    const unique=k=>{requireBG(!keys.has(k),label+'Replace the earlier reading for this point.');keys.add(k)}
+    if(tag==='part'&&cells.length===3){
+       const p=parts.find(p=>p.ref===key&&p.kind!=='E')
+       requireBG(p,label+'Choose a resistor, capacitor or inductor from this circuit.')
+       unique('p/'+key)
+       const v=inkValue({tool:p.kind,value:a})
+       requireBG(v>=1e-16&&v<=1e14,label+'Value out of range.')
+       return {part:key,low:v*.95,high:v*1.05}
+    }
+    const dc=tag==='dc'
+    requireBG(dc&&cells.length===3||tag==='ac'&&cells.length===5,label+'Use ac,point,Hz,dB,degrees or dc,point,volts or part,ID,value.')
+    requireBG(nodes.includes(key),label+'Choose a signal point from the list.')
+    const hz=dc?0:number(a),deg=dc?0:number(c),v=number(dc?a:b)
+    requireBG(dc?Math.abs(v)<=100:hz>=1&&hz<=10000&&Math.abs(deg)<=360&&v>=-180&&v<=60,
+       label+'Check frequency (1–10000 Hz), gain (−180 to 60 dB), phase (±360°) or DC (±100 V).')
+    unique('v/'+key+'/'+hz)
+    if(!fxHz.includes(hz))extra.push(hz)
+    return {node:key,hz,volts:dc?v:src.value*10**(v/20),deg}
+ })
+ const bank=previous&&previous.d===d&&previous.load===load&&extra.every(hz=>previous.tests.some(t=>t.hz===hz))&&
+    previous.tests.every(t=>fxHz.includes(t.hz)||extra.includes(t.hz))?previous:fxBank(d,load,extra)
+ for(const r of rows)if(!r.part)r.test=bank.tests.findIndex(t=>r.node===t.node&&r.hz===t.hz)
+ return {bank,rows}
+}
+const fxKey=t=>t.part?'part/'+t.part:'net/'+t.node
+function fxReport(bank,rows,skip=[],answer=fxAnalyze(bank,rows,skip)){
+ const {status,choice:c,joint,revisit,skips,groups}=answer
+ return {format:'BenchGuide-isolation-1',modelOnly:true,hardwarePermit:false,repairEvidence:false,
+    assumption:'One passive at 0.1–10 times nominal or within tolerance. Same topology, input, loads and values throughout. Other causes can imitate a match.',
+    units:'V, Hz, degrees, ohms, F, H. AC volts are absolute magnitude. Part rows use SI bounds.',
+    load:bank.load,source:bank.src.value,output:bank.d.out,rows,skip,status,
+    candidates:groups.map(({ref,ranges})=>({ref,ranges})),joint,revisitLines:revisit.map(i=>i+1),skips,
+    next:c?{point:c.part||c.node,kind:c.part?'part':c.hz?'ac':'dc',hz:c.hz,
+       distinct:c.apart.map(p=>p.map(i=>groups[i].ref)),remainingBound:c.worst,screen:c.screen,bands:c.bands}:null}
+}
+function fxStamp(q){
+ const w=q.core.w
+ return JSON.stringify([w.rev,w.waitingE,w.d.parts,w.d.nets,w.d.out,w.plan.map,w.placed,w.conflict,
+    w.report?.graph,w.report?.samples,w.evidence?.capture,reportedE(w)?.capture,reportedE(w)?.load])
+}
+function fxSession(u){
+ const q=currentLab(u),v=q?.fx
+ if(!u.lab?.active||!v||v.board!==q.core.w||v.stamp!==fxStamp(q)||v.record&&!captureMap(v.board))return null
+ return v
+}
+function fxRun(v,rows,skip=[],bank=v.bank){
+ const answer=rows.length?fxAnalyze(bank,rows,skip):null
+ Object.assign(v,{answer,bank,rows,skip,repair:null,error:'',edit:false})
+}
+function fxRead(bank,c,model){
+ if(c.part){
+    const value=model.parts.find(p=>p.ref===c.part).value
+    return {part:c.part,low:value*.95,high:value*1.05}
+ }
+ const {test,node,hz}=c,sys=loadedModel(model,bank.load)
+ const [x,y]=ac(sys.m,hz)[sys.targets[node]]
+ return {test,node,hz,volts:hz?Math.hypot(x,y):x,deg:hz?Math.atan2(y,x)*180/Math.PI:0}
+}
+// Generate only the requested observation with the independent real block
+// solver. The inverse search never receives the altered design.
+function fxPractice(v,index){
+ const b=v.bank,p=passives(b.d)[index]
+ requireBG(p,'Choose an available practice case.')
+ const model=withValues(b.d,{[p.ref]:p.value*(index%2?.4:2.2)})
+ const test=b.tests.findIndex(t=>t.node===b.d.out&&t.hz===100)
+ const rows=[fxRead(b,{...b.tests[test],test},model)]
+ fxRun(v,rows)
+ v.example={index,model}
+}
+function fxOpen(u,practice=false){
+ const q=currentLab(u)
+ requireBG(u.lab?.active&&q,'Open a circuit first.')
+ const {w,facts,raw,waiting,planned}=assessedLab(q)
+ requireBG(planned&&!waiting,'Resolve the layout and recheck the edited circuit first.')
+ const record=facts.current&&facts.timed&&facts.full&&facts.matched&&!facts.poor&&captureMap(w)
+ requireBG(!facts.current||record||facts.finding==='healthy'&&facts.full&&facts.matched&&!facts.timed,
+    'Resolve contact, wiring and identity first. Timed readings must match both channels and the current revision.')
+ const bank=fxBank(w.d,record?raw.load:defaultLoad)
+ const v={board:w,stamp:fxStamp(q),bank,record,notes:'',example:null}
+ if(record){
+    const s=w.report.samples
+    const rows=[0,...tones].map((hz,i)=>{
+       const test=bank.tests.findIndex(t=>t.node===w.d.out&&t.hz===hz)
+       return {test,node:w.d.out,hz,volts:hz?10**(s.db[i-1]/20):s.dc[0],deg:hz?s.phase[i-1]:0}
+    })
+    fxRun(v,rows)
+    v.split=!!splitResponse(w)
+ }else if(practice)fxPractice(v,0)
+ else {fxRun(v,[]);v.edit=true}
+ q.fx=v
+ return v
+}
+function fxRetest(v,p){
+ const {d,load}=v.bank,trial=withValues(v.example.model,{[p.ref]:p.value})
+ const model=envelope(d,load),after=prediction(trial,load),checks=scoreTrace(model,after)
+ const repeat=v.rows.map(row=>{
+    const r=fxRead(v.bank,row,trial)
+    return {reading:r,inBand:fxAlive(v.bank,v.bank.boxes[0],r)}
+ })
+ return {ref:p.ref,before:prediction(v.example.model,load),after,dt:model.dt,checks,repeat,pass:repeat.every(t=>t.inBand)&&Object.values(checks).every(t=>t.pass)}
+}
+function fxAction(u,op,z){
+ if(op==='open'||op==='demo'){
+    if(op==='demo'){
+       const root=contextLab(u),key='stage-mystery'
+       if(!root.states.has(key)){
+          const s=createE(),stage=initial()
+          openFileD(stage,benchFixtures.multistage,'mystery.cir','out')
+          startBenchE(s,stage);openStation(u,newStation(key,s,'Two-stage mystery'))
+       }else openStation(u,root.states.get(key))
+    }
+    if(!fxSession(u))fxOpen(u,op==='demo')
+    u.modal='diagnosis';u.running=false;u.error='';return
+ }
+ const v=fxSession(u)
+ requireBG(u.modal==='diagnosis'&&v,'This circuit has changed. Start a new comparison on this revision.')
+ const {bank:b,rows:r,answer:a,example:e,record}=v,c=a?.choice
+ const manual=!record&&!e
+ if(op==='next'&&e&&c)fxRun(v,[...r,fxRead(b,c,e.model)],v.skip)
+ else if(op==='again'&&e)fxPractice(v,(e.index+1)%passives(b.d).length)
+ else if(op==='try'&&e&&/^\d$/.test(z)&&a.groups[+z]?.ref){
+    v.repair=fxRetest(v,b.parts.find(p=>p.ref===a.groups[+z].ref))
+ }else if(op==='skip'&&c)fxRun(v,r,[...v.skip,fxKey(c)])
+ else if(op==='restore'&&v.skip.length)fxRun(v,r)
+ else if(op==='undo'&&r.length>1&&!record){
+    fxRun(v,r.slice(0,-1))
+    if(manual)v.saved=v.notes=v.notes.trim().split(/\r?\n/).filter(s=>s.trim()).slice(0,-1).join('\n')
+ }else if(op==='locate'&&a.groups[+z]?.ref){
+    const q=currentLab(u),pin=a.groups[+z].ref+'.1'
+    if(record)labAction(u,'follow',pin)
+    else {labFocus(q,pin);labAction(u,'tab','Assemble')}
+    u.modal='';return
+ }else if(op==='edit'&&manual){v.edit=true;v.error=''}
+ else if(op==='cancel'&&manual&&r.length){v.edit=false;v.error='';v.notes=v.saved}
+ else if(op==='read'&&manual&&v.edit){
+    try{
+       const {bank,rows}=fxParse(b.d,v.notes,b.load,b)
+       fxRun(v,rows,v.skip,bank);v.saved=v.notes
+    }catch(err){v.error=err.message}
+ }else if(op==='export'&&a&&!v.edit){
+    const payload={...fxReport(b,r,v.skip,a),revision:v.board.rev,repair:v.repair,
+       origin:record?'timed record · '+reportedE(v.board).origin:e?'practice':'unverified notes'}
+    return {file:{filename:'benchguide-search.json',mime:'application/json',body:JSON.stringify(payload,null,2)+'\n'}}
+ }else throw Error('Choose an available reading or comparison.')
+ u.fxJump=true
+}

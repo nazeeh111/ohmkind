@@ -173,7 +173,7 @@ function studioHome(u){
         <div class="hs-hints">${btn('new','All examples','grid')}${btn('lab:open','Import LTspice or SPICE','folder')}${btn('sketch','Draw','edit','hs-small')}${btn('lab:drawer',circuit?'Open circuits':'Circuit bench','aperture')}</div>
         </div>
      </div>
-     <div class="hs-end"><span>Runs in your browser · No hardware needed</span>${btn('tools','All tools','grid')}</div>
+     <div class="hs-end"><span>Runs in your browser · No hardware needed</span>${btn('fx:demo','Solve a mystery','aperture')}${btn('tools','All tools','grid')}</div>
    </div>
  </div>`
 }

@@ -2,7 +2,7 @@ function attach(s,el,bridge,classic,callbacks){
  const u=fresh(s)
  const hash=(window.location?.hash||'').slice(1)
  const ids=new Map(presetsF.map(p=>['project-'+p[0],p[0]]))
- let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital','explain','pulse','parallel','mini'].includes(hash)
+ let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital','explain','pulse','parallel','mini','diagnose'].includes(hash)
  let showing='',gesture=null,sceneFrame=0,clock=null,runningFrame=0,initial=null
  let returnFocus=null,lastFile=0,noticeTimer,painted=null,pointerClick=false,afterClick=0
  const lamps=bindLights(u,()=>visible,()=>immediate())
@@ -84,7 +84,9 @@ function attach(s,el,bridge,classic,callbacks){
     document.title=(u.modal==='start'?'Workbench':drawers[u.modal]||currentTitle)+' · BenchGuide'
     showing=u.modal
     for(const node of all('[data-scroll]')){
-       if(node.dataset.scroll==='modal:decision'&&u.sampleJump)node.scrollTop=0
+       if(node.dataset.scroll==='modal:arrange'&&u.returnToMap)node.scrollTop=0
+       else if(node.dataset.scroll==='modal:diagnosis'&&u.fxJump)node.scrollTop=0
+       else if(node.dataset.scroll==='modal:decision'&&u.sampleJump)node.scrollTop=0
        else if(node.dataset.scroll==='chat'&&u.scrollLast)node.scrollTop=node.scrollHeight
        else if(pos.has(node.dataset.scroll))node.scrollTop=pos.get(node.dataset.scroll)
     }
@@ -102,12 +104,17 @@ function attach(s,el,bridge,classic,callbacks){
     if(u.modal==='tools')searchTools()
     if(showing)for(const child of all('.dg-head,.dg-split,.dg-foot'))child.inert=true
     if(showing!==activeModal){
-       if(showing)($('.hs-dialog')||$('.pu-lanes [aria-pressed="true"]')||$('.ar-choices [aria-pressed="true"]')||$('.im-drop button')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
+       if(showing)($('.hs-dialog')||$('.fx-advice')||$('.pu-lanes [aria-pressed="true"]')||$('.ar-choices [aria-pressed="true"]')||$('.im-drop button')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
        else if(!focusBy(returnFocus))$('nav [aria-current]')?.focus({preventScroll:true})
     }else if(u.modal==='experiment'&&key?.key==='a/compare:separate'&&u.comparison?.separation){
        $('.cg-answer')?.focus({preventScroll:true})
     }else if(u.modal==='experiment'&&key?.key==='a/compare:unpick'){
        $('.cg-find')?.focus({preventScroll:true})
+    }else if(u.modal==='arrange'&&u.returnToMap){
+       $('.ar-choices [aria-pressed="true"]')?.focus({preventScroll:true})
+    }else if(u.modal==='diagnosis'&&u.fxJump){
+       ($('[data-field="fxNotes"]')||$('.fx-advice'))?.focus({preventScroll:true})
+       u.fxJump=false
     }else if(u.modal==='pulse'&&key?.key==='a/pulse:test'){
        $('.pu-keep button')?.focus({preventScroll:true})
     }else if(u.modal==='decision'&&key?.key==='a/follow:remaining'){
@@ -134,6 +141,7 @@ function attach(s,el,bridge,classic,callbacks){
           try{current.setSelectionRange(begin,end)}catch{}
        }
     }
+    u.returnToMap=false
     if(u.jumpToTimer){
        u.jumpToTimer=false
        const timer=$('.ds-study')
@@ -263,13 +271,19 @@ function attach(s,el,bridge,classic,callbacks){
        else if(last&&last!==reply&&!last.me)announce(last.text)
        else if(id.startsWith('orbit:')&&u.lab?.active){
           const q=currentLab(u),w=q.core.w,p=scenePoint(q)
-          announce(p?p.k+' at '+p.h+'. '+p.note:w.selected+' at '+(w.placed[w.selected]||w.plan.map[w.selected])+'. '+pending(w).length+' pins left.')
+          announce(p?'Preview. '+p.k+' at '+p.h+'. '+p.note:w.selected+' at '+(w.placed[w.selected]||w.plan.map[w.selected])+'. '+pending(w).length+' pins left.')
        }
        else if(id.startsWith('arrange:')&&u.modal==='arrange'){
           const a=u.arrange,v=a.options[a.index]
           if(id.startsWith('arrange:package:'))announce($('.fg-status')?.textContent)
+          else if(id==='arrange:room')announce(a.options.length===1&& !meetsSpacing(v.metrics,a.min)?
+             'No wider layout was found. The plan is unchanged.':layoutName(v,a.index,a.options)+'. Shortest resistor span '+v.metrics.resistor+' millimeters.')
           else if(v)announce(layoutName(v,a.index,a.options)+'. '+a.focus+' at '+
              pinsOf(labPart(a.q.core.w,a.focus+'.1')).map(k=>v.map[k]).join(' and ')+'. '+v.changed.length+' holes change.')
+       }
+       else if(id.startsWith('fx:')&&u.modal==='diagnosis'){
+          const v=fxSession(u)
+          if(v)announce(v.edit?v.error||'Paste one reading per line.':fxAdvice(v).join(' '))
        }
        else if(id.startsWith('pulse:')&&u.modal==='pulse'){
           announce(id==='pulse:test'?'Stay-off test saved. '+(u.pulse.v.trips?'This design fails the test.':'This design passes the test.'):pulseSpoken(product(u).d,u.pulse.v))
@@ -563,6 +577,7 @@ function attach(s,el,bridge,classic,callbacks){
     }
     else if(k==='idea'){u.idea=t.value;u.ideaError='';$('.hs-try')?.remove()}
     else if(k==='draftValue')ink(u).edit.value=t.value
+    else if(k==='fxNotes'&&u.modal==='diagnosis'&&currentLab(u)?.fx?.edit)currentLab(u).fx.notes=t.value
     else if(k==='comparison')u.comparison.text=t.value
     else if(k==='compareGoal')u.comparison.goal=t.value
     else if(k==='testName')u.testName=t.value
@@ -686,7 +701,7 @@ function attach(s,el,bridge,classic,callbacks){
  }
  bridge.querySelector('button').onclick=resume
  function route(name,first=false){
-    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital','explain','pulse','parallel','mini'].includes(name)&&!ids.has(name))return
+    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital','explain','pulse','parallel','mini','diagnose'].includes(name)&&!ids.has(name))return
     // Never take an action specified by arbitrary URL text. Changing tabs
     // cannot load a file, authorize a guide, or discard a physical record.
     if(!first){
@@ -705,6 +720,7 @@ function attach(s,el,bridge,classic,callbacks){
        }else action(u,'preset:'+ids.get(name))
     }
     if(name==='digital')traceAdjust(u,'project')
+    if(name==='diagnose')fxAction(u,'demo')
     if(name==='parallel')splitAction(u,'example')
     if(name==='explain')followDecision(u,'open')
     if(name==='pulse')pulseAction(u,'open')

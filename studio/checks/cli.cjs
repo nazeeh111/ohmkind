@@ -237,6 +237,27 @@ try {
     json(4,[...args,'--out',inside('pulse.csv')])
     assert.equal(fs.readFileSync(inside('pulse.csv'),'utf8'),csv)
   })
+  test('A measurement search keeps ambiguous reports and names unavailable points', () => {
+    const base = ['isolate','--circuit',path.join(root,'examples/passive.asc'),'--readings','-']
+    const notes = 'ac,out,100,-6,-58\n'
+    const r = json(0,base,notes)
+    assert.equal(r.status,'ambiguous')
+    assert.deepEqual(r.candidates.map(g=>g.ref),['R1','C1'])
+    assert(!r.hardwarePermit && !r.repairEvidence)
+    const s = json(0,[...base,'--skip','net/out','--skip','part/C1'],notes)
+    assert.equal(s.next.point,'R1')
+    assert.equal(s.next.kind,'part')
+    const p = json(0,base,notes+'part,R1,10k\n')
+    assert.equal(p.status,'isolated')
+    assert.equal(p.candidates[0].ref,'C1')
+    assert.match(run(0,base,notes).stdout.toString(),/Conditional search/)
+    json(3,base,'ac,out,100,0,\n')
+    json(3,[...base,'--skip','part/UNKNOWN'],notes)
+    json(3,base,notes+notes)
+    json(3,base,' '.repeat(4097))
+    json(2,[...base,'--practice'],notes)
+    json(2,['layout','--readings','-'])
+  })
   test('Choose and reopen an equivalent layout without transferring observations', () => {
     const base = ['layout','--circuit',path.join(root,'examples/passive.asc')]
     const p = json(0,[...base,'--min-mm','10.16','--pick','1','--out',inside('layout.json')])

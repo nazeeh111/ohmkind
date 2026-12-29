@@ -1,6 +1,16 @@
 .bdg .lb-board .od-view{position:relative;cursor:grab;touch-action:none;user-select:none;outline-offset:2px;overflow:hidden;border-radius:12px;-webkit-touch-callout:none}
 .bdg .lb-board .od-view:active{cursor:grabbing}
-.bdg .lb-board .od-view:focus-visible{outline:3px solid #086254}
+.bdg .lb-board .od-view:focus-visible{outline:2px solid #126c56;outline-offset:-2px}
+.bdg .lb-board .od-view{margin:5px 0}
+@media(min-width:961px) and (max-height:855px){
+ .bdg .lb-board:has(.od-view){padding-block:10px 8px}
+ .bdg .lb-board .lb-shape.od-view{height:clamp(198px,calc(100dvh - 477px),353px)}
+ .bdg .lb-board .mb-bank{margin-top:6px}
+ .bdg .lb-assembly:has(.od-view) .lb-work{padding-block:13px 16px}
+ .bdg .lb-assembly:has(.od-view) .lb-work p{margin-top:3px}
+ .bdg .lb-assembly:has(.od-view) .lb-work .dg-actions{margin-top:10px}
+ .bdg .od-hint{padding:0 0 5px}
+}
 .bdg .lb-board .od-view .dg-figure{overflow:hidden;display:block;width:100%;height:100%;pointer-events:none}
 .od-hint{text-align:center;font-size:13px;color:#35534c;padding:3px 0 6px;line-height:1.4}
 .od-peek,.od-peek>div:last-child,.od-tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}

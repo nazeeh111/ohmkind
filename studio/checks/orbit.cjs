@@ -69,11 +69,14 @@ for(const id of ['passive','mini']){
  const lead=w.selected,site=w.plan.map[lead],near='C'+site.slice(1)
  act(u,'orbit:peek:'+near)
  A(x.scenePoint(q).ok)
+ A.equal(x.scenePoint(q).trialPlan.map['R1.2'],'C7')
+ x.render(u)
  A.equal(JSON.stringify(w),before)
  A.deepEqual(x.lampState(u).sites,active.sites)
  A.throws(()=>act(u,'orbit:place:'+site));refused++
  act(u,'orbit:place:'+near)
  A.equal(w.placed[lead],near)
+ A.equal(w.plan.map['R1.2'],'C7','Preserve the existing footprint on a row-only change')
  A.equal(x.scenePoint(q),null)
  const remaining=w.selected
  act(u,'orbit:peek:'+near)

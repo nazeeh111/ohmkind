@@ -156,6 +156,15 @@ function arrangeAction(u,op,arg){
  requireBG(arrangeValid(u),'This plan changed. Reopen layout comparison.')
  const a=u.arrange,q=a.q,w=q.core.w
  if(op==='package')return sizingChoose(a,arg)
+ if(op==='room'){
+    const needed=sizingLimit(a),info=sizingData(a)
+    requireBG(needed&&info,'Check the diameter and spacing first.')
+    arrangeStart(u,needed,info.part.ref,a.rulers)
+    u.arrange.index=u.arrange.options.findIndex(v=>meetsSpacing(v.metrics,needed))
+    if(u.arrange.index<0)u.arrange.index=0
+    u.returnToMap=true
+    return
+ }
  if(op==='space'){
     requireBG(/^[0-3]$/.test(arg),'Choose a minimum resistor spacing.')
     return arrangeStart(u,resistorLimits[Number(arg)],a.focus,a.rulers)

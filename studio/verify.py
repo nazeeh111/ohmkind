@@ -69,20 +69,46 @@ def verify(native=False, parent=False):
                 'Replayed discrepancy changed for '+key)
     if native:
         same_study(json.loads(execute([*PY,'studio/checks/ngspice.py','--native'])))
+    guard = json.loads(execute([*PY,'studio/cutoff/review.py',*(['--native'] if native else [])]))
+    receipt = checks['guard']
+    require(guard['hardwarePermit'] is False and guard['physical'] is False, 'Cutoff permit changed')
+    for key in ('sha256','copper','faultCases','datasets','guard','rejected','above','estimateCents'):
+        require(guard[key] == receipt[key], 'Cutoff review changed at '+key)
+    if native:
+        require(guard['native']['counts'] == receipt['native']['counts'] == {}, 'Cutoff board DRC changed')
+        require(guard['leakageComparison']['samples'] == 240 and
+                guard['leakageComparison']['maxDifferenceV'] <= 2e-6, 'Native leakage comparison failed')
+    saved = HERE/'cutoff/ngspice.json'
+    require(digest(saved)==receipt['readings'], 'Stored leakage comparison changed')
+    readings = json.loads(saved.read_text())
+    require(len(readings)==240 and {(p['case'],p['ms']) for p in readings} ==
+            {(i,t) for i in range(120) for t in (50,405)}, 'Incomplete discharge cases')
+    peak = max(abs(p['calculatedV']-p['volts']) for p in readings)
+    require(peak <= 2e-6 and peak == receipt['leakageComparison']['maxDifferenceV'],
+            'The sampled and calculated discharge voltages disagree')
     isolation = json.loads(execute([*PY,'studio/checks/isolation.py']))
     require(isolation == checks['isolation'] and not isolation['hardwarePermit'],
             'Cutoff alternatives or WaveForms timing audit changed')
+    diagnosis = json.loads(execute([*PY,'studio/checks/diagnosis.py','--check']+
+                                   (['--native'] if native else [])))
+    historical = diagnosis.pop('ngspice')
+    expected = dict(checks['diagnosis'])
+    recorded = expected.pop('ngspice')
+    require(diagnosis == expected and (native or recorded == historical) and
+            not diagnosis['physical'] and not diagnosis['hardwarePermit'] and
+            diagnosis['final']['faults'] == 48 and diagnosis['final']['controls'] == 8,
+            'Conditional measurement study changed')
     study = json.loads(execute([*PY,'studio/checks/chain.py','--check']))
     require(study == checks['chain'] and study['program'] == checks['sha256'] and not study['physical'],
             'Two-fault history changed')
     electrical = json.loads(execute([*PY,'studio/checks/electrical.py']))
     require(electrical == checks['electrical'] and not electrical['hardwarePermit'],
             'Switching, receiver or calibration rehearsal changed')
-    for name in ['orbit','mini','pulse','arrange','intake','separation','parallel','integration','capture','strip','decision','logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','station','meter','regression','cli','imports','chronology','response-analysis',
+    for name in ['fault','orbit','mini','pulse','arrange','intake','separation','parallel','integration','capture','strip','decision','logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','station','meter','regression','cli','imports','chronology','response-analysis',
                  'flow','bench','mesh','mount','frames','replay']:
         print('Running '+name,flush=True)
         output = execute(['node','studio/checks/'+name+'.cjs'])
-        if name in ('orbit','mini','pulse','arrange','intake','separation','parallel','integration','capture','strip','decision','logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','frames','flow','station','meter','regression','cli'):
+        if name in ('fault','orbit','mini','pulse','arrange','intake','separation','parallel','integration','capture','strip','decision','logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','frames','flow','station','meter','regression','cli'):
             require(json.loads(output) == checks[name], 'Results changed for '+name)
         if name in ('bench','mesh','imports','chronology','response-analysis'):
             require(output == checks[name], 'Results changed for '+name)

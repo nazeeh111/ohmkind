@@ -84,5 +84,37 @@ function adapt(design,seen,prior){
  const placed=Object.fromEntries(Object.entries(seen).filter(([,site])=>site))
  if(Object.entries(placed).every(([key,site])=>prior.map[key]===site))return prior
  if(provePlan(design,placed))return {...prior,map:{...placed}}
+ // Moving within a strip does not require new columns. In particular,
+ // keep the wider pitch chosen for an axial resistor on a mini board.
+ const fixed=Object.entries(placed)
+ if(fixed.every(([pin,h])=>sockets.includes(h)&&prior.map[pin]&&column(prior.map[pin])===column(h))&&
+    new Set(Object.values(placed)).size===fixed.length){
+    const map={...prior.map}
+    for(const [pin,h] of fixed){
+       if(map[pin]===h)continue
+       const displaced=prior.keys.find(k=>map[k]===h)
+       if(displaced)map[displaced]=map[pin]
+       map[pin]=h
+    }
+    for(const [pin,h] of fixed){
+       if(prior.map[pin]===h)continue
+       const p=prior.pieces.find(part=>part.ref===pinName(pin))
+       if(!['C','R','L','W'].includes(p.kind))continue
+       const k=tagKey(p.ref,1-pinNo(pin))
+       if(placed[k]||map[k][0]!==prior.map[pin][0])continue
+       const aligned=h[0]+column(map[k])
+       const other=prior.keys.find(t=>map[t]===aligned)
+       if(!other){map[k]=aligned;continue}
+       // A free two-lead part can change rows if neither end is anchored.
+       // Keep both bodies straight, without changing either strip.
+       const displaced=prior.pieces.find(q=>q.ref===pinName(other))
+       if(!['C','R','L','W'].includes(displaced.kind)||pinsOf(displaced).some(t=>placed[t]))continue
+       const end=tagKey(displaced.ref,1-pinNo(other))
+       const spare=map[k][0]+column(map[end])
+       if(map[end][0]!==aligned[0]||Object.values(map).includes(spare))continue
+       map[other]=map[k];map[k]=aligned;map[end]=spare
+    }
+    if(provePlan(design,map)&&fixed.every(([k,h])=>map[k]===h))return {...prior,map}
+ }
  return anchoredLayoutBG(design,placed,0,prior)
 }

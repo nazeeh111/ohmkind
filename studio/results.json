@@ -1,6 +1,6 @@
 {
   "application": "BenchGuide",
-  "sha256": "821a58426fad1d2a8bbbaf05bd868ebcfb0ae0b082c6398337d4fd6ace03b5c3",
+  "sha256": "bb769c7ffaf4ca221076b5117ef222563d8de6df330618f1498d2caab6a432db",
   "hardware": false,
   "participants": 0,
   "evaluation": "Reuse of locked synthetic observations and simulated examples only.",
@@ -51,7 +51,7 @@
     ]
   },
   "replay": {
-    "program": "821a58426fad1d2a8bbbaf05bd868ebcfb0ae0b082c6398337d4fd6ace03b5c3",
+    "program": "bb769c7ffaf4ca221076b5117ef222563d8de6df330618f1498d2caab6a432db",
     "source": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
     "synthetic": true,
     "participants": 0,
@@ -66,8 +66,8 @@
     "repairHistories": 84,
     "attempts": 96,
     "timing": "All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.",
-    "p50ms": 1.029,
-    "p95ms": 270.868
+    "p50ms": 16.181,
+    "p95ms": 427.527
   },
   "archive": {
     "archiveSHA256": "c2f39cd6d31943c5ca65d5e175b154b63332edbd799b08d0419bf7b4ca8087c0",
@@ -130,7 +130,7 @@
   },
   "designScope": "Production script with synthetic inputs. Additional controls reuse three example repairs and deliberately damage one field at a time. They are separate from the locked blind decisions.",
   "cli": {
-    "groups": 14,
+    "groups": 15,
     "tests": [
       "A proposal leaves the starting revision intact",
       "A failed review keeps the archive off both disk and stdout",
@@ -144,6 +144,7 @@
       "Logic recordings retain channel numbers and detect differences",
       "A command-line explanation matches the designer and rejects unsampled times",
       "A pulse can pass at nominal values and fail its explicit stay-off goal",
+      "A measurement search keeps ambiguous reports and names unavailable points",
       "Choose and reopen an equivalent layout without transferring observations",
       "A write cannot replace a file or follow a dangling link"
     ],
@@ -256,8 +257,8 @@
     "physical": false
   },
   "startup": {
-    "coreBytes": 1952741,
-    "offlineBytes": 14752302,
+    "coreBytes": 1995065,
+    "offlineBytes": 14794626,
     "unchangedImages": 181,
     "requestedImages": 2
   },
@@ -293,8 +294,8 @@
     "physical": false
   },
   "interaction": {
-    "presses": 271,
-    "announcements": 29,
+    "presses": 325,
+    "announcements": 41,
     "widths": [
       320,
       390,
@@ -891,7 +892,7 @@
     "original": "25f19b4d98aa0ac6ef783aca51c4906a1b2895d5f34f6ed21ffd6ead0b845359",
     "participants": 0,
     "physical": false,
-    "program": "821a58426fad1d2a8bbbaf05bd868ebcfb0ae0b082c6398337d4fd6ace03b5c3",
+    "program": "bb769c7ffaf4ca221076b5117ef222563d8de6df330618f1498d2caab6a432db",
     "scores": {
       "active": {
         "accuracy": 1.0,
@@ -1080,5 +1081,131 @@
     "closeups": 16,
     "refused": 12,
     "hardware": false
+  },
+  "fault": {
+    "verified": 12,
+    "negatives": 18,
+    "intervals": 1980,
+    "screened": 1951,
+    "pruned": 60,
+    "physical": false,
+    "hardwarePermit": false
+  },
+  "diagnosis": {
+    "modelOnly": true,
+    "hardwarePermit": false,
+    "participants": 0,
+    "physical": false,
+    "final": {
+      "faults": 48,
+      "controls": 8,
+      "partAndValueRetained": 48,
+      "correctUnique": 39,
+      "coverage": 0.8125,
+      "accuracyWhenNamed": 1.0,
+      "falseUnique": 0,
+      "healthyAlarms": 0,
+      "missedFaults": 0,
+      "ambiguous": 17,
+      "unexplained": 0
+    },
+    "signalPrefix": {
+      "faults": 48,
+      "controls": 8,
+      "partAndValueRetained": 48,
+      "correctUnique": 14,
+      "coverage": 0.291667,
+      "accuracyWhenNamed": 1.0,
+      "falseUnique": 0,
+      "healthyAlarms": 0,
+      "missedFaults": 0,
+      "ambiguous": 42,
+      "unexplained": 0
+    },
+    "observations": 115,
+    "independentPartChecks": 30,
+    "latency": {
+      "first": {
+        "ms": {
+          "n": 56,
+          "p50": 599.9219,
+          "p95": 5392.0844
+        },
+        "cpuMs": {
+          "n": 56,
+          "p50": 35.985,
+          "p95": 348.013
+        }
+      },
+      "updates": {
+        "ms": {
+          "n": 59,
+          "p50": 1.8309,
+          "p95": 415.3519
+        },
+        "cpuMs": {
+          "n": 59,
+          "p50": 1.328,
+          "p95": 17.993
+        }
+      }
+    },
+    "targets": {
+      "retention": 0.95,
+      "unique": 0.75,
+      "falseUnique": 0,
+      "firstMs": 1000,
+      "updateMs": 250
+    },
+    "met": {
+      "retention": true,
+      "unique": true,
+      "falseUnique": true,
+      "firstMs": false,
+      "updateMs": false
+    },
+    "freeze": "eeb2c97cd68d7f5b485bb0fed47e492bcfc9fab1048e153afc0730e0416ced15",
+    "data": "65b7459f310980896585be40ccacbab9f9025e8322f77717ce82a6f4a13beaa4",
+    "scored": "bb769c7ffaf4ca221076b5117ef222563d8de6df330618f1498d2caab6a432db",
+    "ngspice": "47"
+  },
+  "guard": {
+    "faultCases": 64,
+    "rejected": 120,
+    "copper": {
+      "pads": 30,
+      "mounts": 4,
+      "plated_pads": 18,
+      "vias": 0,
+      "nets": 15,
+      "steps": 350,
+      "clearance_mm": 0.89,
+      "edge_mm": 6.16,
+      "tightest": [
+        "A_RETURN",
+        "A_DRIVE"
+      ]
+    },
+    "guard": 2.985,
+    "datasets": 120,
+    "above": 42,
+    "estimateCents": 1604,
+    "physical": false,
+    "hardwarePermit": false,
+    "sha256": "681e6f3433914f1ff2c9d4f92cd7fdaa7933756c9e0cecdd53ddb93e4a9ef352",
+    "native": {
+      "kicad": "10.0.8",
+      "counts": {},
+      "errors": 0,
+      "schematicParity": false,
+      "factoryChecks": false
+    },
+    "leakageComparison": {
+      "samples": 240,
+      "maxDifferenceV": 4.79000000108698e-07,
+      "limitV": 2e-06,
+      "maxDisplayRoundingV": 5.000000000032756e-06
+    },
+    "readings": "1bf7de62189ea129d3653098dd8f1f9c0aa484e5502016693e0a7b74b74e2590"
   }
 }

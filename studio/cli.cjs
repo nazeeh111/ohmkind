@@ -12,6 +12,7 @@ const presets = api.presetsF.map(([id]) => id)
 const help = `BenchGuide · local simulation
   node studio/cli.cjs preview|check|package [options]
   node studio/cli.cjs pulse [--input A|B] [--duration-ms N] [--expect-off] [--preset ID | --project FILE] [--out NEW.csv] [--json]
+  node studio/cli.cjs isolate --circuit FILE [--node NET] [--readings FILE|-] [--skip net/MID | --skip part/R1] [--json]
   node studio/cli.cjs layout --circuit FILE [--node NET] [--board mini|guide] [--min-mm N] [--pick N --out NEW.json] [--json]
   node studio/cli.cjs explain [--at-ms N] [--preset ID | --project FILE] [--signal FILE] [--json]
   node studio/cli.cjs logic --capture FILE [--channel N] [--reference N] [--json]
@@ -30,6 +31,8 @@ const help = `BenchGuide · local simulation
   --circuit FILE    SPICE, LTspice, supported KiCad netlist, project or converted survey
   --node NET        Select output when importing circuit text
   --survey FILE     Append a converted observation, in chronological order. Repeatable
+  --readings FILE   Compare AC, DC and independent part notes (- for stdin)
+  --skip POINT      Exclude a net or part from the next measurement
   --practice        Fill a practice layout and simulate an inspection
   --meter REF       Check an in-circuit passive sweep, such as C1
   --vary REF        Explore a single passive in the planned circuit
@@ -65,7 +68,7 @@ function options(args) {
     parsed = parseArgs({args, allowPositionals: true, tokens: true, options: {
       input: str, 'duration-ms': str, 'expect-off': bool, board: str, 'min-mm': str, pick: str,
       'at-ms': str, capture: str, channel: str, reference: str,
-      circuit: str, node: str, practice: bool, meter: str, vary: str, value: str, target: str, survey: {...str, multiple: true},
+      circuit: str, readings: str, skip: {...str, multiple: true}, node: str, practice: bool, meter: str, vary: str, value: str, target: str, survey: {...str, multiple: true},
       preset: str, project: str, signal: str, command: {...str, multiple: true},
       stdin: bool, apply: bool, out: str, json: bool, help: {...bool, short: 'h'}
     }})
@@ -74,11 +77,18 @@ function options(args) {
   if (v.help) return v
   const seen = new Set()
   for (const t of tokens) if (t.kind === 'option') {
-    if (seen.has(t.name) && t.name !== 'command' && t.name !== 'survey') usage('Repeated --' + t.name)
+    if (seen.has(t.name) && t.name !== 'command' && t.name !== 'survey' && t.name !== 'skip') usage('Repeated --' + t.name)
     if (t.value === '') usage('Empty --' + t.name)
     seen.add(t.name)
   }
   const [mode] = positionals
+  if (mode === 'isolate') {
+    if (positionals.length !== 1 || !v.circuit || [...seen].some(n => !['node','json','circuit','readings','skip'].includes(n)))
+      usage('Use isolate with a circuit, optional --node, --readings and --skip. See --help.')
+    if (v.skip && new Set(v.skip).size !== v.skip.length) usage('Do not repeat the same exclusion.')
+    return {...v, mode}
+  }
+  if (seen.has('readings') || seen.has('skip')) usage('Use --readings and --skip with isolate.')
   const pulseKeys = ['input','duration-ms','expect-off']
   if (mode === 'pulse') {
     if (positionals.length !== 1 || [...seen].some(n => ![...pulseKeys,'json','preset','project','out'].includes(n)))
@@ -296,6 +306,44 @@ async function openBenchFile(u, file, attach) {
   dock.action(u, 'confirm-file')
 }
 
+async function isolate(u, v) {
+  try {
+    u.outNode = v.node || ''
+    await openBenchFile(u, v.circuit, false)
+    dock.action(u,'fx:open')
+    const work = dock.fxSession(u)
+    if (work.record && v.readings) reject('Keep notes separate from a timed recording. Open the plan alone.')
+    if (!work.record && !v.readings) reject('Add --readings FILE or open a bench with qualified readings.')
+    if (v.readings) {
+      work.notes = await read(v.readings === '-' ? null : v.readings, 4096)
+      dock.action(u,'fx:read')
+      if (work.error) reject(work.error)
+    }
+    const {bank, rows} = work
+    const skip = v.skip || []
+    const available = new Set([...bank.nodes.map(n=>'net/'+n),
+      ...bank.parts.filter(p=>p.kind!=='E').map(p=>'part/'+p.ref)])
+    if (skip.some(s=>!available.has(s))) reject('Choose a known net/NAME or part/ID to exclude.')
+    const result = {ok:true, mode:'isolate', simulation:true, physical:false, revision:work.board.rev,
+      origin:work.record?'timed record · '+work.record.origin:'unverified notes',
+      ...dock.fxReport(bank,rows,skip)}
+    const lines = ['Conditional search · ' + result.status + ' · ' + rows.length + ' readings']
+    for (const g of result.candidates) {
+      const pair = g.ranges.map(([a,b])=>a.toPrecision(4)+' to '+b.toPrecision(4)).join(' or ')
+      lines.push(g.ref ? g.ref + ' · ' + pair + ' ' +
+        ({R:'ohm',C:'F',L:'H'})[bank.parts.find(p=>p.ref===g.ref).kind] : 'All parts within tolerance')
+    }
+    const c = result.next
+    if (c) lines.push('Next · ' + (c.kind==='part'?'independent value of '+c.point:c.point+' at '+(c.hz?c.hz+' Hz':'DC')))
+    if (result.revisitLines.length) lines.push('Review lines ' + result.revisitLines.join(', '))
+    lines.push(result.assumption + ' Model only. No instrument control.')
+    process.stdout.write((v.json ? JSON.stringify(result) : lines.join('\n')) + '\n')
+  } catch (e) {
+    if (e instanceof Failure) throw e
+    reject(e.message)
+  }
+}
+
 async function layout(u, v) {
   let result, data
   try {
@@ -471,6 +519,7 @@ async function main(args) {
   const v = options(args)
   if (v.help) return process.stdout.write(help)
   const u = dock.fresh(api.start(v.preset || 'fern'))
+  if (v.mode === 'isolate') return isolate(u, v)
   if (v.mode === 'layout') return layout(u, v)
   if (v.mode === 'bench') return bench(u, v)
   if (v.mode === 'logic') return readLogic(u, v)

@@ -20,7 +20,7 @@ function sceneSample(q,h){
  const w=q.core.w,k=w.selected
  requireBG(sceneReady(q)&&!q.core.probes&&sockets.includes(h),'Choose a socket in the assembly view.')
  const found=w.plan.keys.find(id=>w.placed[id]===h)
- let note='',ok=false
+ let note='',ok=false,trialPlan=null
  if(found)note=found+' already uses '+h+'.'
  else if(w.conflict)note='Resolve the conflicting lead first.'
  else if(w.placed[k])note=k+' is seated in '+w.placed[k]+'. Remove it first to change the position.'
@@ -28,11 +28,11 @@ function sceneSample(q,h){
     try{
        const trial=adapt(w.d,{...w.placed,[k]:h},w.plan)
        requireBG(provePlan(w.d,trial.map),'This socket changes the circuit.')
-       ok=true
+       ok=true;trialPlan=trial
        note=trial.map[k]===w.plan.map[k]?'This is the suggested socket.':'The connections can stay the same.'
     }catch(e){note='This placement would change the connections.'}
  }
- return {h,found,k,ok,note,rev:w.rev}
+ return {h,found,k,ok,note,rev:w.rev,trialPlan}
 }
 function scenePoint(q){
  const p=q.inspected,w=q.core.w
@@ -51,7 +51,8 @@ function peekAction(q,op,arg){
  }
  if(op==='clear'){q.inspected=null;return}
  if(op==='peek'){
-    q.inspected=sceneSample(q,arg);return
+    const {k,rev,h}=sceneSample(q,arg)
+    q.inspected={k,rev,h};return
  }
  const here=scenePoint(q)
  requireBG(here&&here.h===arg,'Select the socket again.')
@@ -84,10 +85,11 @@ function projectedSocket(q,rect,clientX,clientY){
 }
 function sceneDrawing(q,narrow=false){
  const {w}=q.core,g=new Canvas(810)
- const world={w,view:q.angle,layer:'scope',explode:false,probes:q.core.probes,probeSites:q.core.probeSites,interactive:true}
+ const sample=scenePoint(q)
+ const illustrated=sample?.trialPlan?{...w,plan:sample.trialPlan}:w
+ const world={w:illustrated,view:q.angle,layer:'scope',explode:false,probes:q.core.probes,probeSites:q.core.probeSites,interactive:true}
  modelView(g,world,0,0,810,415,'build')
  const {holes:spots,scale}=world.sceneRegion
- const sample=scenePoint(q)
  const target=sample?.h||w.placed[w.selected]||w.plan.map[w.selected]
  const [,ax,ay]=spots.find(s=>s[0]===target)
  const close=q.closeup&&!world.probes
@@ -123,7 +125,7 @@ function sceneRibbon(q){
  const action=p.found?btn('orbit:focus:'+p.h,'Select '+p.found,'aperture','dg-out'):
     p.ok?btn('orbit:place:'+p.h,'Place in '+p.h,'plus','dg-out'):''
  return `<div class="od-peek ${!p.ok&&!p.found?'od-bad':''}">
-   <div><b>${esc(p.found?'Socket '+p.h:p.k+' → '+p.h)}</b><span>${esc(p.note)}</span></div>
+   <div><b>${esc(p.found?'Socket '+p.h:'Preview · '+p.k+' → '+p.h)}</b><span>${esc(p.note)}</span></div>
    <div>${action}${mini('orbit:clear','x','Close socket preview','dg-light')}</div></div>`
 }
 function stationShape(ctx){
