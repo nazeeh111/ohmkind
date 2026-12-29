@@ -1,5 +1,5 @@
 const drawers={
- arrange:'Compare layouts',parallel:'One trace, two circuits',captureMap:'Capture map',decision:'Follow the signal',eventView:'Logic analyzer',experiment:'Compare component values',lights:'Hole indicators',loading:'Probe loading',start:'Start here',monitor:'Station monitor',sketch:'Draw a circuit',
+ pulse:'How long is long enough?',arrange:'Compare layouts',parallel:'One trace, two circuits',captureMap:'Capture map',decision:'Follow the signal',eventView:'Logic analyzer',experiment:'Compare component values',lights:'Hole indicators',loading:'Probe loading',start:'Start here',monitor:'Station monitor',sketch:'Draw a circuit',
  tests:'Saved tests',circuits:'Circuit bench',labfiles:'Bench files',project:'Your project',new:'What would you like to build?',tools:'All tools',history:'Revision history',commands:'Using BenchGuide',
  open:'Open a project or circuit',code:'Controller source',inputs:'Try the sensors',reviewFile:'Review this import',save:'Save your work',
  views:'Choose a board view',sequence:'Draw a signal',shifts:'Vary sensor timing',signals:'Input signals',patch:'Restart wiring?',puzzles:'Diagnose a fault',learn:'Find a part'
@@ -18,8 +18,10 @@ function catalog(u){
  ['3D assembly','view:exploded','box','Inspect the layer stack'],
  ['Virtual wiring','view:wires','wire','Connect the signal pairs'],
  ['Breadboard','practice','grid','Place the selected part'],
+ ['Mini breadboard','lab:launch:mini','grid','Practice with 170 holes and ordinary leads'],
  ['Case study','view:case','shell','Check the enclosure'],
  ['Controller','code','code','Read the generated C++'],
+ ['Try a short pulse','pulse:open','clock','Learn how long an input must last to trigger the output'],
  ['Follow the signal','follow:open','tree','See why the controller turns on or off'],
  ['Logic analyzer','events:project','graph','Compare digital edges, open VCD or inspect serial data'],
  ['Signal trace','page:Simulate','graph','Change or replay the input'],
@@ -95,6 +97,7 @@ function modalContent(u){
     case 'arrange':return arrangePanel(u)
     case 'parallel':return splitPanel(u)
     case 'captureMap':return capturePanel(u)
+    case 'pulse':return pulsePanel(u)
     case 'decision':return decisionPanel(u)
     case 'eventView':return tracePane(u,u.eventView)
     case 'experiment':return experimentPanel(u)
@@ -121,7 +124,7 @@ function modalContent(u){
     case 'inputs':return `<p>Sensor voltages are normalized to 0–1 V. Only this simulation changes.</p>
     <div class="dg-photo">${photograph(f.d,pointNowF(f),'inputs')}</div>
     <div class="dg-device"><strong>${esc(outputStatus(f,pointNowF(f)))}</strong>
-    ${btn('page:Simulate','See signal','graph','dg-out')}</div>${inputs(u)}`
+    <div class="dg-actions">${btn('pulse:open','Try a pulse','clock','dg-out',!!pendingEdit(u))}${btn('page:Simulate','See signal','graph','dg-light')}</div></div>${inputs(u)}`
     case 'learn':return `<p>Identify each component on the 3D card by selecting it. You can also use the project list.</p>${btn('start-lesson','Find the first part','aperture','dg-primary')}`
     case 'patch':return `<p>Remove every virtual cord and reconnect the board. You can undo this step.</p>${links([['Remove all cords','clear-now','wire'],['Cancel','close']],'dg-out')}`
     case 'save':return toolList([
@@ -137,7 +140,7 @@ function modalContent(u){
 function dialog(u){
  if(u.modal==='start')return `<div class="dg-scrim hs-screen"><section class="dg-modal hs-dialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dg-title">${studioHome(u)}</section></div>`
  const wide=['new','tools','code','sequence','monitor','loading'].includes(u.modal)
- return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${['open','reviewFile'].includes(u.modal)?'im-dialog':u.modal==='arrange'?'ar-dialog':u.modal==='parallel'?'sp-dialog':u.modal==='captureMap'?'cq-dialog':u.modal==='shifts'?'tm-dialog':u.modal==='decision'?'ds-dialog':u.modal==='eventView'?'lg-dialog':u.modal==='monitor'?'dg-roomy wm-station':wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':u.modal==='experiment'?'cp-dialog':''}">
+ return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${['open','reviewFile'].includes(u.modal)?'im-dialog':u.modal==='pulse'?'pu-dialog':u.modal==='arrange'?'ar-dialog':u.modal==='parallel'?'sp-dialog':u.modal==='captureMap'?'cq-dialog':u.modal==='shifts'?'tm-dialog':u.modal==='decision'?'ds-dialog':u.modal==='eventView'?'lg-dialog':u.modal==='monitor'?'dg-roomy wm-station':wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':u.modal==='experiment'?'cp-dialog':''}">
  <div class="dg-bar"><h2 id="dg-title">${['open','reviewFile'].includes(u.modal)?brand:''}${esc(drawers[u.modal])}</h2>${mini('close','x','Close dialog')}</div>
  <div class="dg-scroll" data-scroll="modal:${u.modal}">${modalContent(u)}</div>${u.modal==='arrange'?arrangeFooter(u):intakeFooter(u)}
  </section></div>`

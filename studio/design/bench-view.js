@@ -123,11 +123,11 @@ function labMap(ctx){
     const [x,y]=at(loc)
     const ink=graph.status[lead]?.state==='poor'?'#983217':'#084b3d'
     g.rect(x-24,23,48,31,ink,8,'#fff',1.5)
-    g.mid(x,44,loc,17,'#fff',690,true)
+    g.mid(x,39,loc,17,'#fff',690,true)
     g.add('<path d="M'+(x-5)+' 52h10l-5 7Z" fill="'+ink+'"/>')
     for(const edge of [39,694]){
        g.rect(edge-14,y-15,28,30,ink,7,'#fff',1)
-       g.mid(edge,y+5,loc[0],16,'#fff',690,true)
+       g.mid(edge,y,loc[0],16,'#fff',690,true)
     }
  }
  if(loc&&!observed&&!actual[lead]&&!w.conflict&&!probes.length){
@@ -136,7 +136,7 @@ function labMap(ctx){
     const [x,y]=at(loc)
     const tip=cue%2?'−':'+',label=loc+(part.polar?' '+tip:'')
     g.rect(x-24,23,48,31,'#074938',8,'#e6fff1',1.7)
-    g.mid(x,43,label,15,'#f3fff5',670,true)
+    g.mid(x,39,label,15,'#f3fff5',670,true)
     g.add('<path d="M'+(x-5)+' 52h10l-5 7Z" fill="#074938"/>')
  }
  if(loc&&!observed&&!actual[lead]&&part.polar){
@@ -144,7 +144,7 @@ function labMap(ctx){
     g.circle(x,y,10,'#073e36')
     g.mid(x,y,cue%2?'−':'+',15,'#ffffff',750)
  }
- g.mid(367,298,'B E N C H G U I D E    /    1 2   S T R I P S',9,'#718083',640,true)
+ g.mid(367,298,w.surface==='mini'?'MINI   /   A – E   ·   1 – 12':'B E N C H G U I D E    /    1 2   S T R I P S',9,'#718083',640,true)
  return `<div class="dg-plan lb-map">${stage(g,W,H,'lab')}${controls}</div>`
 }
 function stationShape(ctx){
@@ -194,19 +194,28 @@ function assemblySheet(ctx){
  const note=s.probes?['Input','Output','Return'].map((name,i)=>name+' '+s.probeSites[i]).join(' · '):w.conflict?w.conflict.why:
    done?'The placements are consistent. A separate scan checks contact, connections and identity.':
    partValue(part)+' '+kind+' · '+key+' · '+pinRole(part,pinNo(key))+' · '+printableNet(netAtE(w,key))
+ let noProbes=''
+ if(done&&!s.probes&&w.d.canSim){
+    try{probePoints(w)}catch(e){noProbes=e.message}
+ }
+ const miniBoard=w.surface==='mini'
+ const checkFit=fitD(w)
  const controls=w.conflict?btn('lab:place','Use '+w.plan.map[key],'repair','dg-primary'):done?
-    btn('lab:inspect','Simulate scan','aperture','dg-primary',!w.d.canSim||w.d.acPractice)+btn('lab:probes',s.probes?'Hide probes':'Probe cues','pin','dg-out',!w.d.canSim):
+    btn('lab:inspect','Simulate scan','aperture','dg-primary',!w.d.canSim||w.d.acPractice)+btn('lab:probes',s.probes?'Hide probes':'Probe cues','pin','dg-out',!w.d.canSim||!!noProbes):
     btn('lab:place','Place in '+site,'plus','dg-primary',!!filled)+btn('lab:fill','Fill remaining','grid','dg-out')
  return `<div class="lb-assembly">
     <div class="lb-board">
      <div class="dg-between"><div class="dg-seg">${btn('lab:toggle','Hole map','grid',on(!q.scene),!q.scene)}${btn('lab:toggle','3D guide','box',on(q.scene),q.scene)}</div>
       ${q.scene?links([['Rotate left','lab:rotate:-20','left'],['Top','lab:flat'],['Rotate right','lab:rotate:20','right']],'dg-light'):(!done?btn('arrange:open','Compare layouts','grid','dg-out',!layoutReady(q)):'')}
      </div>
+     ${miniBoard?'<div class="mb-bank"><b>170-point mini breadboard</b><span>Use A–E, strips 1–12 · Manual practice</span></div>':''}
      ${q.scene?stationShape(ctx):stripView(ctx)}
      <div class="lb-caption"><span>${Object.keys(w.placed).length} / ${w.plan.keys.length} leads</span><progress aria-label="Leads placed" value="${Object.keys(w.placed).length}" max="${w.plan.keys.length}"></progress><span>${planned?'Equivalent plan':'Placement conflict'}</span>${stripToggle(ctx)}</div>
     </div>
     <div class="lb-work">${bar('<h3>'+esc(title)+'</h3>',mini('lab:remove','minus','Remove selected lead','dg-out',!filled)+mini('lab:undo','undo','Undo placement','dg-out',!w.undo.length))}
        <p>${esc(note)}</p><div class="dg-actions">${controls}</div>
+       ${noProbes?`<p class="mb-fit">${esc(noProbes)}</p>`:''}
+       ${checkFit.length?`<p class="mb-fit">Check the spacing. ${esc(checkFit.slice(0,3).join(' · '))}. Measure between the bends before choosing a layout.</p>`:''}
        ${pinNumbers(w,part)}
     </div></div>`
 }
@@ -258,8 +267,8 @@ function pendingSheet(ctx){
 }
 function absentSheet(ctx){
  const {w}=ctx
- return `<div class="lb-empty">${icon('aperture',38)}${lead('A plan needs an observation.','Place the leads and simulate a scan, or attach a compatible survey. No component is marked present just because it appears in the source.')}
- <div class="dg-actions">${btn('lab:tab:Assemble','Open assembly','grid','dg-primary')}${canExplore(w.d)?btn('compare:open','Compare predictions','graph','dg-out'):''}${btn('lab:attach','Attach survey','folder','dg-out')}</div></div>`
+ return `<div class="lb-empty">${icon('aperture',38)}${lead('A plan needs an observation.',w.surface==='mini'?'Place the leads to simulate an inspection. This practice board has no electrical sensing or lamp link.':'Place the leads and simulate a scan, or attach a compatible survey. No component is marked present just because it appears in the source.')}
+ <div class="dg-actions">${btn('lab:tab:Assemble','Open assembly','grid','dg-primary')}${canExplore(w.d)?btn('compare:open','Compare predictions','graph','dg-out'):''}${w.surface==='mini'?'':btn('lab:attach','Attach survey','folder','dg-out')}</div></div>`
 }
 
 function stationChart(q,z,narrow=false){
@@ -367,7 +376,8 @@ function stationSide(u,ctx){
     ${canExplore(w.d)&&!waiting&&q.tab==='Assemble'?btn('compare:open','Try a value','tune','dg-out'):''}
     ${designerTransfers(u,w)}</div>
     ${counts}
-    <details><summary>Physical fit limits</summary><p>The proposed 60-light guide targets 0.38–0.56 mm round leads. Confirm lead diameter and spacing separately. Lamps indicate planned positions. The guide alone cannot establish contact.</p></details>`
+    ${boardSwitch(u,q)}
+    <details><summary>Physical fit limits</summary><p>${w.surface==='mini'?'The mini board model uses a 2.54 mm pitch. Check your own socket grip, strip orientation and part spacing. The lower bank is separate. No hardware is connected.':'The proposed 60-light guide targets 0.38–0.56 mm round leads. Confirm lead diameter and spacing separately. Lamps indicate planned positions. The guide alone cannot establish contact.'}</p></details>`
     if(waiting)return `<div class="lb-callout"><h3>Fresh evidence needed</h3><p>Keep the board unpowered. A file for an earlier revision cannot certify the change.</p></div>`
     if(!facts.current)return btn('lab:tab:Assemble','Place components','grid','dg-primary')
     if(q.tab==='Tester')return meterSide(ctx)
@@ -410,7 +420,7 @@ function labProjectList(u){
     ${user.length?line('This session')+toolList(user.map(q=>[q.title,'lab:resume:'+q.key,'clock','Revision '+q.core.w.rev]).reverse()):''}
     ${currentLab(u)?.demo?btn('lab:restart','Restart this replay','reset','dg-out'):''}
     ${line('Simulated inspections')}${toolList(replays.map(([k,name,note])=>[name,'lab:launch:'+k,'graph',note]))}
-    ${line('Start with a circuit')}${toolList(samples.map(([k,name,note])=>[name,'lab:launch:'+k,'grid',note]))}`
+    ${line('Start with a circuit')}${toolList([['Mini breadboard','lab:launch:mini','grid','170 holes · manual practice']])}${toolList(samples.map(([k,name,note])=>[name,'lab:launch:'+k,'grid',note]))}`
 }
 function labFiles(ctx){
  const {q,w,facts,waiting}=ctx
@@ -442,7 +452,7 @@ function stationLayout(u){
  }
  const body=({Plan:planSheet,Assemble:assemblySheet,Inspect:evidenceSheet,Signals:stationSignals,Tester:testerSheet,History:stationHistory})[q.tab](ctx)
  const lamps=q.tab==='Assemble'&&lampState(u).eligible?(u.lightState?btn('light:stop',u.lightState==='linked'?'Stop lights':'Cancel link','x','dg-out'):btn('lights','Hole lights','aperture','dg-out')):''
- const actions=btn('lab:drawer','Circuits','grid','dg-light')+lamps+(!q.demo&&!waiting?btn('lab:attach','Attach survey','attach','dg-light'):'')
+ const actions=btn('lab:drawer','Circuits','grid','dg-light')+lamps+(!q.demo&&!waiting&&w.surface!=='mini'?btn('lab:attach','Attach survey','attach','dg-light'):'')
  return `<div class="dg-shell lb-shell">${labHeader(u,ctx)}
  <div class="dg-split"><main class="dg-center" aria-label="Circuit bench">
    <div class="lb-title">${actions}<span class="dg-grow"></span><span class="lb-tag">${esc(state)}</span></div>

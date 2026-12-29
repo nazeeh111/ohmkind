@@ -801,6 +801,9 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
 .lb-board .lb-map{width:min(99%,max(460px,73vh),854px);aspect-ratio:734/343;margin:10px auto}
 .lb-assembly .lb-map{width:min(100%,max(530px,84vh),925px)}
 .lb-caption{justify-content:space-between;font-size:12px;color:#b2c1cf}
+.mb-bank{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;color:#173f36;font-size:13px;line-height:1.4;margin-top:10px}
+.mb-bank b{font-weight:620}
+.bdg .lb-work .mb-fit{color:#ffce89;font-size:13px;line-height:1.55;margin-top:10px}
 .lb-shape{height:clamp(225px,43vh,540px);position:relative}
 .lb-work{max-width:960px;padding-top:18px}
 .lb-work h3{font-size:20px}
@@ -1779,6 +1782,95 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
  .bdg .ar-footer .dg-i{display:none}
 }
 
+.bdg .dg-modal.pu-dialog{width:min(1028px,100%);background:#172026}
+.pu-dialog .dg-scroll{padding:20px 22px;min-width:0}
+.pu-grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(303px,1fr);gap:24px}
+.pu-grid>div{min-width:0}
+.pu-grid .dg-figure{position:static;display:block;height:auto}
+.pu-lanes,.pu-length,.pu-steps,.pu-status,.pu-dial,.pu-legend{display:flex;align-items:center;gap:7px}
+.pu-lanes{flex-wrap:wrap}
+.pu-lanes>span{margin-left:auto;color:var(--pale);font-size:13px}
+.pu-dial{justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:19px}
+.pu-length{min-width:168px}
+.pu-length>b,.pu-status>span{font-variant-numeric:tabular-nums}
+.pu-length>b{font-weight:570;font-size:20px;text-align:center;flex:1}
+.pu-grid .pu-length .dg-b{border-radius:50%;min-height:37px;width:37px}
+.pu-grid .pu-steps{gap:6px;flex:auto}
+.bdg .pu-grid .pu-steps .dg-b{min-height:50px;padding:7px;display:flex;flex:auto;flex-direction:column;letter-spacing:0;font-size:12px;line-height:1.16;gap:4px}
+.pu-steps b{font-size:13px;font-weight:590}
+.bdg .pu-grid .dg-b[aria-pressed=true]{background:#204236;color:#a7f8d6;border-color:#5bb893}
+.bdg .pu-grid input.pu-slider{display:block;width:100%;height:35px;accent-color:#74e1b1;cursor:pointer;margin:5px 0 10px;touch-action:pan-y}
+.pu-read{border-radius:13px;padding:17px 18px 13px;background:#0e161b}
+.pu-status{justify-content:space-between;flex-wrap:wrap}
+.bdg .pu-status h3{font-size:clamp(19px,2vw,23px);line-height:1.18}
+.pu-status>span{color:#ffbd77;font-weight:590;font-size:14px}
+.bdg .pu-dialog .pu-grid p{font-size:14px;line-height:1.5;margin:6px 0;color:#c8d4dc}
+.pu-legend{margin-block:15px 3px;gap:17px;flex-wrap:wrap;font-size:13px;color:#d2dfe8}
+.pu-legend span{display:inline-flex;align-items:center;gap:5px}
+.pu-legend span:before{display:block;content:"";width:17px;border-top:2px solid #a4bbd9}
+.pu-legend span:nth-child(2):before{border-color:var(--lane);border-width:3px}
+.pu-legend span:last-child:before{border-top:2px dashed #a6b0bb}
+.pu-graph{margin-inline:-6px}
+.bdg .pu-dialog .pu-grid p.pu-why{border-top:1px solid #283c45;margin:6px 0 0;padding:10px 0 0;color:#e2eae9;min-height:54px}
+.pu-grid .dg-actions.pu-links{margin-top:13px;gap:5px}
+.bdg .pu-grid .dg-actions .dg-b{min-height:39px;font-size:13px}
+.pu-story{border-left:1px solid #36444d;padding-left:22px}
+.bdg .pu-story h3{font-size:18px}
+.pu-story ol{list-style:none;counter-reset:step;margin:18px 0 14px;padding:0}
+.pu-story li{position:relative;padding:0 0 12px 39px;counter-increment:step;font-size:15px;line-height:1.35}
+.pu-story li:before{content:counter(step);position:absolute;left:0;top:0;display:grid;place-items:center;width:26px;height:26px;background:#244137;border:1px solid #48836f;border-radius:50%;font-weight:590;color:var(--mint);font-size:13px}
+.pu-story li:not(:last-child):after{content:"";position:absolute;left:13px;top:31px;bottom:4px;width:1px;background:#385b51}
+.pu-story li:last-child{padding-bottom:0}
+.pu-story summary{cursor:pointer;font-size:14px;color:var(--mint);line-height:1.5;padding-block:5px}
+.pu-keep{padding:15px;border:1px solid #405158;border-radius:11px;margin-top:17px;font-size:15px;line-height:1.38;background:#202e35}
+.pu-keep .dg-actions{margin-top:10px}
+@media(max-width:900px){
+ .pu-grid{gap:15px;grid-template-columns:minmax(0,1.5fr) minmax(265px,1fr)}
+ .pu-story{padding-left:14px}
+ .pu-dialog .dg-scroll{padding:15px}
+}
+@media(max-width:780px){
+ .pu-grid{grid-template-columns:minmax(0,1fr)}
+ .pu-story{border:0;border-top:1px solid #38474c;padding:16px 0 0}
+ .bdg .pu-grid .pu-lanes .dg-b,.bdg .pu-grid .dg-actions .dg-b{min-height:43px}
+ .pu-graph{margin-inline:-4px}
+}
+@media(max-width:560px){
+ .pu-dial{margin-top:14px;justify-content:center;gap:10px}
+ .pu-grid .pu-length{width:100%;justify-content:space-between}
+ .bdg .pu-grid .pu-length .dg-b{width:43px;min-height:43px}
+ .pu-grid .pu-steps{min-width:100%}
+ .pu-grid .pu-length>b{font-size:22px}
+ .pu-lanes>span{display:none}
+ .bdg .pu-grid .pu-lanes .dg-b{flex:auto;padding:7px;font-size:13px}
+ .pu-dialog .dg-scroll{padding:13px}
+ .pu-read{padding:14px 12px}
+ .pu-graph{margin-inline:-8px}
+ .pu-legend{font-size:12px;gap:9px}
+ .pu-legend span:before{width:11px}
+ .pu-grid .dg-actions.pu-links .dg-b{flex:auto}
+ .pu-grid .dg-actions.pu-links .dg-mini{flex:0 0 44px}
+ .bdg .pu-grid .pu-steps .dg-b{padding:7px 3px}
+ .bdg .pu-status h3{font-size:18px}
+}
+@media(max-width:410px){
+ .bdg .pu-grid .pu-lanes .dg-b{font-size:12px;padding:5px;white-space:normal}
+ .bdg .pu-grid .pu-steps .dg-b{font-size:11.5px;white-space:normal}
+}
+.bdg .dg-float-left .pu-open{white-space:nowrap}
+@media(max-width:440px){
+ .bdg .dg-float-left .pu-open .dg-i{display:none}
+ .bdg .dg-float-left .pu-open{padding-inline:8px}
+ .dg-float-left:has(.pu-open),.dg-float:has(.pu-open){gap:5px}
+}
+@media(max-width:370px){
+ .bdg .dg-float-left:has(.pu-open) .dg-i{display:none}
+ .bdg .dg-float-left:has(.pu-open) .dg-dockbtn{padding-inline:6px;font-size:12px}
+}
+.pu-risk{display:flex;gap:9px;padding:10px 11px;background:#3a2e20;color:#ffdcaa;border-radius:9px;font-size:14px;line-height:1.45;margin-top:10px}
+.pu-risk .dg-i{flex:none;margin-top:2px}
+.pu-risk b{font-weight:620;color:#ffe8c5}
+
 #bg-boot:not([hidden]){position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#12171d;color:#b6c2d2;font:15px system-ui,sans-serif}
 #bg-boot span:first-child{font-size:22px;letter-spacing:-.04em;font-weight:670;color:#8ee6c3}
 #bg-media-warning:not([hidden]){position:fixed;bottom:0;left:0;z-index:90;background:#302821;padding:.6rem 1rem;color:#ffdaa4}
@@ -2245,6 +2337,26 @@ function anchoredLayoutBG(design,anchors,variant=0,prior=null){
  const map=Object.fromEntries(keys.map(k=>[k,proposal.map[inverse(k)]]))
  requireBG(entries.every(([k,h])=>map[k]===h)&&provePlan(design,map),conflict)
  return {...proposal,map}
+}
+// Screen a free hole against the projected paths of other parts and
+// jumpers. Use the board pitch for distance, not the illustration scale.
+// The 1.45 mm planning margin is also used by the layout comparison. No
+// package dimensions, tip size or allowable clearances are inferred.
+function spanScreenBG(w,layout){
+ const sx=w.surface==='mini'?2.54:5.08
+ const xy=h=>[column(h)*sx,rowOf(h)*2.54]
+ const edges=w.plan.pieces.filter(p=>['R','C','L','W'].includes(p.kind)).map(p=>{
+    const [a,b]=pinsOf(p),[x,y]=xy(layout[a]),[u,v]=xy(layout[b])
+    return {x,y,dx:u-x,dy:v-y,n:(u-x)**2+(v-y)**2}
+ })
+ return h=>{
+   const [x,y]=xy(h)
+   return edges.some(e=>{
+      if(!e.n)return true
+      const t=((x-e.x)*e.dx+(y-e.y)*e.dy)/e.n
+      return t>0&&t<1&&Math.hypot(x-e.x-t*e.dx,y-e.y-t*e.dy)<1.45
+   })
+ }
 }
 function adapt(design,seen,prior){
  const placed=Object.fromEntries(Object.entries(seen).filter(([,site])=>site))
@@ -9333,12 +9445,13 @@ function probePoints(w){
  }
  const source=w.d.parts.find(p=>p.kind==='V'),layout={...w.plan.map,...w.placed}
  const assignment=layoutNetsE(w.d,layout),occupied=new Set(Object.values(layout))
+ const covered=spanScreenBG(w,layout)
  const wanted=[source.nets[0],w.d.out,'0']
  requireBG(new Set(wanted).size===3,'Input, output and return must be distinct.')
  return wanted.map(net=>{
    const keys=w.plan.keys.filter(k=>assignment[k]===net)
-   const site=keys.flatMap(k=>stripPins(column(layout[k]))).find(h=>!occupied.has(h))
-   requireBG(site,'No free hole for '+net+'. Review a separate pickup.')
+   const site=keys.flatMap(k=>stripPins(column(layout[k]))).find(h=>!occupied.has(h)&&!covered(h))
+   requireBG(site,'No free hole for '+net+' clears the planned spans. Review the layout.')
    occupied.add(site)
    return site
  })
@@ -21407,6 +21520,9 @@ function talk(u,text){
     if(/^(?:show |open )?(?:logic analyzer|logic analyser|logic trace|vcd|digital timing)\??$/.test(s)){
        traceAdjust(u,'project');return
     }
+    if(/^(?:how (?:does (?:it|this|the timer|the circuit) work|long is long enough)|(?:try |test |show |open )?(?:a )?(?:short )?(?:pulse|flicker|pulse test))\??$/.test(s)){
+       pulseAction(u,'open');return
+    }
     if(/^(?:draw|sketch|draw a circuit|draw a schematic|sketch a circuit)$/.test(s)){u.modal='sketch';return}
     if(/^(?:help|what can you do|examples|commands)\??$/.test(s)){
        say(u,'Try “A fan when temperature is above 28 °C”, “C1 to 470 nF”, “wait 200 ms”, “move R1 right”, “why C2?” or “show costs”. I use local rules. You review every design change.',hints);return
@@ -22079,6 +22195,7 @@ function welcome(u){
  ${!ready?`<p>Check the virtual leads before a run.</p>${btn('view:wires','Check wiring','wire','dg-out') }`:mismatch}
  </div>`
  let choices=bad&&ready?[['Compare a fix','fit','tune'],['Explain the miss','why']]:[['Try inputs','page:Simulate','graph'],['Run checks','review','check']]
+ if(source&&ready&&!pendingEdit(u)&&!bad)choices=[['How it works','pulse:open','book'],['Run checks','review','check']]
  if(patch)choices=ready?[['Try inputs','inputs','tune'],['Start over','clear']]:[[inspect(f,u.build.wires).bad.length?'Remove error':'Connect next',inspect(f,u.build.wires).bad.length?'removebad':'hint','wire'],['Start over','clear']]
  if(assembly)choices=[['Choose a fault','puzzles','repair'],['Open in bench','lab:design','box']]
  if(u.page==='Brief')choices=[['Browse examples','new','grid'],['Open a circuit','open']]
@@ -22206,7 +22323,7 @@ function surface(u){
  const control=board?(u.narrow?compactViews:views).map(id=>btn('view:'+id,viewName(id),id==='wires'?'wire':'',on(v===id))).join(''):btn('view:assembled','Find on PCB','board')+btn('practice','Breadboard','grid')
  const info=!board?'Select a part or network.':wires?'Tap two pins. Tap a lead to remove it.':flat?'Drag a part to move it.':v==='case'?'Nominal fit only.':v==='system'?'Drag to rotate · Select a sensor to change it':'Drag to orbit.'
  const action=flat?`<div class="dg-layers">${['both','front','back'].map(k=>btn('layer:'+k,k==='both'?'Both':(k==='back'?'Back':'Front'),'',on(u.layer===k))).join('')}</div>`:
-   v==='case'&&board?btn('gap',a.caseGap+' mm gap','tune','dg-dockbtn'):board&&v==='system'?btn('inputs','Try inputs','tune','dg-dockbtn'):btn('panel:inspect',f.ref,'tune','dg-dockbtn')
+   v==='case'&&board?btn('gap',a.caseGap+' mm gap','tune','dg-dockbtn'):board&&v==='system'?btn('inputs','Try inputs','tune','dg-dockbtn')+(!pendingEdit(u)&&inspect(f,u.build.wires).complete?btn('pulse:open','Try a pulse','clock','dg-dockbtn pu-open'): ''):btn('panel:inspect',f.ref,'tune','dg-dockbtn')
  return `<div class="dg-surface">
  <div class="dg-bar dg-viewbar">
   ${wires||board&&v==='breadboard'?'':mini('tree','tree','Project parts and networks',on(u.tree))}<div class="dg-modes${u.narrow&&board?' sr-modes':''}" data-scroll-x="views">${control}</div>
@@ -22351,7 +22468,7 @@ function releasePage(u){
 }
 
 const drawers={
- arrange:'Compare layouts',parallel:'One trace, two circuits',captureMap:'Capture map',decision:'Follow the signal',eventView:'Logic analyzer',experiment:'Compare component values',lights:'Hole indicators',loading:'Probe loading',start:'Start here',monitor:'Station monitor',sketch:'Draw a circuit',
+ pulse:'How long is long enough?',arrange:'Compare layouts',parallel:'One trace, two circuits',captureMap:'Capture map',decision:'Follow the signal',eventView:'Logic analyzer',experiment:'Compare component values',lights:'Hole indicators',loading:'Probe loading',start:'Start here',monitor:'Station monitor',sketch:'Draw a circuit',
  tests:'Saved tests',circuits:'Circuit bench',labfiles:'Bench files',project:'Your project',new:'What would you like to build?',tools:'All tools',history:'Revision history',commands:'Using BenchGuide',
  open:'Open a project or circuit',code:'Controller source',inputs:'Try the sensors',reviewFile:'Review this import',save:'Save your work',
  views:'Choose a board view',sequence:'Draw a signal',shifts:'Vary sensor timing',signals:'Input signals',patch:'Restart wiring?',puzzles:'Diagnose a fault',learn:'Find a part'
@@ -22370,8 +22487,10 @@ function catalog(u){
  ['3D assembly','view:exploded','box','Inspect the layer stack'],
  ['Virtual wiring','view:wires','wire','Connect the signal pairs'],
  ['Breadboard','practice','grid','Place the selected part'],
+ ['Mini breadboard','lab:launch:mini','grid','Practice with 170 holes and ordinary leads'],
  ['Case study','view:case','shell','Check the enclosure'],
  ['Controller','code','code','Read the generated C++'],
+ ['Try a short pulse','pulse:open','clock','Learn how long an input must last to trigger the output'],
  ['Follow the signal','follow:open','tree','See why the controller turns on or off'],
  ['Logic analyzer','events:project','graph','Compare digital edges, open VCD or inspect serial data'],
  ['Signal trace','page:Simulate','graph','Change or replay the input'],
@@ -22447,6 +22566,7 @@ function modalContent(u){
     case 'arrange':return arrangePanel(u)
     case 'parallel':return splitPanel(u)
     case 'captureMap':return capturePanel(u)
+    case 'pulse':return pulsePanel(u)
     case 'decision':return decisionPanel(u)
     case 'eventView':return tracePane(u,u.eventView)
     case 'experiment':return experimentPanel(u)
@@ -22473,7 +22593,7 @@ function modalContent(u){
     case 'inputs':return `<p>Sensor voltages are normalized to 0–1 V. Only this simulation changes.</p>
     <div class="dg-photo">${photograph(f.d,pointNowF(f),'inputs')}</div>
     <div class="dg-device"><strong>${esc(outputStatus(f,pointNowF(f)))}</strong>
-    ${btn('page:Simulate','See signal','graph','dg-out')}</div>${inputs(u)}`
+    <div class="dg-actions">${btn('pulse:open','Try a pulse','clock','dg-out',!!pendingEdit(u))}${btn('page:Simulate','See signal','graph','dg-light')}</div></div>${inputs(u)}`
     case 'learn':return `<p>Identify each component on the 3D card by selecting it. You can also use the project list.</p>${btn('start-lesson','Find the first part','aperture','dg-primary')}`
     case 'patch':return `<p>Remove every virtual cord and reconnect the board. You can undo this step.</p>${links([['Remove all cords','clear-now','wire'],['Cancel','close']],'dg-out')}`
     case 'save':return toolList([
@@ -22489,7 +22609,7 @@ function modalContent(u){
 function dialog(u){
  if(u.modal==='start')return `<div class="dg-scrim hs-screen"><section class="dg-modal hs-dialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dg-title">${studioHome(u)}</section></div>`
  const wide=['new','tools','code','sequence','monitor','loading'].includes(u.modal)
- return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${['open','reviewFile'].includes(u.modal)?'im-dialog':u.modal==='arrange'?'ar-dialog':u.modal==='parallel'?'sp-dialog':u.modal==='captureMap'?'cq-dialog':u.modal==='shifts'?'tm-dialog':u.modal==='decision'?'ds-dialog':u.modal==='eventView'?'lg-dialog':u.modal==='monitor'?'dg-roomy wm-station':wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':u.modal==='experiment'?'cp-dialog':''}">
+ return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${['open','reviewFile'].includes(u.modal)?'im-dialog':u.modal==='pulse'?'pu-dialog':u.modal==='arrange'?'ar-dialog':u.modal==='parallel'?'sp-dialog':u.modal==='captureMap'?'cq-dialog':u.modal==='shifts'?'tm-dialog':u.modal==='decision'?'ds-dialog':u.modal==='eventView'?'lg-dialog':u.modal==='monitor'?'dg-roomy wm-station':wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':u.modal==='experiment'?'cp-dialog':''}">
  <div class="dg-bar"><h2 id="dg-title">${['open','reviewFile'].includes(u.modal)?brand:''}${esc(drawers[u.modal])}</h2>${mini('close','x','Close dialog')}</div>
  <div class="dg-scroll" data-scroll="modal:${u.modal}">${modalContent(u)}</div>${u.modal==='arrange'?arrangeFooter(u):intakeFooter(u)}
  </section></div>`
@@ -22780,7 +22900,7 @@ function signalMenu(u){
  const f=product(u)
  const entries=(u.signals||[]).map((v,i)=>[v,i]).filter(([v])=>v.source.length===f.d.lanes.length&&v.source.every((k,i)=>f.d.lanes[i].id===k))
  return `<p>${f.csv?'Loaded · '+esc(f.csv.label):'No input file loaded.'}</p>
- ${toolList([['Draw a signal','sequence','graph','Build a four-second timing goal.'],['Load CSV','open','folder','Review a normalized input trace.'],['Use example','example-signal','book','A reference delay and release test.'],...entries.map(([v,i])=>[v.label,'signal:'+i,'clock','Earlier signal · '+v.points.length+' rows'])])}
+ ${toolList([['Try a pulse','pulse:open','clock','Find the shortest change that triggers the output.'],['Draw a signal','sequence','graph','Build a four-second timing goal.'],['Load CSV','open','folder','Review a normalized input trace.'],['Use example','example-signal','book','A reference delay and release test.'],...entries.map(([v,i])=>[v.label,'signal:'+i,'clock','Earlier signal · '+v.points.length+' rows'])])}
  <p class="dg-sub">Signals are virtual stimuli. A saved design carries only its selected recording.</p>`
 }
 function shifts(u){
@@ -23740,11 +23860,70 @@ function newStation(key,core,title,demo='',tab='Plan'){
    mode:'step',index:19,net:'',viz:'pins',suppress:false,
    angle:{yaw:-17,tilt:51,zoom:1.045},received:null}
 }
+// A mini breadboard uses the first twelve five-hole strips of one bank.
+// It has no connection to the guide serial port or any survey attachment.
+// Switching surfaces creates a separate workspace with no placed parts.
+function boardCopyReady(u,q){
+ const w=q?.core.w
+ return !!(u.lab?.active&&q===currentLab(u)&&w&&!q.demo&&!w.readOnly&&!w.waitingE&&
+    !u.lightState&&!u.s.live&&!q.core.live&&!q.core.camera?.running&&provePlan(w.d,w.plan.map))
+}
+function miniWorkspace(core,stage,key,title){
+ const w=stage.w
+ requireBG(!Object.keys(w.placed).length&&!w.report&&!w.evidence&&!w.readOnly&&!w.waitingE,
+    'Start a separate, empty practice board.')
+ requireBG(new Set(Object.values(w.plan.map).map(column)).size>=2,'The mini board needs at least two strips.')
+ w.surface='mini'
+ distributeD(w,true)
+ requireBG(provePlan(w.d,w.plan.map),'The separated strips changed the circuit.')
+ startBenchE(core,stage)
+ const q=newStation(key,core,title,'','Assemble')
+ q.scene=true
+ return q
+}
+function otherBoard(u){
+ const q=currentLab(u)
+ requireBG(boardCopyReady(u,q),'Use an editable plan with the guide disconnected.')
+ const root=contextLab(u),w=q.core.w,mini=w.surface==='mini'
+ const saved=root.states.get(q.otherKey)
+ if(saved&&saved.otherKey===q.key&&saved.core.w.d.normalized===w.d.normalized&&saved.core.w.d.out===w.d.out){
+    u.arrange=null
+    return openStation(u,saved)
+ }
+ const s=createE(),stage=initial(),key='stage-'+(root.seq+1)
+ // Keep the original design, including explicit polarity and synthesized
+ // jumper requirements. Never copy placements, identity or measurements.
+ enter(stage,makeProject(clone(w.d)))
+ let next
+ if(mini){
+    stage.w.surface='guide'
+    startBenchE(s,stage)
+    next=newStation(key,s,q.title.replace(/ · Mini$/,'')+' · Guide','','Assemble')
+ }else next=miniWorkspace(s,stage,key,q.title.replace(/ · Guide$/,'')+' · Mini')
+ requireBG(provePlan(next.core.w.d,next.core.w.plan.map)&&next.core.w.d.normalized===w.d.normalized&&
+    next.core.w.d.out===w.d.out,'The new surface changed the planned circuit.')
+ next.otherKey=q.key;q.otherKey=key
+ u.arrange=null;root.seq++
+ openStation(u,next)
+ u.notice='Opened a separate layout. The earlier board is still available in Circuits.'
+}
+function boardSwitch(u,q){
+ if(!boardCopyReady(u,q))return ''
+ const mini=q.core.w.surface==='mini'
+ const saved=u.lab.states.has(q.otherKey)
+ const title=(saved?'Return to ':'Try a ')+(mini?'guide board':'mini board')
+ return btn('lab:surface',title,'grid','dg-light',false,saved?'Open the earlier layout':'Start a separate layout without moving any placed leads')
+}
 function launchStation(u,name){
  const root=contextLab(u)
  if(!name&&currentLab(u))return openStation(u,currentLab(u))
  name=name||'case'
  if(root.states.has(name))return openStation(u,root.states.get(name))
+ if(name==='mini'){
+    const s=createE(),stage=initial()
+    openFileD(stage,benchFixtures.passive,'passive.asc','out')
+    openStation(u,miniWorkspace(s,stage,'mini','RC filter · Mini'));return
+ }
  const s=createE(),entry=replays.find(p=>p[0]===name)
  if(entry){
     if(name==='case')beginCaseF(s)
@@ -23779,6 +23958,7 @@ function stationFromDesign(u){
 }
 function startLabImport(u,attach=false){
  const root=contextLab(u)
+ requireBG(!attach||currentLab(u)?.core.w.surface!=='mini','Mini breadboards support manual practice only. Open a survey separately.')
  root.attachment=attach
  u.issue=null;u.imported=null;u.paste='';u.outNode='';u.modal='open'
 }
@@ -23795,7 +23975,7 @@ function prepareCircuit(u,raw,name,data=null){
  const root=contextLab(u),q=currentLab(u)
  const bind=root.attachment
  if(bind){
-    requireBG(q&&!q.demo&&data?.format==='BenchGuide-D-survey','Attach a converted survey to your own circuit. Examples use only their supplied replays.')
+    requireBG(q&&!q.demo&&q.core.w.surface!=='mini'&&data?.format==='BenchGuide-D-survey','Attach a converted survey to your own circuit. Examples use only their supplied replays.')
     const candidate=inspectIntakeE(q.core,raw)
     checkProjectFloorE(q.core,{w:candidate},false)
     return {kind:'attach',raw,name,identity:attachmentKey(q),candidate}
@@ -23825,6 +24005,8 @@ function prepareCircuit(u,raw,name,data=null){
     enter(st,candidate)
  }else openFileD(st,raw,name==='Pasted text'?'Pasted circuit.cir':name,u.outNode?.trim()||'')
  requireBG(st.w?.plan&&provePlan(st.w.d,st.w.plan.map),'The intended pin connections could not be preserved.')
+ requireBG(st.w.surface!=='mini'||(!st.w.readOnly&&!st.w.waitingE&&reportedE(st.w)?.origin!=='external'),
+     'Open the observation separately. A mini breadboard has no survey connection.')
  checkProjectFloorE(s,st,false)
  return {kind:'circuit',raw,name,core:s,candidate:st.w,stage:st}
 }
@@ -23832,7 +24014,7 @@ function confirmCircuit(u,offer){
  const root=contextLab(u)
  if(offer.kind==='attach'){
     const q=offer.existing?root.states.get(offer.existing):currentLab(u)
-    requireBG(attachmentKey(q)===offer.identity,'The bench changed. Review this file again.')
+    requireBG(q&&q.core.w.surface!=='mini'&&attachmentKey(q)===offer.identity,'The bench changed. Review this file again.')
     addSurveyE(q.core,offer.raw)
     q.index=19;q.mode='step';q.net='';q.viz='pins';q.scene=false;q.strip=false
     openStation(u,q,'Inspect')
@@ -23971,6 +24153,7 @@ function labAction(u,task,arg){
  if(task==='leave'){root.active=false;root.attachment=false;u.drawer=u.focus=false;u.modal='';return}
  if(task==='open'||task==='attach'){startLabImport(u,task==='attach');return}
  if(task==='design'){stationFromDesign(u);return}
+ if(task==='surface'){otherBoard(u);return}
  if(task==='resume'){
     const q=root.states.get(arg)
     requireBG(q,'That project is no longer open.')
@@ -25577,6 +25760,272 @@ function followDecision(u,op,arg){
  setAtF(f,j)
 }
 
+// A short sensor change is a hypothesis, never a measured signal. Use the
+// same source levels, ADC, loading, hysteresis and hold time as the designer.
+// Each input row applies over the 10 ms interval ending at its timestamp.
+const pulseStart=100,pulseMax=3000,pulseCount=400
+function pulseRows(d,lane,ms){
+ requireBG(Number.isInteger(lane)&&d.lanes[lane]&&Number.isInteger(ms)&&ms>=tickF&&ms<=pulseMax&&ms%tickF===0,
+    'Choose a sensor and a length from 10 to 3000 ms in 10 ms steps.')
+ // Serialize first so that keeping this stimulus as a test is exact.
+ const rows=[csvColumnsF(d)]
+ for(const [at,during] of [[10,false],[pulseStart+10,true],[pulseStart+ms+10,false]]){
+   const drives=d.lanes.map((l,i)=>round(sourceF(l,i===lane?during:d.logic==='all'),9))
+   rows.push([at,...drives].join(','))
+ }
+ return rows.join('\n')+'\n'
+}
+function pulseProbe(d,lane,ms){
+ const csv=pulseRows(d,lane,ms),driver=parseDriveF(csv,d)
+ const trace=replayF(d,driver).trace
+ const first=trace.find(q=>q.on)
+ return {csv,driver,trace,on:first?first.ms-pulseStart:null}
+}
+function pulseEdge(d,lane){
+ // In this isolated passive input model the sampled step response is
+ // monotone. Extending the active level cannot undo an earlier trigger.
+ // The other input is held constant. The inclusive switch, the rule and
+ // on-delay preserve that ordering. Do not apply this to other topologies.
+ const fires=k=>pulseProbe(d,lane,k*tickF).on!==null
+ let lo=0,hi=pulseMax/tickF
+ if(!fires(hi))return null
+ while(lo+1<hi){
+    const m=(lo+hi)>>1
+    if(fires(m))hi=m
+    else lo=m
+ }
+ requireBG(fires(hi)&&(!lo||!fires(lo)),'The switching boundary changed. Restart the experiment.')
+ return hi*tickF
+}
+function pulseResult(d,lane,ms,edge){
+ const {csv,driver,trace,on}=pulseProbe(d,lane,ms)
+ const gate=trace.find(q=>q.gates[lane]),start=trace.find(q=>q.met)
+ const off=on==null?null:trace.find(q=>q.ms>on+pulseStart&&!q.on)
+ const gateMs=gate?gate.ms-pulseStart:null,met=start?start.ms-pulseStart:null
+ const held=Math.max(...trace.map(q=>q.held))
+ const points=combinationsF(d)
+ let peak=held
+ const hits=points.slice(1).map(c=>{
+    const t=simulationF(d,pulseCount,(i,j)=>driver.rows[j].input[i],c,true)
+    for(const q of t)peak=Math.max(peak,q.held)
+    const event=t.find(q=>q.on)
+    return event?event.ms-pulseStart:null
+ })
+ const count=hits.filter(n=>n!=null).length
+ return {csv,trace,on,gateMs,met,held,off:off?off.ms-pulseStart:null,hits,count,edge,lane,ms,peak,trips:on!=null||count>0}
+}
+function pulseActive(u){
+ const f=product(u),p=u.pulse
+ requireBG(u.modal==='pulse'&&p&&p.owner===f&&p.base===contextKey(f)&&!u.lab?.active&&
+   !pendingEdit(u)&&inspect(f,u.build.wires).complete,'The circuit changed. Reopen the experiment from the current design.')
+ return p
+}
+function pulseOffTest(p){
+ const {ms,lane,csv}=p.v,d=p.owner.d
+ const rows=csv.trimEnd().split('\n').map((s,i)=>s+(i?',0':',want'))
+ return {name:'Ignore '+refLetter(lane)+' · '+inputsF[d.lanes[lane].id].short+' '+ms+' ms',
+   csv:rows.join('\n')+'\n',limit:0,model:benchTestModel,inputs:d.lanes.map(l=>l.id)}
+}
+function pulseSaved(u,t){
+ return u.tests.some(x=>x.csv===t.csv&&same(x.inputs,t.inputs))
+}
+function pulseAction(u,op,arg){
+ const f=product(u),d=f.d
+ if(op==='open'){
+   requireBG(!u.lab?.active&&!pendingEdit(u),'Apply or discard the current edit first.')
+   requireBG(inspect(f,u.build.wires).complete,'Finish the virtual wiring before testing the inputs.')
+   const base=contextKey(f),old=u.pulse
+   if(!old||old.owner!==f||old.base!==base||old.v.lane!==f.lane){
+      const lane=f.lane,edge=pulseEdge(d,lane)
+      u.pulse={owner:f,base,v:pulseResult(d,lane,d.noise,edge)}
+   }
+   u.running=false;u.modal='pulse';return
+ }
+ const p=pulseActive(u),{lane,ms,edge}=p.v
+ if(op==='lane'){
+   requireBG(/^[01]$/.test(arg)&&d.lanes[Number(arg)],'Choose an available input.')
+   const i=Number(arg)
+   p.v=pulseResult(d,i,ms,pulseEdge(d,i))
+   return p.v
+ }
+ if(op==='test'){
+    const t=pulseOffTest(p)
+    requireBG(!pulseSaved(u,t),'This stay-off test is already saved.')
+    const base=t.name
+    for(let n=2;u.tests.some(x=>x.name.toLowerCase()===t.name.toLowerCase());n++)t.name=base+' ('+n+')'
+    u.tests=validateTests([...u.tests,t])
+    u.check=null
+    u.notice=t.name+' added to Saved tests.'
+    return
+ }
+ if(op==='delay'){
+    const t=pulseOffTest(p),wait=p.v.peak+tickF
+    requireBG(pulseSaved(u,t)&&p.v.trips&&wait<=2000&&wait>d.wait,'Save a failing stay-off test with a feasible delay first.')
+    const next={...d,wait}
+    requireBG(scoreTest(next,t).pass,'This wait does not pass every tested setting.')
+    requestTrial(u,next,'Wait '+wait+' ms to ignore this pulse','edit',
+       'The saved pulse stays off in the nominal run and at each tested part tolerance. A longer wait may delay real events. Review timing and your other tests before applying.')
+    u.page='Simulate';u.scope='logic';u.top=true
+    return
+ }
+ if(op==='export')return {file:{filename:'benchguide-pulse-'+refLetter(lane)+'-'+ms+'ms.csv',mime:'text/csv',body:p.v.csv}}
+ if(op==='build'||op==='schematic'){
+    setCardPartF(f,'C'+(lane+1))
+    if(op==='schematic'){showPage(u,'Schematic');pick(u,f.ref);return}
+    stationFromDesign(u)
+    const q=currentLab(u)
+    if(!q.core.w.report&&!q.core.w.waitingE&&!q.core.w.conflict){
+       q.tab='Assemble';q.strip=q.scene=q.core.probes=false
+       const pins=pending(q.core.w)
+       labFocus(q,pins.find(k=>pinName(k)==='C1')||pins[0]||'C1.1')
+    }
+    u.notice='Input '+refLetter(lane)+' uses local names R1 and C1 on this bench. The pulse was a simulation.'
+    return
+ }
+ if(op==='inspect'){
+    const {csv,on,met,gateMs}=p.v
+    importData(u,csv,'Input '+refLetter(lane)+' · '+ms+' ms pulse.csv')
+    u.imported.pulseIndex=(pulseStart+(on??met??gateMs??ms))/tickF-1
+    return
+ }
+ const n=({less:ms-tickF,more:ms+tickF,noise:d.noise,short:edge==null?null:edge-tickF,edge,
+    long:pulseMax,set:/^\d{2,4}$/.test(arg)?Number(arg):null})[op]
+ p.v=pulseResult(d,lane,n,edge)
+ return p.v
+}
+function pulseHeadline(d,v){
+ const outcome=v.on==null?'stays off':'switches on'
+ return outputName(d)+' command '+outcome
+}
+function pulseExplanation(d,v){
+ const {lane:i,ms,gateMs:g,met,held,on}=v
+ if(g==null)return 'The filtered voltage never reaches the trigger in these four seconds. The timer never starts.'
+ if(met==null)return 'This sensor becomes active, but the other input has not met its condition at the same time.'
+ if(on==null)return 'The rule holds for '+held+' ms. That’s '+(d.wait-held)+' ms short of the '+d.wait+' ms wait.'
+ const tail=on>ms?' The filter keeps the rule true even after the input returns.':''
+ return 'The rule becomes true '+met+' ms after the change. '+(d.wait?'The '+d.wait+' ms timer finishes at +'+on+' ms.':'There’s no wait, so the command starts immediately.')+tail
+}
+function pulseDescription(d,v){
+ const l=d.lanes[v.lane],t=inputsF[l.id],a=unitF(l,sourceF(l,false)),b=unitF(l,sourceF(l,true))
+ const other=d.lanes[1-v.lane]
+ return t.short+' changes from '+a+' to '+b+' for '+v.ms+' ms.'+(other?' '+inputsF[other.id].short+' stays at '+unitF(other,sourceF(other,d.logic==='all'))+'.':'')
+}
+function pulseSpoken(d,v){
+ return pulseDescription(d,v)+' '+pulseHeadline(d,v)+'. '+pulseExplanation(d,v)+' '+pulseSurprise(v)
+}
+function pulseChart(d,v,narrow){
+ const {trace,lane:i,ms,gateMs,met,on,off}=v
+ const w=narrow?320:572,h=narrow?220:226,g=new Canvas(w),l=d.lanes[i]
+ const first=pulseStart/tickF-1
+ const end=Math.min(3900,Math.ceil(Math.max(300,ms+100,(gateMs||0)+100,(met||0)+100,(off||on||0)+100)/100)*100)
+ const x0=narrow?78:98,x1=w-15,x=t=>x0+(x1-x0)*t/end,y=n=>93-77*n
+ const sample=t=>trace[first+t/tickF]
+ const faint='#445861',ink='#d5e1e5',source='#a4bbd9',c=color(i)
+ g.rect(0,0,w,h,'#0e161b',12)
+ g.rect(x(0),11,x(ms)-x(0),h-43,'#263139',4)
+ for(let k=0;k<5;k++){
+    const time=k*end/4
+    g.line(x(time),10,x(time),h-29,faint,.85,'3 4')
+    if(!narrow||k%2===0)g.label(x(time),h-10,time+' ms',12,ink,530,k===4?'end':k?'middle':'start',true)
+ }
+ const axis=(label,b,tint)=>g.label(narrow?9:15,b,label,narrow?12:13,tint,585)
+ axis('1 V',21,ink);axis('0 V',96,ink)
+ const trigger=boundsF(l).start/4095
+ g.line(x0,y(trigger),x1,y(trigger),'#a6b0bb',1.15,'5 5')
+ g.line(x0,y(0),x1,y(0),faint,.7)
+ const input=trace[first+1].drive[i],idle=trace[first].drive[i]
+ g.path('M'+(x0-8)+' '+y(idle)+'H'+x0+'V'+y(input)+'H'+x(ms)+'V'+y(idle)+'H'+x1,source,1.7)
+ let path=''
+ for(let t=0;t<=end;t+=tickF)path+=(t?'L':'M')+round(x(t))+' '+round(y(sample(t).volts[i]))
+ g.path(path,c,2.65)
+ if(gateMs!=null)g.circle(x(gateMs),y(sample(gateMs).volts[i]),4,c,'#0e161b',1.4)
+ for(const [j,label,tint,bit] of [[0,'Rule',ink,'met'],[1,'Command',orange,'on']]){
+    const base=h-76+39*j,lv=t=>base-(sample(t)[bit]?21:0)
+    axis(label,base-5,tint)
+    g.line(x0,base,x1,base,faint,.7)
+    let path='M'+x0+' '+lv(0)
+    for(let t=tickF;t<=end;t+=tickF)if(lv(t)!==lv(t-tickF))path+='H'+x(t)+'V'+lv(t)
+    g.path(path+'H'+x1,tint,2.45)
+    const k=j?on:met
+    if(k!=null)g.circle(x(k),lv(k),3.8,tint,'#0e161b',1.2)
+ }
+ return stage(g,w,h,'pulse')
+}
+function pulseControls(d,v){
+ const {edge,ms}=v
+ const option=(op,label,value)=>`<button class="dg-b dg-out" type="button" data-do="pulse:${op}" aria-pressed="${ms===value}">${esc(label)}<b>${value} ms</b></button>`
+ return `<div class="pu-length">
+   ${mini('pulse:less','minus','Shorten by 10 milliseconds','dg-out',ms<=10)}
+   <b>${ms} ms</b>
+   ${mini('pulse:more','plus','Extend by 10 milliseconds','dg-out',ms>=pulseMax)}
+ </div><div class="pu-steps" role="group" aria-label="Pulse lengths">
+  ${(d.noise!==edge&&d.noise!==edge-tickF)?option('noise','Short pulse',d.noise):''}
+  ${edge!=null&&edge>tickF?option('short','Just short',edge-tickF):''}
+  ${edge!=null?option('edge','First trigger',edge):option('long','Longest',pulseMax)}
+ </div>`
+}
+function pulseSurprise(v){
+ const flips=v.on==null?v.count:v.hits.length-v.count
+ return flips?flips+' of '+v.hits.length+' tolerance combinations '+(v.on==null?'switch the command on.':'leave the command off.'):''
+}
+function pulseReadout(d,v,narrow){
+ const risk=pulseSurprise(v)
+ return `<div class="pu-status"><h3>${esc(pulseHeadline(d,v))}</h3><span>${v.on==null?'At design values':'At +'+v.on+' ms'}</span></div>
+  <p>${esc(pulseDescription(d,v))}</p>
+  <div class="pu-legend"><span>Sensor</span><span style="--lane:${color(v.lane)}">After filter</span><span>Threshold</span></div>
+  <div class="pu-graph">${pulseChart(d,v,narrow)}</div>
+  <p class="pu-why">${esc(pulseExplanation(d,v))}</p>
+   ${risk?`<div class="pu-risk">${icon('warn',17)}<span><b>Part tolerances change the answer.</b> ${esc(risk)}</span></div>`:''}`
+}
+function pulseWalk(u){
+ const p=pulseActive(u),d=p.owner.d,v=p.v,{lane:i,edge,gateMs,held,ms}=v
+ const l=d.lanes[i],one=i+1,recipe=pulseOffTest(p),saved=pulseSaved(u,recipe)
+ const boundary=edge==null?'No tested length triggers the command in four seconds.':'The shortest change that triggers the command is '+edge+' ms.'
+ const endpoints=v.count+' of '+v.hits.length
+ const stored=saved?(v.trips?'Fails the stay-off test':'Passes the stay-off test'):'Should the device ignore this?'
+ const hint=!v.trips?'The command stays off for four seconds in all tested settings.':
+    v.peak<2000?'A '+(v.peak+tickF)+' ms wait would outlast the longest hold in these tests. Check that useful events still get through.':
+    'Even the longest allowed wait would let this pulse through at a tested setting.'
+ return `<div class="pu-recipe">
+   <h3>How it works</h3>
+   <ol>
+    <li><b>R${one} and C${one} smooth the input</b>
+      <p>${si(l.r,'Ω')} and ${si(l.c*1e-9,'F')} slow the change. ${gateMs==null?'The controller never sees this input as active.':'The controller sees it as active after '+gateMs+' ms.'}</p></li>
+    <li><b>${d.logic==='all'?'Both inputs must be active':d.logic==='any'?'Either input can start the timer':'The input starts the timer'}</b>
+      <p>${esc(describeLaneF(l,true))} is the trigger. ${d.wait?'The rule must hold for '+d.wait+' ms.':'The command starts as soon as the rule is true.'}</p></li>
+    <li><b>${edge==null?'No trigger found':edge+' ms to get through'}</b>
+      <p>${esc(boundary)} ${pulseSurprise(v)?'This limit uses the design values. Parts near their limits can behave differently.':'For this '+ms+' ms pulse, '+endpoints+' tolerance combinations switch on.'}</p></li>
+   </ol>
+   <details><summary>What the simulation checks</summary>
+    <p>Starting with the filters at rest, we hold the other input constant if there is one. After 100 ms we change the selected sensor, then return it to its starting value. Time on the chart starts at the change. The shaded area is the pulse.</p>
+    <p>Voltages and commands are sampled every 10 ms. The dashed line marks the turn-on threshold. The filter must go back past a second threshold to release. The timer resets when the rule becomes false. High means active.</p>
+    <p>The search covers 10 to 3000 ms in 10 ms steps, using the design values and modeled receiver. It checks for an on command within the four-second recording. Separately, the selected pulse is replayed at every combination of ±1% resistance and ±10% capacitance. This count is not a probability or a measurement.</p>
+   </details>
+ </div>
+ <div class="pu-keep">
+    <b>${stored}</b>
+    <p>${saved?hint:u.tests.length>=8?'All eight slots are full. Open Saved tests to review them.':'Add a test that requires the command to stay off for all four seconds, including after the pulse.'}</p>
+    <div class="dg-actions">
+      ${!saved&&u.tests.length<8?btn('pulse:test','Save stay-off test','plus','dg-out'):''}
+      ${saved&&v.trips&&v.peak<2000?btn('pulse:delay','Preview '+(v.peak+tickF)+' ms wait','tune','dg-primary'):''}
+      ${saved||u.tests.length>=8?btn('tests','Saved tests','check','dg-out'):''}
+    </div>
+ </div>`
+}
+function pulsePanel(u){
+ const p=pulseActive(u),d=p.owner.d,v=p.v
+ return `<div class="pu-grid">
+  <div class="pu-play">
+    <div class="pu-lanes" role="group" aria-label="Choose an input">${d.lanes.map((l,i)=>`<button class="dg-b dg-out" type="button" aria-pressed="${v.lane===i}" data-do="pulse:lane:${i}">${refLetter(i)} · ${esc(inputName(d,i))}</button>`).join('')}<span>Simulation</span></div>
+    <div class="pu-dial">${pulseControls(d,v)}</div>
+    <input class="pu-slider" data-range="pulse" type="range" min="10" max="3000" step="10" value="${v.ms}" aria-label="How long the sensor changes" aria-valuetext="${esc(pulseSpoken(d,v))}">
+    <div class="pu-read">${pulseReadout(d,v,u.narrow)}</div>
+    <div class="dg-actions pu-links">${btn('pulse:build','Build this input','grid','dg-primary')}${btn('pulse:schematic','See circuit','patch','dg-out')}${btn('pulse:inspect','Open in scope','graph','dg-light')}${mini('pulse:export','save','Save pulse input as CSV','dg-light')}</div>
+  </div>
+  <div class="pu-story">${pulseWalk(u)}</div>
+ </div>`
+}
+
 // A vertical close-up of one actual five-hole strip, with the same A–E
 // order as the board. Planning and recorded evidence use disjoint inputs.
 function stripContext(ctx){
@@ -26143,7 +26592,7 @@ function arrangeValid(u){
  return !!(a&&u.lab?.active&&u.modal==='arrange'&&a.q===q&&layoutReady(q)&&a.stamp===arrangementKey(q))
 }
 function arrangeAction(u,op,arg){
- if(op==='open')return arrangeStart(u)
+ if(op==='open')return arrangeStart(u,currentLab(u)?.minimum||0)
  requireBG(arrangeValid(u),'This plan changed. Reopen layout comparison.')
  const a=u.arrange,q=a.q,w=q.core.w
  if(op==='space'){
@@ -26168,6 +26617,7 @@ function arrangeAction(u,op,arg){
  remember(w)
  w.plan={...w.plan,map,span:metrics.width}
  w.variant=option.kind==='short'?1:0
+ q.minimum=a.min
  invalidate(w,'Planned positions changed. Inserted leads stayed fixed.')
  const pair=w.plan.keys.filter(k=>pinName(k)===a.focus&&!w.placed[k])
  labFocus(q,pair[0]||pending(w)[0])
@@ -26175,26 +26625,31 @@ function arrangeAction(u,op,arg){
  u.modal='';u.arrange=null;u.top=true
  u.notice='Layout updated. '+option.changed.length+' suggested holes changed. Undo restores the previous plan.'
 }
-function layoutMap(w,option,focus){
- const W=632,H=284,g=new Canvas(W),map=option.map
+function layoutMap(w,option,focus,small){
+ const map=option.map,columns=Object.values(map).map(column)
+ // Keep every used column on screen. Only empty margins are cropped.
+ const from=small?Math.max(1,Math.min(...columns)-1):1
+ const to=small?Math.min(12,Math.max(...columns)+1):12
+ const W=104+48*(to-from),H=284,g=new Canvas(W)
  const points=Object.fromEntries(w.plan.keys.map(k=>[map[k],k]))
- const at=h=>[53+48*(column(h)-1),67+42*rowOf(h)]
+ const at=h=>[53+48*(column(h)-from),67+42*rowOf(h)]
  const ink='#0b644f',tint='#cae8da',pale='#53696a'
  g.rect(5,12,W-10,266,'#77958c',18)
  g.rect(5,6,W-10,264,'#f4f6ef',18,'#f8fff9',1.6)
  const group=pinsOf(w.plan.pieces.find(t=>t.ref===focus)).map(k=>column(map[k]))
- for(let n=1;n<=12;n++){
+ for(let n=from;n<=to;n++){
     const i=group.includes(n),[x]=at('A'+n)
     g.rect(x-17,46,34,210,i?tint:'#e2e7e1',10,i?'#9ecabc':'#cbd3d0',1)
     if(i)g.rect(x-16,14,32,27,ink,8)
-    g.mid(x,33,n,15,i?'#ffffff':pale,630,true)
+    g.mid(x,27,n,15,i?'#ffffff':pale,630,true)
     g.line(x,66,x,237,i?'#83b09e':'#b2bfbb',3)
  }
  for(const letter of 'ABCDE'){
     const [,y]=at(letter+'1')
-    for(const x of [19,W-19])g.mid(x,y+5,letter,13,pale,600,true)
+    for(const x of [19,W-19])g.mid(x,y,letter,13,pale,600,true)
  }
  for(const h of sockets){
+    if(column(h)<from||column(h)>to)continue
     const [x,y]=at(h)
     g.rect(x-9,y-9,18,19,'#82928f',5,'#fff',1.2)
     g.rect(x-6,y-6,12,13,'#3b4d4b',3)
@@ -26212,7 +26667,7 @@ function layoutMap(w,option,focus){
     const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2
     if(Math.hypot(a[0]-b[0],a[1]-b[1])>=77&&part.ref.length<=4){
        g.rect(mx-20,my-11,40,22,chosen?ink:'#435f73',5,'#fff',1.5)
-       g.mid(mx,my+5,part.ref,14,'#fff',640,true)
+       g.mid(mx,my,part.ref,14,'#fff',640,true)
     }
  }
  for(const [h,key] of Object.entries(points)){
@@ -26223,7 +26678,7 @@ function layoutMap(w,option,focus){
     g.circle(x,y,11,placed?c:'#f6fffb',c,2.7)
     if(p.polar||p.kind==='V'||p.kind==='E'){
        const role=p.kind==='E'?String(pinNo(key)+1):(pinNo(key)===0?'+':'−')
-       g.mid(x,y+5,role,15,placed?'#fff':c,680,true)
+       g.mid(x,y,role,15,placed?'#fff':c,680,true)
     }else if(placed)g.circle(x,y,3,'#f4f9ff')
  }
  return stage(g,W,H,'layout-preview')
@@ -26259,8 +26714,8 @@ function arrangePanel(u){
   <div class="ar-work">
    <div>
     <div class="ar-map">
-       <div><b>Plan preview</b><span>${icon('check',15)} Connections match</span></div>
-       ${layoutMap(w,v,focus)}
+       <div><b>${w.surface==='mini'?'Mini board':'Guide board'}</b><span>${icon('check',15)} Connections match</span></div>
+       ${layoutMap(w,v,focus,u.narrow)}
        <div class="ar-key"><span><i></i> Suggested</span><span><i></i> Fixed · ${locks}</span><span>${esc(focus)} · ${esc(pinsOf(part).map(k=>v.map[k]).join(' to '))}</span></div>
     </div>
     <div class="ar-details">
@@ -26277,12 +26732,13 @@ function arrangePanel(u){
        <span class="${fits?'':'ar-tight'}">Closest pair · <b>${change('resistor',' mm')}</b>${fits?'':' · too close'}</span>
     </div>`}
     ${pairs([['Columns across',change('width')],['Total span',change('span',' mm')],['Crossings',change('crossings')],['Leads under a span',change('blocked')]])}
-    ${probes?`<p class="ar-probe">Free probe positions<br><b>${esc(probes)}</b></p>`:w.d.canSim&&!w.d.modelOnly?'<p>Three separate probe positions are unavailable.</p>':''}
+    ${probes?`<p class="ar-probe">Suggested probe holes<br><b>${esc(probes)}</b></p>`:w.d.canSim&&!w.d.modelOnly?'<p>No clear set of three probe holes was found.</p>':''}
     <details><summary>How these layouts compare</summary>
       ${m.resistor==null?'':'<p>For a resistor with leads at opposite ends, measure between the intended bends in millimeters. Pick a minimum at least that large for this search. Any removes the spacing limit. The current plan stays visible for comparison.</p>'}
       <p>Total span is the sum of straight distances between planned resistor, capacitor, inductor and jumper terminals. Crossings describe the drawing. A crossing makes no electrical connection.</p>
-      <p>Estimates use ${w.surface==='mini'?'2.54':'5.08'} mm column spacing and 2.54 mm row spacing. The search tries a limited set of swaps. Check body sizes, wire bends and actual clearances separately. Signal interference and physical fit have not been tested.</p>
+      <p>Estimates use ${w.surface==='mini'?'2.54':'5.08'} mm column spacing and 2.54 mm row spacing. The search tries a limited set of swaps. The probe check excludes occupied holes and holes within 1.45 mm of the interior of a straight part or jumper span. Check the body, probe size and bends separately. Signal interference and physical fit have not been tested.</p>
     </details>
+    ${boardSwitch(u,a.q)}
    </div>
   </div>
   <div class="ar-review" role="status">${!fits?'Resistor spacing below '+a.min+' mm. ':''}${total?total+' suggested holes change.':'Current plan.'} ${locks?locks+' fixed.':'No leads placed yet.'} ${esc(focus)} · ${esc(pinsOf(part).map(k=>v.map[k]).join(' and '))}</div>`
@@ -26595,11 +27051,11 @@ function labMap(ctx){
     const [x,y]=at(loc)
     const ink=graph.status[lead]?.state==='poor'?'#983217':'#084b3d'
     g.rect(x-24,23,48,31,ink,8,'#fff',1.5)
-    g.mid(x,44,loc,17,'#fff',690,true)
+    g.mid(x,39,loc,17,'#fff',690,true)
     g.add('<path d="M'+(x-5)+' 52h10l-5 7Z" fill="'+ink+'"/>')
     for(const edge of [39,694]){
        g.rect(edge-14,y-15,28,30,ink,7,'#fff',1)
-       g.mid(edge,y+5,loc[0],16,'#fff',690,true)
+       g.mid(edge,y,loc[0],16,'#fff',690,true)
     }
  }
  if(loc&&!observed&&!actual[lead]&&!w.conflict&&!probes.length){
@@ -26608,7 +27064,7 @@ function labMap(ctx){
     const [x,y]=at(loc)
     const tip=cue%2?'−':'+',label=loc+(part.polar?' '+tip:'')
     g.rect(x-24,23,48,31,'#074938',8,'#e6fff1',1.7)
-    g.mid(x,43,label,15,'#f3fff5',670,true)
+    g.mid(x,39,label,15,'#f3fff5',670,true)
     g.add('<path d="M'+(x-5)+' 52h10l-5 7Z" fill="#074938"/>')
  }
  if(loc&&!observed&&!actual[lead]&&part.polar){
@@ -26616,7 +27072,7 @@ function labMap(ctx){
     g.circle(x,y,10,'#073e36')
     g.mid(x,y,cue%2?'−':'+',15,'#ffffff',750)
  }
- g.mid(367,298,'B E N C H G U I D E    /    1 2   S T R I P S',9,'#718083',640,true)
+ g.mid(367,298,w.surface==='mini'?'MINI   /   A – E   ·   1 – 12':'B E N C H G U I D E    /    1 2   S T R I P S',9,'#718083',640,true)
  return `<div class="dg-plan lb-map">${stage(g,W,H,'lab')}${controls}</div>`
 }
 function stationShape(ctx){
@@ -26666,19 +27122,28 @@ function assemblySheet(ctx){
  const note=s.probes?['Input','Output','Return'].map((name,i)=>name+' '+s.probeSites[i]).join(' · '):w.conflict?w.conflict.why:
    done?'The placements are consistent. A separate scan checks contact, connections and identity.':
    partValue(part)+' '+kind+' · '+key+' · '+pinRole(part,pinNo(key))+' · '+printableNet(netAtE(w,key))
+ let noProbes=''
+ if(done&&!s.probes&&w.d.canSim){
+    try{probePoints(w)}catch(e){noProbes=e.message}
+ }
+ const miniBoard=w.surface==='mini'
+ const checkFit=fitD(w)
  const controls=w.conflict?btn('lab:place','Use '+w.plan.map[key],'repair','dg-primary'):done?
-    btn('lab:inspect','Simulate scan','aperture','dg-primary',!w.d.canSim||w.d.acPractice)+btn('lab:probes',s.probes?'Hide probes':'Probe cues','pin','dg-out',!w.d.canSim):
+    btn('lab:inspect','Simulate scan','aperture','dg-primary',!w.d.canSim||w.d.acPractice)+btn('lab:probes',s.probes?'Hide probes':'Probe cues','pin','dg-out',!w.d.canSim||!!noProbes):
     btn('lab:place','Place in '+site,'plus','dg-primary',!!filled)+btn('lab:fill','Fill remaining','grid','dg-out')
  return `<div class="lb-assembly">
     <div class="lb-board">
      <div class="dg-between"><div class="dg-seg">${btn('lab:toggle','Hole map','grid',on(!q.scene),!q.scene)}${btn('lab:toggle','3D guide','box',on(q.scene),q.scene)}</div>
       ${q.scene?links([['Rotate left','lab:rotate:-20','left'],['Top','lab:flat'],['Rotate right','lab:rotate:20','right']],'dg-light'):(!done?btn('arrange:open','Compare layouts','grid','dg-out',!layoutReady(q)):'')}
      </div>
+     ${miniBoard?'<div class="mb-bank"><b>170-point mini breadboard</b><span>Use A–E, strips 1–12 · Manual practice</span></div>':''}
      ${q.scene?stationShape(ctx):stripView(ctx)}
      <div class="lb-caption"><span>${Object.keys(w.placed).length} / ${w.plan.keys.length} leads</span><progress aria-label="Leads placed" value="${Object.keys(w.placed).length}" max="${w.plan.keys.length}"></progress><span>${planned?'Equivalent plan':'Placement conflict'}</span>${stripToggle(ctx)}</div>
     </div>
     <div class="lb-work">${bar('<h3>'+esc(title)+'</h3>',mini('lab:remove','minus','Remove selected lead','dg-out',!filled)+mini('lab:undo','undo','Undo placement','dg-out',!w.undo.length))}
        <p>${esc(note)}</p><div class="dg-actions">${controls}</div>
+       ${noProbes?`<p class="mb-fit">${esc(noProbes)}</p>`:''}
+       ${checkFit.length?`<p class="mb-fit">Check the spacing. ${esc(checkFit.slice(0,3).join(' · '))}. Measure between the bends before choosing a layout.</p>`:''}
        ${pinNumbers(w,part)}
     </div></div>`
 }
@@ -26730,8 +27195,8 @@ function pendingSheet(ctx){
 }
 function absentSheet(ctx){
  const {w}=ctx
- return `<div class="lb-empty">${icon('aperture',38)}${lead('A plan needs an observation.','Place the leads and simulate a scan, or attach a compatible survey. No component is marked present just because it appears in the source.')}
- <div class="dg-actions">${btn('lab:tab:Assemble','Open assembly','grid','dg-primary')}${canExplore(w.d)?btn('compare:open','Compare predictions','graph','dg-out'):''}${btn('lab:attach','Attach survey','folder','dg-out')}</div></div>`
+ return `<div class="lb-empty">${icon('aperture',38)}${lead('A plan needs an observation.',w.surface==='mini'?'Place the leads to simulate an inspection. This practice board has no electrical sensing or lamp link.':'Place the leads and simulate a scan, or attach a compatible survey. No component is marked present just because it appears in the source.')}
+ <div class="dg-actions">${btn('lab:tab:Assemble','Open assembly','grid','dg-primary')}${canExplore(w.d)?btn('compare:open','Compare predictions','graph','dg-out'):''}${w.surface==='mini'?'':btn('lab:attach','Attach survey','folder','dg-out')}</div></div>`
 }
 
 function stationChart(q,z,narrow=false){
@@ -26839,7 +27304,8 @@ function stationSide(u,ctx){
     ${canExplore(w.d)&&!waiting&&q.tab==='Assemble'?btn('compare:open','Try a value','tune','dg-out'):''}
     ${designerTransfers(u,w)}</div>
     ${counts}
-    <details><summary>Physical fit limits</summary><p>The proposed 60-light guide targets 0.38–0.56 mm round leads. Confirm lead diameter and spacing separately. Lamps indicate planned positions. The guide alone cannot establish contact.</p></details>`
+    ${boardSwitch(u,q)}
+    <details><summary>Physical fit limits</summary><p>${w.surface==='mini'?'The mini board model uses a 2.54 mm pitch. Check your own socket grip, strip orientation and part spacing. The lower bank is separate. No hardware is connected.':'The proposed 60-light guide targets 0.38–0.56 mm round leads. Confirm lead diameter and spacing separately. Lamps indicate planned positions. The guide alone cannot establish contact.'}</p></details>`
     if(waiting)return `<div class="lb-callout"><h3>Fresh evidence needed</h3><p>Keep the board unpowered. A file for an earlier revision cannot certify the change.</p></div>`
     if(!facts.current)return btn('lab:tab:Assemble','Place components','grid','dg-primary')
     if(q.tab==='Tester')return meterSide(ctx)
@@ -26882,7 +27348,7 @@ function labProjectList(u){
     ${user.length?line('This session')+toolList(user.map(q=>[q.title,'lab:resume:'+q.key,'clock','Revision '+q.core.w.rev]).reverse()):''}
     ${currentLab(u)?.demo?btn('lab:restart','Restart this replay','reset','dg-out'):''}
     ${line('Simulated inspections')}${toolList(replays.map(([k,name,note])=>[name,'lab:launch:'+k,'graph',note]))}
-    ${line('Start with a circuit')}${toolList(samples.map(([k,name,note])=>[name,'lab:launch:'+k,'grid',note]))}`
+    ${line('Start with a circuit')}${toolList([['Mini breadboard','lab:launch:mini','grid','170 holes · manual practice']])}${toolList(samples.map(([k,name,note])=>[name,'lab:launch:'+k,'grid',note]))}`
 }
 function labFiles(ctx){
  const {q,w,facts,waiting}=ctx
@@ -26914,7 +27380,7 @@ function stationLayout(u){
  }
  const body=({Plan:planSheet,Assemble:assemblySheet,Inspect:evidenceSheet,Signals:stationSignals,Tester:testerSheet,History:stationHistory})[q.tab](ctx)
  const lamps=q.tab==='Assemble'&&lampState(u).eligible?(u.lightState?btn('light:stop',u.lightState==='linked'?'Stop lights':'Cancel link','x','dg-out'):btn('lights','Hole lights','aperture','dg-out')):''
- const actions=btn('lab:drawer','Circuits','grid','dg-light')+lamps+(!q.demo&&!waiting?btn('lab:attach','Attach survey','attach','dg-light'):'')
+ const actions=btn('lab:drawer','Circuits','grid','dg-light')+lamps+(!q.demo&&!waiting&&w.surface!=='mini'?btn('lab:attach','Attach survey','attach','dg-light'):'')
  return `<div class="dg-shell lb-shell">${labHeader(u,ctx)}
  <div class="dg-split"><main class="dg-center" aria-label="Circuit bench">
    <div class="lb-title">${actions}<span class="dg-grow"></span><span class="lb-tag">${esc(state)}</span></div>
@@ -27137,6 +27603,7 @@ function confirmImport(u){
     u.notice='Opened a local project. Run a fresh review.'
  }else if(q.kind==='csv'){
     commitDrive(u,q.raw,q.name)
+    if(Number.isInteger(q.pulseIndex)){setAtF(f,q.pulseIndex);u.scope='volts';u.top=true}
  }else{
     goF(f,'open');f.text=q.raw;f.node='';f.filename=q.name;f.offer=null
     u.s.alert='';u.s.note='File read. Check and open the contents to continue.'
@@ -27285,6 +27752,7 @@ function action(u,id,arg){
  if(u.modal==='parallel'&&(op==='close'||op==='escape'))u.split=null
  if(op==='capture')return captureAction(u,x,id.split(':').slice(2).join(':'))
  if(op==='events')return traceAdjust(u,x,y)
+ if(op==='pulse')return pulseAction(u,x,y)
  if(op==='follow')return followDecision(u,x,y)
  if(op==='compare')return experimentOp(u,x,y)
  if(u.modal==='experiment'&&(op==='escape'||op==='close'))return experimentOp(u,'back')
@@ -27301,7 +27769,7 @@ function action(u,id,arg){
     throw Error('Finish the virtual wiring to run the model.')
  }
  if(['tests','add-test','test-limit','remove-test','restore-test','inspect-test'].includes(op))return testAction(u,op,x)
- if(Object.hasOwn(drawers,op)&&!['sequence','signals','shifts','decision','captureMap','parallel','arrange'].includes(op)){
+ if(Object.hasOwn(drawers,op)&&!['sequence','signals','shifts','decision','captureMap','parallel','arrange','pulse'].includes(op)){
     u.modal=op
     if(op==='new')u.idea=''
     if(op==='tools')u.search=''
@@ -27476,7 +27944,7 @@ function attach(s,el,bridge,classic,callbacks){
  const u=fresh(s)
  const hash=(window.location?.hash||'').slice(1)
  const ids=new Map(presetsF.map(p=>['project-'+p[0],p[0]]))
- let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital','explain','parallel'].includes(hash)
+ let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital','explain','pulse','parallel','mini'].includes(hash)
  let showing='',gesture=null,sceneFrame=0,clock=null,runningFrame=0,initial=null
  let returnFocus=null,lastFile=0,noticeTimer,painted=null,pointerClick=false,afterClick=0
  const lamps=bindLights(u,()=>visible,()=>immediate())
@@ -27576,12 +28044,14 @@ function attach(s,el,bridge,classic,callbacks){
     if(u.modal==='tools')searchTools()
     if(showing)for(const child of all('.dg-head,.dg-split,.dg-foot'))child.inert=true
     if(showing!==activeModal){
-       if(showing)($('.hs-dialog')||$('.ar-choices [aria-pressed="true"]')||$('.im-drop button')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
+       if(showing)($('.hs-dialog')||$('.pu-lanes [aria-pressed="true"]')||$('.ar-choices [aria-pressed="true"]')||$('.im-drop button')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
        else if(!focusBy(returnFocus))$('nav [aria-current]')?.focus({preventScroll:true})
     }else if(u.modal==='experiment'&&key?.key==='a/compare:separate'&&u.comparison?.separation){
        $('.cg-answer')?.focus({preventScroll:true})
     }else if(u.modal==='experiment'&&key?.key==='a/compare:unpick'){
        $('.cg-find')?.focus({preventScroll:true})
+    }else if(u.modal==='pulse'&&key?.key==='a/pulse:test'){
+       $('.pu-keep button')?.focus({preventScroll:true})
     }else if(u.modal==='decision'&&key?.key==='a/follow:remaining'){
        $('.ds-head')?.focus({preventScroll:true})
     }else if(u.compact&&u.drawer&&!prevDrawer&&!u.lab?.active){
@@ -27731,6 +28201,9 @@ function attach(s,el,bridge,classic,callbacks){
        const last=u.chat.at(-1)
        if(u.trial&&proposal!==u.trial)announce('Change ready to review. '+u.trial.label+'. Apply or discard it in Guide.')
        else if(last&&last!==reply&&!last.me)announce(last.text)
+       else if(id.startsWith('pulse:')&&u.modal==='pulse'){
+          announce(id==='pulse:test'?u.notice:pulseSpoken(product(u).d,u.pulse.v))
+       }
        else if(id==='compare:separate'){
           const study=currentSeparation(u,u.comparison),p=study?.selected
           if(study)announce(p?checkTime(p)+'. Gap '+checkValue(p.gap,p)+'.':study.detail)
@@ -27898,6 +28371,16 @@ function attach(s,el,bridge,classic,callbacks){
                 if(control)control.disabled=!enabled
              }
              t.setAttribute('aria-valuetext',eventSpoken(v))
+             return
+          }
+          if(r==='pulse'){
+             const v=pulseAction(u,'set',t.value)
+             $('.pu-dial').innerHTML=pulseControls(f.d,v)
+             $('.pu-read').innerHTML=pulseReadout(f.d,v,u.narrow)
+             const expanded=$('.pu-story details')?.open
+             $('.pu-story').innerHTML=pulseWalk(u)
+             if(expanded)$('.pu-story details').open=true
+             t.setAttribute('aria-valuetext',pulseSpoken(f.d,v))
              return
           }
           if(r==='split'){
@@ -28088,7 +28571,7 @@ function attach(s,el,bridge,classic,callbacks){
  }
  bridge.querySelector('button').onclick=resume
  function route(name,first=false){
-    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital','explain','parallel'].includes(name)&&!ids.has(name))return
+    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital','explain','pulse','parallel','mini'].includes(name)&&!ids.has(name))return
     // Never take an action specified by arbitrary URL text. Changing tabs
     // cannot load a file, authorize a guide, or discard a physical record.
     if(!first){
@@ -28109,7 +28592,9 @@ function attach(s,el,bridge,classic,callbacks){
     if(name==='digital')traceAdjust(u,'project')
     if(name==='parallel')splitAction(u,'example')
     if(name==='explain')followDecision(u,'open')
+    if(name==='pulse')pulseAction(u,'open')
     if(name==='tester')labAction(u,'tester')
+    if(name==='mini')launchStation(u,'mini')
     if(['bench','repair-lab','assembly','ad2'].includes(name))launchStation(u,name==='assembly'?'passive':name==='ad2'?'ad2':'case')
     if(name==='compare'){launchStation(u,'passive');action(u,'compare:open')}
     if(!first){immediate();if(visible)announce(document.title)}
@@ -28123,7 +28608,7 @@ function attach(s,el,bridge,classic,callbacks){
  return {active:()=>visible,redraw,key,tick,read,watch:stream.poll,light:lamps.tick,stop(){lamps.stop();stream.stop();u.running=false;clock=null}}
 }
 
-return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,arrangeValid,outlinePlan,layoutCandidate,anchoredLayoutBG,rangeGap,compareChecks,currentSeparation,splitResponse,splitView,captureMap,timingCounts,stripContext,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
+return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,arrangeValid,outlinePlan,layoutCandidate,anchoredLayoutBG,rangeGap,compareChecks,currentSeparation,splitResponse,splitView,captureMap,timingCounts,stripContext,pulseEdge,pulseResult,pulseRows,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
 })()
 
 function mountD(){

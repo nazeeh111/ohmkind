@@ -52,6 +52,7 @@ function confirmImport(u){
     u.notice='Opened a local project. Run a fresh review.'
  }else if(q.kind==='csv'){
     commitDrive(u,q.raw,q.name)
+    if(Number.isInteger(q.pulseIndex)){setAtF(f,q.pulseIndex);u.scope='volts';u.top=true}
  }else{
     goF(f,'open');f.text=q.raw;f.node='';f.filename=q.name;f.offer=null
     u.s.alert='';u.s.note='File read. Check and open the contents to continue.'
@@ -200,6 +201,7 @@ function action(u,id,arg){
  if(u.modal==='parallel'&&(op==='close'||op==='escape'))u.split=null
  if(op==='capture')return captureAction(u,x,id.split(':').slice(2).join(':'))
  if(op==='events')return traceAdjust(u,x,y)
+ if(op==='pulse')return pulseAction(u,x,y)
  if(op==='follow')return followDecision(u,x,y)
  if(op==='compare')return experimentOp(u,x,y)
  if(u.modal==='experiment'&&(op==='escape'||op==='close'))return experimentOp(u,'back')
@@ -216,7 +218,7 @@ function action(u,id,arg){
     throw Error('Finish the virtual wiring to run the model.')
  }
  if(['tests','add-test','test-limit','remove-test','restore-test','inspect-test'].includes(op))return testAction(u,op,x)
- if(Object.hasOwn(drawers,op)&&!['sequence','signals','shifts','decision','captureMap','parallel','arrange'].includes(op)){
+ if(Object.hasOwn(drawers,op)&&!['sequence','signals','shifts','decision','captureMap','parallel','arrange','pulse'].includes(op)){
     u.modal=op
     if(op==='new')u.idea=''
     if(op==='tools')u.search=''

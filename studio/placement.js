@@ -60,6 +60,26 @@ function anchoredLayoutBG(design,anchors,variant=0,prior=null){
  requireBG(entries.every(([k,h])=>map[k]===h)&&provePlan(design,map),conflict)
  return {...proposal,map}
 }
+// Screen a free hole against the projected paths of other parts and
+// jumpers. Use the board pitch for distance, not the illustration scale.
+// The 1.45 mm planning margin is also used by the layout comparison. No
+// package dimensions, tip size or allowable clearances are inferred.
+function spanScreenBG(w,layout){
+ const sx=w.surface==='mini'?2.54:5.08
+ const xy=h=>[column(h)*sx,rowOf(h)*2.54]
+ const edges=w.plan.pieces.filter(p=>['R','C','L','W'].includes(p.kind)).map(p=>{
+    const [a,b]=pinsOf(p),[x,y]=xy(layout[a]),[u,v]=xy(layout[b])
+    return {x,y,dx:u-x,dy:v-y,n:(u-x)**2+(v-y)**2}
+ })
+ return h=>{
+   const [x,y]=xy(h)
+   return edges.some(e=>{
+      if(!e.n)return true
+      const t=((x-e.x)*e.dx+(y-e.y)*e.dy)/e.n
+      return t>0&&t<1&&Math.hypot(x-e.x-t*e.dx,y-e.y-t*e.dy)<1.45
+   })
+ }
+}
 function adapt(design,seen,prior){
  const placed=Object.fromEntries(Object.entries(seen).filter(([,site])=>site))
  if(Object.entries(placed).every(([key,site])=>prior.map[key]===site))return prior

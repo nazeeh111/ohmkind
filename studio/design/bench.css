@@ -109,6 +109,9 @@
 .lb-board .lb-map{width:min(99%,max(460px,73vh),854px);aspect-ratio:734/343;margin:10px auto}
 .lb-assembly .lb-map{width:min(100%,max(530px,84vh),925px)}
 .lb-caption{justify-content:space-between;font-size:12px;color:#b2c1cf}
+.mb-bank{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;color:#173f36;font-size:13px;line-height:1.4;margin-top:10px}
+.mb-bank b{font-weight:620}
+.bdg .lb-work .mb-fit{color:#ffce89;font-size:13px;line-height:1.55;margin-top:10px}
 .lb-shape{height:clamp(225px,43vh,540px);position:relative}
 .lb-work{max-width:960px;padding-top:18px}
 .lb-work h3{font-size:20px}

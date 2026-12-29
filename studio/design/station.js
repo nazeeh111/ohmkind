@@ -46,11 +46,70 @@ function newStation(key,core,title,demo='',tab='Plan'){
    mode:'step',index:19,net:'',viz:'pins',suppress:false,
    angle:{yaw:-17,tilt:51,zoom:1.045},received:null}
 }
+// A mini breadboard uses the first twelve five-hole strips of one bank.
+// It has no connection to the guide serial port or any survey attachment.
+// Switching surfaces creates a separate workspace with no placed parts.
+function boardCopyReady(u,q){
+ const w=q?.core.w
+ return !!(u.lab?.active&&q===currentLab(u)&&w&&!q.demo&&!w.readOnly&&!w.waitingE&&
+    !u.lightState&&!u.s.live&&!q.core.live&&!q.core.camera?.running&&provePlan(w.d,w.plan.map))
+}
+function miniWorkspace(core,stage,key,title){
+ const w=stage.w
+ requireBG(!Object.keys(w.placed).length&&!w.report&&!w.evidence&&!w.readOnly&&!w.waitingE,
+    'Start a separate, empty practice board.')
+ requireBG(new Set(Object.values(w.plan.map).map(column)).size>=2,'The mini board needs at least two strips.')
+ w.surface='mini'
+ distributeD(w,true)
+ requireBG(provePlan(w.d,w.plan.map),'The separated strips changed the circuit.')
+ startBenchE(core,stage)
+ const q=newStation(key,core,title,'','Assemble')
+ q.scene=true
+ return q
+}
+function otherBoard(u){
+ const q=currentLab(u)
+ requireBG(boardCopyReady(u,q),'Use an editable plan with the guide disconnected.')
+ const root=contextLab(u),w=q.core.w,mini=w.surface==='mini'
+ const saved=root.states.get(q.otherKey)
+ if(saved&&saved.otherKey===q.key&&saved.core.w.d.normalized===w.d.normalized&&saved.core.w.d.out===w.d.out){
+    u.arrange=null
+    return openStation(u,saved)
+ }
+ const s=createE(),stage=initial(),key='stage-'+(root.seq+1)
+ // Keep the original design, including explicit polarity and synthesized
+ // jumper requirements. Never copy placements, identity or measurements.
+ enter(stage,makeProject(clone(w.d)))
+ let next
+ if(mini){
+    stage.w.surface='guide'
+    startBenchE(s,stage)
+    next=newStation(key,s,q.title.replace(/ · Mini$/,'')+' · Guide','','Assemble')
+ }else next=miniWorkspace(s,stage,key,q.title.replace(/ · Guide$/,'')+' · Mini')
+ requireBG(provePlan(next.core.w.d,next.core.w.plan.map)&&next.core.w.d.normalized===w.d.normalized&&
+    next.core.w.d.out===w.d.out,'The new surface changed the planned circuit.')
+ next.otherKey=q.key;q.otherKey=key
+ u.arrange=null;root.seq++
+ openStation(u,next)
+ u.notice='Opened a separate layout. The earlier board is still available in Circuits.'
+}
+function boardSwitch(u,q){
+ if(!boardCopyReady(u,q))return ''
+ const mini=q.core.w.surface==='mini'
+ const saved=u.lab.states.has(q.otherKey)
+ const title=(saved?'Return to ':'Try a ')+(mini?'guide board':'mini board')
+ return btn('lab:surface',title,'grid','dg-light',false,saved?'Open the earlier layout':'Start a separate layout without moving any placed leads')
+}
 function launchStation(u,name){
  const root=contextLab(u)
  if(!name&&currentLab(u))return openStation(u,currentLab(u))
  name=name||'case'
  if(root.states.has(name))return openStation(u,root.states.get(name))
+ if(name==='mini'){
+    const s=createE(),stage=initial()
+    openFileD(stage,benchFixtures.passive,'passive.asc','out')
+    openStation(u,miniWorkspace(s,stage,'mini','RC filter · Mini'));return
+ }
  const s=createE(),entry=replays.find(p=>p[0]===name)
  if(entry){
     if(name==='case')beginCaseF(s)
@@ -85,6 +144,7 @@ function stationFromDesign(u){
 }
 function startLabImport(u,attach=false){
  const root=contextLab(u)
+ requireBG(!attach||currentLab(u)?.core.w.surface!=='mini','Mini breadboards support manual practice only. Open a survey separately.')
  root.attachment=attach
  u.issue=null;u.imported=null;u.paste='';u.outNode='';u.modal='open'
 }
@@ -101,7 +161,7 @@ function prepareCircuit(u,raw,name,data=null){
  const root=contextLab(u),q=currentLab(u)
  const bind=root.attachment
  if(bind){
-    requireBG(q&&!q.demo&&data?.format==='BenchGuide-D-survey','Attach a converted survey to your own circuit. Examples use only their supplied replays.')
+    requireBG(q&&!q.demo&&q.core.w.surface!=='mini'&&data?.format==='BenchGuide-D-survey','Attach a converted survey to your own circuit. Examples use only their supplied replays.')
     const candidate=inspectIntakeE(q.core,raw)
     checkProjectFloorE(q.core,{w:candidate},false)
     return {kind:'attach',raw,name,identity:attachmentKey(q),candidate}
@@ -131,6 +191,8 @@ function prepareCircuit(u,raw,name,data=null){
     enter(st,candidate)
  }else openFileD(st,raw,name==='Pasted text'?'Pasted circuit.cir':name,u.outNode?.trim()||'')
  requireBG(st.w?.plan&&provePlan(st.w.d,st.w.plan.map),'The intended pin connections could not be preserved.')
+ requireBG(st.w.surface!=='mini'||(!st.w.readOnly&&!st.w.waitingE&&reportedE(st.w)?.origin!=='external'),
+     'Open the observation separately. A mini breadboard has no survey connection.')
  checkProjectFloorE(s,st,false)
  return {kind:'circuit',raw,name,core:s,candidate:st.w,stage:st}
 }
@@ -138,7 +200,7 @@ function confirmCircuit(u,offer){
  const root=contextLab(u)
  if(offer.kind==='attach'){
     const q=offer.existing?root.states.get(offer.existing):currentLab(u)
-    requireBG(attachmentKey(q)===offer.identity,'The bench changed. Review this file again.')
+    requireBG(q&&q.core.w.surface!=='mini'&&attachmentKey(q)===offer.identity,'The bench changed. Review this file again.')
     addSurveyE(q.core,offer.raw)
     q.index=19;q.mode='step';q.net='';q.viz='pins';q.scene=false;q.strip=false
     openStation(u,q,'Inspect')
@@ -277,6 +339,7 @@ function labAction(u,task,arg){
  if(task==='leave'){root.active=false;root.attachment=false;u.drawer=u.focus=false;u.modal='';return}
  if(task==='open'||task==='attach'){startLabImport(u,task==='attach');return}
  if(task==='design'){stationFromDesign(u);return}
+ if(task==='surface'){otherBoard(u);return}
  if(task==='resume'){
     const q=root.states.get(arg)
     requireBG(q,'That project is no longer open.')

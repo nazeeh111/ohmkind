@@ -58,7 +58,7 @@ function signalMenu(u){
  const f=product(u)
  const entries=(u.signals||[]).map((v,i)=>[v,i]).filter(([v])=>v.source.length===f.d.lanes.length&&v.source.every((k,i)=>f.d.lanes[i].id===k))
  return `<p>${f.csv?'Loaded · '+esc(f.csv.label):'No input file loaded.'}</p>
- ${toolList([['Draw a signal','sequence','graph','Build a four-second timing goal.'],['Load CSV','open','folder','Review a normalized input trace.'],['Use example','example-signal','book','A reference delay and release test.'],...entries.map(([v,i])=>[v.label,'signal:'+i,'clock','Earlier signal · '+v.points.length+' rows'])])}
+ ${toolList([['Try a pulse','pulse:open','clock','Find the shortest change that triggers the output.'],['Draw a signal','sequence','graph','Build a four-second timing goal.'],['Load CSV','open','folder','Review a normalized input trace.'],['Use example','example-signal','book','A reference delay and release test.'],...entries.map(([v,i])=>[v.label,'signal:'+i,'clock','Earlier signal · '+v.points.length+' rows'])])}
  <p class="dg-sub">Signals are virtual stimuli. A saved design carries only its selected recording.</p>`
 }
 function shifts(u){

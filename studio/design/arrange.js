@@ -152,7 +152,7 @@ function arrangeValid(u){
  return !!(a&&u.lab?.active&&u.modal==='arrange'&&a.q===q&&layoutReady(q)&&a.stamp===arrangementKey(q))
 }
 function arrangeAction(u,op,arg){
- if(op==='open')return arrangeStart(u)
+ if(op==='open')return arrangeStart(u,currentLab(u)?.minimum||0)
  requireBG(arrangeValid(u),'This plan changed. Reopen layout comparison.')
  const a=u.arrange,q=a.q,w=q.core.w
  if(op==='space'){
@@ -177,6 +177,7 @@ function arrangeAction(u,op,arg){
  remember(w)
  w.plan={...w.plan,map,span:metrics.width}
  w.variant=option.kind==='short'?1:0
+ q.minimum=a.min
  invalidate(w,'Planned positions changed. Inserted leads stayed fixed.')
  const pair=w.plan.keys.filter(k=>pinName(k)===a.focus&&!w.placed[k])
  labFocus(q,pair[0]||pending(w)[0])
@@ -184,26 +185,31 @@ function arrangeAction(u,op,arg){
  u.modal='';u.arrange=null;u.top=true
  u.notice='Layout updated. '+option.changed.length+' suggested holes changed. Undo restores the previous plan.'
 }
-function layoutMap(w,option,focus){
- const W=632,H=284,g=new Canvas(W),map=option.map
+function layoutMap(w,option,focus,small){
+ const map=option.map,columns=Object.values(map).map(column)
+ // Keep every used column on screen. Only empty margins are cropped.
+ const from=small?Math.max(1,Math.min(...columns)-1):1
+ const to=small?Math.min(12,Math.max(...columns)+1):12
+ const W=104+48*(to-from),H=284,g=new Canvas(W)
  const points=Object.fromEntries(w.plan.keys.map(k=>[map[k],k]))
- const at=h=>[53+48*(column(h)-1),67+42*rowOf(h)]
+ const at=h=>[53+48*(column(h)-from),67+42*rowOf(h)]
  const ink='#0b644f',tint='#cae8da',pale='#53696a'
  g.rect(5,12,W-10,266,'#77958c',18)
  g.rect(5,6,W-10,264,'#f4f6ef',18,'#f8fff9',1.6)
  const group=pinsOf(w.plan.pieces.find(t=>t.ref===focus)).map(k=>column(map[k]))
- for(let n=1;n<=12;n++){
+ for(let n=from;n<=to;n++){
     const i=group.includes(n),[x]=at('A'+n)
     g.rect(x-17,46,34,210,i?tint:'#e2e7e1',10,i?'#9ecabc':'#cbd3d0',1)
     if(i)g.rect(x-16,14,32,27,ink,8)
-    g.mid(x,33,n,15,i?'#ffffff':pale,630,true)
+    g.mid(x,27,n,15,i?'#ffffff':pale,630,true)
     g.line(x,66,x,237,i?'#83b09e':'#b2bfbb',3)
  }
  for(const letter of 'ABCDE'){
     const [,y]=at(letter+'1')
-    for(const x of [19,W-19])g.mid(x,y+5,letter,13,pale,600,true)
+    for(const x of [19,W-19])g.mid(x,y,letter,13,pale,600,true)
  }
  for(const h of sockets){
+    if(column(h)<from||column(h)>to)continue
     const [x,y]=at(h)
     g.rect(x-9,y-9,18,19,'#82928f',5,'#fff',1.2)
     g.rect(x-6,y-6,12,13,'#3b4d4b',3)
@@ -221,7 +227,7 @@ function layoutMap(w,option,focus){
     const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2
     if(Math.hypot(a[0]-b[0],a[1]-b[1])>=77&&part.ref.length<=4){
        g.rect(mx-20,my-11,40,22,chosen?ink:'#435f73',5,'#fff',1.5)
-       g.mid(mx,my+5,part.ref,14,'#fff',640,true)
+       g.mid(mx,my,part.ref,14,'#fff',640,true)
     }
  }
  for(const [h,key] of Object.entries(points)){
@@ -232,7 +238,7 @@ function layoutMap(w,option,focus){
     g.circle(x,y,11,placed?c:'#f6fffb',c,2.7)
     if(p.polar||p.kind==='V'||p.kind==='E'){
        const role=p.kind==='E'?String(pinNo(key)+1):(pinNo(key)===0?'+':'−')
-       g.mid(x,y+5,role,15,placed?'#fff':c,680,true)
+       g.mid(x,y,role,15,placed?'#fff':c,680,true)
     }else if(placed)g.circle(x,y,3,'#f4f9ff')
  }
  return stage(g,W,H,'layout-preview')
@@ -268,8 +274,8 @@ function arrangePanel(u){
   <div class="ar-work">
    <div>
     <div class="ar-map">
-       <div><b>Plan preview</b><span>${icon('check',15)} Connections match</span></div>
-       ${layoutMap(w,v,focus)}
+       <div><b>${w.surface==='mini'?'Mini board':'Guide board'}</b><span>${icon('check',15)} Connections match</span></div>
+       ${layoutMap(w,v,focus,u.narrow)}
        <div class="ar-key"><span><i></i> Suggested</span><span><i></i> Fixed · ${locks}</span><span>${esc(focus)} · ${esc(pinsOf(part).map(k=>v.map[k]).join(' to '))}</span></div>
     </div>
     <div class="ar-details">
@@ -286,12 +292,13 @@ function arrangePanel(u){
        <span class="${fits?'':'ar-tight'}">Closest pair · <b>${change('resistor',' mm')}</b>${fits?'':' · too close'}</span>
     </div>`}
     ${pairs([['Columns across',change('width')],['Total span',change('span',' mm')],['Crossings',change('crossings')],['Leads under a span',change('blocked')]])}
-    ${probes?`<p class="ar-probe">Free probe positions<br><b>${esc(probes)}</b></p>`:w.d.canSim&&!w.d.modelOnly?'<p>Three separate probe positions are unavailable.</p>':''}
+    ${probes?`<p class="ar-probe">Suggested probe holes<br><b>${esc(probes)}</b></p>`:w.d.canSim&&!w.d.modelOnly?'<p>No clear set of three probe holes was found.</p>':''}
     <details><summary>How these layouts compare</summary>
       ${m.resistor==null?'':'<p>For a resistor with leads at opposite ends, measure between the intended bends in millimeters. Pick a minimum at least that large for this search. Any removes the spacing limit. The current plan stays visible for comparison.</p>'}
       <p>Total span is the sum of straight distances between planned resistor, capacitor, inductor and jumper terminals. Crossings describe the drawing. A crossing makes no electrical connection.</p>
-      <p>Estimates use ${w.surface==='mini'?'2.54':'5.08'} mm column spacing and 2.54 mm row spacing. The search tries a limited set of swaps. Check body sizes, wire bends and actual clearances separately. Signal interference and physical fit have not been tested.</p>
+      <p>Estimates use ${w.surface==='mini'?'2.54':'5.08'} mm column spacing and 2.54 mm row spacing. The search tries a limited set of swaps. The probe check excludes occupied holes and holes within 1.45 mm of the interior of a straight part or jumper span. Check the body, probe size and bends separately. Signal interference and physical fit have not been tested.</p>
     </details>
+    ${boardSwitch(u,a.q)}
    </div>
   </div>
   <div class="ar-review" role="status">${!fits?'Resistor spacing below '+a.min+' mm. ':''}${total?total+' suggested holes change.':'Current plan.'} ${locks?locks+' fixed.':'No leads placed yet.'} ${esc(focus)} · ${esc(pinsOf(part).map(k=>v.map[k]).join(' and '))}</div>`

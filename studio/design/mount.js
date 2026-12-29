@@ -2,7 +2,7 @@ function attach(s,el,bridge,classic,callbacks){
  const u=fresh(s)
  const hash=(window.location?.hash||'').slice(1)
  const ids=new Map(presetsF.map(p=>['project-'+p[0],p[0]]))
- let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital','explain','parallel'].includes(hash)
+ let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital','explain','pulse','parallel','mini'].includes(hash)
  let showing='',gesture=null,sceneFrame=0,clock=null,runningFrame=0,initial=null
  let returnFocus=null,lastFile=0,noticeTimer,painted=null,pointerClick=false,afterClick=0
  const lamps=bindLights(u,()=>visible,()=>immediate())
@@ -102,12 +102,14 @@ function attach(s,el,bridge,classic,callbacks){
     if(u.modal==='tools')searchTools()
     if(showing)for(const child of all('.dg-head,.dg-split,.dg-foot'))child.inert=true
     if(showing!==activeModal){
-       if(showing)($('.hs-dialog')||$('.ar-choices [aria-pressed="true"]')||$('.im-drop button')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
+       if(showing)($('.hs-dialog')||$('.pu-lanes [aria-pressed="true"]')||$('.ar-choices [aria-pressed="true"]')||$('.im-drop button')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
        else if(!focusBy(returnFocus))$('nav [aria-current]')?.focus({preventScroll:true})
     }else if(u.modal==='experiment'&&key?.key==='a/compare:separate'&&u.comparison?.separation){
        $('.cg-answer')?.focus({preventScroll:true})
     }else if(u.modal==='experiment'&&key?.key==='a/compare:unpick'){
        $('.cg-find')?.focus({preventScroll:true})
+    }else if(u.modal==='pulse'&&key?.key==='a/pulse:test'){
+       $('.pu-keep button')?.focus({preventScroll:true})
     }else if(u.modal==='decision'&&key?.key==='a/follow:remaining'){
        $('.ds-head')?.focus({preventScroll:true})
     }else if(u.compact&&u.drawer&&!prevDrawer&&!u.lab?.active){
@@ -257,6 +259,9 @@ function attach(s,el,bridge,classic,callbacks){
        const last=u.chat.at(-1)
        if(u.trial&&proposal!==u.trial)announce('Change ready to review. '+u.trial.label+'. Apply or discard it in Guide.')
        else if(last&&last!==reply&&!last.me)announce(last.text)
+       else if(id.startsWith('pulse:')&&u.modal==='pulse'){
+          announce(id==='pulse:test'?u.notice:pulseSpoken(product(u).d,u.pulse.v))
+       }
        else if(id==='compare:separate'){
           const study=currentSeparation(u,u.comparison),p=study?.selected
           if(study)announce(p?checkTime(p)+'. Gap '+checkValue(p.gap,p)+'.':study.detail)
@@ -424,6 +429,16 @@ function attach(s,el,bridge,classic,callbacks){
                 if(control)control.disabled=!enabled
              }
              t.setAttribute('aria-valuetext',eventSpoken(v))
+             return
+          }
+          if(r==='pulse'){
+             const v=pulseAction(u,'set',t.value)
+             $('.pu-dial').innerHTML=pulseControls(f.d,v)
+             $('.pu-read').innerHTML=pulseReadout(f.d,v,u.narrow)
+             const expanded=$('.pu-story details')?.open
+             $('.pu-story').innerHTML=pulseWalk(u)
+             if(expanded)$('.pu-story details').open=true
+             t.setAttribute('aria-valuetext',pulseSpoken(f.d,v))
              return
           }
           if(r==='split'){
@@ -614,7 +629,7 @@ function attach(s,el,bridge,classic,callbacks){
  }
  bridge.querySelector('button').onclick=resume
  function route(name,first=false){
-    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital','explain','parallel'].includes(name)&&!ids.has(name))return
+    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital','explain','pulse','parallel','mini'].includes(name)&&!ids.has(name))return
     // Never take an action specified by arbitrary URL text. Changing tabs
     // cannot load a file, authorize a guide, or discard a physical record.
     if(!first){
@@ -635,7 +650,9 @@ function attach(s,el,bridge,classic,callbacks){
     if(name==='digital')traceAdjust(u,'project')
     if(name==='parallel')splitAction(u,'example')
     if(name==='explain')followDecision(u,'open')
+    if(name==='pulse')pulseAction(u,'open')
     if(name==='tester')labAction(u,'tester')
+    if(name==='mini')launchStation(u,'mini')
     if(['bench','repair-lab','assembly','ad2'].includes(name))launchStation(u,name==='assembly'?'passive':name==='ad2'?'ad2':'case')
     if(name==='compare'){launchStation(u,'passive');action(u,'compare:open')}
     if(!first){immediate();if(visible)announce(document.title)}

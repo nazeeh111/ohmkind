@@ -1,6 +1,6 @@
 {
   "application": "BenchGuide",
-  "sha256": "2a8d162ae35908b6dc02913b5a258310a0963cce31f59913d605c14837b758dd",
+  "sha256": "913e15691c05334018fe476139544b6ae2c42ef4cda8ffbfc4d9c9da2541984f",
   "hardware": false,
   "participants": 0,
   "evaluation": "Reuse of locked synthetic observations and simulated examples only.",
@@ -51,7 +51,7 @@
     ]
   },
   "replay": {
-    "program": "2a8d162ae35908b6dc02913b5a258310a0963cce31f59913d605c14837b758dd",
+    "program": "913e15691c05334018fe476139544b6ae2c42ef4cda8ffbfc4d9c9da2541984f",
     "source": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
     "synthetic": true,
     "participants": 0,
@@ -66,8 +66,8 @@
     "repairHistories": 84,
     "attempts": 96,
     "timing": "All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.",
-    "p50ms": 0.669,
-    "p95ms": 211.376
+    "p50ms": 0.97,
+    "p95ms": 337.814
   },
   "archive": {
     "archiveSHA256": "c2f39cd6d31943c5ca65d5e175b154b63332edbd799b08d0419bf7b4ca8087c0",
@@ -254,8 +254,8 @@
     "physical": false
   },
   "startup": {
-    "coreBytes": 1905026,
-    "offlineBytes": 14704587,
+    "coreBytes": 1933119,
+    "offlineBytes": 14732680,
     "unchangedImages": 181,
     "requestedImages": 2
   },
@@ -291,8 +291,8 @@
     "physical": false
   },
   "interaction": {
-    "presses": 216,
-    "announcements": 23,
+    "presses": 255,
+    "announcements": 26,
     "widths": [
       320,
       390,
@@ -889,7 +889,7 @@
     "original": "25f19b4d98aa0ac6ef783aca51c4906a1b2895d5f34f6ed21ffd6ead0b845359",
     "participants": 0,
     "physical": false,
-    "program": "2a8d162ae35908b6dc02913b5a258310a0963cce31f59913d605c14837b758dd",
+    "program": "913e15691c05334018fe476139544b6ae2c42ef4cda8ffbfc4d9c9da2541984f",
     "scores": {
       "active": {
         "accuracy": 1.0,
@@ -1045,6 +1045,30 @@
     "spacingChecks": 24,
     "targets": 20,
     "reversed": 9,
+    "hardware": false
+  },
+  "mini": {
+    "copied": 4,
+    "saved": 4,
+    "refused": 6,
+    "shown": [
+      "C5",
+      "A7",
+      "C6"
+    ],
+    "physical": false
+  },
+  "pulse": {
+    "referenceTicks": 482800,
+    "worstVolts": 1.0103029524088925e-14,
+    "lanes": 12,
+    "widths": 3646,
+    "ticks": 1458400,
+    "corners": 1112,
+    "transfers": 2,
+    "trialWait": 160,
+    "nominalActivations": 0,
+    "endpointActivations": 8,
     "hardware": false
   }
 }

@@ -164,6 +164,9 @@ function talk(u,text){
     if(/^(?:show |open )?(?:logic analyzer|logic analyser|logic trace|vcd|digital timing)\??$/.test(s)){
        traceAdjust(u,'project');return
     }
+    if(/^(?:how (?:does (?:it|this|the timer|the circuit) work|long is long enough)|(?:try |test |show |open )?(?:a )?(?:short )?(?:pulse|flicker|pulse test))\??$/.test(s)){
+       pulseAction(u,'open');return
+    }
     if(/^(?:draw|sketch|draw a circuit|draw a schematic|sketch a circuit)$/.test(s)){u.modal='sketch';return}
     if(/^(?:help|what can you do|examples|commands)\??$/.test(s)){
        say(u,'Try “A fan when temperature is above 28 °C”, “C1 to 470 nF”, “wait 200 ms”, “move R1 right”, “why C2?” or “show costs”. I use local rules. You review every design change.',hints);return
