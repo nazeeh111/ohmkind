@@ -51,6 +51,9 @@ def verify(native=False, parent=False):
     execute([*PY,'studio/build.py','--check'])
     execute([*PY,'revd/checks/handoff.py'])
     execute([*PY,'reve/checks/sdk_pair.py'])
+    stream = json.loads(execute([*PY,'studio/checks/stream.py']))
+    require(stream == checks['stream'] and not stream['hardwarePermit'] and not stream['realTime'],
+            'Simulated station feedback changed')
     reference = json.loads(execute([*PY,'studio/checks/ngspice.py']))
     report = checks['ngspice']
     def same_study(run):

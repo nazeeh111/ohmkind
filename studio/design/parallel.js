@@ -5,18 +5,29 @@ function canSplit(w,fit){
  const reading=w.evidence?.readings?.[fit.ref]
  return finite(reading)&&reading>0&&reading<fit.range[0]&&fit.range[0]<=fit.estimate&&fit.estimate<=fit.range[1]
 }
+function splitInputs(w,fit,pair){
+ if(!pair||!canSplit(w,fit))return null
+ const {r,c}=partsE(w.d)
+ const reading=w.evidence.readings[c.ref],resistance=w.evidence.readings[r.ref]
+ const match=p=>{
+    const actual=w.report.graph.parts[p.ref]
+    return actual?.kind===p.kind&&actual.value===w.evidence.readings[p.ref]
+ }
+ if(!match(r)||!match(c))return null
+ const point=pair.lanes[1].members.find(p=>pinName(p.pin)===c.ref)
+ if(!point)return null
+ return {r,c,point,reading,resistance}
+}
 function splitResponse(w,share=100,omit=false){
  if(!w?.report?.graph||w.waitingE||!w.evidence?.capture||!Number.isInteger(share)||share<0||share>100||typeof omit!=='boolean')return null
- if(diagnosticMetrics(w).status!=='outside'||!captureMap(w))return null
+ // captureMap checks the current metrics and both channel identities.
+ if(!Object.values(w.report.checks||{}).some(t=>t?.pass===false))return null
+ const pair=captureMap(w)
+ if(!pair)return null
  const fit=equivalentShuntE(w)
- if(!canSplit(w,fit))return null
- const {r,c}=partsE(w.d),observed=measuredCircuit(w)
- const reading=w.evidence.readings[c.ref],resistance=w.evidence.readings[r.ref]
- const match=p=>observed?.parts.find(t=>t.ref===p.ref&&t.kind===p.kind)?.value===w.evidence.readings[p.ref]
- if(!match(r)||!match(c))return null
- const output=mapNets(w.d.parts,w.report.graph.nodes)?.get(w.d.out)
- const point=[...observed.pins.values()].find(p=>p.ref===c.ref&&p.node===output)
- if(!point)return null
+ const picked=splitInputs(w,fit,pair)
+ if(!picked)return null
+ const {r,c,point,reading,resistance}=picked
  const raw=reportedE(w),total=fit.estimate
  const part=share===100?reading:total-(total-reading)*share/100
  const extra=total-part
@@ -31,15 +42,15 @@ function splitResponse(w,share=100,omit=false){
    Math.abs(k==='phase'?radDiff(v,base[k][j]):v-base[k][j])))]))
  const vsSingle=differences(single),vsRecord=differences(record)
  if(![...Object.values(vsSingle),...Object.values(vsRecord)].every(finite))return null
- return {revision:w.rev,origin:raw.origin,dt:raw.dt,hz:tones.slice(),ref:c.ref,lead:point.lead,
+ return {revision:w.rev,origin:raw.origin,dt:raw.dt,hz:tones.slice(),ref:c.ref,lead:point.pin,
    site:point.site,reading,resistance,load:{...raw.load},total,range:fit.range,part,extra,
    share,omit,result,single,record,designStep:w.report.model.nominal.step.slice(),vsSingle,vsRecord}
 }
-function splitView(u){
+function splitView(u,share=u.split?.share,omit=u.split?.omit){
  const q=currentLab(u),t=u.split,w=q?.core.w
  if(!u.lab?.active||u.modal!=='parallel'||!w||!t||t.board!==w||t.rev!==w.rev||
     t.raw!==reportedE(w)||t.id!==w.evidence?.capture?.id)return null
- return splitResponse(w,t.share,t.omit)
+ return splitResponse(w,share,omit)
 }
 function splitAction(u,op,value){
  if(op==='example'){
@@ -58,13 +69,18 @@ function splitAction(u,op,value){
     u.split={board:w,rev:w.rev,raw:reportedE(w),id:w.evidence.capture.id,share:100,omit:false}
     u.modal='parallel';u.running=false;return
  }
- const v=splitView(u)
- requireBG(v,'The comparison has expired. Open a current inspection.')
+ const expired='The comparison has expired. Open a current inspection.'
  if(op==='share'){
     const n=Number(value)
     requireBG(/^\d{1,3}$/.test(String(value))&&Number.isInteger(n)&&n>=0&&n<=100,'Choose how much to move into the extra path.')
+    const next=splitView(u,n,false)
+    requireBG(next,expired)
     u.split.share=n;u.split.omit=false
- }else if(op==='omit'){
+    return next
+ }
+ const v=splitView(u)
+ requireBG(v,expired)
+ if(op==='omit'){
     requireBG(v.extra>0,'Move some capacitance to the extra path first.')
     u.split.omit=!v.omit
  }else if(op==='pin'){

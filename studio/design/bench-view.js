@@ -301,7 +301,7 @@ function stationSignals(ctx){
  if(waiting)return pendingSheet(ctx)
  if(!facts.current)return absentSheet(ctx)
  if(!facts.signals)return `<div class="lb-empty">${icon('warn',36)}${lead('Signal comparison withheld','Resolve the connection, identity and polarity checks first. No usable current response is available.')}${btn('lab:tab:Inspect','Check the leads','left','dg-primary')}</div>`
- const z=prepareSignals(q),stats=diagnosticMetrics(w)
+ const z=prepareSignals(q),stats=ctx.metrics||{}
  if(!z||facts.timed&&stats.status==='unavailable')return `<div class="lb-empty">${lead('Incomplete acquisition',stats.reason||'This capture cannot be compared.')}</div>`
  const r=w.report,load=raw.load,metric=stats[q.mode],c=raw.capture
  const tags=Object.entries(r.checks).map(([k,t])=>`<span class="${t.pass?'ok':'bad'}">${icon(t.pass?'check':'x',15)}${esc(checkLabelE[k])}</span>`).join('')
@@ -313,9 +313,9 @@ function stationSignals(ctx){
     summary.push(['63% step · model',fmt(stats.crossingSeconds.predicted)],['63% step · record',fmt(stats.crossingSeconds.recorded)])
  }
  return `<div class="lb-paper"><div class="lb-chart-head">${line('Response · r'+w.rev,'graph')}
-    ${facts.timed&&captureMap(w)?btn('capture:open','Capture map','clock','dg-out cq-access'):''}
+    ${ctx.map?btn('capture:open','Capture map','clock','dg-out cq-access'):''}
     <div class="dg-seg">${[['step','Step'],['db','Gain'],['phase','Phase']].map(([k,n])=>btn('lab:plot:'+k,n,'',on(q.mode===k))).join('')}</div></div>
-   <div class="lb-checks">${tags}${stats.status==='outside'&&splitResponse(w)?btn('split:open','Why two circuits fit','patch','dg-out sp-open'):''}</div>
+   <div class="lb-checks">${tags}${ctx.splittable?btn('split:open','Why two circuits fit','patch','dg-out sp-open'):''}</div>
    ${stationChart(q,z,ctx.narrow)}
    ${bar(pairs(summary),metric?btn('lab:peak','Peak difference','aperture','dg-out'):'')}
    <div class="lb-load"><h3>${facts.timed?'Acquisition timing':'Simulation timing'}</h3><p>${esc(timing)}</p>
@@ -379,15 +379,14 @@ function stationSide(u,ctx){
        title='The lead is fixed. The output is slow.'
        why='All six contacts pass. Steady voltage also passes, but the output rises too slowly. Compare the part reading with the total capacitance seen by the circuit.'
     }
-    const metrics=facts.timed?diagnosticMetrics(w):null
-    const estimate=metrics?.status==='outside'&&facts.matched?equivalentShuntE(w):null
+    const {estimate}=ctx
     const change=q.demo?facts.accepted?(q.tab==='History'?btn('lab:tab:Signals','Compare the signals','graph','dg-primary'):btn('lab:tab:History','See repair history','clock','dg-primary')):btn('lab:edited',q.demo==='case'&&w.rev===6?'Replay reseating R1':'Replay board edit','repair','dg-primary'):
        w.readOnly?btn('lab:edited','Board changed','edit','dg-out'):btn('lab:tab:Assemble','Edit layout','grid','dg-out')
     const fit=estimate?.status==='equivalent'?`<div class="lb-hypothesis"><h3>Equivalent capacitance</h3>
        <strong>${esc(si(estimate.estimate,'F',3))}</strong><p>${esc(si(estimate.range[0],'F',3))} to ${esc(si(estimate.range[1],'F',3))} · design ${esc(si(estimate.design,'F',3))}</p>
        ${pairs([['Part reading',si(w.evidence.readings[estimate.ref],'F',4)],['Tones used',estimate.rows.length+' / 7'],['Peak step residual',si(estimate.peakError,'V',3)]])}
        <small>The frequency response behaves like this much total capacitance. A parallel path can look identical. Confirm the component independently.</small>
-       ${q.tab!=='Signals'&&canSplit(w,estimate)&&splitResponse(w)?btn('split:open','Why two circuits fit','patch','dg-out sp-open'):''}</div>`:''
+       ${q.tab!=='Signals'&&ctx.splittable?btn('split:open','Why two circuits fit','patch','dg-out sp-open'):''}</div>`:''
     const resolved=w.report.assignment?.status!=='unresolved'&&!w.report.graph.unresolved?.[part.ref]
     const actual=resolved?w.report.graph.status[key]:null
     const focus=!actual?'No contact reading':!finite(actual.r)?actual.state:finite(actual.u)?(round(actual.r,3)+' ± '+round(actual.u,3)+' Ω'):si(actual.r,'Ω',3)
@@ -433,6 +432,14 @@ function smallBenchHelp(ctx){
 }
 function stationLayout(u){
  const q=currentLab(u),ctx={...assessedLab(q),narrow:u.narrow},{w,state,facts,waiting,physical}=ctx
+ // These derived values live only for this render. Each edit or incoming
+ // observation starts from a new context. Actions revalidate independently.
+ if(facts.timed&&!waiting&&q.tab!=='Tester'){
+    ctx.metrics=diagnosticMetrics(w)
+    if(ctx.metrics.status==='outside'&&facts.matched)ctx.estimate=equivalentShuntE(w)
+    if(q.tab==='Signals'||canSplit(w,ctx.estimate))ctx.map=captureMap(w)
+    ctx.splittable=!!splitInputs(w,ctx.estimate,ctx.map)
+ }
  const body=({Plan:planSheet,Assemble:assemblySheet,Inspect:evidenceSheet,Signals:stationSignals,Tester:testerSheet,History:stationHistory})[q.tab](ctx)
  const lamps=q.tab==='Assemble'&&lampState(u).eligible?(u.lightState?btn('light:stop',u.lightState==='linked'?'Stop lights':'Cancel link','x','dg-out'):btn('lights','Hole lights','aperture','dg-out')):''
  const actions=btn('lab:drawer','Circuits','grid','dg-light')+lamps+(!q.demo&&!waiting?btn('lab:attach','Attach survey','attach','dg-light'):'')

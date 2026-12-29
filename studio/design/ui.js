@@ -95,6 +95,11 @@ function tree(u){
  ${btn('practice','Breadboard','grid','dg-flat')}</aside>`
 }
 function render(u){
+ // A separate input screen never renders the project underneath. Leave its
+ // state alone until the staged file is confirmed.
+ if(u.modal==='open'||u.modal==='reviewFile'){
+    return `<div class="dg-shell im-space">${dialog(u)}${u.error?`<div class="dg-toast dg-warn" role="alert"><div>${esc(u.error)}</div>${mini('close-toast','x','Dismiss message')}</div>`:''}</div>`
+ }
  if(u.modal==='start')return `<div class="dg-shell">${dialog(u)}${u.error?`<div class="dg-toast dg-warn" role="alert"><div>${esc(u.error)}</div>${mini('close-toast','x','Dismiss message')}</div>`:''}</div>`
  if(u.lab?.active)return stationLayout(u)
  const name=product(u).d.name

@@ -23,16 +23,16 @@ function tableDevice(u){
    }
    loadDriveF(f,text.join('\n')+'\n','Plant alarm experiment')
    setAtF(f,149)
- }else exampleBG(f)
+ }
  return temp
 }
 function homeStudy(u,id){
- const temp=tableDevice(u)
+ const temp=id==='device'?tableDevice(u):fresh(createF('fern'))
  if(id==='device'){
     temp.width=900;temp.height=452;temp.pose=u.overhead?{yaw:0,tilt:85,zoom:1.04}:{yaw:-17,tilt:51,zoom:1.10}
     const f=product(temp),q=pointNowF(f)
     stateBG(f).labels=false
-    return {temp,art:artwork(temp),state:q.on?'Flag up':'Flag down',on:q.on,
+    return {art:artwork(temp),state:q.on?'Flag up':'Flag down',on:q.on,
       detail:q.on?'Dry soil and enough light. Both conditions hold.':u.wet?'The soil is wet, so the alarm stays off.':'The soil is dry, but the alarm waits for daylight.',
       data:['Soil '+unitF(f.d.lanes[0],q.drive[0]),'Light '+unitF(f.d.lanes[1],q.drive[1])]}
  }
@@ -46,11 +46,11 @@ function homeStudy(u,id){
  }else if(u.pinReview)labFocus(q,'R1.2')
  const ctx=assessedLab(q),w=ctx.w
  const art=labMap(ctx).match(/<svg [\s\S]*?<\/svg>/)[0]
- if(id==='build')return {temp,art,state:u.sideHole?'Same connection':'Choose a socket',on:!!u.sideHole,
+ if(id==='build')return {art,state:u.sideHole?'Same connection':'Choose a socket',on:!!u.sideHole,
     detail:u.sideHole?'E7 shares the strip with D7. The next pin moves to E9.':'C1 is the capacitor. Its first pin can also use E7.',
     data:['C1 · 100 nF','Next '+w.plan.map[w.selected]]}
  const k=w.selected,r=w.report.graph.status[k],h=w.report.graph.leads[k]
- return {temp,art,state:r.state==='good'?'Good contact':'Poor contact',on:r.state==='good',
+ return {art,state:r.state==='good'?'Good contact':'Poor contact',on:r.state==='good',
    detail:r.state==='good'?'The second lead has good contact. Compare it with the other end.':'The first lead is occupied but has too much resistance.',
    data:[k+' · '+h,si(r.r,'Ω',3)]}
 }
@@ -116,12 +116,27 @@ function railArt(id){
  }
  return `<svg viewBox="0 0 80 52" width="76" height="50" aria-hidden="true">${art[id]}</svg>`
 }
+// Cache a few static example illustrations, never a project, measurement,
+// proposal, typed input or port. A project opened from the table is always
+// re-created with the normal simulation and import checks.
+const exampleCards=new Map()
+function exampleCard(u,id){
+ const options=id==='device'?[u.wet,u.shade,u.overhead]:[id==='build'?u.sideHole:u.pinReview]
+ const key=id+options.map(b=>b?'1':'0').join('')
+ if(exampleCards.has(key))return exampleCards.get(key)
+ const card=homeStudy(u,id)
+ const art=card.art.replace(/(?:id="|url\(#|(?:xlink:)?href="#)([\w:-]+)/g,(s,key)=>s.slice(0,-key.length)+'hs-'+key).replace(/ data-aim="[^"]*"/g,'')
+ const current={...card,art}
+ if(exampleCards.size===4)exampleCards.delete(exampleCards.keys().next().value)
+ exampleCards.set(key,current)
+ return current
+}
 function studioHome(u){
  const story=stories.find(q=>q[0]===u.story)||stories[0]
  const [id,category,,hint,title,desc,cta]=story
- const device=id==='device',build=id==='build',v=homeStudy(u,id)
+ const device=id==='device',build=id==='build',v=exampleCard(u,id)
  // Defs inside a preview must never change the artwork beneath it.
- const art=v.art.replace(/(?:id="|url\(#|(?:xlink:)?href="#)([\w:-]+)/g,(s,key)=>s.slice(0,-key.length)+'hs-'+key).replace(/ data-aim="[^"]*"/g,'')
+ const art=v.art
  const toggles=device?[['wet',u.wet?'Dry the soil':'Water the soil'],['shade',u.shade?'Let in light':'Block the light']]:
    build?[['sideHole',u.sideHole?'Try D7 instead':'Try E7 instead']]:[['pinReview',u.pinReview?'Check first lead':'Check other lead']]
  const circuit=!!currentLab(u)

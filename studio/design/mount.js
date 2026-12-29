@@ -102,7 +102,7 @@ function attach(s,el,bridge,classic,callbacks){
     if(u.modal==='tools')searchTools()
     if(showing)for(const child of all('.dg-head,.dg-split,.dg-foot'))child.inert=true
     if(showing!==activeModal){
-       if(showing)($('.hs-dialog')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
+       if(showing)($('.hs-dialog')||$('.im-drop button')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
        else if(!focusBy(returnFocus))$('nav [aria-current]')?.focus({preventScroll:true})
     }else if(u.modal==='experiment'&&key?.key==='a/compare:separate'&&u.comparison?.separation){
        $('.cg-answer')?.focus({preventScroll:true})
@@ -242,6 +242,7 @@ function attach(s,el,bridge,classic,callbacks){
           return
        }
        if(id.startsWith('view:')||id.startsWith('page:'))u.recenter=true
+       if(id.startsWith('intake-node:'))announce('Output '+u.imported.candidate.d.out+'. The circuit is still a preview.')
        if(!already&&u.running)clock=null
        if(result?.light==='connect'){lamps.connect().catch(e=>{warn(e);immediate()});return}
        if(result?.light==='stop'){lamps.stop();u.modal=''}
@@ -426,9 +427,7 @@ function attach(s,el,bridge,classic,callbacks){
              return
           }
           if(r==='split'){
-             splitAction(u,'share',t.value)
-             const v=splitView(u)
-             requireBG(v,'Use a current inspection.')
+             const v=splitAction(u,'share',t.value)
              $('.sp-figures').innerHTML=splitFigures(v)
              const expanded=$('.sp-detail')?.open
              $('.sp-result').innerHTML=splitFinding(v)
@@ -572,6 +571,7 @@ function attach(s,el,bridge,classic,callbacks){
     else if(ev.target.matches?.('input,textarea,select')){
        if(ev.key==='Enter'&&!ev.shiftKey){
           id=({request:'send',component:'value',idea:'make',testName:'add-test'})[field]
+          if(cmd&&field==='paste'&&u.modal==='open')id='review-text'
           if(field==='comparison')id='compare:value'
           if(field==='compareGoal')id='compare:fit'
           if(field==='idea'&&u.modal==='start')id='table:propose'
@@ -620,7 +620,7 @@ function attach(s,el,bridge,classic,callbacks){
     if(!first){
        if(!visible||s.live)return
        lastFile++;u.running=false;gesture=null;u.modal='';u.error='';u.notice=''
-       lamps.stop();stream.stop();resetImport(u)
+       lamps.stop();stream.stop();resetImport(u);u.inputHome=false
        if(u.lab){u.lab.attachment=false;u.lab.active=false}
     }
     if(!name||name==='start')u.modal='start'

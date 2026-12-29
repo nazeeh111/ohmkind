@@ -181,6 +181,15 @@ function setMode(u,v){
 function action(u,id,arg){
  const f=product(u),a=stateBG(f),[op,x,y]=id.split(':'),n=+x
  u.error=u.notice=''
+ if(op==='open'||id==='lab:open'||id==='lab:attach')u.inputHome=u.modal==='start'
+ if(op==='intake-node')return reviewOutput(u,x)
+ if(op==='intake-back'){
+    requireBG(u.modal==='reviewFile'&&u.imported?.name==='Pasted text'&&u.paste===u.imported.raw,'Review the current source first.')
+    resetImport(u);return
+ }
+ if((op==='close'||op==='escape')&&u.inputHome&&['open','reviewFile'].includes(u.modal)){
+    resetImport(u);u.inputHome=false;contextLab(u).attachment=false;u.modal='start';return
+ }
  if(op==='light'){
     requireBG(x==='stop'||x==='connect'&&u.modal==='lights'&&lampState(u).eligible,'Open the indicator preview first.')
     return {light:x}
@@ -366,7 +375,7 @@ function action(u,id,arg){
     case 'import-line':
        requireBG(u.modal==='open'&&u.issue?.pasted&&u.issue.location,'Review the current text first.')
        return {selection:u.issue.location}
-    case 'confirm-file':return confirmImport(u)
+    case 'confirm-file':{const result=confirmImport(u);u.inputHome=false;u.outNode='';return result}
     case 'practice':goPractice(u);break
     case 'puzzle':case 'drill':case 'lead':case 'socket':case 'lane':case 'bench':case 'practice-file':return practiceOp(u,id)
     case 'classic':case 'walk':case 'classic-practice':{

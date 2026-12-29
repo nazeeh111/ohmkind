@@ -1,6 +1,6 @@
 {
   "application": "BenchGuide",
-  "sha256": "59cf907816b58a281ec8f2426f707a01b175bc5a6db3ded7f260ba2405185b8e",
+  "sha256": "8d7cfc2f9e4ace1e127dee4e05b759e92b77266cf2b0a1e0b54a8d02f10e68e5",
   "hardware": false,
   "participants": 0,
   "evaluation": "Reuse of locked synthetic observations and simulated examples only.",
@@ -51,7 +51,7 @@
     ]
   },
   "replay": {
-    "program": "59cf907816b58a281ec8f2426f707a01b175bc5a6db3ded7f260ba2405185b8e",
+    "program": "8d7cfc2f9e4ace1e127dee4e05b759e92b77266cf2b0a1e0b54a8d02f10e68e5",
     "source": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
     "synthetic": true,
     "participants": 0,
@@ -66,8 +66,8 @@
     "repairHistories": 84,
     "attempts": 96,
     "timing": "All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.",
-    "p50ms": 0.773,
-    "p95ms": 338.018
+    "p50ms": 0.677,
+    "p95ms": 223.954
   },
   "archive": {
     "archiveSHA256": "c2f39cd6d31943c5ca65d5e175b154b63332edbd799b08d0419bf7b4ca8087c0",
@@ -254,8 +254,8 @@
     "physical": false
   },
   "startup": {
-    "coreBytes": 1873731,
-    "offlineBytes": 14673292,
+    "coreBytes": 1882743,
+    "offlineBytes": 14682304,
     "unchangedImages": 181,
     "requestedImages": 2
   },
@@ -889,7 +889,7 @@
     "original": "25f19b4d98aa0ac6ef783aca51c4906a1b2895d5f34f6ed21ffd6ead0b845359",
     "participants": 0,
     "physical": false,
-    "program": "59cf907816b58a281ec8f2426f707a01b175bc5a6db3ded7f260ba2405185b8e",
+    "program": "8d7cfc2f9e4ace1e127dee4e05b759e92b77266cf2b0a1e0b54a8d02f10e68e5",
     "scores": {
       "active": {
         "accuracy": 1.0,
@@ -951,7 +951,8 @@
   },
   "intake": {
     "rejections": 9,
-    "verified": 3,
+    "verified": 4,
+    "retargeted": true,
     "lateReadsIgnored": 1,
     "physical": false
   },
@@ -982,5 +983,57 @@
     },
     "physical": false,
     "readingRevision": 7
+  },
+  "stream": {
+    "example": {
+      "accepted": 140,
+      "contact": 300,
+      "expired": 25,
+      "ttlChecked": true
+    },
+    "hardwarePermit": false,
+    "packets": 468,
+    "pair": [
+      {
+        "accepted": false,
+        "blocks": 10,
+        "channels": 2,
+        "checks": {
+          "db": false,
+          "dc": true,
+          "phase": false,
+          "step": false
+        },
+        "decision": "performance",
+        "rev": 7,
+        "stepAtOneMs": 0.09624389256505168
+      },
+      {
+        "accepted": true,
+        "blocks": 10,
+        "channels": 2,
+        "checks": {
+          "db": true,
+          "dc": true,
+          "phase": true,
+          "step": true
+        },
+        "decision": "healthy",
+        "retested": [
+          "structure",
+          "identity",
+          "dc",
+          "step",
+          "db",
+          "phase"
+        ],
+        "rev": 8,
+        "stepAtOneMs": 0.6368478677838356
+      }
+    ],
+    "physical": false,
+    "picks": 3,
+    "reads": 469,
+    "realTime": false
   }
 }

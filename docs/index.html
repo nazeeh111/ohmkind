@@ -1652,14 +1652,38 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
  .sp-dialog .sp-actions .dg-b{font-size:13px}
 }
 
-.bdg .dg-modal.im-dialog{width:min(560px,100%)}
-.im-dialog .dg-scroll{padding-bottom:12px;scroll-padding-block:12px 72px}
-.bdg .im-dialog .dg-scroll>*+*{margin-top:14px}
-.bdg .im-dialog p{font-size:14px;line-height:1.45}
-.bdg .im-dialog h3{overflow-wrap:anywhere}
-.bdg .im-drop{display:grid;grid-template-columns:max-content minmax(0,1fr);padding:16px 14px;gap:14px;text-align:left}
-.bdg .im-drop .dg-b{min-height:42px}
-.bdg .im-drop small{color:var(--pale);line-height:1.4}
+.im-space .dg-scrim{background-color:#10191e;background-image:radial-gradient(ellipse at 48% 51%,#1e564b66,transparent 76%),radial-gradient(#54716c55 .85px,transparent .95px);background-size:auto,21px 21px;backdrop-filter:none}
+.bdg .im-space .dg-modal.im-dialog{width:min(900px,100%);background:#192026;border-color:#40514f}
+.bdg .im-space .dg-bar h2{display:flex;align-items:center;gap:10px}
+.bdg .im-space .dg-bar h2 svg{width:25px;height:25px;flex-shrink:0}
+.bdg .im-space .dg-scroll{padding:23px 25px;scroll-padding-block:8px}
+.bdg .im-space .im-dialog p{font-size:14px;line-height:1.48}
+.bdg .im-space .im-dialog h3,.bdg .im-space .im-dialog p{overflow-wrap:anywhere}
+.im-layout{display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:28px}
+.im-layout>div{min-width:0}
+.im-layout>div>*+*{margin-top:15px}
+.bdg .im-drop{background:#102721;border:1px dashed #538675;border-radius:15px;display:grid;justify-items:center;padding:22px 16px 17px;gap:14px;text-align:center}
+.bdg .im-drop>svg{width:168px;max-width:89%;height:auto}
+.bdg .im-drop h3{font-size:19px;color:#e1fbf0}
+.bdg .im-drop .dg-b{min-height:43px;padding-inline:20px}
+.bdg .im-drop small{color:#b4d4c8;line-height:1.55;font-size:13px;max-width:300px}
+.bdg .im-method>p{font-size:13px;line-height:1.5;color:#b8c9cb}
+.bdg .im-check{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.bdg .im-check .cp-map{padding:10px 0}
+.bdg .im-check .cp-map>div{width:100%}
+.bdg .im-check h3{font-size:19px}
+.bdg .im-check .im-context{margin:14px 0 0;font-size:13.5px;color:var(--pale)}
+.bdg .im-nodes,.im-plan{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:14px}
+.bdg .im-check .im-plan{color:#a1e7c9;font-weight:580}
+.bdg .im-check .im-nodes .dg-b{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.bdg .im-check .im-nodes span{overflow-wrap:anywhere}
+.im-groups{display:grid;gap:1px;background:#394745;border:1px solid #394745;border-radius:11px;overflow:hidden}
+.im-groups>div{display:grid;grid-template-columns:minmax(25%,auto) 1fr;gap:12px;overflow-wrap:anywhere;padding:11px;background:#142120;font:13px/1.45 ui-monospace,monospace}
+.im-groups b{color:#9fe0c6;max-width:105px}
+.im-check details{font-size:14px;line-height:1.5}
+.im-check summary{cursor:pointer}
+.im-check pre{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bdg .im-confirm small{margin-left:auto;font-size:12.5px;color:#bed0d3}
 .bdg .im-paste h3{font-size:15px;margin-bottom:7px}
 .bdg .im-paste textarea{font:14px/1.48 ui-monospace,monospace;white-space:pre;overflow:auto;tab-size:3}
 .bdg .im-paste textarea[aria-invalid=true]{border-color:#dea465}
@@ -1667,21 +1691,34 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
 .bdg .im-issue h3{font-size:15px;color:#ffd9a4;line-height:1.4}
 .bdg .im-issue p{color:#f8e2c9;font-size:13.5px;margin:6px 0 0}
 .bdg .im-issue small{display:block;margin-top:8px}
-.bdg .im-issue button{margin-top:10px;background:#503820;border-color:#ba8e5b;color:#ffe9c7;min-height:37px}
-.bdg .im-confirm{position:sticky;bottom:-12px;padding:12px 0 15px;background:#191e25;border-top:1px solid var(--edge);z-index:1}
+.im-problem{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.bdg .im-issue button{padding:6px 9px;background:#503820;border-color:#ba8e5b;color:#ffe9c7;min-height:37px}
+.bdg .im-confirm{padding:12px 24px 15px;flex:0 0 auto;gap:8px;background:#191e25;border-top:1px solid var(--edge)}
 .bdg .im-dialog .dg-sub{font-size:13px;color:#becad5;line-height:1.45}
 .bdg .im-dialog .dg-dl>div{flex-wrap:wrap}
 .bdg .im-dialog .dg-dl dd{margin-left:auto;overflow-wrap:anywhere}
-@media(max-height:770px){
- .bdg .im-dialog .dg-scroll>*+*{margin-top:10px}
- .bdg .im-dialog .dg-scroll{padding-top:13px}
- .bdg .im-dialog .dg-dl>div{padding-block:4px}
+@media(max-width:760px){
+ .bdg .im-space .dg-scroll{padding:15px}
+ .im-layout,.bdg .im-check{grid-template-columns:minmax(0,1fr);gap:15px}
+ .bdg .im-drop{grid-template-columns:max-content minmax(0,1fr);align-items:center;text-align:left;gap:10px;padding:13px 12px}
+ .im-drop>svg,.im-drop h3,.bdg .im-confirm small{display:none}
+ .bdg .im-drop .dg-b{padding-inline:10px}
+ .bdg .im-drop small{font-size:12px;line-height:1.35}
+ .bdg .im-method>p{margin:8px 0 0}
+ .bdg .im-paste textarea{font-size:16px;height:138px}
+ .bdg .im-confirm{padding:11px 14px 14px;flex-wrap:nowrap}
+ .bdg .im-confirm .dg-b{white-space:normal;flex:1 1 auto;min-height:44px;padding:7px 9px;font-size:13px}
+ .bdg .im-issue{padding-inline:11px}
+ .bdg .im-problem h3{font-size:14px}
+ .bdg .im-problem button{font-size:13px;min-height:40px}
+ .bdg .im-space .dg-bar h2{font-size:17px;gap:6px}
+ .bdg .im-space .dg-bar h2 svg{width:21px;height:21px}
+ .bdg .im-space .im-check h3{font-size:17px}
 }
-@media(max-width:520px){
- .bdg .im-dialog .im-drop{grid-template-columns:1fr;justify-items:start;gap:9px;padding:12px}
- .bdg .im-dialog .im-drop small{font-size:12.5px}
- .bdg .im-confirm .dg-b{white-space:normal;flex:1 1 auto;min-height:42px;padding:8px 10px}
- .bdg .im-paste textarea{font-size:16px}
+@media(max-width:470px){
+ .bdg .im-confirm .dg-b .dg-i,.bdg .im-problem .dg-b .dg-i{display:none}
+ .bdg .im-drop{grid-template-columns:minmax(0,1fr);justify-items:start;gap:8px}
+ .bdg .im-drop small{max-width:none}
 }
 
 #bg-boot:not([hidden]){position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#12171d;color:#b6c2d2;font:15px system-ui,sans-serif}
@@ -21871,6 +21908,11 @@ function tree(u){
  ${btn('practice','Breadboard','grid','dg-flat')}</aside>`
 }
 function render(u){
+ // A separate input screen never renders the project underneath. Leave its
+ // state alone until the staged file is confirmed.
+ if(u.modal==='open'||u.modal==='reviewFile'){
+    return `<div class="dg-shell im-space">${dialog(u)}${u.error?`<div class="dg-toast dg-warn" role="alert"><div>${esc(u.error)}</div>${mini('close-toast','x','Dismiss message')}</div>`:''}</div>`
+ }
  if(u.modal==='start')return `<div class="dg-shell">${dialog(u)}${u.error?`<div class="dg-toast dg-warn" role="alert"><div>${esc(u.error)}</div>${mini('close-toast','x','Dismiss message')}</div>`:''}</div>`
  if(u.lab?.active)return stationLayout(u)
  const name=product(u).d.name
@@ -22291,17 +22333,7 @@ function commands(u){
 function importSummary(u){
  const q=u.imported
  if(q?.drawing)return `<h3>${esc(q.drawing.name)}</h3><p>${q.drawing.pieces.length} lines and components. The previous drawing will be available with Undo.</p>${btn('confirm-file','Open drawing','edit','dg-primary')}`
- if(q?.candidate){
-    const w=q.candidate,d=w.d,info=benchFactsE(w)
-    return `<h3>${esc(q.name==='Pasted text'&&!w.readOnly?d.format+' circuit':q.name)}</h3>
-     ${pairs([['Source',d.format],['Parts',d.parts.length],['Networks',d.nets.length],['Planned holes',w.plan.keys.length],['Output',d.out||'Not selected'],['Plan',info.planned?'Equivalent':'Review needed']])}
-     <p>${q.kind==='attach'?'This survey will be checked against the selected circuit and its earlier revisions.':w.waitingE?'A fresh survey is still required.':w.readOnly?(info.origin==='simulated'?'Simulated observation. The file contains practice readings for this revision.':'Imported record. The original instrument and calibration remain unverified.'):'Open a separate bench for this circuit. Placing a part does not verify contact.'}</p>
-     <div class="im-values">${d.parts.map(p=>`<div><b>${esc(p.ref)}</b><span>${esc(partValue(p))}</span><small>${esc(p.nets.map(printableNet).join(' → '))}</small></div>`).join('')}</div>
-     ${d.parts.some(p=>p.kind==='C'&&p.polar)?'<p class="dg-sub">The plan treats the first terminal of a polarized capacitor as positive. Plain SPICE values alone cannot verify the package or its markings.</p>':''}
-     ${d.modelOnly?'<p class="dg-sub">An ideal controlled source has no physical package here. Use it in simulation only.</p>':''}
-     <details><summary>Normalized SPICE</summary><pre>${esc(d.normalized)}</pre></details>
-     <div class="dg-actions im-confirm">${btn('confirm-file',q.kind==='attach'?'Attach survey':'Open circuit bench','right','dg-primary',!info.planned)}${btn('close','Cancel')}</div>`
- }
+ if(q?.candidate)return circuitPreview(u,q)
  const detail=q.project?sentenceF(q.project.f.d):q.kind==='csv'?q.driver.points.length+' rows. Values repeat between rows. '+(q.driver.want?'Includes a target.':'No requested output.'):'The workbench will parse the circuit or observation and show the review before adoption.'
  return `<h3>${esc(q.name)}</h3><p>${esc(detail)}</p>
  <p class="dg-sub">${q.project?'Opens a local copy. Previous checks and conversation do not transfer.':q.kind==='csv'?'Replaces the current input trace. Save the design first to keep both.':'This file stays on your device.'}</p>
@@ -22356,8 +22388,8 @@ function dialog(u){
  if(u.modal==='start')return `<div class="dg-scrim hs-screen"><section class="dg-modal hs-dialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dg-title">${studioHome(u)}</section></div>`
  const wide=['new','tools','code','sequence','monitor','loading'].includes(u.modal)
  return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${['open','reviewFile'].includes(u.modal)?'im-dialog':u.modal==='parallel'?'sp-dialog':u.modal==='captureMap'?'cq-dialog':u.modal==='shifts'?'tm-dialog':u.modal==='decision'?'ds-dialog':u.modal==='eventView'?'lg-dialog':u.modal==='monitor'?'dg-roomy wm-station':wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':u.modal==='experiment'?'cp-dialog':''}">
- <div class="dg-bar"><h2 id="dg-title">${esc(drawers[u.modal])}</h2>${mini('close','x','Close dialog')}</div>
- <div class="dg-scroll" data-scroll="modal:${u.modal}">${modalContent(u)}</div>
+ <div class="dg-bar"><h2 id="dg-title">${['open','reviewFile'].includes(u.modal)?brand:''}${esc(drawers[u.modal])}</h2>${mini('close','x','Close dialog')}</div>
+ <div class="dg-scroll" data-scroll="modal:${u.modal}">${modalContent(u)}</div>${intakeFooter(u)}
  </section></div>`
 }
 
@@ -23120,16 +23152,16 @@ function tableDevice(u){
    }
    loadDriveF(f,text.join('\n')+'\n','Plant alarm experiment')
    setAtF(f,149)
- }else exampleBG(f)
+ }
  return temp
 }
 function homeStudy(u,id){
- const temp=tableDevice(u)
+ const temp=id==='device'?tableDevice(u):fresh(createF('fern'))
  if(id==='device'){
     temp.width=900;temp.height=452;temp.pose=u.overhead?{yaw:0,tilt:85,zoom:1.04}:{yaw:-17,tilt:51,zoom:1.10}
     const f=product(temp),q=pointNowF(f)
     stateBG(f).labels=false
-    return {temp,art:artwork(temp),state:q.on?'Flag up':'Flag down',on:q.on,
+    return {art:artwork(temp),state:q.on?'Flag up':'Flag down',on:q.on,
       detail:q.on?'Dry soil and enough light. Both conditions hold.':u.wet?'The soil is wet, so the alarm stays off.':'The soil is dry, but the alarm waits for daylight.',
       data:['Soil '+unitF(f.d.lanes[0],q.drive[0]),'Light '+unitF(f.d.lanes[1],q.drive[1])]}
  }
@@ -23143,11 +23175,11 @@ function homeStudy(u,id){
  }else if(u.pinReview)labFocus(q,'R1.2')
  const ctx=assessedLab(q),w=ctx.w
  const art=labMap(ctx).match(/<svg [\s\S]*?<\/svg>/)[0]
- if(id==='build')return {temp,art,state:u.sideHole?'Same connection':'Choose a socket',on:!!u.sideHole,
+ if(id==='build')return {art,state:u.sideHole?'Same connection':'Choose a socket',on:!!u.sideHole,
     detail:u.sideHole?'E7 shares the strip with D7. The next pin moves to E9.':'C1 is the capacitor. Its first pin can also use E7.',
     data:['C1 · 100 nF','Next '+w.plan.map[w.selected]]}
  const k=w.selected,r=w.report.graph.status[k],h=w.report.graph.leads[k]
- return {temp,art,state:r.state==='good'?'Good contact':'Poor contact',on:r.state==='good',
+ return {art,state:r.state==='good'?'Good contact':'Poor contact',on:r.state==='good',
    detail:r.state==='good'?'The second lead has good contact. Compare it with the other end.':'The first lead is occupied but has too much resistance.',
    data:[k+' · '+h,si(r.r,'Ω',3)]}
 }
@@ -23213,12 +23245,27 @@ function railArt(id){
  }
  return `<svg viewBox="0 0 80 52" width="76" height="50" aria-hidden="true">${art[id]}</svg>`
 }
+// Cache a few static example illustrations, never a project, measurement,
+// proposal, typed input or port. A project opened from the table is always
+// re-created with the normal simulation and import checks.
+const exampleCards=new Map()
+function exampleCard(u,id){
+ const options=id==='device'?[u.wet,u.shade,u.overhead]:[id==='build'?u.sideHole:u.pinReview]
+ const key=id+options.map(b=>b?'1':'0').join('')
+ if(exampleCards.has(key))return exampleCards.get(key)
+ const card=homeStudy(u,id)
+ const art=card.art.replace(/(?:id="|url\(#|(?:xlink:)?href="#)([\w:-]+)/g,(s,key)=>s.slice(0,-key.length)+'hs-'+key).replace(/ data-aim="[^"]*"/g,'')
+ const current={...card,art}
+ if(exampleCards.size===4)exampleCards.delete(exampleCards.keys().next().value)
+ exampleCards.set(key,current)
+ return current
+}
 function studioHome(u){
  const story=stories.find(q=>q[0]===u.story)||stories[0]
  const [id,category,,hint,title,desc,cta]=story
- const device=id==='device',build=id==='build',v=homeStudy(u,id)
+ const device=id==='device',build=id==='build',v=exampleCard(u,id)
  // Defs inside a preview must never change the artwork beneath it.
- const art=v.art.replace(/(?:id="|url\(#|(?:xlink:)?href="#)([\w:-]+)/g,(s,key)=>s.slice(0,-key.length)+'hs-'+key).replace(/ data-aim="[^"]*"/g,'')
+ const art=v.art
  const toggles=device?[['wet',u.wet?'Dry the soil':'Water the soil'],['shade',u.shade?'Let in light':'Block the light']]:
    build?[['sideHole',u.sideHole?'Try D7 instead':'Try E7 instead']]:[['pinReview',u.pinReview?'Check first lead':'Check other lead']]
  const circuit=!!currentLab(u)
@@ -24487,7 +24534,7 @@ function unwrapChain(d){
  }
  return left.size||chain.length<2||chain.length>5?null:chain
 }
-function pathDiagram(d,focus,active,compare=false,narrow=false){
+function pathDiagram(d,focus,active,compare=false,narrow=false,preview=false){
  const chain=unwrapChain(d)
  if(!chain)return ''
  const compact=narrow&&chain.length<=3
@@ -24519,7 +24566,7 @@ function pathDiagram(d,focus,active,compare=false,narrow=false){
     }else g.mid(a,b+35,p.ref+'  '+(p.kind==='E'?'ideal':partValue(p)),13,c,650,true)
     const cmd=d.observed?'lab:follow:'+p.ref+'.1':compare?'compare:part:'+p.ref:'lab:select:'+p.ref+'.1'
     const name=(compare?'Try a different value for ':'Select ')+p.ref+', '+partValue(p)
-    if(!compare||pass)elements.push(`<button aria-label="${quote(name)}" aria-pressed="${chosen}" type="button" data-do="${quote(cmd)}" style="left:${100*(a-(vertical?25:55))/w}%;top:${100*(b-(vertical?34:22))/h}%;width:${100*104/w}%;height:${100*65/h}%"></button>`)
+    if(!preview&&(!compare||pass))elements.push(`<button aria-label="${quote(name)}" aria-pressed="${chosen}" type="button" data-do="${quote(cmd)}" style="left:${100*(a-(vertical?25:55))/w}%;top:${100*(b-(vertical?34:22))/h}%;width:${100*104/w}%;height:${100*65/h}%"></button>`)
  }
  for(const [i,r] of chain.entries()){
     const a=x(i),b=x(i+1),m=(a+b)/2
@@ -24542,7 +24589,7 @@ function pathDiagram(d,focus,active,compare=false,narrow=false){
     g.line(a,38,a,54,c,1.6)
     g.circle(a,54,4,c)
     const cmd=d.observed?'lab:follow:'+d.groups.get(r.node)[0].lead:compare?'compare:net:'+d.nets.indexOf(r.node):'lab:net:'+r.node
-    if(!compare||i>0)elements.push(`<button type="button" data-do="${quote(cmd)}" aria-pressed="${active===r.node}" aria-label="${quote('Trace '+r.node)}" style="left:${100*(a-47)/w}%;top:5%;width:${100*94/w}%;height:18%"></button>`)
+    if(!preview&&(!compare||i>0))elements.push(`<button type="button" data-do="${quote(cmd)}" aria-pressed="${active===r.node}" aria-label="${quote('Trace '+r.node)}" style="left:${100*(a-47)/w}%;top:5%;width:${100*94/w}%;height:18%"></button>`)
  }
  return `<div class="cp-map" data-scroll-x="${compare?'compare':'plan'}-diagram"><div style="min-width:${compact?0:Math.round(w*.76)}px;aspect-ratio:${w}/${h};max-width:${w}px">${stage(g,w,h,compare?'variant':'plan')}${elements.join('')}</div></div>`
 }
@@ -25636,18 +25683,29 @@ function canSplit(w,fit){
  const reading=w.evidence?.readings?.[fit.ref]
  return finite(reading)&&reading>0&&reading<fit.range[0]&&fit.range[0]<=fit.estimate&&fit.estimate<=fit.range[1]
 }
+function splitInputs(w,fit,pair){
+ if(!pair||!canSplit(w,fit))return null
+ const {r,c}=partsE(w.d)
+ const reading=w.evidence.readings[c.ref],resistance=w.evidence.readings[r.ref]
+ const match=p=>{
+    const actual=w.report.graph.parts[p.ref]
+    return actual?.kind===p.kind&&actual.value===w.evidence.readings[p.ref]
+ }
+ if(!match(r)||!match(c))return null
+ const point=pair.lanes[1].members.find(p=>pinName(p.pin)===c.ref)
+ if(!point)return null
+ return {r,c,point,reading,resistance}
+}
 function splitResponse(w,share=100,omit=false){
  if(!w?.report?.graph||w.waitingE||!w.evidence?.capture||!Number.isInteger(share)||share<0||share>100||typeof omit!=='boolean')return null
- if(diagnosticMetrics(w).status!=='outside'||!captureMap(w))return null
+ // captureMap checks the current metrics and both channel identities.
+ if(!Object.values(w.report.checks||{}).some(t=>t?.pass===false))return null
+ const pair=captureMap(w)
+ if(!pair)return null
  const fit=equivalentShuntE(w)
- if(!canSplit(w,fit))return null
- const {r,c}=partsE(w.d),observed=measuredCircuit(w)
- const reading=w.evidence.readings[c.ref],resistance=w.evidence.readings[r.ref]
- const match=p=>observed?.parts.find(t=>t.ref===p.ref&&t.kind===p.kind)?.value===w.evidence.readings[p.ref]
- if(!match(r)||!match(c))return null
- const output=mapNets(w.d.parts,w.report.graph.nodes)?.get(w.d.out)
- const point=[...observed.pins.values()].find(p=>p.ref===c.ref&&p.node===output)
- if(!point)return null
+ const picked=splitInputs(w,fit,pair)
+ if(!picked)return null
+ const {r,c,point,reading,resistance}=picked
  const raw=reportedE(w),total=fit.estimate
  const part=share===100?reading:total-(total-reading)*share/100
  const extra=total-part
@@ -25662,15 +25720,15 @@ function splitResponse(w,share=100,omit=false){
    Math.abs(k==='phase'?radDiff(v,base[k][j]):v-base[k][j])))]))
  const vsSingle=differences(single),vsRecord=differences(record)
  if(![...Object.values(vsSingle),...Object.values(vsRecord)].every(finite))return null
- return {revision:w.rev,origin:raw.origin,dt:raw.dt,hz:tones.slice(),ref:c.ref,lead:point.lead,
+ return {revision:w.rev,origin:raw.origin,dt:raw.dt,hz:tones.slice(),ref:c.ref,lead:point.pin,
    site:point.site,reading,resistance,load:{...raw.load},total,range:fit.range,part,extra,
    share,omit,result,single,record,designStep:w.report.model.nominal.step.slice(),vsSingle,vsRecord}
 }
-function splitView(u){
+function splitView(u,share=u.split?.share,omit=u.split?.omit){
  const q=currentLab(u),t=u.split,w=q?.core.w
  if(!u.lab?.active||u.modal!=='parallel'||!w||!t||t.board!==w||t.rev!==w.rev||
     t.raw!==reportedE(w)||t.id!==w.evidence?.capture?.id)return null
- return splitResponse(w,t.share,t.omit)
+ return splitResponse(w,share,omit)
 }
 function splitAction(u,op,value){
  if(op==='example'){
@@ -25689,13 +25747,18 @@ function splitAction(u,op,value){
     u.split={board:w,rev:w.rev,raw:reportedE(w),id:w.evidence.capture.id,share:100,omit:false}
     u.modal='parallel';u.running=false;return
  }
- const v=splitView(u)
- requireBG(v,'The comparison has expired. Open a current inspection.')
+ const expired='The comparison has expired. Open a current inspection.'
  if(op==='share'){
     const n=Number(value)
     requireBG(/^\d{1,3}$/.test(String(value))&&Number.isInteger(n)&&n>=0&&n<=100,'Choose how much to move into the extra path.')
+    const next=splitView(u,n,false)
+    requireBG(next,expired)
     u.split.share=n;u.split.omit=false
- }else if(op==='omit'){
+    return next
+ }
+ const v=splitView(u)
+ requireBG(v,expired)
+ if(op==='omit'){
     requireBG(v.extra>0,'Move some capacitance to the extra path first.')
     u.split.omit=!v.omit
  }else if(op==='pin'){
@@ -26297,7 +26360,7 @@ function stationSignals(ctx){
  if(waiting)return pendingSheet(ctx)
  if(!facts.current)return absentSheet(ctx)
  if(!facts.signals)return `<div class="lb-empty">${icon('warn',36)}${lead('Signal comparison withheld','Resolve the connection, identity and polarity checks first. No usable current response is available.')}${btn('lab:tab:Inspect','Check the leads','left','dg-primary')}</div>`
- const z=prepareSignals(q),stats=diagnosticMetrics(w)
+ const z=prepareSignals(q),stats=ctx.metrics||{}
  if(!z||facts.timed&&stats.status==='unavailable')return `<div class="lb-empty">${lead('Incomplete acquisition',stats.reason||'This capture cannot be compared.')}</div>`
  const r=w.report,load=raw.load,metric=stats[q.mode],c=raw.capture
  const tags=Object.entries(r.checks).map(([k,t])=>`<span class="${t.pass?'ok':'bad'}">${icon(t.pass?'check':'x',15)}${esc(checkLabelE[k])}</span>`).join('')
@@ -26309,9 +26372,9 @@ function stationSignals(ctx){
     summary.push(['63% step · model',fmt(stats.crossingSeconds.predicted)],['63% step · record',fmt(stats.crossingSeconds.recorded)])
  }
  return `<div class="lb-paper"><div class="lb-chart-head">${line('Response · r'+w.rev,'graph')}
-    ${facts.timed&&captureMap(w)?btn('capture:open','Capture map','clock','dg-out cq-access'):''}
+    ${ctx.map?btn('capture:open','Capture map','clock','dg-out cq-access'):''}
     <div class="dg-seg">${[['step','Step'],['db','Gain'],['phase','Phase']].map(([k,n])=>btn('lab:plot:'+k,n,'',on(q.mode===k))).join('')}</div></div>
-   <div class="lb-checks">${tags}${stats.status==='outside'&&splitResponse(w)?btn('split:open','Why two circuits fit','patch','dg-out sp-open'):''}</div>
+   <div class="lb-checks">${tags}${ctx.splittable?btn('split:open','Why two circuits fit','patch','dg-out sp-open'):''}</div>
    ${stationChart(q,z,ctx.narrow)}
    ${bar(pairs(summary),metric?btn('lab:peak','Peak difference','aperture','dg-out'):'')}
    <div class="lb-load"><h3>${facts.timed?'Acquisition timing':'Simulation timing'}</h3><p>${esc(timing)}</p>
@@ -26375,15 +26438,14 @@ function stationSide(u,ctx){
        title='The lead is fixed. The output is slow.'
        why='All six contacts pass. Steady voltage also passes, but the output rises too slowly. Compare the part reading with the total capacitance seen by the circuit.'
     }
-    const metrics=facts.timed?diagnosticMetrics(w):null
-    const estimate=metrics?.status==='outside'&&facts.matched?equivalentShuntE(w):null
+    const {estimate}=ctx
     const change=q.demo?facts.accepted?(q.tab==='History'?btn('lab:tab:Signals','Compare the signals','graph','dg-primary'):btn('lab:tab:History','See repair history','clock','dg-primary')):btn('lab:edited',q.demo==='case'&&w.rev===6?'Replay reseating R1':'Replay board edit','repair','dg-primary'):
        w.readOnly?btn('lab:edited','Board changed','edit','dg-out'):btn('lab:tab:Assemble','Edit layout','grid','dg-out')
     const fit=estimate?.status==='equivalent'?`<div class="lb-hypothesis"><h3>Equivalent capacitance</h3>
        <strong>${esc(si(estimate.estimate,'F',3))}</strong><p>${esc(si(estimate.range[0],'F',3))} to ${esc(si(estimate.range[1],'F',3))} · design ${esc(si(estimate.design,'F',3))}</p>
        ${pairs([['Part reading',si(w.evidence.readings[estimate.ref],'F',4)],['Tones used',estimate.rows.length+' / 7'],['Peak step residual',si(estimate.peakError,'V',3)]])}
        <small>The frequency response behaves like this much total capacitance. A parallel path can look identical. Confirm the component independently.</small>
-       ${q.tab!=='Signals'&&canSplit(w,estimate)&&splitResponse(w)?btn('split:open','Why two circuits fit','patch','dg-out sp-open'):''}</div>`:''
+       ${q.tab!=='Signals'&&ctx.splittable?btn('split:open','Why two circuits fit','patch','dg-out sp-open'):''}</div>`:''
     const resolved=w.report.assignment?.status!=='unresolved'&&!w.report.graph.unresolved?.[part.ref]
     const actual=resolved?w.report.graph.status[key]:null
     const focus=!actual?'No contact reading':!finite(actual.r)?actual.state:finite(actual.u)?(round(actual.r,3)+' ± '+round(actual.u,3)+' Ω'):si(actual.r,'Ω',3)
@@ -26429,6 +26491,14 @@ function smallBenchHelp(ctx){
 }
 function stationLayout(u){
  const q=currentLab(u),ctx={...assessedLab(q),narrow:u.narrow},{w,state,facts,waiting,physical}=ctx
+ // These derived values live only for this render. Each edit or incoming
+ // observation starts from a new context. Actions revalidate independently.
+ if(facts.timed&&!waiting&&q.tab!=='Tester'){
+    ctx.metrics=diagnosticMetrics(w)
+    if(ctx.metrics.status==='outside'&&facts.matched)ctx.estimate=equivalentShuntE(w)
+    if(q.tab==='Signals'||canSplit(w,ctx.estimate))ctx.map=captureMap(w)
+    ctx.splittable=!!splitInputs(w,ctx.estimate,ctx.map)
+ }
  const body=({Plan:planSheet,Assemble:assemblySheet,Inspect:evidenceSheet,Signals:stationSignals,Tester:testerSheet,History:stationHistory})[q.tab](ctx)
  const lamps=q.tab==='Assemble'&&lampState(u).eligible?(u.lightState?btn('light:stop',u.lightState==='linked'?'Stop lights':'Cancel link','x','dg-out'):btn('lights','Hole lights','aperture','dg-out')):''
  const actions=btn('lab:drawer','Circuits','grid','dg-light')+lamps+(!q.demo&&!waiting?btn('lab:attach','Attach survey','attach','dg-light'):'')
@@ -26498,27 +26568,106 @@ function importAlert(u){
  const line=v.location?.number
  const title=(line?'Check line '+line:'Import paused')+(v.file?' · '+v.file:'')
  return `<div class="im-issue" tabindex="-1" id="im-issue" role="alert">
-   <h3>${icon('warn',17)}${esc(title)}</h3>
+   <div class="im-problem"><h3>${icon('warn',17)}${esc(title)}</h3>
+      ${line&&v.pasted?btn('import-line','Select line '+line,'edit','dg-out'):''}
+   </div>
    <p>${esc(v.reason)}</p>
    <p>${esc(v.help)}</p>
    ${v.copy?'<small>You can edit this copy. The original file stays unchanged.</small>':''}
-   ${line&&v.pasted?btn('import-line','Select line '+line,'edit','dg-out'):''}
  </div>`
 }
 function projectInput(u){
- const attach=u.lab?.attachment
- const issue=u.issue
- const text=attach?'Choose a converted survey for the same circuit, output and fixture.':'Drop a file here, choose it from your device or paste text. Nothing is uploaded.'
- return `<p>${text}</p>
-    <div class="dg-file im-drop">${btn('file','Choose a file','folder','dg-primary')}<small>${attach?'BenchGuide survey JSON':'Project or survey JSON · CSV · VCD · SPICE · LTspice ASC · KiCad netlist'}<br>Up to 8 MB</small></div>
-    ${attach?'':labeled('Output node for a circuit (optional)',inp('outNode','Output node',u.outNode||'','maxlength="48" placeholder="Auto-detect"'))}
-    <div class="im-paste">
+ const attach=u.lab?.attachment,issue=u.issue
+ const formats=attach?'BenchGuide survey JSON':'LTspice · SPICE · KiCad netlist · CircuitJS · VCD · CSV · BenchGuide JSON'
+ return `<div class="im-layout">
+   <div class="im-method">
+     <div class="im-drop">
+       <svg viewBox="0 0 196 110" aria-hidden="true">
+         <rect x="27" y="23" width="132" height="75" rx="10" fill="#0b2522" transform="rotate(-10 94 61)"/>
+         <rect x="30" y="17" width="132" height="75" rx="10" fill="#61998a" transform="rotate(-10 94 61)"/>
+         <rect x="34" y="17" width="132" height="76" rx="10" fill="#e7f1e8"/>
+         <path fill="none" stroke="#2a6b57" stroke-width="3" stroke-linejoin="round" d="M50 48h15l4-7 7 14 7-14 7 14 7-14 4 7h50M126 48v13m-11 0h22m-22 7h22m-11 0v10h25"/>
+         <g fill="#1c5749"><circle cx="50" cy="48" r="4"/><circle cx="126" cy="48" r="4"/><circle cx="151" cy="48" r="4"/><circle cx="151" cy="78" r="4"/></g>
+         <path stroke="#94b6ac" stroke-width="3" stroke-linecap="round" d="M50 71h22m-22 8h33"/>
+         <circle cx="155" cy="23" r="17" fill="#f5ba77" stroke="#193932" stroke-width="3"/>
+         <path d="M155 30V16m-6 6 6-6 6 6" fill="none" stroke="#213b34" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+       </svg>
+       <h3>Drop one file here</h3>
+       ${btn('file','Choose a file','folder','dg-primary')}
+       <small>${formats}<br>Up to 8 MB</small>
+     </div>
+     <p>${attach?'Choose a converted survey for the same circuit, output and fixture.':'Your file stays on this device. You can check its contents before opening it.'}</p>
+   </div>
+   <div class="im-manual">
+     <div class="im-paste">
        ${line(attach?'Paste a survey':'Paste a circuit or trace')}
-       <textarea data-field="paste" aria-label="Circuit or trace" rows="6" wrap="off" spellcheck="false"${issue?.pasted?' aria-invalid="true" aria-describedby="im-issue"':''} placeholder="${attach?'Paste the survey JSON':'Paste SPICE, LTspice, VCD or CSV here'}">
+       <textarea data-field="paste" aria-label="Circuit or trace" rows="8" wrap="off" spellcheck="false"${issue?.pasted?' aria-invalid="true" aria-describedby="im-issue"':''} placeholder="${attach?'Paste the survey JSON':'V1 in 0 1&#10;R1 in out 10k&#10;C1 out 0 100n&#10;.end'}">
 ${esc(u.paste||'')}</textarea>
+     </div>
+     ${attach?'':labeled('Output node for a circuit (optional)',inp('outNode','Output node',u.outNode||'','maxlength="48" placeholder="Auto-detect"'))}
+     ${importAlert(u)}
+   </div>
+ </div>`
+}
+function intakeNodes(q){
+ if(!q?.candidate||q.kind!=='circuit'||q.candidate.readOnly||q.candidate.waitingE||
+    !q.raw||q.raw.trimStart().startsWith('{'))return []
+ const d=q.candidate.d,supply=d.parts.filter(t=>t.kind==='V')
+ if(supply.length!==1||supply[0].nets[1]!=='0')return []
+ return d.nets.filter(n=>n!=='0'&&n!==supply[0].nets[0])
+}
+function reviewOutput(u,arg){
+ const q=u.imported
+ requireBG(u.modal==='reviewFile'&&q&&q.base===contextKey(product(u))&&!u.lab?.attachment,'Review the circuit again.')
+ const choices=intakeNodes(q),node=choices[Number(arg)]
+ requireBG(choices.length>1&&/^\d+$/.test(arg)&&node,'Choose a signal from this circuit.')
+ const previous=u.outNode
+ try{
+    u.outNode=node
+    const next=prepareCircuit(u,q.raw,q.name)
+    requireBG(next.candidate.d.out===node&&next.candidate.d.normalized===q.candidate.d.normalized,'Check the output in the original circuit.')
+    u.imported={...q,...next}
+ }catch(error){u.outNode=previous;throw error}
+}
+function circuitPreview(u,q){
+ const w=q.candidate,d=w.d,info=benchFactsE(w),choices=intakeNodes(q)
+ const name=q.name==='Pasted text'&&!w.readOnly?d.format+' circuit':q.name
+ // Always a preview of the intended design. No accepted electrical
+ // observation or event is created by displaying its topology.
+ const compact=d.parts.every(p=>p.ref.length<=6&&partValue(p).length<=9)&&d.nets.every(n=>n.length<=11)
+ const drawing=compact?pathDiagram(d,'',d.out,false,true,true):''
+ const context=q.kind==='attach'?'This survey will be checked against the selected circuit and its earlier revisions.':w.waitingE?'A fresh survey is still required.':w.readOnly?(info.origin==='simulated'?'Simulated observation. The file contains practice readings for this revision.':'Imported record. The original instrument and calibration remain unverified.'):'This opens a separate bench. Placing a part cannot establish contact.'
+ const routed=choices.length>1?`<div class="im-nodes" role="group" aria-label="Output for this circuit">
+    <span>Read voltage at</span>${choices.map((n,i)=>`<button type="button" class="dg-b dg-out ${on(d.out===n)}" data-do="intake-node:${i}" aria-pressed="${d.out===n}">${esc(n)}</button>`).join('')}</div>`:
+    `<p>Output node · <b>${esc(d.out||'Not selected')}</b></p>`
+ const groups=drawing||`<div class="im-groups">${d.nets.map(n=>`<div><b>${esc(printableNet(n))}</b><span>${esc(d.parts.flatMap(t=>t.nets.flatMap((p,k)=>p===n?[t.ref+'.'+(k+1)]:[])).join(' · '))}</span></div>`).join('')}</div>`
+ return `<div class="im-layout im-check">
+    <div>
+      <h3>${esc(name)}</h3>
+      <p>${esc(d.format)} · ${d.parts.length} parts · ${d.nets.length} networks · ${w.plan.keys.length} planned holes</p>
+      <div class="im-plan">${icon(info.planned?'check':'warn',16)}${info.planned?'Equivalent plan':'Review needed'}</div>
+      ${groups}
+      ${routed}
+      <p class="im-context">${esc(context)}</p>
     </div>
-    ${importAlert(u)}
-    <div class="dg-actions im-confirm">${btn('review-text','Review text','right','dg-out')}${attach?'':btn('classic:open','More import options','folder')}</div>`
+    <div>
+      ${line('Planned connections','patch')}
+      <div class="im-values">${d.parts.map(p=>`<div><b>${esc(p.ref)}</b><span>${esc(partValue(p))}</span><small>${esc(p.nets.map(printableNet).join(' → '))}</small></div>`).join('')}</div>
+      ${d.parts.some(p=>p.kind==='C'&&p.polar)?'<p class="dg-sub">The plan treats the first terminal of a polarized capacitor as positive. Plain SPICE values alone cannot verify the package or its markings.</p>':''}
+      ${d.modelOnly?'<p class="dg-sub">An ideal controlled source has no physical package here. Use it in simulation only.</p>':''}
+      <details><summary>Normalized SPICE</summary><pre>${esc(d.normalized)}</pre></details>
+    </div>
+ </div>`
+}
+function intakeFooter(u){
+ if(u.modal==='open'){
+    return `<div class="dg-actions im-confirm">${btn('review-text','Review text','right','dg-out')}${u.lab?.attachment?'':btn('classic:open','More import options','folder')}<small>⌘ / Ctrl + Enter to review</small></div>`
+ }
+ const q=u.imported
+ if(u.modal!=='reviewFile'||!q?.candidate)return ''
+ const w=q.candidate
+ const back=q.name==='Pasted text'&&u.paste===q.raw?btn('intake-back','Edit text','edit','dg-out'):btn('close','Cancel')
+ return `<div class="dg-actions im-confirm">${btn('confirm-file',q.kind==='attach'?'Attach survey':'Open circuit bench','right','dg-primary',!provePlan(w.d,w.plan.map))}${back}</div>`
 }
 
 function importData(u,raw,name='Pasted text'){
@@ -26704,6 +26853,15 @@ function setMode(u,v){
 function action(u,id,arg){
  const f=product(u),a=stateBG(f),[op,x,y]=id.split(':'),n=+x
  u.error=u.notice=''
+ if(op==='open'||id==='lab:open'||id==='lab:attach')u.inputHome=u.modal==='start'
+ if(op==='intake-node')return reviewOutput(u,x)
+ if(op==='intake-back'){
+    requireBG(u.modal==='reviewFile'&&u.imported?.name==='Pasted text'&&u.paste===u.imported.raw,'Review the current source first.')
+    resetImport(u);return
+ }
+ if((op==='close'||op==='escape')&&u.inputHome&&['open','reviewFile'].includes(u.modal)){
+    resetImport(u);u.inputHome=false;contextLab(u).attachment=false;u.modal='start';return
+ }
  if(op==='light'){
     requireBG(x==='stop'||x==='connect'&&u.modal==='lights'&&lampState(u).eligible,'Open the indicator preview first.')
     return {light:x}
@@ -26889,7 +27047,7 @@ function action(u,id,arg){
     case 'import-line':
        requireBG(u.modal==='open'&&u.issue?.pasted&&u.issue.location,'Review the current text first.')
        return {selection:u.issue.location}
-    case 'confirm-file':return confirmImport(u)
+    case 'confirm-file':{const result=confirmImport(u);u.inputHome=false;u.outNode='';return result}
     case 'practice':goPractice(u);break
     case 'puzzle':case 'drill':case 'lead':case 'socket':case 'lane':case 'bench':case 'practice-file':return practiceOp(u,id)
     case 'classic':case 'walk':case 'classic-practice':{
@@ -27003,7 +27161,7 @@ function attach(s,el,bridge,classic,callbacks){
     if(u.modal==='tools')searchTools()
     if(showing)for(const child of all('.dg-head,.dg-split,.dg-foot'))child.inert=true
     if(showing!==activeModal){
-       if(showing)($('.hs-dialog')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
+       if(showing)($('.hs-dialog')||$('.im-drop button')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
        else if(!focusBy(returnFocus))$('nav [aria-current]')?.focus({preventScroll:true})
     }else if(u.modal==='experiment'&&key?.key==='a/compare:separate'&&u.comparison?.separation){
        $('.cg-answer')?.focus({preventScroll:true})
@@ -27143,6 +27301,7 @@ function attach(s,el,bridge,classic,callbacks){
           return
        }
        if(id.startsWith('view:')||id.startsWith('page:'))u.recenter=true
+       if(id.startsWith('intake-node:'))announce('Output '+u.imported.candidate.d.out+'. The circuit is still a preview.')
        if(!already&&u.running)clock=null
        if(result?.light==='connect'){lamps.connect().catch(e=>{warn(e);immediate()});return}
        if(result?.light==='stop'){lamps.stop();u.modal=''}
@@ -27327,9 +27486,7 @@ function attach(s,el,bridge,classic,callbacks){
              return
           }
           if(r==='split'){
-             splitAction(u,'share',t.value)
-             const v=splitView(u)
-             requireBG(v,'Use a current inspection.')
+             const v=splitAction(u,'share',t.value)
              $('.sp-figures').innerHTML=splitFigures(v)
              const expanded=$('.sp-detail')?.open
              $('.sp-result').innerHTML=splitFinding(v)
@@ -27473,6 +27630,7 @@ function attach(s,el,bridge,classic,callbacks){
     else if(ev.target.matches?.('input,textarea,select')){
        if(ev.key==='Enter'&&!ev.shiftKey){
           id=({request:'send',component:'value',idea:'make',testName:'add-test'})[field]
+          if(cmd&&field==='paste'&&u.modal==='open')id='review-text'
           if(field==='comparison')id='compare:value'
           if(field==='compareGoal')id='compare:fit'
           if(field==='idea'&&u.modal==='start')id='table:propose'
@@ -27521,7 +27679,7 @@ function attach(s,el,bridge,classic,callbacks){
     if(!first){
        if(!visible||s.live)return
        lastFile++;u.running=false;gesture=null;u.modal='';u.error='';u.notice=''
-       lamps.stop();stream.stop();resetImport(u)
+       lamps.stop();stream.stop();resetImport(u);u.inputHome=false
        if(u.lab){u.lab.attachment=false;u.lab.active=false}
     }
     if(!name||name==='start')u.modal='start'

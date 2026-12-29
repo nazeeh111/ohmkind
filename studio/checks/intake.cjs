@@ -20,6 +20,7 @@ function rejected(text,match,at){
  A(!html.includes('</textarea><button>'))
  A.match(html,/im-issue/);A.match(html,/aria-invalid="true"/)
  A(!html.includes('dg-toast dg-warn'));A(!html.includes('data-do="confirm-file"'))
+ A(html.indexOf('class="dg-actions im-confirm"')>html.indexOf('id="im-issue"'))
  A.equal(JSON.stringify(board()),before)
  if(at){
     const target=go('import-line').selection
@@ -47,6 +48,38 @@ for(const [n,name] of ['passive.asc','active.cir','multistage.cir'].entries()){
  A.equal(board().d.out,'out')
  A.equal(x.currentLab(u).title,(n?'SPICE':'LTspice')+' circuit '+(n+1))
 }
+// An output preview may change only the staged file. Closing it returns
+// to the same exercise, with the circuit and the pasted text untouched.
+go('open')
+u.paste='V1 in 0 1\nR_LONG_REFERENCE in out 10k\nC1 out 0 100n\n.end'
+go('review-text')
+A.equal(u.modal,'reviewFile')
+A.match(x.render(u),/im-groups/)
+A.match(x.render(u),/R_LONG_REFERENCE.1/)
+go('close')
+const prior=JSON.stringify(board())
+go('start');go('story:build');go('lab:open')
+u.paste=file('active.cir');go('review-text')
+const offer=u.imported
+A.match(x.render(u),/Read voltage at/)
+A.match(x.render(u),/class="cp-map"/)
+A.doesNotMatch(x.render(u),/dg-split/)
+A.doesNotMatch(x.render(u),/data-do="lab:select:|data-do="lab:net:/)
+go('intake-node:0')
+A.equal(u.imported.candidate.d.out,'mid')
+A.equal(u.imported.candidate.d.normalized,offer.candidate.d.normalized)
+A.equal(JSON.stringify(board()),prior)
+A.throws(()=>go('intake-node:91'))
+go('intake-back')
+A.equal(u.modal,'open');A.equal(u.paste,file('active.cir'))
+A.equal(u.imported,null)
+go('review-text')
+A.equal(u.imported.candidate.d.out,'mid')
+go('escape');A.equal(u.modal,'start');A.equal(u.story,'build')
+A.equal(JSON.stringify(board()),prior)
+go('open');u.paste=file('active.cir');go('review-text')
+go('intake-node:1');go('confirm-file')
+A.equal(board().d.out,'out');A.equal(u.modal,'');A.equal(u.outNode,'')
 async function runFiles(){
  const body=fs.readFileSync(path.join(__dirname,'../../docs/index.html'),'utf8').split('<script>')[1].split('</script>')[0]
  const win={location:{hash:'#assembly'},innerWidth:390,innerHeight:840,scrollTo(){},addEventListener(){}}
@@ -71,4 +104,4 @@ async function runFiles(){
  arrive(bytes(file('passive.asc')).buffer);await late
  A(m.redraw());A.match(el.innerHTML,/my next draft/);A(!el.innerHTML.includes('data-do="confirm-file"'))
 }
-runFiles().then(()=>console.log(JSON.stringify({rejections,verified:3,lateReadsIgnored:1,physical:false})))
+runFiles().then(()=>console.log(JSON.stringify({rejections,verified:4,retargeted:true,lateReadsIgnored:1,physical:false})))

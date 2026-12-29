@@ -41,12 +41,21 @@ The 405 ms guard is measured from the previous enable to the following open comm
 
 The script separately damages 129 copies of metadata or lane data per revision in memory. It rejects missing or stale permission, swapped lanes, compressed windows, premature switching, impossible sequencing, a missing sample, a lost simultaneous flag, a request at the limit and a one-nanosecond dead-time violation. The original recordings remain unchanged. See `isolation.acquisitions` in the [raw check results](results.json) for all 20 rows in nanoseconds, their inputs and file digests.
 
+## Following a station file
+
+The [loop test](checks/stream.py) writes actual files in a temporary directory with the [station writer](../revd/station.py). The [test reader](checks/stream.cjs) exercises the shipped monitor with a read-only file adapter and virtual clock. It compares a digest of each file before passing its bytes to the app. The producer waits for confirmation before advancing time. The directory is removed after the check.
+
+- The original example has 300 updates showing a poor contact, 25 after the edit with no current evidence and 140 showing the accepted recheck. These are heartbeats from one replay. The last record is visible at an age of 750 ms and withheld at 751 ms.
+- A separate sequence uses the two newly generated [WaveForms SDK simulations](../reve/checks/sdk_pair.py) and an intervening edit without readings. The first survey fails step, gain and phase even though DC passes. At 1 ms it gives 0.09624 V. The model comparison does not clear that failure. At revision 8, fresh evidence satisfies structure, identity and all four functional checks. Its 1 ms sample is 0.63685 V.
+- The combined run has 468 distinct updates and one deliberately repeated read after expiry. The `stream` entry in the [recorded checks](results.json) reports the outcomes. This checks data handling only. Real concurrency, browser file-handle behavior after replacement, optical updates, contact detection, hardware response time and residual energy were not tested.
+
 ## Run offline
 
 ```sh
 python3 -B studio/checks/isolation.py
 python3 -B studio/checks/electrical.py
 python3 -B reve/checks/sdk_pair.py
+python3 -B studio/checks/stream.py
 ```
 
-The first command has no instrument dependencies. The second compares twelve historical electrical records, keeps the hardware permission false and checks the original lockout. The third exercises receive-only WaveForms calls with simulated devices and compares the raw and converted output against the supplied files.
+The first command has no instrument dependencies. The second compares twelve historical electrical records, keeps the hardware permission false and checks the original lockout. The third exercises receive-only WaveForms calls with simulated devices and compares the raw and converted output against the supplied files. The last command includes the station file and review workflow.
