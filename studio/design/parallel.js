@@ -13,7 +13,10 @@ function splitResponse(w,share=100,omit=false){
  const {r,c}=partsE(w.d),observed=measuredCircuit(w)
  const reading=w.evidence.readings[c.ref],resistance=w.evidence.readings[r.ref]
  const match=p=>observed?.parts.find(t=>t.ref===p.ref&&t.kind===p.kind)?.value===w.evidence.readings[p.ref]
- if(!match(r)||!match(c)||!observed.pins.has(c.ref+'.1'))return null
+ if(!match(r)||!match(c))return null
+ const output=mapNets(w.d.parts,w.report.graph.nodes)?.get(w.d.out)
+ const point=[...observed.pins.values()].find(p=>p.ref===c.ref&&p.node===output)
+ if(!point)return null
  const raw=reportedE(w),total=fit.estimate
  const part=share===100?reading:total-(total-reading)*share/100
  const extra=total-part
@@ -28,9 +31,9 @@ function splitResponse(w,share=100,omit=false){
    Math.abs(k==='phase'?radDiff(v,base[k][j]):v-base[k][j])))]))
  const vsSingle=differences(single),vsRecord=differences(record)
  if(![...Object.values(vsSingle),...Object.values(vsRecord)].every(finite))return null
- return {revision:w.rev,origin:raw.origin,dt:raw.dt,hz:tones.slice(),ref:c.ref,lead:c.ref+'.1',
-   site:observed.pins.get(c.ref+'.1').site,reading,resistance,load:{...raw.load},total,range:fit.range,part,extra,
-   share,omit,result,single,record,vsSingle,vsRecord}
+ return {revision:w.rev,origin:raw.origin,dt:raw.dt,hz:tones.slice(),ref:c.ref,lead:point.lead,
+   site:point.site,reading,resistance,load:{...raw.load},total,range:fit.range,part,extra,
+   share,omit,result,single,record,designStep:w.report.model.nominal.step.slice(),vsSingle,vsRecord}
 }
 function splitView(u){
  const q=currentLab(u),t=u.split,w=q?.core.w
@@ -100,7 +103,7 @@ function splitPicture(v){
     }
     for(const y of [86,97])g.line(x-21,y,x+21,y,c,4)
  }
- const part=si(v.part,'F'),other=si(v.extra,'F')
+ const part=si(v.part,'F',4),other=si(v.extra,'F',4)
  g.mid(151,160,part,14.5,green,620,true)
  g.mid(264,160,extra?other:'—',14.5,extra?orange:dim,620,true)
  return stage(g,W,H,'split-diagram')
@@ -108,8 +111,10 @@ function splitPicture(v){
 function splitPlot(v){
  const W=336,H=176,g=new Canvas(W),steps=v.result.step,record=v.record.step
  const left=52,right=W-13,top=16,bottom=143
- const high=Math.max(.001,...steps,...record,...v.single.step)*1.12
- const low=Math.min(0,...steps,...record,...v.single.step)
+ // This comparison is restricted to a positive 1 V passive RC step.
+ // Never rescale the recording when the learner moves a hypothetical part.
+ const high=Math.max(1,...v.designStep,...record,...v.single.step)
+ const low=Math.min(0,...v.designStep,...record,...v.single.step)
  const X=j=>left+(right-left)*j/(steps.length-1),Y=n=>bottom-(bottom-top)*(n-low)/(high-low)
  g.rect(0,0,W,H,'#111c21',13)
  for(const r of [1,.5,0]){
@@ -120,6 +125,7 @@ function splitPlot(v){
  const path=s=>'M'+s.map((y,i)=>round(X(i),2)+' '+round(Y(y),2)).join('L')
  const mid=19
  g.line(X(mid),top,X(mid),bottom,'#b7c9ce',1,'3 3')
+ g.path(path(v.designStep),light,1.75,'none','5 5')
  g.path(path(steps),green,2.6)
  for(let i=0;i<record.length;i++)if(i===0||i%4===3)g.circle(X(i),Y(record[i]),2.45,orange,'#111c21',.9)
  g.circle(X(mid),Y(steps[mid]),5,green,'#111c21',1.7)
@@ -129,7 +135,7 @@ function splitPlot(v){
 }
 function splitSpoken(v){
  const other=v.omit?'extra path excluded':si(v.extra,'F',4)+' in parallel'
- return [v.ref+' '+si(v.part,'F',4),other,si(v.result.step[19],'V',4)+' at '+si(20*v.dt,'s',3),
+ return [v.ref+' '+si(v.part,'F',4),other,'design '+si(v.designStep[19],'V',4),'model '+si(v.result.step[19],'V',4)+' at '+si(20*v.dt,'s',3),
    'record '+si(v.record.step[19],'V',4)].join(', ')
 }
 function splitFigures(v){
@@ -138,7 +144,7 @@ function splitFigures(v){
     <div class="sp-read"><span>${esc(v.ref)} <b>${esc(si(v.part,'F',4))}</b></span><span>Extra <b>${v.omit?'Excluded':esc(si(v.extra,'F',4))}</b></span></div>
   </div><div class="sp-plot">
     <h3>Voltage at ${esc(si(v.dt*20,'s',3))}</h3>${splitPlot(v)}
-    <div class="sp-read"><span>Model <b>${esc(si(v.result.step[19],'V',4))}</b></span><span>Record <b>${esc(si(v.record.step[19],'V',4))}</b></span></div>
+    <div class="sp-read"><span>Design <b>${esc(si(v.designStep[19],'V',4))}</b></span><span>Model <b>${esc(si(v.result.step[19],'V',4))}</b></span><span>Record <b>${esc(si(v.record.step[19],'V',4))}</b></span></div>
   </div>`
 }
 function splitFinding(v){

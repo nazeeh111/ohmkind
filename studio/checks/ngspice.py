@@ -152,10 +152,19 @@ def simulate():
 FIRST=r"""
 const fs=require('node:fs')
 const read=name=>fs.readFileSync(name,'utf8')
-const correction=read('studio/integration.js')+'function implicitD('
-const html=read('docs/index.html').replace(correction,'function transitionD(')
-const sha=require('node:crypto').createHash('sha256').update(html).digest('hex')
-if(sha!==require('./studio/chain-seal.json').program)throw Error('Use the source release of the numerical study to replay the initial failure.')
+const undo=page=>page.replace(read('studio/integration.js')+'function implicitD(','function transitionD(')
+const sealed=html=>require('node:crypto').createHash('sha256').update(html).digest('hex')===require('./studio/chain-seal.json').program
+let html=undo(read('docs/index.html'))
+if(!sealed(html)){
+    // Subsequent interface work changes the HTML. Recover the reviewed
+    // comparison release from this checkout only, with lazy fetching off.
+    const version='2b5af85377f63e0fa0f72146e3b9dc6eaf163538'
+    const blob=require('node:child_process').spawnSync('git',['cat-file','blob',version+':docs/index.html'],
+        {maxBuffer:16*1024*1024,encoding:'utf8',env:{...process.env,GIT_NO_LAZY_FETCH:'1'}})
+    if(blob.status!==0)throw Error('This optional failure replay needs the numerical study revision '+version+' in the local history.')
+    html=undo(blob.stdout)
+}
+if(!sealed(html))throw Error('Use the unmodified numerical study revision to replay the initial failure.')
 const body=html.split('<script>')[1].split('</script>')[0].replace(/\nmountD\(\)\s*$/,'')
 const a=new Function(body+'\nreturn {DockBG,defaultLoad,start(){const s=createF("fern");openBG(s,"");return s}}')()
 const x=a.DockBG,records={}

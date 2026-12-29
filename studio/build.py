@@ -133,7 +133,7 @@ def build():
     modules = '\n'.join((HERE / (name + '.js')).read_text() for name in sources)
     # Add the project workspace on top of the same state and instrument tools.
     design = HERE / 'design'
-    units = ['model', 'guide', 'render', 'drawing', 'ui', 'panels', 'pages', 'menus', 'practice', 'experiments', 'small', 'sketch', 'home', 'regression', 'response-analysis', 'station', 'lights', 'probe', 'compare', 'compare-view', 'monitor', 'meter', 'logic-trace', 'decision', 'strip', 'capture', 'parallel', 'as-built', 'bench-view', 'actions', 'mount']
+    units = ['model', 'guide', 'render', 'drawing', 'ui', 'panels', 'pages', 'menus', 'practice', 'experiments', 'small', 'sketch', 'home', 'regression', 'response-analysis', 'station', 'lights', 'probe', 'compare', 'separation', 'compare-view', 'monitor', 'meter', 'logic-trace', 'decision', 'strip', 'capture', 'parallel', 'as-built', 'bench-view', 'intake', 'actions', 'mount']
     sources_by_unit = {name: (design / (name+'.js')).read_text() for name in units}
     # The offline bundle shares a closure. A duplicate top-level function
     # would silently replace the first definition, even across distant views.
@@ -153,12 +153,12 @@ def build():
                'file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,'
                'diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,'
                'edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,'
-               'splitResponse,splitView,captureMap,timingCounts,stripContext,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights')
+               'rangeGap,compareChecks,currentSeparation,splitResponse,splitView,captureMap,timingCounts,stripContext,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights')
     modules += '\nconst DockBG=(()=>{\n' + body + '\nreturn {' + exposed + '}\n})()\n'
     edit('<main id="app" aria-label="BenchGuide">', '''<div id="designer" class="bdg" hidden></div>
 <div id="backToDesign" class="bdg" hidden><button type="button" class="dg-b">← Back to designer</button><span>Simulation workbench</span></div>
 <main id="app" aria-label="BenchGuide">''')
-    css = '\n'.join((design / name).read_text() for name in ('design.css', 'bench.css', 'home.css', 'sketch.css', 'worktable.css', 'compare.css', 'logic-trace.css', 'decision.css', 'strip.css', 'capture.css', 'parallel.css'))
+    css = '\n'.join((design / name).read_text() for name in ('design.css', 'bench.css', 'home.css', 'sketch.css', 'worktable.css', 'compare.css', 'logic-trace.css', 'decision.css', 'strip.css', 'capture.css', 'parallel.css', 'intake.css'))
     if '</style' in css.lower():
         raise ValueError('Unsafe style boundary')
     text = text.replace('</style>', css + '\n</style>', 1)

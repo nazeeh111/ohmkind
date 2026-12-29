@@ -171,6 +171,8 @@ try {
     const base = ['bench','--circuit',path.join(root,'examples/passive.asc')]
     const trial = json(0,[...base,'--vary','r1','--value','22k'])
     assert.equal(trial.comparison.proposed,22000)
+    assert.equal(trial.comparison.separation.selected.index,28)
+    assert.equal(trial.comparison.separation.reading,null)
     assert.equal(trial.observed,null)
     const chosen = json(0,[...base,'--vary','R1','--target','0.35'])
     assert.equal(chosen.comparison.proposed,22000)
@@ -181,6 +183,8 @@ try {
     assert.equal(old.ok,false)
     assert.equal(old.observed.analysis.status,'outside')
     assert.equal(old.comparison.hardware,false)
+    assert.equal(old.comparison.separation.reading.inProposed,true)
+    assert.equal(old.comparison.separation.hardwarePermit,false)
     json(2,[...base,'--vary','R1','--target','1','--value','1k'])
     json(2,[...base,'--vary','V1','--value','2'])
     json(3,[...base,'--vary','R1','--value=-19'])

@@ -1331,6 +1331,32 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
  .bdg .cp-shelf .dg-b,.bdg .cp-bar .dg-b{min-height:36px}
  .cp-field input{font-size:16px}
 }
+.cg-prompt{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bdg .cp-main .cg-prompt .cp-teach{flex:1 1 256px;margin:0;max-width:none}
+.bdg .cg-prompt .cg-find{min-height:40px;color:#bfefdb;background:#1e3632;border-color:#3d6459}
+.cg-answer{border:1px solid #37504f;background:#192b2b;border-radius:12px;padding:10px 14px;margin-bottom:13px}
+.cg-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.cg-head strong{color:#c7eee2;font-size:15px}
+.bdg .cg-answer p{font-size:13.5px;line-height:1.45;color:#d1e2de;margin:6px 0 0}
+.bdg .cg-answer details{margin-top:10px;font-size:13px}
+.bdg .cg-answer .cg-record{color:#ffd594}
+.cg-bands{margin-block:9px 12px;display:grid;gap:9px 10px;align-items:center;grid-template-columns:67px auto minmax(62px,1fr);font-size:13px}
+.cg-bands div{display:contents;color:#ebebef}
+.cg-bands div+div{color:#90e7c5}
+.cg-bands span+span{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.cg-bands i{display:block;background:#0c191a;position:relative;height:9px;border-radius:6px}
+.cg-bands b{background:currentColor;border-radius:6px;position:absolute;height:100%;min-width:1px}
+@media(max-width:900px){
+ .cg-bands{grid-template-columns:auto 1fr;gap:6px}
+ .cg-bands span+span{text-align:right}
+ .cg-bands i{grid-column:1/-1}
+ .cg-head strong{font-size:14px}
+ .cg-answer{padding:10px 12px}
+ .bdg .cg-prompt .cg-find{width:100%;min-height:42px}
+ .cg-prompt{gap:8px}
+ .bdg .cg-answer .dg-dl>div{flex-wrap:wrap}
+ .bdg .cg-answer dd{margin-left:auto}
+}
 
 .bdg .dg-modal.lg-dialog{width:min(910px,calc(100vw - 36px))}
 .lg-dialog .dg-scroll{padding-top:12px}
@@ -1585,7 +1611,12 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
 .sp-read span+span{border-color:var(--amber)}
 .sp-read b{display:block;font:560 clamp(14px,1.45vw,18px)/1.3 ui-monospace,monospace;letter-spacing:-.035em;margin-top:4px;color:var(--mint)}
 .sp-read span+span b{color:var(--amber)}
-.sp-plot .sp-read span+span{border-top-style:dotted}
+.sp-plot .sp-read{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sp-plot .sp-read span:first-child{border-color:#edf5f4;border-top-style:dashed}
+.sp-plot .sp-read span:first-child b{color:#edf5f4}
+.sp-plot .sp-read span:nth-child(2){border-color:var(--mint)}
+.sp-plot .sp-read span:nth-child(2) b{color:var(--mint)}
+.sp-plot .sp-read span:last-child{border-top-style:dotted}
 .sp-controls label{display:flex;gap:15px;align-items:center;font-size:14px;font-weight:550}
 .sp-controls input{flex:1;min-width:0;min-height:34px;accent-color:var(--mint)}
 .bdg .sp-dialog .sp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:4px}
@@ -1617,6 +1648,40 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
  .sp-figures .sp-plot .dg-figure{max-height:138px}
  .sp-read span,.sp-read b{font-size:13px}
  .sp-read b{margin-top:2px}
+ .sp-plot .sp-read{gap:5px}
+ .sp-dialog .sp-actions .dg-b{font-size:13px}
+}
+
+.bdg .dg-modal.im-dialog{width:min(560px,100%)}
+.im-dialog .dg-scroll{padding-bottom:12px;scroll-padding-block:12px 72px}
+.bdg .im-dialog .dg-scroll>*+*{margin-top:14px}
+.bdg .im-dialog p{font-size:14px;line-height:1.45}
+.bdg .im-dialog h3{overflow-wrap:anywhere}
+.bdg .im-drop{display:grid;grid-template-columns:max-content minmax(0,1fr);padding:16px 14px;gap:14px;text-align:left}
+.bdg .im-drop .dg-b{min-height:42px}
+.bdg .im-drop small{color:var(--pale);line-height:1.4}
+.bdg .im-paste h3{font-size:15px;margin-bottom:7px}
+.bdg .im-paste textarea{font:14px/1.48 ui-monospace,monospace;white-space:pre;overflow:auto;tab-size:3}
+.bdg .im-paste textarea[aria-invalid=true]{border-color:#dea465}
+.bdg .im-issue{padding:12px 15px;background:#362c24;border:1px solid #885e39;border-radius:12px;overflow-wrap:anywhere;scroll-margin-top:8px}
+.bdg .im-issue h3{font-size:15px;color:#ffd9a4;line-height:1.4}
+.bdg .im-issue p{color:#f8e2c9;font-size:13.5px;margin:6px 0 0}
+.bdg .im-issue small{display:block;margin-top:8px}
+.bdg .im-issue button{margin-top:10px;background:#503820;border-color:#ba8e5b;color:#ffe9c7;min-height:37px}
+.bdg .im-confirm{position:sticky;bottom:-12px;padding:12px 0 15px;background:#191e25;border-top:1px solid var(--edge);z-index:1}
+.bdg .im-dialog .dg-sub{font-size:13px;color:#becad5;line-height:1.45}
+.bdg .im-dialog .dg-dl>div{flex-wrap:wrap}
+.bdg .im-dialog .dg-dl dd{margin-left:auto;overflow-wrap:anywhere}
+@media(max-height:770px){
+ .bdg .im-dialog .dg-scroll>*+*{margin-top:10px}
+ .bdg .im-dialog .dg-scroll{padding-top:13px}
+ .bdg .im-dialog .dg-dl>div{padding-block:4px}
+}
+@media(max-width:520px){
+ .bdg .im-dialog .im-drop{grid-template-columns:1fr;justify-items:start;gap:9px;padding:12px}
+ .bdg .im-dialog .im-drop small{font-size:12.5px}
+ .bdg .im-confirm .dg-b{white-space:normal;flex:1 1 auto;min-height:42px;padding:8px 10px}
+ .bdg .im-paste textarea{font-size:16px}
 }
 
 #bg-boot:not([hidden]){position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#12171d;color:#b6c2d2;font:15px system-ui,sans-serif}
@@ -22228,14 +22293,14 @@ function importSummary(u){
  if(q?.drawing)return `<h3>${esc(q.drawing.name)}</h3><p>${q.drawing.pieces.length} lines and components. The previous drawing will be available with Undo.</p>${btn('confirm-file','Open drawing','edit','dg-primary')}`
  if(q?.candidate){
     const w=q.candidate,d=w.d,info=benchFactsE(w)
-    return `<h3>${esc(q.name)}</h3>
+    return `<h3>${esc(q.name==='Pasted text'&&!w.readOnly?d.format+' circuit':q.name)}</h3>
      ${pairs([['Source',d.format],['Parts',d.parts.length],['Networks',d.nets.length],['Planned holes',w.plan.keys.length],['Output',d.out||'Not selected'],['Plan',info.planned?'Equivalent':'Review needed']])}
      <p>${q.kind==='attach'?'This survey will be checked against the selected circuit and its earlier revisions.':w.waitingE?'A fresh survey is still required.':w.readOnly?(info.origin==='simulated'?'Simulated observation. The file contains practice readings for this revision.':'Imported record. The original instrument and calibration remain unverified.'):'Open a separate bench for this circuit. Placing a part does not verify contact.'}</p>
      <div class="im-values">${d.parts.map(p=>`<div><b>${esc(p.ref)}</b><span>${esc(partValue(p))}</span><small>${esc(p.nets.map(printableNet).join(' → '))}</small></div>`).join('')}</div>
      ${d.parts.some(p=>p.kind==='C'&&p.polar)?'<p class="dg-sub">The plan treats the first terminal of a polarized capacitor as positive. Plain SPICE values alone cannot verify the package or its markings.</p>':''}
      ${d.modelOnly?'<p class="dg-sub">An ideal controlled source has no physical package here. Use it in simulation only.</p>':''}
      <details><summary>Normalized SPICE</summary><pre>${esc(d.normalized)}</pre></details>
-     <div class="dg-actions">${btn('confirm-file',q.kind==='attach'?'Attach survey':'Open circuit bench','right','dg-primary',!info.planned)}${btn('close','Cancel')}</div>`
+     <div class="dg-actions im-confirm">${btn('confirm-file',q.kind==='attach'?'Attach survey':'Open circuit bench','right','dg-primary',!info.planned)}${btn('close','Cancel')}</div>`
  }
  const detail=q.project?sentenceF(q.project.f.d):q.kind==='csv'?q.driver.points.length+' rows. Values repeat between rows. '+(q.driver.want?'Includes a target.':'No requested output.'):'The workbench will parse the circuit or observation and show the review before adoption.'
  return `<h3>${esc(q.name)}</h3><p>${esc(detail)}</p>
@@ -22283,19 +22348,14 @@ function modalContent(u){
       ['Download offline app','offline','bottom','The simulator without your project'],
       ['More formats','classic:files','folder','Project, SPICE, C++ and reports']
      ])+'<p class="dg-sub">Saved designs include the input trace and any project note. They exclude chat, attached observations, approvals and physical evidence. Keep evidence files separately.</p>'
-    case 'open':return `<p>${u.lab?.attachment?'Select a converted survey with the same circuit, output and fixture. An old recording cannot verify an edit.':'Drop one local file here or select it from your device. Nothing is uploaded.'}</p>
-     ${u.lab?.attachment?'':labeled('Output node for a circuit (optional)',inp('outNode','Output node',u.outNode||'','maxlength="48" placeholder="Auto-detect"'))}
-     <div class="dg-file">${icon('folder',34)}${btn('file','Choose a file','','dg-primary')}<small>${u.lab?.attachment?'BenchGuide survey JSON':'Project or survey JSON · CSV · VCD · SPICE · LTspice ASC · KiCad netlist'}<br>Up to 8 MB</small></div>
-     ${line('Paste a circuit or trace')}
-     <textarea data-field="paste" aria-label="Circuit or trace" rows="5" spellcheck="false" placeholder="Paste SPICE, LTspice, VCD or CSV here">${esc(u.paste||'')}</textarea>
-     <div class="dg-actions">${btn('review-text','Review text','right','dg-out')}${u.lab?.attachment?'':btn('classic:open','More import options','folder')}</div>`
+    case 'open':return projectInput(u)
     default:throw Error('Choose a tool from the menu.')
  }
 }
 function dialog(u){
  if(u.modal==='start')return `<div class="dg-scrim hs-screen"><section class="dg-modal hs-dialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dg-title">${studioHome(u)}</section></div>`
  const wide=['new','tools','code','sequence','monitor','loading'].includes(u.modal)
- return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${u.modal==='parallel'?'sp-dialog':u.modal==='captureMap'?'cq-dialog':u.modal==='shifts'?'tm-dialog':u.modal==='decision'?'ds-dialog':u.modal==='eventView'?'lg-dialog':u.modal==='monitor'?'dg-roomy wm-station':wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':u.modal==='experiment'?'cp-dialog':''}">
+ return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${['open','reviewFile'].includes(u.modal)?'im-dialog':u.modal==='parallel'?'sp-dialog':u.modal==='captureMap'?'cq-dialog':u.modal==='shifts'?'tm-dialog':u.modal==='decision'?'ds-dialog':u.modal==='eventView'?'lg-dialog':u.modal==='monitor'?'dg-roomy wm-station':wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':u.modal==='experiment'?'cp-dialog':''}">
  <div class="dg-bar"><h2 id="dg-title">${esc(drawers[u.modal])}</h2>${mini('close','x','Close dialog')}</div>
  <div class="dg-scroll" data-scroll="modal:${u.modal}">${modalContent(u)}</div>
  </section></div>`
@@ -23571,7 +23631,7 @@ function stationFromDesign(u){
 function startLabImport(u,attach=false){
  const root=contextLab(u)
  root.attachment=attach
- u.imported=null;u.paste='';u.outNode='';u.modal='open'
+ u.issue=null;u.imported=null;u.paste='';u.outNode='';u.modal='open'
 }
 function isCircuitInput(text,data){
  if(!data)return !/^\$(date|version|timescale|var|comment|scope)\b/.test(text)
@@ -23632,13 +23692,14 @@ function confirmCircuit(u,offer){
     requireBG(w===offer.stage.w&&provePlan(w.d,w.plan.map),'Review the source circuit again.')
     startBenchE(offer.core,offer.stage,w.readOnly?'evidence':'plan')
     const key='file-'+ ++root.seq
-    const q=newStation(key,offer.core,w.d.name||'My circuit','',w.readOnly?'Inspect':'Plan')
+    const title=offer.name==='Pasted text'&&!w.readOnly?w.d.format+' circuit '+root.seq:w.d.name||'My circuit'
+    const q=newStation(key,offer.core,title,'',w.readOnly?'Inspect':'Plan')
     openStation(u,q)
  }
  u.imported=null;u.paste='';root.attachment=false
 }
 function resetImport(u){
- u.imported=null
+ u.issue=null;u.imported=null
  if(u.modal==='reviewFile')u.modal='open'
 }
 function labPart(w,k){
@@ -24109,7 +24170,7 @@ function setExperiment(v,ref,node,value){
  // exact number when a value cannot be round-tripped through the editor.
  try{if(inkValue({tool:m.part.kind,value:v.text})!==m.value)v.text=String(m.value)}
  catch{v.text=String(m.value)}
- v.fit=null
+ v.fit=null;v.separation=null
 }
 function compareOpen(u,where){
  const from=where==='drawing'?'drawing':'bench'
@@ -24125,13 +24186,13 @@ function compareOpen(u,where){
  if(Math.abs(v.m.after.step[19])>10)v.goal='1'
  u.comparison=v;u.modal='experiment';u.running=false
 }
-function comparisonData(v){
+function comparisonData(v,u){
  const {m,fit,source}=v
  return {format:'BenchGuide-comparison-1',model:'Buffered receiver at each strip',simulation:true,hardware:false,
      source:source.d.normalized,output:source.d.out,receiver:{...source.load},receiverFromRecord:!!source.recorded,
      sourceVolts:source.d.parts.find(p=>p.kind==='V').value,intervalSeconds:50e-6,firstSampleSeconds:50e-6,
      unit:{step:'V',dc:'V',gain:'dB relative to the source',phase:'degrees',value:({R:'ohm',L:'H',C:'F'})[m.part.kind]},
-     part:m.part.ref,original:m.part.value,proposed:m.value,node:m.node,before:m.before,after:m.after,search:fit}
+     part:m.part.ref,original:m.part.value,proposed:m.value,node:m.node,before:m.before,after:m.after,search:fit,separation:currentSeparation(u,v)}
 }
 function experimentCopy(u,v){
  const {d,doc}=v.source,{part,value}=v.m
@@ -24199,11 +24260,13 @@ function experimentOp(u,op,arg){
     setExperiment(v,p.ref,m.node,fit.shortlist[0].value)
     v.fit=fit;v.mode='step';v.index=19;return
  }
- if(['copy','adopt','export'].includes(op)){
+ if(op==='unpick'){v.separation=null;return}
+ if(['copy','adopt','export','separate'].includes(op)){
     requireBG(inkValue({tool:p.kind,value:v.text})===m.value,'Choose Try value to preview the typed value first.')
     if(v.fit)requireBG(Number(v.goal.trim().replace(/\s*V$/i,''))===v.fit.target,'Choose Find a value to review your new target first.')
  }
- if(op==='export')return {file:{filename:'benchguide-comparison.json',body:JSON.stringify(comparisonData(v),null,2)+'\n',mime:'application/json'}}
+ if(op==='separate')return showCheck(v)
+ if(op==='export')return {file:{filename:'benchguide-comparison.json',body:JSON.stringify(comparisonData(v,u),null,2)+'\n',mime:'application/json'}}
  if(op==='copy')return experimentCopy(u,v)
  if(op==='adopt'){
     requireBG(v.from==='drawing','Open the drawing to update it.')
@@ -24214,6 +24277,184 @@ function experimentOp(u,op,arg){
     replaceDrawing(u,doc);setInk(ink(u),part.kind,part);u.modal='sketch';return
  }
  throw Error('Choose a comparison control.')
+}
+
+// Locate useful evidence in a pair of *simulations*. Never choose a new
+// stimulus, change hardware settings, accept a repair or alter the record.
+// Reuse the exact response bounds and allowances used for diagnosis.
+function comparisonLoading(d,load){
+ const parts=d.parts.filter(p=>p.tol>0),out=d.out
+ const corners=2**parts.length
+ const q={dcV:0,stepV:0,ohms:0,frequencies:tones.map(()=>true)}
+ for(let mask=-1;mask<corners;mask++){
+    const test=mask<0?d:withValues(d,Object.fromEntries(parts.map((p,i)=>[p.ref,p.value*(1+(mask>>i&1?1:-1)*p.tol)])))
+    const m=mna(test.parts),pos=m.names.indexOf(out)
+    const bare={m,targets:{[out]:pos},output:out}
+    const tapped=loadedModel(test,load),index=tapped.m.names.indexOf(out),tap=tapped.targets[out]
+    // factor() pivots in place. The transient still needs the untouched matrix.
+    const dc=s=>factor(s.m.base.map(row=>row.slice()))(s.m.drive.slice())
+    const expected=dc(bare)[pos],attached=dc(tapped)
+    q.dcV=Math.max(q.dcV,Math.abs(expected-attached[index]),Math.abs(expected-attached[tap]))
+    const drive=transitionD(bare,50e-6),sample=transitionD(tapped,50e-6,1024,true)
+    for(let k=0;k<60;k++){
+       const a=drive(1),b=sample(1)
+       q.stepV=Math.max(q.stepV,Math.abs(a-b[index]),Math.abs(a-b[tap]))
+    }
+    const source=mna(test.parts.map(p=>p.kind==='V'?{...p,value:0}:p))
+    source.drive[pos]=1
+    q.ohms=Math.max(q.ohms,mod(ac(source,0)[pos]))
+    for(const [i,r] of probeRows(test,load).entries()){
+       q.ohms=Math.max(q.ohms,r.z)
+       if(r.reason!=='inside')q.frequencies[i]=false
+    }
+ }
+ requireBG([q.dcV,q.stepV,q.ohms].every(finite),'A modeled probe response is unavailable.')
+ return q
+}
+function rangeGap(a,b,circular=false){
+ // Translate the second interval to the nearest turn, then check the
+ // gap. With either arc at least half a turn, do not choose a phase.
+ const mid=x=>(x[0]+x[1])/2
+ if(![...a,...b].every(finite)||a[0]>a[1]||b[0]>b[1])return null
+ if(circular){
+    if(a[1]-a[0]>=180||b[1]-b[0]>=180)return null
+    const shift=360*Math.round((mid(a)-mid(b))/360)
+    b=b.map(n=>n+shift)
+ }
+ return {original:a.slice(),proposed:b.slice(),gap:Math.max(b[0]-a[1],a[0]-b[1])}
+}
+function compareChecks(source,m){
+ const base={...source.d,out:m.node},load=source.load
+ const vs=base.parts.find(p=>p.kind==='V'),vary=base.parts.filter(p=>p.tol>0)
+ const study={modelOnly:true,hardwarePermit:false,node:m.node,selected:null,reading:null}
+ const stop=(reason,detail)=>({...study,reason,detail})
+ if(vary.length>5||!vs||vs.value<=0||vs.tol>0||!canExplore(base))
+    return stop('scope','Use one fixed input and up to five parts with tolerances.')
+ const next=withValues(base,{[m.part.ref]:m.value})
+ study.corners=2**vary.length
+ try{
+    const loads=[comparisonLoading(base,load),comparisonLoading(next,load)]
+    const max=k=>Math.max(...loads.map(l=>l[k]))
+    study.loading={dcVolts:max('dcV'),stepVolts:max('stepV'),sourceOhms:max('ohms'),
+         frequencyIncluded:tones.map((_,i)=>loads.every(t=>t.frequencies[i]))}
+    if(study.loading.sourceOhms>100000*(1+1e-10))
+       return stop('impedance','The modeled source exceeds 100 kΩ in at least one sample. The receiver study stops there.')
+    const [a,b]=[envelope(base,load),envelope(next,load)]
+    const gainRef=20*Math.log10(vs.value)
+    // Prefer a steady reading, then one step response, then a frequency
+    // point. Compare margins only within a single physical quantity.
+    const rows=[]
+    for(const key of ['dc','step','db','phase']){
+       const mode=key==='db'?'gain':key
+       const row={mode,considered:a.bounds[key].length,eligible:0,separate:0,best:null}
+       for(const [i,left] of a.bounds[key].entries()){
+          if(key==='dc'?study.loading.dcVolts>.02:
+             key==='step'?study.loading.stepVolts>.05*Math.abs(vs.value):
+             !study.loading.frequencyIncluded[i]||key==='phase'&&(m.before.phase[i]===null||m.after.phase[i]===null))continue
+          const adjust=values=>values.map(x=>x-(key==='db'?gainRef:0))
+          const result=rangeGap(adjust(left),adjust(b.bounds[key][i]),key==='phase')
+          if(!result)continue
+          row.eligible++
+          if(result.gap<=1e-10)continue
+          row.separate++
+          if(!row.best||result.gap>row.best.gap+1e-10){
+             row.best={mode,index:i,...result,unit:key==='db'?'dB':key==='phase'?'°':'V',
+                seconds:key==='step'?(i+1)*50e-6:null,hz:key==='db'||key==='phase'?tones[i]:null}
+          }
+       }
+       rows.push(row)
+    }
+    study.checks=rows
+    const first=rows.find(t=>t.best)
+    if(!first)return rows.some(t=>t.eligible)?
+       stop('overlap','The usable ranges overlap. These samples cannot reliably separate the values.'):
+       stop('loading','Probe loading or low signal level rules out these samples.')
+    return {...study,reason:'separated',selected:first.best}
+ }catch{
+    return stop('unresolved','The unprobed circuit or a tolerance limit could not be solved. No sample was chosen.')
+ }
+}
+function recordedPoint(u,v,test){
+ // Only an existing sample of the right circuit, output, load, clock and
+ // revision can be displayed. A model of an internal tap is not a reading.
+ if(!test||!v.source.recorded||v.from!=='bench'||!u.lab?.active)return null
+ const q=currentLab(u)
+ if(!q)return null
+ const w=q.core.w
+ if(w.waitingE||w.d.out!==v.m.node||v.source.binding!==exploreSource(u,'bench').binding||
+    !captureMap(w)||w.report.model.dt!==50e-6)return null
+ const key=test.mode==='gain'?'db':test.mode
+ const raw=reportedE(w)
+ let value=w.report.samples[key][test.index]
+ if(key==='db')value-=20*Math.log10(w.d.parts.find(t=>t.kind==='V').value)
+ if(!finite(value))return null
+ const includes=([l,h])=>{
+    const coordinate=key==='phase'?value+360*Math.round(((l+h)/2-value)/360):value
+    return coordinate>=l&&coordinate<=h
+ }
+ return {origin:raw.origin,revision:w.rev,value,
+   inOriginal:includes(test.original),inProposed:includes(test.proposed)}
+}
+function currentSeparation(u,v){
+ if(!v.separation||!u||u.modal!=='experiment'||u.comparison!==v)return null
+ let src
+ try{src=exploreSource(u,v.from)}catch{return null}
+ if(src.binding!==v.source.binding)return null
+ const reading=recordedPoint(u,v,v.separation.selected)
+ return {...v.separation,reading}
+}
+function showCheck(v){
+ const report=compareChecks(v.source,v.m)
+ v.separation=report
+ if(report.selected&&report.selected.mode!=='dc'){
+    v.mode=report.selected.mode;v.index=report.selected.index
+ }
+}
+
+const checkNames={dc:'Steady voltage',step:'Step',gain:'Gain',phase:'Phase'}
+function checkTime(p){
+ return p.mode==='dc'?checkNames.dc:checkNames[p.mode]+' at '+(p.mode==='step'?si(p.seconds,'s',3):si(p.hz,'Hz',3))
+}
+function checkValue(n,p){
+ if(p.unit==='V')return si(n,'V',4)
+ return Number(n.toPrecision(4))+(p.unit==='°'?'°':' dB')
+}
+function rangeBands(p){
+ const rows=[['Original',p.original],['Proposed',p.proposed]]
+ const lo=Math.min(p.original[0],p.proposed[0]),hi=Math.max(p.original[1],p.proposed[1])
+ return `<div class="cg-bands">${rows.map(([name,[a,b]])=>`<div>
+    <span>${name}</span><span>${esc(checkValue(a,p))} to ${esc(checkValue(b,p))}</span>
+    <i aria-hidden="true"><b style="left:${(a-lo)/(hi-lo)*100}%;width:${(b-a)/(hi-lo)*100}%"></b></i>
+ </div>`).join('')}</div>`
+}
+function separatedPanel(u,v){
+ const t=currentSeparation(u,v)
+ if(!t){
+    return `<div class="cg-prompt"><p class="cp-teach" role="status">${esc(experimentExplanation(v))}</p>
+       ${btn('compare:separate','Find a clear sample','aperture','dg-out cg-find')}</div>`
+ }
+ const p=t.selected,r=t.reading
+ const counts=t.checks?.map(row=>[checkNames[row.mode],row.separate+' clear · '+row.eligible+' of '+row.considered+' usable'])
+ const line1=p?checkTime(p)+' · '+checkValue(p.gap,p)+' gap':'No clear sample'
+ const words=p?({
+    dc:'The steady readings separate. The graph above still shows the selected response.',
+    step:'A steady reading cannot separate these models here. This is the widest gap in the usable step samples.',
+    gain:'The earlier checks are inconclusive or unavailable. The signal strengths separate here.',
+    phase:'The levels alone do not give a usable distinction. The signal timing can.'
+ })[p.mode]:t.detail
+ const call=r?`<p class="cg-record">${r.origin==='simulated'?'Simulated':'Imported'} reading · r${r.revision} · ${esc(checkValue(r.value,p))}. It falls in ${r.inOriginal?'the original range':r.inProposed?'the proposed range':'neither range'}. One point cannot identify a part.</p>`:''
+ return `<div class="cg-answer" tabindex="-1" role="region" aria-label="Sample comparison">
+   <div class="cg-head"><strong>${esc(line1)}</strong>${mini('compare:unpick','x','Hide sample comparison')}</div>
+   ${p?rangeBands(p):''}
+   <p>${esc(words)}</p>${call}
+   <details><summary>How the ranges were checked</summary>
+     <p>Predictions only. BenchGuide looks at DC, then step, gain and phase. It keeps the widest gap in the first usable check with separate ranges. It never drives an instrument.</p>
+     ${counts?pairs(counts):''}
+     ${t.loading?pairs([['Peak DC loading',si(t.loading.dcVolts,'V')],['Peak step loading',si(t.loading.stepVolts,'V')],['Highest source impedance',si(t.loading.sourceOhms,'Ω')]]):''}
+     ${t.corners?`<p>Each model uses its nominal values and ${t.corners} tolerance combinations. Ranges include ±20 mV for DC, ±5% of the input for steps, ±0.5 dB for gain and ±5° for phase. The comparison checks loading at the circuit and the receiver input. Intermediate values, noise and the real instrument may differ.</p>`:''}
+     <p>A reading appears only for a compatible current record of this output. Review contact, identity and the complete response separately.</p>
+   </details>
+ </div>`
 }
 
 // Recognize only an unambiguous chain with zero or one return branch
@@ -24322,6 +24563,11 @@ function experimentChart(v,small){
  const {mode,index:i}=v,rows=[v.m.before[mode],v.m.after[mode]]
  const axis=mode==='step',goal=axis?v.fit?.target:null
  const values=rows.flat().filter(finite)
+ const chosen=v.separation?.selected
+ // Circular ranges can cross the chart boundary. The comparison displays
+ // those unwrapped ranges separately on their shared axis.
+ const mark=chosen&&mode===chosen.mode&&mode!=='phase'
+ if(mark)values.push(...chosen.original,...chosen.proposed)
  if(finite(goal))values.push(goal)
  if(axis||!values.length)values.push(0)
  const low=Math.min(...values),high=Math.max(...values),span=Math.max(high-low,Math.abs(high)*.1,.001)
@@ -24337,6 +24583,12 @@ function experimentChart(v,small){
  for(let j of axis?small?[0,19,39,59]:[0,9,19,29,39,49,59]:small?[0,2,4,6]:[0,1,2,3,4,5,6]){
     g.line(x(j),11,x(j),base,'#3a4845',1,'4 4')
     g.mid(clip(x(j),40,w-32),h-10,experimentTime(v,j),11.5,dim,460,true)
+ }
+ if(mark){
+    for(const [band,c] of [[chosen.original,light],[chosen.proposed,green]]){
+       const cx=x(chosen.index),top=y(band[1]),bottom=y(band[0])
+       g.rect(cx-9,top,18,bottom-top,3,c+'40',c,1.1)
+    }
  }
  if(finite(goal))g.line(left,y(goal),right,y(goal),orange,1.25,'3 3')
  for(const [j,row] of rows.entries()){
@@ -24388,7 +24640,7 @@ function experimentPanel(u){
     <label class="lb-scrub"><span>${esc(experimentTime(v))}</span><input aria-label="Comparison sample" aria-valuetext="${quote(experimentReadout(v,true))}" data-range="compare" type="range" min="0" max="${samples.length-1}" value="${v.index}"></label>
    </div>
    <div class="cp-read">${experimentReadout(v)}</div>
-   <p class="cp-teach" role="status">${esc(experimentExplanation(v))}</p>
+   ${separatedPanel(u,v)}
    ${unwrapChain(d)?`<div class="cp-origin"><small>Original circuit · choose a part to compare</small>${pathDiagram(d,p.ref,m.node,true,u.narrow)}</div>`:''}
    <div class="cp-nets">${d.nets.length>3?'Compare at '+netList:''}</div>
   </div>
@@ -25392,7 +25644,10 @@ function splitResponse(w,share=100,omit=false){
  const {r,c}=partsE(w.d),observed=measuredCircuit(w)
  const reading=w.evidence.readings[c.ref],resistance=w.evidence.readings[r.ref]
  const match=p=>observed?.parts.find(t=>t.ref===p.ref&&t.kind===p.kind)?.value===w.evidence.readings[p.ref]
- if(!match(r)||!match(c)||!observed.pins.has(c.ref+'.1'))return null
+ if(!match(r)||!match(c))return null
+ const output=mapNets(w.d.parts,w.report.graph.nodes)?.get(w.d.out)
+ const point=[...observed.pins.values()].find(p=>p.ref===c.ref&&p.node===output)
+ if(!point)return null
  const raw=reportedE(w),total=fit.estimate
  const part=share===100?reading:total-(total-reading)*share/100
  const extra=total-part
@@ -25407,9 +25662,9 @@ function splitResponse(w,share=100,omit=false){
    Math.abs(k==='phase'?radDiff(v,base[k][j]):v-base[k][j])))]))
  const vsSingle=differences(single),vsRecord=differences(record)
  if(![...Object.values(vsSingle),...Object.values(vsRecord)].every(finite))return null
- return {revision:w.rev,origin:raw.origin,dt:raw.dt,hz:tones.slice(),ref:c.ref,lead:c.ref+'.1',
-   site:observed.pins.get(c.ref+'.1').site,reading,resistance,load:{...raw.load},total,range:fit.range,part,extra,
-   share,omit,result,single,record,vsSingle,vsRecord}
+ return {revision:w.rev,origin:raw.origin,dt:raw.dt,hz:tones.slice(),ref:c.ref,lead:point.lead,
+   site:point.site,reading,resistance,load:{...raw.load},total,range:fit.range,part,extra,
+   share,omit,result,single,record,designStep:w.report.model.nominal.step.slice(),vsSingle,vsRecord}
 }
 function splitView(u){
  const q=currentLab(u),t=u.split,w=q?.core.w
@@ -25479,7 +25734,7 @@ function splitPicture(v){
     }
     for(const y of [86,97])g.line(x-21,y,x+21,y,c,4)
  }
- const part=si(v.part,'F'),other=si(v.extra,'F')
+ const part=si(v.part,'F',4),other=si(v.extra,'F',4)
  g.mid(151,160,part,14.5,green,620,true)
  g.mid(264,160,extra?other:'—',14.5,extra?orange:dim,620,true)
  return stage(g,W,H,'split-diagram')
@@ -25487,8 +25742,10 @@ function splitPicture(v){
 function splitPlot(v){
  const W=336,H=176,g=new Canvas(W),steps=v.result.step,record=v.record.step
  const left=52,right=W-13,top=16,bottom=143
- const high=Math.max(.001,...steps,...record,...v.single.step)*1.12
- const low=Math.min(0,...steps,...record,...v.single.step)
+ // This comparison is restricted to a positive 1 V passive RC step.
+ // Never rescale the recording when the learner moves a hypothetical part.
+ const high=Math.max(1,...v.designStep,...record,...v.single.step)
+ const low=Math.min(0,...v.designStep,...record,...v.single.step)
  const X=j=>left+(right-left)*j/(steps.length-1),Y=n=>bottom-(bottom-top)*(n-low)/(high-low)
  g.rect(0,0,W,H,'#111c21',13)
  for(const r of [1,.5,0]){
@@ -25499,6 +25756,7 @@ function splitPlot(v){
  const path=s=>'M'+s.map((y,i)=>round(X(i),2)+' '+round(Y(y),2)).join('L')
  const mid=19
  g.line(X(mid),top,X(mid),bottom,'#b7c9ce',1,'3 3')
+ g.path(path(v.designStep),light,1.75,'none','5 5')
  g.path(path(steps),green,2.6)
  for(let i=0;i<record.length;i++)if(i===0||i%4===3)g.circle(X(i),Y(record[i]),2.45,orange,'#111c21',.9)
  g.circle(X(mid),Y(steps[mid]),5,green,'#111c21',1.7)
@@ -25508,7 +25766,7 @@ function splitPlot(v){
 }
 function splitSpoken(v){
  const other=v.omit?'extra path excluded':si(v.extra,'F',4)+' in parallel'
- return [v.ref+' '+si(v.part,'F',4),other,si(v.result.step[19],'V',4)+' at '+si(20*v.dt,'s',3),
+ return [v.ref+' '+si(v.part,'F',4),other,'design '+si(v.designStep[19],'V',4),'model '+si(v.result.step[19],'V',4)+' at '+si(20*v.dt,'s',3),
    'record '+si(v.record.step[19],'V',4)].join(', ')
 }
 function splitFigures(v){
@@ -25517,7 +25775,7 @@ function splitFigures(v){
     <div class="sp-read"><span>${esc(v.ref)} <b>${esc(si(v.part,'F',4))}</b></span><span>Extra <b>${v.omit?'Excluded':esc(si(v.extra,'F',4))}</b></span></div>
   </div><div class="sp-plot">
     <h3>Voltage at ${esc(si(v.dt*20,'s',3))}</h3>${splitPlot(v)}
-    <div class="sp-read"><span>Model <b>${esc(si(v.result.step[19],'V',4))}</b></span><span>Record <b>${esc(si(v.record.step[19],'V',4))}</b></span></div>
+    <div class="sp-read"><span>Design <b>${esc(si(v.designStep[19],'V',4))}</b></span><span>Model <b>${esc(si(v.result.step[19],'V',4))}</b></span><span>Record <b>${esc(si(v.record.step[19],'V',4))}</b></span></div>
   </div>`
 }
 function splitFinding(v){
@@ -26188,6 +26446,81 @@ function stationLayout(u){
  </div>`
 }
 
+// Give the learner a place to repair text without changing any circuit.
+// Locations are suggestions only. The importer remains the sole parser.
+function issueLine(source,reason){
+ if(!source||source.length>240000)return null
+ const quoted=reason.match(/“([^”\n]{1,80})”/)?.[1]
+ const ref=reason.match(/^(?:Review |Unresolved model |Check the pin count of |Unsupported range for )([A-Z][A-Z0-9_]{0,15})[. ]/)?.[1]
+ const target=(ref||quoted||'').toUpperCase()
+ if(!target||/^Output node/.test(reason))return null
+ const value=/^(Unresolved value|Unsupported or missing node)/.test(reason)
+ let start=0,n=0,hit=null
+ for(const line of source.split('\n')){
+    n++
+    const clean=line.split(';',1)[0].trim().toUpperCase()
+    if(clean&&!clean.startsWith('*')&&!clean.startsWith('#')){
+       const tokens=clean.split(/\s+/)
+       const attr=tokens[0]==='SYMATTR'&&tokens[1]==='INSTNAME'
+       if(value?tokens.slice(1).includes(target):(attr?tokens[2]:tokens[0])===target){
+          if(hit)return null
+          hit={number:n,start,end:start+line.length}
+       }
+    }
+    start+=line.length+1
+ }
+ return hit
+}
+function importProblem(u,e,text,fileName=''){
+ const reason=String(e?.message||e||'Check the input and try again.').slice(0,360)
+ const source=typeof text==='string'?text.replace(/\r\n?/g,'\n'):''
+ const attachment=!!u.lab?.attachment
+ const mayEdit=!!fileName&&!attachment&&!u.paste&&source.length<=240000&&
+   /\.(asc|cir|sp|spice|net|ckt)$/i.test(fileName)&&!source.trimStart().startsWith('{')
+ if(mayEdit)u.paste=source
+ const location=issueLine(source,reason)
+ let help='Review the input and try again. The current project has not changed.'
+ if(attachment)help='Use a survey for this same circuit and revision. A new reading needs its own timestamp and calibration record.'
+ else if(/Unresolved model|model names|unsupported device|unknown symbol|subcircuit/i.test(reason))
+    help='Use a reviewed linear equivalent. BenchGuide can model resistors, capacitors, inductors, voltage inputs and ideal voltage-controlled sources. It cannot guess a missing device.'
+ else if(/Unresolved value/i.test(reason))help='Use a numeric value such as 10k for 10 kΩ or 100n for 100 nF. Resolve any parameter names in the source first.'
+ else if(/Output node/i.test(reason))help='Enter a node from the circuit or clear the output field for automatic selection.'
+ else if(/KiCad/i.test(reason))help='In KiCad, export a netlist in KiCad or XML format. Keep the pin numbers and values in the export.'
+ else if(/ground|return node/i.test(reason))help='Check which node the circuit uses as the voltage reference. Name that node 0 or GND in the source.'
+ else if(/up to 8 MB|over 240 kB/.test(reason))help='Choose a smaller file or a single stage to review.'
+ const pasted=!fileName||mayEdit
+ u.issue={reason,help,location,pasted,file:fileName?String(fileName).slice(0,110):'',copy:mayEdit}
+ u.error='';u.notice='';u.imported=null;u.modal='open';u.running=false
+}
+function importAlert(u){
+ const v=u.issue
+ if(!v)return ''
+ const line=v.location?.number
+ const title=(line?'Check line '+line:'Import paused')+(v.file?' · '+v.file:'')
+ return `<div class="im-issue" tabindex="-1" id="im-issue" role="alert">
+   <h3>${icon('warn',17)}${esc(title)}</h3>
+   <p>${esc(v.reason)}</p>
+   <p>${esc(v.help)}</p>
+   ${v.copy?'<small>You can edit this copy. The original file stays unchanged.</small>':''}
+   ${line&&v.pasted?btn('import-line','Select line '+line,'edit','dg-out'):''}
+ </div>`
+}
+function projectInput(u){
+ const attach=u.lab?.attachment
+ const issue=u.issue
+ const text=attach?'Choose a converted survey for the same circuit, output and fixture.':'Drop a file here, choose it from your device or paste text. Nothing is uploaded.'
+ return `<p>${text}</p>
+    <div class="dg-file im-drop">${btn('file','Choose a file','folder','dg-primary')}<small>${attach?'BenchGuide survey JSON':'Project or survey JSON · CSV · VCD · SPICE · LTspice ASC · KiCad netlist'}<br>Up to 8 MB</small></div>
+    ${attach?'':labeled('Output node for a circuit (optional)',inp('outNode','Output node',u.outNode||'','maxlength="48" placeholder="Auto-detect"'))}
+    <div class="im-paste">
+       ${line(attach?'Paste a survey':'Paste a circuit or trace')}
+       <textarea data-field="paste" aria-label="Circuit or trace" rows="6" wrap="off" spellcheck="false"${issue?.pasted?' aria-invalid="true" aria-describedby="im-issue"':''} placeholder="${attach?'Paste the survey JSON':'Paste SPICE, LTspice, VCD or CSV here'}">
+${esc(u.paste||'')}</textarea>
+    </div>
+    ${importAlert(u)}
+    <div class="dg-actions im-confirm">${btn('review-text','Review text','right','dg-out')}${attach?'':btn('classic:open','More import options','folder')}</div>`
+}
+
 function importData(u,raw,name='Pasted text'){
  resetImport(u)
  const f=product(u)
@@ -26399,7 +26732,7 @@ function action(u,id,arg){
     u.modal=op
     if(op==='new')u.idea=''
     if(op==='tools')u.search=''
-    if(op==='open')u.imported=null
+    if(op==='open'){u.issue=null;u.imported=null}
     return
  }
  switch(op){
@@ -26549,7 +26882,13 @@ function action(u,id,arg){
     }
     case 'file':return {pick:true}
     case 'offline':u.modal='';return {offline:true}
-    case 'review-text':importData(u,u.paste||'');break
+    case 'review-text':
+       requireBG(u.modal==='open','Open the import panel first.')
+       try{importData(u,u.paste||'')}catch(e){importProblem(u,e,u.paste)}
+       break
+    case 'import-line':
+       requireBG(u.modal==='open'&&u.issue?.pasted&&u.issue.location,'Review the current text first.')
+       return {selection:u.issue.location}
     case 'confirm-file':return confirmImport(u)
     case 'practice':goPractice(u);break
     case 'puzzle':case 'drill':case 'lead':case 'socket':case 'lane':case 'bench':case 'practice-file':return practiceOp(u,id)
@@ -26666,6 +27005,10 @@ function attach(s,el,bridge,classic,callbacks){
     if(showing!==activeModal){
        if(showing)($('.hs-dialog')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
        else if(!focusBy(returnFocus))$('nav [aria-current]')?.focus({preventScroll:true})
+    }else if(u.modal==='experiment'&&key?.key==='a/compare:separate'&&u.comparison?.separation){
+       $('.cg-answer')?.focus({preventScroll:true})
+    }else if(u.modal==='experiment'&&key?.key==='a/compare:unpick'){
+       $('.cg-find')?.focus({preventScroll:true})
     }else if(u.modal==='decision'&&key?.key==='a/follow:remaining'){
        $('.ds-head')?.focus({preventScroll:true})
     }else if(u.compact&&u.drawer&&!prevDrawer&&!u.lab?.active){
@@ -26767,13 +27110,20 @@ function attach(s,el,bridge,classic,callbacks){
     resetImport(u)
     if(u.modal==='open')immediate()
     const id=++lastFile,f=product(u),stamp=contextKey(f)
+    let text=''
     try{
        requireBG(file.size<=8000000,'Choose one file up to 8 MB.')
        const bytes=new Uint8Array(await file.arrayBuffer())
        if(id!==lastFile||!visible||f!==product(u)||contextKey(f)!==stamp)return
-       importData(u,decodeInput(bytes,file.name),file.name)
-    }catch(e){if(id===lastFile)warn(e)}
-    if(visible&&id===lastFile)immediate()
+       text=decodeInput(bytes,file.name)
+       importData(u,text,file.name)
+    }catch(e){
+       if(id===lastFile&&visible&&f===product(u)&&contextKey(f)===stamp){
+          if(u.modal==='open'||!u.modal)importProblem(u,e,text,file.name||'File')
+          else warn(e)
+       }
+    }
+    if(visible&&id===lastFile){immediate();if(u.issue)$('#im-issue')?.focus()}
  }
  function send(id,arg){
     if(!visible)return
@@ -26781,6 +27131,17 @@ function attach(s,el,bridge,classic,callbacks){
        if(['close','escape','open','lab:open','lab:attach','lab:leave','review-text','confirm-file'].includes(id))lastFile++
        const already=u.running,reply=u.chat.at(-1),proposal=u.trial
        const result=action(u,id,arg)
+       if(result?.selection){
+          const field=$('[data-field="paste"]'),p=result.selection
+          if(field){
+             field.focus()
+             field.setSelectionRange(p.start,p.end)
+             const lines=field.value.split('\n').length
+             field.scrollTop=Math.max(0,(p.number-1)*field.scrollHeight/lines-field.clientHeight/2)
+             field.scrollLeft=0
+          }
+          return
+       }
        if(id.startsWith('view:')||id.startsWith('page:'))u.recenter=true
        if(!already&&u.running)clock=null
        if(result?.light==='connect'){lamps.connect().catch(e=>{warn(e);immediate()});return}
@@ -26796,6 +27157,10 @@ function attach(s,el,bridge,classic,callbacks){
        const last=u.chat.at(-1)
        if(u.trial&&proposal!==u.trial)announce('Change ready to review. '+u.trial.label+'. Apply or discard it in Guide.')
        else if(last&&last!==reply&&!last.me)announce(last.text)
+       else if(id==='compare:separate'){
+          const study=currentSeparation(u,u.comparison),p=study?.selected
+          if(study)announce(p?checkTime(p)+'. Gap '+checkValue(p.gap,p)+'.':study.detail)
+       }
        else if(id.startsWith('follow:')&&u.modal==='decision'){
           const v=decisionAt(product(u))
           announce(v.q.ms+' milliseconds. '+v.title+'. '+v.reason)
@@ -26826,6 +27191,7 @@ function attach(s,el,bridge,classic,callbacks){
        }
     }catch(err){warn(err)}
     immediate()
+    if(id==='review-text'&&u.issue)$('#im-issue')?.focus()
  }
  const uv=(evt,c)=>{
     const box=c.getBoundingClientRect(),{w,h}=u.canvas
@@ -27024,8 +27390,16 @@ function attach(s,el,bridge,classic,callbacks){
        }catch(e){warn(e);immediate()}
     }else if(k==='request')u.draft=t.value
     else if(k==='component')u.component=t.value
-    else if(k==='paste')u.paste=t.value
-    else if(k==='outNode')u.outNode=t.value
+    else if(k==='paste'||k==='outNode'){
+       lastFile++
+       u[k]=t.value
+       if(u.issue){
+          u.issue=null
+          $('#im-issue')?.remove()
+          const field=$('[data-field="paste"]')
+          if(field){field.removeAttribute('aria-invalid');field.removeAttribute('aria-describedby')}
+       }
+    }
     else if(k==='idea'){u.idea=t.value;u.ideaError='';$('.hs-try')?.remove()}
     else if(k==='draftValue')ink(u).edit.value=t.value
     else if(k==='comparison')u.comparison.text=t.value
@@ -27176,7 +27550,7 @@ function attach(s,el,bridge,classic,callbacks){
  return {active:()=>visible,redraw,key,tick,read,watch:stream.poll,light:lamps.tick,stop(){lamps.stop();stream.stop();u.running=false;clock=null}}
 }
 
-return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,splitResponse,splitView,captureMap,timingCounts,stripContext,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
+return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,rangeGap,compareChecks,currentSeparation,splitResponse,splitView,captureMap,timingCounts,stripContext,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
 })()
 
 function mountD(){

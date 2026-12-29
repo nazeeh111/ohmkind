@@ -209,7 +209,7 @@ function action(u,id,arg){
     u.modal=op
     if(op==='new')u.idea=''
     if(op==='tools')u.search=''
-    if(op==='open')u.imported=null
+    if(op==='open'){u.issue=null;u.imported=null}
     return
  }
  switch(op){
@@ -359,7 +359,13 @@ function action(u,id,arg){
     }
     case 'file':return {pick:true}
     case 'offline':u.modal='';return {offline:true}
-    case 'review-text':importData(u,u.paste||'');break
+    case 'review-text':
+       requireBG(u.modal==='open','Open the import panel first.')
+       try{importData(u,u.paste||'')}catch(e){importProblem(u,e,u.paste)}
+       break
+    case 'import-line':
+       requireBG(u.modal==='open'&&u.issue?.pasted&&u.issue.location,'Review the current text first.')
+       return {selection:u.issue.location}
     case 'confirm-file':return confirmImport(u)
     case 'practice':goPractice(u);break
     case 'puzzle':case 'drill':case 'lead':case 'socket':case 'lane':case 'bench':case 'practice-file':return practiceOp(u,id)

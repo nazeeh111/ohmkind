@@ -14,7 +14,12 @@
 .sp-read span+span{border-color:var(--amber)}
 .sp-read b{display:block;font:560 clamp(14px,1.45vw,18px)/1.3 ui-monospace,monospace;letter-spacing:-.035em;margin-top:4px;color:var(--mint)}
 .sp-read span+span b{color:var(--amber)}
-.sp-plot .sp-read span+span{border-top-style:dotted}
+.sp-plot .sp-read{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sp-plot .sp-read span:first-child{border-color:#edf5f4;border-top-style:dashed}
+.sp-plot .sp-read span:first-child b{color:#edf5f4}
+.sp-plot .sp-read span:nth-child(2){border-color:var(--mint)}
+.sp-plot .sp-read span:nth-child(2) b{color:var(--mint)}
+.sp-plot .sp-read span:last-child{border-top-style:dotted}
 .sp-controls label{display:flex;gap:15px;align-items:center;font-size:14px;font-weight:550}
 .sp-controls input{flex:1;min-width:0;min-height:34px;accent-color:var(--mint)}
 .bdg .sp-dialog .sp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:4px}
@@ -46,4 +51,6 @@
  .sp-figures .sp-plot .dg-figure{max-height:138px}
  .sp-read span,.sp-read b{font-size:13px}
  .sp-read b{margin-top:2px}
+ .sp-plot .sp-read{gap:5px}
+ .sp-dialog .sp-actions .dg-b{font-size:13px}
 }

@@ -87,7 +87,7 @@ function setExperiment(v,ref,node,value){
  // exact number when a value cannot be round-tripped through the editor.
  try{if(inkValue({tool:m.part.kind,value:v.text})!==m.value)v.text=String(m.value)}
  catch{v.text=String(m.value)}
- v.fit=null
+ v.fit=null;v.separation=null
 }
 function compareOpen(u,where){
  const from=where==='drawing'?'drawing':'bench'
@@ -103,13 +103,13 @@ function compareOpen(u,where){
  if(Math.abs(v.m.after.step[19])>10)v.goal='1'
  u.comparison=v;u.modal='experiment';u.running=false
 }
-function comparisonData(v){
+function comparisonData(v,u){
  const {m,fit,source}=v
  return {format:'BenchGuide-comparison-1',model:'Buffered receiver at each strip',simulation:true,hardware:false,
      source:source.d.normalized,output:source.d.out,receiver:{...source.load},receiverFromRecord:!!source.recorded,
      sourceVolts:source.d.parts.find(p=>p.kind==='V').value,intervalSeconds:50e-6,firstSampleSeconds:50e-6,
      unit:{step:'V',dc:'V',gain:'dB relative to the source',phase:'degrees',value:({R:'ohm',L:'H',C:'F'})[m.part.kind]},
-     part:m.part.ref,original:m.part.value,proposed:m.value,node:m.node,before:m.before,after:m.after,search:fit}
+     part:m.part.ref,original:m.part.value,proposed:m.value,node:m.node,before:m.before,after:m.after,search:fit,separation:currentSeparation(u,v)}
 }
 function experimentCopy(u,v){
  const {d,doc}=v.source,{part,value}=v.m
@@ -177,11 +177,13 @@ function experimentOp(u,op,arg){
     setExperiment(v,p.ref,m.node,fit.shortlist[0].value)
     v.fit=fit;v.mode='step';v.index=19;return
  }
- if(['copy','adopt','export'].includes(op)){
+ if(op==='unpick'){v.separation=null;return}
+ if(['copy','adopt','export','separate'].includes(op)){
     requireBG(inkValue({tool:p.kind,value:v.text})===m.value,'Choose Try value to preview the typed value first.')
     if(v.fit)requireBG(Number(v.goal.trim().replace(/\s*V$/i,''))===v.fit.target,'Choose Find a value to review your new target first.')
  }
- if(op==='export')return {file:{filename:'benchguide-comparison.json',body:JSON.stringify(comparisonData(v),null,2)+'\n',mime:'application/json'}}
+ if(op==='separate')return showCheck(v)
+ if(op==='export')return {file:{filename:'benchguide-comparison.json',body:JSON.stringify(comparisonData(v,u),null,2)+'\n',mime:'application/json'}}
  if(op==='copy')return experimentCopy(u,v)
  if(op==='adopt'){
     requireBG(v.from==='drawing','Open the drawing to update it.')

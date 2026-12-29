@@ -104,6 +104,10 @@ function attach(s,el,bridge,classic,callbacks){
     if(showing!==activeModal){
        if(showing)($('.hs-dialog')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
        else if(!focusBy(returnFocus))$('nav [aria-current]')?.focus({preventScroll:true})
+    }else if(u.modal==='experiment'&&key?.key==='a/compare:separate'&&u.comparison?.separation){
+       $('.cg-answer')?.focus({preventScroll:true})
+    }else if(u.modal==='experiment'&&key?.key==='a/compare:unpick'){
+       $('.cg-find')?.focus({preventScroll:true})
     }else if(u.modal==='decision'&&key?.key==='a/follow:remaining'){
        $('.ds-head')?.focus({preventScroll:true})
     }else if(u.compact&&u.drawer&&!prevDrawer&&!u.lab?.active){
@@ -205,13 +209,20 @@ function attach(s,el,bridge,classic,callbacks){
     resetImport(u)
     if(u.modal==='open')immediate()
     const id=++lastFile,f=product(u),stamp=contextKey(f)
+    let text=''
     try{
        requireBG(file.size<=8000000,'Choose one file up to 8 MB.')
        const bytes=new Uint8Array(await file.arrayBuffer())
        if(id!==lastFile||!visible||f!==product(u)||contextKey(f)!==stamp)return
-       importData(u,decodeInput(bytes,file.name),file.name)
-    }catch(e){if(id===lastFile)warn(e)}
-    if(visible&&id===lastFile)immediate()
+       text=decodeInput(bytes,file.name)
+       importData(u,text,file.name)
+    }catch(e){
+       if(id===lastFile&&visible&&f===product(u)&&contextKey(f)===stamp){
+          if(u.modal==='open'||!u.modal)importProblem(u,e,text,file.name||'File')
+          else warn(e)
+       }
+    }
+    if(visible&&id===lastFile){immediate();if(u.issue)$('#im-issue')?.focus()}
  }
  function send(id,arg){
     if(!visible)return
@@ -219,6 +230,17 @@ function attach(s,el,bridge,classic,callbacks){
        if(['close','escape','open','lab:open','lab:attach','lab:leave','review-text','confirm-file'].includes(id))lastFile++
        const already=u.running,reply=u.chat.at(-1),proposal=u.trial
        const result=action(u,id,arg)
+       if(result?.selection){
+          const field=$('[data-field="paste"]'),p=result.selection
+          if(field){
+             field.focus()
+             field.setSelectionRange(p.start,p.end)
+             const lines=field.value.split('\n').length
+             field.scrollTop=Math.max(0,(p.number-1)*field.scrollHeight/lines-field.clientHeight/2)
+             field.scrollLeft=0
+          }
+          return
+       }
        if(id.startsWith('view:')||id.startsWith('page:'))u.recenter=true
        if(!already&&u.running)clock=null
        if(result?.light==='connect'){lamps.connect().catch(e=>{warn(e);immediate()});return}
@@ -234,6 +256,10 @@ function attach(s,el,bridge,classic,callbacks){
        const last=u.chat.at(-1)
        if(u.trial&&proposal!==u.trial)announce('Change ready to review. '+u.trial.label+'. Apply or discard it in Guide.')
        else if(last&&last!==reply&&!last.me)announce(last.text)
+       else if(id==='compare:separate'){
+          const study=currentSeparation(u,u.comparison),p=study?.selected
+          if(study)announce(p?checkTime(p)+'. Gap '+checkValue(p.gap,p)+'.':study.detail)
+       }
        else if(id.startsWith('follow:')&&u.modal==='decision'){
           const v=decisionAt(product(u))
           announce(v.q.ms+' milliseconds. '+v.title+'. '+v.reason)
@@ -264,6 +290,7 @@ function attach(s,el,bridge,classic,callbacks){
        }
     }catch(err){warn(err)}
     immediate()
+    if(id==='review-text'&&u.issue)$('#im-issue')?.focus()
  }
  const uv=(evt,c)=>{
     const box=c.getBoundingClientRect(),{w,h}=u.canvas
@@ -462,8 +489,16 @@ function attach(s,el,bridge,classic,callbacks){
        }catch(e){warn(e);immediate()}
     }else if(k==='request')u.draft=t.value
     else if(k==='component')u.component=t.value
-    else if(k==='paste')u.paste=t.value
-    else if(k==='outNode')u.outNode=t.value
+    else if(k==='paste'||k==='outNode'){
+       lastFile++
+       u[k]=t.value
+       if(u.issue){
+          u.issue=null
+          $('#im-issue')?.remove()
+          const field=$('[data-field="paste"]')
+          if(field){field.removeAttribute('aria-invalid');field.removeAttribute('aria-describedby')}
+       }
+    }
     else if(k==='idea'){u.idea=t.value;u.ideaError='';$('.hs-try')?.remove()}
     else if(k==='draftValue')ink(u).edit.value=t.value
     else if(k==='comparison')u.comparison.text=t.value

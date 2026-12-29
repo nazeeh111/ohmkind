@@ -21,6 +21,7 @@ function run(name){
  act('split:open')
  A.equal(u.modal,'parallel')
  const full=x.splitView(u)
+ A.equal(full.designStep.length,60);A(Math.abs(full.designStep[19]-.632)<.001)
  A(full.total>977e-9&&full.total<999e-9)
  A.equal(full.part,w.evidence.readings.C1)
  A(full.extra>880e-9&&full.extra<900e-9)

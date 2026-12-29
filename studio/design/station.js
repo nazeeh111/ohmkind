@@ -86,7 +86,7 @@ function stationFromDesign(u){
 function startLabImport(u,attach=false){
  const root=contextLab(u)
  root.attachment=attach
- u.imported=null;u.paste='';u.outNode='';u.modal='open'
+ u.issue=null;u.imported=null;u.paste='';u.outNode='';u.modal='open'
 }
 function isCircuitInput(text,data){
  if(!data)return !/^\$(date|version|timescale|var|comment|scope)\b/.test(text)
@@ -147,13 +147,14 @@ function confirmCircuit(u,offer){
     requireBG(w===offer.stage.w&&provePlan(w.d,w.plan.map),'Review the source circuit again.')
     startBenchE(offer.core,offer.stage,w.readOnly?'evidence':'plan')
     const key='file-'+ ++root.seq
-    const q=newStation(key,offer.core,w.d.name||'My circuit','',w.readOnly?'Inspect':'Plan')
+    const title=offer.name==='Pasted text'&&!w.readOnly?w.d.format+' circuit '+root.seq:w.d.name||'My circuit'
+    const q=newStation(key,offer.core,title,'',w.readOnly?'Inspect':'Plan')
     openStation(u,q)
  }
  u.imported=null;u.paste='';root.attachment=false
 }
 function resetImport(u){
- u.imported=null
+ u.issue=null;u.imported=null
  if(u.modal==='reviewFile')u.modal='open'
 }
 function labPart(w,k){

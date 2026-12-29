@@ -238,7 +238,8 @@ async function bench(u, v) {
         u.comparison.text = v.value
         dock.action(u, 'compare:value')
       }
-      comparison = dock.comparisonData(u.comparison)
+      dock.action(u, 'compare:separate')
+      comparison = dock.comparisonData(u.comparison, u)
     }
     const observed = !facts.current ? null : {
       origin: facts.origin, finding: facts.finding, occupied: facts.occupied,
@@ -281,6 +282,14 @@ async function bench(u, v) {
     const m = value.comparison
     lines.push('Simulation · ' + m.part + ' ' + m.original + ' → ' + m.proposed + ' ' + m.unit.value,
         'At 1 ms, ' + m.node + ' ' + m.before.step[19].toPrecision(5) + ' → ' + m.after.step[19].toPrecision(5) + ' V')
+    const sample = m.separation?.selected
+    if (sample) {
+      const at = sample.seconds !== null ? ' at ' + Number((1000 * sample.seconds).toFixed(4)) + ' ms'
+        : sample.hz !== null ? ' at ' + sample.hz + ' Hz' : ''
+      lines.push('Separate ranges · ' + sample.mode + at + ' · gap ' + Number(sample.gap.toPrecision(5)) + ' ' + sample.unit)
+      const seen = m.separation.reading
+      if (seen) lines.push('Current record · revision ' + seen.revision + ' · ' + Number(seen.value.toPrecision(5)) + ' ' + sample.unit)
+    } else if (m.separation) lines.push('No clear sample. ' + m.separation.detail)
     if (m.search) lines.push('Target ' + m.search.target + ' V · ' + m.search.choices +
         ' nominal choices · ' + m.search.corners + ' corners per finalist')
   }

@@ -104,6 +104,11 @@ function experimentChart(v,small){
  const {mode,index:i}=v,rows=[v.m.before[mode],v.m.after[mode]]
  const axis=mode==='step',goal=axis?v.fit?.target:null
  const values=rows.flat().filter(finite)
+ const chosen=v.separation?.selected
+ // Circular ranges can cross the chart boundary. The comparison displays
+ // those unwrapped ranges separately on their shared axis.
+ const mark=chosen&&mode===chosen.mode&&mode!=='phase'
+ if(mark)values.push(...chosen.original,...chosen.proposed)
  if(finite(goal))values.push(goal)
  if(axis||!values.length)values.push(0)
  const low=Math.min(...values),high=Math.max(...values),span=Math.max(high-low,Math.abs(high)*.1,.001)
@@ -119,6 +124,12 @@ function experimentChart(v,small){
  for(let j of axis?small?[0,19,39,59]:[0,9,19,29,39,49,59]:small?[0,2,4,6]:[0,1,2,3,4,5,6]){
     g.line(x(j),11,x(j),base,'#3a4845',1,'4 4')
     g.mid(clip(x(j),40,w-32),h-10,experimentTime(v,j),11.5,dim,460,true)
+ }
+ if(mark){
+    for(const [band,c] of [[chosen.original,light],[chosen.proposed,green]]){
+       const cx=x(chosen.index),top=y(band[1]),bottom=y(band[0])
+       g.rect(cx-9,top,18,bottom-top,3,c+'40',c,1.1)
+    }
  }
  if(finite(goal))g.line(left,y(goal),right,y(goal),orange,1.25,'3 3')
  for(const [j,row] of rows.entries()){
@@ -170,7 +181,7 @@ function experimentPanel(u){
     <label class="lb-scrub"><span>${esc(experimentTime(v))}</span><input aria-label="Comparison sample" aria-valuetext="${quote(experimentReadout(v,true))}" data-range="compare" type="range" min="0" max="${samples.length-1}" value="${v.index}"></label>
    </div>
    <div class="cp-read">${experimentReadout(v)}</div>
-   <p class="cp-teach" role="status">${esc(experimentExplanation(v))}</p>
+   ${separatedPanel(u,v)}
    ${unwrapChain(d)?`<div class="cp-origin"><small>Original circuit · choose a part to compare</small>${pathDiagram(d,p.ref,m.node,true,u.narrow)}</div>`:''}
    <div class="cp-nets">${d.nets.length>3?'Compare at '+netList:''}</div>
   </div>

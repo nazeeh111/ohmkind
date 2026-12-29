@@ -1,6 +1,6 @@
 {
   "application": "BenchGuide",
-  "sha256": "88890821abed27cc4541d7bf256a9f6760a289c5dad79df088924b80c45625d7",
+  "sha256": "59cf907816b58a281ec8f2426f707a01b175bc5a6db3ded7f260ba2405185b8e",
   "hardware": false,
   "participants": 0,
   "evaluation": "Reuse of locked synthetic observations and simulated examples only.",
@@ -51,7 +51,7 @@
     ]
   },
   "replay": {
-    "program": "88890821abed27cc4541d7bf256a9f6760a289c5dad79df088924b80c45625d7",
+    "program": "59cf907816b58a281ec8f2426f707a01b175bc5a6db3ded7f260ba2405185b8e",
     "source": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
     "synthetic": true,
     "participants": 0,
@@ -66,8 +66,8 @@
     "repairHistories": 84,
     "attempts": 96,
     "timing": "All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.",
-    "p50ms": 0.933,
-    "p95ms": 278.485
+    "p50ms": 0.773,
+    "p95ms": 338.018
   },
   "archive": {
     "archiveSHA256": "c2f39cd6d31943c5ca65d5e175b154b63332edbd799b08d0419bf7b4ca8087c0",
@@ -254,8 +254,8 @@
     "physical": false
   },
   "startup": {
-    "coreBytes": 1853284,
-    "offlineBytes": 14652845,
+    "coreBytes": 1873731,
+    "offlineBytes": 14673292,
     "unchangedImages": 181,
     "requestedImages": 2
   },
@@ -291,7 +291,7 @@
     "physical": false
   },
   "interaction": {
-    "presses": 200,
+    "presses": 204,
     "announcements": 23,
     "widths": [
       320,
@@ -889,7 +889,7 @@
     "original": "25f19b4d98aa0ac6ef783aca51c4906a1b2895d5f34f6ed21ffd6ead0b845359",
     "participants": 0,
     "physical": false,
-    "program": "88890821abed27cc4541d7bf256a9f6760a289c5dad79df088924b80c45625d7",
+    "program": "59cf907816b58a281ec8f2426f707a01b175bc5a6db3ded7f260ba2405185b8e",
     "scores": {
       "active": {
         "accuracy": 1.0,
@@ -948,5 +948,39 @@
     "steps": 24120,
     "suppliedPairs": 1,
     "physical": false
+  },
+  "intake": {
+    "rejections": 9,
+    "verified": 3,
+    "lateReadsIgnored": 1,
+    "physical": false
+  },
+  "separation": {
+    "groups": 72,
+    "positions": 240,
+    "picked": {
+      "passive": {
+        "sample": 29,
+        "clear": 55,
+        "gapMillivolts": 141.393
+      },
+      "active": {
+        "sample": 27,
+        "clear": 56,
+        "gapMillivolts": 160.139
+      },
+      "multistage": {
+        "sample": 48,
+        "clear": 48,
+        "gapMillivolts": 128.476
+      },
+      "coil": {
+        "sample": 1,
+        "clear": 4,
+        "gapMillivolts": 133.161
+      }
+    },
+    "physical": false,
+    "readingRevision": 7
   }
 }
