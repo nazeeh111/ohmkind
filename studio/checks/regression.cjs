@@ -170,6 +170,9 @@ check('Pin a timing variation as a real test, compare all 425 trials and enforce
  }
  send(u,'shift-cell:'+bad,'pin-timing:0','close','accept','review')
  A(!x.currentReview(u).pass);A.throws(()=>send(u,'download:packet'))
+ const blocked=clean(u)
+ A.match(blocked,/1 needs attention/)
+ A(blocked.includes('dg-blockers')&&blocked.indexOf('dg-blockers')<blocked.indexOf('dg-review-card'))
  send(u,'tests','remove-test:0','close','shifts','shift-cell:'+bad,'pin-timing:10','review')
  A(x.currentReview(u).pass);A.equal(x.currentReview(u).named[0].passed,17)
  A.equal(x.currentReview(u).study.exact,271)

@@ -43,7 +43,7 @@ function welcome(u){
  })[u.view]
  const intro=source?overview(f,ready):notes[u.page]
  const prompt=u.chat[0]?.me?'':`<div class="dg-prompt">${esc(describe(f.d))}</div>`
- const mismatch=bad&&!patch&&!assembly&&!u.trial?`<button class="dg-result" type="button" data-do="error"><span class="dg-badge amber">${icon('graph',19)}</span><span><b>Timing needs a look</b><small>${bad} of 400 samples differ</small></span>${icon('next',15)}</button>`:''
+ const mismatch=bad&&!patch&&!assembly&&!u.trial?`<button class="dg-result" type="button" data-do="error"><span class="dg-badge amber">${icon('graph',19)}</span><span><b>Timing needs a look</b><small>${bad===1?'1 sample differs':bad+' of 400 samples differ'}</small></span>${icon('next',15)}</button>`:''
  const generated=`<div class="dg-reply"><div class="dg-sender">${brand}BenchGuide</div>
  <p>${esc(intro)}</p>
  ${u.page==='Board'&&source?`<button type="button" class="dg-result" data-do="view:assembled"><span class="dg-badge">${icon('board',19)}</span><span><b>${esc(f.d.name)}</b><small>${b.parts.length} parts · ${sizeOf(b)}</small></span>${icon('next',15)}</button>`:''}
@@ -71,7 +71,8 @@ function trialCard(u){
  const valid=p.card.passed&&p.plan
  const warnings=[...p.card.issues,...p.fit.issues,...(p.rule.passed?[]:[p.rule.problems+' timing cases fail. Inspect the rule before release.'])]
  const tests=!create&&u.tests.length?testResults(u,p.next):[]
- if(tests.some(r=>!r.pass))warnings.push('The proposed settings still fail '+tests.filter(t=>!t.pass).length+' saved tests. Review those cases before exporting.')
+ const failing=tests.filter(t=>!t.pass).length
+ if(failing)warnings.push('The proposal still fails '+failing+' saved test'+(failing===1?'':'s')+'. Review before exporting.')
  const detailValue=(name,v)=>/^R\d$/.test(name)&&v.endsWith(' Ω')?fmtRF(parseFloat(v)):v
  const details=p.change.filter(d=>!d.label.endsWith('pin 1')||p.kind==='layout'||p.label.startsWith('Move'))
  const after=`<div class="dg-compare">

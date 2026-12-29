@@ -199,7 +199,7 @@ function compareInterval(u){
     g.path(path,tint,2.4)
  }
  for(let j=lo;j<hi;j+=5)g.mid(x(j),h-8,(j+1)*10+' ms',11,dim,500,true)
- if(f.at>=lo&&f.at<hi)g.line(x(f.at)+9.65,0,x(f.at)+9.65,h-20,light,1.5)
+ if(f.at>=lo&&f.at<hi)g.line(x(f.at),0,x(f.at),h-20,light,1.5)
  const note=edge?edge.current+' ms vs '+edge.target+' ms · '+Math.abs(edge.offset)+' ms '+(edge.offset>0?'late':'early'):'Different state at '+sample+' ms'
  return `<section class="rg-edge">${bar(line(note,'graph'),starts.length===1&&starts[0]===f.at?'<small>One interval</small>':btn('next-error',starts.length===1?'Go to difference':'Next difference','forward','dg-light'))}
     <div class="rg-chart">${stage(g,w,h,'edge')}</div>

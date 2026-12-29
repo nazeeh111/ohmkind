@@ -1,6 +1,6 @@
 {
   "application": "BenchGuide",
-  "sha256": "e24487d038002e3e5acf33e307d7a119235d8288cd69bd8285ae4cbcd2fee0f5",
+  "sha256": "3425520f361ff74f6f5960593578f1e19cb0d43960ba70d5dc8cb0cfeec4b2c4",
   "hardware": false,
   "participants": 0,
   "evaluation": "Reuse of locked synthetic observations and simulated examples only.",
@@ -51,7 +51,7 @@
     ]
   },
   "replay": {
-    "program": "e24487d038002e3e5acf33e307d7a119235d8288cd69bd8285ae4cbcd2fee0f5",
+    "program": "3425520f361ff74f6f5960593578f1e19cb0d43960ba70d5dc8cb0cfeec4b2c4",
     "source": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
     "synthetic": true,
     "participants": 0,
@@ -66,8 +66,8 @@
     "repairHistories": 84,
     "attempts": 96,
     "timing": "All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.",
-    "p50ms": 1.161,
-    "p95ms": 476.37
+    "p50ms": 0.946,
+    "p95ms": 283.508
   },
   "archive": {
     "archiveSHA256": "c2f39cd6d31943c5ca65d5e175b154b63332edbd799b08d0419bf7b4ca8087c0",
@@ -254,8 +254,8 @@
     "physical": false
   },
   "startup": {
-    "coreBytes": 1824734,
-    "offlineBytes": 14624295,
+    "coreBytes": 1836148,
+    "offlineBytes": 14635709,
     "unchangedImages": 181,
     "requestedImages": 2
   },
@@ -291,9 +291,10 @@
     "physical": false
   },
   "interaction": {
-    "presses": 137,
+    "presses": 170,
     "announcements": 15,
     "widths": [
+      320,
       390,
       1280
     ],
@@ -369,6 +370,7 @@
       "Unsupported timing and disconnected inputs cannot supply a report",
       "Every allowed delay against complete runs of all eight examples",
       "Next difference visits each interval once instead of every mismatching sample",
+      "The plotted transition and cursor use controller timestamps, including the last sample",
       "Hysteresis, impossible goals and multiple equally good delays stay distinct"
     ],
     "replays": 1608,
@@ -820,5 +822,123 @@
     },
     "physical": false,
     "simulated": true
+  },
+  "integration": {
+    "cases": 28,
+    "samples": 476,
+    "voltageLimit": 2e-06,
+    "drive": "piecewise constant",
+    "physical": false
+  },
+  "capture": {
+    "blocks": 20,
+    "links": 42,
+    "refused": 14,
+    "simulated": true,
+    "physical": false
+  },
+  "ngspice": {
+    "circuits": 74,
+    "frequencyPoints": 518,
+    "initial": false,
+    "limits": {
+      "dcVolts": 1e-06,
+      "gainDb": 1e-05,
+      "phaseDegrees": 0.0001,
+      "stepVolts": 0.0001
+    },
+    "location": {
+      "dcVolts": [
+        "active/1/-1",
+        0
+      ],
+      "gainDb": [
+        "multistage/0/5",
+        10000
+      ],
+      "phaseDegrees": [
+        "multistage/0/10",
+        3000
+      ],
+      "stepVolts": [
+        "active/0/4",
+        19
+      ]
+    },
+    "maxCoilVolts": 7.742123436793591e-08,
+    "maximumAbsoluteError": {
+      "dcVolts": 4.6629367034256575e-14,
+      "gainDb": 3.524291969370097e-12,
+      "phaseDegrees": 9.350742402602918e-12,
+      "stepVolts": 1.1684923569621475e-05
+    },
+    "ngspice": "47",
+    "physical": false,
+    "stepSamples": 4440
+  },
+  "chain": {
+    "interventions": {
+      "acceptedEarly": 0,
+      "acceptedFinal": 24,
+      "acceptedWrongReplacement": 0,
+      "attempts": 48,
+      "contactFirst": 24,
+      "hiddenCapacitanceRevealed": 12
+    },
+    "met": true,
+    "original": "25f19b4d98aa0ac6ef783aca51c4906a1b2895d5f34f6ed21ffd6ead0b845359",
+    "participants": 0,
+    "physical": false,
+    "program": "3425520f361ff74f6f5960593578f1e19cb0d43960ba70d5dc8cb0cfeec4b2c4",
+    "scores": {
+      "active": {
+        "accuracy": 1.0,
+        "count": 12,
+        "coverage": 1.0,
+        "decisive": 12,
+        "falseAlarms": 0,
+        "healthy": 4,
+        "hits": 12,
+        "meetsTargets": true,
+        "misses": 0,
+        "p95ms": 408.375
+      },
+      "multistage": {
+        "accuracy": 1.0,
+        "count": 12,
+        "coverage": 1.0,
+        "decisive": 12,
+        "falseAlarms": 0,
+        "healthy": 4,
+        "hits": 12,
+        "meetsTargets": true,
+        "misses": 0,
+        "p95ms": 451.687
+      },
+      "overall": {
+        "accuracy": 1.0,
+        "count": 36,
+        "coverage": 1.0,
+        "decisive": 36,
+        "falseAlarms": 0,
+        "healthy": 12,
+        "hits": 36,
+        "meetsTargets": true,
+        "misses": 0,
+        "p95ms": 408.375
+      },
+      "passive": {
+        "accuracy": 1.0,
+        "count": 12,
+        "coverage": 1.0,
+        "decisive": 12,
+        "falseAlarms": 0,
+        "healthy": 4,
+        "hits": 12,
+        "meetsTargets": true,
+        "misses": 0,
+        "p95ms": 18.002
+      }
+    }
   }
 }

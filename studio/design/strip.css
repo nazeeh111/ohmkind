@@ -11,7 +11,8 @@
 .sr-cell em{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:570;text-align:right}
 .bdg .sr-cell.sr-current{background:#c4e9d88a;border-color:#1a8061}
 .bdg .sr-cell.sr-poor,.bdg .sr-cell.sr-uncertain{color:#85270f;border-color:#b7582d;background:#ffe9d5b5}
-.bdg button.sr-cell:hover,.bdg button.sr-cell:focus-visible{border-color:#065844;background:#cde9ddbb;outline:2px solid #065844;outline-offset:-1px}
+.bdg button.sr-cell:hover{border-color:#4d6f64;background:#cde9dd88}
+.bdg button.sr-cell:focus-visible{outline:3px solid #1251a1;outline-offset:-2px}
 .sr-jack{display:grid;place-items:center;width:28px;height:28px;border:4px solid #98a7ae;border-bottom-color:#d6deda;background:#12202b;border-radius:6px;box-shadow:0 1px 1px #fff,inset 0 3px 3px #0008}
 .sr-jack i{display:block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 38% 26%,#fff,#b4c7cc 56%,#788f93);border:1px solid white}
 .sr-current .sr-jack{outline:2px solid #09654f;outline-offset:3px}

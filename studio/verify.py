@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -50,17 +51,35 @@ def verify(native=False, parent=False):
     execute([*PY,'studio/build.py','--check'])
     execute([*PY,'revd/checks/handoff.py'])
     execute([*PY,'reve/checks/sdk_pair.py'])
+    reference = json.loads(execute([*PY,'studio/checks/ngspice.py']))
+    report = checks['ngspice']
+    def same_study(run):
+        for key in ('circuits','stepSamples','frequencyPoints','limits','initial','physical'):
+            require(run[key] == reference[key], 'Numerical study changed at '+key)
+        for metric, limit in reference['limits'].items():
+            require(0 <= run['maximumAbsoluteError'][metric] <= limit, 'Numerical limit exceeded for '+metric)
+        require(0 <= run['maxCoilVolts'] < 2e-6, 'Check the inductive transient')
+    same_study(reference)
+    same_study(report)
+    for key, error in reference['maximumAbsoluteError'].items():
+        require(math.isclose(error, report['maximumAbsoluteError'][key], abs_tol=1e-8),
+                'Replayed discrepancy changed for '+key)
+    if native:
+        same_study(json.loads(execute([*PY,'studio/checks/ngspice.py','--native'])))
     isolation = json.loads(execute([*PY,'studio/checks/isolation.py']))
     require(isolation == checks['isolation'] and not isolation['hardwarePermit'],
             'Cutoff alternatives or WaveForms timing audit changed')
+    study = json.loads(execute([*PY,'studio/checks/chain.py','--check']))
+    require(study == checks['chain'] and study['program'] == checks['sha256'] and not study['physical'],
+            'Two-fault history changed')
     electrical = json.loads(execute([*PY,'studio/checks/electrical.py']))
     require(electrical == checks['electrical'] and not electrical['hardwarePermit'],
             'Switching, receiver or calibration rehearsal changed')
-    for name in ['strip','decision','logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','station','meter','regression','cli','imports','chronology','response-analysis',
+    for name in ['integration','capture','strip','decision','logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','station','meter','regression','cli','imports','chronology','response-analysis',
                  'flow','bench','mesh','mount','frames','replay']:
         print('Running '+name,flush=True)
         output = execute(['node','studio/checks/'+name+'.cjs'])
-        if name in ('strip','decision','logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','frames','flow','station','meter','regression','cli'):
+        if name in ('integration','capture','strip','decision','logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','frames','flow','station','meter','regression','cli'):
             require(json.loads(output) == checks[name], 'Results changed for '+name)
         if name in ('bench','mesh','imports','chronology','response-analysis'):
             require(output == checks[name], 'Results changed for '+name)
@@ -90,7 +109,7 @@ def verify(native=False, parent=False):
 
 if __name__ == '__main__':
     opt = argparse.ArgumentParser(description=__doc__)
-    opt.add_argument('--native',action='store_true',help='Run KiCad ERC and DRC with schematic parity on the tuned card')
+    opt.add_argument('--native',action='store_true',help='Rerun ngspice and the KiCad electrical, routing and schematic parity checks')
     opt.add_argument('--parent',action='store_true',help='Also check the retained revision history and evidence')
     flags = opt.parse_args()
     try:

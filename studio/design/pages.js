@@ -102,10 +102,12 @@ function simulationPage(u){
 function releasePage(u){
  const f=product(u),b=boardForF(f),r=currentReview(u),fit=caseBG(f)
  const title=r?r.pass?'Simulation checks complete':'Review the findings':'Review this revision'
- const detail=r?r.results.filter(v=>v.passed===true).length+' checks passed · '+r.results.filter(v=>v.passed===false).length+' need attention':'Check both the intended design and your virtual connections.'
- const rows=r?r.results.map(v=>`<button type="button" data-do="finding:${v.key}" class="dg-finding"><span class="dg-badge ${v.passed===false?'amber':v.passed===null?'gray':''}">${icon(v.passed===null?'minus':v.passed?'check':'warn')}</span><span><b>${esc(v.title)}</b><small>${esc(v.detail)}</small></span>${icon('next')}</button>`).join(''):''
+ const failed=r?.results.filter(v=>v.passed===false)||[]
+ const detail=r?r.results.filter(v=>v.passed===true).length+' checks passed · '+failed.length+(failed.length===1?' needs attention':' need attention'):'Check both the intended design and your virtual connections.'
+ const list=items=>items.map(v=>`<button type="button" data-do="finding:${v.key}" class="dg-finding${v.passed===false?' dg-failed':''}"><span class="dg-badge ${v.passed===false?'amber':v.passed===null?'gray':''}">${icon(v.passed===null?'minus':v.passed?'check':'warn')}</span><span><b>${esc(v.title)}</b><small>${esc(v.detail)}</small></span>${icon('next')}</button>`).join('')
+ const rows=r?list(r.results.filter(v=>v.passed!==false)):''
  return page(u,bar(lead(title,detail),(r?.pass?btn('download:packet','Download ZIP','save','dg-primary'):'')+btn('review',r?'Check again':'Review design','check',r?.pass?'dg-out':'dg-primary'))+
-    `<div class="dg-review-card">${miniBoard(f.d)}<div><h3>${esc(f.d.name)} · r${f.rev}</h3>${pairs([['Input board',sizeOf(b)],['Parts',b.parts.length],['Copper',round(b.length,2)+' mm'],['Case',round(fit.outerW)+' × '+round(fit.outerH)+' mm']])}</div></div>
+    `${failed.length?`<div class="dg-blockers">${list(failed)}</div>`:''}<div class="dg-review-card">${miniBoard(f.d)}<div><h3>${esc(f.d.name)} · r${f.rev}</h3>${pairs([['Input board',sizeOf(b)],['Parts',b.parts.length],['Copper',round(b.length,2)+' mm'],['Case',round(fit.outerW)+' × '+round(fit.outerH)+' mm']])}</div></div>
     ${pendingEdit(u)?`<section class="rg-pending">${line('Changes are waiting','edit')}<p>Apply or discard the proposed changes to review this design.</p>${u.trial?btn('panel:guide','Show preview','tune','dg-out'):btn('page:Brief','Open brief','edit','dg-out')}</section>`:''}
     ${studyCard(u,r)}
     ${rows}

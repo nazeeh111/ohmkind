@@ -104,6 +104,20 @@ test('Next difference visits each interval once instead of every mismatching sam
  act(u,'follow:open','follow:preview','accept','error')
  A.doesNotMatch(x.render(u),/data-do="next-error"/)
 })
+test('The plotted transition and cursor use controller timestamps, including the last sample',u=>{
+ const f=x.product(u)
+ act(u,'error')
+ const graph=()=>x.render(u).split('class="dg-time">')[1].split('</svg>')[0]
+ const data=graph()
+ A(data.includes('M194 0L194 '),'970 ms cursor')
+ // Pixel 194 is the recorded 970 ms output edge on the 800-unit axis.
+ A(data.includes('H194V143H196'),'970 ms rising edge')
+ A.match(x.render(u),/aria-valuetext="970 milliseconds, Soil moisture .*Flag command high, goal low"/)
+ f.at=399
+ A(graph().includes('M800 0L800 '),'4000 ms cursor')
+ f.at=0
+ A(graph().includes('M2 0L2 '),'10 ms cursor')
+})
 test('Hysteresis, impossible goals and multiple equally good delays stay distinct',()=>{
  const u=fresh('door'),f=x.product(u)
  a.loadDriveF(f,'time_ms,A_V,want\n10,1,0\n1000,0.48,0\n2000,0,1\n3000,0.48,1\n','Inside the switching band')

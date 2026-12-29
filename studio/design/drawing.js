@@ -120,6 +120,14 @@ function patchLayout(u){
 }
 // A 10 ms step plot is drawn from the controller trace. A target is only
 // meaningful when the recorded drive is selected.
+function spokenScope(f){
+ const q=pointNowF(f),d=f.d
+ const text=[q.ms+' milliseconds']
+ d.lanes.forEach((l,i)=>text.push(inputsF[l.id].title+' '+q.volts[i].toFixed(3)+' volts, '+(q.gates[i]?'active':'inactive')))
+ text.push(outputName(d)+' command '+(q.on?'high':'low'))
+ if(f.mode==='recorded'&&f.csv?.want)text.push('goal '+(f.csv.rows[f.at].want?'high':'low'))
+ return text.join(', ')
+}
 function waveform(u,large=false){
  const f=product(u),trace=traceForF(f),recorded=f.mode==='recorded'&&f.csv?.want
  const raw=u.scope==='logic',t=recorded?target(f):null
@@ -131,7 +139,11 @@ function waveform(u,large=false){
     const x=i*w/8
     g.line(x,0,x,h,'#35404b',1,'3 4')
  }
- for(let j of t?.errors||[])g.rect(j*2,0,2,h,'#fa8d542a')
+ // The first controller sample is at 10 ms. The state before it is
+ // unknown. Each change begins on its recorded tick, including endpoints.
+ const xAt=n=>trace[n].ms*w/4000
+ g.rect(0,0,xAt(0),h,'#909aa839')
+ for(let j of t?.errors||[])g.rect(Math.min(w-1,xAt(j)),0,j===trace.length-1?1:2,h,'#fa8d542a')
  const legend=[]
  for(const [i,r] of rows.entries()){
     const base=(i+1)*step-5
@@ -139,7 +151,7 @@ function waveform(u,large=false){
     let path=''
     for(let j=0;j<trace.length;j++){
        const y=round(at(trace[j],j),3)
-       path+=(j===0?'M0 '+y:'V'+y)+'H'+(j+1)*2
+       path+=j===0?'M'+xAt(0)+' '+y:'H'+xAt(j)+'V'+y
     }
     g.line(0,base,800,base,'#93a2b322',1)
     g.path(path,r.c,large?2.4:1.9)
@@ -148,10 +160,10 @@ function waveform(u,large=false){
     const net=refLetter(i)+'_OUT'
     legend.push(i<f.d.lanes.length?`<button type="button" data-do="trace:${i}" aria-pressed="${u.focusNet===net}" title="Inspect ${net}" aria-label="${quote(r.title+' '+str+'. Trace '+net)}">${label}</button>`:label)
  }
- const x=(f.at+.5)*2
+ const x=xAt(f.at)
  g.line(x,0,x,h,'#eceff4',1.35)
  g.path(`M${x-4} 0h8l-4 5Z`,'none',0,light)
  const art=stage(g,w,h,'time').replace('xMidYMid meet','none')
- const ticks='<div class="rg-ticks" aria-hidden="true">'+Array.from({length:9},(_,i)=>'<span>'+i/2+' s</span>').join('')+'</div>'
- return `<div class="dg-plot ${large?'large':''}"><div class="dg-channels">${legend.join('')}</div><div class="dg-time">${art}${ticks}<input aria-label="Signal sample" type="range" data-range="sample" min="0" max="399" value="${f.at}" aria-valuetext="${trace[f.at].ms} milliseconds"></div></div>`
+ const ticks='<div class="rg-ticks" aria-hidden="true">'+Array.from({length:9},(_,i)=>'<span style="left:'+i*12.5+'%">'+i/2+' s</span>').join('')+'</div>'
+ return `<div class="dg-plot ${large?'large':''}"><div class="dg-channels">${legend.join('')}</div><div class="dg-time">${art}${ticks}<input aria-label="Signal sample" type="range" data-range="sample" min="0" max="399" value="${f.at}" aria-valuetext="${quote(spokenScope(f))}"></div></div>`
 }

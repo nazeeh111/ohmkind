@@ -411,7 +411,7 @@ function attach(s,el,bridge,classic,callbacks){
              $('.lb-readout').innerHTML=tmp.querySelector('.lb-readout').innerHTML
              $('.lb-scrub span').textContent=z.xLabel(z.i)
              $('.lb-readout + .dg-sub').textContent=tmp.querySelector('.lb-readout + .dg-sub').textContent
-             t.setAttribute('aria-valuetext',z.xLabel(z.i))
+             t.setAttribute('aria-valuetext',spokenSample(z))
              return
           }
           if(r==='sample')setAtF(f,Number(t.value))
@@ -433,7 +433,7 @@ function attach(s,el,bridge,classic,callbacks){
           }
           const why=$('.ds-explain span')
           if(why)why.textContent='Why at '+pointNowF(f).ms+' ms?'
-          t.setAttribute('aria-valuetext',r==='sample'?pointNowF(f).ms+' milliseconds':unitF(f.d.lanes[f.lane],Number(t.value)/1000))
+          t.setAttribute('aria-valuetext',r==='sample'?spokenScope(f):unitF(f.d.lanes[f.lane],Number(t.value)/1000))
           if(r!=='sample'){
              const val=t.closest('.dg-slider')?.querySelector('.dg-between>em')
              if(val)val.textContent=unitF(f.d.lanes[f.lane],Number(t.value)/1000)

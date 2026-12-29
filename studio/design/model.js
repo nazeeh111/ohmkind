@@ -161,10 +161,10 @@ function verify(u){
    {key:'logic',title:'Controller timing',passed:r.logic.passed,detail:r.logic.problems?r.logic.problems+' of '+r.logic.total+' simulated cases failed.':r.logic.total+' simulated cases across component tolerances.'},
    {key:'wires',title:'Virtual wiring',passed:patch.complete,detail:patch.bad[0]?.reason|| (patch.missing.length?patch.missing.length+' missing connections.':u.build.wires.length+' cords traced to the intended nets.')},
    {key:'case',title:'Case clearance',passed:!mechanical.issues.length,detail:mechanical.issues[0]||'Nominal openings and pad clearance checked.'},
-   {key:'target',title:'Recorded goal',passed:bad==null?null:bad===0,detail:bad===null?'No desired output supplied.':bad+' of 400 samples differ at nominal values.'}]
+   {key:'target',title:'Recorded goal',passed:bad==null?null:bad===0,detail:bad===null?'No desired output supplied.':(bad===1?'1 sample differs':bad+' of 400 samples differ')+' at nominal values.'}]
  const named=testResults(u),passed=named.filter(q=>q.pass).length
  if(named.length)results.push({key:'tests',title:'Saved tests',passed:passed===named.length,
-    detail:passed+' of '+named.length+' meet their timing rule at every modeled setting.'})
+    detail:passed+' / '+named.length+' passing across all modeled component settings.'})
  u.check={id:checkContext(u),results,pass:results.every(r=>r.passed!==false),
     study:proofSummary(f),practice:exerciseSummary(f),named}
  return u.check

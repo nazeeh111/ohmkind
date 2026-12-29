@@ -1,0 +1,15 @@
+{
+  "seed": 212580262581631,
+  "program": "25f19b4d98aa0ac6ef783aca51c4906a1b2895d5f34f6ed21ffd6ead0b845359",
+  "files": {
+    "studio/CHAIN-PLAN.md": "a80677ba46ebba8068a65dc5fa1d16159fcee7aa8531bd4ed48068a548e1ed38",
+    "studio/checks/chain.py": "e9ff864195a5362f2a3622b7b00d3f1e7c1116609b5ced1d4feb04793c44cf56",
+    "studio/checks/chain.cjs": "e6e07a0c1f68136980b9093b1b319c7429a55ff605ac5e5db5529209661f23d7",
+    "studio/api.cjs": "68c34e60b8f7b82938213a2f060d298b778898bcbfa2bbe24839ff76b03a4082",
+    "revf/study/make.py": "a93caec7e1daf3af34d473f123d0cb0eee676ef13dbdc3a0aa8ac17d1636ed9b",
+    "revd/checks/challenge.py": "009d29edfb9136e2d4665ed439c355fae5498cca2079e6a8b6903f5ef1ce8aa8",
+    "examples/passive.asc": "54141550a78a108d73ac1a27dcb7e01f32bf803525a25558cad4935869005c3e",
+    "examples/active.cir": "de3f9f103ea2d3150949f2af6f6e496496e2e60d91bb27371bbe2a5b0f1e840a",
+    "examples/multistage.cir": "ebcedd859e6524b4214ee0894970885add1878aa8eff6093c3a882765352ea68"
+  }
+}

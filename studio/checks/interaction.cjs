@@ -128,4 +128,13 @@ for(const width of [390,1280]){
  press('events:project','events:pin')
  A.match(app.innerHTML,/Logic goal 1/)
 }
-console.log(JSON.stringify({presses,announcements,widths:[390,1280],physical:false}))
+for(const width of [320,390,1280]){
+ const bench=session('#ad2',width)
+ bench.press('capture:open','capture:pick:2','capture:plot:phase','capture:open','capture:pin:C1.1','lab:strip')
+ A.match(bench.app.innerHTML,/Strip 7/)
+ bench.press('lab:tab:Signals','lab:edited')
+ A.doesNotMatch(bench.app.innerHTML,/data-do="capture:open"/)
+ bench.press('lab:newscan','capture:open','capture:pick:0')
+ A.match(bench.app.innerHTML,/DC model/)
+}
+console.log(JSON.stringify({presses,announcements,widths:[320,390,1280],physical:false}))

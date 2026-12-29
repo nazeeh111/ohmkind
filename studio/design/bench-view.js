@@ -277,7 +277,7 @@ function stationChart(q,z,narrow=false){
  g.line(X(i),8,X(i),H-28,'#f4cb7b',1.25)
  for(const [arr,c] of [[ref,light],[observed,green],[prior,orange]])if(arr)g.circle(X(i),Y(arr[i]),4.8,c,'#101821',1.8)
  g.mid(26,11,unit,12,dim,510,true)
- const range=`<label class="lb-scrub"><span>${esc(xLabel(i))}</span><input type="range" min="0" max="${at.length-1}" value="${i}" data-range="bench" aria-label="Response sample" aria-valuetext="${quote(xLabel(i))}"></label>`
+ const range=`<label class="lb-scrub"><span>${esc(xLabel(i))}</span><input type="range" min="0" max="${at.length-1}" value="${i}" data-range="bench" aria-label="Response sample" aria-valuetext="${quote(spokenSample(z))}"></label>`
  return `<div class="lb-chart" style="--ratio:${W}/${H}">${stage(g,W,H,'labplot')}${range}</div>
    <div class="lb-readout">${[['Model',ref,light],['This record',observed,green],['Before edit',prior,orange]].filter(([,x])=>x).map(([name,a,c])=>`<div style="--line:${c}"><small>${name}</small><b>${esc(format(a[i]))}</b></div>`).join('')}</div>
    <p class="dg-sub">Model band at ${esc(xLabel(i))} · ${esc(format(bounds[i][0]))} to ${esc(format(bounds[i][1]))}. Includes tolerance and comparison allowances.</p>`
@@ -299,6 +299,7 @@ function stationSignals(ctx){
     summary.push(['63% step · model',fmt(stats.crossingSeconds.predicted)],['63% step · record',fmt(stats.crossingSeconds.recorded)])
  }
  return `<div class="lb-paper"><div class="lb-chart-head">${line('Response · r'+w.rev,'graph')}
+    ${facts.timed&&captureMap(w)?btn('capture:open','Capture map','clock','dg-out cq-access'):''}
     <div class="dg-seg">${[['step','Step'],['db','Gain'],['phase','Phase']].map(([k,n])=>btn('lab:plot:'+k,n,'',on(q.mode===k))).join('')}</div></div>
    <div class="lb-checks">${tags}</div>
    ${stationChart(q,z,ctx.narrow)}
@@ -320,7 +321,8 @@ function stationHistory(ctx){
  const rows=records.map(v=>`<li><div class="lb-rev">r${v.rev}</div><div>
     ${bar('<h3>'+esc(v.title)+'</h3>','<small>'+(waiting||!v.current?'Historical':'Current')+'</small>')}
     <p>${esc(v.contact)}</p><p>${esc(v.verdict)}</p>
-    ${v.signal?pairs([['Step at 1 ms',v.point]]):''}
+    ${v.signal?`<div class="hs-repeat">${['DC','Step','Gain','Phase'].map((label,i)=>
+       `<span class="${v.results[i]==='Pass'?'ok':'bad'}">${icon(v.results[i]==='Pass'?'check':'x',14)}${label}<b>${v.results[i]}</b></span>`).join('')}</div>`+pairs([['Step at 1 ms',v.point]]):''}
  </div></li>`).join('')
  const text=facts.accepted?'The replacement inspection passed the failed checks and the complete functional comparison.':waiting?'The previous results have expired. Awaiting a new observation.':'A repair needs a new observation on a later revision.'
  return `<div class="lb-paper">${lead('Repair history',text)}<ol class="lb-log">${rows}</ol>

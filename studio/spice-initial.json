@@ -1,0 +1,43 @@
+{
+  "report": {
+    "circuits": 74,
+    "frequencyPoints": 518,
+    "limits": {
+      "dcVolts": 1e-06,
+      "gainDb": 1e-05,
+      "phaseDegrees": 0.0001,
+      "stepVolts": 0.0001
+    },
+    "location": {
+      "dcVolts": [
+        "active/1/-1",
+        0
+      ],
+      "gainDb": [
+        "multistage/0/5",
+        10000
+      ],
+      "phaseDegrees": [
+        "multistage/0/10",
+        3000
+      ],
+      "stepVolts": [
+        "coil/1/1",
+        1
+      ]
+    },
+    "maximumAbsoluteError": {
+      "dcVolts": 4.6629367034256575e-14,
+      "gainDb": 3.524291969370097e-12,
+      "phaseDegrees": 9.350742402602918e-12,
+      "stepVolts": 0.00020753015808011588
+    },
+    "ngspice": "47",
+    "physical": false,
+    "stepSamples": 4440
+  },
+  "program": "25f19b4d98aa0ac6ef783aca51c4906a1b2895d5f34f6ed21ffd6ead0b845359",
+  "reference": "e2d7f9180454ce1e7294afe4cc71340396831f0ff8e2ee0a663cf135f04394ff",
+  "finding": "Outside the numerical agreement limits",
+  "physical": false
+}

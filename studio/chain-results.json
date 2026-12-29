@@ -1,0 +1,1630 @@
+{
+  "synthetic": true,
+  "physical": false,
+  "participants": 0,
+  "firstDigest": "d9811d9abd76c4d1499e0866fb1bd9d1378b539ce2ea744f3b157f013eec30b1",
+  "allInputs": "109324f182a0cedeb2d71faadd12f1b53ff3be737c45f143bbe7b825f10048b2",
+  "labels": {
+    "797e4086ade203fbca0c": {
+      "family": "active",
+      "variant": 0,
+      "condition": "combined",
+      "pin": "R1.2",
+      "correct": true,
+      "decided": true
+    },
+    "c8866f016fb0d90a0528": {
+      "family": "multistage",
+      "variant": 0,
+      "condition": "contact",
+      "pin": "R1.2",
+      "correct": true,
+      "decided": true
+    },
+    "e1ec80b53e88ada95dba": {
+      "family": "passive",
+      "variant": 2,
+      "condition": "combined",
+      "pin": "C1.2",
+      "correct": true,
+      "decided": true
+    },
+    "ef59ceb07519ba01c1c5": {
+      "family": "passive",
+      "variant": 3,
+      "condition": "combined",
+      "pin": "R1.1",
+      "correct": true,
+      "decided": true
+    },
+    "82056bfc2e31ca2cc6b2": {
+      "family": "multistage",
+      "variant": 0,
+      "condition": "healthy",
+      "pin": null,
+      "correct": true,
+      "decided": true
+    },
+    "630f9ba64f0b6cbd92a3": {
+      "family": "passive",
+      "variant": 3,
+      "condition": "healthy",
+      "pin": null,
+      "correct": true,
+      "decided": true
+    },
+    "971072e8296a6195e7f4": {
+      "family": "passive",
+      "variant": 2,
+      "condition": "contact",
+      "pin": "C1.2",
+      "correct": true,
+      "decided": true
+    },
+    "c927f568e0c2cfb656f8": {
+      "family": "multistage",
+      "variant": 3,
+      "condition": "healthy",
+      "pin": null,
+      "correct": true,
+      "decided": true
+    },
+    "af98609e69064dd1dcc9": {
+      "family": "passive",
+      "variant": 1,
+      "condition": "combined",
+      "pin": "C1.1",
+      "correct": true,
+      "decided": true
+    },
+    "5119368676fceb930679": {
+      "family": "passive",
+      "variant": 3,
+      "condition": "contact",
+      "pin": "R1.1",
+      "correct": true,
+      "decided": true
+    },
+    "39b38d081c4269f774d4": {
+      "family": "passive",
+      "variant": 2,
+      "condition": "healthy",
+      "pin": null,
+      "correct": true,
+      "decided": true
+    },
+    "41a6ea4272133f3f364b": {
+      "family": "multistage",
+      "variant": 1,
+      "condition": "contact",
+      "pin": "C1.1",
+      "correct": true,
+      "decided": true
+    },
+    "92eb91a222a0bb952e62": {
+      "family": "active",
+      "variant": 2,
+      "condition": "combined",
+      "pin": "C1.2",
+      "correct": true,
+      "decided": true
+    },
+    "912c5c1b5b549df997c5": {
+      "family": "multistage",
+      "variant": 3,
+      "condition": "combined",
+      "pin": "R1.1",
+      "correct": true,
+      "decided": true
+    },
+    "2a3d29ddd659e0f65baa": {
+      "family": "active",
+      "variant": 2,
+      "condition": "healthy",
+      "pin": null,
+      "correct": true,
+      "decided": true
+    },
+    "7f4f296b6229e5446dbd": {
+      "family": "active",
+      "variant": 3,
+      "condition": "healthy",
+      "pin": null,
+      "correct": true,
+      "decided": true
+    },
+    "3013f86203b1b08304bd": {
+      "family": "passive",
+      "variant": 1,
+      "condition": "healthy",
+      "pin": null,
+      "correct": true,
+      "decided": true
+    },
+    "f7e3e4121d7fed3c5d44": {
+      "family": "active",
+      "variant": 0,
+      "condition": "contact",
+      "pin": "R1.2",
+      "correct": true,
+      "decided": true
+    },
+    "c7a3f0978b67f5032302": {
+      "family": "active",
+      "variant": 0,
+      "condition": "healthy",
+      "pin": null,
+      "correct": true,
+      "decided": true
+    },
+    "abcf79bc3b657edcad63": {
+      "family": "multistage",
+      "variant": 2,
+      "condition": "healthy",
+      "pin": null,
+      "correct": true,
+      "decided": true
+    },
+    "23062294d4a809476b47": {
+      "family": "active",
+      "variant": 2,
+      "condition": "contact",
+      "pin": "C1.2",
+      "correct": true,
+      "decided": true
+    },
+    "38f6ce457de3f4c7c31e": {
+      "family": "multistage",
+      "variant": 1,
+      "condition": "combined",
+      "pin": "C1.1",
+      "correct": true,
+      "decided": true
+    },
+    "b7ffcf51f94d81eb5d36": {
+      "family": "passive",
+      "variant": 0,
+      "condition": "healthy",
+      "pin": null,
+      "correct": true,
+      "decided": true
+    },
+    "4a72dd6993070e6d4b56": {
+      "family": "active",
+      "variant": 1,
+      "condition": "healthy",
+      "pin": null,
+      "correct": true,
+      "decided": true
+    },
+    "786c60b5aac1b22ab711": {
+      "family": "active",
+      "variant": 3,
+      "condition": "contact",
+      "pin": "R1.1",
+      "correct": true,
+      "decided": true
+    },
+    "baff83fc05fac37fc30d": {
+      "family": "active",
+      "variant": 1,
+      "condition": "contact",
+      "pin": "C1.1",
+      "correct": true,
+      "decided": true
+    },
+    "b31a129e6b2a4bf889ad": {
+      "family": "passive",
+      "variant": 0,
+      "condition": "combined",
+      "pin": "R1.2",
+      "correct": true,
+      "decided": true
+    },
+    "88771577c06ad157e449": {
+      "family": "multistage",
+      "variant": 1,
+      "condition": "healthy",
+      "pin": null,
+      "correct": true,
+      "decided": true
+    },
+    "c56f7841775791242ed7": {
+      "family": "active",
+      "variant": 1,
+      "condition": "combined",
+      "pin": "C1.1",
+      "correct": true,
+      "decided": true
+    },
+    "a10c1d18f02467238bf9": {
+      "family": "active",
+      "variant": 3,
+      "condition": "combined",
+      "pin": "R1.1",
+      "correct": true,
+      "decided": true
+    },
+    "f1c6070919f4ace93256": {
+      "family": "multistage",
+      "variant": 2,
+      "condition": "combined",
+      "pin": "C1.2",
+      "correct": true,
+      "decided": true
+    },
+    "d722af01820b9282cde0": {
+      "family": "multistage",
+      "variant": 2,
+      "condition": "contact",
+      "pin": "C1.2",
+      "correct": true,
+      "decided": true
+    },
+    "0f4772ed60efc26ddae2": {
+      "family": "multistage",
+      "variant": 0,
+      "condition": "combined",
+      "pin": "R1.2",
+      "correct": true,
+      "decided": true
+    },
+    "59a747e8ed13ed9af5c1": {
+      "family": "multistage",
+      "variant": 3,
+      "condition": "contact",
+      "pin": "R1.1",
+      "correct": true,
+      "decided": true
+    },
+    "adecbd0b42eb91554be1": {
+      "family": "passive",
+      "variant": 1,
+      "condition": "contact",
+      "pin": "C1.1",
+      "correct": true,
+      "decided": true
+    },
+    "52806b38a822fc9b1b0a": {
+      "family": "passive",
+      "variant": 0,
+      "condition": "contact",
+      "pin": "R1.2",
+      "correct": true,
+      "decided": true
+    }
+  },
+  "scores": {
+    "passive": {
+      "count": 12,
+      "hits": 12,
+      "misses": 0,
+      "healthy": 4,
+      "falseAlarms": 0,
+      "decisive": 12,
+      "accuracy": 1.0,
+      "coverage": 1.0,
+      "p95ms": 18.002,
+      "meetsTargets": true
+    },
+    "active": {
+      "count": 12,
+      "hits": 12,
+      "misses": 0,
+      "healthy": 4,
+      "falseAlarms": 0,
+      "decisive": 12,
+      "accuracy": 1.0,
+      "coverage": 1.0,
+      "p95ms": 408.375,
+      "meetsTargets": true
+    },
+    "multistage": {
+      "count": 12,
+      "hits": 12,
+      "misses": 0,
+      "healthy": 4,
+      "falseAlarms": 0,
+      "decisive": 12,
+      "accuracy": 1.0,
+      "coverage": 1.0,
+      "p95ms": 451.687,
+      "meetsTargets": true
+    },
+    "overall": {
+      "count": 36,
+      "hits": 36,
+      "misses": 0,
+      "healthy": 12,
+      "falseAlarms": 0,
+      "decisive": 36,
+      "accuracy": 1.0,
+      "coverage": 1.0,
+      "p95ms": 408.375,
+      "meetsTargets": true
+    }
+  },
+  "interventions": {
+    "attempts": 48,
+    "contactFirst": 24,
+    "hiddenCapacitanceRevealed": 12,
+    "acceptedEarly": 0,
+    "acceptedWrongReplacement": 0,
+    "acceptedFinal": 24
+  },
+  "met": true,
+  "repairs": {
+    "797e4086ade203fbca0c": {
+      "attempts": 3,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": true,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [
+        "db",
+        "phase",
+        "step"
+      ],
+      "trace": [
+        {
+          "revision": 181,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 182,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 183,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "c8866f016fb0d90a0528": {
+      "attempts": 1,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": false,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [],
+      "trace": [
+        {
+          "revision": 16,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "e1ec80b53e88ada95dba": {
+      "attempts": 3,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": true,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [
+        "db",
+        "phase",
+        "step"
+      ],
+      "trace": [
+        {
+          "revision": 263,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 264,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 265,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "ef59ceb07519ba01c1c5": {
+      "attempts": 3,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": true,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [
+        "db",
+        "phase",
+        "step"
+      ],
+      "trace": [
+        {
+          "revision": 216,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 217,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 218,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "971072e8296a6195e7f4": {
+      "attempts": 1,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": false,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [],
+      "trace": [
+        {
+          "revision": 185,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "af98609e69064dd1dcc9": {
+      "attempts": 3,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": true,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [
+        "db",
+        "phase",
+        "step"
+      ],
+      "trace": [
+        {
+          "revision": 51,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 52,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 53,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "5119368676fceb930679": {
+      "attempts": 1,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": false,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [],
+      "trace": [
+        {
+          "revision": 253,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "41a6ea4272133f3f364b": {
+      "attempts": 1,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": false,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [],
+      "trace": [
+        {
+          "revision": 6,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "92eb91a222a0bb952e62": {
+      "attempts": 3,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": true,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [
+        "db",
+        "phase",
+        "step"
+      ],
+      "trace": [
+        {
+          "revision": 276,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 277,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 278,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "912c5c1b5b549df997c5": {
+      "attempts": 3,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": true,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [
+        "db",
+        "phase",
+        "step"
+      ],
+      "trace": [
+        {
+          "revision": 195,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 196,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 197,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "f7e3e4121d7fed3c5d44": {
+      "attempts": 1,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": false,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [],
+      "trace": [
+        {
+          "revision": 178,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "23062294d4a809476b47": {
+      "attempts": 1,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": false,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [],
+      "trace": [
+        {
+          "revision": 273,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "38f6ce457de3f4c7c31e": {
+      "attempts": 3,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": true,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [
+        "db",
+        "phase",
+        "step"
+      ],
+      "trace": [
+        {
+          "revision": 118,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 119,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 120,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "786c60b5aac1b22ab711": {
+      "attempts": 1,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": false,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [],
+      "trace": [
+        {
+          "revision": 77,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "baff83fc05fac37fc30d": {
+      "attempts": 1,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": false,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [],
+      "trace": [
+        {
+          "revision": 225,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "b31a129e6b2a4bf889ad": {
+      "attempts": 3,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": true,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [
+        "db",
+        "phase",
+        "step"
+      ],
+      "trace": [
+        {
+          "revision": 212,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 213,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 214,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "c56f7841775791242ed7": {
+      "attempts": 3,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": true,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [
+        "db",
+        "phase",
+        "step"
+      ],
+      "trace": [
+        {
+          "revision": 139,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 140,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 141,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "a10c1d18f02467238bf9": {
+      "attempts": 3,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": true,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [
+        "db",
+        "phase",
+        "step"
+      ],
+      "trace": [
+        {
+          "revision": 153,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 154,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 155,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "f1c6070919f4ace93256": {
+      "attempts": 3,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": true,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [
+        "db",
+        "phase",
+        "step"
+      ],
+      "trace": [
+        {
+          "revision": 81,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 82,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 83,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "d722af01820b9282cde0": {
+      "attempts": 1,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": false,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [],
+      "trace": [
+        {
+          "revision": 191,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "0f4772ed60efc26ddae2": {
+      "attempts": 3,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": true,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [
+        "db",
+        "phase",
+        "step"
+      ],
+      "trace": [
+        {
+          "revision": 215,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 216,
+          "decision": "capacitance",
+          "pin": "C1.1",
+          "checks": {
+            "dc": true,
+            "step": false,
+            "db": false,
+            "phase": false
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": false
+        },
+        {
+          "revision": 217,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "59a747e8ed13ed9af5c1": {
+      "attempts": 1,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": false,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [],
+      "trace": [
+        {
+          "revision": 208,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "adecbd0b42eb91554be1": {
+      "attempts": 1,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": false,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [],
+      "trace": [
+        {
+          "revision": 133,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    },
+    "52806b38a822fc9b1b0a": {
+      "attempts": 1,
+      "contactFirst": true,
+      "hiddenCapacitanceRevealed": false,
+      "acceptedEarly": false,
+      "acceptedWrongReplacement": false,
+      "acceptedFinal": true,
+      "failedEarlier": [],
+      "trace": [
+        {
+          "revision": 272,
+          "decision": "healthy",
+          "pin": null,
+          "checks": {
+            "dc": true,
+            "step": true,
+            "db": true,
+            "phase": true
+          },
+          "repeat": [
+            "structure",
+            "identity",
+            "dc",
+            "step",
+            "db",
+            "phase"
+          ],
+          "accepted": true
+        }
+      ]
+    }
+  }
+}

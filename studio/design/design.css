@@ -245,6 +245,11 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
 .dg-channels span i{width:6px;height:6px;background:var(--tint);border-radius:2px;flex-shrink:0}
 .dg-channels b{margin-left:auto;color:var(--pale);font-size:11px}
 .dg-time{flex:1;position:relative}
+.dg-blockers{margin:12px 0 16px}
+.bdg .dg-blockers .dg-failed{padding:12px 13px;background:#392e22;border:1px solid #715339;border-radius:12px;color:#ffe6c0}
+.bdg .dg-blockers .dg-failed small{color:#f4d7b7}
+.bdg .dg-blockers .dg-failed:hover{background:#453526}
+.bdg .dg-blockers .dg-failed+.dg-failed{margin-top:8px}
 .dg-time svg{position:absolute;inset:0}
 .dg-time input[type=range]{position:absolute;inset:0;opacity:.001;height:100%;cursor:crosshair}
 .dg-time:focus-within{outline:2px solid var(--mint);outline-offset:2px}
@@ -552,15 +557,17 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
 .rg-chart{width:100%;overflow-x:auto;margin:8px 0}
 .rg-chart svg{height:auto;min-width:500px}
 .rg-ticks{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;pointer-events:none;font-size:11px;color:#bac4d0;font-variant-numeric:tabular-nums}
-.rg-ticks span:not(:first-child):not(:last-child){width:0;display:flex;justify-content:center;white-space:nowrap}
+.rg-ticks span{position:absolute;white-space:nowrap;bottom:0;transform:translateX(-50%)}
+.rg-ticks span:first-child{transform:none}
+.rg-ticks span:last-child{transform:translateX(-100%)}
 .dg-time{container-type:inline-size;min-width:0}
 .dg-time .dg-figure{height:calc(100% - 17px)}
 .dg-channels{grid-auto-rows:1fr}
 .bdg .dg-channels button{border:0;border-radius:4px;padding:0;background:none;min-height:0}
 .bdg .dg-channels button:hover,.bdg .dg-channels button[aria-pressed="true"]{background:#293846;box-shadow:0 0 0 3px #293846}
 .bdg .dg-channels button span{width:100%}
-@container(max-width:420px){.rg-ticks span:nth-child(even){display:none}}
-@container(max-width:195px){.rg-ticks span:nth-child(4n+3){display:none}}
+@container(max-width:460px){.rg-ticks span:nth-child(even){display:none}}
+@container(max-width:210px){.rg-ticks span:nth-child(4n+3){display:none}}
 @media(max-width:600px){
  .rg-study,.rg-edge,.rg-test{padding:11px 13px}
  .rg-figures{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}

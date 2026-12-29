@@ -39,7 +39,11 @@ test('Show the cause of an incomplete graph and expire the evidence on both edit
  A.equal(info(v).w.rev,8);A(info(v).facts.accepted)
  act(v,'tab:History')
  A.doesNotMatch(render(v),/See repair history/)
- A.match(render(v),/Compare the signals/)
+ const history=render(v)
+ A.match(history,/Compare the signals/)
+ A.equal(history.split('class="hs-repeat"').length-1,2)
+ A.equal(history.split('<b>Fail</b>').length-1,3)
+ A.equal(history.split('<b>Pass</b>').length-1,5)
 })
 test('Editing the independent record or the intended labels cannot supply a missing observation',v=>{
  act(v,'launch:ad2','tab:Inspect','viz:measured')
