@@ -1,6 +1,6 @@
 {
   "application": "BenchGuide",
-  "sha256": "8d7cfc2f9e4ace1e127dee4e05b759e92b77266cf2b0a1e0b54a8d02f10e68e5",
+  "sha256": "2a8d162ae35908b6dc02913b5a258310a0963cce31f59913d605c14837b758dd",
   "hardware": false,
   "participants": 0,
   "evaluation": "Reuse of locked synthetic observations and simulated examples only.",
@@ -51,7 +51,7 @@
     ]
   },
   "replay": {
-    "program": "8d7cfc2f9e4ace1e127dee4e05b759e92b77266cf2b0a1e0b54a8d02f10e68e5",
+    "program": "2a8d162ae35908b6dc02913b5a258310a0963cce31f59913d605c14837b758dd",
     "source": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
     "synthetic": true,
     "participants": 0,
@@ -66,8 +66,8 @@
     "repairHistories": 84,
     "attempts": 96,
     "timing": "All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.",
-    "p50ms": 0.677,
-    "p95ms": 223.954
+    "p50ms": 0.669,
+    "p95ms": 211.376
   },
   "archive": {
     "archiveSHA256": "c2f39cd6d31943c5ca65d5e175b154b63332edbd799b08d0419bf7b4ca8087c0",
@@ -254,8 +254,8 @@
     "physical": false
   },
   "startup": {
-    "coreBytes": 1882743,
-    "offlineBytes": 14682304,
+    "coreBytes": 1905026,
+    "offlineBytes": 14704587,
     "unchangedImages": 181,
     "requestedImages": 2
   },
@@ -291,7 +291,7 @@
     "physical": false
   },
   "interaction": {
-    "presses": 204,
+    "presses": 216,
     "announcements": 23,
     "widths": [
       320,
@@ -889,7 +889,7 @@
     "original": "25f19b4d98aa0ac6ef783aca51c4906a1b2895d5f34f6ed21ffd6ead0b845359",
     "participants": 0,
     "physical": false,
-    "program": "8d7cfc2f9e4ace1e127dee4e05b759e92b77266cf2b0a1e0b54a8d02f10e68e5",
+    "program": "2a8d162ae35908b6dc02913b5a258310a0963cce31f59913d605c14837b758dd",
     "scores": {
       "active": {
         "accuracy": 1.0,
@@ -1035,5 +1035,16 @@
     "picks": 3,
     "reads": 469,
     "realTime": false
+  },
+  "arrange": {
+    "solves": 512,
+    "accepted": 192,
+    "options": 10,
+    "layouts": 4,
+    "moves": 21,
+    "spacingChecks": 24,
+    "targets": 20,
+    "reversed": 9,
+    "hardware": false
   }
 }

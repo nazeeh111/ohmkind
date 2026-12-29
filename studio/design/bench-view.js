@@ -175,7 +175,7 @@ function planSheet(ctx){
     }).join('')
     return `<div class="lb-plan-row ${on(id)}"><div>${icon(({R:'res',C:'cap',W:'wire'})[p.kind]||'board',22)}<b>${esc(p.ref)}</b><small>${esc(partValue(p))}</small></div><div>${pins}</div></div>`
  }).join('')
- return `<div class="lb-paper">${bar(heading,btn('lab:tab:Assemble',w.readOnly?'View layout':'Start assembly','right','dg-primary'))}
+ return `<div class="lb-paper">${bar(heading,(layoutReady(q)?btn('arrange:open','Compare layouts','grid','dg-out'):'')+btn('lab:tab:Assemble',w.readOnly?'View layout':'Start assembly','right','dg-primary'))}
  <div class="lb-status ${planned?'':'late'}">${icon(planned?'check':'warn')}<span>${planned?'Each planned connection matches the source netlist.':'Resolve the conflicting position before continuing.'}</span></div>
  ${!q.sketch?pathDiagram(d,pinName(w.selected),active,false,ctx.narrow):''}
  ${q.sketch?`<div class="lb-drawing">${gridScene(q.sketch,null,null,pinName(w.selected),false,w)}</div>${btn('lab:editDrawing','Continue drawing','edit','dg-out')}`:''}
@@ -200,7 +200,7 @@ function assemblySheet(ctx){
  return `<div class="lb-assembly">
     <div class="lb-board">
      <div class="dg-between"><div class="dg-seg">${btn('lab:toggle','Hole map','grid',on(!q.scene),!q.scene)}${btn('lab:toggle','3D guide','box',on(q.scene),q.scene)}</div>
-      ${q.scene?links([['Rotate left','lab:rotate:-20','left'],['Top','lab:flat'],['Rotate right','lab:rotate:20','right']],'dg-light'):btn('lab:replan','Alternate layout','reset','dg-out',done||!!w.conflict)}
+      ${q.scene?links([['Rotate left','lab:rotate:-20','left'],['Top','lab:flat'],['Rotate right','lab:rotate:20','right']],'dg-light'):(!done?btn('arrange:open','Compare layouts','grid','dg-out',!layoutReady(q)):'')}
      </div>
      ${q.scene?stationShape(ctx):stripView(ctx)}
      <div class="lb-caption"><span>${Object.keys(w.placed).length} / ${w.plan.keys.length} leads</span><progress aria-label="Leads placed" value="${Object.keys(w.placed).length}" max="${w.plan.keys.length}"></progress><span>${planned?'Equivalent plan':'Placement conflict'}</span>${stripToggle(ctx)}</div>

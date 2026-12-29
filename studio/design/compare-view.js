@@ -32,9 +32,13 @@ function pathDiagram(d,focus,active,compare=false,narrow=false,preview=false){
  const chain=unwrapChain(d)
  if(!chain)return ''
  const compact=narrow&&chain.length<=3
- const w=compact?368:Math.max(520,chain.length*178+48),h=187,g=new Canvas(w),elements=[]
+ const w=compact?368:Math.max(520,chain.length*178+48),h=212,g=new Canvas(w),elements=[]
  const x=i=>(compact?50:67)+(w-(compact?145:164))*i/(chain.length-1)
  const ink='#36544d',selected='#096749'
+ const row=65,lower=136
+ // Separate the net, series and return labels. The three rows of
+ // keyboard and pointer targets must stay disjoint even in a short chain.
+ const shortText=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s
  function symbol(p,a,b,vertical,reverse=false){
     const pass='RCL'.includes(p.kind),chosen=p.ref===focus,c=chosen?selected:ink
     if(chosen)g.rect(a-(vertical?24:50),b-(vertical?33:19),vertical?48:100,vertical?66:38,'#c1e6d3',10,'#4e9880',1)
@@ -51,39 +55,42 @@ function pathDiagram(d,focus,active,compare=false,narrow=false,preview=false){
     if(p.kind==='L')g.path('M-25 0h5a5 8 0 0 1 10 0 5 8 0 0 1 10 0 5 8 0 0 1 10 0 5 8 0 0 1 10 0h5',c,2.25)
     if(p.kind==='E'){
        g.path('M-23-20V20L23 0Z',c,2,'#e1e9e3')
-       g.mid(-8,5,'×'+Number(p.value.toPrecision(3)),11,c,650,true)
+       g.mid(-8,4,'×',15,c,650,true)
     }
     endE(g)
     if(vertical){
-       g.label(a+30,b-2,p.ref,14,c,670,'start',true)
-       g.label(a+30,b+16,partValue(p),12,ink,480,'start',true)
-    }else g.mid(a,b+35,p.ref+'  '+(p.kind==='E'?'ideal':partValue(p)),13,c,650,true)
+       g.label(a+28,b-3,shortText(p.ref,7),14,c,670,'start',true)
+       g.label(a+28,b+15,shortText(partValue(p),9),12,ink,480,'start',true)
+    }else{
+       const text=p.ref+' '+(p.kind==='E'?'×'+Number(p.value.toPrecision(3)):partValue(p))
+       g.mid(a,b+32,shortText(text,compact?12:16),13,c,650,true)
+    }
     const cmd=d.observed?'lab:follow:'+p.ref+'.1':compare?'compare:part:'+p.ref:'lab:select:'+p.ref+'.1'
     const name=(compare?'Try a different value for ':'Select ')+p.ref+', '+partValue(p)
-    if(!preview&&(!compare||pass))elements.push(`<button aria-label="${quote(name)}" aria-pressed="${chosen}" type="button" data-do="${quote(cmd)}" style="left:${100*(a-(vertical?25:55))/w}%;top:${100*(b-(vertical?34:22))/h}%;width:${100*104/w}%;height:${100*65/h}%"></button>`)
+    if(!preview&&(!compare||pass))elements.push(`<button aria-label="${quote(name)}" aria-pressed="${chosen}" type="button" data-do="${quote(cmd)}" style="left:${100*(a-(vertical?25:52))/w}%;top:${100*(b-(vertical?31:24))/h}%;width:${100*104/w}%;height:${100*(vertical?63:62)/h}%"></button>`)
  }
  for(const [i,r] of chain.entries()){
     const a=x(i),b=x(i+1),m=(a+b)/2
     const c=active===r.node?selected:ink
     if(r.next){
        const gap=r.next.kind==='E'?23:25
-       g.line(a,54,m-gap,54,c,2)
-       g.line(m+gap,54,b,54,ink,2)
-       symbol(r.next,m,54,false,r.next.nets[1]===r.node&&r.next.kind!=='E')
+       g.line(a,row,m-gap,row,c,2)
+       g.line(m+gap,row,b,row,ink,2)
+       symbol(r.next,m,row,false,r.next.nets[1]===r.node&&r.next.kind!=='E')
     }
     if(r.shunt){
        const p=r.shunt,t=p.kind==='V'?19:25
-       g.line(a,54,a,109-t,c,2)
-       g.line(a,109+t,a,158,ink,2)
-       g.path(`M${a-14} 158h28m-23 6h18m-13 6h8`,ink,2.1)
-       symbol(p,a,109,true,p.nets[0]==='0')
+       g.line(a,row,a,lower-t,c,2)
+       g.line(a,lower+t,a,181,ink,2)
+       g.path(`M${a-14} 181h28m-23 6h18m-13 6h8`,ink,2.1)
+       symbol(p,a,lower,true,p.nets[0]==='0')
     }
     g.rect(a-47,10,94,28,active===r.node?selected:'#d7e4de',8)
     g.mid(a,29,r.node.length>11?r.node.slice(0,9)+'…':r.node,13,active===r.node?'#ffffff':ink,620,true)
-    g.line(a,38,a,54,c,1.6)
-    g.circle(a,54,4,c)
+    g.line(a,38,a,row,c,1.6)
+    g.circle(a,row,4,c)
     const cmd=d.observed?'lab:follow:'+d.groups.get(r.node)[0].lead:compare?'compare:net:'+d.nets.indexOf(r.node):'lab:net:'+r.node
-    if(!preview&&(!compare||i>0))elements.push(`<button type="button" data-do="${quote(cmd)}" aria-pressed="${active===r.node}" aria-label="${quote('Trace '+r.node)}" style="left:${100*(a-47)/w}%;top:5%;width:${100*94/w}%;height:18%"></button>`)
+    if(!preview&&(!compare||i>0))elements.push(`<button type="button" data-do="${quote(cmd)}" aria-pressed="${active===r.node}" aria-label="${quote('Trace '+r.node)}" style="left:${100*(a-47)/w}%;top:2%;width:${100*94/w}%;height:16.8%"></button>`)
  }
  return `<div class="cp-map" data-scroll-x="${compare?'compare':'plan'}-diagram"><div style="min-width:${compact?0:Math.round(w*.76)}px;aspect-ratio:${w}/${h};max-width:${w}px">${stage(g,w,h,compare?'variant':'plan')}${elements.join('')}</div></div>`
 }

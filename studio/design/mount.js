@@ -102,7 +102,7 @@ function attach(s,el,bridge,classic,callbacks){
     if(u.modal==='tools')searchTools()
     if(showing)for(const child of all('.dg-head,.dg-split,.dg-foot'))child.inert=true
     if(showing!==activeModal){
-       if(showing)($('.hs-dialog')||$('.im-drop button')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
+       if(showing)($('.hs-dialog')||$('.ar-choices [aria-pressed="true"]')||$('.im-drop button')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
        else if(!focusBy(returnFocus))$('nav [aria-current]')?.focus({preventScroll:true})
     }else if(u.modal==='experiment'&&key?.key==='a/compare:separate'&&u.comparison?.separation){
        $('.cg-answer')?.focus({preventScroll:true})
@@ -267,7 +267,7 @@ function attach(s,el,bridge,classic,callbacks){
        }else if(id.startsWith('bit:')){
           const v=scenarioData(u)
           if(v.errors)announce(v.errors.length+' of 400 samples differ.')
-       }else if((id.startsWith('lab:')||id.startsWith('capture:')||id==='split:pin')&&u.lab?.active&&!u.modal){
+       }else if((id.startsWith('lab:')||id.startsWith('capture:')||id==='split:pin'||id==='arrange:apply')&&u.lab?.active&&!u.modal){
           const {q,w,state,lead,facts}=assessedLab(currentLab(u))
           if(id==='lab:strip'){
              const strip=stripContext(assessedLab(q))

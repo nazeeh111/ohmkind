@@ -1721,6 +1721,64 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
  .bdg .im-drop small{max-width:none}
 }
 
+.bdg .dg-modal.ar-dialog{width:min(1006px,100%);background:#172026}
+.ar-dialog .dg-scroll{padding:17px clamp(14px,2vw,24px);min-width:0}
+.ar-dialog .dg-scroll>*+*{margin-top:14px}
+.ar-dialog .ar-work{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(258px,1fr);gap:22px}
+.ar-work>div{min-width:0}
+.ar-choices,.ar-focus,.ar-footer,.ar-key{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.bdg .ar-choices .dg-b{min-height:38px;padding-inline:16px;color:#dbe7e2}
+.bdg .ar-work .ar-focus .dg-b{font:560 13px/1.4 ui-monospace,monospace;min-width:44px}
+.bdg .ar-dialog .dg-b[aria-pressed=true]{background:#223e36;border-color:#71d5ac;color:#acffdb}
+.ar-map{border-radius:13px;padding:14px 15px;color:#203939;background-color:#dce8e0;background-image:radial-gradient(#384c471e .7px,transparent 1px);background-size:13px 13px}
+.ar-map .dg-figure{position:static;display:block;height:auto;margin-block:12px}
+.ar-map>div{display:flex;align-items:center;justify-content:space-between;font-size:13px;flex-wrap:wrap;gap:7px}
+.ar-map>div b{font-size:15px}
+.ar-map span{display:inline-flex;align-items:center;gap:6px}
+.ar-key i{width:12px;height:12px;border-radius:50%;border:2px solid #355a6c;background:#eff8f6}
+.ar-key span+span i{background:#355a6c}
+.ar-key span:last-child{margin-left:auto;color:#075943;font-weight:650}
+.ar-details{padding-top:13px}
+.ar-details>b{display:block;margin-top:11px;font-size:14px}
+.ar-why{border-left:1px solid #39464a;padding-left:19px}
+.bdg .ar-why h3{font-size:20px}
+.bdg .ar-why p{font-size:14px;line-height:1.5;color:#c7d1d8;margin-top:8px}
+.ar-fit{display:grid;gap:7px;margin-top:13px;font-size:13px}
+.ar-fit div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.bdg .ar-fit .dg-b{padding:5px 3px;min-height:36px;border-radius:7px;font-size:13px}
+.ar-fit span{color:var(--mint);font-variant-numeric:tabular-nums}
+.ar-fit .ar-tight{color:#ffbf83}
+.ar-why details{margin-top:16px}
+.ar-why summary{font-size:13px;cursor:pointer}
+.bdg .ar-why .ar-probe{padding:12px;background:#243234;border-radius:10px;color:#c9dedc}
+.bdg .ar-why .ar-probe b{color:var(--mint);line-height:1.7;font-size:13px}
+.bdg .ar-why .dg-dl{margin:14px 0}
+.bdg .ar-dialog .dg-dl>div{flex-wrap:wrap;row-gap:3px}
+.bdg .ar-dialog .dg-dl dd{margin-left:auto}
+.ar-review{border-radius:9px;background:#222f34;color:var(--pale);padding:11px 14px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.ar-footer{padding:13px clamp(14px,2vw,24px) 15px;border-top:1px solid #3b4b4d;justify-content:flex-end}
+.bdg .ar-footer .dg-b{min-height:40px}
+@media(max-width:800px){
+ .ar-dialog .ar-work{grid-template-columns:minmax(0,1fr);gap:12px}
+ .bdg .ar-fit .dg-b{min-height:42px}
+ .ar-why{padding:13px 0 0;border:0;border-top:1px solid #39464a}
+ .ar-choices{gap:4px}
+ .bdg .ar-choices .dg-b{flex:1 1 auto;min-height:43px;padding:7px;white-space:normal;line-height:1.2;font-size:13px}
+ .bdg .ar-work .ar-focus .dg-b{min-height:40px}
+ .ar-map{padding:12px}
+ .ar-map>div,.ar-map>div b{font-size:12px}
+ .ar-map .dg-figure{margin-block:8px}
+ .ar-key span:last-child{margin-left:0}
+ .ar-map span{gap:4px}
+ .ar-map .ar-key{gap:8px}
+ .ar-dialog .dg-scroll{padding-top:12px}
+}
+@media(max-width:420px){
+ .bdg .ar-dialog .ar-footer{flex-wrap:nowrap}
+ .bdg .ar-footer .dg-b{flex:1 1 auto;white-space:normal;min-height:43px;font-size:13px;padding:8px 7px}
+ .bdg .ar-footer .dg-i{display:none}
+}
+
 #bg-boot:not([hidden]){position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:#12171d;color:#b6c2d2;font:15px system-ui,sans-serif}
 #bg-boot span:first-child{font-size:22px;letter-spacing:-.04em;font-weight:670;color:#8ee6c3}
 #bg-media-warning:not([hidden]){position:fixed;bottom:0;left:0;z-index:90;background:#302821;padding:.6rem 1rem;color:#ffdaa4}
@@ -2126,30 +2184,73 @@ function planLayout(design,anchors={},variant=0){
  return {map,pieces,keys,jumpers,score:cost,span:Math.max(...cols)-Math.min(...cols)+1}
 }
 // Preserve a valid electrically equivalent variant including flipped non-polar passives.
-function adapt(design,seen,prior){
- const filled=Object.fromEntries(Object.entries(seen).filter(([,h])=>h))
- if(provePlan(design,filled))return {...prior,map:{...filled}}
- const possible=design.parts.filter(p=>reversible(p)&&pinsOf(p).some(k=>filled[k]))
- const attempt=(anchors)=>{
-   const candidates=[prior.map,anchors]
-   if(Object.entries(anchors).every(([k,h])=>prior.map[k]===h))return prior
-   return planLayout(design,anchors)
- }
- try{return attempt(filled)}catch(e){
-    // Limit backtracking for large imports. The full partition proof above has no such orientation limit.
-    for(let mask=1;mask<(1<<Math.min(7,possible.length));mask++){
-      const a={...filled},swap=[]
-      possible.slice(0,7).forEach((p,i)=>{
-        if(mask&(1<<i)){
-           let [x,y]=pinsOf(p),u=a[x],v=a[y];delete a[x];delete a[y]
-           if(u)a[y]=u;if(v)a[x]=v;swap.push([x,y])
-        }
-      })
-      try{let r=planLayout(design,a);for(const [x,y] of swap)[r.map[x],r.map[y]]=[r.map[y],r.map[x]]
-          if(provePlan(design,r.map))return r}catch{}
+// Preserve fixed terminals, allowing only a declared reversible two-pin
+// part to turn around. A placed lead chooses one of two logical strip
+// groups. Pins sharing a column must choose the same group, pins in
+// different columns must choose different groups. Solve those pairwise
+// constraints before asking the existing planner to place the loose pins.
+function anchoredLayoutBG(design,anchors,variant=0,prior=null){
+ const {pieces,group,keys}=groupPins(design)
+ const entries=Object.entries(anchors)
+ requireBG(entries.every(([pin,site])=>keys.includes(pin)&&sockets.includes(site)),'Unsupported lead or address.')
+ requireBG(new Set(Object.values(anchors)).size===entries.length,'Two leads cannot share a socket.')
+ if(!entries.length)return planLayout(design,{},variant)
+ const ids=new Map(pieces.map((p,i)=>[p.ref,i]))
+ const leads=entries.map(([pin,site])=>{
+    const j=ids.get(pinName(pin)),part=pieces[j],reverse=reversible(part)
+    const other=reverse?tagKey(part.ref,1-pinNo(pin)):pin
+    return {j,col:column(site),groups:[group.get(pin),group.get(other)]}
+ })
+ // Literal 2*i + direction represents a particular orientation. If a
+ // pair of literals conflicts, each implies the complement of the other.
+ const edges=Array.from({length:2*pieces.length},()=>[])
+ for(let i=0;i<leads.length;i++){
+    const a=leads[i]
+    for(let j=0;j<i;j++){
+       const b=leads[j]
+       for(let x=0;x<2;x++)for(let y=0;y<2;y++){
+          if((a.col===b.col)===(a.groups[x]===b.groups[y]))continue
+          const p=2*a.j+x,q=2*b.j+y
+          edges[p].push(q^1);edges[q].push(p^1)
+       }
     }
-    throw e
  }
+ const fixed=new Int8Array(pieces.length).fill(-1)
+ function tryDirection(index,value){
+    const next=fixed.slice(),stack=[2*index+value]
+    while(stack.length){
+       const code=stack.pop(),j=code>>1,d=code&1
+       if(next[j]===d)continue
+       if(next[j]!==-1||d&&!reversible(pieces[j]))return false
+       next[j]=d
+       for(const k of edges[code])stack.push(k)
+    }
+    fixed.set(next);return true
+ }
+ let assignment=null
+ if(prior&&provePlan(design,prior.map))assignment=layoutNetsE(design,prior.map)
+ const conflict='These positions put different signals on one strip or separate leads that must share it.'
+ for(const [i,p] of pieces.entries())if(!reversible(p))requireBG(tryDirection(i,0),conflict)
+ for(const [i,p] of pieces.entries()){
+    if(fixed[i]!==-1)continue
+    const flip=assignment&&assignment[tagKey(p.ref,0)]===p.nets[1]?1:0
+    requireBG(tryDirection(i,flip)||tryDirection(i,flip^1),conflict)
+ }
+ const inverse=key=>{
+    const ref=pinName(key)
+    return fixed[ids.get(ref)]===1?tagKey(ref,1-pinNo(key)):key
+ }
+ const logical=Object.fromEntries(entries.map(([key,site])=>[inverse(key),site]))
+ const proposal=planLayout(design,logical,variant)
+ const map=Object.fromEntries(keys.map(k=>[k,proposal.map[inverse(k)]]))
+ requireBG(entries.every(([k,h])=>map[k]===h)&&provePlan(design,map),conflict)
+ return {...proposal,map}
+}
+function adapt(design,seen,prior){
+ const placed=Object.fromEntries(Object.entries(seen).filter(([,site])=>site))
+ if(Object.entries(placed).every(([key,site])=>prior.map[key]===site))return prior
+ if(provePlan(design,placed))return {...prior,map:{...placed}}
+ return anchoredLayoutBG(design,placed,0,prior)
 }
 
 // Recorded ratios only. This module has no connection to test hardware.
@@ -2482,7 +2583,7 @@ function removeLead(w,key){
 }
 function adjustLayout(w,variant){
  requireBG(!w.readOnly,'Recorded layouts are fixed.')
- const plan=planLayout(w.d,w.placed,variant)
+ const plan=anchoredLayoutBG(w.d,w.placed,variant,w.plan)
  remember(w)
  w.plan=plan;w.variant=variant;w.conflict=null
  invalidate(w,'Remaining positions replanned without moving inserted leads')
@@ -22250,7 +22351,7 @@ function releasePage(u){
 }
 
 const drawers={
- parallel:'One trace, two circuits',captureMap:'Capture map',decision:'Follow the signal',eventView:'Logic analyzer',experiment:'Compare component values',lights:'Hole indicators',loading:'Probe loading',start:'Start here',monitor:'Station monitor',sketch:'Draw a circuit',
+ arrange:'Compare layouts',parallel:'One trace, two circuits',captureMap:'Capture map',decision:'Follow the signal',eventView:'Logic analyzer',experiment:'Compare component values',lights:'Hole indicators',loading:'Probe loading',start:'Start here',monitor:'Station monitor',sketch:'Draw a circuit',
  tests:'Saved tests',circuits:'Circuit bench',labfiles:'Bench files',project:'Your project',new:'What would you like to build?',tools:'All tools',history:'Revision history',commands:'Using BenchGuide',
  open:'Open a project or circuit',code:'Controller source',inputs:'Try the sensors',reviewFile:'Review this import',save:'Save your work',
  views:'Choose a board view',sequence:'Draw a signal',shifts:'Vary sensor timing',signals:'Input signals',patch:'Restart wiring?',puzzles:'Diagnose a fault',learn:'Find a part'
@@ -22343,6 +22444,7 @@ function modalContent(u){
  const f=product(u)
  switch(u.modal){
     case 'lights':return lampPanel(u)
+    case 'arrange':return arrangePanel(u)
     case 'parallel':return splitPanel(u)
     case 'captureMap':return capturePanel(u)
     case 'decision':return decisionPanel(u)
@@ -22387,9 +22489,9 @@ function modalContent(u){
 function dialog(u){
  if(u.modal==='start')return `<div class="dg-scrim hs-screen"><section class="dg-modal hs-dialog" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dg-title">${studioHome(u)}</section></div>`
  const wide=['new','tools','code','sequence','monitor','loading'].includes(u.modal)
- return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${['open','reviewFile'].includes(u.modal)?'im-dialog':u.modal==='parallel'?'sp-dialog':u.modal==='captureMap'?'cq-dialog':u.modal==='shifts'?'tm-dialog':u.modal==='decision'?'ds-dialog':u.modal==='eventView'?'lg-dialog':u.modal==='monitor'?'dg-roomy wm-station':wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':u.modal==='experiment'?'cp-dialog':''}">
+ return `<div class="dg-scrim"><section role="dialog" aria-modal="true" aria-labelledby="dg-title" class="dg-modal ${['open','reviewFile'].includes(u.modal)?'im-dialog':u.modal==='arrange'?'ar-dialog':u.modal==='parallel'?'sp-dialog':u.modal==='captureMap'?'cq-dialog':u.modal==='shifts'?'tm-dialog':u.modal==='decision'?'ds-dialog':u.modal==='eventView'?'lg-dialog':u.modal==='monitor'?'dg-roomy wm-station':wide?'dg-roomy':u.modal==='sketch'?'sk-dialog':u.modal==='experiment'?'cp-dialog':''}">
  <div class="dg-bar"><h2 id="dg-title">${['open','reviewFile'].includes(u.modal)?brand:''}${esc(drawers[u.modal])}</h2>${mini('close','x','Close dialog')}</div>
- <div class="dg-scroll" data-scroll="modal:${u.modal}">${modalContent(u)}</div>${intakeFooter(u)}
+ <div class="dg-scroll" data-scroll="modal:${u.modal}">${modalContent(u)}</div>${u.modal==='arrange'?arrangeFooter(u):intakeFooter(u)}
  </section></div>`
 }
 
@@ -24538,9 +24640,13 @@ function pathDiagram(d,focus,active,compare=false,narrow=false,preview=false){
  const chain=unwrapChain(d)
  if(!chain)return ''
  const compact=narrow&&chain.length<=3
- const w=compact?368:Math.max(520,chain.length*178+48),h=187,g=new Canvas(w),elements=[]
+ const w=compact?368:Math.max(520,chain.length*178+48),h=212,g=new Canvas(w),elements=[]
  const x=i=>(compact?50:67)+(w-(compact?145:164))*i/(chain.length-1)
  const ink='#36544d',selected='#096749'
+ const row=65,lower=136
+ // Separate the net, series and return labels. The three rows of
+ // keyboard and pointer targets must stay disjoint even in a short chain.
+ const shortText=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s
  function symbol(p,a,b,vertical,reverse=false){
     const pass='RCL'.includes(p.kind),chosen=p.ref===focus,c=chosen?selected:ink
     if(chosen)g.rect(a-(vertical?24:50),b-(vertical?33:19),vertical?48:100,vertical?66:38,'#c1e6d3',10,'#4e9880',1)
@@ -24557,39 +24663,42 @@ function pathDiagram(d,focus,active,compare=false,narrow=false,preview=false){
     if(p.kind==='L')g.path('M-25 0h5a5 8 0 0 1 10 0 5 8 0 0 1 10 0 5 8 0 0 1 10 0 5 8 0 0 1 10 0h5',c,2.25)
     if(p.kind==='E'){
        g.path('M-23-20V20L23 0Z',c,2,'#e1e9e3')
-       g.mid(-8,5,'×'+Number(p.value.toPrecision(3)),11,c,650,true)
+       g.mid(-8,4,'×',15,c,650,true)
     }
     endE(g)
     if(vertical){
-       g.label(a+30,b-2,p.ref,14,c,670,'start',true)
-       g.label(a+30,b+16,partValue(p),12,ink,480,'start',true)
-    }else g.mid(a,b+35,p.ref+'  '+(p.kind==='E'?'ideal':partValue(p)),13,c,650,true)
+       g.label(a+28,b-3,shortText(p.ref,7),14,c,670,'start',true)
+       g.label(a+28,b+15,shortText(partValue(p),9),12,ink,480,'start',true)
+    }else{
+       const text=p.ref+' '+(p.kind==='E'?'×'+Number(p.value.toPrecision(3)):partValue(p))
+       g.mid(a,b+32,shortText(text,compact?12:16),13,c,650,true)
+    }
     const cmd=d.observed?'lab:follow:'+p.ref+'.1':compare?'compare:part:'+p.ref:'lab:select:'+p.ref+'.1'
     const name=(compare?'Try a different value for ':'Select ')+p.ref+', '+partValue(p)
-    if(!preview&&(!compare||pass))elements.push(`<button aria-label="${quote(name)}" aria-pressed="${chosen}" type="button" data-do="${quote(cmd)}" style="left:${100*(a-(vertical?25:55))/w}%;top:${100*(b-(vertical?34:22))/h}%;width:${100*104/w}%;height:${100*65/h}%"></button>`)
+    if(!preview&&(!compare||pass))elements.push(`<button aria-label="${quote(name)}" aria-pressed="${chosen}" type="button" data-do="${quote(cmd)}" style="left:${100*(a-(vertical?25:52))/w}%;top:${100*(b-(vertical?31:24))/h}%;width:${100*104/w}%;height:${100*(vertical?63:62)/h}%"></button>`)
  }
  for(const [i,r] of chain.entries()){
     const a=x(i),b=x(i+1),m=(a+b)/2
     const c=active===r.node?selected:ink
     if(r.next){
        const gap=r.next.kind==='E'?23:25
-       g.line(a,54,m-gap,54,c,2)
-       g.line(m+gap,54,b,54,ink,2)
-       symbol(r.next,m,54,false,r.next.nets[1]===r.node&&r.next.kind!=='E')
+       g.line(a,row,m-gap,row,c,2)
+       g.line(m+gap,row,b,row,ink,2)
+       symbol(r.next,m,row,false,r.next.nets[1]===r.node&&r.next.kind!=='E')
     }
     if(r.shunt){
        const p=r.shunt,t=p.kind==='V'?19:25
-       g.line(a,54,a,109-t,c,2)
-       g.line(a,109+t,a,158,ink,2)
-       g.path(`M${a-14} 158h28m-23 6h18m-13 6h8`,ink,2.1)
-       symbol(p,a,109,true,p.nets[0]==='0')
+       g.line(a,row,a,lower-t,c,2)
+       g.line(a,lower+t,a,181,ink,2)
+       g.path(`M${a-14} 181h28m-23 6h18m-13 6h8`,ink,2.1)
+       symbol(p,a,lower,true,p.nets[0]==='0')
     }
     g.rect(a-47,10,94,28,active===r.node?selected:'#d7e4de',8)
     g.mid(a,29,r.node.length>11?r.node.slice(0,9)+'…':r.node,13,active===r.node?'#ffffff':ink,620,true)
-    g.line(a,38,a,54,c,1.6)
-    g.circle(a,54,4,c)
+    g.line(a,38,a,row,c,1.6)
+    g.circle(a,row,4,c)
     const cmd=d.observed?'lab:follow:'+d.groups.get(r.node)[0].lead:compare?'compare:net:'+d.nets.indexOf(r.node):'lab:net:'+r.node
-    if(!preview&&(!compare||i>0))elements.push(`<button type="button" data-do="${quote(cmd)}" aria-pressed="${active===r.node}" aria-label="${quote('Trace '+r.node)}" style="left:${100*(a-47)/w}%;top:5%;width:${100*94/w}%;height:18%"></button>`)
+    if(!preview&&(!compare||i>0))elements.push(`<button type="button" data-do="${quote(cmd)}" aria-pressed="${active===r.node}" aria-label="${quote('Trace '+r.node)}" style="left:${100*(a-47)/w}%;top:2%;width:${100*94/w}%;height:16.8%"></button>`)
  }
  return `<div class="cp-map" data-scroll-x="${compare?'compare':'plan'}-diagram"><div style="min-width:${compact?0:Math.round(w*.76)}px;aspect-ratio:${w}/${h};max-width:${w}px">${stage(g,w,h,compare?'variant':'plan')}${elements.join('')}</div></div>`
 }
@@ -25880,6 +25989,310 @@ function splitPanel(u){
  <div class="dg-actions">${btn('split:pin','Find '+v.ref+' at '+v.site,'pin','dg-primary')}${btn('split:export','Save model comparison','save','dg-out')}</div>`
 }
 
+// A layout preview has planned positions only. Compare geometries without
+// altering the assembly, active indicators or the independent measurements.
+const arrangeKinds=[
+ ['current','Current','Where the next pin goes today.'],
+ ['room','More space','Favor straight parts and fewer crossings.'],
+ ['short','Compact','Use fewer columns and keep lead spans short.']
+]
+function arrangementKey(q){
+ const w=q.core.w
+ return JSON.stringify([q.key,w.rev,w.variant,w.surface,w.plan.map,w.placed,w.selected,w.d.normalized,w.d.out])
+}
+function layoutReady(q){
+ const w=q?.core.w
+ return !!(w&&!w.readOnly&&!w.waitingE&&!w.report&&!w.evidence&&!q.core.probes&&!w.conflict&&pending(w).length&&
+    provePlan(w.d,w.plan.map)&&Object.entries(w.placed).every(([k,h])=>w.plan.map[k]===h))
+}
+function outlinePlan(w,map){
+ const pitch=w.surface==='mini'?2.54:5.08
+ const pins=w.plan.keys,points=pins.map(k=>map[k]),cs=points.map(column)
+ const edges=[]
+ let skew=0,span=0,nearest=Infinity,resistor=Infinity,cross=0,crowd=0,blocked=0
+ const x=k=>column(map[k])*pitch,y=k=>rowOf(map[k])*2.54
+ const count=new Map()
+ for(const i of cs)count.set(i,(count.get(i)||0)+1)
+ for(const part of w.plan.pieces){
+    if(!['R','C','L','W'].includes(part.kind))continue
+    const [a,b]=pinsOf(part)
+    const edge={x:x(a),y:y(a),u:x(b),v:y(b)}
+    const length=Math.hypot(edge.x-edge.u,edge.y-edge.v)
+    if(part.kind==='R')resistor=Math.min(resistor,length)
+    if(part.kind!=='W'){
+       skew+=edge.y===edge.v?0:1
+       nearest=Math.min(nearest,length)
+    }
+    span+=length
+    edges.push(edge)
+ }
+ // Count straight-line intersections and projections over other occupied
+ // holes. A crossing is visual clutter, never a claim of electrical contact.
+ const side=(e,a,b)=>(e.u-e.x)*(b-e.y)-(e.v-e.y)*(a-e.x)
+ const passes=(e,f)=>side(e,f.x,f.y)*side(e,f.u,f.v)<-1e-8
+ for(let i=0;i<edges.length;i++){
+    const e=edges[i],n=(e.u-e.x)**2+(e.v-e.y)**2
+    for(let j=0;j<i;j++){
+       const f=edges[j]
+       if(passes(e,f)&&passes(f,e))cross++
+       if(Math.hypot(e.x+e.u-f.x-f.u,e.y+e.v-f.y-f.v)<9.5)crowd++
+    }
+    for(const pin of pins){
+       const a=x(pin),b=y(pin),p=((a-e.x)*(e.u-e.x)+(b-e.y)*(e.v-e.y))/n
+       if(p>.001&&p<.999&&Math.abs(side(e,a,b))<1.45*Math.sqrt(n))blocked++
+    }
+ }
+ return {strips:count.size,width:Math.max(...cs)-Math.min(...cs)+1,span:+span.toFixed(2),
+    resistor:finite(resistor)?+resistor.toFixed(2):null,crossings:cross,blocked,crowd,slants:skew,shortest:finite(nearest)?+nearest.toFixed(2):null}
+}
+// Distances come from the 2.54 mm grid. Searching with a minimum
+// first improves the tightest spacing, then compares the readable plans.
+const resistorLimits=[0,7.62,10.16,12.7]
+function meetsSpacing(m,min){return m.resistor===null||m.resistor>=min}
+function layoutCost(m,kind,min){
+ const gap=meetsSpacing(m,min)?0:min-m.resistor
+ const clearance=(gap?100000+gap*5000:0)+m.blocked*85+m.crossings*35+m.crowd*18
+ if(kind==='short')return clearance+7*m.width+.6*m.span+m.slants*1.2
+ const pitchLimit=m.shortest==null?0:Math.max(0,10-m.shortest)
+ return 1.6*clearance+pitchLimit*4+m.slants*6+m.span*.23+m.width*.38
+}
+function layoutCandidate(w,kind,min){
+ requireBG(['short','room'].includes(kind),'Choose a layout style.')
+ const pins=w.plan.keys,held=w.placed
+ const fixed=new Set(Object.values(held))
+ const locked=new Set([...fixed].map(column))
+ const open=pins.filter(k=>!held[k])
+ const recognize=map=>({map,metrics:outlinePlan(w,map)})
+ let chosen=recognize({...w.plan.map})
+ let best=layoutCost(chosen.metrics,kind,min)
+ function consider(map){
+    const item=recognize(map)
+    const cost=layoutCost(item.metrics,kind,min)
+    if(cost<best-.00001){chosen=item;best=cost}
+ }
+ // A valid user layout can distribute one net over different segments
+ // than the default planner. Keep that layout as the first valid seed.
+ for(const v of [0,1]){
+    try{consider(anchoredLayoutBG(w.d,held,v,w.plan).map)}catch{}
+ }
+ const cap=pins.length>18?2:5
+ for(let pass=0;pass<cap;pass++){
+    const map=chosen.map
+    const used=Object.fromEntries(pins.map(k=>[map[k],k]))
+    // Exchanges within one strip and permutations of whole strips keep
+    // equivalence. No occupied position may move in a preview.
+    for(const k of open){
+       for(const slot of stripPins(column(map[k]))){
+          if(slot===map[k]||fixed.has(slot))continue
+          const trial={...map,[k]:slot},other=used[slot]
+          if(other)trial[other]=map[k]
+          consider(trial)
+       }
+    }
+    for(const a of new Set(open.map(k=>column(map[k])))){
+       if(locked.has(a))continue
+       for(let b=1;b<=12;b++){
+          if(a===b||locked.has(b))continue
+          const trial={...map}
+          for(const key of open){
+             const here=column(map[key])
+             if(here===a||here===b)trial[key]=map[key][0]+(here===a?b:a)
+          }
+          consider(trial)
+       }
+    }
+    if(chosen.map===map)break
+ }
+ const map=chosen.map
+ requireBG(provePlan(w.d,map)&&Object.entries(held).every(([k,h])=>map[k]===h),'No equivalent layout with these fixed leads.')
+ return map
+}
+function arrangeOption(w,kind,map){
+ const metrics=outlinePlan(w,map)
+ const changed=w.plan.keys.filter(k=>map[k]!==w.plan.map[k])
+ const future={...w,plan:{...w.plan,map}}
+ let probes=null
+ if(w.d.canSim&&!w.d.modelOnly&&!w.d.acPractice)try{probes=probePoints(future)}catch{}
+ return {kind,map,changed,metrics,probes}
+}
+function arrangeStart(u,min=0,part=''){
+ const q=currentLab(u)
+ requireBG(u.lab?.active&&layoutReady(q),'Finish the placement conflict or open a plan with unplaced leads.')
+ const w=q.core.w,options=[arrangeOption(w,'current',{...w.plan.map})]
+ requireBG(resistorLimits.includes(min)&&(!min||options[0].metrics.resistor!==null),'Choose a minimum resistor spacing.')
+ const add=(kind,map)=>{
+    if(options.some(v=>w.plan.keys.every(k=>map[k]===v.map[k])))return
+    const item=arrangeOption(w,kind,map)
+    if(meetsSpacing(item.metrics,min))options.push(item)
+ }
+ for(const kind of ['room','short']){
+    add(kind,layoutCandidate(w,kind,min))
+ }
+ for(const flavor of [1,0]){
+    if(options.length>=3)break
+    let map
+    try{map=anchoredLayoutBG(w.d,w.placed,flavor,w.plan).map}catch{continue}
+    add('alternate',map)
+ }
+ const index=!meetsSpacing(options[0].metrics,min)&&options.length>1?1:0
+ u.arrange={q,stamp:arrangementKey(q),options,index,focus:part||pinName(w.selected),min}
+ u.modal='arrange';u.running=false
+}
+function arrangeValid(u){
+ const a=u.arrange,q=currentLab(u)
+ return !!(a&&u.lab?.active&&u.modal==='arrange'&&a.q===q&&layoutReady(q)&&a.stamp===arrangementKey(q))
+}
+function arrangeAction(u,op,arg){
+ if(op==='open')return arrangeStart(u)
+ requireBG(arrangeValid(u),'This plan changed. Reopen layout comparison.')
+ const a=u.arrange,q=a.q,w=q.core.w
+ if(op==='space'){
+    requireBG(/^[0-3]$/.test(arg),'Choose a minimum resistor spacing.')
+    return arrangeStart(u,resistorLimits[Number(arg)],a.focus)
+ }
+ if(op==='choose'){
+    requireBG(/^[0-2]$/.test(arg)&&a.options[arg],'Choose an available layout.')
+    a.index=Number(arg);return
+ }
+ if(op==='focus'){
+    requireBG(w.plan.pieces.some(p=>p.ref===arg),'Choose a part from the plan.')
+    a.focus=arg;return
+ }
+ const option=a.options[a.index]
+ requireBG(op==='apply'&&a.index>0&&option.changed.length,'Choose a different layout first.')
+ const map={...option.map}
+ requireBG(provePlan(w.d,map)&&Object.entries(w.placed).every(([k,h])=>map[k]===h),'That preview no longer preserves the connections.')
+ const metrics=outlinePlan(w,map)
+ requireBG(resistorLimits.includes(a.min)&&meetsSpacing(metrics,a.min),'This plan needs more room for the resistor leads.')
+ requireBG(JSON.stringify(metrics)===JSON.stringify(option.metrics)&&option.changed.every(k=>map[k]!==w.plan.map[k]),'The preview changed. Reopen layout comparison.')
+ remember(w)
+ w.plan={...w.plan,map,span:metrics.width}
+ w.variant=option.kind==='short'?1:0
+ invalidate(w,'Planned positions changed. Inserted leads stayed fixed.')
+ const pair=w.plan.keys.filter(k=>pinName(k)===a.focus&&!w.placed[k])
+ labFocus(q,pair[0]||pending(w)[0])
+ q.received=null;q.scene=false;q.strip=false;q.tab='Assemble'
+ u.modal='';u.arrange=null;u.top=true
+ u.notice='Layout updated. '+option.changed.length+' suggested holes changed. Undo restores the previous plan.'
+}
+function layoutMap(w,option,focus){
+ const W=632,H=284,g=new Canvas(W),map=option.map
+ const points=Object.fromEntries(w.plan.keys.map(k=>[map[k],k]))
+ const at=h=>[53+48*(column(h)-1),67+42*rowOf(h)]
+ const ink='#0b644f',tint='#cae8da',pale='#53696a'
+ g.rect(5,12,W-10,266,'#77958c',18)
+ g.rect(5,6,W-10,264,'#f4f6ef',18,'#f8fff9',1.6)
+ const group=pinsOf(w.plan.pieces.find(t=>t.ref===focus)).map(k=>column(map[k]))
+ for(let n=1;n<=12;n++){
+    const i=group.includes(n),[x]=at('A'+n)
+    g.rect(x-17,46,34,210,i?tint:'#e2e7e1',10,i?'#9ecabc':'#cbd3d0',1)
+    if(i)g.rect(x-16,14,32,27,ink,8)
+    g.mid(x,33,n,15,i?'#ffffff':pale,630,true)
+    g.line(x,66,x,237,i?'#83b09e':'#b2bfbb',3)
+ }
+ for(const letter of 'ABCDE'){
+    const [,y]=at(letter+'1')
+    for(const x of [19,W-19])g.mid(x,y+5,letter,13,pale,600,true)
+ }
+ for(const h of sockets){
+    const [x,y]=at(h)
+    g.rect(x-9,y-9,18,19,'#82928f',5,'#fff',1.2)
+    g.rect(x-6,y-6,12,13,'#3b4d4b',3)
+ }
+ // These paths indicate spans between terminals. Never draw a source
+ // body or invent a package across the four ideal amplifier terminals.
+ const pieces=w.plan.pieces.slice().sort((a,b)=>Number(a.ref===focus)-Number(b.ref===focus))
+ for(const part of pieces){
+    const ks=pinsOf(part),chosen=part.ref===focus
+    if(ks.length!==2||part.kind==='V')continue
+    const [a,b]=ks.map(k=>at(map[k]))
+    const fixed=ks.every(k=>w.placed[k])
+    g.line(...a,...b,'#f6fcf9',8)
+    g.line(...a,...b,chosen?ink:'#577993',chosen?4.5:3.5,fixed?'':'6 4')
+    const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2
+    if(Math.hypot(a[0]-b[0],a[1]-b[1])>=77&&part.ref.length<=4){
+       g.rect(mx-20,my-11,40,22,chosen?ink:'#435f73',5,'#fff',1.5)
+       g.mid(mx,my+5,part.ref,14,'#fff',640,true)
+    }
+ }
+ for(const [h,key] of Object.entries(points)){
+    const [x,y]=at(h),p=pieces.find(piece=>piece.ref===pinName(key))
+    const active=p.ref===focus,c=active?ink:'#415f72'
+    const placed=!!w.placed[key]
+    if(active)g.circle(x,y,17,'none',c,2)
+    g.circle(x,y,11,placed?c:'#f6fffb',c,2.7)
+    if(p.polar||p.kind==='V'||p.kind==='E'){
+       const role=p.kind==='E'?String(pinNo(key)+1):(pinNo(key)===0?'+':'−')
+       g.mid(x,y+5,role,15,placed?'#fff':c,680,true)
+    }else if(placed)g.circle(x,y,3,'#f4f9ff')
+ }
+ return stage(g,W,H,'layout-preview')
+}
+function layoutName(option,i,options){
+ const title=arrangeKinds.find(t=>t[0]===option.kind)?.[1]
+ if(title)return title
+ return options.filter(t=>t.kind==='alternate').length>1?'Alternative '+i:'Alternative'
+}
+function arrangePanel(u){
+ if(!arrangeValid(u))return '<p>The circuit changed. Close the preview and reopen it from the current layout.</p>'
+ const a=u.arrange,{options,index,focus}=a,w=a.q.core.w
+ const v=options[index],m=v.metrics,old=options[0].metrics
+ const locks=Object.keys(w.placed).length,part=w.plan.pieces.find(t=>t.ref===focus)
+ const heading=layoutName(v,index,options)
+ const places=pinsOf(part).map(k=>[k+' · '+pinRole(part,pinNo(k)),w.placed[k]?v.map[k]+' · fixed':
+   w.plan.map[k]===v.map[k]?v.map[k]+' · planned':w.plan.map[k]+' → '+v.map[k]])
+ const change=(key,unit='')=>{
+    const n=m[key],previous=old[key]
+    return (previous===n?'':previous+' → ')+n+unit
+ }
+ const total=v.changed.length
+ const fits=meetsSpacing(m,a.min)
+ const why=!fits&&options.length===1?'No layout in this search reaches '+a.min+' mm for every resistor. Keep the current plan or try a different minimum.':
+   !fits?'The current plan falls short of your minimum. Preview a different layout to see the extra space.':
+   v.kind==='short'?'Favors fewer columns and shorter lead spans. Check whether the parts fit this spacing.':
+   v.kind==='room'?'Favors straight leads, fewer crossings and more space between terminals.':
+   v.kind==='alternate'?'A different arrangement with the same circuit connections.':
+   options.length===1?'This search found no other layout with the same fixed leads and spacing.':'Try a layout. Each keeps the same electrical connections.'
+ const probes=v.probes?['Input','Output','Return'].map((name,i)=>name+' '+v.probes[i]).join(' · '):null
+ const name=({R:'Resistor',C:'Capacitor',L:'Inductor',V:'Source markers',E:'Ideal amplifier',W:'Jumper'})[part.kind]
+ return `<div class="ar-choices" role="group" aria-label="Layout style">${options.map((item,i)=>`<button class="dg-b dg-out" type="button" aria-pressed="${i===index}" data-do="arrange:choose:${i}">${esc(layoutName(item,i,options))}</button>`).join('')}</div>
+  <div class="ar-work">
+   <div>
+    <div class="ar-map">
+       <div><b>Plan preview</b><span>${icon('check',15)} Connections match</span></div>
+       ${layoutMap(w,v,focus)}
+       <div class="ar-key"><span><i></i> Suggested</span><span><i></i> Fixed · ${locks}</span><span>${esc(focus)} · ${esc(pinsOf(part).map(k=>v.map[k]).join(' to '))}</span></div>
+    </div>
+    <div class="ar-details">
+      <div class="ar-focus" role="group" aria-label="Highlight a part">${w.plan.pieces.map(p=>`<button class="dg-b dg-out" type="button" aria-pressed="${p.ref===focus}" data-do="arrange:focus:${quote(p.ref)}">${esc(p.ref)}</button>`).join('')}</div>
+      <b>${esc(name+' · '+part.ref+' · '+partValue(part))}</b>
+      ${pairs(places)}
+    </div>
+   </div>
+   <div class="ar-why">
+    <h3>${esc(heading)} layout</h3><p>${esc(why)}</p>
+    ${m.resistor==null?'':`<div class="ar-fit">
+       <b>Minimum resistor spacing · mm</b>
+       <div role="group" aria-label="Minimum between the two leads of each resistor, in millimeters">${resistorLimits.map((mm,n)=>`<button class="dg-b dg-out" type="button" data-do="arrange:space:${n}" aria-label="${mm?mm+' mm':'No minimum'}" aria-pressed="${a.min===mm}">${mm||'Any'}</button>`).join('')}</div>
+       <span class="${fits?'':'ar-tight'}">Closest pair · <b>${change('resistor',' mm')}</b>${fits?'':' · too close'}</span>
+    </div>`}
+    ${pairs([['Columns across',change('width')],['Total span',change('span',' mm')],['Crossings',change('crossings')],['Leads under a span',change('blocked')]])}
+    ${probes?`<p class="ar-probe">Free probe positions<br><b>${esc(probes)}</b></p>`:w.d.canSim&&!w.d.modelOnly?'<p>Three separate probe positions are unavailable.</p>':''}
+    <details><summary>How these layouts compare</summary>
+      ${m.resistor==null?'':'<p>For a resistor with leads at opposite ends, measure between the intended bends in millimeters. Pick a minimum at least that large for this search. Any removes the spacing limit. The current plan stays visible for comparison.</p>'}
+      <p>Total span is the sum of straight distances between planned resistor, capacitor, inductor and jumper terminals. Crossings describe the drawing. A crossing makes no electrical connection.</p>
+      <p>Estimates use ${w.surface==='mini'?'2.54':'5.08'} mm column spacing and 2.54 mm row spacing. The search tries a limited set of swaps. Check body sizes, wire bends and actual clearances separately. Signal interference and physical fit have not been tested.</p>
+    </details>
+   </div>
+  </div>
+  <div class="ar-review" role="status">${!fits?'Resistor spacing below '+a.min+' mm. ':''}${total?total+' suggested holes change.':'Current plan.'} ${locks?locks+' fixed.':'No leads placed yet.'} ${esc(focus)} · ${esc(pinsOf(part).map(k=>v.map[k]).join(' and '))}</div>`
+}
+function arrangeFooter(u){
+ if(!arrangeValid(u))return ''
+ const a=u.arrange,v=a.options[a.index]
+ return `<div class="ar-footer">${btn('close','Keep current','','dg-out')}${btn('arrange:apply','Use this layout','right','dg-primary',!v.changed.length||!meetsSpacing(v.metrics,a.min))}</div>`
+}
+
 // Build the inspection schematic from the qualified graph and its own
 // measured values. The plan is only consulted to enable an existing UI
 // selection, never to fill a missing pin or label a connection.
@@ -26234,7 +26647,7 @@ function planSheet(ctx){
     }).join('')
     return `<div class="lb-plan-row ${on(id)}"><div>${icon(({R:'res',C:'cap',W:'wire'})[p.kind]||'board',22)}<b>${esc(p.ref)}</b><small>${esc(partValue(p))}</small></div><div>${pins}</div></div>`
  }).join('')
- return `<div class="lb-paper">${bar(heading,btn('lab:tab:Assemble',w.readOnly?'View layout':'Start assembly','right','dg-primary'))}
+ return `<div class="lb-paper">${bar(heading,(layoutReady(q)?btn('arrange:open','Compare layouts','grid','dg-out'):'')+btn('lab:tab:Assemble',w.readOnly?'View layout':'Start assembly','right','dg-primary'))}
  <div class="lb-status ${planned?'':'late'}">${icon(planned?'check':'warn')}<span>${planned?'Each planned connection matches the source netlist.':'Resolve the conflicting position before continuing.'}</span></div>
  ${!q.sketch?pathDiagram(d,pinName(w.selected),active,false,ctx.narrow):''}
  ${q.sketch?`<div class="lb-drawing">${gridScene(q.sketch,null,null,pinName(w.selected),false,w)}</div>${btn('lab:editDrawing','Continue drawing','edit','dg-out')}`:''}
@@ -26259,7 +26672,7 @@ function assemblySheet(ctx){
  return `<div class="lb-assembly">
     <div class="lb-board">
      <div class="dg-between"><div class="dg-seg">${btn('lab:toggle','Hole map','grid',on(!q.scene),!q.scene)}${btn('lab:toggle','3D guide','box',on(q.scene),q.scene)}</div>
-      ${q.scene?links([['Rotate left','lab:rotate:-20','left'],['Top','lab:flat'],['Rotate right','lab:rotate:20','right']],'dg-light'):btn('lab:replan','Alternate layout','reset','dg-out',done||!!w.conflict)}
+      ${q.scene?links([['Rotate left','lab:rotate:-20','left'],['Top','lab:flat'],['Rotate right','lab:rotate:20','right']],'dg-light'):(!done?btn('arrange:open','Compare layouts','grid','dg-out',!layoutReady(q)):'')}
      </div>
      ${q.scene?stationShape(ctx):stripView(ctx)}
      <div class="lb-caption"><span>${Object.keys(w.placed).length} / ${w.plan.keys.length} leads</span><progress aria-label="Leads placed" value="${Object.keys(w.placed).length}" max="${w.plan.keys.length}"></progress><span>${planned?'Equivalent plan':'Placement conflict'}</span>${stripToggle(ctx)}</div>
@@ -26866,6 +27279,8 @@ function action(u,id,arg){
     requireBG(x==='stop'||x==='connect'&&u.modal==='lights'&&lampState(u).eligible,'Open the indicator preview first.')
     return {light:x}
  }
+ if(op==='arrange')return arrangeAction(u,x,y)
+ if(u.modal==='arrange'&&['close','escape'].includes(op))u.arrange=null
  if(op==='split')return splitAction(u,x,y)
  if(u.modal==='parallel'&&(op==='close'||op==='escape'))u.split=null
  if(op==='capture')return captureAction(u,x,id.split(':').slice(2).join(':'))
@@ -26886,7 +27301,7 @@ function action(u,id,arg){
     throw Error('Finish the virtual wiring to run the model.')
  }
  if(['tests','add-test','test-limit','remove-test','restore-test','inspect-test'].includes(op))return testAction(u,op,x)
- if(Object.hasOwn(drawers,op)&&!['sequence','signals','shifts','decision','captureMap','parallel'].includes(op)){
+ if(Object.hasOwn(drawers,op)&&!['sequence','signals','shifts','decision','captureMap','parallel','arrange'].includes(op)){
     u.modal=op
     if(op==='new')u.idea=''
     if(op==='tools')u.search=''
@@ -27161,7 +27576,7 @@ function attach(s,el,bridge,classic,callbacks){
     if(u.modal==='tools')searchTools()
     if(showing)for(const child of all('.dg-head,.dg-split,.dg-foot'))child.inert=true
     if(showing!==activeModal){
-       if(showing)($('.hs-dialog')||$('.im-drop button')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
+       if(showing)($('.hs-dialog')||$('.ar-choices [aria-pressed="true"]')||$('.im-drop button')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
        else if(!focusBy(returnFocus))$('nav [aria-current]')?.focus({preventScroll:true})
     }else if(u.modal==='experiment'&&key?.key==='a/compare:separate'&&u.comparison?.separation){
        $('.cg-answer')?.focus({preventScroll:true})
@@ -27326,7 +27741,7 @@ function attach(s,el,bridge,classic,callbacks){
        }else if(id.startsWith('bit:')){
           const v=scenarioData(u)
           if(v.errors)announce(v.errors.length+' of 400 samples differ.')
-       }else if((id.startsWith('lab:')||id.startsWith('capture:')||id==='split:pin')&&u.lab?.active&&!u.modal){
+       }else if((id.startsWith('lab:')||id.startsWith('capture:')||id==='split:pin'||id==='arrange:apply')&&u.lab?.active&&!u.modal){
           const {q,w,state,lead,facts}=assessedLab(currentLab(u))
           if(id==='lab:strip'){
              const strip=stripContext(assessedLab(q))
@@ -27708,7 +28123,7 @@ function attach(s,el,bridge,classic,callbacks){
  return {active:()=>visible,redraw,key,tick,read,watch:stream.poll,light:lamps.tick,stop(){lamps.stop();stream.stop();u.running=false;clock=null}}
 }
 
-return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,rangeGap,compareChecks,currentSeparation,splitResponse,splitView,captureMap,timingCounts,stripContext,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
+return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,arrangeValid,outlinePlan,layoutCandidate,anchoredLayoutBG,rangeGap,compareChecks,currentSeparation,splitResponse,splitView,captureMap,timingCounts,stripContext,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
 })()
 
 function mountD(){

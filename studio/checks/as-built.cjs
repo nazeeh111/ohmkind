@@ -106,9 +106,9 @@ test('No button proposes a change to the same designer input, and a new project 
 test('Mobile planning uses a compact diagram with both ends of the circuit visible',v=>{
  for(const k of ['passive','multistage','active']){
     act(v,'launch:'+k);v.narrow=true
-    A.match(render(v),/min-width:0px;aspect-ratio:368\/187/)
+    A.match(render(v),/min-width:0px;aspect-ratio:368\/212/)
     x.action(v,'compare:open')
-    A.match(render(v),/min-width:0px;aspect-ratio:368\/187/)
+    A.match(render(v),/min-width:0px;aspect-ratio:368\/212/)
     x.action(v,'close')
  }
 })
