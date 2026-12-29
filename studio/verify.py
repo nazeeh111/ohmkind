@@ -89,6 +89,9 @@ def verify(native=False, parent=False):
     isolation = json.loads(execute([*PY,'studio/checks/isolation.py']))
     require(isolation == checks['isolation'] and not isolation['hardwarePermit'],
             'Cutoff alternatives or WaveForms timing audit changed')
+    timed = json.loads(execute([*PY,'studio/checks/diagnosis-time.py','--check']))
+    timed['data'] = digest(HERE/'diagnosis-runtime.json')
+    require(timed == checks['diagnosisTime'] and timed['newDiagnoses'] == 0, 'Timing records changed')
     diagnosis = json.loads(execute([*PY,'studio/checks/diagnosis.py','--check']+
                                    (['--native'] if native else [])))
     historical = diagnosis.pop('ngspice')
@@ -104,11 +107,11 @@ def verify(native=False, parent=False):
     electrical = json.loads(execute([*PY,'studio/checks/electrical.py']))
     require(electrical == checks['electrical'] and not electrical['hardwarePermit'],
             'Switching, receiver or calibration rehearsal changed')
-    for name in ['fault','orbit','mini','pulse','arrange','intake','separation','parallel','integration','capture','strip','decision','logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','station','meter','regression','cli','imports','chronology','response-analysis',
+    for name in ['challenge','fault','orbit','mini','pulse','arrange','intake','separation','parallel','integration','capture','strip','decision','logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','station','meter','regression','cli','imports','chronology','response-analysis',
                  'flow','bench','mesh','mount','frames','replay']:
         print('Running '+name,flush=True)
         output = execute(['node','studio/checks/'+name+'.cjs'])
-        if name in ('fault','orbit','mini','pulse','arrange','intake','separation','parallel','integration','capture','strip','decision','logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','frames','flow','station','meter','regression','cli'):
+        if name in ('challenge','fault','orbit','mini','pulse','arrange','intake','separation','parallel','integration','capture','strip','decision','logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','frames','flow','station','meter','regression','cli'):
             require(json.loads(output) == checks[name], 'Results changed for '+name)
         if name in ('bench','mesh','imports','chronology','response-analysis'):
             require(output == checks[name], 'Results changed for '+name)

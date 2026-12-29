@@ -113,7 +113,7 @@ function attach(s,el,bridge,classic,callbacks){
     }else if(u.modal==='arrange'&&u.returnToMap){
        $('.ar-choices [aria-pressed="true"]')?.focus({preventScroll:true})
     }else if(u.modal==='diagnosis'&&u.fxJump){
-       ($('[data-field="fxNotes"]')||$('.fx-advice'))?.focus({preventScroll:true})
+       ($('[data-field="fxNotes"]')||$('[data-field="fx-level"]')||$('.fx-advice'))?.focus({preventScroll:true})
        u.fxJump=false
     }else if(u.modal==='pulse'&&key?.key==='a/pulse:test'){
        $('.pu-keep button')?.focus({preventScroll:true})
@@ -283,7 +283,7 @@ function attach(s,el,bridge,classic,callbacks){
        }
        else if(id.startsWith('fx:')&&u.modal==='diagnosis'){
           const v=fxSession(u)
-          if(v)announce(v.edit?v.error||'Paste one reading per line.':fxAdvice(v).join(' '))
+          if(v)announce(v.theory?$('.fx-advice h2')?.textContent:v.edit?v.error||'Enter your saved reading.':fxAdvice(v).join(' '))
        }
        else if(id.startsWith('pulse:')&&u.modal==='pulse'){
           announce(id==='pulse:test'?'Stay-off test saved. '+(u.pulse.v.trips?'This design fails the test.':'This design passes the test.'):pulseSpoken(product(u).d,u.pulse.v))
@@ -577,6 +577,7 @@ function attach(s,el,bridge,classic,callbacks){
     }
     else if(k==='idea'){u.idea=t.value;u.ideaError='';$('.hs-try')?.remove()}
     else if(k==='draftValue')ink(u).edit.value=t.value
+    else if(['fx-hz','fx-level','fx-phase'].includes(k)&&u.modal==='diagnosis'&&currentLab(u)?.fx?.edit)currentLab(u).fx.form[k.slice(3)]=t.value
     else if(k==='fxNotes'&&u.modal==='diagnosis'&&currentLab(u)?.fx?.edit)currentLab(u).fx.notes=t.value
     else if(k==='comparison')u.comparison.text=t.value
     else if(k==='compareGoal')u.comparison.goal=t.value
@@ -660,6 +661,8 @@ function attach(s,el,bridge,classic,callbacks){
           id=({request:'send',component:'value',idea:'make',testName:'add-test'})[field]
           if(cmd&&field==='paste'&&u.modal==='open')id='review-text'
           if(field==='comparison')id='compare:value'
+          if(u.modal==='diagnosis'&&['fx-hz','fx-level','fx-phase'].includes(field))id='fx:add'
+          if(cmd&&u.modal==='diagnosis'&&field==='fxNotes')id='fx:read'
           if(field==='compareGoal')id='compare:fit'
           if(field==='idea'&&u.modal==='start')id='table:propose'
           if(field==='draftValue'&&ink(u).ref)id='draft:change'

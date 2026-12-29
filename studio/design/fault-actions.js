@@ -21,14 +21,14 @@ function fxParse(d,text,load=defaultLoad,previous=null){
        return {part:key,low:v*.95,high:v*1.05}
     }
     const dc=tag==='dc'
-    requireBG(dc&&cells.length===3||tag==='ac'&&cells.length===5,label+'Use ac,point,Hz,dB,degrees or dc,point,volts or part,ID,value.')
+    requireBG(dc&&cells.length===3||['ac','volts'].includes(tag)&&cells.length===5,label+'Use ac,point,Hz,dB,degrees or dc,point,volts or part,ID,value.')
     requireBG(nodes.includes(key),label+'Choose a signal point from the list.')
     const hz=dc?0:number(a),deg=dc?0:number(c),v=number(dc?a:b)
-    requireBG(dc?Math.abs(v)<=100:hz>=1&&hz<=10000&&Math.abs(deg)<=360&&v>=-180&&v<=60,
+    requireBG(dc?Math.abs(v)<=100:hz>=1&&hz<=10000&&Math.abs(deg)<=360&&(tag==='volts'?v>0&&v<=100:v>=-180&&v<=60),
        label+'Check frequency (1–10000 Hz), gain (−180 to 60 dB), phase (±360°) or DC (±100 V).')
     unique('v/'+key+'/'+hz)
     if(!fxHz.includes(hz))extra.push(hz)
-    return {node:key,hz,volts:dc?v:src.value*10**(v/20),deg}
+    return {node:key,hz,volts:dc||tag==='volts'?v:src.value*10**(v/20),deg}
  })
  const bank=previous&&previous.d===d&&previous.load===load&&extra.every(hz=>previous.tests.some(t=>t.hz===hz))&&
     previous.tests.every(t=>fxHz.includes(t.hz)||extra.includes(t.hz))?previous:fxBank(d,load,extra)
@@ -48,7 +48,7 @@ function fxReport(bank,rows,skip=[],answer=fxAnalyze(bank,rows,skip)){
 }
 function fxStamp(q){
  const w=q.core.w
- return JSON.stringify([w.rev,w.waitingE,w.d.parts,w.d.nets,w.d.out,w.plan.map,w.placed,w.conflict,
+ return JSON.stringify([w.rev,w.waitingE,w.d.normalized,w.evidence?.readings,w.d.parts,w.d.nets,w.d.out,w.plan.map,w.placed,w.conflict,
     w.report?.graph,w.report?.samples,w.evidence?.capture,reportedE(w)?.capture,reportedE(w)?.load])
 }
 function fxSession(u){
@@ -58,7 +58,7 @@ function fxSession(u){
 }
 function fxRun(v,rows,skip=[],bank=v.bank){
  const answer=rows.length?fxAnalyze(bank,rows,skip):null
- Object.assign(v,{answer,bank,rows,skip,repair:null,error:'',edit:false})
+ Object.assign(v,{answer,bank,rows,skip,theory:null,repair:null,error:'',edit:false})
 }
 function fxRead(bank,c,model){
  if(c.part){
@@ -99,7 +99,7 @@ function fxOpen(u,practice=false){
     fxRun(v,rows)
     v.split=!!splitResponse(w)
  }else if(practice)fxPractice(v,0)
- else {fxRun(v,[]);v.edit=true}
+ else {fxRun(v,[]);fxFields(v)}
  q.fx=v
  return v
 }
@@ -129,7 +129,17 @@ function fxAction(u,op,z){
  requireBG(u.modal==='diagnosis'&&v,'This circuit has changed. Start a new comparison on this revision.')
  const {bank:b,rows:r,answer:a,example:e,record}=v,c=a?.choice
  const manual=!record&&!e
- if(op==='next'&&e&&c)fxRun(v,[...r,fxRead(b,c,e.model)],v.skip)
+ if(op==='challenge'&&/^\d$/.test(z)&&a?.groups[+z]?.ref&&!v.edit){
+    const g=a.groups[+z]
+    v.theory={ref:g.ref,fit:fxChallenge(b,r,g),after:false}
+ }else if(op==='back'&&v.theory)v.theory=null
+ else if(op==='swap'&&v.theory?.fit)v.theory.after=!v.theory.after
+ else if(op==='practice'&&manual&&v.edit&&!r.length){
+    fxPractice(v,Math.floor(Math.random()*passives(b.d).length))
+    v.custom=true
+ }else if(op==='notes'&&e&&v.custom){
+    v.example=null;fxRun(v,[]);fxFields(v)
+ }else if(op==='next'&&e&&c)fxRun(v,[...r,fxRead(b,c,e.model)],v.skip)
  else if(op==='again'&&e)fxPractice(v,(e.index+1)%passives(b.d).length)
  else if(op==='try'&&e&&/^\d$/.test(z)&&a.groups[+z]?.ref){
     v.repair=fxRetest(v,b.parts.find(p=>p.ref===a.groups[+z].ref))
@@ -143,15 +153,19 @@ function fxAction(u,op,z){
     if(record)labAction(u,'follow',pin)
     else {labFocus(q,pin);labAction(u,'tab','Assemble')}
     u.modal='';return
- }else if(op==='edit'&&manual){v.edit=true;v.error=''}
+ }else if(op==='edit'&&manual)fxFields(v)
+ else if(op==='list'&&manual&&v.edit){v.list=true;v.error=''}
+ else if(op==='form'&&manual&&v.edit){v.list=false;v.error=''}
  else if(op==='cancel'&&manual&&r.length){v.edit=false;v.error='';v.notes=v.saved}
- else if(op==='read'&&manual&&v.edit){
+ else if((op==='read'||op==='add')&&manual&&v.edit){
     try{
+       if(op==='add'&&!fxAdd(v))return
        const {bank,rows}=fxParse(b.d,v.notes,b.load,b)
        fxRun(v,rows,v.skip,bank);v.saved=v.notes
     }catch(err){v.error=err.message}
  }else if(op==='export'&&a&&!v.edit){
     const payload={...fxReport(b,r,v.skip,a),revision:v.board.rev,repair:v.repair,
+       alternative:v.theory?{...v.theory,parts:b.d.parts}:undefined,
        origin:record?'timed record · '+reportedE(v.board).origin:e?'practice':'unverified notes'}
     return {file:{filename:'benchguide-search.json',mime:'application/json',body:JSON.stringify(payload,null,2)+'\n'}}
  }else throw Error('Choose an available reading or comparison.')

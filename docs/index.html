@@ -1985,7 +1985,7 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
 .fx-trail b{font-weight:540}
 .bdg .fx-dialog .fx-check{color:#ffc37b}
 .fx-expect,.fx-plot{background:#10191d;border:1px solid #3c5055;border-radius:14px;padding:15px;margin:17px 0 10px}
-.fx-plot svg{width:100%;background:repeating-linear-gradient(0deg,#385158 0,#385158 1px,transparent 1px,transparent 25%);display:block;margin:9px 0}
+.fx-plot>svg{width:100%;background:repeating-linear-gradient(0deg,#385158 0,#385158 1px,transparent 1px,transparent 25%);display:block;margin:9px 0}
 .fx-range{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:9px;font:540 13px/1.3 ui-monospace,monospace;margin:12px 0}
 .fx-range>span{height:21px;background:repeating-linear-gradient(90deg,#34444a 0,#34444a 1px,transparent 1px,transparent 10%),#1b2a2e;position:relative}
 .fx-range i{position:absolute;top:3px;height:15px;min-width:2px;background:var(--mint);border-radius:4px}
@@ -1993,8 +1993,34 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
 .fx-range>div,.fx-plot small{font-size:12px;color:var(--pale)}
 .fx-dialog .dg-scroll summary{padding:12px 0;font-size:14px;color:#d9e7e5;cursor:pointer}
 .fx-bottom>span:last-child{color:var(--muted);margin-left:auto;font-size:13px}
-.fx-enter{max-width:610px;margin:auto}
+.fx-twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:21px 0}
+.fx-twins>div{background:#0f191e;border:1px solid var(--edge);border-radius:14px;padding:14px}
+.fx-twins b{color:var(--mint);font:560 18px/1.3 ui-monospace,monospace}
+.fx-twins>div+div b{color:var(--amber)}
+.fx-twins .fx-sketch{background:#eef4ed;border-radius:10px;overflow:hidden;display:flex;justify-content:center}
+.fx-twins .dg-figure{max-width:344px;position:static;height:auto}
+@media(max-width:660px){.fx-twins{grid-template-columns:100%;gap:10px}.fx-twins>div{padding:11px}.fx-twins .dg-figure{max-width:240px}}
+.fx-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin:10px 0 17px}
+.fx-fields label{min-width:0}
+.fx-fields input,.fx-fields select{display:block;width:100%;height:44px;font-size:16px;margin:6px 0 0}
+.fx-dialog .fx-enter .dg-actions{margin:17px 0}
+.bdg .fx-dialog .fx-near{font-size:13px;line-height:1.55;color:var(--mint)}
+.bdg .fx-dialog .fx-turn{font-size:14px;margin:12px 0 6px}
+@media(max-width:480px){.fx-fields label:nth-child(-n+2){grid-column:1/-1}.fx-fields label{margin:6px 0}.fx-fields{column-gap:8px}}
+.fx-enter{max-width:620px;margin:auto}
 .fx-enter label{display:block;font-size:14px;margin:14px 0 6px}
+.fx-dialog .fx-plot h3{flex:1 0 auto;margin:0;letter-spacing:0}
+.fx-dialog .fx-plot h3 svg{flex:0 0 17px}
+.fx-dialog .fx-advice .dg-b,.fx-dialog .fx-part .dg-b,.fx-dialog .fx-enter .dg-b{min-height:40px}
+.fx-dialog .fx-part .dg-b{min-width:40px}
+.fx-dialog .fx-trail li.good small{color:var(--mint)}
+.fx-dialog .fx-note{background:#263438;padding:12px 14px;border-radius:12px;margin-top:14px}
+.fx-dialog .fx-note div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fx-note div+div{margin-top:8px}
+.fx-note span{color:var(--pale);font-size:14px}
+.fx-note b{font:540 15px/1.4 ui-monospace,monospace}
+.fx-note div:last-child b{color:var(--amber)}
+.fx-grid .cp-map>div{max-width:470px}
 .fx-enter textarea{width:100%;font:15px/1.55 ui-monospace,monospace;margin-bottom:10px}
 .fx-enter .dg-dl{margin:14px 0}
 @media(max-width:720px){
@@ -21280,8 +21306,8 @@ function renderBG(s,width,sim){
 
 const DockBG=(()=>{
 const benchFixtures={"passive": "Version 4\nSHEET 1 880 680\nWIRE 64 80 240 80\nWIRE 240 160 240 208\nWIRE 64 160 64 272\nWIRE 64 272 240 272\nFLAG 64 272 0\nFLAG 64 80 in\nFLAG 240 208 out\nSYMBOL voltage 64 64 R0\nSYMATTR InstName V1\nSYMATTR Value 1\nSYMBOL res 224 64 R0\nSYMATTR InstName R1\nSYMATTR Value 10k\nSYMBOL polcap 224 208 R0\nSYMATTR InstName C1\nSYMATTR Value 100n\n", "active": "* Buffered filter with ideal VCVS\nV1 in 0 1\nR1 in mid 10k\nC1 mid 0 100n\nE1 out 0 mid 0 1.2\n.end\n", "multistage": "* Cascaded passive ladder\nV1 in 0 1\nR1 in mid 10k\nC1 mid 0 100n\nR2 mid out 4.7k\nC2 out 0 47n\n.end\n"}
-// The studio shares the validated device and board with the instrument and
-// assembly tools. The assistant, camera and temporary proposals stay local.
+
+
 const pages=['Brief','Parts','Schematic','Board','Simulate','Release']
 const views=['system','assembled','copper','exploded','case','wires','breadboard']
 const product=u=>u.s.e.product
@@ -21307,8 +21333,8 @@ function endpoints(f){
 function harness(f){
  return endpoints(f).map(p=>[p.name,p.remote])
 }
-// Terminal names are identities, not colors. Traverse the observed patch
-// cords and plated header nets independently of their expected partners.
+
+
 function inspect(f,wires){
  const points=endpoints(f),labels=new Map(),expected=new Map(),used=new Set(),graph=new Map()
  const connect=(a,b)=>{graph.get(a).push(b);graph.get(b).push(a)}
@@ -21521,8 +21547,8 @@ function chooseEnd(u,name){
  changedPatch(u,[...u.build.wires,pair])
 }
 
-// A small, explicit local language. Text never becomes executable code.
-// Route intent to the same view, reviewer and proposal engine as the buttons.
+
+
 function say(u,text,actions=[]){
  u.chat=[...u.chat.slice(-29),{text,actions}]
  reveal(u);u.scrollLast=true
@@ -21588,8 +21614,8 @@ function requestTrial(u,next,label,kind='edit',note=''){
  reveal(u);u.scrollLast=true;u.modal='';u.pop='';u.running=false
 }
 function plainIdea(text){
- // Accept familiar room-temperature phrases only when their units make
- // the sensor explicit. Keep the original limits and safety checks.
+
+
  const source=cleanTextF(text.trim(),200,'the idea')
  requireBG(!/\b(turn|switch|keep|shut)\b[^,;]*\boff\b|\bturns off\b/i.test(source),'Describe when the output turns on. For example, “Run the fan above 28 °C”.')
  requireBG(!/\b(?:pump|sprinkler|servo|valve|motor|robot|high.voltage|arduino|esp32|multimeter|mains|outlet|socket|batter(?:y|ies)|medical|heaters?|chargers?)s?\b|\b\d+\s*(?:v|volts?)\b/i.test(source),
@@ -21780,8 +21806,8 @@ function undo(u,redo){
  }else u.notice=text
 }
 
-// Orthographic bench. Only the filter card uses exported dimensions.
-// Outboard transducers and the readout represent the virtual IO model.
+
+
 const green='#65e3bc',violet='#baa4ff',orange='#ffbd77',light='#eff4f8',dim='#a0adbb'
 const color=i=>i?violet:green
 function stage(g,w,h,name='scene'){
@@ -22032,7 +22058,7 @@ function renderScene(u,w=920,h=480){
  return stage(g,w,h)
 }
 
-// Selectable nets and parts share one set of reference designators.
+
 function diagram(u,w=940,h=452){
  const f=product(u),d=f.d,b=boardForF(f),g=new Canvas(w),q=pointNowF(f)
  const zoom=u.schematicZoom||1
@@ -22152,8 +22178,8 @@ function patchLayout(u){
  u.canvas={w,h,flat:false,points:[],ports:positions}
  return stage(g,w,h,'wires')
 }
-// A 10 ms step plot is drawn from the controller trace. A target is only
-// meaningful when the recorded drive is selected.
+
+
 function spokenScope(f){
  const q=pointNowF(f),d=f.d
  const text=[q.ms+' milliseconds']
@@ -22173,8 +22199,8 @@ function waveform(u,large=false){
     const x=i*w/8
     g.line(x,0,x,h,'#35404b',1,'3 4')
  }
- // The first controller sample is at 10 ms. The state before it is
- // unknown. Each change begins on its recorded tick, including endpoints.
+
+
  const xAt=n=>trace[n].ms*w/4000
  g.rect(0,0,xAt(0),h,'#909aa839')
  for(let j of t?.errors||[])g.rect(Math.min(w-1,xAt(j)),0,j===trace.length-1?1:2,h,'#fa8d542a')
@@ -22202,8 +22228,8 @@ function waveform(u,large=false){
  return `<div class="dg-plot ${large?'large':''}"><div class="dg-channels">${legend.join('')}</div><div class="dg-time">${art}${ticks}<input aria-label="Signal sample" type="range" data-range="sample" min="0" max="399" value="${f.at}" aria-valuetext="${quote(spokenScope(f))}"></div></div>`
 }
 
-// Native controls stay readable at browser zoom. Every gesture has a
-// keyboard or button equivalent in the same workspace.
+
+
 const paths={
   keyboard:'M2 5h20v14H2zM5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M8 15h8',
   plus:'M12 5v14M5 12h14',minus:'M5 12h14',check:'m4 12 5 5L20 6',x:'M6 6l12 12M18 6 6 18',
@@ -22299,8 +22325,8 @@ function tree(u){
  ${btn('practice','Breadboard','grid','dg-flat')}</aside>`
 }
 function render(u){
- // A separate input screen never renders the project underneath. Leave its
- // state alone until the staged file is confirmed.
+
+
  if(u.modal==='open'||u.modal==='reviewFile'){
     return `<div class="dg-shell im-space">${dialog(u)}${u.error?`<div class="dg-toast dg-warn" role="alert"><div>${esc(u.error)}</div>${mini('close-toast','x','Dismiss message')}</div>`:''}</div>`
  }
@@ -22491,8 +22517,8 @@ function mobileSummary(u){
 }
 function surface(u){
  const f=product(u),v=u.view,a=stateBG(f),board=u.page==='Board',wires=board&&v==='wires',flat=board&&v==='copper'
- // Keep the whole label of each shortcut on small displays. The menu
- // always offers every view, including the current one.
+
+
  const compactViews=['system',v==='system'||v==='breadboard'?'assembled':v,'breadboard']
  const control=board?(u.narrow?compactViews:views).map(id=>btn('view:'+id,viewName(id),id==='wires'?'wire':'',on(v===id))).join(''):btn('view:assembled','Find on PCB','board')+btn('practice','Breadboard','grid')
  const info=!board?'Select a part or network.':wires?'Tap two pins. Tap a lead to remove it.':flat?'Drag a part to move it.':v==='case'?'Nominal fit only.':v==='system'?'Drag to rotate · Select a sensor to change it':'Drag to orbit.'
@@ -22522,7 +22548,7 @@ function surface(u){
 function photograph(d,sample,id='device'){
  const w=540,h=256.5,g=new Canvas(w)
  sceneF(g,d,sample,0,0,w,h,0,false)
- // SVG clip paths must stay local to their illustration when a gallery opens.
+
  const body=g.body
  g.body=body.replace(/\bid="([^"]+)"/g,(_,v)=>'id="'+id+'-'+v+'"').replace(/url\(#([^)]+)\)/g,(_,v)=>'url(#'+id+'-'+v+')')
  return stage(g,w,h,id)
@@ -22791,8 +22817,8 @@ function dialog(u){
  </section></div>`
 }
 
-// The same independent placement, observation and repair reducers that power
-// the full bench. A fault exercise always gets its own practice copy.
+
+
 function practiceState(u){
  const f=product(u),lab=practiceF(f),l=currentE(lab)
  const drill=u.exercise?challengeF(f):null
@@ -23016,8 +23042,8 @@ function cases(u){
  ${toolList(list)}`
 }
 
-// A hand-drawn stimulus is only a simulation input. No guide action in
-// this module opens the hardware link, imports evidence or asserts a repair.
+
+
 function makeScenario(f){
  const d=f.d
  return {base:contextKey(f),withGoal:true,rows:[...d.lanes.map((l,n)=>Array.from({length:40},(_,i)=>+(i>=5+3*n&&i<32-2*n))),Array.from({length:40},(_,i)=>+(i>=12&&i<32))]}
@@ -23170,8 +23196,8 @@ function experimentCommand(u,op,x,y){
  }
 }
 
-// On a phone the desktop patch panel would shrink a socket to under
-// 20 pixels. Use native terminal buttons and the very same cord endpoints.
+
+
 function smallPatch(u){
  const f=product(u),wires=u.build.wires,info=inspect(f,wires),pts=info.points
  const port=(p,remote)=>{
@@ -23248,8 +23274,8 @@ function smallDiagram(u,w,h){
  return stage(g,w,h,'portrait')
 }
 
-// Visual input for the same small netlist compiler used by the workbench.
-// Junctions are defined by terminals. A crossing alone is not a connection.
+
+
 const sketchVersion='BenchGuide-drawing-1'
 const toolsInk=[['V','Source','plus'],['R','Resistor','res'],['C','Capacitor','cap'],['L','Inductor','axis'],
     ['W','Wire','wire'],['G','Ground','down'],['P','Output','pin'],['X','Erase','minus']]
@@ -23296,8 +23322,8 @@ function drawingStatus(u){
  let result
  try{
     checkDrawing(doc)
-    // A dot on a body is not a terminal. Do not quietly compile a diagram
-    // that presents an apparently joined wire at that location.
+
+
     const terminals=new Set(doc.pieces.flatMap(p=>[p.a,p.b]))
     for(const dot of [doc.out,doc.ground])if(dot!=null)terminals.add(dot)
     for(const p of doc.pieces.filter(p=>p.kind!=='W')){
@@ -23327,8 +23353,8 @@ function replaceDrawing(u,doc){
 }
 function inkValue(e){
  let s=e.value.trim().replace(/[µμ]/g,'u').replace(/\s+/g,'')
- // The drawing uses explicit component units. Normalize common resistor
- // markings before passing the unambiguous scale to the SPICE reader.
+
+
  if(e.tool==='R')s=s.replace(/(?:Ω|ohms?)$/i,'').replace(/^(\d+)([kKMmR])(\d+)$/,(_,n,k,b)=>n+'.'+b+(k==='R'?'':k)).replace(/M$/,'meg')
  else if(e.tool==='C')s=s.replace(/F$/,'')
  else if(e.tool==='L')s=s.replace(/[Hh]$/,'')
@@ -23336,7 +23362,7 @@ function inkValue(e){
  requireBG(/^([+]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)(meg|[tgkKmunpf]?)$/.test(s),'Use 10kΩ for resistance, 100nF for capacitance or 10mH for inductance.')
  const n=scalar(s)
  requireBG(n>0&&finite(n)&&(e.tool!=='V'||n<=3),'Enter a positive value. Limit the virtual source to 3 V.')
- // Match the eleven significant digits retained by the SPICE exporter.
+
  return Number(n.toPrecision(11))
 }
 function drawingOp(u,cmd,arg){
@@ -23394,7 +23420,7 @@ function drawingOp(u,cmd,arg){
  const d=state.d
  if(cmd==='spice')return {file:{filename:'benchguide-drawing.cir',body:d.normalized+'\n.end\n',mime:'text/plain'}}
  if(cmd==='assemble'){
-    // Keep separate sessions on edits, even if the file name is unchanged.
+
     const root=contextLab(u)
     const old=[...root.states.values()].find(q=>q.sketch&&same(q.sketch,doc))
     if(old){openStation(u,old);return}
@@ -23525,8 +23551,8 @@ function sketchView(u){
  </div>`
 }
 
-// First contact with the actual simulator. A preview owns an isolated
-// project so changing a sensor here cannot edit an open design or record.
+
+
 const stories=[
  ['device','Design','Plant alarm','Try a sensor','Plant alarm','See when a plant needs water. The flag should rise only when the soil is dry and the room is bright.','Open this design','board'],
  ['build','Assemble','First circuit','Move a lead','Move a pin. Keep the circuit.','Build a filter from an LTspice file. The five sockets in a column share a metal strip. Move the pin and watch the next cue follow.','Start assembly','grid'],
@@ -23536,8 +23562,8 @@ function tableDevice(u){
  const s=createF('fern')
  openBG(s,'')
  const temp=fresh(s),f=product(temp)
- // The two toggles only change the illustrated stretch of the recording.
- // A custom stimulus has no independent desired trace.
+
+
  if(u.wet||u.shade){
    const data=parseDriveF(starterCsvF(f.d),f.d),text=[csvColumnsF(f.d)]
    for(const row of data.points){
@@ -23643,9 +23669,9 @@ function railArt(id){
  }
  return `<svg viewBox="0 0 80 52" width="76" height="50" aria-hidden="true">${art[id]}</svg>`
 }
-// Cache a few static example illustrations, never a project, measurement,
-// proposal, typed input or port. A project opened from the table is always
-// re-created with the normal simulation and import checks.
+
+
+
 const exampleCards=new Map()
 function exampleCard(u,id){
  const options=id==='device'?[u.wet,u.shade,u.overhead]:[id==='build'?u.sideHole:u.pinReview]
@@ -23662,7 +23688,7 @@ function studioHome(u){
  const story=stories.find(q=>q[0]===u.story)||stories[0]
  const [id,category,,hint,title,desc,cta]=story
  const device=id==='device',build=id==='build',v=exampleCard(u,id)
- // Defs inside a preview must never change the artwork beneath it.
+
  const art=v.art
  const toggles=device?[['wet',u.wet?'Dry the soil':'Water the soil'],['shade',u.shade?'Let in light':'Block the light']]:
    build?[['sideHole',u.sideHole?'Try D7 instead':'Try E7 instead']]:[['pinReview',u.pinReview?'Check first lead':'Check other lead']]
@@ -23705,8 +23731,8 @@ function studioHome(u){
  </div>`
 }
 
-// A saved test is an input, a goal and a declared acceptance rule. Replay it
-// on every revision. Never accept stored results or use other tests to fit.
+
+
 const benchTestModel='BG-RC-10ms-v1'
 function validateTests(data){
  requireBG(Array.isArray(data)&&data.length<=8,'Save up to eight named tests per design.')
@@ -23744,8 +23770,8 @@ function edgeNear(trace,rows,index){
  while(lo>0&&!sameAt(lo-1))lo--
  while(hi<trace.length&&!sameAt(hi))hi++
  if(!lo||hi===trace.length)return null
- // Pair only isolated, same-direction transitions. Ignore pulses where a
- // channel changes twice or both channels switch together during the gap.
+
+
  const actual=[],goal=[]
  for(let j=lo;j<=hi;j++){
    if(trace[j].on!==trace[j-1].on)actual.push(j)
@@ -23805,7 +23831,7 @@ function nextTestName(u){
 }
 function timingEntry(f,cell,limit){
  const {start,end}=cell,{rows}=shiftedInputBG(start,end)
- // CSV samples use the same right-edge times as the simulator.
+
  const data=rows.filter((r,i)=>!i||r.want!==rows[i-1].want||r.input.some((x,j)=>x!==rows[i-1].input[j]))
  const csv=[csvColumnsF(f.d)+',want',...data.map(v=>[v.ms,...v.input,v.want].join(','))].join('\n')+'\n'
  const name='Light '+start+' / '+end+' ms · '+(limit?'±10 ms':'exact')
@@ -23913,8 +23939,8 @@ function compareInterval(u){
     <small>Each column is 10 ms. The orange band marks disagreements between the current model and the goal.</small></section>`
 }
 
-// Compare the qualified record with its own loaded model. Never substitute a
-// previous revision, an unloaded prediction or an estimate fitted to the data.
+
+
 function diagnosticMetrics(w){
  const unavailable=reason=>({status:'unavailable',reason,dc:null,step:null,db:null,phase:null,crossing:null,crossingSeconds:null})
  const incomplete='A complete timed capture and a qualified receiver on the same board revision are required.'
@@ -23929,8 +23955,8 @@ function diagnosticMetrics(w){
     e.capture.origin!==facts.origin||e.capture.simultaneous!==true||e.capture.sequential!==true||
     cap.simultaneous!==true||cap.sequential!==true||cap.activePairs!==1||cap.profile!=='D-input-referred'||
     cap.binding!==bindingD(w.d,raw)||e.capture.basis!==basis(w.d,e))return unavailable(incomplete)
- // The acquisition pair is outside the pre-acquisition binding. A valid time
- // sequence alone does not establish which two strips were recorded.
+
+
  const supply=w.d.parts.find(p=>p.kind==='V')
  if(!supply||cap.pair[0]!==r.graph.nodes[supply.ref+'.1']||
     cap.pair[1]!==mapNets(w.d.parts,r.graph.nodes)?.get(w.d.out))return unavailable(incomplete)
@@ -23938,8 +23964,8 @@ function diagnosticMetrics(w){
     Object.keys(defaultLoad).some(k=>model.load[k]!==raw.load?.[k]||model.load[k]!==e.load?.[k])||
     !Array.isArray(model.freq)||model.freq.length!==tones.length||tones.some((hz,i)=>model.freq[i]!==hz))return unavailable(invalid)
 
- // The largest absolute difference and the largest excursion beyond a
- // tolerance band can occur at different samples. Count excursions separately.
+
+
  function compare(key,count,unit){
    const ref=model.nominal?.[key],values=r.samples[key],bounds=model.bounds?.[key]
    const capture=cap.samples?.[key],evidence=e.capture.samples?.[key]
@@ -23965,8 +23991,8 @@ function diagnosticMetrics(w){
  const dc=compare('dc',1,'V'),step=compare('step',60,'V'),db=compare('db',tones.length,'dB'),phase=compare('phase',tones.length,'°')
  if(!dc||!step||!db||!phase)return unavailable(invalid)
 
- // Each trace uses its own steady voltage. The first sample is at dt, not
- // zero. Interpolate only a single, observed crossing between adjacent points.
+
+
  function crossingTime(samples){
    const level=samples.dc[0]*(1-Math.exp(-1)),curve=samples.step
    if(level<=0||curve[0]>=level)return null
@@ -23988,9 +24014,9 @@ function diagnosticMetrics(w){
  return {status:outside?'outside':'inside',reason,dc,step,db,phase,crossing,crossingSeconds:{predicted,recorded}}
 }
 
-// One non-driving bench for imported projects, separate from the virtual
-// controller and its patch diagram. All captures pass the existing D/E
-// importer and revision checks. No DOM control here opens an instrument.
+
+
+
 const benchTabs=['Plan','Assemble','Inspect','Signals','Tester','History']
 const samples=[
  ['passive','RC filter','LTspice drawing · 3 components'],
@@ -24025,8 +24051,8 @@ function newStation(key,core,title,demo='',tab='Plan'){
  const fault=c.current&&c.finding!=='healthy'?faultPin(core.w):null
  if(fault&&core.w.plan.keys.includes(fault))core.w.selected=fault
   let sketch=null
- // Earlier workspaces may contain a matching drawing. Only expose a
- // validated, round-trippable drawing to the editable grid.
+
+
  if(core.drawing){
     try{
        const doc=checkDrawing(core.drawing)
@@ -24037,9 +24063,9 @@ function newStation(key,core,title,demo='',tab='Plan'){
    mode:'step',index:19,net:'',viz:'pins',suppress:false,
    angle:{yaw:-17,tilt:51,zoom:1.045},received:null}
 }
-// A mini breadboard uses the first twelve five-hole strips of one bank.
-// It has no connection to the guide serial port or any survey attachment.
-// Switching surfaces creates a separate workspace with no placed parts.
+
+
+
 function boardCopyReady(u,q){
  const w=q?.core.w
  return !!(u.lab?.active&&q===currentLab(u)&&w&&!q.demo&&!w.readOnly&&!w.waitingE&&
@@ -24068,8 +24094,8 @@ function otherBoard(u){
     return openStation(u,saved)
  }
  const s=createE(),stage=initial(),key='stage-'+(root.seq+1)
- // Keep the original design, including explicit polarity and synthesized
- // jumper requirements. Never copy placements, identity or measurements.
+
+
  enter(stage,makeProject(clone(w.d)))
  let next
  if(mini){
@@ -24118,8 +24144,8 @@ function launchStation(u,name){
 }
 function stationFromDesign(u){
  const root=contextLab(u),f=product(u),id=f.lane,text=deckF(f.d.lanes[id])
- // Capture a proposed stage as a separate circuit. No successful inspection
- // or observation is transferred from another fixture.
+
+
  const old=[...root.states.values()].find(m=>m.from===f&&m.lane===id&&m.source===text&&m.rev===f.rev)
  if(old){openStation(u,old);return}
  const s=createE(),st=initial(),title=f.d.name+' · input '+refLetter(id)
@@ -24158,8 +24184,8 @@ function prepareCircuit(u,raw,name,data=null){
     return {kind:'attach',raw,name,identity:attachmentKey(q),candidate}
  }
  const s=createE(),st=initial()
- // The session remembers declared board edits even when another project is
- // selected. Never reuse a staged file to bypass an earlier revision floor.
+
+
  const archive=root.files||(root.files=createE())
  for(const k of ['floors','sequences','records'])if(archive.e[k] instanceof Map)s.e[k]=archive.e[k]
  if(data?.format==='BenchGuide-E-pending-1')Object.assign(st,pendingProjectE(data))
@@ -24234,8 +24260,8 @@ function prepareSignals(q){
     trace.prior=prior?.length===trace.observed.length?prior.map((v,i)=>q.mode==='phase'?trace.ref[i]+radDiff(v,trace.ref[i]):v):null
  }
  if(q.mode==='db'){
-    // The solver stores dBV. Display and export gain relative to the
-    // declared source, consistently with the substitution view.
+
+
     const source=q.core.w.d.parts.find(p=>p.kind==='V')
     const offset=20*Math.log10(source.value)
     const gain=row=>row.map(v=>v-offset)
@@ -24389,8 +24415,8 @@ function labAction(u,task,arg){
  }
 }
 
-// This is an indicator bridge, independent of observations and the AD2.
-// It reuses the guide-only BG4 grammar and expires when leaving assembly.
+
+
 function lampState(u){
  const root=u.lab,q=root?.active?currentLab(u):null
  const disabled=why=>({q,sites:[],why,eligible:false})
@@ -24485,8 +24511,8 @@ function bindLights(u,visible,paint,now=()=>performance.now()){
  return {connect,sync,stop,tick}
 }
 
-// Compare three complex voltages on the same linear network. A changed
-// readout is not the same thing as a disturbance at the node being sensed.
+
+
 function probeRows(d,load=defaultLoad,extra=0){
  requireBG([0,1,5,20].includes(extra),'Choose a tap capacitance from the list.')
  requireBG(d.canSim&&!d.acPractice&&validLoad(load),'A single source, an output and a valid input model are required.')
@@ -24591,8 +24617,8 @@ function probePanel(u){
    ${btn('probe:export','Save seven frequencies','save','dg-out')}`
 }
 
-// A sandbox for one controlled substitution. Both curves use the same
-// receiver and source. No observation is reassigned to the alternative.
+
+
 const preferredValues=[1,1.2,1.5,1.8,2.2,2.7,3.3,3.9,4.7,5.6,6.8,8.2]
 const canExplore=d=>d.canSim&&!d.acPractice&&d.parts.some(p=>'RCL'.includes(p.kind))
 function exploreSource(u,where){
@@ -24629,7 +24655,7 @@ function studyResponse(d,load,node){
  const a=d.parts.find(p=>p.kind==='V').value
  const response={dc:m.dc[0],step:m.step,hz:tones.slice(),gain:m.db.map(z=>z-20*Math.log10(a)),phase:m.phase}
  requireBG([response.dc,...response.step,...response.gain,...response.phase].every(finite),'The model is unresolved at one of the requested points.')
- // A very low level cannot support a meaningful phase reading.
+
  for(let i=0;i<m.db.length;i++)if(m.db[i]<=-220||response.gain[i]<-160)response.phase[i]=null
  return response
 }
@@ -24676,8 +24702,8 @@ function studyModel(src,ref,node,value){
 function setExperiment(v,ref,node,value){
  const m=studyModel(v.source,ref,node,value)
  v.m=m;v.text=partValue({...m.part,value:m.value})
- // Display-only engineering prefixes can lose precision. Preserve the
- // exact number when a value cannot be round-tripped through the editor.
+
+
  try{if(inkValue({tool:m.part.kind,value:v.text})!==m.value)v.text=String(m.value)}
  catch{v.text=String(m.value)}
  v.fit=null;v.separation=null
@@ -24789,9 +24815,9 @@ function experimentOp(u,op,arg){
  throw Error('Choose a comparison control.')
 }
 
-// Locate useful evidence in a pair of *simulations*. Never choose a new
-// stimulus, change hardware settings, accept a repair or alter the record.
-// Reuse the exact response bounds and allowances used for diagnosis.
+
+
+
 function comparisonLoading(d,load){
  const parts=d.parts.filter(p=>p.tol>0),out=d.out
  const corners=2**parts.length
@@ -24801,7 +24827,7 @@ function comparisonLoading(d,load){
     const m=mna(test.parts),pos=m.names.indexOf(out)
     const bare={m,targets:{[out]:pos},output:out}
     const tapped=loadedModel(test,load),index=tapped.m.names.indexOf(out),tap=tapped.targets[out]
-    // factor() pivots in place. The transient still needs the untouched matrix.
+
     const dc=s=>factor(s.m.base.map(row=>row.slice()))(s.m.drive.slice())
     const expected=dc(bare)[pos],attached=dc(tapped)
     q.dcV=Math.max(q.dcV,Math.abs(expected-attached[index]),Math.abs(expected-attached[tap]))
@@ -24822,8 +24848,8 @@ function comparisonLoading(d,load){
  return q
 }
 function rangeGap(a,b,circular=false){
- // Translate the second interval to the nearest turn, then check the
- // gap. With either arc at least half a turn, do not choose a phase.
+
+
  const mid=x=>(x[0]+x[1])/2
  if(![...a,...b].every(finite)||a[0]>a[1]||b[0]>b[1])return null
  if(circular){
@@ -24851,8 +24877,8 @@ function compareChecks(source,m){
        return stop('impedance','The modeled source exceeds 100 kΩ in at least one sample. The receiver study stops there.')
     const [a,b]=[envelope(base,load),envelope(next,load)]
     const gainRef=20*Math.log10(vs.value)
-    // Prefer a steady reading, then one step response, then a frequency
-    // point. Compare margins only within a single physical quantity.
+
+
     const rows=[]
     for(const key of ['dc','step','db','phase']){
        const mode=key==='db'?'gain':key
@@ -24885,8 +24911,8 @@ function compareChecks(source,m){
  }
 }
 function recordedPoint(u,v,test){
- // Only an existing sample of the right circuit, output, load, clock and
- // revision can be displayed. A model of an internal tap is not a reading.
+
+
  if(!test||!v.source.recorded||v.from!=='bench'||!u.lab?.active)return null
  const q=currentLab(u)
  if(!q)return null
@@ -24967,8 +24993,8 @@ function separatedPanel(u,v){
  </div>`
 }
 
-// Recognize only an unambiguous chain with zero or one return branch
-// per node. A more general netlist gets the pin view, never invented wire.
+
+
 function unwrapChain(d){
  if(!d.observed&&!canExplore(d))return null
  const v=d.parts.find(p=>p.kind==='V')
@@ -25000,13 +25026,13 @@ function unwrapChain(d){
 function pathDiagram(d,focus,active,compare=false,narrow=false,preview=false){
  const chain=unwrapChain(d)
  if(!chain)return ''
- const compact=narrow&&chain.length<=3
- const w=compact?368:Math.max(520,chain.length*178+48),h=212,g=new Canvas(w),elements=[]
+ const proof=preview==='search',compact=(proof||narrow)&&chain.length<=3
+ const w=compact?(proof?432:368):Math.max(520,chain.length*178+48),h=212,g=new Canvas(w),elements=[]
  const x=i=>(compact?50:67)+(w-(compact?145:164))*i/(chain.length-1)
  const ink='#36544d',selected='#096749'
  const row=65,lower=136
- // Separate the net, series and return labels. The three rows of
- // keyboard and pointer targets must stay disjoint even in a short chain.
+
+
  const shortText=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s
  function symbol(p,a,b,vertical,reverse=false){
     const pass='RCL'.includes(p.kind),chosen=p.ref===focus,c=chosen?selected:ink
@@ -25081,8 +25107,8 @@ function experimentChart(v,small){
  const axis=mode==='step',goal=axis?v.fit?.target:null
  const values=rows.flat().filter(finite)
  const chosen=v.separation?.selected
- // Circular ranges can cross the chart boundary. The comparison displays
- // those unwrapped ranges separately on their shared axis.
+
+
  const mark=chosen&&mode===chosen.mode&&mode!=='phase'
  if(mark)values.push(...chosen.original,...chosen.proposed)
  if(finite(goal))values.push(goal)
@@ -25182,8 +25208,8 @@ function experimentPanel(u){
  <p>The proposed change is a model. Check component availability, ratings, pin spacing and real performance separately.</p></details>`
 }
 
-// Read-only Rev D station. This transient view owns no instrument, source or
-// switch. Opening a copy requires the ordinary bench importer a second time.
+
+
 function monitorDesk(u){
  if(!u.monitor)u.monitor={page:'station',station:stationState(),alert:'',choosing:false}
  return u.monitor
@@ -25196,8 +25222,8 @@ function streamView(u,now=Date.now()){
  if(!work)return {m,owner,demo,current,work:null,facts:null}
  const root=contextLab(u)
  const session=root.files||(root.files=createE())
- // Apply the same floor and collision rules as file intake. Keep the
- // monitor uncommitted until a copy has been reviewed in the bench.
+
+
  const check={w:work}
  checkProjectFloorE(session,check,false)
  const w=check.w,facts=benchFactsE(w)
@@ -25248,8 +25274,8 @@ function bindMonitor(u,show,paint,now=()=>Date.now()){
     const id=++token
     try{
        s.alert='';s.choosing=true
-       // Invoke the picker directly in the user gesture. This interface
-       // exposes only getFile(), never a write handle or a serial device.
+
+
        const result=reader.start()
        paint()
        await result
@@ -25300,10 +25326,10 @@ function watchPanel(u){
    </details>`
 }
 
-// Passive component analysis. A practice sweep is generated only for a
-// simulation. A recording must carry its own calibrated sweep on this route.
-// The estimator receives the background network and raw ratios, not the
-// target value, identifier or type. Compare with the design only afterwards.
+
+
+
+
 const meterLabel={R:'Resistance',C:'Capacitance',L:'Inductance'}
 const meterUnits={R:'Ω',C:'F',L:'H'}
 function meterParts(w){return w.d.parts.filter(p=>Object.hasOwn(meterLabel,p.kind))}
@@ -25331,9 +25357,9 @@ function meterResult(q,ref){
        const body=raw.bodies.find(b=>b.ends.join('–')===route)
        if(!body?.sweep||body.source!=='sweep')return withheld('This inspection contains no calibrated sweep for '+ref+'. A value read from a label or inferred from a waveform cannot replace it.')
        record=body.sweep
-       // Re-run the D evidence reducer, including its independent network,
-       // fixture, board sequence and same-route tests. Do not trust a report
-       // that merely claims a successful measurement.
+
+
+
        const reduced=measureD(raw)
        verified=finite(reduced.readings[body.ref])&&body.kind===p.kind&&
           record.fixture===raw.fixture&&record.boardSeq===raw.frames.at(-1).seq&&record.origin===raw.origin
@@ -25429,8 +25455,8 @@ function testerSheet(ctx){
     </details></div>`
 }
 
-// A digital event log is a design aid. It never enters the AD2,
-// continuity, impedance or inspection pipeline.
+
+
 const logicBit=v=>v==='0'||v==='1'
 function openEvents(text,title='Logic recording'){
  requireBG(typeof text==='string'&&!/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(text),'Use a text VCD file.')
@@ -25446,8 +25472,8 @@ function refreshEvents(v){
  const {z,signal,ref}=v,a=z.lanes[signal],b=z.lanes[ref]
  requireBG(a&&(!b&&ref===-1||b&&ref!==signal),'Use two different lanes for comparison.')
  const states=[],spans=[],edges=[]
- // Merge ordered input events before rendering. No uniform resampling,
- // and no alignment shift to hide an early or late edge.
+
+
  let ai=0,bi=0,high=0,known=0,difference=0
  for(;;){
     const av=a.points[ai],bv=b?.points[bi]
@@ -25662,7 +25688,7 @@ function logicGraph(v,small){
        }
        g.label(w-start,top-11,'Activity',small?13:12,dim,500,'end',true)
     }
-    // Keep both time markers inside each lane so neither obscures a label.
+
     if(anchor>=lo&&anchor<=hi)g.line(pos(anchor),top-5,pos(anchor),top+40,violet,1.45,'5 3')
     g.line(pos(t),top-5,pos(t),top+40,orange,1.7)
     g.circle(pos(t),y(s.states[laneIndex(s.states,t)][key]),4,c,'#13202a',1.5)
@@ -25720,9 +25746,9 @@ function traceAdjust(u,op,value){
  }else throw Error('Choose a logic viewer command.')
 }
 
-// Explain the active virtual controller. No board readings or permits.
-// Moving the hold time does not affect the filters or the rule. Count
-// disagreements for each delay by adding the samples lost at each step.
+
+
+
 function delayStudy(d,trace,rows){
  const bins=new Int32Array(201)
  let initial=0,forced=0,firstForced=-1
@@ -25938,14 +25964,14 @@ function followDecision(u,op,arg){
  setAtF(f,j)
 }
 
-// A short sensor change is a hypothesis, never a measured signal. Use the
-// same source levels, ADC, loading, hysteresis and hold time as the designer.
-// Each input row applies over the 10 ms interval ending at its timestamp.
+
+
+
 const pulseStart=100,pulseMax=3000,pulseCount=400
 function pulseRows(d,lane,ms){
  requireBG(Number.isInteger(lane)&&d.lanes[lane]&&Number.isInteger(ms)&&ms>=tickF&&ms<=pulseMax&&ms%tickF===0,
     'Choose a sensor and a length from 10 to 3000 ms in 10 ms steps.')
- // Serialize first so that keeping this stimulus as a test is exact.
+
  const rows=[csvColumnsF(d)]
  for(const [at,during] of [[10,false],[pulseStart+10,true],[pulseStart+ms+10,false]]){
    const drives=d.lanes.map((l,i)=>round(sourceF(l,i===lane?during:d.logic==='all'),9))
@@ -25960,10 +25986,10 @@ function pulseProbe(d,lane,ms){
  return {csv,driver,trace,on:first?first.ms-pulseStart:null}
 }
 function pulseEdge(d,lane){
- // In this isolated passive input model the sampled step response is
- // monotone. Extending the active level cannot undo an earlier trigger.
- // The other input is held constant. The inclusive switch, the rule and
- // on-delay preserve that ordering. Do not apply this to other topologies.
+
+
+
+
  const fires=k=>pulseProbe(d,lane,k*tickF).on!==null
  let lo=0,hi=pulseMax/tickF
  if(!fires(hi))return null
@@ -26205,8 +26231,8 @@ function pulsePanel(u){
  </div>`
 }
 
-// A vertical close-up of one actual five-hole strip, with the same A–E
-// order as the board. Planning and recorded evidence use disjoint inputs.
+
+
 function stripContext(ctx){
  const {q,w,lead,s,facts,waiting}=ctx
  if(waiting||q.scene||s.probes||!['Inspect','Assemble'].includes(q.tab))return null
@@ -26243,9 +26269,9 @@ function stripContext(ctx){
     const socket=letter+column(site)
     const pin=w.plan.keys.find(k=>w.placed[k]===socket)
     if(pin)return {socket,pin,kind:'placed',label:pin===lead?'Selected':'Placed',detail:'',action:pin===lead?'':'select'}
-    // An empty socket can already have a suggested future lead.
-    // Exchange those two suggestions and prove the complete partition
-    // before calling any alternate equivalent. Keep all anchors fixed.
+
+
+
     const map={...w.plan.map}
     const other=w.plan.keys.find(k=>map[k]===socket)
     if(other)map[other]=map[lead]
@@ -26305,8 +26331,8 @@ function spokenSample(z){
  words.push('model band '+format(bounds[i][0])+' to '+format(bounds[i][1]))
  return words.join(', ')
 }
-// Never infer switch times or sample windows from a reduced recording.
-// Each dot is one logged completion shared by the two ADC lanes.
+
+
 function captureMap(w){
  if(!w||w.waitingE||!Array.isArray(w.observed)||!w.observed.length)return null
  const raw=reportedE(w),cap=raw?.capture
@@ -26413,8 +26439,8 @@ function captureAction(u,op,key){
  u.modal='';u.top=true
 }
 
-// Which part of a shunt can a voltage trace identify? Keep the exercise
-// separate from the project, observed graph, measurement and repair trace.
+
+
 function canSplit(w,fit){
  if(!w||w.waitingE||fit?.status!=='equivalent'||!fit.excess)return false
  const reading=w.evidence?.readings?.[fit.ref]
@@ -26435,7 +26461,7 @@ function splitInputs(w,fit,pair){
 }
 function splitResponse(w,share=100,omit=false){
  if(!w?.report?.graph||w.waitingE||!w.evidence?.capture||!Number.isInteger(share)||share<0||share>100||typeof omit!=='boolean')return null
- // captureMap checks the current metrics and both channel identities.
+
  if(!Object.values(w.report.checks||{}).some(t=>t?.pass===false))return null
  const pair=captureMap(w)
  if(!pair)return null
@@ -26447,8 +26473,8 @@ function splitResponse(w,share=100,omit=false){
  const part=share===100?reading:total-(total-reading)*share/100
  const extra=total-part
  if(!(part>0)||extra<0||(omit&&extra===0))return null
- // Add an actual second branch on the same pair of nodes. Grouping taps
- // by node preserves the receiver load instead of duplicating it per part.
+
+
  const proposed=withValues(w.d,{[r.ref]:resistance,[c.ref]:part})
  if(extra>0&&!omit)proposed.parts.push({...c,ref:c.ref==='C_ALT'?'C_AUX':'C_ALT',value:extra})
  const result=prediction(proposed,raw.load,raw.dt)
@@ -26514,8 +26540,8 @@ function splitPicture(v){
  const railEnd=extra?264:151
  g.rect(0,0,W,H,'#111c21',13)
  for(let x=14;x<W;x+=14)for(let y=12;y<163;y+=14)g.circle(x,y,.8,'#223439')
- // Simplified output shunt. The physical receiver is deliberately omitted
- // from the drawing but retained on both non-ground nets in the solver.
+
+
  g.label(17,30,'In',14,ink,600)
  g.path('M19 48H47l5-8 8 16 8-16 8 16 8-16 8 16 5-8H'+railEnd,ink,2.1)
  g.mid(72,27,si(v.resistance,'Ω',3),12,light,560,true)
@@ -26542,8 +26568,8 @@ function splitPicture(v){
 function splitPlot(v){
  const W=336,H=176,g=new Canvas(W),steps=v.result.step,record=v.record.step
  const left=52,right=W-13,top=16,bottom=143
- // This comparison is restricted to a positive 1 V passive RC step.
- // Never rescale the recording when the learner moves a hypothetical part.
+
+
  const high=Math.max(1,...v.designStep,...record,...v.single.step)
  const low=Math.min(0,...v.designStep,...record,...v.single.step)
  const X=j=>left+(right-left)*j/(steps.length-1),Y=n=>bottom-(bottom-top)*(n-low)/(high-low)
@@ -26617,8 +26643,8 @@ function splitPanel(u){
  <div class="dg-actions">${btn('split:pin','Find '+v.ref+' at '+v.site,'pin','dg-primary')}${btn('split:export','Save model comparison','save','dg-out')}</div>`
 }
 
-// A layout preview has planned positions only. Compare geometries without
-// altering the assembly, active indicators or the independent measurements.
+
+
 const arrangeKinds=[
  ['current','Current','Where the next pin goes today.'],
  ['room','More space','Favor straight parts and fewer crossings.'],
@@ -26654,8 +26680,8 @@ function outlinePlan(w,map){
     span+=length
     edges.push(edge)
  }
- // Count straight-line intersections and projections over other occupied
- // holes. A crossing is visual clutter, never a claim of electrical contact.
+
+
  const side=(e,a,b)=>(e.u-e.x)*(b-e.y)-(e.v-e.y)*(a-e.x)
  const passes=(e,f)=>side(e,f.x,f.y)*side(e,f.u,f.v)<-1e-8
  for(let i=0;i<edges.length;i++){
@@ -26673,8 +26699,8 @@ function outlinePlan(w,map){
  return {strips:count.size,width:Math.max(...cs)-Math.min(...cs)+1,span:+span.toFixed(2),
     resistor:finite(resistor)?+resistor.toFixed(2):null,crossings:cross,blocked,crowd,slants:skew,shortest:finite(nearest)?+nearest.toFixed(2):null}
 }
-// Distances come from the 2.54 mm grid. Searching with a minimum
-// first improves the tightest spacing, then compares the readable plans.
+
+
 const resistorLimits=[0,7.62,10.16,12.7]
 function meetsSpacing(m,min){return m.resistor===null||m.resistor>=min}
 function layoutCost(m,kind,min){
@@ -26698,8 +26724,8 @@ function layoutCandidate(w,kind,min){
     const cost=layoutCost(item.metrics,kind,min)
     if(cost<best-.00001){chosen=item;best=cost}
  }
- // A valid user layout can distribute one net over different segments
- // than the default planner. Keep that layout as the first valid seed.
+
+
  for(const v of [0,1]){
     try{consider(anchoredLayoutBG(w.d,held,v,w.plan).map)}catch{}
  }
@@ -26707,8 +26733,8 @@ function layoutCandidate(w,kind,min){
  for(let pass=0;pass<cap;pass++){
     const map=chosen.map
     const used=Object.fromEntries(pins.map(k=>[map[k],k]))
-    // Exchanges within one strip and permutations of whole strips keep
-    // equivalence. No occupied position may move in a preview.
+
+
     for(const k of open){
        for(const slot of stripPins(column(map[k]))){
           if(slot===map[k]||fixed.has(slot))continue
@@ -26816,7 +26842,7 @@ function arrangeAction(u,op,arg){
 }
 function layoutMap(w,option,focus,small){
  const map=option.map,columns=Object.values(map).map(column)
- // Keep every used column on screen. Only empty margins are cropped.
+
  const from=small?Math.max(1,Math.min(...columns)-1):1
  const to=small?Math.min(12,Math.max(...columns)+1):12
  const W=104+48*(to-from),H=284,g=new Canvas(W)
@@ -26843,8 +26869,8 @@ function layoutMap(w,option,focus,small){
     g.rect(x-9,y-9,18,19,'#82928f',5,'#fff',1.2)
     g.rect(x-6,y-6,12,13,'#3b4d4b',3)
  }
- // These paths indicate spans between terminals. Never draw a source
- // body or invent a package across the four ideal amplifier terminals.
+
+
  const pieces=w.plan.pieces.slice().sort((a,b)=>Number(a.ref===focus)-Number(b.ref===focus))
  for(const part of pieces){
     const ks=pinsOf(part),chosen=part.ref===focus
@@ -26939,9 +26965,9 @@ function arrangeFooter(u){
  return `<div class="ar-footer">${btn('close','Keep current','','dg-out')}${btn('arrange:apply','Use this layout','right','dg-primary',!v.changed.length||!meetsSpacing(v.metrics,a.min))}</div>`
 }
 
-// A dimensional screen for one axial resistor, separate from the
-// simulation, component identity, contact and the layout optimizer.
-// Source drawings and the meaning of each reference are in RESEARCH.md.
+
+
+
 const packageNumbers={mrs16:['0.50','5'],mrs25:['0.60','10']}
 function sizingData(a){
  const w=a.q.core.w,map=a.options[a.index].map,mini=w.surface==='mini'
@@ -27029,8 +27055,8 @@ function sizingEdit(u,field,value){
  a.rulers.set(info.part.ref,{manual,current:manual})
 }
 
-// Projected socket previews share the model's camera. They never place a
-// lead, change a measurement or send indicator commands on their own.
+
+
 const lastProjection=new WeakMap()
 function sceneReady(q){
  const w=q?.core.w
@@ -27109,7 +27135,7 @@ function projectedSocket(q,rect,clientX,clientY){
  const a=(clientX-rect.left-rect.width*.5)/zoom+x+w*.5
  const b=(clientY-rect.top-rect.height*.5)/zoom+y+h*.5
  if(!(a>=x&&a<=x+w&&b>=y&&b<=y+h))return null
- // A tap between two almost equally close sockets stays unassigned.
+
  const nearest=spots.map(([site,c,r])=>[site,Math.hypot(c-a,r-b)]).sort((a,b)=>a[1]-b[1])
  if(nearest[0][1]>.99*nearest[1][1]||nearest[0][1]>1.7*data.scale)return null
  return nearest[0][0]
@@ -27126,8 +27152,8 @@ function sceneDrawing(q,narrow=false){
  const close=q.closeup&&!world.probes
  const W=close?(narrow?205:342):narrow&&w.surface==='mini'?576:810,H=close?(narrow?149:187):415
  const x=close?ax-W/2:(810-W)/2,y=close?ay-H/2:0
- // A new callout is drawn after the components so the label and ring
- // correspond to the previewed hole, even when the part spans that hole.
+
+
  if(world.probes){
     for(const [j,site] of world.probeSites.entries()){
        const [,cx,cy]=spots.find(s=>s[0]===site)
@@ -27168,9 +27194,9 @@ function stationShape(ctx){
   ${sceneRibbon(q)}`
 }
 
-// Different parts can produce the same transfer. Keep sets of possible
-// values, not a ranking by closest nominal trace. No I/O, device decisions,
-// or access to hidden part assignments in this module.
+
+
+
 const fxHz=[0,...tones]
 const fxRatio=Math.hypot(10**(.5/20)-Math.cos(Math.PI/36),Math.sin(Math.PI/36))
 const fxUnit=p=>({R:'Ω',C:'F',L:'H'})[p.kind]
@@ -27192,9 +27218,9 @@ function fxParts(d){
  requireBG(nodes.includes(d.out),'Select a separate output.')
  return {parts,nodes,src}
 }
-// Complex elimination with row pivoting. Solve the driven response and,
-// for the bare circuit, one unit-current column per possible probe node.
-// Keep the determinant to bound whole intervals between tolerance corners.
+
+
+
 function fxSolve(m,hz,indices=[]){
  const n=m.n,w=n+indices.length+1
  const rows=Array.from({length:n},(_,i)=>{
@@ -27252,11 +27278,11 @@ function fxCorner(d,nodes,load,frequencies=fxHz){
  }
  return responses
 }
-// Each passive or ideal controlled-source parameter is a rank-one
-// matrix update (use conductance for R). Both the determinant and the
-// replaced-column determinant in Cramer's rule are multi-affine. At any
-// interior setting both are convex combinations with the SAME weights.
-function fxBand(rows,field,den){
+
+
+
+
+function fxReferenceBand(rows,field,den){
  let dr=0,di=0,ar=0,ai=0
  for(const r of rows){
    dr+=r[den][0];di+=r[den][1];ar+=r[field][0];ai+=r[field][1]
@@ -27288,8 +27314,8 @@ function fxMix(a,b,f){
  }
  return row
 }
-// Evaluate only the outer endpoints for each suspect. Interpolate the
-// two determinants separately, never the nonlinear voltage ratio.
+
+
 function fxBank(d,load=defaultLoad,custom=[]){
  const {src,parts,nodes}=fxParts(d)
  requireBG(validLoad(load),'No usable receiver model.')
@@ -27311,7 +27337,7 @@ function fxBank(d,load=defaultLoad,custom=[]){
     const j=parts.indexOf(p)
     const lo=p.value*.1,hi=p.value*10
     const fraction=p.kind==='R'?v=>(1/lo-1/v)/(1/lo-1/hi):v=>(v-lo)/(hi-lo)
-    family.push({ref:p.ref,axis:j,low:corners(j,lo),high:corners(j,hi),fraction})
+    family.push({ref:p.ref,axis:j,...fxExtremes(corners,family[0].columns,base,axes,p,j,lo,hi),fraction})
  }
  const groups=groupPins(d).groups
  const taps=nodes.map(node=>groups.filter(g=>g.n===node).length)
@@ -27328,7 +27354,7 @@ function fxBank(d,load=defaultLoad,custom=[]){
  }
  return bank
 }
-function fxRows(bank,box,t){
+function fxReferenceRows(bank,box,t){
  const model=bank.family[box.family]
  if(!box.family)return model.columns.map(p=>p[t])
  return box.range.flatMap(v=>{
@@ -27356,18 +27382,18 @@ function fxAlive(bank,box,row){
  const b=fxGet(bank,box,row.test)
  return !b||fxDistance(b.at,fxCoordinate(row))<=b.radius+fxError(row.hz,Math.abs(row.volts))
 }
-// Measurements of one build share the same unknown component values.
-// For a direction u, each vertex contributes
-// dot(u, N - reading*D) - allowance*abs(D). For a feasible point its
-// multilinear average cannot be positive (triangle inequality). A sum
-// of such tests positive at ALL vertices is an exclusion certificate.
-// Failure to find one in the bounded search leaves the box in contention.
+
+
+
+
+
+
 function fxJoint(bank,box,readings){
  const columns=[]
  for(const row of readings){
     if(row.part)continue
     const [a,b]=fxCoordinate(row),margin=fxError(row.hz,Math.abs(row.volts))
-    const terms=fxRows(bank,box,row.test).map(({t:[p,q],y:[u,v]})=>
+    const terms=fxReferenceRows(bank,box,row.test).map(({t:[p,q],y:[u,v]})=>
        [u-a*p+b*q,v-a*q-b*p,Math.hypot(p,q)*margin])
     const unit=Math.max(...terms.map(v=>v[2]))
     if(!finite(unit)||unit<=0)return true
@@ -27427,9 +27453,9 @@ function fxRegions(bank,rows,retry=true){
  return {groups,sole,joint}
 }
 
-// For a whole box, bound ΔV = -Z_bare Y_taps V_loaded. Include every
-// non-ground strip, including split nets. An ideal source fixes its own
-// voltage, hence the tap there cannot change any node.
+
+
+
 function fxScreen(bank,box,k){
  const {load,nodes,taps,tests}=bank,n=nodes.length,i=k%n,base=k-i
  const {hz}=tests[k],w=2*Math.PI*hz
@@ -27458,9 +27484,9 @@ function fxScreen(bank,box,k){
  if(disturbance>(hz?minimum*(1-10**(-.5/20)):.02))return 'loading'
  return {ohms:impedance,volts:disturbance}
 }
-// Outer discs include every voltage the receiver could report under the
-// stated gain, phase and voltage allowances. Pairwise disjoint discs
-// rule out a shared outcome. Intersections alone never prove a match.
+
+
+
 function fxDiscs(bank,groups,k){
  const hz=bank.tests[k].hz,screen={ohms:0,volts:0}
  const bands=[]
@@ -27484,16 +27510,16 @@ function fxDiscs(bank,groups,k){
 function fxFamilies(groups,part){
  const [a,b]=fxLimits(part)
  return groups.map(g=>(g.ref===part.ref?g.ranges:[[a,b]]).map(([l,h])=>{
-    // Independent value check, ±5% of the indicated value, with outward
-    // rounding. The entered value is never treated as calibrated evidence.
+
+
     const lo=l/1.05,hi=h/.95
     return {at:[(lo+hi)/2,0],radius:(hi-lo)/2}
  }))
 }
 function fxProjection(bands){
- // A common outcome must lie in every retained projected interval.
- // Count equal endpoints conservatively as intersecting. This fallback
- // separates possible ranges even if no pair of entire families splits.
+
+
+
  let best=1,total=0
  const flat=bands.flat()
  for(const transform of [v=>v[0],v=>v[1],fxMag]){
@@ -27523,8 +27549,8 @@ function fxScore(groups,bands){
        apart.push([j,i]);margin=Math.min(margin,room)
     }
  }
- // Maximum clique in the unresolved-pair graph bounds the number of
- // families a single unknown outcome could leave. At most seven vertices.
+
+
  let worst=1
  for(let mask=1;mask<(1<<groups.length);mask++){
     let size=0
@@ -27549,8 +27575,8 @@ function fxNext(bank,groups,rows,excluded){
     if(!score.apart.length&&(!groups.some(g=>!g.ref)||score.prune<.15)){skip('overlap');continue}
     all.push({...t,test:i,bands,screen,...score})
  }
- // Exhaust the noninvasive signal choices before asking for a separately
- // verified value. This code never drives a probe or an impedance route.
+
+
  if(!all.length)for(const p of passives(bank.d)){
     if(rows.some(r=>r.part===p.ref)||excluded.includes('part/'+p.ref))continue
     const bands=fxFamilies(groups,p),score=fxScore(groups,bands)
@@ -27577,8 +27603,222 @@ function fxAnalyze(bank,rows,excluded=[]){
  return {groups,status,revisit,joint,...fxNext(bank,groups,rows,excluded)}
 }
 
-// Explicit pasted notes are a separate experiment. They never create
-// station evidence, assert that a component is isolated or permit power.
+
+
+
+function fxPlane(model,k){
+ const count=model.low.length,fields={}
+ for(const key in model.low[0][k]){
+    const values=new Float64Array(4*count)
+    for(let j=0;j<count;j++){
+       const a=model.low[j][k][key],b=model.high[j][k][key]
+       values[4*j]=a[0];values[4*j+1]=a[1];values[4*j+2]=b[0];values[4*j+3]=b[1]
+    }
+    fields[key]=values
+ }
+ return {fields,temp:new Float64Array(8*count)}
+}
+function fxRows(bank,box,k){
+ const model=bank.family[box.family]
+ if(!box.family)return model.columns.map(p=>p[k])
+ if(!model.planes)model.planes=[]
+ if(!box.f)box.f=box.range.map(v=>clip(model.fraction(v),0,1))
+ const plane=model.planes[k]??(model.planes[k]=fxPlane(model,k))
+ return {plane,ends:box.f}
+}
+function fxBand(rows,field,den){
+ if(!rows.plane)return fxReferenceBand(rows,field,den)
+
+
+ const {fields,temp:t}=rows.plane,d=fields[den],n=fields[field]
+ let dr=0,di=0,ar=0,ai=0
+ for(let r=0;r<2;r++){
+    const f=rows.ends[r],s=1-f
+    for(let i=0,j=r*d.length;i<d.length;i+=4,j+=4){
+       dr+=t[j]=s*d[i]+f*d[i+2]
+       di+=t[j+1]=s*d[i+1]+f*d[i+3]
+       ar+=t[j+2]=s*n[i]+f*n[i+2]
+       ai+=t[j+3]=s*n[i+1]+f*n[i+3]
+    }
+ }
+ const length=Math.hypot(dr,di)
+ if(!(length>0&&finite(length)))return null
+ const at=fxDiv([ar,ai],[dr,di])
+ const x=dr/length,y=di/length
+ let radius=0
+ for(let i=0;i<t.length;i+=4){
+    const p=t[i],q=t[i+1],dot=p*x+q*y
+
+
+    if(dot<=(Math.abs(p)+Math.abs(q))*1e-8&&dot<=Math.hypot(p,q)*1e-8)return null
+    const a=t[i+2]-at[0]*p+at[1]*q,b=t[i+3]-at[0]*q-at[1]*p
+
+
+    const limit=radius*dot*(1-1e-12)
+    if(Math.abs(a)+Math.abs(b)<limit)continue
+    if(limit>1e-120&&limit<1e120&&a*a+b*b<limit*limit)continue
+    radius=Math.max(radius,Math.hypot(a,b)/dot)
+ }
+ radius=radius*(1+1e-9)+1e-10*(1+fxMag(at))
+ return finite(radius)&&at.every(finite)?{at,radius}:null
+}
+
+
+
+
+function fxExtremes(corners,nominal,base,axes,p,j,lo,hi){
+ const from=axes.indexOf(j)
+ const resolved=()=>({low:corners(j,lo),high:corners(j,hi)})
+ if(from<0||p.tol<.009||nominal.length<8)return resolved()
+ const [a,b]=base[j],bit=1<<from,count=nominal.length>>1
+ const coefficient=p.kind==='R'?v=>(1/a-1/v)/(1/a-1/b):v=>(v-a)/(b-a)
+ const keys=Object.keys(nominal[0][0])
+ function axis(v){
+    const f=coefficient(v),s=1-f
+    const rows=[]
+    for(let k=0;k<count;k++){
+       const low=(k&(bit-1))+((k>>from)<<(from+1))
+       const u=nominal[low],w=nominal[low+bit],sample=[]
+       for(let i=0;i<u.length;i++){
+          const cell={}
+          for(const key of keys){
+             const x=u[i][key],y=w[i][key]
+             const l=s*x[0],r=f*y[0],m=s*x[1],n=f*y[1],re=l+r,im=m+n
+             const size=Math.abs(re)+Math.abs(im)
+             if(!(size<1e112)||size<1e-7*(Math.abs(l)+Math.abs(r)+Math.abs(m)+Math.abs(n)))return null
+             if((key==='t'||key==='b')&&x[0]*re+x[1]*im<=0)return null
+             cell[key]=[re,im]
+          }
+          sample.push(cell)
+       }
+       rows.push(sample)
+    }
+    return rows
+ }
+ const low=axis(lo),high=low&&axis(hi)
+ return high?{low,high}:resolved()
+}
+
+
+
+
+function fxWitness(bank,rows,group){
+ if(!group?.ref||!rows.some(r=>!r.part))return null
+ const ref=group.ref,{d,load}=bank,p=bank.parts.find(t=>t.ref===ref)
+ const rest={}
+ for(const r of rows.filter(r=>r.part&&r.part!==ref)){
+    const part=bank.parts.find(p=>p.ref===r.part),[l,h]=fxLimits(part)
+    if(l>r.high||h<r.low)return null
+    rest[r.part]=clip(part.value,Math.max(l,r.low),Math.min(h,r.high))
+ }
+
+
+ const apply=v=>withValues(d,{...rest,[ref]:v})
+ const models=[.1,10].map(t=>loadedModel(apply(t*p.value),load))
+ const part=rows.find(r=>r.part===ref)
+ const check=rows.filter(r=>!r.part).map(row=>{
+    const ends=models.map(m=>{
+       const s=fxSolve(m.m,row.hz)
+       return {a:fxMul(s.det,s.read(m.targets[row.node])),b:s.det}
+    })
+    return {row,ends,z:fxCoordinate(row),err:fxError(row.hz,Math.abs(row.volts))}
+ })
+ const fraction=bank.family[group.index].fraction
+ function mismatch(v){
+    const t=fraction(v)
+    let worst=0
+    for(const q of check){
+       const x=fxMix(q.ends[0],q.ends[1],t)
+       const next=fxDiv(x.a,x.b)
+       worst=Math.max(worst,fxDistance(next,q.z)/q.err)
+    }
+    return worst
+ }
+ let best=Infinity,value
+ function offer(v){
+    const s=mismatch(v)
+    if(s<best){best=s;value=v}
+    return s
+ }
+ for(const {range} of group.boxes){
+    let [l,h]=range
+    if(part){l=Math.max(l,part.low);h=Math.min(h,part.high)}
+    if(l>h)continue
+    offer(l);offer(h)
+    for(let j=0;j<24;j++){
+       const a=l+(h-l)/3,b=h-(h-l)/3
+       if(offer(a)<=offer(b))h=b
+       else l=a
+    }
+ }
+ if(!(best<=1&&finite(value)))return null
+
+
+ const altered=loadedModel(apply(value),load)
+ let relative=0
+ for(const q of check){
+    const {node,hz}=q.row
+    const s=ac(altered.m,hz)[altered.targets[node]]
+    relative=Math.max(relative,fxDistance(s,q.z)/q.err)
+ }
+ if(!(relative<=1))return null
+ return {ref,kind:p.kind,nominal:p.value,value,rest,relative,
+    direct:part?part.low<=p.value&&p.value<=part.high?'both':'different':'missing'}
+}
+
+
+
+function fxAlias(bank,fit){
+ const {kind,value,nominal:n,ref}=fit
+ const parallel=kind==='C'?value>n:value<n
+ const extra=value>n?value-n:n*value/(n-value)
+ if(!(finite(extra)&&extra>0))return null
+ const original=withValues(bank.d,fit.rest),p=original.parts.find(t=>t.ref===ref)
+ const altered=withValues(original,{[ref]:value})
+ const baseline=loadedModel(original,bank.load),single=loadedModel(altered,bank.load)
+ const pair=original.parts.map(t=>({...t,nets:[...t.nets]}))
+ const first=pair.find(t=>t.ref===ref)
+
+ const ends=[...first.nets]
+ if(!parallel){first.nets[1]='@inner';ends[0]='@inner'}
+ pair.push({kind,value:extra,nets:ends})
+ for(const {id,n:node} of groupPins(original).groups){
+    if(node==='0')continue
+    const a='@'+id,t=bank.load
+    pair.push({kind:'C',nets:[node,'0'],value:t.stray},
+       {kind:'R',nets:[node,a],value:t.series},{kind:'R',nets:[a,'0'],value:t.rin},
+       {kind:'C',nets:[a,'0'],value:t.cin})
+ }
+ const m=mna(pair)
+
+
+
+ const dcReduction=(!parallel&&kind==='C')?'open':(parallel&&kind==='L')?'short':null
+ let peak=0,strongest=null
+ for(const hz of new Set(bank.tests.map(t=>t.hz))){
+    const reduced=hz===0&&dcReduction,other=reduced?baseline.m:m
+    const a=ac(single.m,hz),b=ac(other,hz),c=ac(baseline.m,hz)
+    for(const node of bank.nodes){
+       const target=single.targets[node],j=other.names.indexOf(single.m.names[target])
+       if(j<0)return null
+       const s=a[target],t=b[j],replacement=c[baseline.targets[node]]
+       peak=Math.max(peak,fxDistance(s,t))
+       const gap=fxDistance(replacement,t)
+       if(!strongest||strongest.gap<gap)strongest={node,hz,one:s,two:t,after:replacement,gap}
+    }
+ }
+ if(!(peak<=1e-6))return null
+ return {...fit,parallel,extra,dcReduction,terminals:p.nets,peak,count:bank.tests.length,strongest}
+}
+function fxChallenge(bank,rows,group){
+ try{
+    const fit=fxWitness(bank,rows,group)
+    return fit&&fxAlias(bank,fit)
+ }catch{return null}
+}
+
+
+
 function fxParse(d,text,load=defaultLoad,previous=null){
  const {nodes,parts,src}=fxParts(d)
  const lines=text.trim().split(/\r?\n/).filter(s=>s.trim())
@@ -27600,14 +27840,14 @@ function fxParse(d,text,load=defaultLoad,previous=null){
        return {part:key,low:v*.95,high:v*1.05}
     }
     const dc=tag==='dc'
-    requireBG(dc&&cells.length===3||tag==='ac'&&cells.length===5,label+'Use ac,point,Hz,dB,degrees or dc,point,volts or part,ID,value.')
+    requireBG(dc&&cells.length===3||['ac','volts'].includes(tag)&&cells.length===5,label+'Use ac,point,Hz,dB,degrees or dc,point,volts or part,ID,value.')
     requireBG(nodes.includes(key),label+'Choose a signal point from the list.')
     const hz=dc?0:number(a),deg=dc?0:number(c),v=number(dc?a:b)
-    requireBG(dc?Math.abs(v)<=100:hz>=1&&hz<=10000&&Math.abs(deg)<=360&&v>=-180&&v<=60,
+    requireBG(dc?Math.abs(v)<=100:hz>=1&&hz<=10000&&Math.abs(deg)<=360&&(tag==='volts'?v>0&&v<=100:v>=-180&&v<=60),
        label+'Check frequency (1–10000 Hz), gain (−180 to 60 dB), phase (±360°) or DC (±100 V).')
     unique('v/'+key+'/'+hz)
     if(!fxHz.includes(hz))extra.push(hz)
-    return {node:key,hz,volts:dc?v:src.value*10**(v/20),deg}
+    return {node:key,hz,volts:dc||tag==='volts'?v:src.value*10**(v/20),deg}
  })
  const bank=previous&&previous.d===d&&previous.load===load&&extra.every(hz=>previous.tests.some(t=>t.hz===hz))&&
     previous.tests.every(t=>fxHz.includes(t.hz)||extra.includes(t.hz))?previous:fxBank(d,load,extra)
@@ -27627,7 +27867,7 @@ function fxReport(bank,rows,skip=[],answer=fxAnalyze(bank,rows,skip)){
 }
 function fxStamp(q){
  const w=q.core.w
- return JSON.stringify([w.rev,w.waitingE,w.d.parts,w.d.nets,w.d.out,w.plan.map,w.placed,w.conflict,
+ return JSON.stringify([w.rev,w.waitingE,w.d.normalized,w.evidence?.readings,w.d.parts,w.d.nets,w.d.out,w.plan.map,w.placed,w.conflict,
     w.report?.graph,w.report?.samples,w.evidence?.capture,reportedE(w)?.capture,reportedE(w)?.load])
 }
 function fxSession(u){
@@ -27637,7 +27877,7 @@ function fxSession(u){
 }
 function fxRun(v,rows,skip=[],bank=v.bank){
  const answer=rows.length?fxAnalyze(bank,rows,skip):null
- Object.assign(v,{answer,bank,rows,skip,repair:null,error:'',edit:false})
+ Object.assign(v,{answer,bank,rows,skip,theory:null,repair:null,error:'',edit:false})
 }
 function fxRead(bank,c,model){
  if(c.part){
@@ -27648,8 +27888,8 @@ function fxRead(bank,c,model){
  const [x,y]=ac(sys.m,hz)[sys.targets[node]]
  return {test,node,hz,volts:hz?Math.hypot(x,y):x,deg:hz?Math.atan2(y,x)*180/Math.PI:0}
 }
-// Generate only the requested observation with the independent real block
-// solver. The inverse search never receives the altered design.
+
+
 function fxPractice(v,index){
  const b=v.bank,p=passives(b.d)[index]
  requireBG(p,'Choose an available practice case.')
@@ -27678,7 +27918,7 @@ function fxOpen(u,practice=false){
     fxRun(v,rows)
     v.split=!!splitResponse(w)
  }else if(practice)fxPractice(v,0)
- else {fxRun(v,[]);v.edit=true}
+ else {fxRun(v,[]);fxFields(v)}
  q.fx=v
  return v
 }
@@ -27708,7 +27948,17 @@ function fxAction(u,op,z){
  requireBG(u.modal==='diagnosis'&&v,'This circuit has changed. Start a new comparison on this revision.')
  const {bank:b,rows:r,answer:a,example:e,record}=v,c=a?.choice
  const manual=!record&&!e
- if(op==='next'&&e&&c)fxRun(v,[...r,fxRead(b,c,e.model)],v.skip)
+ if(op==='challenge'&&/^\d$/.test(z)&&a?.groups[+z]?.ref&&!v.edit){
+    const g=a.groups[+z]
+    v.theory={ref:g.ref,fit:fxChallenge(b,r,g),after:false}
+ }else if(op==='back'&&v.theory)v.theory=null
+ else if(op==='swap'&&v.theory?.fit)v.theory.after=!v.theory.after
+ else if(op==='practice'&&manual&&v.edit&&!r.length){
+    fxPractice(v,Math.floor(Math.random()*passives(b.d).length))
+    v.custom=true
+ }else if(op==='notes'&&e&&v.custom){
+    v.example=null;fxRun(v,[]);fxFields(v)
+ }else if(op==='next'&&e&&c)fxRun(v,[...r,fxRead(b,c,e.model)],v.skip)
  else if(op==='again'&&e)fxPractice(v,(e.index+1)%passives(b.d).length)
  else if(op==='try'&&e&&/^\d$/.test(z)&&a.groups[+z]?.ref){
     v.repair=fxRetest(v,b.parts.find(p=>p.ref===a.groups[+z].ref))
@@ -27722,15 +27972,19 @@ function fxAction(u,op,z){
     if(record)labAction(u,'follow',pin)
     else {labFocus(q,pin);labAction(u,'tab','Assemble')}
     u.modal='';return
- }else if(op==='edit'&&manual){v.edit=true;v.error=''}
+ }else if(op==='edit'&&manual)fxFields(v)
+ else if(op==='list'&&manual&&v.edit){v.list=true;v.error=''}
+ else if(op==='form'&&manual&&v.edit){v.list=false;v.error=''}
  else if(op==='cancel'&&manual&&r.length){v.edit=false;v.error='';v.notes=v.saved}
- else if(op==='read'&&manual&&v.edit){
+ else if((op==='read'||op==='add')&&manual&&v.edit){
     try{
+       if(op==='add'&&!fxAdd(v))return
        const {bank,rows}=fxParse(b.d,v.notes,b.load,b)
        fxRun(v,rows,v.skip,bank);v.saved=v.notes
     }catch(err){v.error=err.message}
  }else if(op==='export'&&a&&!v.edit){
     const payload={...fxReport(b,r,v.skip,a),revision:v.board.rev,repair:v.repair,
+       alternative:v.theory?{...v.theory,parts:b.d.parts}:undefined,
        origin:record?'timed record · '+reportedE(v.board).origin:e?'practice':'unverified notes'}
     return {file:{filename:'benchguide-search.json',mime:'application/json',body:JSON.stringify(payload,null,2)+'\n'}}
  }else throw Error('Choose an available reading or comparison.')
@@ -27751,8 +28005,10 @@ function fxValue(v,r){
  return round(20*Math.log10(Math.max(1e-12,r.volts/v.bank.src.value)),2)+' dB  /  '+round(r.deg,1)+'°'
 }
 function fxSaved(v){
- const {answer:a,rows}=v
- return `<ol class="fx-trail">${rows.map((r,i)=>`<li class="${a.revisit.includes(i)?'fx-check':''}"><small>${i+1}</small><b>${esc(fxName(r))}</b><span>${esc(fxValue(v,r))}</span></li>`).join('')}</ol>`
+ const {answer:a,rows,repair}=v
+ return `<ol class="fx-trail">${rows.map((original,i)=>{
+    const test=repair?.repeat[i],r=test?.reading||original
+    return `<li class="${test?test.inBand?'good':'fx-check':a.revisit.includes(i)?'fx-check':''}"><small>${test?test.inBand?'Pass':'Fail':i+1}</small><b>${esc(fxName(r))}</b><span>${esc(fxValue(v,r))}</span></li>`}).join('')}</ol>`
 }
 function fxGuess(v){
  const {choice:c,groups:g}=v.answer
@@ -27764,7 +28020,7 @@ function fxGuess(v){
  const l=Math.min(...data.flat().map(p=>p[0])),h=Math.max(...data.flat().map(p=>p[1]))
  const x=t=>100*(t-l)/Math.max(h-l,1e-24)
  const fmt=t=>si(t,unit,3)
- return `<div class="fx-expect">${line('Possible '+(part?'meter readings':c.hz?'amplitudes':'voltages'),'axis')}
+ return `<div class="fx-expect">${line(part?'Possible '+c.part+' readings':'Possible '+(c.hz?'amplitudes':'voltages')+' at '+c.node,'axis')}
  ${data.map((vals,j)=>{
     const merged=[]
     for(const [a,b] of vals.sort((a,b)=>a[0]-b[0])){
@@ -27774,10 +28030,10 @@ function fxGuess(v){
     }
     const name=g[j].ref||'As drawn'
     const desc=merged.map(([a,b])=>fmt(a)+' to '+fmt(b)).join(' or ')
-    return `<div class="fx-range" role="img" aria-label="${quote(name+', '+desc)}" title="${quote(desc)}"><b>${esc(name)}</b><span>${merged.map(([a,b])=>`<i style="left:${x(a)}%;width:${x(b)-x(a)}%"></i>`).join('')}</span></div>`
+    return `<div class="fx-range" role="img" aria-label="${quote(name+', '+desc)}" title="${quote(desc)}"><b>${g[j].ref?'If ':''}${esc(name)}</b><span>${merged.map(([a,b])=>`<i style="left:${x(a)}%;width:${x(b)-x(a)}%"></i>`).join('')}</span></div>`
  }).join('')}
  <div class="fx-range"><b></b><div><span>${fmt(l)}</span><span>${fmt(h)}</span></div></div>
- <p>${c.apart.length?'Separated pairs'+(c.hz?' using both amplitude and phase':'')+' · '+c.apart.map(pair=>pair.map(i=>esc(g[i].ref||'As drawn')).join(' or ')).join(', '):'These bands overlap. The reading may still narrow the values.'}</p></div>`
+ <p>${c.apart.length?'This distinguishes '+(c.hz?'(including phase) ':'')+c.apart.map(pair=>pair.map(i=>esc(g[i].ref||'As drawn')).join(' from ')).join(', '):'These bands overlap. The reading may still narrow the values.'}</p></div>`
 }
 function fxPlot(v){
  const {before,after,dt}=v.repair,steps=[before.step,after.step]
@@ -27794,13 +28050,53 @@ function fxAdvice(v){
  if(g.length===1){
     if(!g[0].ref)return ['The design still fits.','These readings fit ordinary part variation. They cannot rule out every wiring or contact problem.']
     const p=fxPart(v,g[0].ref)
-    return [p.ref+' is the only match left.','The plan calls for '+partValue(p)+'. '+(v.example?'Try that value and repeat every check.':'Confirm its value independently. An extra path can imitate a changed part.')]
+    return [p.ref+' is the only match in this model.','The plan calls for '+partValue(p)+'. '+(v.example?'Try that value and repeat every check.':'Confirm its value independently. An extra path can imitate a changed part.')]
  }
  if(!c)return ['No clear split yet.','The available readings overlap. Check for a hidden path or bring back an unavailable point.']
  const names=g.map(t=>t.ref||'ordinary variation')
- const why=c.worst<g.length?'At most '+c.worst+(c.worst===1?' explanation fits':' explanations fit')+' a new reading under these assumptions.':'This may narrow the range without identifying a single part.'
- return [c.part?'Check '+c.part+' separately.':'Look at '+c.node+(c.hz?' at '+si(c.hz,'Hz',4):' at DC')+'.',
-    (c.part?'No accessible signal gives a clear split. A separate value for '+c.part+' adds new information. ':g.length<=3?names.slice(0,-1).join(', ')+' and '+names.at(-1)+' all fit. ':'Several explanations fit. ')+why]
+ const why=c.worst<g.length?c.worst===1?'One more reading can separate them.':'This narrows the list to '+c.worst+' or fewer.':'This may narrow the range without identifying a single part.'
+ return [c.part?'Check '+c.part+' separately.':v.example&&!v.custom&&c.node==='mid'?'Test between the stages.':'Check '+c.node+(c.hz?' at '+si(c.hz,'Hz',4):' at DC')+'.',
+    (c.part?'Signals alone can’t separate the remaining possibilities. ':'')+
+    (c.part?'':v.example&&!v.custom&&c.node==='mid'?'The point marked mid joins the two filters. Check it at '+(c.hz?si(c.hz,'Hz',4):'DC')+'. ':g.length<=3?names.slice(0,-1).join(', ')+' and '+names.at(-1)+' all fit. ':'Several explanations fit. ')+why]
+}
+function fxEntry(v){
+ const b=v.bank,t=v.form,c=v.answer?.choice,hz=t.mode==='ac'||t.mode==='volts',part=t.mode==='part'
+ const edit=(k,title,example,decimal=true)=>`<label>${esc(title)}${inp('fx-'+k,title,t[k]||'','placeholder="'+quote(example)+'" maxlength="36"'+(decimal?' inputmode="decimal"':''))}</label>`
+ const unit=part?fxUnit(fxPart(v,t.id)):null
+ const points=part?passives(b.d).map(p=>[p.ref,p.ref+' · '+partValue(p)]):b.nodes.map(n=>[n,n])
+ return `<div class="fx-enter">
+ ${lead('What did you record?',c?'The suggested point is filled in. You can choose another if you have a different reading.':'Use saved readings from the same circuit and receiver. You can also try a simulated fault on this design.')}
+ <div class="fx-fields"><label>Type of reading${sel('fx:mode','Reading type',t.mode,[['ac','AC gain and phase'],['volts','AC amplitude and phase'],['dc','DC voltage'],['part','Independent part value']])}</label>
+ <label>${part?'Part':'Signal point'}${sel(part?'fx:id':'fx:node',part?'Part':'Signal point',part?t.id:t.node,points)}</label>
+ ${hz?edit('hz','Frequency (Hz)','100'):''}
+ ${edit('level',part?'Value ('+unit+')':t.mode==='ac'?'Gain (dB)':hz?'Amplitude (V)':'Voltage (V)',part?'Include the prefix':t.mode==='ac'?'−6':'0.5',false)}
+ ${hz?edit('phase','Phase (°)','−58',false):''}</div>
+ <p>${part?'Only use an independent value. Examples include 10kΩ, 100nF and 10mH. Do not measure impedance on a connected board.':hz?'Compare with the '+si(b.src.value,'V')+' input. Use a minus sign when the output lags.':'Use the steady voltage relative to the return.'}</p>
+ ${v.error?`<p class="fx-check" role="alert">${esc(v.error)}</p>`:''}
+ <div class="dg-actions">${btn('fx:add','Add reading','right','dg-primary')}${btn('fx:list',v.rows.length?'Edit list':'Paste readings','edit','dg-out')}
+ ${v.rows.length?btn('fx:cancel','Cancel','','dg-out'):btn('fx:practice','Try a mystery here','aperture','dg-out')}</div>
+ ${v.rows.length?fxSaved(v):''}</div>`
+}
+function fxFields(v){
+ const c=v.answer?.choice
+ v.list=false;v.edit=true;v.error=''
+ v.form={mode:c?.part?'part':c?.hz===0?'dc':'ac',hz:c?.hz||100,node:c?.node||v.bank.d.out,id:c?.part||passives(v.bank.d)[0].ref}
+}
+function fxAdd(v){
+ const t=v.form,level=(t.level||'').trim()
+ const data=t.mode==='part'?['part',t.id,level]:t.mode==='dc'?['dc',t.node,level]:
+    [t.mode,t.node,t.hz,level,t.phase||'']
+ const line=data.join(',').replace(/−/g,'-')
+ if(!level||/[\r\n,]/.test(level)||data.some(d=>/[\r\n,]/.test(d))){v.error='Enter a single value. Use a dot for decimals.';return false}
+ v.notes=[v.saved||'',line].filter(Boolean).join('\n')
+ return true
+}
+function fxNear(v,c){
+ if(!c)return ''
+ const w=v.board
+ const pins=c.part?pinsOf(fxPart(v,c.part)):w.plan.keys.filter(k=>netAtE(w,k)===c.node)
+ const observed=v.record&&measuredCircuit(w)
+ return `<p class="fx-near">${observed?'Recorded':'Plan'} · ${pins.map(k=>esc(k+' at '+(observed?observed.pins.get(k)?.site||'?':w.plan.map[k]))).join(' · ')}</p>`
 }
 function fxNotes(v){
  const b=v.bank,p=passives(b.d)[0]
@@ -27810,7 +28106,7 @@ function fxNotes(v){
  <label for="fxNotes">One reading per line</label>
  <textarea data-field="fxNotes" id="fxNotes" rows="5" spellcheck="false" maxlength="4096" placeholder="${quote('ac,'+b.d.out+',100,-6,-58')}">${esc(v.notes)}</textarea>
  ${v.error?`<p role="alert" class="fx-check">${esc(v.error)}</p>`:''}
- <div class="dg-actions">${btn('fx:read','Compare readings','right','dg-primary')}${v.rows.length?btn('fx:cancel','Cancel','','dg-out'):''}</div>
+ <div class="dg-actions">${btn('fx:read','Compare readings','right','dg-primary')}${!v.rows.length&&!v.notes.trim()?btn('fx:form','One reading','left','dg-out'):''}${v.rows.length?btn('fx:cancel','Cancel','','dg-out'):''}</div>
  ${pairs([['AC · Hz, gain in dB, angle in degrees','ac,'+b.d.out+',100,-6,-58'],['DC · volts','dc,'+b.d.out+',0.62'],['Independent part value','part,'+p.ref+','+p.value]])}
  <p>Examples only. AC gain and phase refer to the fixed ${si(b.src.value,'V')} source. A part value must come from an independent check, never a guess from this trace. Use ${esc(fxUnit(p))} for ${esc(p.ref)}. Do not test a connected circuit for impedance.</p></div>`
 }
@@ -27823,46 +28119,91 @@ function fxAssumptions(v){
  <p>Prefer a point below 100 kΩ with limited modeled loading. Compare the worst number left, then how many pairs two checks can separate. Only consider a separate part reading when signals run out. Review saved values only. No instrument is driven.</p>
  ${a?pairs(Object.entries(a.skips).map(([k,n])=>[labels[k],n]).concat(a.choice?.screen?[['Source impedance bound',si(a.choice.screen.ohms,'Ω')],['Modeled disturbance bound',si(a.choice.screen.volts,'V')]]:[])):''}</details>`
 }
+function fxProofDiagram(p,alt,replaced){
+ const ink='#284f4b',color='#ac5623',unit=({R:'Ω',C:'F',L:'H'})[p.kind]
+ const g=new Canvas(302)
+ const symbol=(x,y,v,ref,c)=>{
+    g.rect(x-55,y-24,110,48,'#fcfcfa',8,c,1.5)
+    g.mid(x,y-3,ref,14,c,660,true)
+    g.mid(x,y+15,si(v,unit,4),14,c,560,true)
+ }
+ if(alt&&p.parallel){
+    for(const x of [43,259]){
+       g.line(x===43?18:284,65,x,65,ink,2.5)
+       g.line(x,31,x,99,ink,2.5)
+       g.circle(x,65,4,ink)
+    }
+    for(const y of [31,99])g.line(43,y,259,y,ink,2.5)
+ }else g.line(18,65,284,65,ink,2.5)
+ for(const x of [18,284])g.circle(x,65,5,ink)
+ symbol(alt&&!p.parallel?79:151,alt&&p.parallel?31:65,alt||replaced?p.nominal:p.value,p.ref,ink)
+ if(alt)symbol(p.parallel?151:223,p.parallel?99:65,p.extra,'Extra '+p.kind,color)
+ return `<div class="fx-sketch" aria-hidden="true">${stage(g,302,130,alt?'extra':'alone')}</div>`
+}
+function fxTheory(v){
+ const t=v.theory,p=t.fit,back=btn('fx:back','Back to readings','left','dg-out')
+ if(!p)return `<div class="fx-advice" tabindex="-1">${lead('No example found for '+t.ref,'This check varies one value while keeping its neighbors fixed. A lack of examples cannot rule out hidden paths.')}${back}</div>`
+ const {strongest:q,ref,kind,direct}=p,u=({R:'Ω',C:'F',L:'H'})[kind],after=t.after
+ const show=z=>q.hz?si(fxMag(z),'V',4)+' · '+round(Math.atan2(z[1],z[0])*180/Math.PI,1)+'°':si(z[0],'V',4)
+ const phrase=direct==='different'?'The independent value you entered rules out B.':direct==='both'?'Even the independent reading covers both values.':'An independent value for '+ref+' could help tell these apart.'
+ const changed=q.gap>1e-6,alt=p.parallel?'parallel':'series'
+ const title=after?changed?'The two repairs disagree.':'Even this change is hard to see.':'Two circuits, the same signal.'
+ return `<div class="fx-advice" tabindex="-1">${lead(title,after?'In A the changed value is gone. In B the extra path stays. These are predictions, separate from the repair record.':
+    'This is one possible fit for '+ref+'. The part sits between '+p.terminals.join(' and ')+'. An extra component in '+alt+' can produce the same voltage trace.')}
+ <div class="fx-twins">${[false,true].map(b=>`<div>
+ ${line(b?'B · Extra component':'A · '+(after?'New':'Changed')+' part')}
+ ${fxProofDiagram(p,b,after)}
+ <p>${esc(ref)} · ${si(b||after?p.nominal:p.value,u,4)}${b?' + '+si(p.extra,u,4)+' in '+alt:''}</p>
+ <b>${esc(show(b?q.two:after?q.after:q.one))}</b></div>`).join('')}</div>
+ <p>${esc(fxName(q))} · Before replacement, the two predictions differ by at most ${si(p.peak,'V',2)} across ${p.count} modeled points. ${esc(phrase)}</p>
+ <div class="dg-actions">${btn('fx:swap',after?'Undo comparison':'Replace '+ref+' in both','repair','dg-primary')}${back}${btn('fx:export','Save both models','save','dg-out')}</div>
+ <details><summary>Why are the signals identical?</summary>
+ <p>Both networks have the same ideal impedance at their terminals. All receivers stay in place. The extra component is an illustration, with no added stray load at an internal join. Neighbor values are fixed for this fit. ${p.dcReduction?'At DC the pair is reduced to an ideal '+p.dcReduction+'.':''} This cannot verify a physical repair or prove which circuit you have.</p>
+ <p>Simulated only. Leave the board disconnected and unpowered. No impedance stimulus is authorized.</p></details></div>`
+}
 function fxPanel(u){
  const v=fxSession(u)
  if(!v)return lead('Readings expired','Open the updated circuit before comparing again.')
  const {bank:b,answer:a,example:e,rows:r,record,repair:s}=v,manual=!record&&!e
- if(v.edit)return fxNotes(v)+fxAssumptions(v)
+ if(v.theory)return fxTheory(v)
+ if(v.edit)return (v.list?fxNotes(v):fxEntry(v))+fxAssumptions(v)
  const {choice:c,groups:g}=a,[title,copy]=fxAdvice(v)
  const focus=c?.part||(g.length===1?g[0].ref:'')
- const diagram=pathDiagram(b.d,focus,c?.node,false,u.narrow,true)
+ const diagram=pathDiagram(b.d,focus,c?.node,false,u.narrow,'search')
  const primary=e?s?.pass?btn('fx:again','Next mystery','right','dg-primary'):c?
     btn('fx:next',c.part?'Reveal '+c.part+' value':'Reveal reading','aperture','dg-primary'):a.status==='isolated'?
     btn('fx:try:0','Try replacing '+focus,'repair','dg-primary'):btn('fx:again','Next mystery','right','dg-primary'):
-    manual?btn('fx:edit','Edit readings','edit','dg-primary'):v.split?btn('split:open','See a hidden path','patch','dg-primary'):''
+    manual?btn('fx:edit',c?'Add a reading':'Review readings','edit','dg-primary'):v.split?btn('split:open','See a hidden path','patch','dg-primary'):''
  const candidates=g.map(({ref,ranges},i)=>{
     const p=fxPart(v,ref),fmt=n=>si(n,fxUnit(p))
     return `<div class="fx-part"><div><b>${esc(ref||'As drawn')}</b>
        <span>${p?esc(ranges.map(([l,h])=>fmt(l)+' – '+fmt(h)).join(' or ')):'Every part within tolerance'}</span></div>
        ${p?mini('fx:locate:'+i,'pin','Show '+ref+' on the board','dg-out'):''}</div>`
  }).join('')
- const label=e?'Practice · Simulated':manual?'Your notes · Unverified':record.origin==='simulated'?'Simulated recording':'Imported recording'
- const scale=`<div class="fx-meta"><span>${label}</span><b>${r.length} ${r.length===1?'reading':'readings'} · ${g.length} left</b></div>`
+ const label=e?'Simulation · Find one changed part':manual?'Your notes · Unverified':record.origin==='simulated'?'Simulated recording':'Imported recording'
+ const scale=`<div class="fx-meta"><span>${label}</span><b>${r.length} ${r.length===1?'reading':'readings'} · ${g.length} ${g.length===1?'possibility':'possibilities'}</b></div>`
  return `${scale}<div class="fx-grid"><div>
- <div class="fx-advice" tabindex="-1"><h2>${esc(title)}</h2><p>${esc(copy)}</p>
+ <div class="fx-advice" tabindex="-1"><h2>${esc(title)}</h2><p>${esc(copy)}</p>${s?'':fxNear(v,c)}
  <div class="dg-actions">${primary}${c?btn('fx:skip',c.part?'No part reading':'Point unavailable','','dg-out'):''}
  ${v.skip.length?btn('fx:restore','Restore points','reset'):''}</div></div>
  ${s?fxPlot(v):c?fxGuess(v):''}
+ ${!s&&e&&r[0].hz?`<div class="fx-note"><div><span>Expected at ${esc(fxName(r[0]))}</span><b>${esc(fxValue(v,fxRead(b,r[0],b.d)))}</b></div><div><span>Recorded</span><b>${esc(fxValue(v,r[0]))}</b></div></div>`:''}
+ ${a.status==='isolated'?btn('fx:challenge:0','What else could cause this?','help','dg-out fx-turn'):''}
  ${s?pairs(Object.entries(s.checks).map(([k,t])=>[checkLabelE[k],t.pass?'Pass':'Fail'])):''}
  ${e&&c?`<details><summary>Try a replacement first</summary><div class="dg-actions">${g.map((t,i)=>t.ref?btn('fx:try:'+i,'Try '+t.ref,'repair','dg-out'):'').join('')}</div></details>`:''}
  </div><div>
  ${diagram}
- ${g.length?line('Still possible','patch')+candidates:''}
- ${line(r.length===1?'First reading':'Readings so far','log')}${fxSaved(v)}
+ ${g.length?line(s?'Before the test':'Still possible','patch')+candidates:''}
+ ${line(s?'Readings after replacement':r.length===1?'First reading':'Readings so far','log')}${fxSaved(v)}
  ${!record&&r.length>1?btn('fx:undo','Undo last reading','undo','dg-out'):''}
  </div></div>
  ${fxAssumptions(v)}
- <div class="fx-bottom dg-actions">${btn('fx:export','Save analysis','save','dg-out')}${e?btn('lab:open','Open my circuit','folder','dg-out'):''}<span>Model only · No hardware control</span></div>`
+ <div class="fx-bottom dg-actions">${btn('fx:export','Save analysis','save','dg-out')}${e?v.custom?btn('fx:notes','Back to my notes','left','dg-out'):btn('lab:open','Open my circuit','folder','dg-out'):''}<span>Model only · No hardware control</span></div>`
 }
 
-// Build the inspection schematic from the qualified graph and its own
-// measured values. The plan is only consulted to enable an existing UI
-// selection, never to fill a missing pin or label a connection.
+
+
+
 function measuredCircuit(w){
  const facts=benchFactsE(w)
  if(w.waitingE||!facts.current||!facts.netlist||facts.revision!==w.rev)return null
@@ -27968,8 +28309,8 @@ function designerTransfers(u,w){
  return options.length?`<div class="dg-actions">${options.join('')}</div>`:'<small>These values match the designer inputs.</small>'
 }
 
-// Show a separate part key with the planned pair of sockets. Do not
-// render an absent part as though it was sitting in the board.
+
+
 function assemblyPartGuide(ctx){
  const {w,part:p,lead}=ctx
  const g=new Canvas(288),mat=materialsBG(g)
@@ -28037,8 +28378,8 @@ function assemblyPartGuide(ctx){
  </div>`
 }
 
-// The plan and the survey are rendered from different sources. A missing
-// lead or identity in the survey is never filled from the placement plan.
+
+
 function labTitle(d){
  return d.name||'Untitled circuit'
 }
@@ -28117,7 +28458,7 @@ function labMap(ctx){
     const keys=pinsOf(p)
     if(!keys.every(k=>sockets.includes(actual[k])))continue
     const body=observed?surveyPart(w,p):p
-    // A package rendered on evidence must have resolved identity and value.
+
     if(!body||body.kind==='V')continue
     const positions=keys.map(k=>at(actual[k]))
     if(positions.length>2){
@@ -28157,8 +28498,8 @@ function labMap(ctx){
  }
  if(observed&&loc&&map.get(loc)===lead&&decoded.occupied[loc]&&!decoded.uncertain?.includes(loc)&&
     !graph.unresolved?.[pinName(lead)]&&Object.values(actual).filter(h=>h===loc).length===1){
-    // The socket and its matching row are both marked. Use the observed
-    // pin only, never a suggested address from the plan.
+
+
     const [x,y]=at(loc)
     const ink=graph.status[lead]?.state==='poor'?'#983217':'#084b3d'
     g.rect(x-24,23,48,31,ink,8,'#fff',1.5)
@@ -28170,8 +28511,8 @@ function labMap(ctx){
     }
  }
  if(loc&&!observed&&!actual[lead]&&!w.conflict&&!probes.length){
-    // A hollow outline represents a suggestion. It is never part of the
-    // observation map, and it never occupies a hole in the electrical model.
+
+
     const [x,y]=at(loc)
     const tip=cue%2?'−':'+',label=loc+(part.polar?' '+tip:'')
     g.rect(x-24,23,48,31,'#074938',8,'#e6fff1',1.7)
@@ -28277,7 +28618,7 @@ function surveyPart(w,p){
  if(!piece||p.kind!=='C')return piece
  const sites=pinsOf(p).map(k=>w.report.graph.leads[k])
  const record=reportedE(w)?.bodies.find(v=>v.kind==='C'&&v.ends.length===sites.length&&v.ends.every((h,i)=>h===sites[i]))
- // Ordered ends and an orientation check are not proof of a polarized package.
+
  return {...piece,polar:typeof record?.polar==='boolean'&&record.orientation===true?record.polar:null}
 }
 function evidenceSheet(ctx){
@@ -28482,8 +28823,8 @@ function smallBenchHelp(ctx){
 }
 function stationLayout(u){
  const q=currentLab(u),ctx={...assessedLab(q),narrow:u.narrow},{w,state,facts,waiting,physical}=ctx
- // These derived values live only for this render. Each edit or incoming
- // observation starts from a new context. Actions revalidate independently.
+
+
  if(facts.timed&&!waiting&&q.tab!=='Tester'){
     ctx.metrics=diagnosticMetrics(w)
     if(ctx.metrics.status==='outside'&&facts.matched)ctx.estimate=equivalentShuntE(w)
@@ -28507,8 +28848,8 @@ function stationLayout(u){
  </div>`
 }
 
-// Give the learner a place to repair text without changing any circuit.
-// Locations are suggestions only. The importer remains the sole parser.
+
+
 function issueLine(source,reason){
  if(!source||source.length>240000)return null
  const quoted=reason.match(/“([^”\n]{1,80})”/)?.[1]
@@ -28623,8 +28964,8 @@ function reviewOutput(u,arg){
 function circuitPreview(u,q){
  const w=q.candidate,d=w.d,info=benchFactsE(w),choices=intakeNodes(q)
  const name=q.name==='Pasted text'&&!w.readOnly?d.format+' circuit':q.name
- // Always a preview of the intended design. No accepted electrical
- // observation or event is created by displaying its topology.
+
+
  const compact=d.parts.every(p=>p.ref.length<=6&&partValue(p).length<=9)&&d.nets.every(n=>n.length<=11)
  const drawing=compact?pathDiagram(d,'',d.out,false,true,true):''
  const context=q.kind==='attach'?'This survey will be checked against the selected circuit and its earlier revisions.':w.waitingE?'A fresh survey is still required.':w.readOnly?(info.origin==='simulated'?'Simulated observation. The file contains practice readings for this revision.':'Imported record. The original instrument and calibration remain unverified.'):'This opens a separate bench. Placing a part cannot establish contact.'
@@ -28670,7 +29011,7 @@ function importData(u,raw,name='Pasted text'){
  const parsed=text.startsWith('{')?JSON.parse(text):null
  if(u.lab?.attachment)requireBG(parsed?.format==='BenchGuide-D-survey','Choose a converted survey for this circuit.')
  if(!u.lab?.attachment&&(/^\$(date|version|timescale|var|comment|scope)\b/.test(text)||/[.]vcd$/i.test(name))){
-    // VCD is a passive digital recording. It cannot supply observations.
+
     const next=openEvents(raw,name)
     u.eventView=next;u.modal='eventView';u.running=false;u.paste='';return
  }
@@ -28730,6 +29071,14 @@ function asUSD(v){
 }
 function change(u,key,value){
  const f=product(u),[op,at]=key.split(':'),i=+at
+ if(op==='fx'){
+    const v=fxSession(u)
+    requireBG(u.modal==='diagnosis'&&v?.edit&&['mode','id','node'].includes(at),'Open your readings first.')
+    const ok=at==='mode'?['ac','volts','dc','part'].includes(value):at==='id'?
+       passives(v.bank.d).some(p=>p.ref===value):v.bank.nodes.includes(value)
+    requireBG(ok,'Choose a known measurement.')
+    Object.assign(v.form,{[at]:value,level:'',phase:''});v.error='';return
+ }
  if(op==='logicLane'||op==='logicRef'||op==='logicBaud'){
     traceAdjust(u,op==='logicLane'?'lane':op==='logicRef'?'ref':'baud',value);return
  }
@@ -29169,7 +29518,7 @@ function attach(s,el,bridge,classic,callbacks){
     }else if(u.modal==='arrange'&&u.returnToMap){
        $('.ar-choices [aria-pressed="true"]')?.focus({preventScroll:true})
     }else if(u.modal==='diagnosis'&&u.fxJump){
-       ($('[data-field="fxNotes"]')||$('.fx-advice'))?.focus({preventScroll:true})
+       ($('[data-field="fxNotes"]')||$('[data-field="fx-level"]')||$('.fx-advice'))?.focus({preventScroll:true})
        u.fxJump=false
     }else if(u.modal==='pulse'&&key?.key==='a/pulse:test'){
        $('.pu-keep button')?.focus({preventScroll:true})
@@ -29228,8 +29577,8 @@ function attach(s,el,bridge,classic,callbacks){
        synchronize(u);present()
        return true
     }catch(err){
-       // A visualization error must never strand a project or bypass the
-       // existing bench session's independent connection checks.
+
+
        switchMode(false)
        s.alert='Could not draw the designer. '+String(err.message||err).slice(0,120)
        return false
@@ -29339,7 +29688,7 @@ function attach(s,el,bridge,classic,callbacks){
        }
        else if(id.startsWith('fx:')&&u.modal==='diagnosis'){
           const v=fxSession(u)
-          if(v)announce(v.edit?v.error||'Paste one reading per line.':fxAdvice(v).join(' '))
+          if(v)announce(v.theory?$('.fx-advice h2')?.textContent:v.edit?v.error||'Enter your saved reading.':fxAdvice(v).join(' '))
        }
        else if(id.startsWith('pulse:')&&u.modal==='pulse'){
           announce(id==='pulse:test'?'Stay-off test saved. '+(u.pulse.v.trips?'This design fails the test.':'This design passes the test.'):pulseSpoken(product(u).d,u.pulse.v))
@@ -29594,7 +29943,7 @@ function attach(s,el,bridge,classic,callbacks){
              f.dragOrigin=initial.before
              try{adjustSensorF(f,i,Number(t.value)/1000)}finally{delete f.dragOrigin}
           }
-          // Keep the native slider alive until release.
+
           const a=$('.dg-time svg')
           if(a){
              const update=document.createElement('div')
@@ -29633,6 +29982,7 @@ function attach(s,el,bridge,classic,callbacks){
     }
     else if(k==='idea'){u.idea=t.value;u.ideaError='';$('.hs-try')?.remove()}
     else if(k==='draftValue')ink(u).edit.value=t.value
+    else if(['fx-hz','fx-level','fx-phase'].includes(k)&&u.modal==='diagnosis'&&currentLab(u)?.fx?.edit)currentLab(u).fx.form[k.slice(3)]=t.value
     else if(k==='fxNotes'&&u.modal==='diagnosis'&&currentLab(u)?.fx?.edit)currentLab(u).fx.notes=t.value
     else if(k==='comparison')u.comparison.text=t.value
     else if(k==='compareGoal')u.comparison.goal=t.value
@@ -29644,7 +29994,7 @@ function attach(s,el,bridge,classic,callbacks){
     const key=ev.target.dataset.change
     if(!key)return
     try{change(u,key,ev.target.value)}catch(err){warn(err)}
-    // Defer until a pending click has had a chance to reach its button.
+
     if(!ev.target.matches('select')&&pointerClick){
        clearTimeout(afterClick)
        afterClick=setTimeout(()=>{if(visible&&!gesture)immediate();afterClick=0},500)
@@ -29698,8 +30048,8 @@ function attach(s,el,bridge,classic,callbacks){
        const j=clip(column(h)+Number(ev.key==='ArrowRight')-Number(ev.key==='ArrowLeft'),1,12)
        let cell=$('[data-grid="'+rows[i]+j+'"]')
        if(!cell){
-          // Observations may have unresolved or unoccupied sockets. Move to
-          // the closest selectable point in the requested direction.
+
+
           const dx=j-column(h),dy=i-rows.indexOf(h[0])
           const distance=c=>{
              const k=c.dataset.grid,a=column(k)-column(h),b=rows.indexOf(k[0])-rows.indexOf(h[0])
@@ -29716,6 +30066,8 @@ function attach(s,el,bridge,classic,callbacks){
           id=({request:'send',component:'value',idea:'make',testName:'add-test'})[field]
           if(cmd&&field==='paste'&&u.modal==='open')id='review-text'
           if(field==='comparison')id='compare:value'
+          if(u.modal==='diagnosis'&&['fx-hz','fx-level','fx-phase'].includes(field))id='fx:add'
+          if(cmd&&u.modal==='diagnosis'&&field==='fxNotes')id='fx:read'
           if(field==='compareGoal')id='compare:fit'
           if(field==='idea'&&u.modal==='start')id='table:propose'
           if(field==='draftValue'&&ink(u).ref)id='draft:change'
@@ -29758,8 +30110,8 @@ function attach(s,el,bridge,classic,callbacks){
  bridge.querySelector('button').onclick=resume
  function route(name,first=false){
     if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital','explain','pulse','parallel','mini','diagnose'].includes(name)&&!ids.has(name))return
-    // Never take an action specified by arbitrary URL text. Changing tabs
-    // cannot load a file, authorize a guide, or discard a physical record.
+
+
     if(!first){
        if(!visible||s.live)return
        lastFile++;u.running=false;gesture=null;u.modal='';u.error='';u.notice=''
@@ -29795,7 +30147,7 @@ function attach(s,el,bridge,classic,callbacks){
  return {active:()=>visible,redraw,key,tick,read,watch:stream.poll,light:lamps.tick,stop(){lamps.stop();stream.stop();u.running=false;clock=null}}
 }
 
-return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,fxBank,fxAnalyze,fxParse,fxReport,fxSession,fxBand,fxRows,fxGet,fxScreen,fxJoint,fxDiscs,fxScore,projectedSocket,sceneStep,scenePoint,turnBoard,sizingData,sizingEdit,arrangeValid,outlinePlan,layoutCandidate,anchoredLayoutBG,rangeGap,compareChecks,currentSeparation,splitResponse,splitView,captureMap,timingCounts,stripContext,pulseEdge,pulseResult,pulseRows,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
+return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,fxBank,fxAnalyze,fxParse,fxReport,fxSession,fxBand,fxRows,fxGet,fxScreen,fxJoint,fxDiscs,fxScore,fxChallenge,fxAlias,fxReferenceBand,fxReferenceRows,fxRegions,projectedSocket,sceneStep,scenePoint,turnBoard,sizingData,sizingEdit,arrangeValid,outlinePlan,layoutCandidate,anchoredLayoutBG,rangeGap,compareChecks,currentSeparation,splitResponse,splitView,captureMap,timingCounts,stripContext,pulseEdge,pulseResult,pulseRows,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
 })()
 
 function mountD(){

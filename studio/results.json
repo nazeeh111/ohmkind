@@ -1,6 +1,6 @@
 {
   "application": "BenchGuide",
-  "sha256": "bb769c7ffaf4ca221076b5117ef222563d8de6df330618f1498d2caab6a432db",
+  "sha256": "26ea8b64952f15e6bae635e1b2648ffe59b4946d224575d2f29f76ace30bd1b4",
   "hardware": false,
   "participants": 0,
   "evaluation": "Reuse of locked synthetic observations and simulated examples only.",
@@ -51,7 +51,7 @@
     ]
   },
   "replay": {
-    "program": "bb769c7ffaf4ca221076b5117ef222563d8de6df330618f1498d2caab6a432db",
+    "program": "26ea8b64952f15e6bae635e1b2648ffe59b4946d224575d2f29f76ace30bd1b4",
     "source": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
     "synthetic": true,
     "participants": 0,
@@ -66,8 +66,8 @@
     "repairHistories": 84,
     "attempts": 96,
     "timing": "All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.",
-    "p50ms": 16.181,
-    "p95ms": 427.527
+    "p50ms": 9.349,
+    "p95ms": 761.565
   },
   "archive": {
     "archiveSHA256": "c2f39cd6d31943c5ca65d5e175b154b63332edbd799b08d0419bf7b4ca8087c0",
@@ -257,8 +257,8 @@
     "physical": false
   },
   "startup": {
-    "coreBytes": 1995065,
-    "offlineBytes": 14794626,
+    "coreBytes": 1996952,
+    "offlineBytes": 14796513,
     "unchangedImages": 181,
     "requestedImages": 2
   },
@@ -294,7 +294,7 @@
     "physical": false
   },
   "interaction": {
-    "presses": 325,
+    "presses": 343,
     "announcements": 41,
     "widths": [
       320,
@@ -892,7 +892,7 @@
     "original": "25f19b4d98aa0ac6ef783aca51c4906a1b2895d5f34f6ed21ffd6ead0b845359",
     "participants": 0,
     "physical": false,
-    "program": "bb769c7ffaf4ca221076b5117ef222563d8de6df330618f1498d2caab6a432db",
+    "program": "26ea8b64952f15e6bae635e1b2648ffe59b4946d224575d2f29f76ace30bd1b4",
     "scores": {
       "active": {
         "accuracy": 1.0,
@@ -1207,5 +1207,47 @@
       "maxDisplayRoundingV": 5.000000000032756e-06
     },
     "readings": "1bf7de62189ea129d3653098dd8f1f9c0aa484e5502016693e0a7b74b74e2590"
+  },
+  "challenge": {
+    "cases": 20,
+    "plateaus": 5,
+    "intervals": 6912,
+    "maximumV": 2.89e-15,
+    "physical": false
+  },
+  "diagnosisTime": {
+    "program": "26ea8b64952f15e6bae635e1b2648ffe59b4946d224575d2f29f76ace30bd1b4",
+    "trials": "65b7459f310980896585be40ccacbab9f9025e8322f77717ce82a6f4a13beaa4",
+    "reader": "6d8bf42c5a020791826c71238d6a4b0c16a3c0c87daf8fb1a79cdb4799ea9ba1",
+    "columns": [
+      "caseIndex",
+      "stepIndex",
+      "wallMs",
+      "cpuMs"
+    ],
+    "newDiagnoses": 0,
+    "physical": false,
+    "participants": 0,
+    "report": {
+      "first": {
+        "n": 112,
+        "wallP50": 332.8866,
+        "wallP95": 1917.8469,
+        "cpuP50": 23.285,
+        "cpuP95": 118.712,
+        "targetMs": 1000,
+        "met": false
+      },
+      "update": {
+        "n": 118,
+        "wallP50": 3.0213,
+        "wallP95": 635.06,
+        "cpuP50": 1.274,
+        "cpuP95": 18.005,
+        "targetMs": 250,
+        "met": false
+      }
+    },
+    "data": "da72012f510b7f76b40bbe73b10f002a329efe1ec01aed53b1de5668e8053981"
   }
 }

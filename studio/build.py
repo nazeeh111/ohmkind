@@ -153,17 +153,44 @@ def build():
     modules = '\n'.join((HERE / (name + '.js')).read_text() for name in sources)
     # Add the project workspace on top of the same state and instrument tools.
     design = HERE / 'design'
-    units = ['model', 'guide', 'render', 'drawing', 'ui', 'panels', 'pages', 'menus', 'practice', 'experiments', 'small', 'sketch', 'home', 'regression', 'response-analysis', 'station', 'lights', 'probe', 'compare', 'separation', 'compare-view', 'monitor', 'meter', 'logic-trace', 'decision', 'pulse', 'strip', 'capture', 'parallel', 'arrange', 'gauge', 'orbit', 'fault-study', 'fault-actions', 'fault-view', 'as-built', 'bench-view', 'intake', 'actions', 'mount']
+    units = ['model', 'guide', 'render', 'drawing', 'ui', 'panels', 'pages', 'menus', 'practice', 'experiments', 'small', 'sketch', 'home', 'regression', 'response-analysis', 'station', 'lights', 'probe', 'compare', 'separation', 'compare-view', 'monitor', 'meter', 'logic-trace', 'decision', 'pulse', 'strip', 'capture', 'parallel', 'arrange', 'gauge', 'orbit', 'fault-study', 'fault-packed', 'fault-proof', 'fault-actions', 'fault-view', 'as-built', 'bench-view', 'intake', 'actions', 'mount']
     sources_by_unit = {name: (design / (name+'.js')).read_text() for name in units}
     # The offline bundle shares a closure. A duplicate top-level function
     # would silently replace the first definition, even across distant views.
     bindings = {}
+    # The scored search stays byte-for-byte replayable at its pinned path.
+    # Give its object routines explicit names and supply the packed versions
+    # for the interval calls. Joint feasibility still consumes raw vertices.
+    replay = sources_by_unit['fault-study']
+    for old,new in [('function fxRows(', 'function fxReferenceRows('),
+                    ('function fxBand(', 'function fxReferenceBand('),
+                    ('terms=fxRows(bank,box,row.test)', 'terms=fxReferenceRows(bank,box,row.test)'),
+                    ('low:corners(j,lo),high:corners(j,hi),fraction',
+                     '...fxExtremes(corners,family[0].columns,base,axes,p,j,lo,hi),fraction')]:
+        if replay.count(old) != 1:
+            raise ValueError('Unexpected reference search boundary')
+        replay = replay.replace(old,new)
+    sources_by_unit['fault-study'] = replay
     for name, unit in sources_by_unit.items():
         for symbol in re.findall(r'^(?:(?:async )?function|const|let|class) (\w+)', unit, re.M):
             if symbol in bindings:
                 raise ValueError(f'Duplicate designer binding {symbol} in {bindings[symbol]} and {name}')
             bindings[symbol] = name
-    body = '\n'.join(sources_by_unit.values())
+    # Omit standalone source comments from the first paint. Preserve line
+    # numbers, all template text, inline comments and license notices.
+    def bundle(src):
+        lines, template = [], False
+        for line in src.split('\n'):
+            if not template and line.lstrip().startswith('// '):
+                if not re.search('copyright|license|SPDX',line,re.I):
+                    line = ''
+            elif len(re.findall(r'(?<!\\)`',line)) % 2:
+                template = not template
+            lines.append(line)
+        if template:
+            raise ValueError('Review template literal boundaries')
+        return '\n'.join(lines)
+    body = '\n'.join(bundle(unit) for unit in sources_by_unit.values())
     samples = {key: (ROOT/'examples'/filename).read_text() for key,filename in
                [('passive','passive.asc'),('active','active.cir'),('multistage','multistage.cir')]}
     body = 'const benchFixtures=' + json.dumps(samples, ensure_ascii=True) + '\n' + body
@@ -174,6 +201,7 @@ def build():
                'diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,'
                'edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,'
                'fxBank,fxAnalyze,fxParse,fxReport,fxSession,fxBand,fxRows,fxGet,fxScreen,fxJoint,fxDiscs,fxScore,'
+               'fxChallenge,fxAlias,fxReferenceBand,fxReferenceRows,fxRegions,'
                'projectedSocket,sceneStep,scenePoint,turnBoard,sizingData,sizingEdit,arrangeValid,outlinePlan,layoutCandidate,anchoredLayoutBG,rangeGap,compareChecks,currentSeparation,splitResponse,splitView,captureMap,timingCounts,stripContext,pulseEdge,pulseResult,pulseRows,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights')
     modules += '\nconst DockBG=(()=>{\n' + body + '\nreturn {' + exposed + '}\n})()\n'
     edit('<main id="app" aria-label="BenchGuide">', '''<div id="designer" class="bdg" hidden></div>

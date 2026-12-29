@@ -22,7 +22,7 @@
 .fx-trail b{font-weight:540}
 .bdg .fx-dialog .fx-check{color:#ffc37b}
 .fx-expect,.fx-plot{background:#10191d;border:1px solid #3c5055;border-radius:14px;padding:15px;margin:17px 0 10px}
-.fx-plot svg{width:100%;background:repeating-linear-gradient(0deg,#385158 0,#385158 1px,transparent 1px,transparent 25%);display:block;margin:9px 0}
+.fx-plot>svg{width:100%;background:repeating-linear-gradient(0deg,#385158 0,#385158 1px,transparent 1px,transparent 25%);display:block;margin:9px 0}
 .fx-range{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:9px;font:540 13px/1.3 ui-monospace,monospace;margin:12px 0}
 .fx-range>span{height:21px;background:repeating-linear-gradient(90deg,#34444a 0,#34444a 1px,transparent 1px,transparent 10%),#1b2a2e;position:relative}
 .fx-range i{position:absolute;top:3px;height:15px;min-width:2px;background:var(--mint);border-radius:4px}
@@ -30,8 +30,34 @@
 .fx-range>div,.fx-plot small{font-size:12px;color:var(--pale)}
 .fx-dialog .dg-scroll summary{padding:12px 0;font-size:14px;color:#d9e7e5;cursor:pointer}
 .fx-bottom>span:last-child{color:var(--muted);margin-left:auto;font-size:13px}
-.fx-enter{max-width:610px;margin:auto}
+.fx-twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:21px 0}
+.fx-twins>div{background:#0f191e;border:1px solid var(--edge);border-radius:14px;padding:14px}
+.fx-twins b{color:var(--mint);font:560 18px/1.3 ui-monospace,monospace}
+.fx-twins>div+div b{color:var(--amber)}
+.fx-twins .fx-sketch{background:#eef4ed;border-radius:10px;overflow:hidden;display:flex;justify-content:center}
+.fx-twins .dg-figure{max-width:344px;position:static;height:auto}
+@media(max-width:660px){.fx-twins{grid-template-columns:100%;gap:10px}.fx-twins>div{padding:11px}.fx-twins .dg-figure{max-width:240px}}
+.fx-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin:10px 0 17px}
+.fx-fields label{min-width:0}
+.fx-fields input,.fx-fields select{display:block;width:100%;height:44px;font-size:16px;margin:6px 0 0}
+.fx-dialog .fx-enter .dg-actions{margin:17px 0}
+.bdg .fx-dialog .fx-near{font-size:13px;line-height:1.55;color:var(--mint)}
+.bdg .fx-dialog .fx-turn{font-size:14px;margin:12px 0 6px}
+@media(max-width:480px){.fx-fields label:nth-child(-n+2){grid-column:1/-1}.fx-fields label{margin:6px 0}.fx-fields{column-gap:8px}}
+.fx-enter{max-width:620px;margin:auto}
 .fx-enter label{display:block;font-size:14px;margin:14px 0 6px}
+.fx-dialog .fx-plot h3{flex:1 0 auto;margin:0;letter-spacing:0}
+.fx-dialog .fx-plot h3 svg{flex:0 0 17px}
+.fx-dialog .fx-advice .dg-b,.fx-dialog .fx-part .dg-b,.fx-dialog .fx-enter .dg-b{min-height:40px}
+.fx-dialog .fx-part .dg-b{min-width:40px}
+.fx-dialog .fx-trail li.good small{color:var(--mint)}
+.fx-dialog .fx-note{background:#263438;padding:12px 14px;border-radius:12px;margin-top:14px}
+.fx-dialog .fx-note div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fx-note div+div{margin-top:8px}
+.fx-note span{color:var(--pale);font-size:14px}
+.fx-note b{font:540 15px/1.4 ui-monospace,monospace}
+.fx-note div:last-child b{color:var(--amber)}
+.fx-grid .cp-map>div{max-width:470px}
 .fx-enter textarea{width:100%;font:15px/1.55 ui-monospace,monospace;margin-bottom:10px}
 .fx-enter .dg-dl{margin:14px 0}
 @media(max-width:720px){

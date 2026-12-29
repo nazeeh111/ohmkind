@@ -12,8 +12,10 @@ function fxValue(v,r){
  return round(20*Math.log10(Math.max(1e-12,r.volts/v.bank.src.value)),2)+' dB  /  '+round(r.deg,1)+'°'
 }
 function fxSaved(v){
- const {answer:a,rows}=v
- return `<ol class="fx-trail">${rows.map((r,i)=>`<li class="${a.revisit.includes(i)?'fx-check':''}"><small>${i+1}</small><b>${esc(fxName(r))}</b><span>${esc(fxValue(v,r))}</span></li>`).join('')}</ol>`
+ const {answer:a,rows,repair}=v
+ return `<ol class="fx-trail">${rows.map((original,i)=>{
+    const test=repair?.repeat[i],r=test?.reading||original
+    return `<li class="${test?test.inBand?'good':'fx-check':a.revisit.includes(i)?'fx-check':''}"><small>${test?test.inBand?'Pass':'Fail':i+1}</small><b>${esc(fxName(r))}</b><span>${esc(fxValue(v,r))}</span></li>`}).join('')}</ol>`
 }
 function fxGuess(v){
  const {choice:c,groups:g}=v.answer
@@ -25,7 +27,7 @@ function fxGuess(v){
  const l=Math.min(...data.flat().map(p=>p[0])),h=Math.max(...data.flat().map(p=>p[1]))
  const x=t=>100*(t-l)/Math.max(h-l,1e-24)
  const fmt=t=>si(t,unit,3)
- return `<div class="fx-expect">${line('Possible '+(part?'meter readings':c.hz?'amplitudes':'voltages'),'axis')}
+ return `<div class="fx-expect">${line(part?'Possible '+c.part+' readings':'Possible '+(c.hz?'amplitudes':'voltages')+' at '+c.node,'axis')}
  ${data.map((vals,j)=>{
     const merged=[]
     for(const [a,b] of vals.sort((a,b)=>a[0]-b[0])){
@@ -35,10 +37,10 @@ function fxGuess(v){
     }
     const name=g[j].ref||'As drawn'
     const desc=merged.map(([a,b])=>fmt(a)+' to '+fmt(b)).join(' or ')
-    return `<div class="fx-range" role="img" aria-label="${quote(name+', '+desc)}" title="${quote(desc)}"><b>${esc(name)}</b><span>${merged.map(([a,b])=>`<i style="left:${x(a)}%;width:${x(b)-x(a)}%"></i>`).join('')}</span></div>`
+    return `<div class="fx-range" role="img" aria-label="${quote(name+', '+desc)}" title="${quote(desc)}"><b>${g[j].ref?'If ':''}${esc(name)}</b><span>${merged.map(([a,b])=>`<i style="left:${x(a)}%;width:${x(b)-x(a)}%"></i>`).join('')}</span></div>`
  }).join('')}
  <div class="fx-range"><b></b><div><span>${fmt(l)}</span><span>${fmt(h)}</span></div></div>
- <p>${c.apart.length?'Separated pairs'+(c.hz?' using both amplitude and phase':'')+' · '+c.apart.map(pair=>pair.map(i=>esc(g[i].ref||'As drawn')).join(' or ')).join(', '):'These bands overlap. The reading may still narrow the values.'}</p></div>`
+ <p>${c.apart.length?'This distinguishes '+(c.hz?'(including phase) ':'')+c.apart.map(pair=>pair.map(i=>esc(g[i].ref||'As drawn')).join(' from ')).join(', '):'These bands overlap. The reading may still narrow the values.'}</p></div>`
 }
 function fxPlot(v){
  const {before,after,dt}=v.repair,steps=[before.step,after.step]
@@ -55,13 +57,53 @@ function fxAdvice(v){
  if(g.length===1){
     if(!g[0].ref)return ['The design still fits.','These readings fit ordinary part variation. They cannot rule out every wiring or contact problem.']
     const p=fxPart(v,g[0].ref)
-    return [p.ref+' is the only match left.','The plan calls for '+partValue(p)+'. '+(v.example?'Try that value and repeat every check.':'Confirm its value independently. An extra path can imitate a changed part.')]
+    return [p.ref+' is the only match in this model.','The plan calls for '+partValue(p)+'. '+(v.example?'Try that value and repeat every check.':'Confirm its value independently. An extra path can imitate a changed part.')]
  }
  if(!c)return ['No clear split yet.','The available readings overlap. Check for a hidden path or bring back an unavailable point.']
  const names=g.map(t=>t.ref||'ordinary variation')
- const why=c.worst<g.length?'At most '+c.worst+(c.worst===1?' explanation fits':' explanations fit')+' a new reading under these assumptions.':'This may narrow the range without identifying a single part.'
- return [c.part?'Check '+c.part+' separately.':'Look at '+c.node+(c.hz?' at '+si(c.hz,'Hz',4):' at DC')+'.',
-    (c.part?'No accessible signal gives a clear split. A separate value for '+c.part+' adds new information. ':g.length<=3?names.slice(0,-1).join(', ')+' and '+names.at(-1)+' all fit. ':'Several explanations fit. ')+why]
+ const why=c.worst<g.length?c.worst===1?'One more reading can separate them.':'This narrows the list to '+c.worst+' or fewer.':'This may narrow the range without identifying a single part.'
+ return [c.part?'Check '+c.part+' separately.':v.example&&!v.custom&&c.node==='mid'?'Test between the stages.':'Check '+c.node+(c.hz?' at '+si(c.hz,'Hz',4):' at DC')+'.',
+    (c.part?'Signals alone can’t separate the remaining possibilities. ':'')+
+    (c.part?'':v.example&&!v.custom&&c.node==='mid'?'The point marked mid joins the two filters. Check it at '+(c.hz?si(c.hz,'Hz',4):'DC')+'. ':g.length<=3?names.slice(0,-1).join(', ')+' and '+names.at(-1)+' all fit. ':'Several explanations fit. ')+why]
+}
+function fxEntry(v){
+ const b=v.bank,t=v.form,c=v.answer?.choice,hz=t.mode==='ac'||t.mode==='volts',part=t.mode==='part'
+ const edit=(k,title,example,decimal=true)=>`<label>${esc(title)}${inp('fx-'+k,title,t[k]||'','placeholder="'+quote(example)+'" maxlength="36"'+(decimal?' inputmode="decimal"':''))}</label>`
+ const unit=part?fxUnit(fxPart(v,t.id)):null
+ const points=part?passives(b.d).map(p=>[p.ref,p.ref+' · '+partValue(p)]):b.nodes.map(n=>[n,n])
+ return `<div class="fx-enter">
+ ${lead('What did you record?',c?'The suggested point is filled in. You can choose another if you have a different reading.':'Use saved readings from the same circuit and receiver. You can also try a simulated fault on this design.')}
+ <div class="fx-fields"><label>Type of reading${sel('fx:mode','Reading type',t.mode,[['ac','AC gain and phase'],['volts','AC amplitude and phase'],['dc','DC voltage'],['part','Independent part value']])}</label>
+ <label>${part?'Part':'Signal point'}${sel(part?'fx:id':'fx:node',part?'Part':'Signal point',part?t.id:t.node,points)}</label>
+ ${hz?edit('hz','Frequency (Hz)','100'):''}
+ ${edit('level',part?'Value ('+unit+')':t.mode==='ac'?'Gain (dB)':hz?'Amplitude (V)':'Voltage (V)',part?'Include the prefix':t.mode==='ac'?'−6':'0.5',false)}
+ ${hz?edit('phase','Phase (°)','−58',false):''}</div>
+ <p>${part?'Only use an independent value. Examples include 10kΩ, 100nF and 10mH. Do not measure impedance on a connected board.':hz?'Compare with the '+si(b.src.value,'V')+' input. Use a minus sign when the output lags.':'Use the steady voltage relative to the return.'}</p>
+ ${v.error?`<p class="fx-check" role="alert">${esc(v.error)}</p>`:''}
+ <div class="dg-actions">${btn('fx:add','Add reading','right','dg-primary')}${btn('fx:list',v.rows.length?'Edit list':'Paste readings','edit','dg-out')}
+ ${v.rows.length?btn('fx:cancel','Cancel','','dg-out'):btn('fx:practice','Try a mystery here','aperture','dg-out')}</div>
+ ${v.rows.length?fxSaved(v):''}</div>`
+}
+function fxFields(v){
+ const c=v.answer?.choice
+ v.list=false;v.edit=true;v.error=''
+ v.form={mode:c?.part?'part':c?.hz===0?'dc':'ac',hz:c?.hz||100,node:c?.node||v.bank.d.out,id:c?.part||passives(v.bank.d)[0].ref}
+}
+function fxAdd(v){
+ const t=v.form,level=(t.level||'').trim()
+ const data=t.mode==='part'?['part',t.id,level]:t.mode==='dc'?['dc',t.node,level]:
+    [t.mode,t.node,t.hz,level,t.phase||'']
+ const line=data.join(',').replace(/−/g,'-')
+ if(!level||/[\r\n,]/.test(level)||data.some(d=>/[\r\n,]/.test(d))){v.error='Enter a single value. Use a dot for decimals.';return false}
+ v.notes=[v.saved||'',line].filter(Boolean).join('\n')
+ return true
+}
+function fxNear(v,c){
+ if(!c)return ''
+ const w=v.board
+ const pins=c.part?pinsOf(fxPart(v,c.part)):w.plan.keys.filter(k=>netAtE(w,k)===c.node)
+ const observed=v.record&&measuredCircuit(w)
+ return `<p class="fx-near">${observed?'Recorded':'Plan'} · ${pins.map(k=>esc(k+' at '+(observed?observed.pins.get(k)?.site||'?':w.plan.map[k]))).join(' · ')}</p>`
 }
 function fxNotes(v){
  const b=v.bank,p=passives(b.d)[0]
@@ -71,7 +113,7 @@ function fxNotes(v){
  <label for="fxNotes">One reading per line</label>
  <textarea data-field="fxNotes" id="fxNotes" rows="5" spellcheck="false" maxlength="4096" placeholder="${quote('ac,'+b.d.out+',100,-6,-58')}">${esc(v.notes)}</textarea>
  ${v.error?`<p role="alert" class="fx-check">${esc(v.error)}</p>`:''}
- <div class="dg-actions">${btn('fx:read','Compare readings','right','dg-primary')}${v.rows.length?btn('fx:cancel','Cancel','','dg-out'):''}</div>
+ <div class="dg-actions">${btn('fx:read','Compare readings','right','dg-primary')}${!v.rows.length&&!v.notes.trim()?btn('fx:form','One reading','left','dg-out'):''}${v.rows.length?btn('fx:cancel','Cancel','','dg-out'):''}</div>
  ${pairs([['AC · Hz, gain in dB, angle in degrees','ac,'+b.d.out+',100,-6,-58'],['DC · volts','dc,'+b.d.out+',0.62'],['Independent part value','part,'+p.ref+','+p.value]])}
  <p>Examples only. AC gain and phase refer to the fixed ${si(b.src.value,'V')} source. A part value must come from an independent check, never a guess from this trace. Use ${esc(fxUnit(p))} for ${esc(p.ref)}. Do not test a connected circuit for impedance.</p></div>`
 }
@@ -84,39 +126,84 @@ function fxAssumptions(v){
  <p>Prefer a point below 100 kΩ with limited modeled loading. Compare the worst number left, then how many pairs two checks can separate. Only consider a separate part reading when signals run out. Review saved values only. No instrument is driven.</p>
  ${a?pairs(Object.entries(a.skips).map(([k,n])=>[labels[k],n]).concat(a.choice?.screen?[['Source impedance bound',si(a.choice.screen.ohms,'Ω')],['Modeled disturbance bound',si(a.choice.screen.volts,'V')]]:[])):''}</details>`
 }
+function fxProofDiagram(p,alt,replaced){
+ const ink='#284f4b',color='#ac5623',unit=({R:'Ω',C:'F',L:'H'})[p.kind]
+ const g=new Canvas(302)
+ const symbol=(x,y,v,ref,c)=>{
+    g.rect(x-55,y-24,110,48,'#fcfcfa',8,c,1.5)
+    g.mid(x,y-3,ref,14,c,660,true)
+    g.mid(x,y+15,si(v,unit,4),14,c,560,true)
+ }
+ if(alt&&p.parallel){
+    for(const x of [43,259]){
+       g.line(x===43?18:284,65,x,65,ink,2.5)
+       g.line(x,31,x,99,ink,2.5)
+       g.circle(x,65,4,ink)
+    }
+    for(const y of [31,99])g.line(43,y,259,y,ink,2.5)
+ }else g.line(18,65,284,65,ink,2.5)
+ for(const x of [18,284])g.circle(x,65,5,ink)
+ symbol(alt&&!p.parallel?79:151,alt&&p.parallel?31:65,alt||replaced?p.nominal:p.value,p.ref,ink)
+ if(alt)symbol(p.parallel?151:223,p.parallel?99:65,p.extra,'Extra '+p.kind,color)
+ return `<div class="fx-sketch" aria-hidden="true">${stage(g,302,130,alt?'extra':'alone')}</div>`
+}
+function fxTheory(v){
+ const t=v.theory,p=t.fit,back=btn('fx:back','Back to readings','left','dg-out')
+ if(!p)return `<div class="fx-advice" tabindex="-1">${lead('No example found for '+t.ref,'This check varies one value while keeping its neighbors fixed. A lack of examples cannot rule out hidden paths.')}${back}</div>`
+ const {strongest:q,ref,kind,direct}=p,u=({R:'Ω',C:'F',L:'H'})[kind],after=t.after
+ const show=z=>q.hz?si(fxMag(z),'V',4)+' · '+round(Math.atan2(z[1],z[0])*180/Math.PI,1)+'°':si(z[0],'V',4)
+ const phrase=direct==='different'?'The independent value you entered rules out B.':direct==='both'?'Even the independent reading covers both values.':'An independent value for '+ref+' could help tell these apart.'
+ const changed=q.gap>1e-6,alt=p.parallel?'parallel':'series'
+ const title=after?changed?'The two repairs disagree.':'Even this change is hard to see.':'Two circuits, the same signal.'
+ return `<div class="fx-advice" tabindex="-1">${lead(title,after?'In A the changed value is gone. In B the extra path stays. These are predictions, separate from the repair record.':
+    'This is one possible fit for '+ref+'. The part sits between '+p.terminals.join(' and ')+'. An extra component in '+alt+' can produce the same voltage trace.')}
+ <div class="fx-twins">${[false,true].map(b=>`<div>
+ ${line(b?'B · Extra component':'A · '+(after?'New':'Changed')+' part')}
+ ${fxProofDiagram(p,b,after)}
+ <p>${esc(ref)} · ${si(b||after?p.nominal:p.value,u,4)}${b?' + '+si(p.extra,u,4)+' in '+alt:''}</p>
+ <b>${esc(show(b?q.two:after?q.after:q.one))}</b></div>`).join('')}</div>
+ <p>${esc(fxName(q))} · Before replacement, the two predictions differ by at most ${si(p.peak,'V',2)} across ${p.count} modeled points. ${esc(phrase)}</p>
+ <div class="dg-actions">${btn('fx:swap',after?'Undo comparison':'Replace '+ref+' in both','repair','dg-primary')}${back}${btn('fx:export','Save both models','save','dg-out')}</div>
+ <details><summary>Why are the signals identical?</summary>
+ <p>Both networks have the same ideal impedance at their terminals. All receivers stay in place. The extra component is an illustration, with no added stray load at an internal join. Neighbor values are fixed for this fit. ${p.dcReduction?'At DC the pair is reduced to an ideal '+p.dcReduction+'.':''} This cannot verify a physical repair or prove which circuit you have.</p>
+ <p>Simulated only. Leave the board disconnected and unpowered. No impedance stimulus is authorized.</p></details></div>`
+}
 function fxPanel(u){
  const v=fxSession(u)
  if(!v)return lead('Readings expired','Open the updated circuit before comparing again.')
  const {bank:b,answer:a,example:e,rows:r,record,repair:s}=v,manual=!record&&!e
- if(v.edit)return fxNotes(v)+fxAssumptions(v)
+ if(v.theory)return fxTheory(v)
+ if(v.edit)return (v.list?fxNotes(v):fxEntry(v))+fxAssumptions(v)
  const {choice:c,groups:g}=a,[title,copy]=fxAdvice(v)
  const focus=c?.part||(g.length===1?g[0].ref:'')
- const diagram=pathDiagram(b.d,focus,c?.node,false,u.narrow,true)
+ const diagram=pathDiagram(b.d,focus,c?.node,false,u.narrow,'search')
  const primary=e?s?.pass?btn('fx:again','Next mystery','right','dg-primary'):c?
     btn('fx:next',c.part?'Reveal '+c.part+' value':'Reveal reading','aperture','dg-primary'):a.status==='isolated'?
     btn('fx:try:0','Try replacing '+focus,'repair','dg-primary'):btn('fx:again','Next mystery','right','dg-primary'):
-    manual?btn('fx:edit','Edit readings','edit','dg-primary'):v.split?btn('split:open','See a hidden path','patch','dg-primary'):''
+    manual?btn('fx:edit',c?'Add a reading':'Review readings','edit','dg-primary'):v.split?btn('split:open','See a hidden path','patch','dg-primary'):''
  const candidates=g.map(({ref,ranges},i)=>{
     const p=fxPart(v,ref),fmt=n=>si(n,fxUnit(p))
     return `<div class="fx-part"><div><b>${esc(ref||'As drawn')}</b>
        <span>${p?esc(ranges.map(([l,h])=>fmt(l)+' – '+fmt(h)).join(' or ')):'Every part within tolerance'}</span></div>
        ${p?mini('fx:locate:'+i,'pin','Show '+ref+' on the board','dg-out'):''}</div>`
  }).join('')
- const label=e?'Practice · Simulated':manual?'Your notes · Unverified':record.origin==='simulated'?'Simulated recording':'Imported recording'
- const scale=`<div class="fx-meta"><span>${label}</span><b>${r.length} ${r.length===1?'reading':'readings'} · ${g.length} left</b></div>`
+ const label=e?'Simulation · Find one changed part':manual?'Your notes · Unverified':record.origin==='simulated'?'Simulated recording':'Imported recording'
+ const scale=`<div class="fx-meta"><span>${label}</span><b>${r.length} ${r.length===1?'reading':'readings'} · ${g.length} ${g.length===1?'possibility':'possibilities'}</b></div>`
  return `${scale}<div class="fx-grid"><div>
- <div class="fx-advice" tabindex="-1"><h2>${esc(title)}</h2><p>${esc(copy)}</p>
+ <div class="fx-advice" tabindex="-1"><h2>${esc(title)}</h2><p>${esc(copy)}</p>${s?'':fxNear(v,c)}
  <div class="dg-actions">${primary}${c?btn('fx:skip',c.part?'No part reading':'Point unavailable','','dg-out'):''}
  ${v.skip.length?btn('fx:restore','Restore points','reset'):''}</div></div>
  ${s?fxPlot(v):c?fxGuess(v):''}
+ ${!s&&e&&r[0].hz?`<div class="fx-note"><div><span>Expected at ${esc(fxName(r[0]))}</span><b>${esc(fxValue(v,fxRead(b,r[0],b.d)))}</b></div><div><span>Recorded</span><b>${esc(fxValue(v,r[0]))}</b></div></div>`:''}
+ ${a.status==='isolated'?btn('fx:challenge:0','What else could cause this?','help','dg-out fx-turn'):''}
  ${s?pairs(Object.entries(s.checks).map(([k,t])=>[checkLabelE[k],t.pass?'Pass':'Fail'])):''}
  ${e&&c?`<details><summary>Try a replacement first</summary><div class="dg-actions">${g.map((t,i)=>t.ref?btn('fx:try:'+i,'Try '+t.ref,'repair','dg-out'):'').join('')}</div></details>`:''}
  </div><div>
  ${diagram}
- ${g.length?line('Still possible','patch')+candidates:''}
- ${line(r.length===1?'First reading':'Readings so far','log')}${fxSaved(v)}
+ ${g.length?line(s?'Before the test':'Still possible','patch')+candidates:''}
+ ${line(s?'Readings after replacement':r.length===1?'First reading':'Readings so far','log')}${fxSaved(v)}
  ${!record&&r.length>1?btn('fx:undo','Undo last reading','undo','dg-out'):''}
  </div></div>
  ${fxAssumptions(v)}
- <div class="fx-bottom dg-actions">${btn('fx:export','Save analysis','save','dg-out')}${e?btn('lab:open','Open my circuit','folder','dg-out'):''}<span>Model only · No hardware control</span></div>`
+ <div class="fx-bottom dg-actions">${btn('fx:export','Save analysis','save','dg-out')}${e?v.custom?btn('fx:notes','Back to my notes','left','dg-out'):btn('lab:open','Open my circuit','folder','dg-out'):''}<span>Model only · No hardware control</span></div>`
 }

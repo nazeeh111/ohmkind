@@ -67,6 +67,14 @@ function asUSD(v){
 }
 function change(u,key,value){
  const f=product(u),[op,at]=key.split(':'),i=+at
+ if(op==='fx'){
+    const v=fxSession(u)
+    requireBG(u.modal==='diagnosis'&&v?.edit&&['mode','id','node'].includes(at),'Open your readings first.')
+    const ok=at==='mode'?['ac','volts','dc','part'].includes(value):at==='id'?
+       passives(v.bank.d).some(p=>p.ref===value):v.bank.nodes.includes(value)
+    requireBG(ok,'Choose a known measurement.')
+    Object.assign(v.form,{[at]:value,level:'',phase:''});v.error='';return
+ }
  if(op==='logicLane'||op==='logicRef'||op==='logicBaud'){
     traceAdjust(u,op==='logicLane'?'lane':op==='logicRef'?'ref':'baud',value);return
  }

@@ -24,7 +24,7 @@ for(const n of [320,390,1280]){
  for(const [i,ref] of labels.entries()){
     const v=session(u)
     A.equal(v.rows.length,1);A(v.answer.groups.length>1)
-    A.match(render(u),/Possible (amplitudes|voltages|meter readings)/)
+    A.match(render(u),/Possible (amplitudes|voltages|[A-Z0-9]+ readings)/)
     if(i===0){
        A.deepEqual(v.answer.groups.map(g=>g.ref),['R1','C1','C2'])
        A.equal(v.answer.choice.node,'mid')

@@ -31,8 +31,8 @@ function unwrapChain(d){
 function pathDiagram(d,focus,active,compare=false,narrow=false,preview=false){
  const chain=unwrapChain(d)
  if(!chain)return ''
- const compact=narrow&&chain.length<=3
- const w=compact?368:Math.max(520,chain.length*178+48),h=212,g=new Canvas(w),elements=[]
+ const proof=preview==='search',compact=(proof||narrow)&&chain.length<=3
+ const w=compact?(proof?432:368):Math.max(520,chain.length*178+48),h=212,g=new Canvas(w),elements=[]
  const x=i=>(compact?50:67)+(w-(compact?145:164))*i/(chain.length-1)
  const ink='#36544d',selected='#096749'
  const row=65,lower=136

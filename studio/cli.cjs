@@ -12,7 +12,7 @@ const presets = api.presetsF.map(([id]) => id)
 const help = `BenchGuide · local simulation
   node studio/cli.cjs preview|check|package [options]
   node studio/cli.cjs pulse [--input A|B] [--duration-ms N] [--expect-off] [--preset ID | --project FILE] [--out NEW.csv] [--json]
-  node studio/cli.cjs isolate --circuit FILE [--node NET] [--readings FILE|-] [--skip net/MID | --skip part/R1] [--json]
+  node studio/cli.cjs isolate --circuit FILE [--node NET] [--readings FILE|-] [--challenge REF] [--skip net/MID | --skip part/R1] [--json]
   node studio/cli.cjs layout --circuit FILE [--node NET] [--board mini|guide] [--min-mm N] [--pick N --out NEW.json] [--json]
   node studio/cli.cjs explain [--at-ms N] [--preset ID | --project FILE] [--signal FILE] [--json]
   node studio/cli.cjs logic --capture FILE [--channel N] [--reference N] [--json]
@@ -32,6 +32,7 @@ const help = `BenchGuide · local simulation
   --node NET        Select output when importing circuit text
   --survey FILE     Append a converted observation, in chronological order. Repeatable
   --readings FILE   Compare AC, DC and independent part notes (- for stdin)
+  --challenge REF   Look for an electrically equivalent second explanation
   --skip POINT      Exclude a net or part from the next measurement
   --practice        Fill a practice layout and simulate an inspection
   --meter REF       Check an in-circuit passive sweep, such as C1
@@ -68,7 +69,7 @@ function options(args) {
     parsed = parseArgs({args, allowPositionals: true, tokens: true, options: {
       input: str, 'duration-ms': str, 'expect-off': bool, board: str, 'min-mm': str, pick: str,
       'at-ms': str, capture: str, channel: str, reference: str,
-      circuit: str, readings: str, skip: {...str, multiple: true}, node: str, practice: bool, meter: str, vary: str, value: str, target: str, survey: {...str, multiple: true},
+      circuit: str, readings: str, challenge: str, skip: {...str, multiple: true}, node: str, practice: bool, meter: str, vary: str, value: str, target: str, survey: {...str, multiple: true},
       preset: str, project: str, signal: str, command: {...str, multiple: true},
       stdin: bool, apply: bool, out: str, json: bool, help: {...bool, short: 'h'}
     }})
@@ -83,12 +84,12 @@ function options(args) {
   }
   const [mode] = positionals
   if (mode === 'isolate') {
-    if (positionals.length !== 1 || !v.circuit || [...seen].some(n => !['node','json','circuit','readings','skip'].includes(n)))
+    if (positionals.length !== 1 || !v.circuit || [...seen].some(n => !['node','json','circuit','readings','skip','challenge'].includes(n)))
       usage('Use isolate with a circuit, optional --node, --readings and --skip. See --help.')
     if (v.skip && new Set(v.skip).size !== v.skip.length) usage('Do not repeat the same exclusion.')
     return {...v, mode}
   }
-  if (seen.has('readings') || seen.has('skip')) usage('Use --readings and --skip with isolate.')
+  if (seen.has('readings') || seen.has('skip') || seen.has('challenge')) usage('Use --readings, --challenge and --skip with isolate.')
   const pulseKeys = ['input','duration-ms','expect-off']
   if (mode === 'pulse') {
     if (positionals.length !== 1 || [...seen].some(n => ![...pulseKeys,'json','preset','project','out'].includes(n)))
@@ -332,6 +333,19 @@ async function isolate(u, v) {
       const pair = g.ranges.map(([a,b])=>a.toPrecision(4)+' to '+b.toPrecision(4)).join(' or ')
       lines.push(g.ref ? g.ref + ' · ' + pair + ' ' +
         ({R:'ohm',C:'F',L:'H'})[bank.parts.find(p=>p.ref===g.ref).kind] : 'All parts within tolerance')
+    }
+    if (v.challenge) {
+      const g = work.answer.groups.find(g=>g.ref===v.challenge)
+      if (!g) reject('Choose a part that still fits the readings.')
+      const fit = dock.fxChallenge(bank,rows,g)
+      result.alternative = {ref:g.ref,fit,parts:bank.d.parts}
+      if (!fit) lines.push('No fixed-neighbor example found. Hidden paths are still possible.')
+      else {
+        lines.push('Example · ' + fit.ref + ' at ' + fit.value.toPrecision(5) + ' or the marked part with ' +
+          fit.extra.toPrecision(5) + ' ' + ({R:'ohm',C:'F',L:'H'})[fit.kind] + ' in ' + (fit.parallel?'parallel':'series'))
+        lines.push('Peak voltage difference · ' + fit.peak.toPrecision(4) + ' V across ' + fit.count + ' modeled points')
+        if (fit.direct==='different') lines.push('Your independent part reading rules out the second explanation.')
+      }
     }
     const c = result.next
     if (c) lines.push('Next · ' + (c.kind==='part'?'independent value of '+c.point:c.point+' at '+(c.hz?c.hz+' Hz':'DC')))
