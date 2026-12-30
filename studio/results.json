@@ -1,6 +1,6 @@
 {
   "application": "BenchGuide",
-  "sha256": "eed66c37255336a9e40306d2481bb4f2292dcdf14782abefe67f519110aeb370",
+  "sha256": "7255617a60ee3ae54257bdda87661e44d598a6ba3fc31e59585067176bc4fc45",
   "hardware": false,
   "participants": 0,
   "evaluation": "Reuse of locked synthetic observations and simulated examples only.",
@@ -51,7 +51,7 @@
     ]
   },
   "replay": {
-    "program": "eed66c37255336a9e40306d2481bb4f2292dcdf14782abefe67f519110aeb370",
+    "program": "7255617a60ee3ae54257bdda87661e44d598a6ba3fc31e59585067176bc4fc45",
     "source": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
     "synthetic": true,
     "participants": 0,
@@ -66,8 +66,8 @@
     "repairHistories": 84,
     "attempts": 96,
     "timing": "All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.",
-    "p50ms": 12.746,
-    "p95ms": 486.326
+    "p50ms": 1.978,
+    "p95ms": 642.288
   },
   "archive": {
     "archiveSHA256": "c2f39cd6d31943c5ca65d5e175b154b63332edbd799b08d0419bf7b4ca8087c0",
@@ -130,7 +130,7 @@
   },
   "designScope": "Production script with synthetic inputs. Additional controls reuse three example repairs and deliberately damage one field at a time. They are separate from the locked blind decisions.",
   "cli": {
-    "groups": 18,
+    "groups": 19,
     "tests": [
       "A proposal leaves the starting revision intact",
       "A failed review keeps the archive off both disk and stdout",
@@ -148,6 +148,7 @@
       "A sampled pair needs explicit measurement assumptions to become a note",
       "Later notes have to cover the first failure and the function",
       "Reopen a paired comparison at a custom frequency without trusting the saved result",
+      "A second explanation must stay distinct from a one-change classification",
       "Choose and reopen an equivalent layout without transferring observations",
       "A write cannot replace a file or follow a dangling link"
     ],
@@ -260,8 +261,8 @@
     "physical": false
   },
   "startup": {
-    "coreBytes": 1976813,
-    "offlineBytes": 14776374,
+    "coreBytes": 1997557,
+    "offlineBytes": 14797118,
     "unchangedImages": 181,
     "requestedImages": 2
   },
@@ -297,7 +298,7 @@
     "physical": false
   },
   "interaction": {
-    "presses": 414,
+    "presses": 429,
     "announcements": 41,
     "widths": [
       320,
@@ -896,7 +897,7 @@
     "original": "25f19b4d98aa0ac6ef783aca51c4906a1b2895d5f34f6ed21ffd6ead0b845359",
     "participants": 0,
     "physical": false,
-    "program": "eed66c37255336a9e40306d2481bb4f2292dcdf14782abefe67f519110aeb370",
+    "program": "7255617a60ee3ae54257bdda87661e44d598a6ba3fc31e59585067176bc4fc45",
     "scores": {
       "active": {
         "accuracy": 1.0,
@@ -1350,5 +1351,214 @@
     "staleBlocked": true,
     "sharedScale": true,
     "physical": false
-  }
+  },
+  "pairs": {
+    "outsideByMask": [
+      0,
+      2,
+      2,
+      0
+    ],
+    "dispute": 31,
+    "readings": 9,
+    "skips": 2,
+    "checkedPins": 2,
+    "thresholdNanofarads": [
+      [
+        88.23,
+        97.52
+      ],
+      [
+        199.05,
+        243.16
+      ]
+    ],
+    "edited": true,
+    "tamperRecomputed": true,
+    "physical": false
+  },
+  "adaptive": {
+    "count": 30,
+    "pairs": 18,
+    "ordinary": 6,
+    "single": 6,
+    "initial": {
+      "pairsIncluded": 18,
+      "exampleCount": 109,
+      "ordinaryAllowed": 6,
+      "singleKept": 6,
+      "controlsWithAlternatives": 6,
+      "alsoFitsSingle": 14,
+      "alone": 0
+    },
+    "final": {
+      "pairsIncluded": 16,
+      "exampleCount": 48,
+      "ordinaryAllowed": 6,
+      "singleKept": 6,
+      "controlsWithAlternatives": 5,
+      "alsoFitsSingle": 7,
+      "alone": 10
+    },
+    "misses": [
+      8,
+      11
+    ],
+    "checks": 109,
+    "direct": 26,
+    "additional": 49,
+    "fromPair": 40,
+    "casesScreened": 0,
+    "examples": 88,
+    "invalid": 0,
+    "first": {
+      "n": 30,
+      "wall95": 4036.8954,
+      "cpu95": 204.735
+    },
+    "update": {
+      "n": 49,
+      "wall95": 1637.6839,
+      "cpu95": 78.775
+    },
+    "hardwarePermit": false,
+    "participants": 0,
+    "targets": {
+      "valid": true,
+      "retained": true,
+      "controls": true,
+      "reduced": true,
+      "first": false,
+      "update": false
+    },
+    "ngspice": "47",
+    "sha256": "f67f03731629c0b6c4e9f64f3f340d3095a5c16deb1399989b13262506b7f607"
+  },
+  "pairSearch": {
+    "trials": 40,
+    "planted": 16,
+    "controls": 24,
+    "included": 16,
+    "signalOnly": 8,
+    "independent": 8,
+    "misses": [],
+    "examples": 27,
+    "invalid": 0,
+    "other": 11,
+    "controlCalls": 0,
+    "ambiguous": 6,
+    "noExample": 24,
+    "screened": 0,
+    "held": 0,
+    "wall95": 681.0448,
+    "cpu95": 40.823,
+    "targets": {
+      "valid": true,
+      "coverage": true,
+      "controls": true,
+      "wall": true
+    },
+    "hardwarePermit": false,
+    "repairEvidence": false,
+    "participants": 0,
+    "ngspice": "47",
+    "rows": "ae8d4c543c8a9a6b50c12a0a5d24c3fed004a9cae94ababd301434408388e697"
+  },
+  "actions": {
+    "program": "7255617a60ee3ae54257bdda87661e44d598a6ba3fc31e59585067176bc4fc45",
+    "runner": "8c19c43110f0d7a353806da8da3ed36d3b75b790f9456a335e39b6ed05af0909",
+    "input": "54141550a78a108d73ac1a27dcb7e01f32bf803525a25558cad4935869005c3e",
+    "scope": "Node actions and markup. No DOM, browser or hardware.",
+    "columns": [
+      "wallMs",
+      "cpuMs"
+    ],
+    "samples": 100,
+    "participants": 0,
+    "hardware": false,
+    "stats": {
+      "home": {
+        "p50": 0.251,
+        "p95": 56.047,
+        "cpu95": 1.032,
+        "target": 250,
+        "met": true
+      },
+      "import": {
+        "p50": 6.414,
+        "p95": 419.861,
+        "cpu95": 10.218,
+        "target": 250,
+        "met": false
+      },
+      "place": {
+        "p50": 2.117,
+        "p95": 227.972,
+        "cpu95": 5.372,
+        "target": 250,
+        "met": true
+      },
+      "suggest": {
+        "p50": 37.796,
+        "p95": 698.204,
+        "cpu95": 19.358,
+        "target": 1000,
+        "met": true
+      },
+      "move": {
+        "p50": 4.894,
+        "p95": 471.115,
+        "cpu95": 6.894,
+        "target": 250,
+        "met": false
+      },
+      "locate": {
+        "p50": 11.32,
+        "p95": 608.824,
+        "cpu95": 10.08,
+        "target": 250,
+        "met": false
+      },
+      "checklist": {
+        "p50": 1.005,
+        "p95": 220.389,
+        "cpu95": 4.378,
+        "target": 250,
+        "met": true
+      },
+      "fit": {
+        "p50": 4.976,
+        "p95": 533.374,
+        "cpu95": 11.789,
+        "target": 250,
+        "met": false
+      },
+      "repeat": {
+        "p50": 1.629,
+        "p95": 268.372,
+        "cpu95": 3.3,
+        "target": 250,
+        "met": false
+      },
+      "compareCases": {
+        "p50": 608.899,
+        "p95": 1295.052,
+        "cpu95": 49.05,
+        "target": 1000,
+        "met": false
+      },
+      "ninthReading": {
+        "p50": 224.866,
+        "p95": 744.138,
+        "cpu95": 18.016,
+        "target": 250,
+        "met": false
+      }
+    }
+  },
+  "timingFiles": {
+    "pair-times.json": "e60ca963b712c3624f0b40a3e2a92dc8c3857abe08a9e3649692b2df22e64cfe",
+    "action-times.json": "9575a85acd88694dfeedd8dca6a9936278172f5b7c066cb57bca65b414074b61"
+  },
+  "archiveScope": "The new native runs use ngspice. The two CAD results are earlier KiCad reviews of byte-identical archives. No physical or factory validation."
 }

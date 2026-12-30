@@ -181,6 +181,7 @@ function prepareCircuit(u,raw,name,data=null){
     const d=parseBench(source.netlist,'Reopened notes',source.output)
     requireBG(d.normalized===source.netlist&&d.out===source.output,'The normalized plan or output changed.')
     resume={...fxParse(d,source.notes),notes:source.notes,example:source.example===true}
+    if(source.pairView&&typeof source.pairView==='object'&&source.follow===undefined)resume.pairView=source.pairView
     if(source.follow!==undefined){
        requireBG(typeof source.follow==='string','Check the after readings.')
        resume.follow={text:source.follow,result:followCompare({...resume,answer:fxRegions(resume.bank,resume.rows)},source.follow)}
@@ -243,6 +244,7 @@ function confirmCircuit(u,offer){
           const {rows,notes,bank,example}=offer.resume
           v.saved=v.notes=notes;v.generated=example
           fxRun(v,rows,[],bank);v.follow=offer.resume.follow
+          if(offer.resume.pairView)pairResume(v,offer.resume.pairView)
        }
        u.modal='diagnosis'
     }

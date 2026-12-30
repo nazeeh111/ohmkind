@@ -2057,6 +2057,35 @@ html.dg-mode{overflow:hidden;scrollbar-gutter:auto;background:#101318;color-sche
 .fr-lesson>details{border-top:1px solid var(--edge);padding-top:12px}
 .fr-lesson summary{font-size:14px}
 .pr-panel{margin:auto}
+.bdg .fx-dialog .pr-panel{max-width:874px}
+.pr-grid{display:grid;grid-template-columns:minmax(0,1.54fr) minmax(288px,1fr);gap:24px}
+.pr-grid>div{min-width:0}
+.pr-grid .pr-test{margin-top:0}
+.pr-test>.dg-b{margin:10px 0 2px}
+.pr-grid .dg-b{white-space:normal;max-width:100%}
+.pr-panel .pr-grid .fr-levels{gap:6px 12px}
+.pr-grid .fr-levels i{width:17px}
+.pr-grid .fr-levels b{font-size:13px}
+.pr-panel .pr-grid .pr-test .dg-actions{margin-bottom:0}
+.pr-grid .fr-options .dg-b{overflow-wrap:anywhere;white-space:normal}
+.pr-grid .fr-options .dg-b span{min-width:0}
+@media(max-width:790px){
+ .pr-grid{grid-template-columns:100%;gap:5px}
+ .pr-panel .fr-options .dg-b{min-height:44px}
+}
+@media(max-width:470px){
+ .pr-grid .pr-test .dg-actions .dg-b{flex-grow:1}
+ .pr-panel .fr-options .dg-b{font-size:12px}
+ .pr-grid .pr-test>.dg-b{width:100%}
+}
+
+.pr-test{padding:12px 16px 15px;border:1px solid #3e5d55;border-radius:12px;background:#152521;margin:14px 0}
+.pr-test .dg-dl>div{flex-wrap:wrap;gap:7px}
+.pr-test .dg-dl dt{color:#ceefe2}
+.pr-test .dg-dl dd{font-size:14px}
+.pr-test .dg-b{min-height:42px}
+.bdg .fx-dialog .pr-test p{font-size:14px}
+.pr-panel .fr-paging .dg-b{white-space:normal}
 .pr-panel>.fx-meta{margin-bottom:13px}
 .pr-panel details{margin:14px 0}
 .pr-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -21430,7 +21459,7 @@ return {w,h,svg:g.svg(h,sim),buttons:g.buttons,texts:g.texts,fields:g.fields}
 }
 
 const DockBG=(()=>{
-const benchFixtures={"passive": "Version 4\nSHEET 1 880 680\nWIRE 64 80 240 80\nWIRE 240 160 240 208\nWIRE 64 160 64 272\nWIRE 64 272 240 272\nFLAG 64 272 0\nFLAG 64 80 in\nFLAG 240 208 out\nSYMBOL voltage 64 64 R0\nSYMATTR InstName V1\nSYMATTR Value 1\nSYMBOL res 224 64 R0\nSYMATTR InstName R1\nSYMATTR Value 10k\nSYMBOL polcap 224 208 R0\nSYMATTR InstName C1\nSYMATTR Value 100n\n", "active": "* Buffered filter with ideal VCVS\nV1 in 0 1\nR1 in mid 10k\nC1 mid 0 100n\nE1 out 0 mid 0 1.2\n.end\n", "multistage": "* Cascaded passive ladder\nV1 in 0 1\nR1 in mid 10k\nC1 mid 0 100n\nR2 mid out 4.7k\nC2 out 0 47n\n.end\n"}
+const benchFixtures={"passive": "Version 4\nSHEET 1 880 680\nWIRE 64 80 240 80\nWIRE 240 160 240 208\nWIRE 64 160 64 272\nWIRE 64 272 240 272\nFLAG 64 272 0\nFLAG 64 80 in\nFLAG 240 208 out\nSYMBOL voltage 64 64 R0\nSYMATTR InstName V1\nSYMATTR Value 1\nSYMBOL res 224 64 R0\nSYMATTR InstName R1\nSYMATTR Value 10k\nSYMBOL polcap 224 208 R0\nSYMATTR InstName C1\nSYMATTR Value 100n\n", "active": "* Buffered filter with ideal VCVS\nV1 in 0 1\nR1 in mid 10k\nC1 mid 0 100n\nE1 out 0 mid 0 1.2\n.end\n", "multistage": "* Cascaded passive ladder\nV1 in 0 1\nR1 in mid 10k\nC1 mid 0 100n\nR2 mid out 4.7k\nC2 out 0 47n\n.end\n", "dispute": {"circuit": "* Trial 31. Two-stage filter.\nV09 tap 0 1\nR17 tap link 3300\nC47 link 0 220n\nR42 link ear 6800\nC09 ear 0 82n\n.end\n", "notes": "dc,ear,0.998863079497\nvolts,ear,100,0.922596632502,-24.7516775597\nvolts,ear,1000,0.218903557649,-100.994542397\nvolts,ear,3000,0.0482297021097,-139.824916757\ndc,link,1.00144942732\nvolts,link,100,0.98186322952,-5.60720698745\nvolts,link,1000,0.793045761726,-26.7014095021\nvolts,link,3000,0.505879102369,-54.6588054475"}}
 
 
 const pages=['Brief','Parts','Schematic','Board','Simulate','Release']
@@ -24357,6 +24386,7 @@ source&&typeof source.netlist==='string'&&typeof source.notes==='string'&&typeof
 const d=parseBench(source.netlist,'Reopened notes',source.output)
 requireBG(d.normalized===source.netlist&&d.out===source.output,'The normalized plan or output changed.')
 resume={...fxParse(d,source.notes),notes:source.notes,example:source.example===true}
+if(source.pairView&&typeof source.pairView==='object'&&source.follow===undefined)resume.pairView=source.pairView
 if(source.follow!==undefined){
 requireBG(typeof source.follow==='string','Check the after readings.')
 resume.follow={text:source.follow,result:followCompare({...resume,answer:fxRegions(resume.bank,resume.rows)},source.follow)}
@@ -24419,6 +24449,7 @@ else{
 const {rows,notes,bank,example}=offer.resume
 v.saved=v.notes=notes;v.generated=example
 fxRun(v,rows,[],bank);v.follow=offer.resume.follow
+if(offer.resume.pairView)pairResume(v,offer.resume.pairView)
 }
 u.modal='diagnosis'
 }
@@ -28076,6 +28107,32 @@ const {rows}=fxParse(b.d,v.notes,b.load,b)
 fxRun(v,rows)
 u.modal='diagnosis';pairOpen(v);v.duo.demo=true;u.fxJump=true
 }
+function pairDispute(u){
+const root=contextLab(u),s=createE(),stage=initial()
+const item=benchFixtures.dispute
+openFileD(stage,item.circuit,'filter.cir','ear')
+startBenchE(s,stage)
+let n=1
+while(root.states.has('stage-dispute-'+n))n++
+openStation(u,newStation('stage-dispute-'+n,s,'Example · Trial 31'))
+const v=fxOpen(u),b=v.bank
+v.notes=v.saved=item.notes;v.generated=true
+fxRun(v,fxParse(b.d,v.notes,b.load,b).rows)
+pairOpen(v);v.duo.dispute=true;u.modal='diagnosis';u.fxJump=true
+}
+function pairContinue(v,pending){
+const row=v.rows.at(-1),c=pending.choice
+if(!row||followKey(c)!==followKey(row))return
+const level=row.part?(row.low+row.high)/2:row.volts
+const check=a=>level>=a[0]&&level<=a[1]
+pairOpen(v)
+const t=v.duo
+const i=v.pairResult.examples.findIndex(e=>Object.keys(e.values).join(' + ')===pending.refs)
+if(i>=0)t.index=i
+const yes=check(c.aim)?pending.refs:check(c.other)?c.label:null
+t.update=fxName(row)+'. The new '+(row.hz?'magnitude':'value')+(yes?' falls inside the earlier range for '+yes+'.':' is outside both earlier ranges.')+(v.answer.groups.length?' All readings were retested.':' No single change remains.')
+}
+
 function pairOpen(v){
 if(!v.pairResult)v.pairResult=pairStudy(v.bank,v.rows,v.answer)
 v.duo={index:0,mask:0,signal:0}
@@ -28084,8 +28141,22 @@ function pairActions(u,v,op,k){
 const t=v.duo,study=v.pairResult,p=study?.examples[t?.index]
 if(op==='pairs'&&!v.example&&!v.record&&v.rows.length&&!v.edit&&!v.follow&&!v.theory&&!v.tone)pairOpen(v)
 else if(op==='closePair'&&t)v.duo=null
+else if(op==='samplePair'&&t?.dispute&&p&&t.proposal?.part==='C47'&&v.generated){
+pairActions(u,v,'takePair')
+v.form.level='92nF';fxAction(u,'add');return
+}
+else if((op==='takePair'||op==='passPair')&&p){
+const c=t.proposal||pairNext(v,t.index,t.skip)
+requireBG(c,'Choose an available reading.')
+if(op==='takePair'){
+fxFields(v);v.probing={choice:c,refs:Object.keys(p.values).join(' + ')};v.duo=null
+Object.assign(v.form,{mode:c.part?'part':c.hz?'volts':'dc',node:c.node||v.bank.d.out,id:c.part||v.form.id,hz:c.hz||100})
+}else{
+t.skip=[...(t.skip||[]),fxKey(c)];delete t.proposal
+}
+}else if(op==='returnPoints'&&t){t.skip=[];delete t.proposal}
 else if(op==='choosePair'&&t&&/^\d{1,2}$/.test(k)&&study.examples[+k]){
-t.index=+k;t.mask=0
+t.index=+k;t.mask=0;delete t.proposal
 }else if(op==='restorePart'&&p&&/^[0-3]$/.test(k))t.mask=+k
 else if(op==='pairPoint'&&p&&/^\d{1,2}$/.test(k)&&v.rows.filter(r=>r.hz)[+k])t.signal=+k
 else if(op==='locatePair'&&p&&/^[01]$/.test(k)){
@@ -28093,7 +28164,7 @@ const ref=Object.keys(p.values)[+k]
 labFocus(currentLab(u),ref+'.1');labAction(u,'tab','Assemble')
 v.duo=null;u.modal='';return
 }else throw Error('Review the two-part comparison first.')
-u.fxJump=true
+u.fxJump=op!=='restorePart'&&op!=='passPair'
 }
 function pairPreview(b,rows,values,mask){
 const changed=Object.fromEntries(Object.entries(values).filter((_,i)=>!(mask>>i&1)))
@@ -28105,6 +28176,101 @@ return {before:r,after,status}
 })
 return {checks,outside:checks.filter(t=>t.status!=='within').length}
 }
+
+
+
+function pairNext(v,index,skip=[]){
+const {bank:b,answer:a,rows}=v,all=v.pairResult.examples
+const item=all[index]
+if(!item)return null
+const tags=h=>Object.keys(h.values).join(' + ')
+const one=a.groups.length>0
+const others=one?[]:all.filter(r=>r!==item)
+const tested=[item,...others],sets=[]
+if(one||others.length){
+for(const e of tested){
+try{
+const d=withValues(b.d,e.values)
+const values=fxCorner(d,b.nodes,b.load,[...new Set(b.tests.map(t=>t.hz))])
+const box={family:0,bands:[]}
+sets.push({bank:{...b,family:[{columns:[values]}]},groups:[{boxes:[box]}]})
+}catch{return null}
+}
+}
+const signals=[],direct=[],skipSet=new Set([...(v.skip||[]),...skip])
+function offer(out,test,aim,candidates){
+const [l,h]=aim
+if(!finite(l)||!finite(h))return
+for(const {label,band:[p,q]} of candidates){
+const gap=Math.max(l-q,p-h)
+if(gap>1e-5*Math.max(Math.abs(l),Math.abs(h),Math.abs(p),Math.abs(q),1e-16)){
+out.push({...test,aim,other:[p,q],label,margin:gap/(h-l+q-p+1e-20)})
+}
+}
+}
+function extent(discs,magnitude){
+if(!discs.bands)return null
+const z=discs.bands.flat().map(r=>{
+const f=magnitude?fxMag(r.at):r.at[0]
+return [magnitude?Math.max(0,f-r.radius):f-r.radius,f+r.radius]
+})
+return [Math.min(...z.map(t=>t[0])),Math.max(...z.map(t=>t[1]))]
+}
+const origin='At most one change'
+if(sets.length)for(const [k,test] of b.tests.entries()){
+if(skipSet.has(fxKey(test))||rows.some(r=>r.test===k))continue
+const list=sets.map(q=>extent(fxDiscs(q.bank,q.groups,k),test.hz))
+const prior=one&&extent(fxDiscs(b,a.groups,k),test.hz)
+if(!list[0]||one&&!prior)continue
+const candidates=one?[{label:origin,band:prior}]:others.map((g,i)=>({label:tags(g),band:list[i+1]})).filter(r=>r.band)
+offer(signals,test,list[0],candidates)
+}
+if(!signals.length)for(const part of passives(b.d)){
+const key=part.ref
+if(rows.some(t=>t.part===key)||skipSet.has('part/'+key))continue
+const indication=e=>{
+const y=e.values[key]??part.value
+return [y/1.05,y/.95]
+}
+const candidates=one?[{label:origin,band:extent({bands:fxFamilies(a.groups,part)},false)}]:
+others.length?others.map(g=>({label:tags(g),band:indication(g)})):
+[{label:'Marked tolerance',band:fxLimits(part).map((x,i)=>x/(i ? .95 : 1.05))}]
+offer(direct,{part:key},indication(item),candidates)
+}
+return (signals.length?signals:direct).sort((x,y)=>+(x.hz>0)- +(y.hz>0)||y.margin-x.margin)[0]||null
+}
+function pairQuestion(v,t,p){
+if(!Object.hasOwn(t,'proposal'))t.proposal=pairNext(v,t.index,t.skip)
+const c=t.proposal
+const restore=t.skip?.length?btn('fx:returnPoints','Restore points','reset','dg-out'):''
+if(!c)return `<p>No clear separation at an available point. Check the connections and the measurement setup.</p>${restore}`
+const unit=c.part?fxUnit(fxPart(v,c.part)):'V'
+const interval=b=>b.map(x=>si(x,unit,5)).join(' – ')
+const title=c.part?'Independent '+c.part+' value':fxName(c)+(c.hz?' · amplitude':'')
+return `<div class="pr-test"><h3>${esc(title)}</h3>
+ ${pairs([[Object.keys(p.values).join(' + '),interval(c.aim)],[c.label,interval(c.other)]])}
+ <p>These ranges do not overlap. They apply before any replacements. Other explanations may still fit.</p>
+ ${t.dispute&&c.part==='C47'?btn('fx:samplePair','Try 92 nF for C47','play','dg-primary'):''}
+ ${fxNear(v,c)}
+ <div class="dg-actions">${btn('fx:takePair','Enter a saved reading','edit',t.dispute&&c.part==='C47'?'dg-out':'dg-primary')}${btn('fx:passPair',c.part?'No part reading':'Point unavailable','left','dg-out')}${restore}</div></div>`
+}
+function pairResume(v,o){
+pairOpen(v)
+const candidates=v.pairResult.examples
+const k=candidates.findIndex(e=>Object.keys(e.values).join('/')===o?.refs)
+if(k<0)return
+const t=v.duo
+t.index=k
+if(Number.isInteger(o.mask)&&o.mask>=0&&o.mask<=3)t.mask=o.mask
+const j=v.rows.filter(r=>r.hz).findIndex(r=>followKey(r)===o.point)
+if(j>=0)t.signal=j
+}
+function pairSave(v){
+const t=v.duo,h=v.pairResult.examples[t.index]
+const r=v.rows.filter(r=>r.hz)[t.signal]
+return {refs:h&&Object.keys(h.values).join('/'),mask:t.mask,point:r&&followKey(r)}
+}
+
 function pairPanel(v){
 const {pairResult:s,bank:b,board:w,duo:t}=v,hit=s.examples[t.index]
 const dispute=s.conflict,ids=dispute?.lines||[]
@@ -28115,29 +28281,28 @@ const intro=ids.length?`<details${hit?'':' open'}><summary>Why one changed part 
 const footer=`<div class="dg-actions">${btn('fx:closePair','Back to readings','left','dg-out')}${btn('fx:export','Save comparison','save','dg-out')}</div>
  <details><summary>How far can I trust this?</summary><p>One concrete example per pair at most. Each value can be 0.1 to 0.8 or 1.25 to 10 times its marking, outside tolerance. The other values stay at their markings. A separate solver rechecks each fit. Only the same receiver, input and wiring are modeled. Missing pairs are still possible. ${s.inconclusive?s.inconclusive+' attempts could not be evaluated. ':''}No physical fault or repair is confirmed. Leave hardware disconnected.</p></details>`
 const open=`<div class="fx-advice fr-panel pr-panel" tabindex="-1"><div class="fx-meta"><span>${v.generated?'Simulated example':'Unverified notes'} · Two changes</span><b>${s.examples.length} ${s.examples.length===1?'example':'examples'}</b></div>`
-if(!hit)return open+lead(s.screened?'Check the measurement setup.':'No two-part example found.',s.screened?'This search needs usable signals. Check the receiver, signal strength and loading.':'That does not rule out a second change. Check the model and wiring before changing parts.')+intro+footer+'</div>'
+const update=t.update?`<p class="fx-near">${esc(t.update)}</p>`:''
+if(!hit)return open+update+lead(s.screened?'Check the measurement setup.':'No two-part example found.',s.screened?'This search needs usable signals. Check the receiver, signal strength and loading.':'That does not rule out a second change. Check the model and wiring before changing parts.')+intro+footer+'</div>'
 const refs=Object.keys(hit.values),names=refs.join(' and ')
 const controls=(mask,label)=>`<button type="button" class="dg-b" data-do="fx:restorePart:${mask}" aria-pressed="${t.mask===mask}"><span>${esc(label)}</span></button>`
 const result=pairPreview(b,v.rows,hit.values,t.mask)
 const ac=followCurves(result)
 const harm=result.outside
-const title=t.demo?!t.mask?'Two wrong parts can hide each other.':t.mask===3?'Both values are back.':harm?'Changing one makes it worse.':'The signal still fits.':names+' could fit together.'
-const explanation=t.demo?'A larger resistance slows charging. Less capacitance speeds it up. Try restoring one part, then both.': 'One possible explanation for all '+v.rows.length+' readings. A fit cannot tell which parts are physically present.'
-const pager=(key,choices,index)=>choices.length>1?`<div class="fr-paging">${btn('fx:'+key+':'+(index-1),'Previous','left','dg-out',index===0)}<span>${index+1} of ${choices.length} ${key==='choosePair'?'pairs':'tones'}</span>${btn('fx:'+key+':'+(index+1),'Next','right','dg-out',index+1===choices.length)}</div>`:''
+const title=t.dispute?'Does R17 tell the whole story?':t.demo?!t.mask?'Two wrong parts can hide each other.':t.mask===3?'Both values are back.':harm?'Changing one makes it worse.':'The signal still fits.':names+' could fit together.'
+const explanation=t.dispute?'Eight voltage readings leave R17 as the only single-part suspect. This pair also fits. Compare the C47 predictions, then add a separate reading.':t.demo?'A larger resistance slows charging. Less capacitance speeds it up. Try restoring one part, then both.': 'One possible explanation for all '+v.rows.length+' readings. '+(s.examples.length>1?'Other pairs fit too. ':v.answer.groups.length?'At least one single-change candidate remains. ':'')+'This does not identify the physical parts.'
+const pager=(key,choices,index)=>choices.length>1?`<div class="fr-paging">${btn('fx:'+key+':'+(index-1),'Previous pair','left','dg-out',index===0)}<span>${index+1} of ${choices.length} ${key==='choosePair'?'pairs':'tones'}</span>${btn('fx:'+key+':'+(index+1),'Next pair','right','dg-out',index+1===choices.length)}</div>`:''
 const parts=refs.map((ref,i)=>{
 const p=fxPart(v,ref),part=si(hit.values[ref],fxUnit(p),4)
 const holes=[1,2].map(n=>w.plan.map[ref+'.'+n]).filter(Boolean)
 return `<div><b>${esc(ref)}</b><span>Possible ${esc(part)} · Marked ${esc(partValue(p))}</span>${holes.length===2?btn('fx:locatePair:'+i,holes.join(' · '),'pin','dg-out',false,'Locate '+ref+' on the plan'):''}</div>`
 }).join('')
-const check=refs.find(ref=>ref===hit.independent&&!v.skip.includes('part/'+ref))||refs.find(ref=>!v.rows.some(r=>r.part===ref)&&!v.skip.includes('part/'+ref))
-const next=check?'An independent '+check+' reading could challenge this example. Compare '+si(hit.values[check],fxUnit(fxPart(v,check)),4)+' with its marking of '+partValue(fxPart(v,check))+'.':'Review both part readings and the wiring independently.'
-return open+lead(title,explanation)+`<div class="pr-parts">${parts}</div>
+return open+lead(title,explanation)+update+`<div class="pr-grid"><div><div class="pr-parts">${parts}</div>
  ${pager('choosePair',s.examples,t.index)}
  <h3>Restore marked values in the model</h3>
  <div class="fr-options" role="group" aria-label="Restore marked values">${controls(0,'Neither')}${controls(1,refs[0])}${controls(2,refs[1])}${controls(3,'Both')}</div>
  <p class="pr-summary ${harm?'fx-check':'fr-ok'}">${harm?harm+' of '+result.checks.length+' signals outside the design range.':'All '+result.checks.length+' signals inside the modeled ranges.'} Component values need a separate check.</p>
  ${ac.length?followPlot(v,{result,curve:t.signal,paired:true}):pairs(result.checks.map(r=>[fxName(r.before),fxValue(v,r.after)]))}
- <p>${esc(next)}</p>${intro}${footer}</div>`
+ </div><div>${pairQuestion(v,t,hit)}${t.demo?btn('fx:dispute','Try a two-stage case','right','dg-primary'):''}${intro}${footer}</div></div></div>`
 }
 
 
@@ -28824,9 +28989,11 @@ return v
 }
 function fxRun(v,rows,skip=[],bank=v.bank){
 const answer=rows.length?fxAnalyze(bank,rows,skip):null
+const probing=v.probing
 const prior=v.answer&&v.rows.length+1===rows.length&&v.rows.every((r,i)=>JSON.stringify(r)===JSON.stringify(rows[i]))?v.answer:null
 const removed=prior?prior.groups.filter(g=>!answer.groups.some(q=>q.ref===g.ref)).map(g=>g.ref||'ordinary tolerance'):[]
-Object.assign(v,{answer,bank,rows,skip,removed,theory:null,follow:null,followDraft:null,workshop:null,duo:null,pairResult:null,repair:null,error:'',edit:false})
+Object.assign(v,{answer,bank,rows,skip,removed,theory:null,follow:null,followDraft:null,workshop:null,duo:null,pairResult:null,probing:null,repair:null,error:'',edit:false})
+if(prior&&probing)pairContinue(v,probing)
 }
 function fxRead(bank,c,model){
 if(c.part){
@@ -28897,6 +29064,7 @@ return {ref:p.ref,before,after,dt:model.dt,earlier,checks,repeat,demonstrated,re
 function fxAction(u,op,z){
 if(op==='recheck')return followPractice(u)
 if(op==='balance')return pairExample(u)
+if(op==='dispute')return pairDispute(u)
 if(op==='open'||op==='demo'){
 if(op==='demo'){
 const root=contextLab(u),key='stage-mystery'
@@ -28913,7 +29081,7 @@ const v=fxSession(u)
 requireBG(u.modal==='diagnosis'&&v,'This circuit has changed. Start a new comparison on this revision.')
 const {bank:b,rows:r,answer:a,example:e,record}=v,c=a?.choice
 const manual=!record&&!e
-if(['pairs','choosePair','pairPoint','locatePair','restorePart','closePair'].includes(op))return pairActions(u,v,op,z)
+if(['pairs','choosePair','pairPoint','locatePair','restorePart','closePair','passPair','takePair','returnPoints','samplePair'].includes(op))return pairActions(u,v,op,z)
 if(op==='trial'&&v.follow?.trial)followTrial(v,z)
 else if(op==='curve'&&v.follow?.result&&!v.follow.trial){
 const t=v.follow,i=(t.curve||0)+(z==='prev'?-1:1)
@@ -28964,7 +29132,7 @@ u.modal='';return
 }else if(op==='edit'&&manual)fxFields(v)
 else if(op==='list'&&manual&&v.edit){v.list=true;v.error=''}
 else if(op==='form'&&manual&&v.edit){v.list=false;v.error=''}
-else if(op==='cancel'&&manual&&r.length){v.edit=false;v.error='';v.notes=v.saved}
+else if(op==='cancel'&&manual&&r.length){v.edit=false;v.error='';v.notes=v.saved;v.probing=null}
 else if((op==='read'||op==='add')&&manual&&v.edit){
 try{
 if(op==='add'&&!fxAdd(v))return
@@ -28976,13 +29144,13 @@ const payload={...fxReport(b,r,v.skip,a),revision:v.board.rev,repair:v.repair,
 twoParts:v.duo?v.pairResult:undefined,
 alternative:v.theory?{...v.theory,parts:b.d.parts}:undefined,
 input:manual?{netlist:b.d.normalized,output:b.d.out,notes:v.saved,example:!!v.generated,
-follow:v.follow?.result?v.follow.text:undefined}:undefined,
+pairView:v.duo?pairSave(v):undefined,follow:v.follow?.result?v.follow.text:undefined}:undefined,
 comparison:v.follow?.result,
 gainBasis:manual?'Gain notes are relative to the declared source. Buffered pairs are scaled to that drive. Notes do not retain the original sample amplitudes.':undefined,
 origin:record?'timed record · '+reportedE(v.board).origin:e?'practice':v.generated?'example and notes':'unverified notes'}
 return {file:{filename:'benchguide-search.json',mime:'application/json',body:JSON.stringify(payload,null,2)+'\n'}}
 }else throw Error('Choose an available reading or comparison.')
-u.fxJump=true
+u.fxJump=op!=='trial'
 }
 
 function fxLink(ctx){
@@ -29042,6 +29210,7 @@ if(s&&!s.covered)return ['Check the receiver first.','A repeated reading falls o
 if(s&&!s.demonstrated)return ['No failure to verify.','All original checks already allowed normal behavior. The output alone may never reveal a change on another branch. A separate value can help.']
 if(s)return [s.pass?s.responseFailed?'The signal is back.':'The earlier checks now pass.':'The fault is still here.',
 'Replacing '+s.ref+' in the simulation passed '+s.repeat.filter(t=>t.inBand).length+' of '+r.length+' earlier readings and '+Object.values(s.checks).filter(t=>t.pass).length+' of 4 response checks. The original design is unchanged.']
+if(v.pairResult?.examples.length&&g.length===1&&!v.example)return [g[0].ref?g[0].ref+' fits under the one-change assumption.':'The design still fits.','A two-part example also fits. Compare the alternatives before deciding which value to check.']
 if(!g.length)return ['These readings disagree.',a.revisit.length?'Check '+(a.revisit.length===1?'line ':'lines ')+a.revisit.map(i=>i+1).join(', ')+'. Leaving one out restores a possible fit. Check units and revision before editing.':'One changed value cannot explain this set. Check the wiring, load model and whether more than one thing changed.']
 if(g.length===1){
 if(!g[0].ref)return ['The design still fits.','These readings fit ordinary part variation. They cannot rule out every wiring or contact problem.']
@@ -29056,7 +29225,7 @@ return [c.part?'Check '+c.part+' separately.':v.example&&!v.custom&&c.node==='mi
 (c.part?'':v.example&&!v.custom&&c.node==='mid'?'The point marked mid joins the two filters. In the simulation, check it at '+(c.hz?si(c.hz,'Hz',4):'DC')+'. ':g.length<=3?names.slice(0,-1).join(', ')+' and '+names.at(-1)+' all fit. ':'Several explanations fit. ')+why]
 }
 function fxEntry(v){
-const b=v.bank,t=v.form,c=v.answer?.choice,hz=t.mode==='ac'||t.mode==='volts',part=t.mode==='part'
+const b=v.bank,t=v.form,c=v.probing?.choice||v.answer?.choice,hz=t.mode==='ac'||t.mode==='volts',part=t.mode==='part'
 const edit=(k,title,example,decimal=true)=>`<label>${esc(title)}${inp('fx-'+k,title,t[k]||'','placeholder="'+quote(example)+'" maxlength="36"'+(decimal?' inputmode="decimal"':''))}</label>`
 const unit=part?fxUnit(fxPart(v,t.id)):null
 const points=part?passives(b.d).map(p=>[p.ref,p.ref+' · '+partValue(p)]):b.nodes.map(n=>[n,n])
@@ -30418,7 +30587,7 @@ function attach(s,el,bridge,classic,callbacks){
 const u=fresh(s)
 const hash=(window.location?.hash||'').slice(1)
 const ids=new Map(presetsF.map(p=>['project-'+p[0],p[0]]))
-let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital','explain','pulse','parallel','mini','diagnose','scope','recheck','balance'].includes(hash)
+let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital','explain','pulse','parallel','mini','diagnose','scope','recheck','balance','dispute'].includes(hash)
 let showing='',gesture=null,sceneFrame=0,clock=null,runningFrame=0,initial=null
 let returnFocus=null,lastFile=0,noticeTimer,painted=null,pointerClick=false,afterClick=0
 const lamps=bindLights(u,()=>visible,()=>immediate())
@@ -30718,7 +30887,7 @@ announce(t?.error||(id==='tone:scale'?t?.equal?'Equal heights for timing.':'Shar
 }
 else if(id.startsWith('fx:')&&u.modal==='diagnosis'){
 const v=fxSession(u)
-if(v)announce(v.duo?[$('.pr-panel h2')?.textContent,$('.pr-panel .fr-title')?.textContent,$('.pr-panel .pr-summary')?.textContent].filter(Boolean).join(' '):id.startsWith('fx:curve:')?$('.fr-title')?.textContent:v.tone?$('.fx-dialog .dg-scroll h2')?.textContent:v.follow?v.follow.error||$('.fx-advice h2')?.textContent:v.theory?$('.fx-advice h2')?.textContent:v.edit?v.error||'Enter your saved reading.':fxAdvice(v).join(' '))
+if(v)announce(v.duo?[$('.pr-panel h2')?.textContent,$('.pr-panel>.fx-near')?.textContent,$('.pr-panel .fr-title')?.textContent,$('.pr-panel .pr-summary')?.textContent].filter(Boolean).join(' '):id.startsWith('fx:curve:')?$('.fr-title')?.textContent:v.tone?$('.fx-dialog .dg-scroll h2')?.textContent:v.follow?v.follow.error||$('.fx-advice h2')?.textContent:v.theory?$('.fx-advice h2')?.textContent:v.edit?v.error||'Enter your saved reading.':fxAdvice(v).join(' '))
 }
 else if(id.startsWith('pulse:')&&u.modal==='pulse'){
 announce(id==='pulse:test'?'Stay-off test saved. '+(u.pulse.v.trips?'This design fails the test.':'This design passes the test.'):pulseSpoken(product(u).d,u.pulse.v))
@@ -31185,7 +31354,7 @@ immediate()
 }
 bridge.querySelector('button').onclick=resume
 function route(name,first=false){
-if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital','explain','pulse','parallel','mini','diagnose','scope','recheck','balance'].includes(name)&&!ids.has(name))return
+if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital','explain','pulse','parallel','mini','diagnose','scope','recheck','balance','dispute'].includes(name)&&!ids.has(name))return
 
 
 if(!first){
@@ -31207,6 +31376,7 @@ if(name==='digital')traceAdjust(u,'project')
 if(name==='diagnose')fxAction(u,'demo')
 if(name==='recheck')fxAction(u,'recheck')
 if(name==='balance')fxAction(u,'balance')
+if(name==='dispute')fxAction(u,'dispute')
 if(name==='scope')toneAction(u,'desk')
 if(name==='parallel')splitAction(u,'example')
 if(name==='explain')followDecision(u,'open')
@@ -31226,7 +31396,7 @@ switchMode(visible)
 return {active:()=>visible,redraw,key,tick,read,watch:stream.poll,light:lamps.tick,stop(){lamps.stop();stream.stop();u.running=false;clock=null}}
 }
 
-return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,pairStudy,pairPreview,followCompare,toneRead,toneLine,toneSample,toneRatio,fxBank,fxAnalyze,fxParse,fxReport,fxSession,fxBand,fxRows,fxGet,fxScreen,fxJoint,fxDiscs,fxScore,fxChallenge,fxAlias,fxReferenceBand,fxReferenceRows,fxRegions,projectedSocket,sceneStep,scenePoint,turnBoard,sizingData,sizingEdit,arrangeValid,outlinePlan,layoutCandidate,anchoredLayoutBG,rangeGap,compareChecks,currentSeparation,splitResponse,splitView,captureMap,timingCounts,stripContext,pulseEdge,pulseResult,pulseRows,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
+return {attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,pairStudy,pairNext,pairPreview,followCompare,toneRead,toneLine,toneSample,toneRatio,fxBank,fxAnalyze,fxParse,fxReport,fxSession,fxBand,fxRows,fxGet,fxScreen,fxJoint,fxDiscs,fxScore,fxChallenge,fxAlias,fxReferenceBand,fxReferenceRows,fxRegions,projectedSocket,sceneStep,scenePoint,turnBoard,sizingData,sizingEdit,arrangeValid,outlinePlan,layoutCandidate,anchoredLayoutBG,rangeGap,compareChecks,currentSeparation,splitResponse,splitView,captureMap,timingCounts,stripContext,pulseEdge,pulseResult,pulseRows,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights}
 })()
 
 function mountD(){

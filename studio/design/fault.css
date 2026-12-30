@@ -89,6 +89,35 @@
 .fr-lesson>details{border-top:1px solid var(--edge);padding-top:12px}
 .fr-lesson summary{font-size:14px}
 .pr-panel{margin:auto}
+.bdg .fx-dialog .pr-panel{max-width:874px}
+.pr-grid{display:grid;grid-template-columns:minmax(0,1.54fr) minmax(288px,1fr);gap:24px}
+.pr-grid>div{min-width:0}
+.pr-grid .pr-test{margin-top:0}
+.pr-test>.dg-b{margin:10px 0 2px}
+.pr-grid .dg-b{white-space:normal;max-width:100%}
+.pr-panel .pr-grid .fr-levels{gap:6px 12px}
+.pr-grid .fr-levels i{width:17px}
+.pr-grid .fr-levels b{font-size:13px}
+.pr-panel .pr-grid .pr-test .dg-actions{margin-bottom:0}
+.pr-grid .fr-options .dg-b{overflow-wrap:anywhere;white-space:normal}
+.pr-grid .fr-options .dg-b span{min-width:0}
+@media(max-width:790px){
+ .pr-grid{grid-template-columns:100%;gap:5px}
+ .pr-panel .fr-options .dg-b{min-height:44px}
+}
+@media(max-width:470px){
+ .pr-grid .pr-test .dg-actions .dg-b{flex-grow:1}
+ .pr-panel .fr-options .dg-b{font-size:12px}
+ .pr-grid .pr-test>.dg-b{width:100%}
+}
+
+.pr-test{padding:12px 16px 15px;border:1px solid #3e5d55;border-radius:12px;background:#152521;margin:14px 0}
+.pr-test .dg-dl>div{flex-wrap:wrap;gap:7px}
+.pr-test .dg-dl dt{color:#ceefe2}
+.pr-test .dg-dl dd{font-size:14px}
+.pr-test .dg-b{min-height:42px}
+.bdg .fx-dialog .pr-test p{font-size:14px}
+.pr-panel .fr-paging .dg-b{white-space:normal}
 .pr-panel>.fx-meta{margin-bottom:13px}
 .pr-panel details{margin:14px 0}
 .pr-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}

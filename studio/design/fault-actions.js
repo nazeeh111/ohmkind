@@ -59,9 +59,11 @@ function fxSession(u){
 }
 function fxRun(v,rows,skip=[],bank=v.bank){
  const answer=rows.length?fxAnalyze(bank,rows,skip):null
+ const probing=v.probing
  const prior=v.answer&&v.rows.length+1===rows.length&&v.rows.every((r,i)=>JSON.stringify(r)===JSON.stringify(rows[i]))?v.answer:null
  const removed=prior?prior.groups.filter(g=>!answer.groups.some(q=>q.ref===g.ref)).map(g=>g.ref||'ordinary tolerance'):[]
- Object.assign(v,{answer,bank,rows,skip,removed,theory:null,follow:null,followDraft:null,workshop:null,duo:null,pairResult:null,repair:null,error:'',edit:false})
+ Object.assign(v,{answer,bank,rows,skip,removed,theory:null,follow:null,followDraft:null,workshop:null,duo:null,pairResult:null,probing:null,repair:null,error:'',edit:false})
+ if(prior&&probing)pairContinue(v,probing)
 }
 function fxRead(bank,c,model){
  if(c.part){
@@ -132,6 +134,7 @@ function fxRetest(v,p){
 function fxAction(u,op,z){
  if(op==='recheck')return followPractice(u)
  if(op==='balance')return pairExample(u)
+ if(op==='dispute')return pairDispute(u)
  if(op==='open'||op==='demo'){
     if(op==='demo'){
        const root=contextLab(u),key='stage-mystery'
@@ -148,7 +151,7 @@ function fxAction(u,op,z){
  requireBG(u.modal==='diagnosis'&&v,'This circuit has changed. Start a new comparison on this revision.')
  const {bank:b,rows:r,answer:a,example:e,record}=v,c=a?.choice
  const manual=!record&&!e
- if(['pairs','choosePair','pairPoint','locatePair','restorePart','closePair'].includes(op))return pairActions(u,v,op,z)
+ if(['pairs','choosePair','pairPoint','locatePair','restorePart','closePair','passPair','takePair','returnPoints','samplePair'].includes(op))return pairActions(u,v,op,z)
  if(op==='trial'&&v.follow?.trial)followTrial(v,z)
  else if(op==='curve'&&v.follow?.result&&!v.follow.trial){
     const t=v.follow,i=(t.curve||0)+(z==='prev'?-1:1)
@@ -199,7 +202,7 @@ function fxAction(u,op,z){
  }else if(op==='edit'&&manual)fxFields(v)
  else if(op==='list'&&manual&&v.edit){v.list=true;v.error=''}
  else if(op==='form'&&manual&&v.edit){v.list=false;v.error=''}
- else if(op==='cancel'&&manual&&r.length){v.edit=false;v.error='';v.notes=v.saved}
+ else if(op==='cancel'&&manual&&r.length){v.edit=false;v.error='';v.notes=v.saved;v.probing=null}
  else if((op==='read'||op==='add')&&manual&&v.edit){
     try{
        if(op==='add'&&!fxAdd(v))return
@@ -211,11 +214,11 @@ function fxAction(u,op,z){
        twoParts:v.duo?v.pairResult:undefined,
        alternative:v.theory?{...v.theory,parts:b.d.parts}:undefined,
        input:manual?{netlist:b.d.normalized,output:b.d.out,notes:v.saved,example:!!v.generated,
-          follow:v.follow?.result?v.follow.text:undefined}:undefined,
+          pairView:v.duo?pairSave(v):undefined,follow:v.follow?.result?v.follow.text:undefined}:undefined,
        comparison:v.follow?.result,
        gainBasis:manual?'Gain notes are relative to the declared source. Buffered pairs are scaled to that drive. Notes do not retain the original sample amplitudes.':undefined,
        origin:record?'timed record · '+reportedE(v.board).origin:e?'practice':v.generated?'example and notes':'unverified notes'}
     return {file:{filename:'benchguide-search.json',mime:'application/json',body:JSON.stringify(payload,null,2)+'\n'}}
  }else throw Error('Choose an available reading or comparison.')
- u.fxJump=true
+ u.fxJump=op!=='trial'
 }

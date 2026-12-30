@@ -1,0 +1,7 @@
+* Trial 31. Two-stage filter.
+V09 tap 0 1
+R17 tap link 3300
+C47 link 0 220n
+R42 link ear 6800
+C09 ear 0 82n
+.end

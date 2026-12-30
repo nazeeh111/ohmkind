@@ -55,6 +55,7 @@ function fxAdvice(v){
  if(s&&!s.demonstrated)return ['No failure to verify.','All original checks already allowed normal behavior. The output alone may never reveal a change on another branch. A separate value can help.']
  if(s)return [s.pass?s.responseFailed?'The signal is back.':'The earlier checks now pass.':'The fault is still here.',
     'Replacing '+s.ref+' in the simulation passed '+s.repeat.filter(t=>t.inBand).length+' of '+r.length+' earlier readings and '+Object.values(s.checks).filter(t=>t.pass).length+' of 4 response checks. The original design is unchanged.']
+ if(v.pairResult?.examples.length&&g.length===1&&!v.example)return [g[0].ref?g[0].ref+' fits under the one-change assumption.':'The design still fits.','A two-part example also fits. Compare the alternatives before deciding which value to check.']
  if(!g.length)return ['These readings disagree.',a.revisit.length?'Check '+(a.revisit.length===1?'line ':'lines ')+a.revisit.map(i=>i+1).join(', ')+'. Leaving one out restores a possible fit. Check units and revision before editing.':'One changed value cannot explain this set. Check the wiring, load model and whether more than one thing changed.']
  if(g.length===1){
     if(!g[0].ref)return ['The design still fits.','These readings fit ordinary part variation. They cannot rule out every wiring or contact problem.']
@@ -69,7 +70,7 @@ function fxAdvice(v){
     (c.part?'':v.example&&!v.custom&&c.node==='mid'?'The point marked mid joins the two filters. In the simulation, check it at '+(c.hz?si(c.hz,'Hz',4):'DC')+'. ':g.length<=3?names.slice(0,-1).join(', ')+' and '+names.at(-1)+' all fit. ':'Several explanations fit. ')+why]
 }
 function fxEntry(v){
- const b=v.bank,t=v.form,c=v.answer?.choice,hz=t.mode==='ac'||t.mode==='volts',part=t.mode==='part'
+ const b=v.bank,t=v.form,c=v.probing?.choice||v.answer?.choice,hz=t.mode==='ac'||t.mode==='volts',part=t.mode==='part'
  const edit=(k,title,example,decimal=true)=>`<label>${esc(title)}${inp('fx-'+k,title,t[k]||'','placeholder="'+quote(example)+'" maxlength="36"'+(decimal?' inputmode="decimal"':''))}</label>`
  const unit=part?fxUnit(fxPart(v,t.id)):null
  const points=part?passives(b.d).map(p=>[p.ref,p.ref+' · '+partValue(p)]):b.nodes.map(n=>[n,n])

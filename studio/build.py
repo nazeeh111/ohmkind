@@ -196,6 +196,11 @@ def build():
     body = '\n'.join(bundle(unit) for unit in sources_by_unit.values())
     samples = {key: (ROOT/'examples'/filename).read_text() for key,filename in
                [('passive','passive.asc'),('active','active.cir'),('multistage','multistage.cir')]}
+    # This practice case was selected for teaching after scoring. Only
+    # the proposed circuit and its eight observations enter the app.
+    trial = HERE/'examples/recheck'
+    samples['dispute'] = {'circuit':(trial/'ladder.cir').read_text(),
+                          'notes':(trial/'ladder.txt').read_text().strip()}
     body = 'const benchFixtures=' + json.dumps(samples, ensure_ascii=True) + '\n' + body
     exposed = ('attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,'
                'stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,'
@@ -203,7 +208,7 @@ def build():
                'file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,'
                'diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,'
                'edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,'
-               'pairStudy,pairPreview,followCompare,toneRead,toneLine,toneSample,toneRatio,fxBank,fxAnalyze,fxParse,fxReport,fxSession,fxBand,fxRows,fxGet,fxScreen,fxJoint,fxDiscs,fxScore,'
+               'pairStudy,pairNext,pairPreview,followCompare,toneRead,toneLine,toneSample,toneRatio,fxBank,fxAnalyze,fxParse,fxReport,fxSession,fxBand,fxRows,fxGet,fxScreen,fxJoint,fxDiscs,fxScore,'
                'fxChallenge,fxAlias,fxReferenceBand,fxReferenceRows,fxRegions,'
                'projectedSocket,sceneStep,scenePoint,turnBoard,sizingData,sizingEdit,arrangeValid,outlinePlan,layoutCandidate,anchoredLayoutBG,rangeGap,compareChecks,currentSeparation,splitResponse,splitView,captureMap,timingCounts,stripContext,pulseEdge,pulseResult,pulseRows,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights')
     modules += '\nconst DockBG=(()=>{\n' + body + '\nreturn {' + exposed + '}\n})()\n'

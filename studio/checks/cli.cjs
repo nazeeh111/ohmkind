@@ -328,6 +328,26 @@ try {
     json(2,['isolate','--circuit',sample('ear.cir'),'--after-wave',sample('after.csv')])
     json(2,[...before,'--after-wave','-','--after','-'])
   })
+  test('A second explanation must stay distinct from a one-change classification', () => {
+    const home=path.join(root,'studio/examples/recheck')
+    const args=['isolate','--circuit',path.join(home,'ladder.cir'),'--node','ear',
+      '--readings',path.join(home,'ladder.txt'),'--two-parts']
+    const trial=inside('pair-view.json')
+    const result=json(0,[...args,'--out',trial])
+    assert.equal(result.status,'isolated')
+    assert.equal(result.candidates[0].ref,'R17')
+    assert.equal(result.twoParts.examples[0].comparison.part,'C47')
+    const user=dock.fresh(api.start())
+    dock.importData(user,fs.readFileSync(trial,'utf8'),'case.json')
+    dock.action(user,'confirm-file')
+    const s=dock.fxSession(user)
+    assert.equal(s.pairResult.examples.length,1)
+    assert(!s.generated&&!s.pairResult.exhaustive)
+    assert.equal(json(0,[...args,'--skip','part/C47']).twoParts.examples[0].comparison.part,'R17')
+    json(2,[...args,'--after','-'])
+    json(2,['tone','--wave','-','--two-parts'])
+    json(2,['preview','--two-parts'])
+  })
   test('Choose and reopen an equivalent layout without transferring observations', () => {
     const base = ['layout','--circuit',path.join(root,'examples/passive.asc')]
     const p = json(0,[...base,'--min-mm','10.16','--pick','1','--out',inside('layout.json')])
@@ -358,7 +378,7 @@ try {
   })
 } finally {
   for (const name of ['design.json', 'edited.json', 'forged.json', 'draft.zip', 'link', 'blocked.zip',
-    'partial.json', 'absent', 'x', 'y', 'pulse.csv', 'layout.json', 'rejected.json', 'initial.txt', 'repeat.json', 'bad-pair.json']) {
+    'partial.json', 'absent', 'x', 'y', 'pulse.csv', 'layout.json', 'rejected.json', 'initial.txt', 'repeat.json', 'bad-pair.json', 'pair-view.json']) {
     try { fs.unlinkSync(inside(name)) } catch (e) { if (e.code !== 'ENOENT') throw e }
   }
 }

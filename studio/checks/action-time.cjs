@@ -1,0 +1,112 @@
+'use strict'
+// Wall and process CPU samples in ms. Intentionally includes cold calls,
+// the checks of returned markup and any preemption of the node process.
+// No browser layout, acquisition, animation, device or participant timing.
+const assert=require('node:assert/strict')
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
+const home=path.resolve(__dirname,'../..')
+const read=name=>fs.readFileSync(path.join(home,name))
+const hash=name=>crypto.createHash('sha256').update(read(name)).digest('hex')
+const file='studio/pair-times.json',count=100
+const limits={home:250,import:250,place:250,suggest:1000,move:250,locate:250,checklist:250,fit:250,repeat:250,compareCases:1000,ninthReading:250}
+const names=Object.keys(limits)
+function summarize(runs,keys=names){
+ assert.deepEqual(Object.keys(runs),keys)
+ const stats={}
+ for(const key of keys){
+    const rows=runs[key]
+    assert.equal(rows.length,count)
+    assert(rows.every(r=>r.length===2&&r.every(n=>Number.isFinite(n)&&n>=0)))
+    const [wall,cpu]=[0,1].map(j=>rows.map(row=>row[j]).sort((a,b)=>a-b))
+    const p=Math.ceil(.95*count)-1
+    stats[key]={p50:wall[Math.ceil(.5*count)-1],p95:wall[p],cpu95:cpu[p],target:limits[key],met:wall[p]<limits[key]}
+ }
+ return stats
+}
+function benchmark(){
+ const api=require('../api.cjs'),d=api.DockBG
+ api.loadIllustrations()
+ const circuit=read('examples/passive.asc').toString()
+ const pair=['time_s,ch1_v,ch2_v']
+ for(let i=0;i<=256;i++){
+    const a=i*Math.PI/20
+    pair.push([i/4000,Math.sin(a),Math.sin(a-.561)/1.181].join(','))
+ }
+ const runs=Object.fromEntries(names.map(name=>[name,[]]))
+ const newDesk=()=>d.fresh(api.start())
+ const doAll=(u,...steps)=>{for(const id of steps)d.action(u,id)}
+ function time(action,invoke){
+    const wall=performance.now(),start=process.cpuUsage()
+    invoke()
+    const elapsed=performance.now()-wall,cpu=process.cpuUsage(start)
+    runs[action].push([+elapsed.toFixed(3),+((cpu.user+cpu.system)/1000).toFixed(3)])
+ }
+ const table=newDesk(),trace=newDesk()
+ doAll(table,'start')
+ doAll(trace,'split:example')
+ for(let i=0;i<count;i++){
+    const u=newDesk()
+    u.compact=u.narrow=!!(i%2)
+    time('home',()=>{doAll(table,'table:wet');assert.match(d.render(table),/Flag (up|down)/)})
+    time('import',()=>{
+       doAll(u,'open');u.paste=circuit;doAll(u,'review-text')
+       assert.match(d.render(u),/Equivalent/)
+    })
+    doAll(u,'confirm-file','lab:tab:Assemble')
+    time('place',()=>{doAll(u,'lab:place');assert.match(d.render(u),/1 \/ 6 leads/)})
+    doAll(u,'compare:open');u.comparison.text=String(20000+i);doAll(u,'compare:value')
+    time('suggest',()=>{doAll(u,'compare:separate');assert.match(d.render(u),/Sample comparison/)})
+    const share=17*i%101
+    time('move',()=>{doAll(trace,'split:share:'+share);assert.equal(d.splitView(trace).share,share)})
+    doAll(trace,'split:pin')
+    time('locate',()=>{
+       const ref=i%2?'C1.1':'R1.2'
+       doAll(trace,'lab:select:'+ref)
+       const html=d.render(trace)
+       assert(html.includes(ref)&&html.includes('C7'))
+    })
+    doAll(trace,'split:open')
+    const project=newDesk()
+    project.compact=project.narrow=!!(i%2)
+    d.launchStation(project,'passive');doAll(project,'fx:open','fx:list')
+    const v=d.fxSession(project)
+    v.notes='ac,out,100,-6,-58'
+    doAll(project,'fx:read')
+    time('checklist',()=>{doAll(project,'fx:after');assert.match(d.render(project),/out at 100 Hz/)})
+    doAll(project,'fx:pair:0');v.tone.text=pair.join('\n')
+    time('fit',()=>{doAll(project,'tone:fit');assert.match(d.render(project),/Use as a buffered pair/)})
+    doAll(project,'tone:use');v.follow.sheet[1].level='1';v.follow.dirty=true
+    time('repeat',()=>{doAll(project,'fx:check');assert.equal(v.follow.result.verdict,'compatible')
+       assert.match(d.render(project),/Back inside the modeled limits/)})
+    const trial=newDesk()
+    trial.compact=trial.narrow=!!(i%2)
+    time('compareCases',()=>{
+       doAll(trial,'fx:dispute')
+       assert.match(d.render(trial),/Independent C47 value/)
+    })
+    time('ninthReading',()=>{
+       doAll(trial,'fx:samplePair')
+       assert.match(d.render(trial),/No single change remains/)
+    })
+ }
+ return runs
+}
+const mode=process.argv[2]
+assert(['--time','--record','--check'].includes(mode))
+const identity={program:hash('docs/index.html'),runner:hash('studio/checks/action-time.cjs'),
+ input:hash('examples/passive.asc'),scope:'Node actions and markup. No DOM, browser or hardware.',
+ columns:['wallMs','cpuMs'],samples:count,participants:0,hardware:false}
+if(mode==='--record')assert(!fs.existsSync(path.join(home,file)))
+const saved=mode==='--check'?JSON.parse(read(file)):null
+const runs=saved?saved.runs:benchmark()
+const summary={...identity,stats:summarize(runs)}
+const out={...summary,runs}
+if(saved){
+ assert.deepEqual(saved,out)
+ const previous=JSON.parse(read('studio/action-times.json'))
+ assert.deepEqual(previous,{...identity,program:'eed66c37255336a9e40306d2481bb4f2292dcdf14782abefe67f519110aeb370',
+   runner:'247d69f9f44bac6ee4be6d9d4ac42c40097bae8d3a3d29f0ab40e7fbb51dd7d4',
+   stats:summarize(previous.runs,names.slice(0,9)),runs:previous.runs})
+}
+if(mode==='--record')fs.writeFileSync(path.join(home,file),JSON.stringify(out)+'\n',{flag:'wx'})
+console.log(JSON.stringify(summary))
