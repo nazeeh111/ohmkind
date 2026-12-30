@@ -196,7 +196,7 @@ for(const width of [320,390,1280]){
 }
 for(const width of [320,390,1280]){
  const reader=session('#scope',width)
- reader.press('tone:demo','tone:exercise')
+ reader.press('tone:demo','tone:scale','tone:scale','tone:exercise')
  A.match(reader.app.innerHTML,/Example · Unverified/)
  const mystery=session('#diagnose',width)
  mystery.press('fx:next')
@@ -217,7 +217,15 @@ for(const width of [320,390,1280]){
  notes.type('fxNotes','ac,out,100,-6,-58\npart,R1,10k')
  notes.press('fx:read')
  notes.heard(/C1 is the only match/)
- notes.press('fx:locate:0')
+ notes.press('fx:after')
+ notes.type('fxAfter','dc,out,1')
+ notes.press('fx:check')
+ A.match(notes.app.innerHTML,/Some checks are missing/)
+ notes.press('fx:revise')
+ notes.type('fxAfter','part,R1,10k\nac,out,100,-1.445,-32.14\ndc,out,1')
+ notes.press('fx:check','fx:export')
+ A.equal(JSON.parse(notes.files.at(-1).body).comparison.verdict,'compatible')
+ notes.press('fx:prior','fx:locate:0')
  A.match(notes.app.innerHTML,/C1[.]1/)
 }
 console.log(JSON.stringify({presses,announcements,widths:[320,390,1280],physical:false}))

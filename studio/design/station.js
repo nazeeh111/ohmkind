@@ -151,7 +151,7 @@ function startLabImport(u,attach=false){
 }
 function isCircuitInput(text,data){
  if(!data)return !/^\$(date|version|timescale|var|comment|scope)\b/.test(text)
- return ['BenchGuide-D-1','BenchGuide-D-survey','BenchGuide-E-pending-1','BenchGuide-C-1'].includes(data.format)
+ return ['BenchGuide-isolation-1','BenchGuide-D-1','BenchGuide-D-survey','BenchGuide-E-pending-1','BenchGuide-C-1'].includes(data.format)
 }
 function attachmentKey(entry){
  if(!entry)return ''
@@ -172,7 +172,21 @@ function prepareCircuit(u,raw,name,data=null){
  // selected. Never reuse a staged file to bypass an earlier revision floor.
  const archive=root.files||(root.files=createE())
  for(const k of ['floors','sequences','records'])if(archive.e[k] instanceof Map)s.e[k]=archive.e[k]
- if(data?.format==='BenchGuide-E-pending-1')Object.assign(st,pendingProjectE(data))
+ let resume
+ if(data?.format==='BenchGuide-isolation-1'){
+    const source=data.input
+    requireBG(data.modelOnly===true&&data.hardwarePermit===false&&data.repairEvidence===false&&
+          source&&typeof source.netlist==='string'&&typeof source.notes==='string'&&typeof source.output==='string',
+          'Use a saved manual analysis. Simulated exercises and recordings cannot be imported as notes.')
+    const d=parseBench(source.netlist,'Reopened notes',source.output)
+    requireBG(d.normalized===source.netlist&&d.out===source.output,'The normalized plan or output changed.')
+    resume={...fxParse(d,source.notes),notes:source.notes,example:source.example===true}
+    if(source.follow!==undefined){
+       requireBG(typeof source.follow==='string','Check the after readings.')
+       resume.follow={text:source.follow,result:followCompare({...resume,answer:fxRegions(resume.bank,resume.rows)},source.follow)}
+    }
+    enter(st,makeProject(d))
+ }else if(data?.format==='BenchGuide-E-pending-1')Object.assign(st,pendingProjectE(data))
  else if(data?.format==='BenchGuide-D-survey'){
     const d=parseBench(data.source,data.title||'Inspection',data.out)
     const key=editKeyE(d,data.raw)
@@ -195,7 +209,7 @@ function prepareCircuit(u,raw,name,data=null){
  requireBG(st.w.surface!=='mini'||(!st.w.readOnly&&!st.w.waitingE&&reportedE(st.w)?.origin!=='external'),
      'Open the observation separately. A mini breadboard has no survey connection.')
  checkProjectFloorE(s,st,false)
- return {kind:'circuit',raw,name,core:s,candidate:st.w,stage:st}
+ return {kind:'circuit',raw,name,core:s,candidate:st.w,stage:st,resume}
 }
 function confirmCircuit(u,offer){
  const root=contextLab(u)
@@ -208,11 +222,30 @@ function confirmCircuit(u,offer){
  }else{
     const w=offer.candidate
     requireBG(w===offer.stage.w&&provePlan(w.d,w.plan.map),'Review the source circuit again.')
+    let incoming
+    if(u.transfer){
+       const bridge=u.transfer,active=fxSession(u)
+       requireBG(active&&active===bridge.v&&active.tone?.answer===bridge.answer&&active.tone.seq===bridge.seq&&
+          !w.readOnly&&!w.conflict&&!w.waitingE&&!w.observed?.length,'The recording or plan has changed. Review both again.')
+       incoming={...active.tone,desk:false}
+       fxParts(w.d)
+    }
     startBenchE(offer.core,offer.stage,w.readOnly?'evidence':'plan')
     const key='file-'+ ++root.seq
     const title=offer.name==='Pasted text'&&!w.readOnly?w.d.format+' circuit '+root.seq:w.d.name||'My circuit'
     const q=newStation(key,offer.core,title,'',w.readOnly?'Inspect':'Plan')
     openStation(u,q)
+    if(incoming||offer.resume){
+       u.transfer=null
+       const v=fxOpen(u)
+       if(incoming)v.tone=incoming
+       else{
+          const {rows,notes,bank,example}=offer.resume
+          v.saved=v.notes=notes;v.generated=example
+          fxRun(v,rows,[],bank);v.follow=offer.resume.follow
+       }
+       u.modal='diagnosis'
+    }
  }
  u.imported=null;u.paste='';root.attachment=false
 }

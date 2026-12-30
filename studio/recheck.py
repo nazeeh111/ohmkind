@@ -19,6 +19,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent
 sys.path.insert(0,str(ROOT))
 from revd.receiver import convert, SEQUENCE
+from studio.inspection_report import sheet
 
 MAX_BYTES=8_000_000
 
@@ -203,18 +204,24 @@ def main():
     for name in ('before','after'):
         opts.add_argument('--'+name,nargs=2,required=True,metavar=('INSPECTION','SDK'),type=Path)
     opts.add_argument('--save',type=Path,metavar='NEW_PROJECT')
+    opts.add_argument('--report',type=Path,metavar='NEW_HTML',help='Create a self-contained inspection sheet without file paths, netlists or device identifiers.')
     opts.add_argument('--json',action='store_true')
     args=opts.parse_args()
     try:
-        if args.save:
-            require(not args.save.exists() and not args.save.is_symlink(),'Choose a new output path')
+        paths=[p for p in [args.save,args.report] if p is not None]
+        require(not args.report or args.report.suffix.lower()=='.html','Use a new .html file for the report')
+        require(len({path.resolve() for path in paths})==len(paths),'Use different paths for project and report')
+        for path in paths:
+            require(path.parent.is_dir() and not path.exists() and not path.is_symlink(),'Choose a new output path')
         report,project=workflow([args.before,args.after])
-        if args.save:
-            # Explicit new outputs only. Converted surveys can contain
-            # local fixture information. Never publish or overwrite them.
-            with open(args.save,'xb',opener=lambda path,flags: os.open(path,flags,0o600)) as f:
-                f.write(project)
-            require(args.save.read_bytes()==project,'Project readback failed')
+        # Render only after re-opening the actual project. Do not send or
+        # publish local circuit or capture information from this command.
+        page=sheet(report).encode('utf-8') if args.report else None
+        for path in paths:
+            content=project if path==args.save else page
+            with open(path,'xb',opener=lambda name,flags: os.open(name,flags,0o600)) as f:
+                f.write(content)
+            require(path.read_bytes()==content,'Output readback failed')
         print(json.dumps(report,allow_nan=False,separators=(',',':')) if args.json else describe(report))
         return 0 if report['ok'] else 1
     except (ValueError,OSError,RuntimeError,KeyError,EOFError,IndexError,AssertionError,AttributeError,OverflowError,

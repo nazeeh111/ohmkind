@@ -283,6 +283,16 @@ try {
     json(3,args,'not a recording')
     json(2,[...args,'--out',inside('blocked.zip')],csv)
   })
+  test('Later notes have to cover the first failure and the function', () => {
+    const input=inside('initial.txt')
+    fs.writeFileSync(input,'ac,out,100,-6,-58\npart,R1,10k\n',{flag:'wx'})
+    const args=['isolate','--circuit',path.join(root,'examples/passive.asc'),'--readings',input,'--after','-']
+    const retry=json(1,args,'dc,out,1')
+    assert.equal(retry.comparison.verdict,'partial')
+    const p=json(0,args,'ac,out,100,-1.445,-32.14\npart,R1,10k\ndc,out,1')
+    assert.equal(p.comparison.verdict,'compatible')
+    assert(!p.repairEvidence)
+  })
   test('Choose and reopen an equivalent layout without transferring observations', () => {
     const base = ['layout','--circuit',path.join(root,'examples/passive.asc')]
     const p = json(0,[...base,'--min-mm','10.16','--pick','1','--out',inside('layout.json')])
@@ -313,7 +323,7 @@ try {
   })
 } finally {
   for (const name of ['design.json', 'edited.json', 'forged.json', 'draft.zip', 'link', 'blocked.zip',
-    'partial.json', 'absent', 'x', 'y', 'pulse.csv', 'layout.json', 'rejected.json']) {
+    'partial.json', 'absent', 'x', 'y', 'pulse.csv', 'layout.json', 'rejected.json', 'initial.txt']) {
     try { fs.unlinkSync(inside(name)) } catch (e) { if (e.code !== 'ENOENT') throw e }
   }
 }

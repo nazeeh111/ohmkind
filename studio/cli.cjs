@@ -13,7 +13,7 @@ const help = `BenchGuide · local simulation
   node studio/cli.cjs preview|check|package [options]
   node studio/cli.cjs pulse [--input A|B] [--duration-ms N] [--expect-off] [--preset ID | --project FILE] [--out NEW.csv] [--json]
   node studio/cli.cjs tone --wave FILE|- [--hz N] [--json]
-  node studio/cli.cjs isolate --circuit FILE [--node NET] [--readings FILE|-] [--wave FILE|- --buffered --point NET] [--use-sweeps] [--challenge REF] [--skip net/MID | --skip part/R1] [--json]
+  node studio/cli.cjs isolate --circuit FILE [--node NET] [--readings FILE|-] [--after FILE|-] [--wave FILE|- --buffered --point NET] [--use-sweeps] [--challenge REF] [--skip net/MID | --skip part/R1] [--json]
   node studio/cli.cjs layout --circuit FILE [--node NET] [--board mini|guide] [--min-mm N] [--pick N --out NEW.json] [--json]
   node studio/cli.cjs explain [--at-ms N] [--preset ID | --project FILE] [--signal FILE] [--json]
   node studio/cli.cjs logic --capture FILE [--channel N] [--reference N] [--json]
@@ -36,6 +36,7 @@ const help = `BenchGuide · local simulation
   --hz N            Specify tone frequency, or omit to estimate
   --buffered        Model a simultaneous pair behind both strip receivers
   --point NET       Name the net at channel 2
+  --after FILE      Recheck notes after a change. Use with isolate.
   --readings FILE   Compare AC, DC and independent part notes (- for stdin)
   --use-sweeps      Include qualified sweeps from this timed record
   --challenge REF   Look for an electrically equivalent second explanation
@@ -76,7 +77,7 @@ function options(args) {
       input: str, 'duration-ms': str, 'expect-off': bool, board: str, 'min-mm': str, pick: str,
       'at-ms': str, capture: str, channel: str, reference: str,
       wave: str, hz: str, buffered: bool, point: str,
-      circuit: str, readings: str, 'use-sweeps': bool, challenge: str, skip: {...str, multiple: true}, node: str, practice: bool, meter: str, vary: str, value: str, target: str, survey: {...str, multiple: true},
+      circuit: str, readings: str, after: str, 'use-sweeps': bool, challenge: str, skip: {...str, multiple: true}, node: str, practice: bool, meter: str, vary: str, value: str, target: str, survey: {...str, multiple: true},
       preset: str, project: str, signal: str, command: {...str, multiple: true},
       stdin: bool, apply: bool, out: str, json: bool, help: {...bool, short: 'h'}
     }})
@@ -98,14 +99,14 @@ function options(args) {
   if (mode === 'isolate') {
     if (!!v.wave !== !!v.buffered || !!v.wave !== !!v.point || v.hz && !v.wave)
       usage('Use --wave, --buffered and --point together for a simultaneous buffered pair.')
-    if (v.wave==='-' && v.readings==='-') usage('Only one input can use stdin.')
-    if (positionals.length !== 1 || !v.circuit || [...seen].some(n => !['node','json','circuit','readings','skip','challenge','use-sweeps','wave','hz','buffered','point'].includes(n)))
+    if ([v.wave,v.readings,v.after].filter(k=>k==='-').length>1) usage('Only one input can use stdin.')
+    if (positionals.length !== 1 || !v.circuit || [...seen].some(n => !['node','json','circuit','readings','skip','challenge','use-sweeps','after','wave','hz','buffered','point'].includes(n)))
       usage('Use isolate with a circuit, optional --node, --readings and --skip. See --help.')
     if (v.skip && new Set(v.skip).size !== v.skip.length) usage('Do not repeat the same exclusion.')
     return {...v, mode}
   }
   if (v.wave || v.point || v.buffered || v.hz) usage('Use waveform options with tone or isolate.')
-  if (seen.has('readings') || seen.has('use-sweeps') || seen.has('skip') || seen.has('challenge')) usage('Use --readings, --challenge and --skip with isolate.')
+  if (seen.has('readings') || seen.has('after') || seen.has('use-sweeps') || seen.has('skip') || seen.has('challenge')) usage('Use --readings, --challenge and --skip with isolate.')
   const pulseKeys = ['input','duration-ms','expect-off']
   if (mode === 'pulse') {
     if (positionals.length !== 1 || [...seen].some(n => ![...pulseKeys,'json','preset','project','out'].includes(n)))
@@ -393,8 +394,17 @@ async function isolate(u, v) {
         if (fit.direct==='different') lines.push('Your independent part reading rules out the second explanation.')
       }
     }
+    if (v.after) {
+      if (work.record) reject('Compare two recorded surveys with bench or recheck.py.')
+      const notes = await read(v.after==='-'?null:v.after,4096)
+      result.comparison = dock.followCompare(work,notes)
+      result.ok = result.comparison.verdict==='compatible'
+      if (!result.ok) process.exitCode = 1
+      lines.push('After the change · ' + result.comparison.verdict + ' · unverified notes')
+      for (const row of result.comparison.checks) lines.push(row.key + ' · ' + row.status)
+    }
     const c = result.next
-    if (c) lines.push('Next · ' + (c.kind==='part'?'independent value of '+c.point:c.point+' at '+(c.hz?c.hz+' Hz':'DC')))
+    if (c && !v.after) lines.push('Next · ' + (c.kind==='part'?'independent value of '+c.point:c.point+' at '+(c.hz?c.hz+' Hz':'DC')))
     if (result.revisitLines.length) lines.push('Review lines ' + result.revisitLines.join(', '))
     lines.push(result.assumption + ' Model only. No instrument control.')
     process.stdout.write((v.json ? JSON.stringify(result) : lines.join('\n')) + '\n')

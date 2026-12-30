@@ -24,7 +24,8 @@ function review(u,doc,i){
  const analysis={revision:w.rev,finding:facts.finding,response:m.status,checks,
     occupied:facts.occupied,goodContacts:facts.good,poorContacts:facts.poor,
     connected:facts.matched,identified:facts.identities,observedDeck:facts.netlist,
-    channels:pair.lanes,origin:raw.origin,samples:w.report.samples}
+    channels:pair.lanes,origin:raw.origin,samples:w.report.samples,
+    stepBounds:w.report.model.bounds.step,stepInterval:w.report.model.dt}
  // Scope of the conditional search is intentionally narrower than that
  // of the recorder. A diagnostic suggestion never changes the verdict.
  try{

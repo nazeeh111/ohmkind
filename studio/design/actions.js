@@ -6,13 +6,16 @@ function importData(u,raw,name='Pasted text'){
  const q={name,raw,base:contextKey(f),kind:'workbench'}
  const parsed=text.startsWith('{')?JSON.parse(text):null
  if(u.lab?.attachment)requireBG(parsed?.format==='BenchGuide-D-survey','Choose a converted survey for this circuit.')
+ if(u.transfer)requireBG(isCircuitInput(text,parsed)&&!parsed&&!/^time_ms\s*,/.test(text),'Use a text circuit for this waveform. Open saved projects and observations separately.')
  if(!u.lab?.attachment&&(/^\$(date|version|timescale|var|comment|scope)\b/.test(text)||/[.]vcd$/i.test(name))){
     // VCD is a passive digital recording. It cannot supply observations.
     const next=openEvents(raw,name)
     u.eventView=next;u.modal='eventView';u.running=false;u.paste='';return
  }
  if(!/^time_ms\s*,/.test(text)&&isCircuitInput(text,parsed)){
-    u.imported={...q,...prepareCircuit(u,raw,name,parsed)};u.modal='reviewFile';return
+    const stage=prepareCircuit(u,raw,name,parsed)
+    if(u.transfer)fxParts(stage.candidate.d)
+    u.imported={...q,...stage};u.modal='reviewFile';return
  }
  if(text.startsWith('{')){
     const data=parsed
@@ -191,6 +194,10 @@ function action(u,id,arg){
  const f=product(u),a=stateBG(f),[op,x,y]=id.split(':'),n=+x
  u.error=u.notice=''
  if(op==='open'||id==='lab:open'||id==='lab:attach')u.inputHome=u.modal==='start'
+ if((op==='close'||op==='escape')&&u.transfer&&['open','reviewFile'].includes(u.modal)){
+    const match=u.transfer.v===fxSession(u)
+    resetImport(u);u.transfer=null;u.modal=match?'diagnosis':'';u.paste='';return
+ }
  if(op==='intake-node')return reviewOutput(u,x)
  if(op==='intake-back'){
     requireBG(u.modal==='reviewFile'&&u.imported?.name==='Pasted text'&&u.paste===u.imported.raw,'Review the current source first.')

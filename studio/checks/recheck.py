@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT))
@@ -21,11 +22,31 @@ def require(ok,message='Offline comparison changed'):
         raise ValueError(message)
 
 
+def check_page(page,v):
+    require(page==recheck.sheet(v))
+    require(page.startswith('<!DOCTYPE html>') and page.rstrip().endswith('</html>'))
+    require('Hardware unverified' in page and 'Simulated recording' in page)
+    require('Response back in range' in page if v['ok'] else 'Repair unconfirmed' in page)
+    require('SN-DEMO' not in page and '<script' not in page and 'src=' not in page and 'href=' not in page)
+    require(page.count('<th scope="row">')==64)
+    root=ET.fromstring(page[page.index('<svg '):page.index('</svg>')+6])
+    ns='{http://www.w3.org/2000/svg}'
+    require(root.get('role')=='img' and root[0].tag==ns+'title' and root[1].tag==ns+'desc')
+    points=[c.get('points').split() for c in root.findall(ns+'polyline')]
+    require(len(points)==2 and all(len(p)==12 for p in points))
+    data=copy.deepcopy(v)
+    data['plannedDeck']=data['before']['observedDeck']=data['before']['channels']='<secret>'
+    require(recheck.sheet(data)==page)
+
+
 def run(out):
     args=[sys.executable,'-B','studio/recheck.py','--before',*BASE[0],'--after',*BASE[1],'--save',out,'--json']
+    path=out.parent/'review.html'
+    args.extend(['--report',path])
     p=subprocess.run(args,cwd=ROOT,stdin=subprocess.DEVNULL,text=True,capture_output=True,timeout=900)
     require(p.returncode==0,p.stderr[:240])
     v=json.loads(p.stdout)
+    check_page(path.read_text(),v)
     require(v['projectSHA256']==hashlib.sha256(out.read_bytes()).hexdigest())
     require(v['readback'] and v['ok'] and not v['hardwarePermit'] and not v['hardwareVerified'])
     require(v['repeated']==['structure','identity','dc','step','db','phase'])
@@ -44,6 +65,7 @@ def run(out):
     digest=hashlib.sha256(out.read_bytes()).hexdigest()
     blocked=subprocess.run(args,cwd=ROOT,stdin=subprocess.DEVNULL,capture_output=True,timeout=900)
     require(blocked.returncode==3 and not blocked.stdout)
+    check_page(path.read_text(),v)
     require(hashlib.sha256(out.read_bytes()).hexdigest()==digest)
     return v
 
@@ -99,6 +121,7 @@ def test():
         unresolved,_=recheck.workflow([BASE[0],(left,right)])
         require(not unresolved['ok'] and unresolved['after']['response']=='outside')
         require(unresolved['readback'])
+        check_page(recheck.sheet(unresolved),unresolved)
     rows=[report[k] for k in ['before','after']]
     return {'recordings':len(rows),'pairedBlocks':sum(len(z['sequentialBlocks']) for z in rows),
             'toneFits':sum(2 for z in rows for t in z['sequentialBlocks'] if t['mode']=='tone'),

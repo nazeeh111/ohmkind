@@ -15,7 +15,7 @@ function fxSaved(v){
  const {answer:a,rows,repair}=v
  return `<ol class="fx-trail">${rows.map((original,i)=>{
     const test=repair?.repeat[i],r=test?.reading||original
-    return `<li class="${test?test.inBand?'good':'fx-check':a.revisit.includes(i)?'fx-check':''}"><small>${test?test.inBand?'Pass':'Fail':i+1}</small><b>${esc(fxName(r))}</b><span>${esc(fxValue(v,r))}</span></li>`}).join('')}</ol>`
+    return `<li class="${test?test.inBand?'good':'fx-check':a.revisit.includes(i)?'fx-check':''}"><small>${test?test.fit==='unsuitable'?'Review':test.inBand?'Pass':'Fail':i+1}</small><b>${esc(fxName(r))}</b><span>${esc(fxValue(v,r))}</span></li>`}).join('')}</ol>`
 }
 function fxGuess(v){
  const {choice:c,groups:g}=v.answer
@@ -51,7 +51,9 @@ function fxPlot(v){
 }
 function fxAdvice(v){
  const {answer:a,repair:s,rows:r}=v,c=a.choice,g=a.groups
- if(s)return [s.pass?'The signal is back.':'The fault is still here.',
+ if(s&&!s.covered)return ['Check the receiver first.','A repeated reading falls outside the modeled limits for this receiver. A repair is inconclusive.']
+ if(s&&!s.demonstrated)return ['No failure to verify.','All original checks already allowed normal behavior. The output alone may never reveal a change on another branch. A separate value can help.']
+ if(s)return [s.pass?s.responseFailed?'The signal is back.':'The earlier checks now pass.':'The fault is still here.',
     'Replacing '+s.ref+' in the simulation passed '+s.repeat.filter(t=>t.inBand).length+' of '+r.length+' earlier readings and '+Object.values(s.checks).filter(t=>t.pass).length+' of 4 response checks. The original design is unchanged.']
  if(!g.length)return ['These readings disagree.',a.revisit.length?'Check '+(a.revisit.length===1?'line ':'lines ')+a.revisit.map(i=>i+1).join(', ')+'. Leaving one out restores a possible fit. Check units and revision before editing.':'One changed value cannot explain this set. Check the wiring, load model and whether more than one thing changed.']
  if(g.length===1){
@@ -173,6 +175,7 @@ function fxPanel(u){
  if(!v)return lead('Readings expired','Open the updated circuit before comparing again.')
  const {bank:b,answer:a,example:e,rows:r,record,repair:s}=v,manual=!record&&!e
  if(v.tone)return toneShow(v)
+ if(v.follow)return followNotes(v)
  if(v.theory)return fxTheory(v)
  if(v.edit)return (v.list?fxNotes(v):fxEntry(v))+fxAssumptions(v)
  const {choice:c,groups:g}=a,[title,copy]=fxAdvice(v)
@@ -191,8 +194,8 @@ function fxPanel(u){
  const label=e?'Simulation · Find one changed part':manual?v.generated?'Example · Unverified':'Your notes · Unverified':record.origin==='simulated'?'Simulated recording':'Imported recording'
  const scale=`<div class="fx-meta"><span>${label}</span><b>${r.length} ${r.length===1?'reading':'readings'} · ${g.length} ${g.length===1?'possibility':'possibilities'}</b></div>`
  return `${scale}<div class="fx-grid"><div>
- <div class="fx-advice" tabindex="-1"><h2>${esc(title)}</h2><p>${esc(copy)}</p>${s?'':fxNear(v,c)}
- <div class="dg-actions">${primary}${c?btn('fx:skip',c.part?'No part reading':'Point unavailable','','dg-out'):''}
+ <div class="fx-advice" tabindex="-1"><h2>${esc(title)}</h2>${!s&&g.length&&v.removed.length?`<p class="fx-near">${esc(fxName(r.at(-1))+' rules out '+v.removed.join(', ')+'.')}</p>`:''}<p>${esc(copy)}</p>${s?'':fxNear(v,c)}
+ <div class="dg-actions">${primary}${manual?btn('fx:after',v.followDraft?'Continue recheck':'Compare a repair','repair','dg-out'):''}${c?btn('fx:skip',c.part?'No part reading':'Point unavailable','','dg-out'):''}
  ${v.skip.length?btn('fx:restore','Restore points','reset'):''}</div></div>
  ${record?v.sweeps.length?(r.some(t=>t.part)?btn('fx:signals','Signals only','undo','dg-out fx-turn'):
     btn('fx:reuse',v.sweeps.length===1?'Include '+v.sweeps[0].part+' sweep':'Include saved sweeps','graph','dg-out fx-turn')):
@@ -200,7 +203,7 @@ function fxPanel(u){
  ${s?fxPlot(v):c?fxGuess(v):''}
  ${!s&&e&&r[0].hz?`<div class="fx-note"><div><span>Expected at ${esc(fxName(r[0]))}</span><b>${esc(fxValue(v,fxRead(b,r[0],b.d)))}</b></div><div><span>Recorded</span><b>${esc(fxValue(v,r[0]))}</b></div></div>`:''}
  ${a.status==='isolated'?btn('fx:challenge:0','What else could cause this?','help','dg-out fx-turn'):''}
- ${s?pairs(Object.entries(s.checks).map(([k,t])=>[checkLabelE[k],t.pass?'Pass':'Fail'])):''}
+ ${s?pairs(Object.entries(s.checks).map(([k,t])=>[checkLabelE[k],(s.earlier[k].pass?'Pass':'Fail')+' → '+(t.pass?'Pass':'Fail')])):''}
  ${e&&c?`<details><summary>Try a replacement first</summary><div class="dg-actions">${g.map((t,i)=>t.ref?btn('fx:try:'+i,'Try '+t.ref,'repair','dg-out'):'').join('')}</div></details>`:''}
  </div><div>
  ${diagram}
@@ -209,5 +212,5 @@ function fxPanel(u){
  ${!record&&r.length>1?btn('fx:undo','Undo last reading','undo','dg-out'):''}
  </div></div>
  ${fxAssumptions(v)}
- <div class="fx-bottom dg-actions">${btn('fx:export','Save analysis','save','dg-out')}${e?v.custom?btn('fx:notes','Back to my notes','left','dg-out'):btn('lab:open','Open my circuit','folder','dg-out'):''}<span>Model only · No hardware control</span></div>`
+ <div class="fx-bottom dg-actions">${btn('fx:export',manual?'Save notes and circuit':'Save analysis','save','dg-out')}${e?v.custom?btn('fx:notes','Back to my notes','left','dg-out'):btn('lab:open','Open my circuit','folder','dg-out'):''}<span>Model only · No hardware control</span></div>`
 }

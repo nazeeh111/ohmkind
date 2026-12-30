@@ -1,6 +1,6 @@
 {
   "application": "BenchGuide",
-  "sha256": "e45e55a3964f01c6684e6d3e2ee62b149697b368e3787ba1b8414bcb3bbab4cc",
+  "sha256": "5d8d70880c4ba4627f9dbb8c81e6363082772bab13eddb6277e50540afbb62f7",
   "hardware": false,
   "participants": 0,
   "evaluation": "Reuse of locked synthetic observations and simulated examples only.",
@@ -51,7 +51,7 @@
     ]
   },
   "replay": {
-    "program": "e45e55a3964f01c6684e6d3e2ee62b149697b368e3787ba1b8414bcb3bbab4cc",
+    "program": "5d8d70880c4ba4627f9dbb8c81e6363082772bab13eddb6277e50540afbb62f7",
     "source": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
     "synthetic": true,
     "participants": 0,
@@ -66,8 +66,8 @@
     "repairHistories": 84,
     "attempts": 96,
     "timing": "All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.",
-    "p50ms": 2.198,
-    "p95ms": 256.503
+    "p50ms": 3.111,
+    "p95ms": 649.314
   },
   "archive": {
     "archiveSHA256": "c2f39cd6d31943c5ca65d5e175b154b63332edbd799b08d0419bf7b4ca8087c0",
@@ -130,7 +130,7 @@
   },
   "designScope": "Production script with synthetic inputs. Additional controls reuse three example repairs and deliberately damage one field at a time. They are separate from the locked blind decisions.",
   "cli": {
-    "groups": 16,
+    "groups": 17,
     "tests": [
       "A proposal leaves the starting revision intact",
       "A failed review keeps the archive off both disk and stdout",
@@ -146,6 +146,7 @@
       "A pulse can pass at nominal values and fail its explicit stay-off goal",
       "A measurement search keeps ambiguous reports and names unavailable points",
       "A sampled pair needs explicit measurement assumptions to become a note",
+      "Later notes have to cover the first failure and the function",
       "Choose and reopen an equivalent layout without transferring observations",
       "A write cannot replace a file or follow a dangling link"
     ],
@@ -258,8 +259,8 @@
     "physical": false
   },
   "startup": {
-    "coreBytes": 1995656,
-    "offlineBytes": 14795217,
+    "coreBytes": 1999187,
+    "offlineBytes": 14798748,
     "unchangedImages": 181,
     "requestedImages": 2
   },
@@ -295,7 +296,7 @@
     "physical": false
   },
   "interaction": {
-    "presses": 367,
+    "presses": 391,
     "announcements": 41,
     "widths": [
       320,
@@ -893,7 +894,7 @@
     "original": "25f19b4d98aa0ac6ef783aca51c4906a1b2895d5f34f6ed21ffd6ead0b845359",
     "participants": 0,
     "physical": false,
-    "program": "e45e55a3964f01c6684e6d3e2ee62b149697b368e3787ba1b8414bcb3bbab4cc",
+    "program": "5d8d70880c4ba4627f9dbb8c81e6363082772bab13eddb6277e50540afbb62f7",
     "scores": {
       "active": {
         "accuracy": 1.0,
@@ -1089,6 +1090,7 @@
     "intervals": 1980,
     "screened": 1951,
     "pruned": 60,
+    "unobservable": 2,
     "physical": false,
     "hardwarePermit": false
   },
@@ -1297,5 +1299,21 @@
     "origin": "15482fff9015dda93b8eeb6178ebba608154e3ac",
     "scope": "Earlier native KiCad checks on the same archive content. Regenerated the files, checked archive identity and reran the ngspice models. A later KiCad launch was unavailable.",
     "releasePermission": false
+  },
+  "after": {
+    "checks": 8,
+    "invalid": 5,
+    "joint": true,
+    "edited": true,
+    "acknowledgedHardware": false,
+    "physical": false
+  },
+  "handover": {
+    "untrustedResultsIgnored": true,
+    "refused": 9,
+    "practiceAsNotes": false,
+    "staleBlocked": true,
+    "sharedScale": true,
+    "physical": false
   }
 }

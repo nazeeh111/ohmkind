@@ -116,11 +116,11 @@ def verify(native=False, parent=False, spice=False):
                 'Independent waveform fits differ')
     require(pair==reference_pair and pair['reopened'] and not pair['untouchedAccepted']
             and not pair['hardwarePermit'] and not pair['physical'],'Offline repair replay changed')
-    for name in ['tone','sweep','challenge','fault','orbit','mini','pulse','arrange','intake','separation','parallel','integration','capture','strip','decision','logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','station','meter','regression','cli','imports','chronology','response-analysis',
+    for name in ['after','handover','tone','sweep','challenge','fault','orbit','mini','pulse','arrange','intake','separation','parallel','integration','capture','strip','decision','logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','station','meter','regression','cli','imports','chronology','response-analysis',
                  'flow','bench','mesh','mount','frames','replay']:
         print('Running '+name,flush=True)
         output = execute(['node','studio/checks/'+name+'.cjs'])
-        if name in ('tone','sweep','challenge','fault','orbit','mini','pulse','arrange','intake','separation','parallel','integration','capture','strip','decision','logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','frames','flow','station','meter','regression','cli'):
+        if name in ('after','handover','tone','sweep','challenge','fault','orbit','mini','pulse','arrange','intake','separation','parallel','integration','capture','strip','decision','logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','frames','flow','station','meter','regression','cli'):
             require(json.loads(output) == checks[name], 'Results changed for '+name)
         if name in ('bench','mesh','imports','chronology','response-analysis'):
             require(output == checks[name], 'Results changed for '+name)

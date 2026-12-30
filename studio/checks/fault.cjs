@@ -13,6 +13,33 @@ const render=u=>{
  A(!/NaN|Infinity|\bundefined\b|<script/.test(html))
  return html
 }
+// A changed resistor in parallel with an ideal voltage source cannot
+// disturb any node voltage. Replacing a different part does nothing.
+// A passing output before and after cannot establish a repair.
+let unobservable=0
+for(const source of [
+ 'V1 i 0 1|R1 i out 10k|C1 out 0 100n|R2 i 0 330',
+ 'V7 drive 0 .7|R3 drive out 3k|C5 out 0 10n|C9 drive 0 47n'
+]){
+ const u=x.fresh(api.start())
+ x.importData(u,source.replaceAll('|','\n')+'\n.end\n','unobservable.cir')
+ act(u,'confirm-file','fx:open','fx:practice')
+ const v=session(u)
+ for(let k=0;v.example.index!==2&&k<3;k++)act(u,'fx:again')
+ A.equal(v.example.index,2)
+ const filter=v.bank.parts[0].ref
+ const index=v.answer.groups.findIndex(g=>g.ref===filter)
+ A(index>=0)
+ act(u,'fx:try:'+index)
+ const s=v.repair
+ A.deepEqual(s.before,s.after)
+ A(s.covered&&!s.pass&&!s.demonstrated&&!s.responseFailed)
+ A(s.repeat.every(t=>t.inBand)&&Object.values(s.checks).every(t=>t.pass))
+ A.match(render(u),/No failure to verify/)
+ const saved=JSON.parse(act(u,'fx:export').file.body)
+ A(!saved.repair.pass&&!saved.repairEvidence)
+ unobservable++
+}
 let verified=0,negatives=0,intervals=0,screened=0,pruned=0
 for(const n of [320,390,1280]){
  const u=fresh('passive'),q=x.currentLab(u)
@@ -141,4 +168,4 @@ for(const name of ['active','passive','multistage','coil']){
  }
 }
 A(intervals>=1000&&screened>=800&&pruned>0)
-console.log(JSON.stringify({verified,negatives,intervals,screened,pruned,physical:false,hardwarePermit:false}))
+console.log(JSON.stringify({verified,negatives,intervals,screened,pruned,unobservable,physical:false,hardwarePermit:false}))

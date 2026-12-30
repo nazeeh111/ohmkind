@@ -1,9 +1,9 @@
 // Explicit pasted notes are a separate experiment. They never create
 // station evidence, assert that a component is isolated or permit power.
-function fxParse(d,text,load=defaultLoad,previous=null){
+function fxParse(d,text,load=defaultLoad,previous=null,limit=32){
  const {nodes,parts,src}=fxParts(d)
  const lines=text.trim().split(/\r?\n/).filter(s=>s.trim())
- requireBG(text.length<=4096&&lines.length>0&&lines.length<=32,'Add 1 to 32 readings, one per line.')
+ requireBG(text.length<=4096&&lines.length>0&&lines.length<=limit,'Add 1 to '+limit+' readings, one per line.')
  const keys=new Set(),extra=[]
  const rows=lines.map((s,i)=>{
     const cells=s.split(',').map(x=>x.trim()),[tag,key,a,b,c]=cells,label='Line '+(i+1)+'. '
@@ -59,7 +59,9 @@ function fxSession(u){
 }
 function fxRun(v,rows,skip=[],bank=v.bank){
  const answer=rows.length?fxAnalyze(bank,rows,skip):null
- Object.assign(v,{answer,bank,rows,skip,theory:null,repair:null,error:'',edit:false})
+ const prior=v.answer&&v.rows.length+1===rows.length&&v.rows.every((r,i)=>JSON.stringify(r)===JSON.stringify(rows[i]))?v.answer:null
+ const removed=prior?prior.groups.filter(g=>!answer.groups.some(q=>q.ref===g.ref)).map(g=>g.ref||'ordinary tolerance'):[]
+ Object.assign(v,{answer,bank,rows,skip,removed,theory:null,follow:null,followDraft:null,repair:null,error:'',edit:false})
 }
 function fxRead(bank,c,model){
  if(c.part){
@@ -114,11 +116,18 @@ function fxOpen(u,practice=false){
 function fxRetest(v,p){
  const {d,load}=v.bank,trial=withValues(v.example.model,{[p.ref]:p.value})
  const model=envelope(d,load),after=prediction(trial,load),checks=scoreTrace(model,after)
+ const before=prediction(v.example.model,load),earlier=scoreTrace(model,before)
+ const responseFailed=Object.values(earlier).some(t=>!t.pass)
+ const demonstrated=responseFailed||!v.answer.groups.some(g=>g.ref===null)
  const repeat=v.rows.map(row=>{
     const r=fxRead(v.bank,row,trial)
-    return {reading:r,inBand:fxAlive(v.bank,v.bank.boxes[0],r)}
+    const fit=followFit(v.bank,r)
+    return {reading:r,inBand:fit==='within',fit}
  })
- return {ref:p.ref,before:prediction(v.example.model,load),after,dt:model.dt,checks,repeat,pass:repeat.every(t=>t.inBand)&&Object.values(checks).every(t=>t.pass)}
+ const covered=repeat.every(t=>t.fit!=='unsuitable')
+ const pass=demonstrated&&covered&&repeat.every(t=>t.inBand)&&Object.values(checks).every(t=>t.pass)&&
+    fxJoint(v.bank,v.bank.boxes[0],repeat.map(t=>t.reading))
+ return {ref:p.ref,before,after,dt:model.dt,earlier,checks,repeat,demonstrated,responseFailed,covered,pass}
 }
 function fxAction(u,op,z){
  if(op==='open'||op==='demo'){
@@ -137,7 +146,16 @@ function fxAction(u,op,z){
  requireBG(u.modal==='diagnosis'&&v,'This circuit has changed. Start a new comparison on this revision.')
  const {bank:b,rows:r,answer:a,example:e,record}=v,c=a?.choice
  const manual=!record&&!e
- if(op==='reuse'&&record){
+ if(op==='after'&&manual&&a&&!v.edit){
+    v.follow=v.followDraft||{text:''}
+ }else if(op==='check'&&manual&&v.follow){
+    const t=v.follow
+    t.error='';t.result=null
+    try{t.result=followCompare(v,t.text)}
+    catch(e){t.error=e.message}
+ }else if(op==='revise'&&v.follow)v.follow.result=null
+ else if(op==='prior'&&v.follow){v.followDraft=v.follow;v.follow=null}
+ else if(op==='reuse'&&record){
     requireBG(v.sweeps.length&&!r.some(t=>t.part),'This record has no additional qualified sweep.')
     for(const t of v.sweeps){
        const m=meterResult(currentLab(u),t.part)
@@ -182,6 +200,9 @@ function fxAction(u,op,z){
  }else if(op==='export'&&a&&!v.edit){
     const payload={...fxReport(b,r,v.skip,a),revision:v.board.rev,repair:v.repair,
        alternative:v.theory?{...v.theory,parts:b.d.parts}:undefined,
+       input:manual?{netlist:b.d.normalized,output:b.d.out,notes:v.saved,example:!!v.generated,
+          follow:v.follow?.result?v.follow.text:undefined}:undefined,
+       comparison:v.follow?.result,
        origin:record?'timed record · '+reportedE(v.board).origin:e?'practice':v.generated?'example and notes':'unverified notes'}
     return {file:{filename:'benchguide-search.json',mime:'application/json',body:JSON.stringify(payload,null,2)+'\n'}}
  }else throw Error('Choose an available reading or comparison.')

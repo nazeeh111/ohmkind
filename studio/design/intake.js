@@ -118,7 +118,7 @@ function circuitPreview(u,q){
  // observation or event is created by displaying its topology.
  const compact=d.parts.every(p=>p.ref.length<=6&&partValue(p).length<=9)&&d.nets.every(n=>n.length<=11)
  const drawing=compact?pathDiagram(d,'',d.out,false,true,true):''
- const context=q.kind==='attach'?'This survey will be checked against the selected circuit and its earlier revisions.':w.waitingE?'A fresh survey is still required.':w.readOnly?(info.origin==='simulated'?'Simulated observation. The file contains practice readings for this revision.':'Imported record. The original instrument and calibration remain unverified.'):'This opens a separate bench. Placing a part cannot establish contact.'
+ const context=u.transfer?'Review this plan. The waveform will wait for your choice of signal point.':q.resume?'This reopens a separate plan with unverified notes. All suggestions will be recalculated.':q.kind==='attach'?'This survey will be checked against the selected circuit and its earlier revisions.':w.waitingE?'A fresh survey is still required.':w.readOnly?(info.origin==='simulated'?'Simulated observation. The file contains practice readings for this revision.':'Imported record. The original instrument and calibration remain unverified.'):'This opens a separate bench. Placing a part cannot establish contact.'
  const routed=choices.length>1?`<div class="im-nodes" role="group" aria-label="Output for this circuit">
     <span>Read voltage at</span>${choices.map((n,i)=>`<button type="button" class="dg-b dg-out ${on(d.out===n)}" data-do="intake-node:${i}" aria-pressed="${d.out===n}">${esc(n)}</button>`).join('')}</div>`:
     `<p>Output node · <b>${esc(d.out||'Not selected')}</b></p>`
@@ -149,5 +149,5 @@ function intakeFooter(u){
  if(u.modal!=='reviewFile'||!q?.candidate)return ''
  const w=q.candidate
  const back=q.name==='Pasted text'&&u.paste===q.raw?btn('intake-back','Edit text','edit','dg-out'):btn('close','Cancel')
- return `<div class="dg-actions im-confirm">${btn('confirm-file',q.kind==='attach'?'Attach survey':'Open circuit bench','right','dg-primary',!provePlan(w.d,w.plan.map))}${back}</div>`
+ return `<div class="dg-actions im-confirm">${btn('confirm-file',q.kind==='attach'?'Attach survey':u.transfer?'Choose the signal point':q.resume?'Recalculate notes':'Open circuit bench','right','dg-primary',!provePlan(w.d,w.plan.map))}${back}</div>`
 }

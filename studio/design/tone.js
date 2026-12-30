@@ -131,9 +131,11 @@ function toneSample(){
  }
  return rows.join('\n')
 }
-function toneGraph(p){
- const points=i=>p.plot.map(v=>[(12+v[0]*496).toFixed(1),(85-v[i]*64).toFixed(1)].join(',')).join(' ')
- return `<div class="tn-trace"><svg viewBox="0 0 520 170" role="img" aria-label="Two and a half cycles, each trace centered and scaled to the same peak">
+function toneGraph(p,equal=false){
+ const full=Math.max(p.input.peak,p.output.peak)
+ const height=i=>equal?1:(i===1?p.input.peak:p.output.peak)/full
+ const points=i=>p.plot.map(v=>[(12+v[0]*496).toFixed(1),(85-v[i]*64*height(i)).toFixed(1)].join(',')).join(' ')
+ return `<div class="tn-trace"><svg viewBox="0 0 520 170" role="img" aria-label="Centered signals, ${equal?'scaled to equal heights for timing':'both on one voltage scale'}">
  <defs><pattern id="tn-grid" width="24.8" height="16" x="12" y="5" patternUnits="userSpaceOnUse"><path d="M24.8 0H0V16" fill="none" stroke="#2c4147" stroke-width="1"/></pattern></defs>
  <rect width="520" height="170" fill="url(#tn-grid)"/><path d="M12 85H508" stroke="#90aaa4" stroke-width="1"/>
  <polyline points="${points(1)}" fill="none" stroke="#86ecc0" stroke-width="2.5" stroke-linejoin="round"/>
@@ -141,7 +143,7 @@ function toneGraph(p){
  </svg><div><span>1 · Input &nbsp; ${si(p.input.peak,'V',4)}</span><span>2 · Output &nbsp; ${si(p.output.peak,'V',4)}</span></div></div>`
 }
 function toneClear(t){
- t.sample=false;t.answer=null;t.error='';t.pending=false;t.seq++
+ t.sample=false;t.answer=null;t.error='';t.pending=false;t.equal=false;t.seq++
 }
 function toneEvaluate(t){
  t.answer=null;t.error=''
@@ -160,21 +162,23 @@ function toneShow(v){
  ${t.pending?'<p role="status">Reading the file…</p>':''}${t.error?`<p class="fx-check" role="alert">${esc(t.error)}</p>`:''}
  <div class="dg-actions">${btn('tone:fit','Read signal','graph','dg-primary',t.pending)}${btn('tone:demo','Try an example','play','dg-out',t.pending||!!t.text.trim())}${back}</div>
  <p>48 to 16,384 samples · 1 Hz to 10 kHz. Include at least three full cycles and eight samples per cycle. Files stay in this tab.</p></div>`
- const lag=Math.abs(p.phase)<.01?'The signals are in phase.':'Channel 2 '+(p.phase<0?'lags':'leads')+' by '+round(Math.abs(p.phase),2)+'°.'
+ const lag=Math.abs(p.phase)<.01?'The signals are in phase.':'Channel 2 '+(p.phase<0?'lags':'leads')+' by '+round(Math.abs(p.phase),2)+'° ('+si(Math.abs(p.phase)/(360*p.hz),'s',3)+' in a cycle).'
+ const note=t.equal?'Equal heights for timing.':'Both traces use one scale.'
  const corrected=toneRatio(p,v.bank.load),target=v.form.node
  return `<div class="tn-result fx-advice" tabindex="-1">
  <div class="fx-meta"><span>${flag}</span><b>${p.count} pairs · ${si(p.hz,'Hz',5)}</b></div>
- ${lead('Output is '+Number((p.output.peak/p.input.peak).toPrecision(4))+'× the input.',lag+' Equal trace heights make the timing difference easier to see.')}
- ${toneGraph(p)}
+ ${lead('Output is '+Number((p.output.peak/p.input.peak).toPrecision(4))+'× the input.',lag+' '+note)}
+ ${toneGraph(p,t.equal)}
+ <div class="tn-scale">${btn('tone:scale',t.equal?'Show true amplitudes':'Match heights for timing','graph','dg-out')}<span>DC offsets removed</span></div>
  <div class="tn-summary">${pairs([['Gain',round(p.db,3)+' dB'],['Phase',round(p.phase,2)+'°'],['Sample interval',si(p.dt,'s',4)],['Cycles fitted',round(p.cycles,2)]])}</div>
  <div class="dg-actions">${btn('tone:edit','Change samples','edit','dg-out')}${btn('tone:save','Save fit','save','dg-out')}${back}</div>
  <details><summary>Check the fit</summary>${pairs([['Frequency',p.auto?'Estimated from input':'Provided'],...['input','output'].flatMap((k,i)=>[['Channel '+(i+1)+' offset',si(p[k].dc,'V')],['Residual RMS',si(p[k].rms,'V')],['Phase drift',round(p[k].drift,3)+'°']])])}
  <p>Each column is fitted to a sine and a constant offset at one frequency. A good fit cannot verify calibration, synchronization, loading or clipping.</p></details>
- <div class="tn-use"><h3>Use as a model comparison</h3><p>${t.sample?'This example opens as a separate exercise.':t.desk?'Save the fit first. Open a matching circuit, then choose Plan → Find the fault → Read two waveforms.':'Only for simultaneous channels with both signals behind the modeled strip receivers. A direct scope connection has different loading. This adds an unverified note.'}</p>
+ <div class="tn-use"><h3>Use as a model comparison</h3><p>${t.sample?'This example opens as a separate exercise.':t.desk?'Bring this reading into a matching circuit. You will review the point and receiver model before using it.':'Only for simultaneous channels with both signals behind the modeled strip receivers. A direct scope connection has different loading. This adds an unverified note.'}</p>
  ${t.sample||t.desk?'':`<label>Output point ${sel('fx:node','Output point',target,v.bank.nodes.map(n=>[n,n]))}</label>
  <p>Buffered input correction · ${round(corrected.db,4)} dB · ${round(corrected.phase,4)}°</p>`}
  ${t.error?`<p class="fx-check" role="alert">${esc(t.error)}</p>`:''}
- ${t.desk&&!t.sample?btn('lab:open','Open your circuit','folder','dg-primary'):btn(t.sample?'tone:exercise':'tone:use',t.sample?'Try this on a sample filter':'Use as a buffered pair','right','dg-primary')}
+ ${t.desk&&!t.sample?btn('tone:match','Choose a circuit','folder','dg-primary'):btn(t.sample?'tone:exercise':'tone:use',t.sample?'Try this on a sample filter':'Use as a buffered pair','right','dg-primary')}
  </div></div>`
 }
 function toneAction(u,op){
@@ -207,7 +211,12 @@ function toneAction(u,op){
     }else if(op==='fit'){
        requireBG(!t.pending,'Finish reading the file first.')
        toneEvaluate(t)
-    }else if(op==='edit'){t.answer=null;t.error='';if(t.sample){t.text='';t.sample=false}}
+    }else if(op==='scale'&&t.answer){t.equal=!t.equal;return}
+    else if(op==='match'&&t.answer&&!t.sample&&t.desk){
+       u.transfer={v,answer:t.answer,seq:t.seq}
+       u.inputHome=false;startLabImport(u);return
+    }
+    else if(op==='edit'){t.equal=false;t.answer=null;t.error='';if(t.sample){t.text='';t.sample=false}}
     else if(op==='save'&&t.answer){
        const {plot,...read}=t.answer
        const result={format:'BenchGuide-tone-1',modelOnly:true,example:!!t.sample,hardwarePermit:false,repairEvidence:false,

@@ -58,6 +58,11 @@
 .fx-note b{font:540 15px/1.4 ui-monospace,monospace}
 .fx-note div:last-child b{color:var(--amber)}
 .fx-grid .cp-map>div{max-width:470px}
+.fx-follow>div{border-top:1px solid var(--edge);padding:11px 0}
+.fx-follow>div>div{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:14px}
+.fx-follow>div>div+div{margin-top:6px;color:var(--pale)}
+.fx-follow b{font:560 14px/1.4 ui-monospace,monospace;color:var(--mint)}
+.bdg .fx-enter.fx-advice h2{font-size:clamp(21px,2.3vw,30px)}
 .tn-result{max-width:685px;margin:auto}
 .tn-result>.fx-meta{margin-bottom:15px}
 .fx-dialog input[data-tone-file],.fx-dialog input[data-field="tnHz"]{display:block;max-width:100%;width:100%;font-size:15px;min-height:42px;margin-top:5px}
@@ -65,6 +70,8 @@
 .tn-trace svg{width:100%;display:block}
 .tn-trace div{display:flex;flex-wrap:wrap;gap:5px;justify-content:space-between;margin:7px 5px 0;font:550 14px/1.35 ui-monospace,monospace;color:#86ecc0}
 .tn-trace span+span{color:#ffc277}
+.tn-scale{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:9px 0 14px}
+.tn-scale>span{font-size:13px;color:var(--pale)}
 .tn-summary .dg-dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px;margin-bottom:16px}
 .tn-use{border-top:1px solid var(--edge);padding-top:12px;margin-top:5px}
 .tn-use label{font-size:14px}
