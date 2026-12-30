@@ -1267,5 +1267,35 @@
     "invalidated": 12,
     "physical": false,
     "hardwarePermit": false
+  },
+  "offlineRecheck": {
+    "recordings": 2,
+    "pairedBlocks": 20,
+    "toneFits": 32,
+    "badInputsRejected": 16,
+    "outsideBefore": [
+      0,
+      59,
+      7,
+      5
+    ],
+    "outsideAfter": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "untouchedAccepted": false,
+    "reopened": true,
+    "preservesOutput": true,
+    "maxGainDifferenceDb": 5.542233338928781e-13,
+    "maxPhaseDifferenceDegrees": 6.755840331607033e-11,
+    "hardwarePermit": false,
+    "physical": false
+  },
+  "cadReadback": {
+    "origin": "15482fff9015dda93b8eeb6178ebba608154e3ac",
+    "scope": "Earlier native KiCad checks on the same archive content. Regenerated the files, checked archive identity and reran the ngspice models. A later KiCad launch was unavailable.",
+    "releasePermission": false
   }
 }

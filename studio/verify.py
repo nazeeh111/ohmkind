@@ -32,7 +32,8 @@ def execute(args):
     return result.stdout.strip()
 
 
-def verify(native=False, parent=False):
+def verify(native=False, parent=False, spice=False):
+    spice = spice or native
     checks = json.loads((HERE/'results.json').read_text())
     require(checks['sha256'] == digest(SITE), 'Site differs from the checked simulator')
     for name, expected in checks['visual']['files'].items():
@@ -67,15 +68,16 @@ def verify(native=False, parent=False):
     for key, error in reference['maximumAbsoluteError'].items():
         require(math.isclose(error, report['maximumAbsoluteError'][key], abs_tol=1e-8),
                 'Replayed discrepancy changed for '+key)
-    if native:
+    if spice:
         same_study(json.loads(execute([*PY,'studio/checks/ngspice.py','--native'])))
-    guard = json.loads(execute([*PY,'studio/cutoff/review.py',*(['--native'] if native else [])]))
+    guard = json.loads(execute([*PY,'studio/cutoff/review.py',*(['--native'] if native else ['--spice'] if spice else [])]))
     receipt = checks['guard']
     require(guard['hardwarePermit'] is False and guard['physical'] is False, 'Cutoff permit changed')
     for key in ('sha256','copper','faultCases','datasets','guard','rejected','above','estimateCents'):
         require(guard[key] == receipt[key], 'Cutoff review changed at '+key)
     if native:
         require(guard['native']['counts'] == receipt['native']['counts'] == {}, 'Cutoff board DRC changed')
+    if spice:
         require(guard['leakageComparison']['samples'] == 240 and
                 guard['leakageComparison']['maxDifferenceV'] <= 2e-6, 'Native leakage comparison failed')
     saved = HERE/'cutoff/ngspice.json'
@@ -93,11 +95,11 @@ def verify(native=False, parent=False):
     timed['data'] = digest(HERE/'diagnosis-runtime.json')
     require(timed == checks['diagnosisTime'] and timed['newDiagnoses'] == 0, 'Timing records changed')
     diagnosis = json.loads(execute([*PY,'studio/checks/diagnosis.py','--check']+
-                                   (['--native'] if native else [])))
+                                   (['--native'] if spice else [])))
     historical = diagnosis.pop('ngspice')
     expected = dict(checks['diagnosis'])
     recorded = expected.pop('ngspice')
-    require(diagnosis == expected and (native or recorded == historical) and
+    require(diagnosis == expected and (spice or recorded == historical) and
             not diagnosis['physical'] and not diagnosis['hardwarePermit'] and
             diagnosis['final']['faults'] == 48 and diagnosis['final']['controls'] == 8,
             'Conditional measurement study changed')
@@ -107,6 +109,13 @@ def verify(native=False, parent=False):
     electrical = json.loads(execute([*PY,'studio/checks/electrical.py']))
     require(electrical == checks['electrical'] and not electrical['hardwarePermit'],
             'Switching, receiver or calibration rehearsal changed')
+    pair = json.loads(execute([*PY,'studio/checks/recheck.py']))
+    reference_pair = checks['offlineRecheck'].copy()
+    for key,limit in [('maxGainDifferenceDb',1e-6),('maxPhaseDifferenceDegrees',1e-5)]:
+        require(0<=pair.pop(key)<=limit and 0<=reference_pair.pop(key)<=limit,
+                'Independent waveform fits differ')
+    require(pair==reference_pair and pair['reopened'] and not pair['untouchedAccepted']
+            and not pair['hardwarePermit'] and not pair['physical'],'Offline repair replay changed')
     for name in ['tone','sweep','challenge','fault','orbit','mini','pulse','arrange','intake','separation','parallel','integration','capture','strip','decision','logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','station','meter','regression','cli','imports','chronology','response-analysis',
                  'flow','bench','mesh','mount','frames','replay']:
         print('Running '+name,flush=True)
@@ -141,11 +150,12 @@ def verify(native=False, parent=False):
 
 if __name__ == '__main__':
     opt = argparse.ArgumentParser(description=__doc__)
+    opt.add_argument('--spice',action='store_true',help='Run native ngspice studies with the stored CAD results')
     opt.add_argument('--native',action='store_true',help='Rerun ngspice and the KiCad electrical, routing and schematic parity checks')
     opt.add_argument('--parent',action='store_true',help='Also check the retained revision history and evidence')
     flags = opt.parse_args()
     try:
-        verify(flags.native,flags.parent)
+        verify(flags.native,flags.parent,flags.spice)
     except subprocess.CalledProcessError as exc:
         print((exc.stdout or '')[-850:],(exc.stderr or '')[-850:],file=sys.stderr)
         raise SystemExit(exc.returncode or 1)

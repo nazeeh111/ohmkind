@@ -439,13 +439,13 @@ def payload(items):
     return out
 
 
-def run(target=None,native=False,record=None):
+def run(target=None,native=False,record=None,spice=False):
     need(__debug__,'Reference CAM checks require Python without -O')
     with tempfile.TemporaryDirectory(prefix='bg-guard-') as tmp:
         path=Path(tmp)
         members,plan=files(path)
         native_check=native_cad(path) if native else None
-        comparison=check_leakage(path) if native else None
+        comparison=check_leakage(path) if native or spice else None
         if record:
             need(native,'Recording needs a native comparison')
             with record.open('xb') as f:
@@ -467,6 +467,7 @@ def run(target=None,native=False,record=None):
                     sha256=hashlib.sha256(dest.read_bytes()).hexdigest())
         if native_check:
             result['native']=native_check
+        if comparison is not None:
             result['leakageComparison']=comparison
         return result
 
@@ -474,7 +475,8 @@ def run(target=None,native=False,record=None):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out',type=Path,help='Create a new review-only ZIP. Existing files are refused.')
+    parser.add_argument('--spice',action='store_true',help='Run the leakage simulation without the KiCad checks.')
     parser.add_argument('--native',action='store_true',help='Also check the generated PCB in KiCad CLI.')
     parser.add_argument('--record',type=Path,help='With --native, create a new JSON of all simulated measurements.')
     args=parser.parse_args()
-    print(json.dumps(run(args.out,args.native,args.record),separators=(',',':')))
+    print(json.dumps(run(args.out,args.native,args.record,args.spice),separators=(',',':')))
