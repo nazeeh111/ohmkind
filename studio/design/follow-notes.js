@@ -186,7 +186,7 @@ function followPlot(v,t){
  const {before,after}=rows[i]
  let center
  try{center=fxRead(v.bank,before,v.bank.d)}catch{return ''}
- const series=[[center,'Nominal','#d1dee2','2 5'],[before,'Before','#ffc277','8 5'],[after,'After','#80e9c3','none']]
+ const series=[[center,'Nominal','#d1dee2','2 5'],[before,t.paired?'Note':'Before','#ffc277','8 5'],[after,t.paired?'Model':'After','#80e9c3','none']]
  const top=Math.max(...series.map(([r])=>r?.volts||0))
  if(!finite(top)||!(top>0))return ''
  const plotted=series.filter(([r])=>r)
@@ -206,7 +206,7 @@ function followPlot(v,t){
  <defs><pattern id="fr-grid" x="12" y="2" width="36" height="20" patternUnits="userSpaceOnUse"><path d="M36 0H0V20" fill="none" stroke="#33494d" stroke-width="1"/></pattern></defs>
  <rect width="600" height="164" fill="url(#fr-grid)"/><path d="M12 82H588" stroke="#758b8d"/>${lines}</svg>
  <div class="fr-levels">${levels}</div>
- ${rows.length>1?`<div class="fr-paging">${btn('fx:curve:prev','Previous','left','dg-out',!i)}<span>${i+1} of ${rows.length}</span>${btn('fx:curve:next','Next','right','dg-out',i===rows.length-1)}</div>`:''}
+ ${rows.length>1?`<div class="fr-paging">${btn(t.paired?'fx:pairPoint:'+(i-1):'fx:curve:prev','Previous','left','dg-out',!i)}<span>${i+1} of ${rows.length}</span>${btn(t.paired?'fx:pairPoint:'+(i+1):'fx:curve:next','Next','right','dg-out',i===rows.length-1)}</div>`:''}
  </div>`
 }
 function followLesson(v,t){
@@ -223,7 +223,7 @@ function followLesson(v,t){
  ${option('dc','Steady only')}${option('wrong','Try 220 nF')}${option('right','Try 100 nF')}</div>
  ${followPlot(v,t)}
  <div class="fr-foot"><b class="${ok?'fr-ok':'fx-check'}">${initial?'Signal check missing':ok?'All three checks in range':'Signal outside tolerance'}</b>
- ${btn('fx:prior','Why C1?','help','dg-out')}${btn('fx:export','Save example','save','dg-out')}</div>
+ ${btn('fx:prior','Why C1?','help','dg-out')}${ok?btn('fx:balance','Try two wrong parts','right','dg-primary'):''}${btn('fx:export','Save example','save','dg-out')}</div>
  <details><summary>What was checked?</summary>${followTable(v,t.result)}
  <p>The chart reconstructs two cycles from simulated gain and phase readings. Each model uses the same input and receiver. Real wiring and contact are unverified. Keep hardware disconnected.</p></details>
  </div>`

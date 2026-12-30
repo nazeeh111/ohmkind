@@ -153,7 +153,7 @@ def build():
     modules = '\n'.join((HERE / (name + '.js')).read_text() for name in sources)
     # Add the project workspace on top of the same state and instrument tools.
     design = HERE / 'design'
-    units = ['model', 'guide', 'render', 'drawing', 'ui', 'panels', 'pages', 'menus', 'practice', 'experiments', 'small', 'sketch', 'home', 'regression', 'response-analysis', 'station', 'lights', 'probe', 'compare', 'separation', 'compare-view', 'monitor', 'meter', 'logic-trace', 'decision', 'pulse', 'strip', 'capture', 'parallel', 'arrange', 'gauge', 'orbit', 'tone', 'follow-notes', 'fault-study', 'fault-packed', 'fault-proof', 'fault-actions', 'fault-view', 'as-built', 'bench-view', 'intake', 'actions', 'mount']
+    units = ['model', 'guide', 'render', 'drawing', 'ui', 'panels', 'pages', 'menus', 'practice', 'experiments', 'small', 'sketch', 'home', 'regression', 'response-analysis', 'station', 'lights', 'probe', 'compare', 'separation', 'compare-view', 'monitor', 'meter', 'logic-trace', 'decision', 'pulse', 'strip', 'capture', 'parallel', 'arrange', 'gauge', 'orbit', 'tone', 'follow-notes', 'pairs', 'pairs-view', 'fault-study', 'fault-packed', 'fault-proof', 'fault-actions', 'fault-view', 'as-built', 'bench-view', 'intake', 'actions', 'mount']
     sources_by_unit = {name: (design / (name+'.js')).read_text() for name in units}
     # The offline bundle shares a closure. A duplicate top-level function
     # would silently replace the first definition, even across distant views.
@@ -203,7 +203,7 @@ def build():
                'file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,'
                'diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,'
                'edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,'
-               'followCompare,toneRead,toneLine,toneSample,toneRatio,fxBank,fxAnalyze,fxParse,fxReport,fxSession,fxBand,fxRows,fxGet,fxScreen,fxJoint,fxDiscs,fxScore,'
+               'pairStudy,pairPreview,followCompare,toneRead,toneLine,toneSample,toneRatio,fxBank,fxAnalyze,fxParse,fxReport,fxSession,fxBand,fxRows,fxGet,fxScreen,fxJoint,fxDiscs,fxScore,'
                'fxChallenge,fxAlias,fxReferenceBand,fxReferenceRows,fxRegions,'
                'projectedSocket,sceneStep,scenePoint,turnBoard,sizingData,sizingEdit,arrangeValid,outlinePlan,layoutCandidate,anchoredLayoutBG,rangeGap,compareChecks,currentSeparation,splitResponse,splitView,captureMap,timingCounts,stripContext,pulseEdge,pulseResult,pulseRows,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights')
     modules += '\nconst DockBG=(()=>{\n' + body + '\nreturn {' + exposed + '}\n})()\n'

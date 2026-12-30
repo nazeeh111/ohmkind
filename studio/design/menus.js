@@ -29,6 +29,7 @@ function catalog(u){
  ['Find a part','learn','aperture','Practice on your board']
  ])+line('Measure and repair')+toolList([
  ['Bench & AD2','lab:launch','graph','Trace contact, connectivity and signals'],
+ ['Two wrong parts','fx:balance','graph','See how a resistor and capacitor can hide each other'],
  ['Compare a repair','fx:recheck','repair','Try two capacitors that both pass a steady voltage check'],
  ['Read two waveforms','tone:desk','graph','Fit gain and phase from a saved two-channel waveform CSV'],
  ['Solve a mystery','fx:demo','aperture','Use readings to find a wrong part and test a repair'],

@@ -174,6 +174,7 @@ function fxPanel(u){
  const v=fxSession(u)
  if(!v)return lead('Readings expired','Open the updated circuit before comparing again.')
  const {bank:b,answer:a,example:e,rows:r,record,repair:s}=v,manual=!record&&!e
+ if(v.duo)return pairPanel(v)
  if(v.tone)return toneShow(v)
  if(v.follow)return followNotes(v)
  if(v.theory)return fxTheory(v)
@@ -202,6 +203,7 @@ function fxPanel(u){
     c?.part?`<p>No qualified sweep for ${esc(c.part)} in this record. Markings alone cannot settle it.</p>`:'':''}
  ${s?fxPlot(v):c?fxGuess(v):''}
  ${!s&&e&&r[0].hz?`<div class="fx-note"><div><span>Expected at ${esc(fxName(r[0]))}</span><b>${esc(fxValue(v,fxRead(b,r[0],b.d)))}</b></div><div><span>Recorded</span><b>${esc(fxValue(v,r[0]))}</b></div></div>`:''}
+ ${manual&&passives(b.d).length>=2?btn('fx:pairs','Could two parts explain it?','graph','dg-out fx-turn'):''}
  ${a.status==='isolated'?btn('fx:challenge:0','What else could cause this?','help','dg-out fx-turn'):''}
  ${s?pairs(Object.entries(s.checks).map(([k,t])=>[checkLabelE[k],(s.earlier[k].pass?'Pass':'Fail')+' → '+(t.pass?'Pass':'Fail')])):''}
  ${e&&c?`<details><summary>Try a replacement first</summary><div class="dg-actions">${g.map((t,i)=>t.ref?btn('fx:try:'+i,'Try '+t.ref,'repair','dg-out'):'').join('')}</div></details>`:''}
