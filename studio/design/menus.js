@@ -29,6 +29,7 @@ function catalog(u){
  ['Find a part','learn','aperture','Practice on your board']
  ])+line('Measure and repair')+toolList([
  ['Bench & AD2','lab:launch','graph','Trace contact, connectivity and signals'],
+ ['Read two waveforms','tone:desk','graph','Fit gain and phase from a saved two-channel waveform CSV'],
  ['Solve a mystery','fx:demo','aperture','Use readings to find a wrong part and test a repair'],
  ['One trace, two circuits','split:example','patch','Try two explanations for a slow signal'],
  ['Station monitor','monitor','aperture','Follow a local board survey or replay an edit'],

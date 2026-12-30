@@ -47,9 +47,10 @@ function fxReport(bank,rows,skip=[],answer=fxAnalyze(bank,rows,skip)){
        distinct:c.apart.map(p=>p.map(i=>groups[i].ref)),remainingBound:c.worst,screen:c.screen,bands:c.bands}:null}
 }
 function fxStamp(q){
- const w=q.core.w
+ const w=q.core.w,raw=reportedE(w)
  return JSON.stringify([w.rev,w.waitingE,w.d.normalized,w.evidence?.readings,w.d.parts,w.d.nets,w.d.out,w.plan.map,w.placed,w.conflict,
-    w.report?.graph,w.report?.samples,w.evidence?.capture,reportedE(w)?.capture,reportedE(w)?.load])
+    w.report?.graph,w.report?.samples,w.evidence?.capture,raw?.capture,raw?.load,
+    raw?.origin,raw?.fixture,raw?.revision,raw?.bodies,raw?.cold,raw?.frames?.at(-1)?.seq,raw?.contacts,raw?.pairs])
 }
 function fxSession(u){
  const q=currentLab(u),v=q?.fx
@@ -98,6 +99,13 @@ function fxOpen(u,practice=false){
     })
     fxRun(v,rows)
     v.split=!!splitResponse(w)
+    v.sweeps=[]
+    if(w.readOnly)for(const p of passives(w.d)){
+       const m=meterResult(q,p.ref)
+       if(m.status==='identified'&&m.estimated===p.kind&&m.bound<=.05&&m.revision===w.rev&&m.origin===raw.origin){
+          v.sweeps.push({part:p.ref,low:m.range[0],high:m.range[1],source:'sweep',route:m.route,origin:m.origin})
+       }
+    }
  }else if(practice)fxPractice(v,0)
  else {fxRun(v,[]);fxFields(v)}
  q.fx=v
@@ -129,16 +137,24 @@ function fxAction(u,op,z){
  requireBG(u.modal==='diagnosis'&&v,'This circuit has changed. Start a new comparison on this revision.')
  const {bank:b,rows:r,answer:a,example:e,record}=v,c=a?.choice
  const manual=!record&&!e
- if(op==='challenge'&&/^\d$/.test(z)&&a?.groups[+z]?.ref&&!v.edit){
+ if(op==='reuse'&&record){
+    requireBG(v.sweeps.length&&!r.some(t=>t.part),'This record has no additional qualified sweep.')
+    for(const t of v.sweeps){
+       const m=meterResult(currentLab(u),t.part)
+       requireBG(m.status==='identified'&&m.range[0]===t.low&&m.range[1]===t.high&&t.route===m.route,'The stored sweep changed.')
+    }
+    fxRun(v,[...r,...v.sweeps],v.skip)
+ }else if(op==='signals'&&record&&r.some(t=>t.part))fxRun(v,r.filter(t=>!t.part))
+ else if(op==='challenge'&&/^\d$/.test(z)&&a?.groups[+z]?.ref&&!v.edit){
     const g=a.groups[+z]
     v.theory={ref:g.ref,fit:fxChallenge(b,r,g),after:false}
  }else if(op==='back'&&v.theory)v.theory=null
  else if(op==='swap'&&v.theory?.fit)v.theory.after=!v.theory.after
  else if(op==='practice'&&manual&&v.edit&&!r.length){
     fxPractice(v,Math.floor(Math.random()*passives(b.d).length))
-    v.custom=true
+    v.custom=true;v.draft=v.form
  }else if(op==='notes'&&e&&v.custom){
-    v.example=null;fxRun(v,[]);fxFields(v)
+    v.example=null;fxRun(v,[]);fxFields(v);v.form=v.draft
  }else if(op==='next'&&e&&c)fxRun(v,[...r,fxRead(b,c,e.model)],v.skip)
  else if(op==='again'&&e)fxPractice(v,(e.index+1)%passives(b.d).length)
  else if(op==='try'&&e&&/^\d$/.test(z)&&a.groups[+z]?.ref){
@@ -166,7 +182,7 @@ function fxAction(u,op,z){
  }else if(op==='export'&&a&&!v.edit){
     const payload={...fxReport(b,r,v.skip,a),revision:v.board.rev,repair:v.repair,
        alternative:v.theory?{...v.theory,parts:b.d.parts}:undefined,
-       origin:record?'timed record · '+reportedE(v.board).origin:e?'practice':'unverified notes'}
+       origin:record?'timed record · '+reportedE(v.board).origin:e?'practice':v.generated?'example and notes':'unverified notes'}
     return {file:{filename:'benchguide-search.json',mime:'application/json',body:JSON.stringify(payload,null,2)+'\n'}}
  }else throw Error('Choose an available reading or comparison.')
  u.fxJump=true

@@ -80,6 +80,10 @@ for(const width of [390,1280]){
  A.match(app.innerHTML,/Poor contact/)
  press('table:pinReview')
  A.match(app.innerHTML,/Good contact/)
+ press('story:signal','table:wave')
+ A.match(app.innerHTML,/Signal too small/)
+ press('table:steady')
+ A.match(app.innerHTML,/Looks right/)
  press('story:device','table:studio')
  A.match(app.innerHTML,/sensor choices/)
  const route=h=>{win.location.hash='#'+h;on.hashchange()}
@@ -191,6 +195,9 @@ for(const width of [320,390,1280]){
  A.match(bench.app.innerHTML,/DC model/)
 }
 for(const width of [320,390,1280]){
+ const reader=session('#scope',width)
+ reader.press('tone:demo','tone:exercise')
+ A.match(reader.app.innerHTML,/Example · Unverified/)
  const mystery=session('#diagnose',width)
  mystery.press('fx:next')
  mystery.heard(/Check C1 separately/)
@@ -202,7 +209,9 @@ for(const width of [320,390,1280]){
  A(JSON.parse(mystery.files.at(-1).body).repair.pass)
  mystery.press('fx:again','fx:skip','fx:restore','close')
  const notes=session('#assembly',width)
- notes.press('fx:open','fx:list')
+ notes.press('fx:open','tone:open','tone:demo','tone:save')
+ A(JSON.parse(notes.files.at(-1).body).example)
+ notes.press('tone:back','fx:list')
  notes.type('fxNotes','ac,out,100,-6,-58')
  notes.press('fx:read','fx:edit','fx:list')
  notes.type('fxNotes','ac,out,100,-6,-58\npart,R1,10k')

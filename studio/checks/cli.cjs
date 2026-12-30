@@ -39,7 +39,10 @@ function json(status, args, input) {
     assert(data.error)
   } else {
     assert.equal(data.physical, false)
-    if (args[0] === 'logic') {
+    if (args[0] === 'tone') {
+      assert.equal(data.source,'supplied-csv')
+      assert.equal(data.simulation,null)
+    } else if (args[0] === 'logic') {
       assert.equal(data.simulation, null)
       assert.equal(data.source, 'supplied-vcd')
       assert.equal(data.mode, 'logic')
@@ -260,6 +263,25 @@ try {
     json(3,base,' '.repeat(4097))
     json(2,[...base,'--practice'],notes)
     json(2,['layout','--readings','-'])
+  })
+  test('A sampled pair needs explicit measurement assumptions to become a note', () => {
+    const csv=dock.toneSample(),args=['tone','--wave','-']
+    const fit=json(0,args,csv)
+    assert.equal(fit.hz,100)
+    assert(Math.abs(fit.phase+58)<.01)
+    assert(!fit.hardwarePermit&&!fit.repairEvidence&&!fit.plot)
+    const isolate=['isolate','--circuit',path.join(root,'examples/passive.asc'),'--wave','-']
+    const p=json(0,[...isolate,'--buffered','--point','out'],csv)
+    assert.equal(p.status,'ambiguous')
+    assert.equal(p.pair.fit.count,257)
+    assert(p.pair.assumedBuffered&&p.pair.assumedSimultaneous)
+    assert.equal(p.rows.length,1)
+    json(2,isolate,csv)
+    json(2,[...isolate,'--buffered','--point','out','--readings','-'],csv)
+    json(3,[...isolate,'--buffered','--point','other'],csv)
+    json(3,[...args,'--hz','138'],csv)
+    json(3,args,'not a recording')
+    json(2,[...args,'--out',inside('blocked.zip')],csv)
   })
   test('Choose and reopen an equivalent layout without transferring observations', () => {
     const base = ['layout','--circuit',path.join(root,'examples/passive.asc')]

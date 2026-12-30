@@ -12,7 +12,8 @@ const presets = api.presetsF.map(([id]) => id)
 const help = `BenchGuide · local simulation
   node studio/cli.cjs preview|check|package [options]
   node studio/cli.cjs pulse [--input A|B] [--duration-ms N] [--expect-off] [--preset ID | --project FILE] [--out NEW.csv] [--json]
-  node studio/cli.cjs isolate --circuit FILE [--node NET] [--readings FILE|-] [--challenge REF] [--skip net/MID | --skip part/R1] [--json]
+  node studio/cli.cjs tone --wave FILE|- [--hz N] [--json]
+  node studio/cli.cjs isolate --circuit FILE [--node NET] [--readings FILE|-] [--wave FILE|- --buffered --point NET] [--use-sweeps] [--challenge REF] [--skip net/MID | --skip part/R1] [--json]
   node studio/cli.cjs layout --circuit FILE [--node NET] [--board mini|guide] [--min-mm N] [--pick N --out NEW.json] [--json]
   node studio/cli.cjs explain [--at-ms N] [--preset ID | --project FILE] [--signal FILE] [--json]
   node studio/cli.cjs logic --capture FILE [--channel N] [--reference N] [--json]
@@ -31,7 +32,12 @@ const help = `BenchGuide · local simulation
   --circuit FILE    SPICE, LTspice, supported KiCad netlist, project or converted survey
   --node NET        Select output when importing circuit text
   --survey FILE     Append a converted observation, in chronological order. Repeatable
+  --wave FILE       Paired CSV of time in seconds and two voltages
+  --hz N            Specify tone frequency, or omit to estimate
+  --buffered        Model a simultaneous pair behind both strip receivers
+  --point NET       Name the net at channel 2
   --readings FILE   Compare AC, DC and independent part notes (- for stdin)
+  --use-sweeps      Include qualified sweeps from this timed record
   --challenge REF   Look for an electrically equivalent second explanation
   --skip POINT      Exclude a net or part from the next measurement
   --practice        Fill a practice layout and simulate an inspection
@@ -69,7 +75,8 @@ function options(args) {
     parsed = parseArgs({args, allowPositionals: true, tokens: true, options: {
       input: str, 'duration-ms': str, 'expect-off': bool, board: str, 'min-mm': str, pick: str,
       'at-ms': str, capture: str, channel: str, reference: str,
-      circuit: str, readings: str, challenge: str, skip: {...str, multiple: true}, node: str, practice: bool, meter: str, vary: str, value: str, target: str, survey: {...str, multiple: true},
+      wave: str, hz: str, buffered: bool, point: str,
+      circuit: str, readings: str, 'use-sweeps': bool, challenge: str, skip: {...str, multiple: true}, node: str, practice: bool, meter: str, vary: str, value: str, target: str, survey: {...str, multiple: true},
       preset: str, project: str, signal: str, command: {...str, multiple: true},
       stdin: bool, apply: bool, out: str, json: bool, help: {...bool, short: 'h'}
     }})
@@ -83,13 +90,22 @@ function options(args) {
     seen.add(t.name)
   }
   const [mode] = positionals
+  if (mode === 'tone') {
+    if (positionals.length !== 1 || !v.wave || [...seen].some(n=>!['wave','hz','json'].includes(n)))
+      usage('Use tone --wave FILE|- [--hz N] [--json].')
+    return {...v,mode}
+  }
   if (mode === 'isolate') {
-    if (positionals.length !== 1 || !v.circuit || [...seen].some(n => !['node','json','circuit','readings','skip','challenge'].includes(n)))
+    if (!!v.wave !== !!v.buffered || !!v.wave !== !!v.point || v.hz && !v.wave)
+      usage('Use --wave, --buffered and --point together for a simultaneous buffered pair.')
+    if (v.wave==='-' && v.readings==='-') usage('Only one input can use stdin.')
+    if (positionals.length !== 1 || !v.circuit || [...seen].some(n => !['node','json','circuit','readings','skip','challenge','use-sweeps','wave','hz','buffered','point'].includes(n)))
       usage('Use isolate with a circuit, optional --node, --readings and --skip. See --help.')
     if (v.skip && new Set(v.skip).size !== v.skip.length) usage('Do not repeat the same exclusion.')
     return {...v, mode}
   }
-  if (seen.has('readings') || seen.has('skip') || seen.has('challenge')) usage('Use --readings, --challenge and --skip with isolate.')
+  if (v.wave || v.point || v.buffered || v.hz) usage('Use waveform options with tone or isolate.')
+  if (seen.has('readings') || seen.has('use-sweeps') || seen.has('skip') || seen.has('challenge')) usage('Use --readings, --challenge and --skip with isolate.')
   const pulseKeys = ['input','duration-ms','expect-off']
   if (mode === 'pulse') {
     if (positionals.length !== 1 || [...seen].some(n => ![...pulseKeys,'json','preset','project','out'].includes(n)))
@@ -307,18 +323,47 @@ async function openBenchFile(u, file, attach) {
   dock.action(u, 'confirm-file')
 }
 
+async function fitTone(v) {
+  const data = await read(v.wave==='-'?null:v.wave,1800000)
+  try {
+    const {plot,...fit} = dock.toneRead(data,v.hz || '')
+    return fit
+  } catch (err) { reject(err.message) }
+}
+
+async function tone(v) {
+  const fit = await fitTone(v)
+  const result = {ok:true,mode:'tone',source:'supplied-csv',simulation:null,
+    hardwarePermit:false,physical:false,repairEvidence:false,units:'seconds, Hz, peak volts, dB, degrees',...fit}
+  const lines = [fit.hz.toPrecision(6)+' Hz · '+fit.count+' paired samples',
+    'Channel 2 / channel 1 · '+fit.db.toFixed(4)+' dB · '+fit.phase.toFixed(3)+' degrees',
+    'Unverified recording. Calibration, simultaneous timing and loading are unknown.']
+  process.stdout.write((v.json?JSON.stringify(result):lines.join('\n'))+'\n')
+}
+
 async function isolate(u, v) {
   try {
     u.outNode = v.node || ''
     await openBenchFile(u, v.circuit, false)
     dock.action(u,'fx:open')
     const work = dock.fxSession(u)
-    if (work.record && v.readings) reject('Keep notes separate from a timed recording. Open the plan alone.')
-    if (!work.record && !v.readings) reject('Add --readings FILE or open a bench with qualified readings.')
-    if (v.readings) {
-      work.notes = await read(v.readings === '-' ? null : v.readings, 4096)
+    if (work.record && (v.readings || v.wave)) reject('Keep notes separate from a timed recording. Open the plan alone.')
+    if (!work.record && !v.readings && !v.wave) reject('Add --readings FILE or open a bench with qualified readings.')
+    let input
+    if (v.readings || v.wave) {
+      work.notes = v.readings ? await read(v.readings === '-' ? null : v.readings, 4096) : ''
+      if (v.wave) {
+        if (!work.bank.nodes.includes(v.point)) reject('Choose a signal point on this circuit.')
+        input = await fitTone(v)
+        const extra = dock.toneLine(input,v.point,work.bank.load)
+        work.notes = [work.notes.trim(),extra].filter(Boolean).join('\n')
+      }
       dock.action(u,'fx:read')
       if (work.error) reject(work.error)
+    }
+    if (v['use-sweeps']) {
+      if (!work.record) reject('Use a timed record with qualified sweeps.')
+      dock.action(u,'fx:reuse')
     }
     const {bank, rows} = work
     const skip = v.skip || []
@@ -327,6 +372,7 @@ async function isolate(u, v) {
     if (skip.some(s=>!available.has(s))) reject('Choose a known net/NAME or part/ID to exclude.')
     const result = {ok:true, mode:'isolate', simulation:true, physical:false, revision:work.board.rev,
       origin:work.record?'timed record · '+work.record.origin:'unverified notes',
+      pair:input?{fit:input,point:v.point,assumedSimultaneous:true,assumedBuffered:true}:undefined,
       ...dock.fxReport(bank,rows,skip)}
     const lines = ['Conditional search · ' + result.status + ' · ' + rows.length + ' readings']
     for (const g of result.candidates) {
@@ -533,6 +579,7 @@ async function main(args) {
   const v = options(args)
   if (v.help) return process.stdout.write(help)
   const u = dock.fresh(api.start(v.preset || 'fern'))
+  if (v.mode === 'tone') return tone(v)
   if (v.mode === 'isolate') return isolate(u, v)
   if (v.mode === 'layout') return layout(u, v)
   if (v.mode === 'bench') return bench(u, v)

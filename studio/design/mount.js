@@ -2,7 +2,7 @@ function attach(s,el,bridge,classic,callbacks){
  const u=fresh(s)
  const hash=(window.location?.hash||'').slice(1)
  const ids=new Map(presetsF.map(p=>['project-'+p[0],p[0]]))
- let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital','explain','pulse','parallel','mini','diagnose'].includes(hash)
+ let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital','explain','pulse','parallel','mini','diagnose','scope'].includes(hash)
  let showing='',gesture=null,sceneFrame=0,clock=null,runningFrame=0,initial=null
  let returnFocus=null,lastFile=0,noticeTimer,painted=null,pointerClick=false,afterClick=0
  const lamps=bindLights(u,()=>visible,()=>immediate())
@@ -113,7 +113,7 @@ function attach(s,el,bridge,classic,callbacks){
     }else if(u.modal==='arrange'&&u.returnToMap){
        $('.ar-choices [aria-pressed="true"]')?.focus({preventScroll:true})
     }else if(u.modal==='diagnosis'&&u.fxJump){
-       ($('[data-field="fxNotes"]')||$('[data-field="fx-level"]')||$('.fx-advice'))?.focus({preventScroll:true})
+       ($('[data-field="tnRaw"]')||$('[data-field="fxNotes"]')||$('[data-field="fx-level"]')||$('.fx-advice'))?.focus({preventScroll:true})
        u.fxJump=false
     }else if(u.modal==='pulse'&&key?.key==='a/pulse:test'){
        $('.pu-keep button')?.focus({preventScroll:true})
@@ -280,6 +280,10 @@ function attach(s,el,bridge,classic,callbacks){
              'No wider layout was found. The plan is unchanged.':layoutName(v,a.index,a.options)+'. Shortest resistor span '+v.metrics.resistor+' millimeters.')
           else if(v)announce(layoutName(v,a.index,a.options)+'. '+a.focus+' at '+
              pinsOf(labPart(a.q.core.w,a.focus+'.1')).map(k=>v.map[k]).join(' and ')+'. '+v.changed.length+' holes change.')
+       }
+       else if(id.startsWith('tone:')&&u.modal==='diagnosis'){
+          const t=fxSession(u)?.tone
+          announce(t?.error||$('.fx-dialog .dg-scroll h2')?.textContent)
        }
        else if(id.startsWith('fx:')&&u.modal==='diagnosis'){
           const v=fxSession(u)
@@ -468,6 +472,16 @@ function attach(s,el,bridge,classic,callbacks){
  })
  el.addEventListener('input',ev=>{
     const t=ev.target,k=t.dataset.field,r=t.dataset.range
+    if(k==='tnRaw'||k==='tnHz'){
+       const p=fxSession(u)?.tone
+       if(p){
+          toneClear(p);p[k==='tnRaw'?'text':'hz']=t.value
+          const demo=$('[data-do="tone:demo"]'),fit=$('[data-do="tone:fit"]')
+          if(demo)demo.disabled=!!p.text.trim()
+          if(fit)fit.disabled=false
+       }
+       return
+    }
     if(r){
        const f=product(u)
        try{
@@ -584,7 +598,30 @@ function attach(s,el,bridge,classic,callbacks){
     else if(k==='testName')u.testName=t.value
     else if(k==='search'){u.search=t.value;searchTools()}
  })
+ async function readPair(file){
+    const v=fxSession(u),t=v?.tone
+    if(!t||!file||!visible||u.modal!=='diagnosis')return
+    toneClear(t);t.pending=true
+    const seq=t.seq,context=++lastFile
+    const current=()=>visible&&context===lastFile&&u.modal==='diagnosis'&&fxSession(u)===v&&v.tone===t&&t.seq===seq
+    immediate()
+    try{
+       requireBG(file.size<=1800000,'Choose a recording under 1.8 MB.')
+       const bytes=await file.arrayBuffer()
+       if(!current())return
+       t.text=new TextDecoder('utf-8',{fatal:true}).decode(bytes)
+       toneEvaluate(t)
+    }catch(e){if(current())t.error='Could not read these samples. Use a UTF-8 file under 1.8 MB.'}
+    finally{
+       if(t.seq===seq)t.pending=false
+       if(current()){
+          u.fxJump=true;immediate()
+          announce(t.error||'Two channels fitted. '+round(t.answer.db,2)+' decibels. '+round(t.answer.phase,2)+' degrees.')
+       }
+    }
+ }
  el.addEventListener('change',ev=>{
+    if(ev.target.hasAttribute?.('data-tone-file')){readPair(ev.target.files?.[0]);return}
     if(ev.target.dataset.range){initial=null;immediate();return}
     const key=ev.target.dataset.change
     if(!key)return
@@ -704,7 +741,7 @@ function attach(s,el,bridge,classic,callbacks){
  }
  bridge.querySelector('button').onclick=resume
  function route(name,first=false){
-    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital','explain','pulse','parallel','mini','diagnose'].includes(name)&&!ids.has(name))return
+    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital','explain','pulse','parallel','mini','diagnose','scope'].includes(name)&&!ids.has(name))return
     // Never take an action specified by arbitrary URL text. Changing tabs
     // cannot load a file, authorize a guide, or discard a physical record.
     if(!first){
@@ -724,6 +761,7 @@ function attach(s,el,bridge,classic,callbacks){
     }
     if(name==='digital')traceAdjust(u,'project')
     if(name==='diagnose')fxAction(u,'demo')
+    if(name==='scope')toneAction(u,'desk')
     if(name==='parallel')splitAction(u,'example')
     if(name==='explain')followDecision(u,'open')
     if(name==='pulse')pulseAction(u,'open')
