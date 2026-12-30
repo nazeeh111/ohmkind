@@ -1,6 +1,6 @@
 {
   "application": "BenchGuide",
-  "sha256": "5d8d70880c4ba4627f9dbb8c81e6363082772bab13eddb6277e50540afbb62f7",
+  "sha256": "eed66c37255336a9e40306d2481bb4f2292dcdf14782abefe67f519110aeb370",
   "hardware": false,
   "participants": 0,
   "evaluation": "Reuse of locked synthetic observations and simulated examples only.",
@@ -51,7 +51,7 @@
     ]
   },
   "replay": {
-    "program": "5d8d70880c4ba4627f9dbb8c81e6363082772bab13eddb6277e50540afbb62f7",
+    "program": "eed66c37255336a9e40306d2481bb4f2292dcdf14782abefe67f519110aeb370",
     "source": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
     "synthetic": true,
     "participants": 0,
@@ -66,8 +66,8 @@
     "repairHistories": 84,
     "attempts": 96,
     "timing": "All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.",
-    "p50ms": 3.111,
-    "p95ms": 649.314
+    "p50ms": 12.746,
+    "p95ms": 486.326
   },
   "archive": {
     "archiveSHA256": "c2f39cd6d31943c5ca65d5e175b154b63332edbd799b08d0419bf7b4ca8087c0",
@@ -130,7 +130,7 @@
   },
   "designScope": "Production script with synthetic inputs. Additional controls reuse three example repairs and deliberately damage one field at a time. They are separate from the locked blind decisions.",
   "cli": {
-    "groups": 17,
+    "groups": 18,
     "tests": [
       "A proposal leaves the starting revision intact",
       "A failed review keeps the archive off both disk and stdout",
@@ -147,6 +147,7 @@
       "A measurement search keeps ambiguous reports and names unavailable points",
       "A sampled pair needs explicit measurement assumptions to become a note",
       "Later notes have to cover the first failure and the function",
+      "Reopen a paired comparison at a custom frequency without trusting the saved result",
       "Choose and reopen an equivalent layout without transferring observations",
       "A write cannot replace a file or follow a dangling link"
     ],
@@ -259,8 +260,8 @@
     "physical": false
   },
   "startup": {
-    "coreBytes": 1999187,
-    "offlineBytes": 14798748,
+    "coreBytes": 1976813,
+    "offlineBytes": 14776374,
     "unchangedImages": 181,
     "requestedImages": 2
   },
@@ -296,13 +297,14 @@
     "physical": false
   },
   "interaction": {
-    "presses": 391,
+    "presses": 414,
     "announcements": 41,
     "widths": [
       320,
       390,
       1280
     ],
+    "drops": 6,
     "physical": false
   },
   "logic": {
@@ -894,7 +896,7 @@
     "original": "25f19b4d98aa0ac6ef783aca51c4906a1b2895d5f34f6ed21ffd6ead0b845359",
     "participants": 0,
     "physical": false,
-    "program": "5d8d70880c4ba4627f9dbb8c81e6363082772bab13eddb6277e50540afbb62f7",
+    "program": "eed66c37255336a9e40306d2481bb4f2292dcdf14782abefe67f519110aeb370",
     "scores": {
       "active": {
         "accuracy": 1.0,
@@ -1256,6 +1258,7 @@
   "tone": {
     "cases": 288,
     "refused": 30,
+    "byteLimit": true,
     "limits": {
       "gainDb": 0.05,
       "phaseDeg": 0.5
@@ -1301,8 +1304,40 @@
     "releasePermission": false
   },
   "after": {
+    "trials": [
+      {
+        "step": "dc",
+        "verdict": "partial",
+        "before": 0.15717,
+        "after": null,
+        "dc": 0.999985
+      },
+      {
+        "step": "wrong",
+        "verdict": "outside",
+        "before": 0.15717,
+        "after": 0.58611,
+        "dc": 0.999985
+      },
+      {
+        "step": "right",
+        "verdict": "compatible",
+        "before": 0.15717,
+        "after": 0.8467,
+        "dc": 0.999985
+      }
+    ],
+    "nonUnit": {
+      "recovered": 6,
+      "wrongRejected": 6,
+      "maxVolts": 5.31e-10,
+      "maxDegrees": 4e-09
+    },
     "checks": 8,
     "invalid": 5,
+    "repeatFiles": 5,
+    "repeatRefused": 4,
+    "grid": true,
     "joint": true,
     "edited": true,
     "acknowledgedHardware": false,

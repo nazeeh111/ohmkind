@@ -178,13 +178,13 @@ def build():
             bindings[symbol] = name
     # Omit leading code indentation and standalone comments for first paint.
     # Keep line breaks, template contents, inline comments and notices.
-    def bundle(src):
+    def bundle(src, *, keep_comments=False):
         lines, template = [], False
         for line in src.split('\n'):
             if not template:
                 line = line.lstrip(' ')
             if not template and line.startswith('// '):
-                if not re.search('copyright|license|SPDX',line,re.I):
+                if not keep_comments and not re.search('copyright|license|SPDX',line,re.I):
                     line = ''
             elif len(re.findall(r'(?<!\\)`',line)) % 2:
                 template = not template
@@ -244,7 +244,14 @@ def build():
     if '</script' in modules.lower():
         raise ValueError('Unsafe script boundary')
     edit('function mountD(){', tuner() + '\n' + modules + '\nfunction mountD(){')
-    return stream.apply(text).encode()
+    # Apply the same indentation pass to the inherited script. Keep the
+    # original archive, whitespace in multiline strings and all notices.
+    # Leave the illustration payload out of JS processing.
+    prefix, script = stream.apply(text).split('<script>', 1)
+    code, suffix = script.split('</script>', 1)
+    if '\\\n' in code or '<script>' in code:
+        raise ValueError('Review script or continued-string boundary')
+    return (prefix+'<script>'+bundle(code, keep_comments=True)+'</script>'+suffix).encode()
 
 
 def main():

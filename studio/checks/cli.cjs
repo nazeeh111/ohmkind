@@ -293,6 +293,41 @@ try {
     assert.equal(p.comparison.verdict,'compatible')
     assert(!p.repairEvidence)
   })
+  test('Reopen a paired comparison at a custom frequency without trusting the saved result', () => {
+    const sample=name=>path.join(root,'studio/examples/recheck',name)
+    const before=['isolate','--circuit',sample('ear.cir'),'--wave',sample('before.csv'),'--hz','67.245',
+      '--buffered','--point','ear','--readings',sample('before.txt')]
+    const after=['--after',sample('after.txt')]
+    const both=[...before,'--after-wave',sample('after.csv')]
+    const destination=inside('repeat.json')
+    const got=json(0,[...both,...after,'--out',destination])
+    assert.equal(got.status,'isolated')
+    assert.equal(got.candidates[0].ref,'R32')
+    assert.equal(got.comparison.verdict,'compatible')
+    assert(got.artifact.bytes>0)
+    for (const p of [got.pair,got.afterPair]) {
+      assert.equal(p.point,'ear');assert.equal(p.fit.hz,67.245)
+      assert(Math.abs(p.estimatedDriveV-.73)<1e-6)
+      assert(p.assumedBuffered&&p.assumedSimultaneous&&!p.fit.plot)
+    }
+    assert(got.afterPair.normalizedOutputV>2*got.pair.normalizedOutputV)
+    const file=JSON.parse(fs.readFileSync(destination,'utf8'))
+    assert(!file.repairEvidence&&!file.hardwarePermit&&!file.pair)
+    assert(!JSON.stringify(file).includes('ch1_v'))
+    file.comparison.verdict='edited'
+    const user=dock.fresh(api.start())
+    dock.importData(user,JSON.stringify(file),'notes.json')
+    dock.action(user,'confirm-file')
+    assert.equal(dock.fxSession(user).follow.result.verdict,'compatible')
+    assert.equal(json(1,both).comparison.verdict,'partial')
+    const fail=json(1,[...before,...after,'--after-wave',sample('before.csv')])
+    assert.equal(fail.comparison.verdict,'outside')
+    json(3,[...before,'--after-wave','-','--out',inside('bad-pair.json')],dock.toneSample())
+    assert(!fs.existsSync(inside('bad-pair.json')))
+    json(3,[...both,'--after','-'],'ac,ear,67.245,-2,-36')
+    json(2,['isolate','--circuit',sample('ear.cir'),'--after-wave',sample('after.csv')])
+    json(2,[...before,'--after-wave','-','--after','-'])
+  })
   test('Choose and reopen an equivalent layout without transferring observations', () => {
     const base = ['layout','--circuit',path.join(root,'examples/passive.asc')]
     const p = json(0,[...base,'--min-mm','10.16','--pick','1','--out',inside('layout.json')])
@@ -323,7 +358,7 @@ try {
   })
 } finally {
   for (const name of ['design.json', 'edited.json', 'forged.json', 'draft.zip', 'link', 'blocked.zip',
-    'partial.json', 'absent', 'x', 'y', 'pulse.csv', 'layout.json', 'rejected.json', 'initial.txt']) {
+    'partial.json', 'absent', 'x', 'y', 'pulse.csv', 'layout.json', 'rejected.json', 'initial.txt', 'repeat.json', 'bad-pair.json']) {
     try { fs.unlinkSync(inside(name)) } catch (e) { if (e.code !== 'ENOENT') throw e }
   }
 }

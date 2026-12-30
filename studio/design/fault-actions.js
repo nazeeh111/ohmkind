@@ -61,7 +61,7 @@ function fxRun(v,rows,skip=[],bank=v.bank){
  const answer=rows.length?fxAnalyze(bank,rows,skip):null
  const prior=v.answer&&v.rows.length+1===rows.length&&v.rows.every((r,i)=>JSON.stringify(r)===JSON.stringify(rows[i]))?v.answer:null
  const removed=prior?prior.groups.filter(g=>!answer.groups.some(q=>q.ref===g.ref)).map(g=>g.ref||'ordinary tolerance'):[]
- Object.assign(v,{answer,bank,rows,skip,removed,theory:null,follow:null,followDraft:null,repair:null,error:'',edit:false})
+ Object.assign(v,{answer,bank,rows,skip,removed,theory:null,follow:null,followDraft:null,workshop:null,repair:null,error:'',edit:false})
 }
 function fxRead(bank,c,model){
  if(c.part){
@@ -130,6 +130,7 @@ function fxRetest(v,p){
  return {ref:p.ref,before,after,dt:model.dt,earlier,checks,repeat,demonstrated,responseFailed,covered,pass}
 }
 function fxAction(u,op,z){
+ if(op==='recheck')return followPractice(u)
  if(op==='open'||op==='demo'){
     if(op==='demo'){
        const root=contextLab(u),key='stage-mystery'
@@ -146,15 +147,21 @@ function fxAction(u,op,z){
  requireBG(u.modal==='diagnosis'&&v,'This circuit has changed. Start a new comparison on this revision.')
  const {bank:b,rows:r,answer:a,example:e,record}=v,c=a?.choice
  const manual=!record&&!e
- if(op==='after'&&manual&&a&&!v.edit){
-    v.follow=v.followDraft||{text:''}
- }else if(op==='check'&&manual&&v.follow){
+ if(op==='trial'&&v.follow?.trial)followTrial(v,z)
+ else if(op==='curve'&&v.follow?.result&&!v.follow.trial){
+    const t=v.follow,i=(t.curve||0)+(z==='prev'?-1:1)
+    requireBG(['prev','next'].includes(z)&&followCurves(t.result)[i],'Choose a matched pair.')
+    t.curve=i
+ }else if(op==='after'&&manual&&a&&!v.edit){
+    v.follow=v.followDraft||{text:'',sheet:followRows(v,'')}
+ }else if(['check','bulk','grid','pair'].includes(op)&&manual&&v.follow&&!v.follow.result&&!v.tone){
+    followEdit(v,op,z)
+ }else if(op==='revise'&&v.follow&&!v.follow.trial){
     const t=v.follow
-    t.error='';t.result=null
-    try{t.result=followCompare(v,t.text)}
-    catch(e){t.error=e.message}
- }else if(op==='revise'&&v.follow)v.follow.result=null
- else if(op==='prior'&&v.follow){v.followDraft=v.follow;v.follow=null}
+    t.result=null
+    if(t.sheet)t.sheet=followRows(v,t.text)
+ }
+ else if(op==='prior'&&v.follow&&!v.tone){v.followDraft=v.follow;v.follow=null}
  else if(op==='reuse'&&record){
     requireBG(v.sweeps.length&&!r.some(t=>t.part),'This record has no additional qualified sweep.')
     for(const t of v.sweeps){
@@ -203,6 +210,7 @@ function fxAction(u,op,z){
        input:manual?{netlist:b.d.normalized,output:b.d.out,notes:v.saved,example:!!v.generated,
           follow:v.follow?.result?v.follow.text:undefined}:undefined,
        comparison:v.follow?.result,
+       gainBasis:manual?'Gain notes are relative to the declared source. Buffered pairs are scaled to that drive. Notes do not retain the original sample amplitudes.':undefined,
        origin:record?'timed record · '+reportedE(v.board).origin:e?'practice':v.generated?'example and notes':'unverified notes'}
     return {file:{filename:'benchguide-search.json',mime:'application/json',body:JSON.stringify(payload,null,2)+'\n'}}
  }else throw Error('Choose an available reading or comparison.')

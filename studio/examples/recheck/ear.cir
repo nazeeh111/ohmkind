@@ -1,0 +1,5 @@
+* Practice filter. Simulated input and output only.
+V7 drive 0 0.73
+R32 drive ear 8120
+C93 ear 0 220n
+.end

@@ -45,6 +45,14 @@ for(const [input,hint] of [
 ]){
  A.throws(()=>x.toneRead(input,hint),'Refuse input '+refused);refused++
 }
+// The text and file paths share the same UTF-8 byte limit. Do not
+// count UTF-16 code units as bytes for a pasted recording.
+const decorated='#'+'é'.repeat(900000)+'\n'+x.toneSample()
+A(decorated.length<1800000&&Buffer.byteLength(decorated)>1800000)
+A.throws(()=>x.toneRead(decorated),/1.8 MB/)
+const boundary='#'+' '.repeat(1800000-2-Buffer.byteLength(x.toneSample()))+'\n'+x.toneSample()
+A.equal(Buffer.byteLength(boundary),1800000)
+A.equal(x.toneRead(boundary).hz,100)
 const sample=x.toneRead(x.toneSample())
 A.equal(sample.hz,100)
 A(Math.abs(sample.phase+58)<.0001)
@@ -80,4 +88,4 @@ op('tone:fit','tone:use')
 A.match(v.tone.error,/earlier reading/)
 A.equal(old,JSON.stringify(v.rows))
 A.equal(JSON.stringify(q.core.w),original)
-console.log(JSON.stringify({cases,refused,limits,maxGainDb:+peakDb.toPrecision(3),maxPhaseDeg:+peakDeg.toPrecision(3),physical:false}))
+console.log(JSON.stringify({cases,refused,byteLimit:true,limits,maxGainDb:+peakDb.toPrecision(3),maxPhaseDeg:+peakDeg.toPrecision(3),physical:false}))
