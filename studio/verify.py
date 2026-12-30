@@ -105,6 +105,10 @@ def verify(native=False, parent=False, spice=False):
     adaptive = json.loads(execute([*PY,'studio/checks/adaptive.py','--native' if spice else '--check']))
     require(adaptive == checks['adaptive'] and adaptive['count']==30 and not adaptive['hardwarePermit']
             and adaptive['participants']==0,'Adaptive trial data or choices changed')
+    tolerance = json.loads(execute([*PY,'studio/checks/tolerance.py','--native' if spice else '--check']))
+    require(tolerance == checks['tolerance'] and tolerance['invalid']==0 and tolerance['participants']==0
+            and not tolerance['hardwarePermit'] and tolerance['fresh']['controlsRetained']==6,
+            'Independent reading intervals or reference results changed')
     timed = json.loads(execute([*PY,'studio/checks/diagnosis-time.py','--check']))
     timed['data'] = digest(HERE/'diagnosis-runtime.json')
     require(timed == checks['diagnosisTime'] and timed['newDiagnoses'] == 0, 'Timing records changed')

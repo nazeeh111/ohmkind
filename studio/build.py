@@ -153,7 +153,7 @@ def build():
     modules = '\n'.join((HERE / (name + '.js')).read_text() for name in sources)
     # Add the project workspace on top of the same state and instrument tools.
     design = HERE / 'design'
-    units = ['model', 'guide', 'render', 'drawing', 'ui', 'panels', 'pages', 'menus', 'practice', 'experiments', 'small', 'sketch', 'home', 'regression', 'response-analysis', 'station', 'lights', 'probe', 'compare', 'separation', 'compare-view', 'monitor', 'meter', 'logic-trace', 'decision', 'pulse', 'strip', 'capture', 'parallel', 'arrange', 'gauge', 'orbit', 'tone', 'follow-notes', 'pairs', 'pairs-view', 'fault-study', 'fault-packed', 'fault-proof', 'fault-actions', 'fault-view', 'as-built', 'bench-view', 'intake', 'actions', 'mount']
+    units = ['model', 'guide', 'render', 'drawing', 'ui', 'panels', 'pages', 'menus', 'practice', 'experiments', 'small', 'sketch', 'home', 'regression', 'response-analysis', 'station', 'lights', 'probe', 'compare', 'separation', 'compare-view', 'monitor', 'meter', 'logic-trace', 'decision', 'pulse', 'strip', 'capture', 'parallel', 'arrange', 'gauge', 'orbit', 'tone', 'follow-notes', 'pairs', 'pair-tolerance', 'pairs-view', 'fault-study', 'fault-packed', 'fault-proof', 'fault-actions', 'fault-view', 'as-built', 'bench-view', 'intake', 'actions', 'mount']
     sources_by_unit = {name: (design / (name+'.js')).read_text() for name in units}
     # The offline bundle shares a closure. A duplicate top-level function
     # would silently replace the first definition, even across distant views.
@@ -171,6 +171,22 @@ def build():
             raise ValueError('Unexpected reference search boundary')
         replay = replay.replace(old,new)
     sources_by_unit['fault-study'] = replay
+    # The adaptive experiment pins the original point-selection source.
+    # Keep its decision rule and extend only the live two-change path.
+    panel = sources_by_unit['pairs-view']
+    for old,new in [
+        ('v.pairResult=pairStudy(', 'v.pairResult=pairTolerance('),
+        ('const d=withValues(b.d,e.values)', 'const d=withValues(b.d,{...e.neighbors,...e.values})'),
+        ('function pairPreview(b,rows,values,mask)', 'function pairPreview(b,rows,values,mask,neighbors)'),
+        ('const d=withValues(b.d,changed)', 'const d=withValues(b.d,{...neighbors,...changed})'),
+        ('pairPreview(b,v.rows,hit.values,t.mask)', 'pairPreview(b,v.rows,hit.values,t.mask,hit.neighbors)'),
+        ('The other values stay at their markings.', 'Other values stay marked unless a reading requires an in-tolerance adjustment.'),
+        ('lead(title,explanation)+update+', 'lead(title,explanation)+pairContext(v,s,hit)+update+')]:
+        if panel.count(old)!=1:
+            raise ValueError('Review the two-change integration at '+old)
+        panel=panel.replace(old,new)
+    sources_by_unit['pairs-view']=panel
+
     for name, unit in sources_by_unit.items():
         for symbol in re.findall(r'^(?:(?:async )?function|const|let|class) (\w+)', unit, re.M):
             if symbol in bindings:
@@ -188,7 +204,8 @@ def build():
                     line = ''
             elif len(re.findall(r'(?<!\\)`',line)) % 2:
                 template = not template
-            lines.append(line)
+            if line or template:
+                lines.append(line)
         if template:
             raise ValueError('Review template literal boundaries')
         return '\n'.join(lines)
@@ -208,7 +225,7 @@ def build():
                'file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,'
                'diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,'
                'edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,'
-               'pairStudy,pairNext,pairPreview,followCompare,toneRead,toneLine,toneSample,toneRatio,fxBank,fxAnalyze,fxParse,fxReport,fxSession,fxBand,fxRows,fxGet,fxScreen,fxJoint,fxDiscs,fxScore,'
+               'pairStudy,pairTolerance,pairNext,pairPreview,followCompare,toneRead,toneLine,toneSample,toneRatio,fxBank,fxAnalyze,fxParse,fxReport,fxSession,fxBand,fxRows,fxGet,fxScreen,fxJoint,fxDiscs,fxScore,'
                'fxChallenge,fxAlias,fxReferenceBand,fxReferenceRows,fxRegions,'
                'projectedSocket,sceneStep,scenePoint,turnBoard,sizingData,sizingEdit,arrangeValid,outlinePlan,layoutCandidate,anchoredLayoutBG,rangeGap,compareChecks,currentSeparation,splitResponse,splitView,captureMap,timingCounts,stripContext,pulseEdge,pulseResult,pulseRows,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights')
     modules += '\nconst DockBG=(()=>{\n' + body + '\nreturn {' + exposed + '}\n})()\n'

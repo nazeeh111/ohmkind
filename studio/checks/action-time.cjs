@@ -7,7 +7,7 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const home=path.resolve(__dirname,'../..')
 const read=name=>fs.readFileSync(path.join(home,name))
 const hash=name=>crypto.createHash('sha256').update(read(name)).digest('hex')
-const file='studio/pair-times.json',count=100
+const file='studio/tolerance-times.json',count=100
 const limits={home:250,import:250,place:250,suggest:1000,move:250,locate:250,checklist:250,fit:250,repeat:250,compareCases:1000,ninthReading:250}
 const names=Object.keys(limits)
 function summarize(runs,keys=names){
@@ -103,6 +103,10 @@ const summary={...identity,stats:summarize(runs)}
 const out={...summary,runs}
 if(saved){
  assert.deepEqual(saved,out)
+ const baseline=JSON.parse(read('studio/pair-times.json'))
+ assert.deepEqual(baseline,{...identity,program:'7255617a60ee3ae54257bdda87661e44d598a6ba3fc31e59585067176bc4fc45',
+   runner:'8c19c43110f0d7a353806da8da3ed36d3b75b790f9456a335e39b6ed05af0909',
+   stats:summarize(baseline.runs),runs:baseline.runs})
  const previous=JSON.parse(read('studio/action-times.json'))
  assert.deepEqual(previous,{...identity,program:'eed66c37255336a9e40306d2481bb4f2292dcdf14782abefe67f519110aeb370',
    runner:'247d69f9f44bac6ee4be6d9d4ac42c40097bae8d3a3d29f0ab40e7fbb51dd7d4',

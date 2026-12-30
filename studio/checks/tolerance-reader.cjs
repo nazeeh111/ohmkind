@@ -1,0 +1,20 @@
+'use strict'
+const api=require('../api.cjs'),x=api.DockBG,assert=require('node:assert/strict')
+const reader=require('node:readline').createInterface({input:process.stdin,crlfDelay:Infinity})
+reader.on('line',l=>{
+ const {circuit,output,notes}=JSON.parse(l)
+ const d=api.parseBench(circuit,'example.cir',output)
+ const {bank,rows}=x.fxParse(d,notes)
+ const answer=x.fxAnalyze(bank,rows)
+ const start=process.hrtime.bigint(),cpu=process.cpuUsage()
+ const result=x.pairTolerance(bank,rows,answer)
+ const use=process.cpuUsage(cpu)
+ const ms=+(Number(process.hrtime.bigint()-start)/1e6).toFixed(4)
+ const earlier=x.pairStudy(bank,rows,answer).examples.map(q=>q.values)
+ const fits=result.examples.map(({values,neighbors})=>({values,neighbors:neighbors||{}}))
+ assert.equal(result.normalAllowed,answer.groups.some(g=>!g.ref))
+ assert(!result.hardwarePermit&&!result.repairEvidence&&!result.physical&&!result.exhaustive)
+ assert.deepEqual(fits.slice(0,earlier.length).map(q=>q.values),earlier)
+ process.stdout.write(JSON.stringify({earlier,fits,normal:result.normalAllowed,
+   ms,cpuMs:(use.user+use.system)/1000})+'\n')
+})

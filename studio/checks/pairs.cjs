@@ -111,5 +111,61 @@ x.launchStation(timed,'ad2')
 act(timed,'fx:open')
 A.throws(()=>act(timed,'fx:pairs'))
 A(!x.fxSession(timed).pairResult)
-console.log(JSON.stringify({outsideByMask:reset,dispute:31,readings:s.rows.length,skips:2,checkedPins:2,
+
+// An ordinary value is allowed when the indicated interval intersects
+// tolerance, including when the indication excludes the marking itself.
+// Check agreement of all points, the displayed warning and file re-open.
+const held=require('../adaptive-rows.json')
+const examples=[
+ [8,'link','V09 tap 0 .44\nL73 tap link .022\nR25 link 0 270\nR15 link desk 180\nC46 desk 0 470n\n.end','L73'],
+ [11,'read','V09 tap 0 .52\nR45 tap entry 4700\nR50 entry 0 18000\nC17 entry 0 68n\nE06 gain 0 entry 0 -1.2\nR37 gain read 2200\nC29 read 0 56n\n.end','C17']
+]
+for(const [trial,node,deck,ref] of examples){
+ const user=fresh(),row=held.traces[trial-1]
+ user.outNode=node
+ x.importData(user,deck,'circuit.cir')
+ act(user,'confirm-file','fx:open','fx:list')
+ const s=x.fxSession(user)
+ s.notes=row.notes.join('\n')
+ act(user,'fx:read','fx:pairs')
+ const opened=valid(user)
+ A.equal(s.bank.d.out,node)
+ A.match(opened,/Within tolerance and the independent reading/)
+ const before=x.pairStudy(s.bank,s.rows,s.answer)
+ A.equal(before.examples.length,0)
+ const fit=s.pairResult.examples.find(e=>row.changed.join('/')===Object.keys(e.values).sort().join('/'))
+ A(fit)
+ const value=fit.neighbors[ref],observed=s.rows.find(r=>r.part===ref)
+ const marked=s.bank.parts.find(p=>p.ref===ref)
+ A(value>=observed.low&&value<=observed.high)
+ A(!(marked.value>=observed.low&&marked.value<=observed.high))
+ A(Math.abs(value/marked.value-1)<=marked.tol)
+ const index=s.pairResult.examples.indexOf(fit)
+ act(user,'fx:choosePair:'+index)
+ const projected=x.pairPreview(s.bank,s.rows,fit.values,0,fit.neighbors)
+ for(const {before,after} of projected.checks){
+    if(!before.hz)A(Math.abs(after.volts-before.volts)<=.02)
+    else{
+       A(Math.abs(20*Math.log10(after.volts/before.volts))<=.5)
+       A(Math.abs((after.deg-before.deg+540)%360-180)<=5)
+    }
+ }
+ const again=JSON.parse(act(user,'fx:export').file.body)
+ again.twoParts.examples[index].neighbors[ref]=9
+ const other=fresh()
+ x.importData(other,JSON.stringify(again),'tampered.json');act(other,'confirm-file')
+ const over=x.fxSession(other)
+ A.equal(over.pairResult.examples[over.duo.index].neighbors[ref],value)
+ A(!x.assessedLab(x.currentLab(other)).facts.current)
+}
+const ordinary=fresh()
+x.launchStation(ordinary,'passive')
+act(ordinary,'fx:open','fx:list')
+const clean=x.fxSession(ordinary)
+clean.notes='ac,out,100,-1.445,-32.14'
+act(ordinary,'fx:read','fx:pairs')
+A(clean.pairResult.normalAllowed&&clean.pairResult.examples.length)
+A.match(valid(ordinary),/No fault is required/)
+A(JSON.parse(act(ordinary,'fx:export').file.body).twoParts.normalAllowed)
+console.log(JSON.stringify({recovered:[8,11],normalWarning:true,outsideByMask:reset,dispute:31,readings:s.rows.length,skips:2,checkedPins:2,
   thresholdNanofarads:[next.aim,next.other].map(a=>a.map(y=>+(y*1e9).toFixed(2))),edited:true,tamperRecomputed:true,physical:false}))

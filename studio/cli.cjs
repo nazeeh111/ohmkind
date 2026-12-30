@@ -455,10 +455,13 @@ async function isolate(u, v) {
       const study=work.pairResult
       result.twoParts={...study,examples:study.examples.map((e,i)=>({...e,comparison:dock.pairNext(work,i,skip)}))}
       lines.push('Two-part examples · '+study.examples.length+' · incomplete search, each fit is conditional')
+      if (study.normalAllowed) lines.push('Ordinary tolerances also fit. No fault is required.')
       if (study.screened) lines.push('These signals cannot support this comparison. Review the receiver model.')
       if (study.conflict) lines.push('One-change conflict · lines '+study.conflict.lines.join(', '))
       for (const e of result.twoParts.examples) {
         lines.push(Object.entries(e.values).map(([r,value])=>r+' '+value.toPrecision(6)+' '+({R:'Ω',C:'F',L:'H'})[r[0]]).join(' + '))
+        if (e.neighbors) for (const [ref,n] of Object.entries(e.neighbors))
+          lines.push('  Within tolerance · '+ref+' '+n.toPrecision(6)+' '+({R:'Ω',C:'F',L:'H'})[ref[0]])
         const t=e.comparison
         if(t) lines.push('  Compare with '+t.label+' · '+(t.part?'independent '+t.part:t.node+' at '+(t.hz?t.hz+' Hz':'DC')))
       }

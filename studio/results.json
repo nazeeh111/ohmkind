@@ -1,6 +1,6 @@
 {
   "application": "BenchGuide",
-  "sha256": "7255617a60ee3ae54257bdda87661e44d598a6ba3fc31e59585067176bc4fc45",
+  "sha256": "c7d9664164f21106f5da78d3f810f57a9ce24e3b0d836f121ef1476a8784d40c",
   "hardware": false,
   "participants": 0,
   "evaluation": "Reuse of locked synthetic observations and simulated examples only.",
@@ -51,7 +51,7 @@
     ]
   },
   "replay": {
-    "program": "7255617a60ee3ae54257bdda87661e44d598a6ba3fc31e59585067176bc4fc45",
+    "program": "c7d9664164f21106f5da78d3f810f57a9ce24e3b0d836f121ef1476a8784d40c",
     "source": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
     "synthetic": true,
     "participants": 0,
@@ -66,8 +66,8 @@
     "repairHistories": 84,
     "attempts": 96,
     "timing": "All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.",
-    "p50ms": 1.978,
-    "p95ms": 642.288
+    "p50ms": 5.209,
+    "p95ms": 501.662
   },
   "archive": {
     "archiveSHA256": "c2f39cd6d31943c5ca65d5e175b154b63332edbd799b08d0419bf7b4ca8087c0",
@@ -261,8 +261,8 @@
     "physical": false
   },
   "startup": {
-    "coreBytes": 1997557,
-    "offlineBytes": 14797118,
+    "coreBytes": 1998541,
+    "offlineBytes": 14798102,
     "unchangedImages": 181,
     "requestedImages": 2
   },
@@ -897,7 +897,7 @@
     "original": "25f19b4d98aa0ac6ef783aca51c4906a1b2895d5f34f6ed21ffd6ead0b845359",
     "participants": 0,
     "physical": false,
-    "program": "7255617a60ee3ae54257bdda87661e44d598a6ba3fc31e59585067176bc4fc45",
+    "program": "c7d9664164f21106f5da78d3f810f57a9ce24e3b0d836f121ef1476a8784d40c",
     "scores": {
       "active": {
         "accuracy": 1.0,
@@ -1353,6 +1353,11 @@
     "physical": false
   },
   "pairs": {
+    "recovered": [
+      8,
+      11
+    ],
+    "normalWarning": true,
     "outsideByMask": [
       0,
       2,
@@ -1465,8 +1470,8 @@
     "rows": "ae8d4c543c8a9a6b50c12a0a5d24c3fed004a9cae94ababd301434408388e697"
   },
   "actions": {
-    "program": "7255617a60ee3ae54257bdda87661e44d598a6ba3fc31e59585067176bc4fc45",
-    "runner": "8c19c43110f0d7a353806da8da3ed36d3b75b790f9456a335e39b6ed05af0909",
+    "program": "c7d9664164f21106f5da78d3f810f57a9ce24e3b0d836f121ef1476a8784d40c",
+    "runner": "befc4730d4c7f6164eaa627ba1b1c5a53786da99c91b78bacf9c7479246aa3d8",
     "input": "54141550a78a108d73ac1a27dcb7e01f32bf803525a25558cad4935869005c3e",
     "scope": "Node actions and markup. No DOM, browser or hardware.",
     "columns": [
@@ -1478,87 +1483,124 @@
     "hardware": false,
     "stats": {
       "home": {
-        "p50": 0.251,
-        "p95": 56.047,
-        "cpu95": 1.032,
+        "p50": 0.285,
+        "p95": 75.795,
+        "cpu95": 1.291,
         "target": 250,
         "met": true
       },
       "import": {
-        "p50": 6.414,
-        "p95": 419.861,
-        "cpu95": 10.218,
+        "p50": 5.992,
+        "p95": 652.86,
+        "cpu95": 8.568,
         "target": 250,
         "met": false
       },
       "place": {
-        "p50": 2.117,
-        "p95": 227.972,
-        "cpu95": 5.372,
+        "p50": 2.998,
+        "p95": 385.638,
+        "cpu95": 4.954,
         "target": 250,
-        "met": true
+        "met": false
       },
       "suggest": {
-        "p50": 37.796,
-        "p95": 698.204,
-        "cpu95": 19.358,
+        "p50": 17.02,
+        "p95": 852.313,
+        "cpu95": 14.279,
         "target": 1000,
         "met": true
       },
       "move": {
-        "p50": 4.894,
-        "p95": 471.115,
-        "cpu95": 6.894,
+        "p50": 4.238,
+        "p95": 654.313,
+        "cpu95": 5.693,
         "target": 250,
         "met": false
       },
       "locate": {
-        "p50": 11.32,
-        "p95": 608.824,
-        "cpu95": 10.08,
+        "p50": 5.748,
+        "p95": 565.236,
+        "cpu95": 8.208,
         "target": 250,
         "met": false
       },
       "checklist": {
-        "p50": 1.005,
-        "p95": 220.389,
-        "cpu95": 4.378,
+        "p50": 1.018,
+        "p95": 225.483,
+        "cpu95": 3.811,
         "target": 250,
         "met": true
       },
       "fit": {
-        "p50": 4.976,
-        "p95": 533.374,
-        "cpu95": 11.789,
+        "p50": 6.345,
+        "p95": 700.505,
+        "cpu95": 6.986,
         "target": 250,
         "met": false
       },
       "repeat": {
-        "p50": 1.629,
-        "p95": 268.372,
-        "cpu95": 3.3,
+        "p50": 1.653,
+        "p95": 409.977,
+        "cpu95": 3.927,
         "target": 250,
         "met": false
       },
       "compareCases": {
-        "p50": 608.899,
-        "p95": 1295.052,
-        "cpu95": 49.05,
+        "p50": 735.413,
+        "p95": 1723.125,
+        "cpu95": 54.327,
         "target": 1000,
         "met": false
       },
       "ninthReading": {
-        "p50": 224.866,
-        "p95": 744.138,
-        "cpu95": 18.016,
+        "p50": 37.328,
+        "p95": 862.77,
+        "cpu95": 18.725,
         "target": 250,
         "met": false
       }
     }
   },
   "timingFiles": {
+    "tolerance-times.json": "f7223621839f1b3866cc185a9599e26b2e5df8a2daa3c04f74f1a7a160ea4e58",
     "pair-times.json": "e60ca963b712c3624f0b40a3e2a92dc8c3857abe08a9e3649692b2df22e64cfe",
     "action-times.json": "9575a85acd88694dfeedd8dca6a9936278172f5b7c066cb57bca65b414074b61"
   },
-  "archiveScope": "The new native runs use ngspice. The two CAD results are earlier KiCad reviews of byte-identical archives. No physical or factory validation."
+  "archiveScope": "The new native runs use ngspice. The two CAD results are earlier KiCad reviews of byte-identical archives. No physical or factory validation.",
+  "tolerance": {
+    "replay": {
+      "planted": 18,
+      "earlier": 16,
+      "included": 18,
+      "misses": [],
+      "controlsRetained": 6,
+      "controlsWithExamples": 5,
+      "examples": 91,
+      "wall95": 1054.8348,
+      "cpu95": 39.308
+    },
+    "fresh": {
+      "planted": 18,
+      "earlier": 0,
+      "included": 18,
+      "misses": [],
+      "controlsRetained": 6,
+      "controlsWithExamples": 6,
+      "examples": 123,
+      "wall95": 894.28,
+      "cpu95": 40.736
+    },
+    "invalid": 0,
+    "checked": 214,
+    "targets": {
+      "valid": true,
+      "included": true,
+      "controls": true,
+      "time": true
+    },
+    "hardwarePermit": false,
+    "participants": 0,
+    "ngspice": "47",
+    "rows": "266079077862b65571ba97acb8c4730a1a0c6e2b70466199ab52c82c2e284453"
+  }
 }
