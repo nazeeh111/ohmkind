@@ -36,14 +36,26 @@ function fxParse(d,text,load=defaultLoad,previous=null,limit=32){
  return {bank,rows}
 }
 const fxKey=t=>t.part?'part/'+t.part:'net/'+t.node
+function fxBlocked(bank,rows){
+ for(const [index,r] of rows.entries()){
+    if(r.part)continue
+    const why=followObstacle(bank,r)||(r.hz&&r.volts<.001?'weak':'')
+    if(why)return {line:index+1,point:fxName(r),why,detail:({
+       level:'The model cannot guarantee at least 1 mV here across tolerances, even if this reading is larger.',
+       weak:'The saved amplitude is below 1 mV.',
+       impedance:'The model cannot bound source impedance below 100 kΩ here.',
+       loading:'The receiver could change this signal by more than the allowed error.'
+    })[why]||'This signal has no reliable bound in the model.'}
+ }
+}
 function fxReport(bank,rows,skip=[],answer=fxAnalyze(bank,rows,skip)){
- const {status,choice:c,joint,revisit,skips,groups}=answer
+ const {status,choice:c,joint,revisit,skips,groups}=answer,review=fxBlocked(bank,rows)
  return {format:'BenchGuide-isolation-1',modelOnly:true,hardwarePermit:false,repairEvidence:false,
     assumption:'One passive at 0.1–10 times nominal or within tolerance. Same topology, input, loads and values throughout. Other causes can imitate a match.',
     units:'V, Hz, degrees, ohms, F, H. AC volts are absolute magnitude. Part rows use SI bounds.',
-    load:bank.load,source:bank.src.value,output:bank.d.out,rows,skip,status,
-    candidates:groups.map(({ref,ranges})=>({ref,ranges})),joint,revisitLines:revisit.map(i=>i+1),skips,
-    next:c?{point:c.part||c.node,kind:c.part?'part':c.hz?'ac':'dc',hz:c.hz,
+    load:bank.load,source:bank.src.value,output:bank.d.out,rows,skip,review,status:review?'review':status,
+    candidates:review?[]:groups.map(({ref,ranges})=>({ref,ranges})),joint,revisitLines:revisit.map(i=>i+1),skips,
+    next:!review&&c?{point:c.part||c.node,kind:c.part?'part':c.hz?'ac':'dc',hz:c.hz,
        distinct:c.apart.map(p=>p.map(i=>groups[i].ref)),remainingBound:c.worst,screen:c.screen,bands:c.bands}:null}
 }
 function fxStamp(q){
@@ -62,7 +74,7 @@ function fxRun(v,rows,skip=[],bank=v.bank){
  const probing=v.probing
  const prior=v.answer&&v.rows.length+1===rows.length&&v.rows.every((r,i)=>JSON.stringify(r)===JSON.stringify(rows[i]))?v.answer:null
  const removed=prior?prior.groups.filter(g=>!answer.groups.some(q=>q.ref===g.ref)).map(g=>g.ref||'ordinary tolerance'):[]
- Object.assign(v,{answer,bank,rows,skip,removed,theory:null,follow:null,followDraft:null,workshop:null,duo:null,pairResult:null,probing:null,repair:null,error:'',edit:false})
+ Object.assign(v,{answer,bank,rows,skip,removed,review:fxBlocked(bank,rows),theory:null,follow:null,followDraft:null,workshop:null,duo:null,pairResult:null,fromBoard:null,probing:null,repair:null,error:'',edit:false})
  if(prior&&probing)pairContinue(v,probing)
 }
 function fxRead(bank,c,model){
@@ -131,9 +143,15 @@ function fxRetest(v,p){
     fxJoint(v.bank,v.bank.boxes[0],repeat.map(t=>t.reading))
  return {ref:p.ref,before,after,dt:model.dt,earlier,checks,repeat,demonstrated,responseFailed,covered,pass}
 }
+function fxShowBoard(u,v,button){
+ // A trip to the plan is reversible only for the same analysis and revision.
+ v.fromBoard={duo:v.duo,button}
+ v.duo=null;u.modal='';u.fxJump=false
+}
 function fxAction(u,op,z){
  if(op==='recheck')return followPractice(u)
  if(op==='balance')return pairExample(u)
+ if(op==='choose')return readingDemo(u)
  if(op==='dispute')return pairDispute(u)
  if(op==='open'||op==='demo'){
     if(op==='demo'){
@@ -145,13 +163,25 @@ function fxAction(u,op,z){
        }else openStation(u,root.states.get(key))
     }
     if(!fxSession(u))fxOpen(u,op==='demo')
+    else fxSession(u).fromBoard=null
     u.modal='diagnosis';u.running=false;u.error='';return
  }
  const v=fxSession(u)
+ if(op==='resume'){
+    requireBG(!u.modal&&v?.fromBoard,'This circuit has changed. Start a new comparison on this revision.')
+    v.duo=v.fromBoard.duo
+    u.fxReturn=v.fromBoard.button;v.fromBoard=null
+    u.modal='diagnosis';u.running=false;u.error='';return
+ }
  requireBG(u.modal==='diagnosis'&&v,'This circuit has changed. Start a new comparison on this revision.')
  const {bank:b,rows:r,answer:a,example:e,record}=v,c=a?.choice
  const manual=!record&&!e
- if(['pairs','choosePair','pairPoint','locatePair','restorePart','closePair','passPair','takePair','returnPoints','samplePair'].includes(op))return pairActions(u,v,op,z)
+ if(op==='blocked'&&v.review&&manual){
+    fxFields(v);v.list=true;u.fxLine=v.review.line;u.fxJump=true;return
+ }
+ if(op==='overview'&&!v.duo&&manual&&r.length&&!v.edit&&!v.tone&&!v.follow&&!v.theory&&!v.review)pairOpen(v)
+ if(['overview','onePair','usePoint','switchPoint','exclude','unskip','allSaved','reveal'].includes(op))return readingAct(u,v,op,z)
+ if(['pairs','choosePair','pairPoint','locatePair','restorePart','closePair','passPair','takePair','returnPoints','samplePair','undoPair'].includes(op))return pairActions(u,v,op,z)
  if(op==='trial'&&v.follow?.trial)followTrial(v,z)
  else if(op==='curve'&&v.follow?.result&&!v.follow.trial){
     const t=v.follow,i=(t.curve||0)+(z==='prev'?-1:1)
@@ -198,11 +228,11 @@ function fxAction(u,op,z){
     const q=currentLab(u),pin=a.groups[+z].ref+'.1'
     if(record)labAction(u,'follow',pin)
     else {labFocus(q,pin);labAction(u,'tab','Assemble')}
-    u.modal='';return
+    fxShowBoard(u,v,'fx:locate:'+z);return
  }else if(op==='edit'&&manual)fxFields(v)
  else if(op==='list'&&manual&&v.edit){v.list=true;v.error=''}
  else if(op==='form'&&manual&&v.edit){v.list=false;v.error=''}
- else if(op==='cancel'&&manual&&r.length){v.edit=false;v.error='';v.notes=v.saved;v.probing=null}
+ else if(op==='cancel'&&manual&&r.length){v.edit=false;v.error='';v.notes=v.saved;if(v.probing)v.duo=v.probing.back;v.probing=null}
  else if((op==='read'||op==='add')&&manual&&v.edit){
     try{
        if(op==='add'&&!fxAdd(v))return
@@ -211,14 +241,14 @@ function fxAction(u,op,z){
     }catch(err){v.error=err.message}
  }else if(op==='export'&&a&&!v.edit){
     const payload={...fxReport(b,r,v.skip,a),revision:v.board.rev,repair:v.repair,
-       twoParts:v.duo?v.pairResult:undefined,
+       twoParts:v.duo?v.pairResult:undefined,readingPlan:v.duo?.plan?.result,
        alternative:v.theory?{...v.theory,parts:b.d.parts}:undefined,
        input:manual?{netlist:b.d.normalized,output:b.d.out,notes:v.saved,example:!!v.generated,
-          pairView:v.duo?pairSave(v):undefined,follow:v.follow?.result?v.follow.text:undefined}:undefined,
+          pairView:v.duo?{...pairSave(v),plan:v.duo.plan?{skip:[...new Set([...v.skip,...v.duo.plan.skip])],index:v.duo.plan.index}:undefined}:undefined,follow:v.follow?.result?v.follow.text:undefined}:undefined,
        comparison:v.follow?.result,
        gainBasis:manual?'Gain notes are relative to the declared source. Buffered pairs are scaled to that drive. Notes do not retain the original sample amplitudes.':undefined,
        origin:record?'timed record · '+reportedE(v.board).origin:e?'practice':v.generated?'example and notes':'unverified notes'}
     return {file:{filename:'benchguide-search.json',mime:'application/json',body:JSON.stringify(payload,null,2)+'\n'}}
  }else throw Error('Choose an available reading or comparison.')
- u.fxJump=op!=='trial'
+ u.fxJump=op!=='trial'&&op!=='curve'
 }

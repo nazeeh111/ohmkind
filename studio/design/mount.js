@@ -2,7 +2,7 @@ function attach(s,el,bridge,classic,callbacks){
  const u=fresh(s)
  const hash=(window.location?.hash||'').slice(1)
  const ids=new Map(presetsF.map(p=>['project-'+p[0],p[0]]))
- let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital','explain','pulse','parallel','mini','diagnose','scope','recheck','balance','dispute'].includes(hash)
+ let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital','explain','pulse','parallel','mini','diagnose','scope','recheck','balance','dispute','choose','copper'].includes(hash)
  let showing='',gesture=null,sceneFrame=0,clock=null,runningFrame=0,initial=null
  let returnFocus=null,lastFile=0,noticeTimer,painted=null,pointerClick=false,afterClick=0
  const lamps=bindLights(u,()=>visible,()=>immediate())
@@ -57,6 +57,8 @@ function attach(s,el,bridge,classic,callbacks){
  }
  function present(){
     const a=document.activeElement,key=focusId(a)
+    const paging=a?.closest?.('.fr-paging')
+    const arrow=paging?Array.from(paging.querySelectorAll('button')).indexOf(a):-1
     lamps.sync()
     const activeModal=showing
     if(showing==='monitor'&&u.modal!=='monitor')stream.stop()
@@ -104,7 +106,15 @@ function attach(s,el,bridge,classic,callbacks){
     if(u.modal==='tools')searchTools()
     if(showing)for(const child of all('.dg-head,.dg-split,.dg-foot'))child.inert=true
     if(showing!==activeModal){
-       if(showing)($('.hs-dialog')||$('.fx-advice')||$('.pu-lanes [aria-pressed="true"]')||$('.ar-choices [aria-pressed="true"]')||$('.im-drop button')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
+       const resume=$('[data-do="fx:resume"]')
+       if(showing==='diagnosis')u.fxJump=false
+       if(showing==='diagnosis'&&u.fxReturn){
+          const target=all('.fx-dialog button').find(b=>b.dataset.do===u.fxReturn)||$('.fx-advice')
+          u.fxReturn=null
+          target?.focus({preventScroll:true});target?.scrollIntoView({block:'nearest'})
+       }
+       else if(showing)($('.hs-dialog')||$('.fx-advice')||$('.pu-lanes [aria-pressed="true"]')||$('.ar-choices [aria-pressed="true"]')||$('.im-drop button')||$('.cp-intro button')||$('.sk-tools [aria-pressed="true"]')||$('.dg-modal [data-field]')||$('.dg-modal button'))?.focus({preventScroll:true})
+       else if(resume&&/^a\/fx:locate/.test(key?.key||''))resume.focus({preventScroll:true})
        else if(!focusBy(returnFocus))$('nav [aria-current]')?.focus({preventScroll:true})
     }else if(u.modal==='experiment'&&key?.key==='a/compare:separate'&&u.comparison?.separation){
        $('.cg-answer')?.focus({preventScroll:true})
@@ -112,11 +122,23 @@ function attach(s,el,bridge,classic,callbacks){
        $('.cg-find')?.focus({preventScroll:true})
     }else if(u.modal==='arrange'&&u.returnToMap){
        $('.ar-choices [aria-pressed="true"]')?.focus({preventScroll:true})
+    }else if(u.modal==='diagnosis'&&arrow>=0&&/^a\/fx:(pairPoint|curve):/.test(key?.key||'')){
+       const buttons=all('.fr-plot .fr-paging button')
+       const target=buttons[arrow]?.disabled?buttons[1-arrow]:buttons[arrow]
+       target?.focus({preventScroll:true})
+       target?.closest('.fr-plot')?.scrollIntoView({block:'nearest'})
     }else if(u.modal==='diagnosis'&&u.fxJump){
        const follow=currentLab(u)?.fx?.follow
        const index=follow?.returnRow
        const field=index!=null&&!follow?.result?$('[data-field="fr-'+index+'-level"]'):null
-       if(field){field.focus({preventScroll:true});field.scrollIntoView({block:'nearest'});follow.returnRow=null}
+       const notes=u.fxLine&&$('[data-field="fxNotes"]')
+       if(notes){
+          const lines=[...notes.value.matchAll(/^.*\S.*$/gm)]
+          const row=lines[u.fxLine-1]
+          notes.focus()
+          if(row){notes.setSelectionRange(row.index,row.index+row[0].length);notes.scrollTop=notes.scrollHeight*row.index/notes.value.length}
+          u.fxLine=0
+       }else if(field){field.focus({preventScroll:true});field.scrollIntoView({block:'nearest'});follow.returnRow=null}
        else ($('[data-field="fxAfter"]')||$('[data-field="tnRaw"]')||$('[data-field="fxNotes"]')||$('[data-field="fx-level"]')||$('.fx-advice'))?.focus({preventScroll:true})
        u.fxJump=false
     }else if(u.modal==='pulse'&&key?.key==='a/pulse:test'){
@@ -127,6 +149,10 @@ function attach(s,el,bridge,classic,callbacks){
        $('.dg-aside [data-field="request"],.dg-aside [data-do="hide-guide"]')?.focus({preventScroll:true})
     }else if(key){
        const current=focusBy(key)
+       if(!current&&u.modal==='diagnosis'&&/^a\/fx:(passPair|returnPoints)/.test(key.key)){
+          const point=$('[data-do="fx:takePair"]')||$('[data-do="fx:returnPoints"]')
+          point?.focus({preventScroll:true});point?.scrollIntoView({block:'nearest'})
+       }
        if(key.key.startsWith('a/lab:stripPick:')){
           const target=$('.sr-current[data-do]')||$('.sr-cell[data-do]')||$('[data-do="lab:strip"]')||$('[data-do="lab:inspect"]')
           target?.focus({preventScroll:true})
@@ -296,13 +322,17 @@ function attach(s,el,bridge,classic,callbacks){
           else if(v)announce(layoutName(v,a.index,a.options)+'. '+a.focus+' at '+
              pinsOf(labPart(a.q.core.w,a.focus+'.1')).map(k=>v.map[k]).join(' and ')+'. '+v.changed.length+' holes change.')
        }
+       else if(id.startsWith('cu:')&&u.view==='copper'){
+          const info=cuInfo(u)
+          announce(cuDescription(info)+(info.path?' '+info.path.mm+' millimeters of planned copper.':''))
+       }
        else if(id.startsWith('tone:')&&u.modal==='diagnosis'){
           const t=fxSession(u)?.tone
           announce(t?.error||(id==='tone:scale'?t?.equal?'Equal heights for timing.':'Shared voltage scale.':$('.fx-dialog .dg-scroll h2')?.textContent))
        }
        else if(id.startsWith('fx:')&&u.modal==='diagnosis'){
           const v=fxSession(u)
-          if(v)announce(v.duo?[$('.pr-panel h2')?.textContent,$('.pr-panel>.fx-near')?.textContent,$('.pr-panel .fr-title')?.textContent,$('.pr-panel .pr-summary')?.textContent].filter(Boolean).join(' '):id.startsWith('fx:curve:')?$('.fr-title')?.textContent:v.tone?$('.fx-dialog .dg-scroll h2')?.textContent:v.follow?v.follow.error||$('.fx-advice h2')?.textContent:v.theory?$('.fx-advice h2')?.textContent:v.edit?v.error||'Enter your saved reading.':fxAdvice(v).join(' '))
+          if(v)announce(v.duo?[$('.pr-panel h2')?.textContent,$('.pr-panel>.fx-near')?.textContent,$('.pr-panel .fr-title')?.textContent,$('.pr-panel .pr-summary')?.textContent,$('.rp-main h3')?.textContent,$('.rp-main .pr-test p')?.textContent].filter(Boolean).join(' '):id.startsWith('fx:curve:')?$('.fr-title')?.textContent:v.tone?$('.fx-dialog .dg-scroll h2')?.textContent:v.follow?v.follow.error||$('.fx-advice h2')?.textContent:v.theory?$('.fx-advice h2')?.textContent:v.edit?v.error||'Enter your saved reading.':fxAdvice(v).join(' '))
        }
        else if(id.startsWith('pulse:')&&u.modal==='pulse'){
           announce(id==='pulse:test'?'Stay-off test saved. '+(u.pulse.v.trips?'This design fails the test.':'This design passes the test.'):pulseSpoken(product(u).d,u.pulse.v))
@@ -369,7 +399,8 @@ function attach(s,el,bridge,classic,callbacks){
     if(!c||!visible||ev.button!==0||ev.isPrimary===false)return
     const [x,y]=uv(ev,c)
     const target=ev.target.closest('[data-aim]')?.dataset.aim
-    const hit=u.page==='Board'&&u.view!=='wires'?pickBG(s,x,y):null
+    const onCopper=u.page==='Board'&&u.view==='copper'
+    const hit=onCopper&&target?(target.startsWith('part:')?target.slice(5):null):u.page==='Board'&&u.view!=='wires'?pickBG(s,x,y):null
     const place=!!(hit&&u.canvas.flat&&!ev.shiftKey)
     gesture={x,y,px:x,py:y,id:ev.pointerId,c,aim:target,hit,place,pan:ev.shiftKey,moved:false}
     u.running=false
@@ -487,6 +518,16 @@ function attach(s,el,bridge,classic,callbacks){
  })
  el.addEventListener('input',ev=>{
     const t=ev.target,k=t.dataset.field,r=t.dataset.range
+    if(k==='rpSlide'&&u.modal==='diagnosis'){
+       const v=fxSession(u),m=v?.duo?.plan
+       if(!m||!Number.isInteger(+t.value)||+t.value<0||+t.value>1000)return
+       m.at=+t.value
+       const pos=readingCursor(v)
+       $('.rp-plot strong').textContent=pos.label
+       $('.rp-lines').style.setProperty('--mark',pos.at/10+'%')
+       all('.rp-row').forEach((e,i)=>e.classList.toggle('rp-hit',pos.match.includes(m.result.names[i])))
+       t.setAttribute('aria-valuetext',pos.description);return
+    }
     if(k?.startsWith('fr-')&&u.modal==='diagnosis'){followField(fxSession(u),k,t.value);return}
     if(k==='tnRaw'||k==='tnHz'){
        const p=fxSession(u)?.tone
@@ -591,7 +632,20 @@ function attach(s,el,bridge,classic,callbacks){
           const why=$('.ds-explain span')
           if(why)why.textContent='Why at '+pointNowF(f).ms+' ms?'
           t.setAttribute('aria-valuetext',r==='sample'?spokenScope(f):unitF(f.d.lanes[f.lane],Number(t.value)/1000))
+          if(r==='sample'&&u.view==='copper'&&u.page==='Board'&&u.cuPins.length)scene()
+          if(r==='sample'&&$('.cu-signal')){
+             const next=document.createElement('div')
+             next.innerHTML=cuScope(u,cuInfo(u))
+             for(const selector of ['.cu-signal b','.cu-signal>div:last-child span','.cu-trace svg']){
+                const from=next.querySelector(selector),to=$(selector)
+                if(from&&to)to.outerHTML=from.outerHTML
+             }
+             for(const slide of all('[data-range="sample"]')){
+                slide.value=f.at;slide.setAttribute('aria-valuetext',slide.closest('.cu-trace')?next.querySelector('input').getAttribute('aria-valuetext'):spokenScope(f))
+             }
+          }
           if(r!=='sample'){
+             t.style.setProperty('--amount',Number(t.value)/10+'%')
              const val=t.closest('.dg-slider')?.querySelector('.dg-between>em')
              if(val)val.textContent=unitF(f.d.lanes[f.lane],Number(t.value)/1000)
           }
@@ -769,7 +823,7 @@ function attach(s,el,bridge,classic,callbacks){
  }
  bridge.querySelector('button').onclick=resume
  function route(name,first=false){
-    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital','explain','pulse','parallel','mini','diagnose','scope','recheck','balance','dispute'].includes(name)&&!ids.has(name))return
+    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital','explain','pulse','parallel','mini','diagnose','scope','recheck','balance','dispute','choose','copper'].includes(name)&&!ids.has(name))return
     // Never take an action specified by arbitrary URL text. Changing tabs
     // cannot load a file, authorize a guide, or discard a physical record.
     if(!first){
@@ -790,8 +844,9 @@ function attach(s,el,bridge,classic,callbacks){
     if(name==='digital')traceAdjust(u,'project')
     if(name==='diagnose')fxAction(u,'demo')
     if(name==='recheck')fxAction(u,'recheck')
+    if(name==='copper')cuAction(u,'example','A')
     if(name==='balance')fxAction(u,'balance')
-    if(name==='dispute')fxAction(u,'dispute')
+    if(name==='dispute'||name==='choose')fxAction(u,name)
     if(name==='scope')toneAction(u,'desk')
     if(name==='parallel')splitAction(u,'example')
     if(name==='explain')followDecision(u,'open')

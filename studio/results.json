@@ -1,6 +1,6 @@
 {
   "application": "BenchGuide",
-  "sha256": "c7d9664164f21106f5da78d3f810f57a9ce24e3b0d836f121ef1476a8784d40c",
+  "sha256": "c4cbf1afe1cfbc0fb754529992017c985b3c47fc16f7fa131ebc37b3fac1380a",
   "hardware": false,
   "participants": 0,
   "evaluation": "Reuse of locked synthetic observations and simulated examples only.",
@@ -51,7 +51,7 @@
     ]
   },
   "replay": {
-    "program": "c7d9664164f21106f5da78d3f810f57a9ce24e3b0d836f121ef1476a8784d40c",
+    "program": "c4cbf1afe1cfbc0fb754529992017c985b3c47fc16f7fa131ebc37b3fac1380a",
     "source": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
     "synthetic": true,
     "participants": 0,
@@ -66,8 +66,8 @@
     "repairHistories": 84,
     "attempts": 96,
     "timing": "All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.",
-    "p50ms": 5.209,
-    "p95ms": 501.662
+    "p50ms": 2.679,
+    "p95ms": 502.068
   },
   "archive": {
     "archiveSHA256": "c2f39cd6d31943c5ca65d5e175b154b63332edbd799b08d0419bf7b4ca8087c0",
@@ -131,7 +131,7 @@
       "pulse.jpg": "3a395967b46c7dca59358f6d03724050fa2694c9",
       "signal.jpg": "431ce59e9f64a19926acef0082759f1c4256a3f2"
     },
-    "review": "Earlier public revisions were exercised at desktop and mobile widths, including 320 and 390 CSS pixels. The new checklist, conflict and tolerance views were tested through the compiled controls and data. Their final live rendering could not be checked when browser access was lost. No formal accessibility certification or user study.",
+    "review": "Public desktop and mobile inspections include the waveform reader, repair recheck and the earlier two-part exercises. The exact action counts come from automated interaction checks. These are separate from live browser inspection. No formal accessibility certification or user study.",
     "figure": {
       "file": "reading.svg",
       "source": "Synthetic trial 31 and a separate illustrative ninth reading",
@@ -293,8 +293,8 @@
     "physical": false
   },
   "startup": {
-    "coreBytes": 1998541,
-    "offlineBytes": 14798102,
+    "coreBytes": 1990280,
+    "offlineBytes": 14789841,
     "unchangedImages": 181,
     "requestedImages": 2
   },
@@ -330,7 +330,7 @@
     "physical": false
   },
   "interaction": {
-    "presses": 429,
+    "presses": 516,
     "announcements": 41,
     "widths": [
       320,
@@ -929,7 +929,7 @@
     "original": "25f19b4d98aa0ac6ef783aca51c4906a1b2895d5f34f6ed21ffd6ead0b845359",
     "participants": 0,
     "physical": false,
-    "program": "c7d9664164f21106f5da78d3f810f57a9ce24e3b0d836f121ef1476a8784d40c",
+    "program": "c4cbf1afe1cfbc0fb754529992017c985b3c47fc16f7fa131ebc37b3fac1380a",
     "scores": {
       "active": {
         "accuracy": 1.0,
@@ -1390,6 +1390,21 @@
       11
     ],
     "normalWarning": true,
+    "blockedLines": 4,
+    "plan": [
+      9,
+      4,
+      31,
+      36
+    ],
+    "planReplayed": true,
+    "reversibleReadings": [
+      92,
+      150,
+      220
+    ],
+    "returnToBoard": 2,
+    "staleReturnBlocked": true,
     "outsideByMask": [
       0,
       2,
@@ -1502,8 +1517,8 @@
     "rows": "ae8d4c543c8a9a6b50c12a0a5d24c3fed004a9cae94ababd301434408388e697"
   },
   "actions": {
-    "program": "c7d9664164f21106f5da78d3f810f57a9ce24e3b0d836f121ef1476a8784d40c",
-    "runner": "befc4730d4c7f6164eaa627ba1b1c5a53786da99c91b78bacf9c7479246aa3d8",
+    "program": "c4cbf1afe1cfbc0fb754529992017c985b3c47fc16f7fa131ebc37b3fac1380a",
+    "runner": "73c12c28562b21f36ce1717a798cf07d8fd6ded88f0db09235cb520a584b20ed",
     "input": "54141550a78a108d73ac1a27dcb7e01f32bf803525a25558cad4935869005c3e",
     "scope": "Node actions and markup. No DOM, browser or hardware.",
     "columns": [
@@ -1515,85 +1530,100 @@
     "hardware": false,
     "stats": {
       "home": {
-        "p50": 0.285,
-        "p95": 75.795,
-        "cpu95": 1.291,
+        "p50": 0.271,
+        "p95": 65.539,
+        "cpu95": 0.539,
         "target": 250,
         "met": true
       },
       "import": {
-        "p50": 5.992,
-        "p95": 652.86,
-        "cpu95": 8.568,
+        "p50": 4.836,
+        "p95": 239.401,
+        "cpu95": 8.544,
         "target": 250,
-        "met": false
+        "met": true
       },
       "place": {
-        "p50": 2.998,
-        "p95": 385.638,
-        "cpu95": 4.954,
+        "p50": 2.797,
+        "p95": 342.088,
+        "cpu95": 4.276,
         "target": 250,
         "met": false
       },
       "suggest": {
-        "p50": 17.02,
-        "p95": 852.313,
-        "cpu95": 14.279,
+        "p50": 12.203,
+        "p95": 768.581,
+        "cpu95": 19.78,
         "target": 1000,
         "met": true
       },
       "move": {
-        "p50": 4.238,
-        "p95": 654.313,
-        "cpu95": 5.693,
+        "p50": 4.707,
+        "p95": 361.94,
+        "cpu95": 7.549,
         "target": 250,
         "met": false
       },
       "locate": {
-        "p50": 5.748,
-        "p95": 565.236,
-        "cpu95": 8.208,
+        "p50": 7.839,
+        "p95": 533.523,
+        "cpu95": 13.561,
         "target": 250,
         "met": false
       },
       "checklist": {
-        "p50": 1.018,
-        "p95": 225.483,
-        "cpu95": 3.811,
+        "p50": 1.082,
+        "p95": 205.593,
+        "cpu95": 2.174,
         "target": 250,
         "met": true
       },
       "fit": {
-        "p50": 6.345,
-        "p95": 700.505,
-        "cpu95": 6.986,
+        "p50": 8.135,
+        "p95": 386.246,
+        "cpu95": 9.446,
         "target": 250,
         "met": false
       },
       "repeat": {
-        "p50": 1.653,
-        "p95": 409.977,
-        "cpu95": 3.927,
+        "p50": 1.999,
+        "p95": 199.056,
+        "cpu95": 2.945,
         "target": 250,
-        "met": false
+        "met": true
       },
       "compareCases": {
-        "p50": 735.413,
-        "p95": 1723.125,
-        "cpu95": 54.327,
+        "p50": 282.109,
+        "p95": 1066.464,
+        "cpu95": 33.399,
         "target": 1000,
         "met": false
       },
       "ninthReading": {
-        "p50": 37.328,
-        "p95": 862.77,
-        "cpu95": 18.725,
+        "p50": 75.363,
+        "p95": 760.286,
+        "cpu95": 16.614,
+        "target": 250,
+        "met": false
+      },
+      "plan": {
+        "p50": 303.172,
+        "p95": 1338.743,
+        "cpu95": 37.358,
+        "target": 1000,
+        "met": false
+      },
+      "replan": {
+        "p50": 40.818,
+        "p95": 782.71,
+        "cpu95": 18.191,
         "target": 250,
         "met": false
       }
     }
   },
   "timingFiles": {
+    "interface-times.json": "8819c638cd6bc6193813fd9f7219664c439fbd41d44e6b416df7d9c2bdbaca00",
     "tolerance-times.json": "f7223621839f1b3866cc185a9599e26b2e5df8a2daa3c04f74f1a7a160ea4e58",
     "pair-times.json": "e60ca963b712c3624f0b40a3e2a92dc8c3857abe08a9e3649692b2df22e64cfe",
     "action-times.json": "9575a85acd88694dfeedd8dca6a9936278172f5b7c066cb57bca65b414074b61"
@@ -1634,5 +1664,83 @@
     "participants": 0,
     "ngspice": "47",
     "rows": "266079077862b65571ba97acb8c4730a1a0c6e2b70466199ab52c82c2e284453"
+  },
+  "copper": {
+    "boards": 8,
+    "combinations": 1184,
+    "runs": 2088,
+    "renderings": 72,
+    "peakDifferenceV": 0.35545540694349476,
+    "layersSeparated": true,
+    "expiry": true,
+    "physical": false,
+    "hardwarePermit": false
+  },
+  "reading": {
+    "count": 24,
+    "changed": 18,
+    "controls": 6,
+    "arms": {
+      "fixed": {
+        "retained": 15,
+        "unique": 3,
+        "controls": 5,
+        "wrongUnique": 0,
+        "misses": [
+          3,
+          4,
+          10,
+          12
+        ],
+        "ambiguous": 17,
+        "noAnswer": 4,
+        "answered": 20,
+        "partChecks": 0,
+        "observations": 72
+      },
+      "signals": {
+        "retained": 18,
+        "unique": 5,
+        "controls": 6,
+        "wrongUnique": 0,
+        "misses": [],
+        "ambiguous": 19,
+        "noAnswer": 0,
+        "answered": 24,
+        "partChecks": 0,
+        "observations": 56
+      },
+      "extended": {
+        "retained": 18,
+        "unique": 9,
+        "controls": 6,
+        "wrongUnique": 0,
+        "misses": [],
+        "ambiguous": 15,
+        "noAnswer": 0,
+        "answered": 24,
+        "partChecks": 12,
+        "observations": 68
+      }
+    },
+    "checked": 139,
+    "invalid": 0,
+    "first": {
+      "count": 24,
+      "target": 1000,
+      "elapsed95": 6836.827,
+      "cpu95": 212.706
+    },
+    "later": {
+      "count": 44,
+      "target": 250,
+      "elapsed95": 4354.805,
+      "cpu95": 167.193
+    },
+    "participants": 0,
+    "hardwarePermit": false,
+    "physical": false,
+    "ngspice": "47",
+    "rows": "677daa90e6c7f85705cc945ca14b21ebf9751b6b11350b0847af5714e52a26a8"
   }
 }

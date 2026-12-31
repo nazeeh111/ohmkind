@@ -20,7 +20,20 @@ On the [project table](https://nazeeh111.github.io/ohmkind/#start), choose **Wat
 
 For your own device, try “A fan when the room gets above 28 °C”. Review the proposed input, output and rule before applying them. The local guide recognizes one or two sensors and one output. You can also start with a drawing or file. Use **Designer** to skip the examples.
 
+## Trace two pads
+
+[Open the copper view](https://nazeeh111.github.io/ohmkind/#copper) or choose **Trace a PCB** on the start screen. This is a planned two-layer filter card. The connectors represent the sensor inputs and outputs to the controller.
+
+1. Start at J1.1 and finish at J2.1. The path passes through R1. The highlighted copper is 13.97 mm long, excluding the resistor itself. Select **Find peak**. At that sample the first pad is about 580 mV, the second about 224.5 mV. Reverse the two points and the difference changes sign.
+2. Choose **Clear** and select J1.2 and J4.2. Both are returns on GND. The modeled difference is zero. Choose **Front** to hide the return path, then **Both** to bring it back. All layers are viewed from above.
+3. Pick any other two gold pads, or use the **First pad** and **Second pad** selectors under **Paths**. On a phone, tap the pad names under the board to see the inspector. Use **Schematic** or **3D board** to follow the selected points across views. **Back to copper** returns to the same path.
+4. Drag a component body to propose a placement change. The old layout stays active until you accept the preview. A revision clears the old path. Recheck routing and timing before exporting a draft.
+
+The local Guide accepts commands such as `trace J1.1 to J2.1` or `probe across C1`. They change the simulated view only. The display chooses a path with the fewest passive components and then the shortest drawn copper. Its voltage comes from the two simulated nodes. It cannot establish current flow, real continuity, contact or a safe probing setup.
+
 ## Which measurement will help?
+
+[Open the planner](https://nazeeh111.github.io/ohmkind/#choose) or choose **Signal mystery → Plan a test**. Explore possible values with the slider. **Reveal saved reading** uses the actual sample from this simulated case. Choose **Use all 8 saved signals** to compare the remaining two explanations. [See why the second suggestion can change](DIAGNOSIS.md#choosing-across-many-explanations).
 
 On the start screen choose **Signal mystery** and then **100 Hz wave**. The simulated output drops from the expected 714 mV to 432 mV. Choose **Solve the mystery** or [open it here](https://nazeeh111.github.io/ohmkind/#diagnose). One part in a two-stage filter has changed. Is it R1, C1 or C2? Try a replacement before looking at the next clue. The result will tell you which tests still fail. Choose **Reveal reading** to see what happens in the middle of the filter.
 
@@ -34,7 +47,7 @@ For raw timed surveys, the [offline replay](CLI.md#replay-a-before-and-after-sdk
 
 [Try two wrong parts](https://nazeeh111.github.io/ohmkind/#balance). A larger resistor slows charging. A smaller capacitor speeds it up. In this example their combined effect hides both mistakes at the tested points. Select **R1**, then **C1**. Each restores just the indicated value in the simulation. **Both** restores the original pair. **Neither** returns to the proposed pair.
 
-For a case where another reading helps, choose **Try a two-stage case** or [open trial 31](https://nazeeh111.github.io/ohmkind/#dispute). Compare the two ranges for C47. Select **Try 92 nF for C47**. The extra reading is an illustration, independent of the original score. To test a different observation, choose **Enter a saved reading**. The form starts at the suggested point. You can review and edit each line without deleting the original board or a timed recording.
+For a case where another reading helps, choose **Try a two-stage case** or [open trial 31](https://nazeeh111.github.io/ohmkind/#dispute). Compare the two ranges for C47. Select **Try 92 nF for C47**. Return with **Back to 8 readings** and try **220 nF** to explore the other outcome. The extra reading is an illustration, independent of the original score. To test a different observation, choose **Enter a saved reading**. The form starts at the suggested point. You can review and edit each line without deleting the original board or a timed recording.
 
 A possible pair can coexist with a healthy board. Look for **No fault is required** before interpreting a proposed change. A part measured near its tolerance limit may differ from its marking without being wrong. [Two examples where this mattered](DIAGNOSIS.md#when-the-measured-value-differs-from-the-marking).
 

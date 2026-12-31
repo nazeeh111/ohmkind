@@ -43,6 +43,16 @@ The test generates sample pairs with different DC offsets. It changes the series
 
 The voltage receiver attenuates the reference by the reciprocal of the magnitude of `1 + Rs/Rin + j 2πf Rs Cin`. In this expression `j` represents a quarter turn in the complex plane, `f` is the frequency, `Rs` is the series resistance and `Rin` and `Cin` are the receiver input resistance and capacitance. Multiplying the measured reference peak by this magnitude estimates the source peak. The comparison uses gain relative to that source and scales the result to the declared design drive. Independent clock verification, gain calibration and the physical receiver are still required to justify this conversion outside simulation.
 
+### From a pad to its signal
+
+I revisited the [Cuprio robot board](https://cuprio.dev/app/preview/routing?board=robot) beside the earlier BenchGuide editor. Cuprio makes layer controls and the current stage visible around the drawing. The old BenchGuide overlay could obscure a label, and the sidebar described an unrelated timing issue while the user examined copper. The new [pad tracer](README.md#trace-two-pads) puts the route, component boundaries and model voltages together. Both pins remain visible in the schematic and 3D views. The [cross-check](checks/copper.cjs) uses all-pairs distances on split drawing segments to check the production grid search, including crossings on opposite layers.
+
+### Choosing a small set of observations
+
+[Gao and coauthors](https://onlinelibrary.wiley.com/doi/10.1155/2014/259430) examine how tolerances and dependencies between test points affect analog fault diagnosis. [Tadeusiewicz and Hałgas](https://link.springer.com/article/10.1007/s10836-017-5650-4) study the choice of sources and measurement nodes for multiple deviations in linear circuits. BenchGuide keeps the source fixed and asks a narrower question. Among the points that pass the receiver model, which one or two distinguish the most pairs of displayed alternatives? Each comparison gets at most one count even when both points separate it. No independence assumption or likelihood is needed.
+
+The [frozen evaluation](READING.md) tested this on six unfamiliar designs. In the extended arm the second suggestion changed or disappeared after seeing the first result in 20 of 24 cases. This supports showing the second check as provisional. [Outcomes and limitations](DIAGNOSIS.md#how-did-it-do-on-new-designs) include the four fixed-sweep abstentions on a single design and the elapsed-time misses.
+
 ### When a second explanation fits
 
 [Trial 31](DIAGNOSIS.md#two-changed-values) showed why the interface separates a conditional diagnosis from a proposed counterexample. The first search left one resistor. Keeping the topology fixed and varying two passives produced another set of values explaining the same signals. The entry point for this exercise is [the ninth reading](https://nazeeh111.github.io/ohmkind/#dispute). The [scored case data](pair-rows.json) contain only the original eight readings for this example.

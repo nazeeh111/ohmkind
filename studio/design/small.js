@@ -27,6 +27,7 @@ function smallPatch(u){
   </div></div>`
 }
 function smallDiagram(u,w,h){
+ const active=cuInfo(u).path?.nets||[u.focusNet]
  const f=product(u),q=pointNowF(f),g=new Canvas(w),count=f.d.lanes.length
  const scale=Math.min((w-10)/348,(h-10)/(count*183))*(u.schematicZoom||1)
  g.add(`<g transform="translate(${w/2+u.shift[0]} ${h/2+u.shift[1]}) scale(${scale}) translate(-174 ${-count*91.5})">`)
@@ -36,7 +37,7 @@ function smallDiagram(u,w,h){
     const wire=(name,path)=>{
        group(g,'net:'+name)
        g.path(path,'transparent',21)
-       g.path(path,u.focusNet===name?orange:name==='GND'?'#8495a5':c,u.focusNet===name?3.3:2.2)
+       g.path(path,active.includes(name)?orange:name==='GND'?'#8495a5':c,active.includes(name)?3.3:2.2)
        endE(g)
     }
     g.mid(174,13,t+' · '+inputName(f.d,i),14,c,650)

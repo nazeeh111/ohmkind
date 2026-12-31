@@ -337,6 +337,26 @@ try {
     assert.equal(result.status,'isolated')
     assert.equal(result.candidates[0].ref,'R17')
     assert.equal(result.twoParts.examples[0].comparison.part,'C47')
+    assert.equal(result.twoParts.plan.separated,1)
+    assert(!result.twoParts.plan.hardwarePermit)
+    const start=fs.readFileSync(path.join(home,'ladder.txt'),'utf8').split('\n')[1]
+    const plan=json(0,[...args.slice(0,6),'-','--two-parts'],start).twoParts.plan
+    assert.equal(plan.total,36)
+    assert.equal(plan.separated,31)
+    assert.equal(plan.steps[0].node,'link')
+    assert.equal(plan.steps[0].hz,3000)
+    const output=inside('plan.json')
+    const blocked=json(0,[...args.slice(0,6),'-','--two-parts','--skip','net/link','--out',output],start).twoParts.plan
+    assert(blocked.steps.every(t=>t.node!=='link'))
+    const revisit=dock.fresh(api.start())
+    dock.importData(revisit,fs.readFileSync(output,'utf8'),'plan.json')
+    dock.action(revisit,'confirm-file')
+    assert.deepEqual(dock.fxSession(revisit).duo.plan.result,blocked)
+    dock.action(revisit,'fx:onePair')
+    dock.render(revisit)
+    assert.notEqual(dock.fxSession(revisit).duo.proposal?.node,'link')
+    dock.action(revisit,'fx:overview')
+    assert.deepEqual(dock.fxSession(revisit).duo.plan.result,blocked)
     const user=dock.fresh(api.start())
     dock.importData(user,fs.readFileSync(trial,'utf8'),'case.json')
     dock.action(user,'confirm-file')
@@ -378,7 +398,7 @@ try {
   })
 } finally {
   for (const name of ['design.json', 'edited.json', 'forged.json', 'draft.zip', 'link', 'blocked.zip',
-    'partial.json', 'absent', 'x', 'y', 'pulse.csv', 'layout.json', 'rejected.json', 'initial.txt', 'repeat.json', 'bad-pair.json', 'pair-view.json']) {
+    'partial.json', 'absent', 'x', 'y', 'pulse.csv', 'layout.json', 'rejected.json', 'initial.txt', 'repeat.json', 'bad-pair.json', 'pair-view.json', 'plan.json']) {
     try { fs.unlinkSync(inside(name)) } catch (e) { if (e.code !== 'ENOENT') throw e }
   }
 }

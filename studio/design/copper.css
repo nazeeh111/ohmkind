@@ -1,0 +1,151 @@
+/* A path view shares the part geometry, time cursor and selected net. */
+.bdg .cu-work .dg-viewport{
+ background-color:#11191f;
+ background-image:radial-gradient(#9db3c22e .82px,transparent .94px),radial-gradient(ellipse at center,#202e39,#10171c 90%);
+ background-size:18px 18px,auto
+}
+.cu-work .dg-figure text{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.cu-work .dg-art{bottom:50px}
+.cu-work .dg-float-left>span{max-width:25vw;text-wrap:balance}
+.cu-work .dg-art svg [data-aim]:hover{filter:brightness(1.36)}
+.bdg .cu-work .dg-layers .dg-b{min-height:33px;padding-inline:12px}
+.bdg .cu-work .dg-layers .dg-b:before,.cu-steps i,.cu-net i{content:"";width:9px;height:9px;flex:none;border-radius:50%;background:#7c9198}
+.bdg .cu-work .dg-layers .dg-b[data-do="layer:front"]:before,.cu-steps .cu-front,.cu-net .cu-front{background:#ff9b70}
+.bdg .cu-work .dg-layers .dg-b[data-do="layer:back"]:before,.cu-steps .cu-back,.cu-net .cu-back{background:#80b9ff}
+.bdg .cu-work .dg-layers .dg-b[data-do="layer:both"]:before,.cu-net .cu-both{background:linear-gradient(140deg,#ff9b70 49%,#80b9ff 51%)}
+.cu-bar,.cu-return{display:flex;align-items:center;gap:12px;min-height:48px;border-top:1px solid var(--edge);padding:6px 13px;background:#182026}
+.cu-return{justify-content:center}
+.cu-bar b,.cu-return b,.cu-board-size{font:500 13px/1.35 ui-monospace,monospace;color:#b8cbcc}
+.cu-bar b{color:var(--mint)}
+.cu-bar .dg-actions{gap:4px}
+.cu-bar .dg-actions .dg-b{min-height:32px}
+.cu-work .dg-scopebar [data-do="plot"]{display:none}
+.cu-inspect{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0}
+.cu-inspect section{padding:17px 18px 20px;border-bottom:1px solid #344047}
+.cu-inspect section:last-child{border:0}
+.cu-inspect :is(.cu-head,.cu-pair,.cu-total,.cu-signal>div,.cu-steps>div){display:flex;align-items:center;gap:7px;justify-content:space-between}
+.bdg .cu-inspect h3{font-size:16px;letter-spacing:-.02em;margin:0;color:#f0f5f3}
+.bdg .cu-inspect p,.bdg .cu-inspect small{font-size:13.5px;line-height:1.48;color:#c0cfd2;margin:8px 0 13px;overflow-wrap:anywhere}
+.bdg .cu-inspect small{display:block;margin:14px 0 0;color:#a8b9bf;font-size:13px}
+.cu-inspect .cu-head>span,.cu-steps div span{font-size:12.5px;color:#b3c4ca;white-space:nowrap}
+.cu-inspect .dg-actions{gap:6px;margin-top:10px}
+.cu-inspect .dg-actions .dg-b{flex:auto;font-size:13px;min-height:37px}
+.cu-pair{margin:10px 0;flex-wrap:wrap}
+.cu-pad{position:relative;flex:1 0 32%;display:block}
+.cu-pad b{position:absolute;display:grid;place-items:center;left:9px;top:10px;width:19px;height:19px;background:#a1ffcf;color:#0c2921;border-radius:50%;font-size:12px;pointer-events:none}
+.cu-pad:nth-child(2) b{background:#ffd080}
+.bdg .cu-pad select{display:block;font:550 13px/1.3 ui-monospace,monospace;padding:9px 16px 9px 34px;width:100%;max-width:100%;height:39px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background-color:#11191d;color:#e3ecea}
+.cu-hidden{background:#3a3025;color:#ffdba1;border-radius:9px;padding:10px 12px;margin:9px 0 12px}
+.cu-hidden .dg-b{margin-top:7px}
+.cu-inspect .cu-steps{display:flex;flex-direction:column;align-items:stretch;font-size:13px;margin:10px 0}
+.cu-inspect .cu-steps>div{position:relative;justify-content:flex-start;padding:8px 10px;font-family:ui-monospace,monospace}
+.cu-steps div span{margin-left:auto;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.cu-inspect .cu-steps .dg-b{color:#f8ddad;justify-content:flex-start;margin:2px 0;width:100%;min-height:37px}
+.cu-steps .dg-i{margin-right:3px;color:#f5b773}
+.cu-total{border-top:1px solid var(--edge);padding:10px 4px 0;margin:6px 0 14px;color:var(--pale);font-size:13px}
+.cu-total b{color:#e2ede9}
+.cu-steps .dg-b:after{content:"›";font-size:17px;line-height:1;color:#9eb1b5;margin-left:auto}
+.cu-signal{border:1px solid var(--edge);padding:11px 12px 2px;background:#101a1f;border-radius:11px;overflow:hidden}
+.cu-signal span{font-size:12px;line-height:1.4;color:#beccd2}
+.cu-signal b{font:590 14px/1.4 ui-monospace,monospace;color:#9ce8c9}
+.cu-trace{height:72px;position:relative;margin:8px 0 0}
+.cu-trace svg{width:100%;height:100%;overflow:visible}
+.bdg .cu-trace input{position:absolute;inset:0;cursor:col-resize;opacity:.001;width:100%;height:100%;margin:0}
+.bdg .cu-trace:focus-within{outline:2px solid var(--mint);outline-offset:2px}
+.cu-inspect .cu-signal .dg-b{font-size:12px;color:#a4ebd2;padding-right:1px;min-height:35px}
+.cu-netlist{margin:10px -5px 0}
+.bdg .cu-net{display:grid;grid-template-columns:12px 1fr auto 86px;gap:7px;width:100%;align-items:center;min-height:38px;padding:7px 9px;border:1px solid transparent;color:var(--pale);border-radius:8px}
+.cu-net b{font:560 13px/1.4 ui-monospace,monospace;letter-spacing:.02em}
+.cu-net span{font-size:12.5px;color:#aec1c7;text-align:right}
+.cu-net.cu-included b{color:#94efc6}
+.bdg .cu-net:hover{background:#253138}
+.bdg .cu-net[aria-pressed=true]{border-color:#446559;background:#203931;color:#aff2d2}
+@media(max-width:1210px){
+ .bdg .dg-aside-head:has([data-do="panel:paths"]) .dg-b:not(.dg-mini){font-size:13px;padding-inline:7px;gap:4px}
+ .cu-work .dg-float-left>span{display:none}
+}
+@media(min-width:961px) and (max-width:1340px){
+ .bdg .dg-aside-head:has([data-do="panel:paths"]) .dg-b:not(.dg-mini) svg{display:none}
+}
+@media(max-width:960px){
+ .cu-bar .dg-actions .dg-b,.cu-bar>.dg-b{min-height:37px}
+ .cu-inspect .dg-b,.cu-netlist .cu-net{min-height:42px}
+}
+@media(max-width:640px){
+ .cu-board-size{display:none}
+ .cu-work .dg-float{inset:auto 7px 7px}
+ .bdg .cu-work .dg-layers .dg-b{font-size:12px;gap:5px;padding-inline:6px}
+ .cu-bar{gap:4px;padding:6px}
+ .cu-bar b,.cu-bar .dg-actions .dg-b,.cu-bar>.dg-b{font-size:12px}
+ .cu-bar .dg-b{padding:5px 7px}
+ .cu-work .dg-art{bottom:52px}
+ .bdg .cu-work .dg-zoom .dg-mini{width:29px;height:33px}
+}
+@media(max-width:430px){
+ .bdg .dg-aside-head:has([data-do="panel:paths"]) .dg-b:not(.dg-mini) svg,.cu-bar>.dg-b .dg-i{display:none}
+ .bdg .cu-work .dg-layers .dg-b:before{width:7px;height:7px}
+ .cu-bar .dg-actions{gap:1px}
+ .cu-bar .dg-actions .dg-b{padding-inline:5px}
+ .cu-bar .dg-actions .dg-b:not(.dg-mini) svg{display:none}
+}
+@media(max-width:370px){
+ .bdg .cu-work .dg-layers .dg-b{padding-inline:5px;font-size:12px;gap:2px}
+ .bdg .cu-work .dg-zoom .dg-mini{width:27px}
+ .cu-work .dg-zoom{padding:1px}
+ .cu-bar b{display:none}
+ .cu-inspect section{padding-inline:13px}
+}
+@media(forced-colors:active){
+ .cu-inspect .cu-pad b,.cu-net i{border:1px solid ButtonText}
+ .cu-net[aria-pressed=true]{outline:2px solid Highlight}
+}
+/* The guide starts with the current project. Actual messages take over
+   only once the user submits a request. */
+.wg-card{display:flex;flex-direction:column;gap:18px}
+.bdg .wg-goal{display:flex;align-items:stretch;flex-direction:column;gap:8px;text-align:left;font-size:14px;font-weight:470;line-height:1.48;color:#dfeae7;padding:0 0 16px;border-radius:0;border-bottom:1px solid #344349}
+.bdg .wg-goal span{display:flex;align-items:center;gap:7px;font-size:13px;color:#9adfc4;font-weight:600}
+.wg-goal .dg-i:last-child{color:#a5beb7;margin-left:auto}
+.bdg .wg-goal:hover,.bdg .wg-goal:hover span{color:white}
+.bdg .wg-help h3{font-size:15px;color:#ecf4f3;letter-spacing:-.018em;margin:0 0 5px}
+.bdg .wg-help p{font-size:14px;line-height:1.5;color:#c0ced2;margin:0}
+.wg-help .dg-actions{margin-top:12px}
+.wg-help .dg-actions .dg-b{flex:auto;min-height:38px;padding-inline:9px}
+.bdg .wg-gap{display:block;width:100%;margin-top:12px;background:#111b21;border:1px solid #38474b;padding:13px 14px;border-radius:12px;color:#ffcb87;text-align:left}
+.bdg .wg-gap:hover{border-color:#91b5b0;background:#172529}
+.wg-gap>span{display:flex;gap:6px;justify-content:space-between;align-items:center}
+.wg-gap strong{font-size:13px;font-weight:580}
+.wg-gap small{font:480 12px/1.4 ui-monospace,monospace;color:#b6c4c8}
+.wg-gap>svg{width:100%;margin:7px 0 1px;display:block}
+.wg-gap>span:last-child{padding-left:22%}
+.wg-paths{display:grid;margin-top:8px;gap:5px}
+.bdg .wg-paths button{display:grid;grid-template-columns:22px minmax(0,1fr) 16px auto 15px;width:100%;align-items:center;background:#212d33;border:1px solid #314046;padding:9px 10px;font-size:14px;line-height:1.28}
+.wg-paths button i{font:650 13px ui-monospace,monospace}
+.wg-paths button b{font:520 12.5px/1.4 ui-monospace,monospace;color:#bdd0d5}
+.wg-paths button svg{color:#a2b6bc}
+.bdg .wg-paths button:hover{background:#283d40;border-color:#60877f}
+.bdg .wg-board{align-self:flex-start;padding:2px;font-size:13px}
+.bdg .wg-draft{position:relative}
+.wg-draft>span{position:absolute;top:9px;left:9px;display:block;color:#233b35;background:#fbfdfaf2;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:570;box-shadow:0 1px 3px #1c292233}
+.bdg .dg-ref .dg-i{color:var(--item)}
+.bdg .dg-ref b{color:#ddede7}
+.bdg .dg-slider input[type=range]{appearance:none;background:transparent;height:32px;padding:0;border:0;margin:0;cursor:pointer}
+.dg-slider input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to right,var(--range) var(--amount),#394952 var(--amount))}
+.dg-slider input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--range);border:2px solid #1e292d;border-radius:50%;height:19px;width:19px;margin-top:-6.5px;box-shadow:0 0 0 1px var(--range)}
+.dg-slider input[type=range]::-moz-range-track{height:6px;background:#394952;border-radius:6px}
+.dg-slider input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--range)}
+.dg-slider input[type=range]::-moz-range-thumb{border:2px solid #1e292d;border-radius:50%;width:17px;height:17px;background:var(--range);box-shadow:0 0 0 1px var(--range)}
+.bdg .wg-lock{display:flex;align-items:center;gap:9px;color:#c2d4d9}
+.bdg .wg-caution{border-inline-start:2px solid #dba566;color:#dccfbd;padding-left:12px;margin:18px 0}
+.bdg .wg-caution b{color:#ffce90}
+@media(min-width:961px) and (max-height:790px){
+ .wg-card{gap:14px}
+ .bdg .wg-goal{font-size:13.5px;padding-bottom:11px;gap:5px}
+ .bdg .wg-gap{padding:9px 12px}
+ .wg-gap>svg{height:56px}
+ .bdg .wg-paths button{padding-block:7px}
+ .bdg .dg-aside .dg-ask{padding:6px 12px 12px}
+}
+@media(forced-colors:active){
+ .bdg .dg-slider input[type=range]{appearance:auto}
+ .bdg .wg-paths button,.bdg .wg-gap{border-color:ButtonText}
+}

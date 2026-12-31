@@ -81,7 +81,17 @@ node studio/cli.cjs isolate --circuit "$d/ladder.cir" --node ear \
 
 Open `second.json` with **Open file**. The reader reruns both analyses. It restores the requested pair, signal and simulated replacement choice where they still apply, ignoring the saved outcomes. No original sample files are embedded.
 
-* `status` and `candidates` retain the one-change result. `twoParts.examples` contains concrete alternatives, one per pair at most. Each example uses SI units. Review `comparison` for a point and two disjoint predicted intervals, `aim` and `other`. Signal levels are in volts, capacitor values in farads, inductors in henries and resistors in ohms. `null` means no qualifying comparison was found.
+For an open-ended comparison, start with one line from the same case. Use a fresh output path. The CLI refuses to overwrite existing files.
+
+```sh
+sed -n '2p' "$d/ladder.txt" | node studio/cli.cjs isolate \
+  --circuit "$d/ladder.cir" --node ear --readings - --two-parts --out plan.json --json
+```
+
+With more than two explanations, open `plan.json` to see the interactive bands. `twoParts.plan.names` lists the rows. Each entry in `steps` has its `ranges` in that order, `apart` as zero-based index pairs and `worst` as the maximum number of overlapping ranges. `separated` counts distinct pairs across both checks. Recompute after each new observation.
+
+* When the receiver cannot support a reading, `status` is `review`. Inspect `review.line`, `review.point`, `review.why` and `review.detail`. The original notes remain available. The reader withholds the single-change candidates and next check.
+* Otherwise, `status` and `candidates` retain the one-change result. `twoParts.examples` contains concrete alternatives, one per pair at most. Each example uses SI units. Review `comparison` for a point and two disjoint predicted intervals, `aim` and `other`. Signal levels are in volts, capacitor values in farads, inductors in henries and resistors in ohms. `null` means no qualifying comparison was found.
 * `twoParts.conflict.lines` identifies a conflicting subset for one changed value. `revisit` identifies rows whose removal individually restores at least one possibility. Blank lines do not count. Nothing is removed from your project.
 * Use `--skip part/C47` or `--skip net/link` to request other available points in the report. A saved project always reassesses availability. Use `--two-parts` on one group of unverified notes. It cannot be combined with `--after`, `--after-wave`, a recorded inspection or the sweep option.
 * A zero process exit here means the example search completed. If `twoParts.normalAllowed` is true, a circuit within tolerance still fits. `neighbors` records any value inside both the normal tolerance and an independent reading interval that excluded the exact marking. The same neighbor value is used across the example. An empty set does not rule out a second changed part. Do not authorize a repair or power based on this search.

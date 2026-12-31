@@ -181,6 +181,7 @@ function pickLine(g,x,y,label,value,tx,ty,tint,id){
  endE(g)
 }
 function renderScene(u,w=920,h=480){
+ if(u.view==='copper')return cuDrawing(u,w,h)
  const f=product(u),b=boardForF(f),g=new Canvas(w),q=pointNowF(f)
  const system=u.view==='system',flat=u.view==='copper'
  const v=system?u.narrow&&!u.orbited?{...u.pose,yaw:-60,tilt:58}:u.pose:f.view
@@ -238,12 +239,13 @@ function renderScene(u,w=920,h=480){
     m=cameraBG(b,v,{x:box.x+10,y:box.y+10,w:box.w-20,h:box.h-20},f,mode)
     boardBG(g,u.s,box,{camera:m,mode})
  }
- if(u.focusNet&&u.view!=='case'){
+ const marked=cuInfo(u).path?.nets||[u.focusNet]
+ if((u.focusNet||u.cuPins?.length)&&u.view!=='case'){
     m.plane(g,.07)
-    for(const t of b.tracks.filter(v=>v.net===u.focusNet&&(!flat||mode==='copper'||(mode==='front'?!v.side:v.side)))){
+    for(const t of b.tracks.filter(v=>marked.includes(v.net)&&(!flat||mode==='copper'||(mode==='front'?!v.side:v.side)))){
        g.line(t.x1,t.y1,t.x2,t.y2,orange,.53)
     }
-    for(const p of b.pads.filter(p=>p.net===u.focusNet))g.circle(p.x,p.y,1.91,'none',orange,.44)
+    for(const p of b.pads.filter(p=>marked.includes(p.net)))g.circle(p.x,p.y,1.91,'none',orange,.44)
     endE(g)
  }
  u.canvas={w,h,k:m.k,flat,points:u.s.sceneRegion.refs}

@@ -49,6 +49,37 @@ The gain is −6 dB relative to the fixed input at 100 Hz. The output lags by 58
 
 Use one entry per signal point and frequency, or per part. Use up to 32 entries, including up to eight custom frequencies between 1 Hz and 10 kHz. Use the point names and part identifiers displayed in the editor. The plan supports one ideal grounded input above 0 V and up to 2 V, with up to six R, L, C or ideal controlled voltage source elements. The search changes a single passive value. Gain-stage tolerance is included. Nonlinear elements, model substitutions and unknown active behavior need separate analysis.
 
+## Choosing across many explanations
+
+[Try the planner](https://nazeeh111.github.io/ohmkind/#choose) · [Read the test plan](READING.md) · [Inspect all decisions and samples](reading-rows.json)
+
+Start with the 100 Hz output of the two-stage filter from trial 31. This is the second line of [the eight saved observations](examples/recheck/ladder.txt). One voltage leaves nine explanations. Three describe a single altered part and six are examples with two changes.
+
+1. Compare the bands for the point between the two stages, named **link**. No more than four of the nine displayed bands overlap at any value. Drag the marker to find out which ones. The marker never adds a reading.
+2. The 3 kHz point separates 22 of the 36 possible pairings. Pair it with the proposed independent R17 check and 31 pairings have separate ranges in at least one check. This is a count of distinctions in the displayed model, not a probability of being right.
+3. Choose **Reveal saved reading**. The recorded 505.9 mV amplitude and −54.66° phase leave four explanations. All include R17. The remaining alternatives imply different values for R17. The second check was only a proposal and gets recalculated.
+4. Choose **Use all 8 saved signals**. The exercise now has two explanations. Compare the 92 nF and 220 nF outcomes with **Back to 8 readings** between them. These two extra teaching values are outside the scored data.
+
+For your own saved notes, select **Plan next readings**. The app considers both searches together. The two selectors switch between the proposed first check and a possible follow-up. **Point unavailable** excludes a whole signal node at every frequency. **No part reading** excludes that component. **Restore points** brings those options back. Choose **Save plan** to keep your unverified input and reopen it later. The reader recomputes the comparisons from the circuit and observations. It ignores any saved claims about fit or permission to power.
+
+Each row covers one complete single-change family or one concrete two-part example. For AC signals, the map shows amplitude only. The actual search also uses phase. A value outside a two-part band can still be explained by a different combination of values for the same parts. A result inside a range is a reason to keep looking. The planner makes no electrical measurements.
+
+### How did it do on new designs?
+
+We fixed the [protocol](READING.md), [generator and search identities](reading-freeze.json) before scoring. The reader received intended netlists and only the observations so far. Each of six new circuit designs had two double changes, one single change and one control. Each strategy started with the same output at 100 Hz and had room for two more observations. Every row refers to the same 24 simulated cases.
+
+| Strategy | Changed cases retained / 18 | Correct and unique / 18 | Ordinary control retained / 6 | Ambiguous / 24 | No answer | Total observations |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fixed 1 kHz and 3 kHz output | 15 | 3 | 5 | 17 | 4 | 72 |
+| Adaptive voltage only | 18 | 5 | 6 | 19 | 0 | 56 |
+| Adaptive with at most one part value | 18 | 9 | 6 | 15 | 0 | 68 |
+
+No strategy made a wrong unique call. All four fixed-schedule abstentions came from the same twin-T circuit. The reference range at 1 kHz reaches below the 1 mV signal threshold. The planner could use another node. This one circuit accounts for the entire retention difference. In the interface, **Review this line** selects a questionable observation and leaves the text intact.
+
+The last strategy used 12 independent part values. Its nine unique answers included eight of 12 double changes and one of six single changes. All six controls also admitted changed-value explanations. Across 24 initial two-check plans, the second suggestion changed after the first result in 16 cases and disappeared in four. It stayed the same in four. An independent ngspice replay checked all 139 final two-part examples against their notes. None exceeded the protocol limits. Counts are across strategies and include repeat examples.
+
+The two elapsed-time targets were missed on the shared host. At the 95th percentile, the extended search took 6,836.8 ms elapsed and 212.7 ms of process CPU for the first call. Subsequent calls took 4,354.8 ms elapsed and 167.2 ms of process CPU. The test process rebuilt the model for each decision. App sessions can reuse it while the design, receiver and frequency set stay unchanged. No hardware response time or participant benefit was measured.
+
 ## Two changed values
 
 [Try a cancellation](https://nazeeh111.github.io/ohmkind/#balance) · [Open an eight-reading case](https://nazeeh111.github.io/ohmkind/#dispute) · [Get the raw cases](pair-rows.json) · [Run it locally](CLI.md#look-for-a-second-changed-value)
@@ -57,7 +88,7 @@ If the only suspect is R17 under a one-change assumption, it is tempting to repl
 
 [![Trial 31. The two-part example predicts about 88 to 98 nF while the single-change explanation predicts about 199 to 243 nF.](preview/reading.svg)](https://nazeeh111.github.io/ohmkind/#dispute)
 
-The candidate ranges include the independent reading allowance. **Try 92 nF for C47** adds an illustrative ninth observation. The reader recomputes both searches and shows what that observation rules out. This extra observation is outside the 40-case evaluation. The pair search can find a different fitting value after the addition.
+The candidate ranges include the independent reading allowance. **Try 92 nF for C47** adds an illustrative ninth observation. The reader recomputes both searches and shows what that observation rules out. This extra observation is outside the 40-case evaluation. The pair search can find a different fitting value after the addition. Select the holes beside a part to locate it on the plan. **Back to comparison** restores the same signal and replacement preview while the circuit revision is unchanged.
 
 On another circuit, choose **Could two parts explain it?** after entering measurements. Compare the proposed values and their planned holes. **Previous pair** and **Next pair** cycle through examples when several are available. **Restore marked values in the model** changes only the preview. The signal count describes the predictions for the existing points. A matching signal alone cannot establish that a repair was made.
 
@@ -193,23 +224,25 @@ The first single-change study missed both deadlines. Its original samples and th
 
 The [adaptive study](adaptive-rows.json) missed both elapsed-time targets. Initial p95 was 4,036.9 ms and update p95 was 1,637.7 ms, with CPU p95 of 204.7 ms and 78.8 ms. This includes constructing the model and both searches for the first decision. The narrower [tolerance check](tolerance-rows.json) excludes the first search. It took 1,054.8 ms on the reused inputs and 894.3 ms on the fresh inputs at p95. Its respective CPU times were 39.3 and 40.7 ms. Its 1,000 ms target applied to the fresh set.
 
-The [action benchmark](checks/action-time.cjs) timed 100 samples per action, including the first call. It exercises the application logic and string rendering under Node. It excludes DOM layout, browser paint, acquisition and startup. The [checklist](action-times.json), [two-part](pair-times.json) and [tolerance](tolerance-times.json) runs retain individual samples. The CPU and result columns cover the tolerance revision. All time columns are 95th percentiles in milliseconds. Host load was uncontrolled.
+The [action benchmark](checks/action-time.cjs) timed 100 samples per action, including the first call. It exercises the application logic and string rendering under Node. It excludes DOM layout, browser paint, acquisition and startup. The [checklist](action-times.json), [two-part](pair-times.json), [tolerance](tolerance-times.json) and [planner](interface-times.json) runs retain individual samples. All time columns are 95th percentiles in milliseconds. The CPU and result columns refer to the planner revision. Host load was uncontrolled.
 
-| Action | Target | Checklist | Two-part | Tolerance | CPU | Latest result |
-| --- | ---: | ---: | ---: | ---: | ---: | --- |
-| Change a plant input | 250 | 8.7 | 56.0 | 75.8 | 1.3 | Met |
-| Review a circuit import | 250 | 392.5 | 419.9 | 652.9 | 8.6 | Missed |
-| Place one lead | 250 | 143.8 | 228.0 | 385.6 | 5.0 | Missed |
-| Choose a sample for comparison | 1000 | 525.4 | 698.2 | 852.3 | 14.3 | Met |
-| Move the hidden-path control | 250 | 309.2 | 471.1 | 654.3 | 5.7 | Missed |
-| Locate a lead | 250 | 315.9 | 608.8 | 565.2 | 8.2 | Missed |
-| Prepare the checklist | 250 | 88.3 | 220.4 | 225.5 | 3.8 | Met |
-| Fit a new waveform | 250 | 329.3 | 533.4 | 700.5 | 7.0 | Missed |
-| Compare the repair | 250 | 23.3 | 268.4 | 410.0 | 3.9 | Missed |
-| Open both hypotheses for trial 31 | 1000 | — | 1,295.1 | 1,723.1 | 54.3 | Missed |
-| Add the ninth observation | 250 | — | 744.1 | 862.8 | 18.7 | Missed |
+| Action | Target | Checklist | Two-part | Tolerance | Planner | CPU | Latest result |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Change a plant input | 250 | 8.7 | 56.0 | 75.8 | 65.5 | 0.5 | Met |
+| Review a circuit import | 250 | 392.5 | 419.9 | 652.9 | 239.4 | 8.5 | Met |
+| Place one lead | 250 | 143.8 | 228.0 | 385.6 | 342.1 | 4.3 | Missed |
+| Choose a sample for comparison | 1000 | 525.4 | 698.2 | 852.3 | 768.6 | 19.8 | Met |
+| Move the hidden-path control | 250 | 309.2 | 471.1 | 654.3 | 361.9 | 7.5 | Missed |
+| Locate a lead | 250 | 315.9 | 608.8 | 565.2 | 533.5 | 13.6 | Missed |
+| Prepare the checklist | 250 | 88.3 | 220.4 | 225.5 | 205.6 | 2.2 | Met |
+| Fit a new waveform | 250 | 329.3 | 533.4 | 700.5 | 386.2 | 9.4 | Missed |
+| Compare the repair | 250 | 23.3 | 268.4 | 410.0 | 199.1 | 2.9 | Met |
+| Open both hypotheses for trial 31 | 1000 | — | 1,295.1 | 1,723.1 | 1,066.5 | 33.4 | Missed |
+| Add the ninth observation | 250 | — | 744.1 | 862.8 | 760.3 | 16.6 | Missed |
+| Plan up to two checks | 1000 | — | — | — | 1,338.7 | 37.4 | Missed |
+| Add the saved 3 kHz reading | 250 | — | — | — | 782.7 | 18.2 | Missed |
 
-The timing test missed four of nine elapsed-time targets in the first run, seven of eleven in the second and eight of eleven in the third. For example, the latest waveform fit had a median of 6.3 ms and a wall p95 of 700.5 ms. This spread warrants controlled browser and device tests. The six counterbalanced orders in the protocol remain unrun. There were no human participants.
+The benchmark missed four of nine elapsed targets in the first run, seven of eleven in the second, eight of eleven in the third and eight of thirteen in the latest run. The new planner example had a median of 303.2 ms elapsed. Its follow-up had a median of 40.8 ms. Both missed their p95 targets. This fixed example uses the existing session on the second click. The [separate 24-case test](#how-did-it-do-on-new-designs) starts a fresh computation on every query and covers more complex circuits. Neither study included browser layout or people. The six counterbalanced orders in the human protocol remain unrun.
 
 ### Reproduce
 
@@ -228,6 +261,9 @@ python3 -B studio/checks/adaptive.py --check
 python3 -B studio/checks/adaptive.py --native
 python3 -B studio/checks/tolerance.py --check
 python3 -B studio/checks/tolerance.py --native
+python3 -B studio/checks/reading.py --check
+python3 -B studio/checks/reading.py --native
+node studio/checks/copper.cjs
 python3 -B studio/checks/pairs.py --check
 python3 -B studio/checks/pairs.py --native
 python3 -B studio/checks/dispute.py --check

@@ -23,31 +23,46 @@ def studio_updates(parent):
     """Verify the compact successor without storing the archived hardware twice."""
     ensure(parent=='edafb22a5e1ff693b73eb0d94233fcb2bc0eed55641e889caf6cceb38fe96d7d',
            'Review the full historical baseline before changing it.')
-    pointer=here/'reviews/design.txt'
-    current=pointer.read_text().strip()
-    ensure(re.fullmatch('[a-f0-9]{64}',current) and current!=parent,'Invalid design review identifier')
+    base=(here/'reviews/design.txt').read_text().strip()
+    ensure(base=='14053522b1d412a8c71cfdb182ac70d17bb4ad7e2bccc2923d4c6ecb21540a8c',
+           'The complete design baseline changed.')
+    current=(here/'reviews/interface.txt').read_text().strip()
+    ensure(current!=base,'Missing interface review')
     wanted={'README.md','revf/verify.py'}
     for p in (root/'studio').rglob('*'):
         name=p.relative_to(root).as_posix()
         if '__pycache__' in p.parts or p.name=='.DS_Store':continue
         ensure(not p.is_symlink(),'Unexpected link '+name)
         if p.is_file():wanted.add(name)
-    seen=set()
-    with zipfile.ZipFile(root/'.stackplus-review'/(current+'.zip')) as packet:
-        raw=packet.read('manifest.json')
-        ensure(hashlib.sha256(raw).hexdigest()==current,'Design review manifest changed')
-        manifest=json.loads(raw)
-        ensure(manifest['format']=='stackplus-review-v1' and manifest['parent']==parent,'Wrong design review parent')
-        for i,row in enumerate(manifest['files']):
-            name=row['path']
-            ensure(name in wanted and name not in seen,'Unexpected or repeated review path '+name)
-            source=root/name
-            ensure(source.resolve()==source and digest(source)==row['sha256'],'Design input changed '+name)
-            ensure(hashlib.sha256(packet.read('inputs/'+str(i))).hexdigest()==row['sha256'],'Review copy changed '+name)
-            seen.add(name)
-        ensure(seen==wanted,'Some design sources are absent from the review')
+    # A successor need only store its changed files. Verify every historic
+    # copy and bind the newest reviewed version of each path to the checkout.
+    latest={}
+    visited=set()
+    while current!=parent:
+        ensure(re.fullmatch('[a-f0-9]{64}',current) and current not in visited,
+               'Invalid design review identifier or cycle')
+        visited.add(current)
+        with zipfile.ZipFile(root/'.stackplus-review'/(current+'.zip')) as packet:
+            raw=packet.read('manifest.json')
+            ensure(hashlib.sha256(raw).hexdigest()==current,'Design review manifest changed')
+            manifest=json.loads(raw)
+            ensure(manifest['format']=='stackplus-review-v1' and manifest['files'],'Empty design review')
+            seen=set()
+            for i,row in enumerate(manifest['files']):
+                name=row['path']
+                ensure(name in wanted and name not in seen,'Unexpected or repeated review path '+name)
+                ensure(hashlib.sha256(packet.read('inputs/'+str(i))).hexdigest()==row['sha256'],
+                       'Review copy changed '+name)
+                latest.setdefault(name,row['sha256'])
+                seen.add(name)
+            if current==base:ensure(manifest['parent']==parent,'Wrong design review parent')
+            current=manifest['parent']
+    ensure(base in visited and set(latest)==wanted,'Incomplete design review chain')
+    for name,expected in latest.items():
+        source=root/name
+        ensure(source.resolve()==source and digest(source)==expected,'Design input changed '+name)
     ensure(data_digest()==digest(root/'docs/index.html'),'The published application differs from the reviewed program')
-    return seen
+    return wanted
 
 
 def data_digest():

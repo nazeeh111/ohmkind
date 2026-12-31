@@ -1,6 +1,7 @@
 // Selectable nets and parts share one set of reference designators.
 function diagram(u,w=940,h=452){
  const f=product(u),d=f.d,b=boardForF(f),g=new Canvas(w),q=pointNowF(f)
+ const active=cuInfo(u).path?.nets||[u.focusNet]
  const zoom=u.schematicZoom||1
  const s=Math.min((w-48)/830,(h-20)/(d.lanes.length>1?402:244))*zoom
  const y0=d.lanes.length===1?0:97
@@ -14,9 +15,9 @@ function diagram(u,w=940,h=452){
     mark(96,-52,inputName(d,i),blue,14)
     mark(732,-52,'Controller '+letter,blue,14)
     const wire=(key,cb)=>{
-       const c=u.focusNet===key?orange:key==='GND'?'#77909c':blue
+       const c=active.includes(key)?orange:key==='GND'?'#77909c':blue
        group(g,'net:'+key);cb(c,(x0,y0,x1,y1)=>{
-         line(x0,y0,x1,y1,'transparent',22);line(x0,y0,x1,y1,c,u.focusNet===key?3.6:2.2)
+         line(x0,y0,x1,y1,'transparent',22);line(x0,y0,x1,y1,c,active.includes(key)?3.6:2.2)
        });endE(g)
     }
     wire(A,(c,draw)=>{draw(101,0,277,0);mark(197,-17,A,c);mark(197,17,q.drive[i].toFixed(3)+' V',dim,12)})

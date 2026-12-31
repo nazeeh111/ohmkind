@@ -93,6 +93,8 @@ def verify(native=False, parent=False, spice=False):
             'Cutoff alternatives or WaveForms timing audit changed')
     require(execute([*PY,'studio/checks/dispute.py','--check'])==digest(HERE/'preview/reading.svg'),
             'Two-stage illustration does not match its data')
+    pads = json.loads(execute(['node','studio/checks/copper-preview.cjs','--check']))
+    require(pads['mm']==13.97 and not pads['physical'], 'Copper preview differs from the current card')
     measured = json.loads(execute(['node','studio/checks/action-time.cjs','--check']))
     require(measured == checks['actions'] and measured['program']==checks['sha256']
             and measured['samples']==100 and measured['hardware'] is False,'Action measurements changed')
@@ -109,6 +111,10 @@ def verify(native=False, parent=False, spice=False):
     require(tolerance == checks['tolerance'] and tolerance['invalid']==0 and tolerance['participants']==0
             and not tolerance['hardwarePermit'] and tolerance['fresh']['controlsRetained']==6,
             'Independent reading intervals or reference results changed')
+    reading = json.loads(execute([*PY,'studio/checks/reading.py','--native' if spice else '--check']))
+    require(reading == checks['reading'] and reading['count']==24 and reading['invalid']==0
+            and reading['participants']==0 and not reading['hardwarePermit'] and not reading['physical'],
+            'Changed observation plans or native checks')
     timed = json.loads(execute([*PY,'studio/checks/diagnosis-time.py','--check']))
     timed['data'] = digest(HERE/'diagnosis-runtime.json')
     require(timed == checks['diagnosisTime'] and timed['newDiagnoses'] == 0, 'Timing records changed')
@@ -134,11 +140,11 @@ def verify(native=False, parent=False, spice=False):
                 'Independent waveform fits differ')
     require(pair==reference_pair and pair['reopened'] and not pair['untouchedAccepted']
             and not pair['hardwarePermit'] and not pair['physical'],'Offline repair replay changed')
-    for name in ['pairs','after','handover','tone','sweep','challenge','fault','orbit','mini','pulse','arrange','intake','separation','parallel','integration','capture','strip','decision','logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','station','meter','regression','cli','imports','chronology','response-analysis',
+    for name in ['copper','pairs','after','handover','tone','sweep','challenge','fault','orbit','mini','pulse','arrange','intake','separation','parallel','integration','capture','strip','decision','logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','station','meter','regression','cli','imports','chronology','response-analysis',
                  'flow','bench','mesh','mount','frames','replay']:
         print('Running '+name,flush=True)
         output = execute(['node','studio/checks/'+name+'.cjs'])
-        if name in ('pairs','after','handover','tone','sweep','challenge','fault','orbit','mini','pulse','arrange','intake','separation','parallel','integration','capture','strip','decision','logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','frames','flow','station','meter','regression','cli'):
+        if name in ('copper','pairs','after','handover','tone','sweep','challenge','fault','orbit','mini','pulse','arrange','intake','separation','parallel','integration','capture','strip','decision','logic','as-built','comparison','interaction','startup','watch','cues','indicators','loading','sketch','design','frames','flow','station','meter','regression','cli'):
             require(json.loads(output) == checks[name], 'Results changed for '+name)
         if name in ('bench','mesh','imports','chronology','response-analysis'):
             require(output == checks[name], 'Results changed for '+name)

@@ -194,6 +194,7 @@ function fresh(s){
  return {s,bound:f,topology:topology(f),base:contextKey(f),build:defaultBuild(f),page:'Board',view:'system',layer:'both',panel:'guide',
    tree:false,modal:'',draft:'',chat:[],tests:[],testCache:null,lastTest:null,patches:[],start:'',focusNet:'',
    trial:null,check:null,running:false,error:'',notice:'',plot:true,compact:false,narrow:false,drawer:false,
+   cuPins:[],cuPlain:false,cuNoScale:false,cuScope:false,
    pose:{yaw:-15,tilt:48,zoom:1},shift:[0,0],older:[],signals:[],sequence:null,brief:null,scope:'volts',
    focus:false,lesson:null,exercise:false,orbited:false,search:'',component:null,imported:null,
    pad:null,schematicZoom:1,shiftCell:0,paste:'',idea:'',top:false}
@@ -210,7 +211,7 @@ function synchronize(u){
  }
  if(!changed&&contextKey(f)===u.base)return
  u.check=u.trial=u.brief=null;u.lesson=null;u.running=false;u.component=null;u.exercise=false
- u.base=contextKey(f);u.start=u.focusNet=''
+ u.base=contextKey(f);u.start=u.focusNet='';u.cuPins=[]
  const vars=new Set(boardForF(f).parts.map(partKey))
  u.build.prices=Object.fromEntries(Object.entries(u.build.prices).filter(([k])=>vars.has(k)))
  try{inspect(f,u.build.wires)}catch{u.build.wires=[];u.patches=[]}

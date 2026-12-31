@@ -81,6 +81,7 @@ function change(u,key,value){
  if(op==='logicLane'||op==='logicRef'||op==='logicBaud'){
     traceAdjust(u,op==='logicLane'?'lane':op==='logicRef'?'ref':'baud',value);return
  }
+ if(op==='cu')return cuAction(u,at,value)
  if(op==='selected'){pick(u,value);return}
  if(['count','bare','price'].includes(op)){
     const next=copyF(u.build)
@@ -113,7 +114,7 @@ function reveal(u,panel='guide'){
 }
 function pick(u,ref){
  const f=product(u)
- setCardPartF(f,ref);u.component=null;u.picked=true;u.focusNet=''
+ setCardPartF(f,ref);u.component=null;u.picked=true;u.focusNet='';u.cuPins=[]
  if(u.lesson){
     const r=u.lesson,goal=r.refs[r.index]
     if(goal!==ref){r.attempts++;r.message='That is '+ref+'. Look for '+goal+'.';return}
@@ -219,6 +220,7 @@ function action(u,id,arg){
  if(op==='events')return traceAdjust(u,x,y)
  if(op==='tone')return toneAction(u,x)
  if(op==='fx')return fxAction(u,x,y)
+ if(op==='cu')return cuAction(u,x,y)
  if(op==='pulse')return pulseAction(u,x,y)
  if(op==='follow')return followDecision(u,x,y)
  if(op==='compare')return experimentOp(u,x,y)
@@ -250,7 +252,7 @@ function action(u,id,arg){
     case 'page':showPage(u,x);break
     case 'view':if(x==='breadboard')goPractice(u);else showView(u,x);break
     case 'tree':u.tree=!u.tree;break
-    case 'plot':u.plot=!u.plot;break
+    case 'plot':if(u.page==='Board'&&u.view==='copper')u.cuScope=!u.cuScope;else u.plot=!u.plot;break
     case 'layer':u.layer=x;break
     case 'center':center(u);break
     case 'zoom':zoom(u,n);break
@@ -275,20 +277,20 @@ function action(u,id,arg){
        else if(u.lesson)u.lesson=null
        else if(u.drawer)u.drawer=false
        else if(u.tree)u.tree=false
-       else u.focusNet=''
+       else{u.focusNet='';u.cuPins=[]}
        break
     case 'part':pick(u,x);if(u.compact)u.tree=false;break
     case 'net':
        requireBG(boardForF(f).nets.includes(x),'Choose a network on this board.')
-       u.focusNet=x;reveal(u,'inspect');break
+       u.cuPins=[];u.focusNet=x;reveal(u,'inspect');break
     case 'trace':{
        const net=refLetter(n)+'_OUT',sameNet=u.focusNet===net
        requireBG(f.d.lanes[n]&&boardForF(f).nets.includes(net),'Choose a signal.')
        setCardPartF(f,'R'+(n+1));u.component=null
-       u.focusNet=sameNet?'':net;reveal(u,'inspect');break
+       u.cuPins=[];u.focusNet=sameNet?'':net;reveal(u,'inspect');break
     }
     case 'shortcuts':u.noKeys=!u.noKeys;break
-    case 'unnet':u.focusNet='';break
+    case 'unnet':u.cuPins=[];u.focusNet='';break
     case 'move':{
        const [dx,dy]={left:[-1,0],up:[0,-1],right:[1,0],down:[0,1]}[x]
        movePart(u,f.ref,dx,dy);break

@@ -19,6 +19,7 @@ function catalog(u){
  ['Virtual wiring','view:wires','wire','Connect the signal pairs'],
  ['Breadboard','practice','grid','Place the selected part'],
  ['Mini breadboard','lab:launch:mini','grid','Practice with 170 holes and ordinary leads'],
+ ['Trace two pads','cu:example:A','board','Explore the copper layers and voltage between pins'],
  ['Case study','view:case','shell','Check the enclosure'],
  ['Controller','code','code','Read the generated C++'],
  ['Try a short pulse','pulse:open','clock','Learn how long an input must last to trigger the output'],
@@ -29,6 +30,7 @@ function catalog(u){
  ['Find a part','learn','aperture','Practice on your board']
  ])+line('Measure and repair')+toolList([
  ['Bench & AD2','lab:launch','graph','Trace contact, connectivity and signals'],
+ ['Choose the next reading','fx:choose','axis','Narrow nine explanations with saved signals and a part value'],
  ['Two wrong parts','fx:balance','graph','See how a resistor and capacitor can hide each other'],
  ['Compare a repair','fx:recheck','repair','Try two capacitors that both pass a steady voltage check'],
  ['Read two waveforms','tone:desk','graph','Fit gain and phase from a saved two-channel waveform CSV'],

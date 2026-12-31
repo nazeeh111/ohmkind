@@ -7,8 +7,8 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const home=path.resolve(__dirname,'../..')
 const read=name=>fs.readFileSync(path.join(home,name))
 const hash=name=>crypto.createHash('sha256').update(read(name)).digest('hex')
-const file='studio/tolerance-times.json',count=100
-const limits={home:250,import:250,place:250,suggest:1000,move:250,locate:250,checklist:250,fit:250,repeat:250,compareCases:1000,ninthReading:250}
+const file='studio/interface-times.json',count=100
+const limits={home:250,import:250,place:250,suggest:1000,move:250,locate:250,checklist:250,fit:250,repeat:250,compareCases:1000,ninthReading:250,plan:1000,replan:250}
 const names=Object.keys(limits)
 function summarize(runs,keys=names){
  assert.deepEqual(Object.keys(runs),keys)
@@ -88,6 +88,16 @@ function benchmark(){
        doAll(trial,'fx:samplePair')
        assert.match(d.render(trial),/No single change remains/)
     })
+    const map=newDesk()
+    map.compact=map.narrow=!!(i%2)
+    time('plan',()=>{
+       doAll(map,'fx:choose')
+       assert.match(d.render(map),/31 of 36 pairings/)
+    })
+    time('replan',()=>{
+       doAll(map,'fx:reveal')
+       assert.match(d.render(map),/R17 appears in all 4/)
+    })
  }
  return runs
 }
@@ -103,10 +113,14 @@ const summary={...identity,stats:summarize(runs)}
 const out={...summary,runs}
 if(saved){
  assert.deepEqual(saved,out)
+ const recorded=JSON.parse(read('studio/tolerance-times.json'))
+ assert.deepEqual(recorded,{...identity,program:'c7d9664164f21106f5da78d3f810f57a9ce24e3b0d836f121ef1476a8784d40c',
+   runner:'befc4730d4c7f6164eaa627ba1b1c5a53786da99c91b78bacf9c7479246aa3d8',
+   stats:summarize(recorded.runs,names.slice(0,11)),runs:recorded.runs})
  const baseline=JSON.parse(read('studio/pair-times.json'))
  assert.deepEqual(baseline,{...identity,program:'7255617a60ee3ae54257bdda87661e44d598a6ba3fc31e59585067176bc4fc45',
    runner:'8c19c43110f0d7a353806da8da3ed36d3b75b790f9456a335e39b6ed05af0909',
-   stats:summarize(baseline.runs),runs:baseline.runs})
+   stats:summarize(baseline.runs,names.slice(0,11)),runs:baseline.runs})
  const previous=JSON.parse(read('studio/action-times.json'))
  assert.deepEqual(previous,{...identity,program:'eed66c37255336a9e40306d2481bb4f2292dcdf14782abefe67f519110aeb370',
    runner:'247d69f9f44bac6ee4be6d9d4ac42c40097bae8d3a3d29f0ab40e7fbb51dd7d4',

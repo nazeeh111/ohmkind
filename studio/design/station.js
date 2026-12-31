@@ -244,7 +244,15 @@ function confirmCircuit(u,offer){
           const {rows,notes,bank,example}=offer.resume
           v.saved=v.notes=notes;v.generated=example
           fxRun(v,rows,[],bank);v.follow=offer.resume.follow
-          if(offer.resume.pairView)pairResume(v,offer.resume.pairView)
+          if(offer.resume.pairView){
+             const info=offer.resume.pairView
+             pairResume(v,info)
+             if(info.plan){
+                const keys=new Set([...bank.nodes.map(n=>'net/'+n),...passives(bank.d).map(p=>'part/'+p.ref)])
+                const skip=Array.isArray(info.plan.skip)?[...keys].filter(k=>info.plan.skip.includes(k)):[]
+                readingStart(v,skip,info.plan.index===1?1:0)
+             }
+          }
        }
        u.modal='diagnosis'
     }

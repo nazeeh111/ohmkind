@@ -41,14 +41,8 @@ function welcome(u){
     case:'The case is a clearance study. Change the gap to check how much room is left around the board.',
     assembled:'Select any part to see its value or pin connections. Drag the board to rotate it.'
  })[u.view]
- const intro=source?overview(f,ready):notes[u.page]
- const prompt=u.chat[0]?.me?'':`<div class="dg-prompt">${esc(describe(f.d))}</div>`
- const mismatch=bad&&!patch&&!assembly&&!u.trial?`<button class="dg-result" type="button" data-do="error"><span class="dg-badge amber">${icon('graph',19)}</span><span><b>Timing needs a look</b><small>${bad===1?'1 sample differs':bad+' of 400 samples differ'}</small></span>${icon('next',15)}</button>`:''
- const generated=`<div class="dg-reply"><div class="dg-sender">${brand}BenchGuide</div>
- <p>${esc(intro)}</p>
- ${u.page==='Board'&&source?`<button type="button" class="dg-result" data-do="view:assembled"><span class="dg-badge">${icon('board',19)}</span><span><b>${esc(f.d.name)}</b><small>${b.parts.length} parts · ${sizeOf(b)}</small></span>${icon('next',15)}</button>`:''}
- ${!ready?`<p>Check the virtual leads before a run.</p>${btn('view:wires','Check wiring','wire','dg-out') }`:mismatch}
- </div>`
+ const generated=guideCard(u,ready,notes)
+ const chartHelp=bad&&ready&&(source||u.page==='Simulate')
  let choices=bad&&ready?[['Compare a fix','fit','tune'],['Explain the miss','why']]:[['Try inputs','page:Simulate','graph'],['Run checks','review','check']]
  if(source&&ready&&!pendingEdit(u)&&!bad)choices=[['How it works','pulse:open','book'],['Run checks','review','check']]
  if(patch)choices=ready?[['Try inputs','inputs','tune'],['Start over','clear']]:[[inspect(f,u.build.wires).bad.length?'Remove error':'Connect next',inspect(f,u.build.wires).bad.length?'removebad':'hint','wire'],['Start over','clear']]
@@ -57,7 +51,9 @@ function welcome(u){
  if(u.page==='Parts')choices=[['Shorten routes','shorten','board'],['Save costs','download:bom','save']]
  if(u.page==='Release')choices=currentReview(u)?.pass?[['Get the draft ZIP','download:packet','save'],['Save design','save','save']]:[['Review this draft','review','check'],['Save design','save','save']]
  if(u.page==='Schematic')choices=[['Explain '+f.ref,'explain','book'],['Find on PCB','view:assembled']]
- return prompt+generated+(u.chat.length||u.trial?'':links(choices,'dg-chip'))
+ if(!ready&&!patch&&!assembly&&u.page!=='Brief')choices=[['Check wiring','view:wires','wire']]
+ else if(!chartHelp&&u.page==='Board'&&!patch&&!source&&!assembly)choices=[['Explain '+f.ref,'explain','book'],['Show circuit','page:Schematic','patch']]
+ return generated+(u.chat.length||u.trial||chartHelp?'':links(choices,'dg-chip'))
 }
 function describe(d){
  const match=presetsF.find(p=>same(d,presetF(p[0])))
@@ -102,24 +98,25 @@ function guide(u){
   ${!log.length&&!u.trial?welcome(u):''}${live}${trialCard(u)}
  </div>
  <div class="dg-ask">
-  <div class="dg-compose"><textarea aria-label="Ask BenchGuide" data-field="request" rows="2" maxlength="240" placeholder="Describe a device or ask for a change…">${esc(u.draft)}</textarea>
+  <div class="dg-compose"><textarea aria-label="Ask BenchGuide" data-field="request" rows="2" maxlength="240" placeholder="Try “explain R1” or “trace J1.1 to J2.1”…">${esc(u.draft)}</textarea>
   <div class="dg-actions">${mini('open','attach','Open design, circuit or trace')}${btn('commands','Local guide','help','dg-light')}<span class="dg-grow"></span>${mini('send','enter','Send request','dg-primary')}</div></div>
  </div>`
 }
 function inspector(u){
  const f=product(u),p=partBG(f),pins=stagePinsBG(f,p),b=boardForF(f),l=f.d.lanes[p.i]
+ if(u.cuPins?.length&&(u.page==='Schematic'||u.page==='Board'&&['assembled','system'].includes(u.view)))return pinReading(u)
  const partPick=sel('selected','Selected component',p.ref,b.parts.map(a=>[a.ref,a.ref+' · '+partName(a)]))
  if(u.focusNet){
    const members=linkedParts(f,u.focusNet)
    return `<div class="dg-inspect">${section(u.focusNet,`<p>These pads share a connection on the passive card.</p>${members.map(v=>btn('part:'+v.ref,v.pads.filter(q=>q.net===u.focusNet).map(q=>q.key).join(', ')+' · '+partName(v),partIcon(v),'dg-out')).join('')}`)}
-    ${btn('unnet','Clear highlight','x')}</div>`
+    ${btn('view:copper','Find on copper','patch','dg-out')}${btn('unnet','Clear highlight','x')}</div>`
  }
  const how=p.type==='resistor'?'Controls how quickly the capacitor charges. Higher resistance usually slows the response.':p.type==='capacitor'?'Stores charge to smooth the input. '+(l.polar?'Pin 1 is positive. The stripe indicates pin 2, the negative lead.':'This part has no polarity.'):'Connects this filter to the virtual '+(p.pads[0].net.endsWith('_IN')?'sensor.':'controller.')
  const code=p.type==='header'?'':`<div class="dg-inputline">${inp('component','Component value with unit',u.component??p.value,'maxlength="24"')}${btn('value','Preview','','dg-primary')}</div>`
  const rows=pins.map(t=>`<button type="button" class="dg-row" data-do="net:${t.net}"><em>${t.id}</em><span>${t.role}</span><b>${t.net}</b></button>`)
  const padText=p.type==='header'?'Reference nodes':p.ref+' on the practice board'
  return `<div class="dg-inspect" data-scroll="inspector">
-   <div class="dg-part-top">${partPick}<small>${esc(p.detail)}</small>${code}<p>${esc(how)}</p></div>
+   <div class="dg-part-top">${partPick}<small>${esc(p.detail)}</small>${code}<p>${esc(how)}</p>${btn('cu:component:'+p.ref,'Trace both pins','patch','dg-out')}</div>
    ${section('Pins',rows.join('')+pairs([['Output at '+pointNowF(f).ms+' ms',pointNowF(f).volts[p.i].toFixed(4)+' V'],['Nominal RC time',round(l.r*l.c/1e6,4)+' ms']]))}
    ${section('Placement',`<div class="dg-actions">${btn('lock',p.locked?'Unlock':'Lock','pin','dg-out '+on(p.locked))}
     ${btn('shorten','Optimize','tune','dg-out')}</div><div class="dg-nudge">${[['left','left'],['up','up'],['down','down'],['right','right']].map(([v,i])=>mini('move:'+v,i,'Move '+p.ref+' '+v,'dg-out',p.locked)).join('')}</div><small>Pin 1 at ${mmF(p.x)}, ${mmF(p.y)} mm · 0.635 mm steps</small>`)}
@@ -127,11 +124,13 @@ function inspector(u){
   </div>`
 }
 function sidebar(u){
- const side=u.panel==='guide'?'Guide':'Inspect'
+ const flat=u.page==='Board'&&u.view==='copper'
+ const side=flat&&u.panel==='paths'?'Paths':u.panel==='guide'?'Guide':'Inspect'
+ const tabs=flat?['Paths','Inspect','Guide']:['Guide','Inspect']
  return `<aside class="dg-aside" aria-label="Project companion"><div class="dg-aside-head">
-   ${['Guide','Inspect'].map(v=>btn('panel:'+v.toLowerCase(),v,v==='Guide'?'chat':'tune',on(v===side))).join('')}
+   ${tabs.map(v=>btn('panel:'+v.toLowerCase(),v,v==='Guide'?'chat':v==='Paths'?'patch':'tune',on(v===side)).replace('<button ','<button aria-pressed="'+(v===side)+'" ')).join('')}
    <span class="dg-grow"></span>${mini('history','clock','Revision history')}${mini('hide-guide','panel','Hide sidebar')}
- </div>${u.panel==='guide'?guide(u):inspector(u)}</aside>`
+ </div>${side==='Paths'?cuInspector(u):side==='Guide'?guide(u):inspector(u)}</aside>`
 }
 function plotBar(u,large){
  const f=product(u),at=pointNowF(f).ms
@@ -175,11 +174,11 @@ function surface(u){
  // Keep the whole label of each shortcut on small displays. The menu
  // always offers every view, including the current one.
  const compactViews=['system',v==='system'||v==='breadboard'?'assembled':v,'breadboard']
- const control=board?(u.narrow?compactViews:views).map(id=>btn('view:'+id,viewName(id),id==='wires'?'wire':'',on(v===id))).join(''):btn('view:assembled','Find on PCB','board')+btn('practice','Breadboard','grid')
- const info=!board?'Select a part or network.':wires?'Tap two pins. Tap a lead to remove it.':flat?'Drag a part to move it.':v==='case'?'Nominal fit only.':v==='system'?'Drag to rotate · Select a sensor to change it':'Drag to orbit.'
- const action=flat?`<div class="dg-layers">${['both','front','back'].map(k=>btn('layer:'+k,k==='both'?'Both':(k==='back'?'Back':'Front'),'',on(u.layer===k))).join('')}</div>`:
+ const control=board?(u.narrow?compactViews:views).map(id=>btn('view:'+id,viewName(id),id==='wires'?'wire':'',on(v===id))).join(''):btn('view:assembled','Find on PCB','board')+(!u.narrow?btn('view:copper','Copper','patch'):'')+btn('practice','Breadboard','grid')
+ const info=!board?'Select a part or network.':wires?'Tap two pins. Tap a lead to remove it.':flat?'Pick two pads · Drag a footprint to move it':v==='case'?'Nominal fit only.':v==='system'?'Drag to rotate · Select a sensor to change it':'Drag to orbit.'
+ const action=flat?`<div class="dg-layers" role="group" aria-label="Copper layers">${['both','front','back'].map(k=>btn('layer:'+k,k==='both'?'Both':(k==='back'?'Back':'Front'),'',on(u.layer===k)).replace('<button ','<button aria-pressed="'+(u.layer===k)+'" ')).join('')}</div>`:
    v==='case'&&board?btn('gap',a.caseGap+' mm gap','tune','dg-dockbtn'):board&&v==='system'?btn('inputs','Try inputs','tune','dg-dockbtn')+(!pendingEdit(u)&&inspect(f,u.build.wires).complete?btn('pulse:open','Try a pulse','clock','dg-dockbtn pu-open'): ''):btn('panel:inspect',f.ref,'tune','dg-dockbtn')
- return `<div class="dg-surface">
+ return `<div class="dg-surface${flat?' cu-work':''}">
  <div class="dg-bar dg-viewbar">
   ${wires||board&&v==='breadboard'?'':mini('tree','tree','Project parts and networks',on(u.tree))}<div class="dg-modes${u.narrow&&board?' sr-modes':''}" data-scroll-x="views">${control}</div>
   <span class="dg-grow"></span>${!board||wires||v==='breadboard'?'':mini('labels','tag','Show or hide labels',on(a.labels)+' dg-wide')}
@@ -195,7 +194,8 @@ function surface(u){
    <div class="dg-dockbtn dg-zoom">${mini('zoom:-1','minus','Zoom out')}${mini('center','fit','Fit and center')}${mini('zoom:1','plus','Zoom in')}</div></div>`}
  </div>
  </div>
+ ${!flat&&u.cuPins?.length&&(!board||v==='assembled'||v==='system')?`<div class="cu-return">${btn('view:copper','Back to copper','left','dg-out')}<b>${esc(u.cuPins.join(' → '))}</b></div>`:''}
  ${board&&v==='system'&&u.compact?mobileSummary(u):''}
- ${wires?wireTask(u):u.plot?chart(u):`<div class="dg-bar">${btn('plot','Show scope','graph')}<span class="dg-grow"></span>${btn('page:Simulate','Simulate','play')}</div>`}`}
+ ${flat?cuBar(u)+(u.cuScope?chart(u):''):wires?wireTask(u):u.plot?chart(u):`<div class="dg-bar">${btn('plot','Show scope','graph')}<span class="dg-grow"></span>${btn('page:Simulate','Simulate','play')}</div>`}`}
  </div>`
 }

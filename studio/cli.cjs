@@ -407,6 +407,7 @@ async function isolate(u, v) {
       origin:work.record?'timed record · '+work.record.origin:'unverified notes',
       ...dock.fxReport(bank,rows,skip)}
     const lines = ['Conditional search · ' + result.status + ' · ' + rows.length + ' readings']
+    if (result.review) lines.push('Review line '+result.review.line+' · '+result.review.point+' · '+result.review.detail)
     for (const g of result.candidates) {
       const pair = g.ranges.map(([a,b])=>a.toPrecision(4)+' to '+b.toPrecision(4)).join(' or ')
       lines.push(g.ref ? g.ref + ' · ' + pair + ' ' +
@@ -453,8 +454,14 @@ async function isolate(u, v) {
       if (work.record) reject('Use manual observations from an editable plan.')
       dock.action(u,'fx:pairs')
       const study=work.pairResult
-      result.twoParts={...study,examples:study.examples.map((e,i)=>({...e,comparison:dock.pairNext(work,i,skip)}))}
+      const plan=dock.readingPlan(work,skip)
+      if (v.out&&!plan.screened&&plan.names.length>2) work.duo.plan={result:plan,skip,index:0}
+      result.twoParts={...study,plan,examples:study.examples.map((e,i)=>({...e,comparison:dock.pairNext(work,i,skip)}))}
       lines.push('Two-part examples · '+study.examples.length+' · incomplete search, each fit is conditional')
+      if (plan.steps.length) {
+        lines.push('Suggested checks · '+plan.steps.map(t=>t.part?'independent '+t.part:t.node+' at '+(t.hz?t.hz+' Hz':'DC')).join(' then '))
+        lines.push(plan.separated+' of '+plan.total+' comparisons separated across these modeled ranges. Recompute after each reading.')
+      }
       if (study.normalAllowed) lines.push('Ordinary tolerances also fit. No fault is required.')
       if (study.screened) lines.push('These signals cannot support this comparison. Review the receiver model.')
       if (study.conflict) lines.push('One-change conflict · lines '+study.conflict.lines.join(', '))

@@ -27,6 +27,40 @@ def tuner():
     return 'const tuneBG=(()=>{const a={' + ','.join(used) + '}\n' + source + '\nreturn tune})()\n'
 
 
+def packed_examples(code):
+    """Store repeated arrays once in the offline file, with a fresh copy at each use."""
+    import collections
+    match = re.search(r'^const KIT=([^\n]+);$', code, re.M)
+    if not match:
+        raise ValueError('Expected embedded example data')
+    raw = match[1]
+    if not raw.isascii() or any(t in raw for t in ('`', '${', '~', '</script')):
+        raise ValueError('Review literal boundaries before packing examples')
+    json.loads(raw)
+    stack, items = [], collections.Counter()
+    # Count complete JSON values, ignoring braces and brackets inside strings.
+    for token in re.finditer(r'"(?:[^"\\]|\\.)*"|[\[\]{}]', raw):
+        if token[0] in ('[','{'):
+            stack.append(token.start())
+        elif token[0] in (']','}'):
+            start = stack.pop()
+            if token.end()-start >= 96:
+                items[raw[start:token.end()]] += 1
+    blocks = []
+    body = raw
+    for value in sorted((v for v in items if items[v] > 1), key=len, reverse=True):
+        if body.count(value) > 1:
+            body = body.replace(value, '~'+str(len(blocks))+'~')
+            blocks.append(value)
+    if re.sub(r'~([0-9]+)~', lambda m:blocks[int(m[1])], body) != raw:
+        raise ValueError('Example data changed during packing')
+    table = ','.join('String.raw`'+v+'`' for v in blocks)
+    # Expand before parsing. Identical measurements never share mutable objects.
+    expr = ('const KIT=(()=>{const a=['+table+'];return JSON.parse(String.raw`'+body+
+            '`.replace(/~([0-9]+)~/g,(_,i)=>a[i]))})();')
+    return code[:match.start()]+expr+code[match.end():]
+
+
 def build():
     data = (ROOT / 'Ohmkind.html').read_bytes()
     if hashlib.sha256(data).hexdigest() != BASE:
@@ -153,7 +187,7 @@ def build():
     modules = '\n'.join((HERE / (name + '.js')).read_text() for name in sources)
     # Add the project workspace on top of the same state and instrument tools.
     design = HERE / 'design'
-    units = ['model', 'guide', 'render', 'drawing', 'ui', 'panels', 'pages', 'menus', 'practice', 'experiments', 'small', 'sketch', 'home', 'regression', 'response-analysis', 'station', 'lights', 'probe', 'compare', 'separation', 'compare-view', 'monitor', 'meter', 'logic-trace', 'decision', 'pulse', 'strip', 'capture', 'parallel', 'arrange', 'gauge', 'orbit', 'tone', 'follow-notes', 'pairs', 'pair-tolerance', 'pairs-view', 'fault-study', 'fault-packed', 'fault-proof', 'fault-actions', 'fault-view', 'as-built', 'bench-view', 'intake', 'actions', 'mount']
+    units = ['model', 'guide', 'render', 'drawing', 'copper', 'ui', 'companion', 'panels', 'pages', 'menus', 'practice', 'experiments', 'small', 'sketch', 'home', 'regression', 'response-analysis', 'station', 'lights', 'probe', 'compare', 'separation', 'compare-view', 'monitor', 'meter', 'logic-trace', 'decision', 'pulse', 'strip', 'capture', 'parallel', 'arrange', 'gauge', 'orbit', 'tone', 'follow-notes', 'pairs', 'pair-tolerance', 'pairs-view', 'pair-panel', 'reading-plan', 'reading-view', 'fault-study', 'fault-packed', 'fault-proof', 'fault-actions', 'fault-view', 'as-built', 'bench-view', 'intake', 'actions', 'mount']
     sources_by_unit = {name: (design / (name+'.js')).read_text() for name in units}
     # The offline bundle shares a closure. A duplicate top-level function
     # would silently replace the first definition, even across distant views.
@@ -174,14 +208,16 @@ def build():
     # The adaptive experiment pins the original point-selection source.
     # Keep its decision rule and extend only the live two-change path.
     panel = sources_by_unit['pairs-view']
+    # Keep the scored examples, proposal algorithm and portable view state.
+    # The interactive controls and presentation live together in pair-panel.
+    panel = (panel[:panel.index('function pairContinue(')] +
+             panel[panel.index('function pairPreview('):panel.index('function pairQuestion(')] +
+             panel[panel.index('function pairResume('):panel.index('function pairPanel(')])
     for old,new in [
-        ('v.pairResult=pairStudy(', 'v.pairResult=pairTolerance('),
         ('const d=withValues(b.d,e.values)', 'const d=withValues(b.d,{...e.neighbors,...e.values})'),
         ('function pairPreview(b,rows,values,mask)', 'function pairPreview(b,rows,values,mask,neighbors)'),
         ('const d=withValues(b.d,changed)', 'const d=withValues(b.d,{...neighbors,...changed})'),
-        ('pairPreview(b,v.rows,hit.values,t.mask)', 'pairPreview(b,v.rows,hit.values,t.mask,hit.neighbors)'),
-        ('The other values stay at their markings.', 'Other values stay marked unless a reading requires an in-tolerance adjustment.'),
-        ('lead(title,explanation)+update+', 'lead(title,explanation)+pairContext(v,s,hit)+update+')]:
+    ]:
         if panel.count(old)!=1:
             raise ValueError('Review the two-change integration at '+old)
         panel=panel.replace(old,new)
@@ -194,13 +230,13 @@ def build():
             bindings[symbol] = name
     # Omit leading code indentation and standalone comments for first paint.
     # Keep line breaks, template contents, inline comments and notices.
-    def bundle(src, *, keep_comments=False):
+    def bundle(src):
         lines, template = [], False
         for line in src.split('\n'):
             if not template:
                 line = line.lstrip(' ')
             if not template and line.startswith('// '):
-                if not keep_comments and not re.search('copyright|license|SPDX',line,re.I):
+                if not re.search('copyright|license|SPDX|attribution|author|notice|credit|https?://',line,re.I):
                     line = ''
             elif len(re.findall(r'(?<!\\)`',line)) % 2:
                 template = not template
@@ -221,18 +257,18 @@ def build():
     body = 'const benchFixtures=' + json.dumps(samples, ensure_ascii=True) + '\n' + body
     exposed = ('attach,fresh,action,render,change,verify,inspect,harness,chooseEnd,portable,restore,'
                'stock,sheet,pages,views,drawers,talk,importData,checkContext,currentReview,synchronize,'
-               'renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,'
+               'cuInfo,cuRoute,cuSignal,renderScene,diagram,patchLayout,slide,zoom,movePart,showView,showPage,product,artwork,'
                'file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,'
                'diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,'
                'edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,'
-               'pairStudy,pairTolerance,pairNext,pairPreview,followCompare,toneRead,toneLine,toneSample,toneRatio,fxBank,fxAnalyze,fxParse,fxReport,fxSession,fxBand,fxRows,fxGet,fxScreen,fxJoint,fxDiscs,fxScore,'
+               'pairStudy,pairTolerance,pairNext,pairPreview,readingPlan,readingOffers,followCompare,toneRead,toneLine,toneSample,toneRatio,fxBank,fxAnalyze,fxParse,fxReport,fxSession,fxBand,fxRows,fxGet,fxScreen,fxJoint,fxDiscs,fxScore,'
                'fxChallenge,fxAlias,fxReferenceBand,fxReferenceRows,fxRegions,'
                'projectedSocket,sceneStep,scenePoint,turnBoard,sizingData,sizingEdit,arrangeValid,outlinePlan,layoutCandidate,anchoredLayoutBG,rangeGap,compareChecks,currentSeparation,splitResponse,splitView,captureMap,timingCounts,stripContext,pulseEdge,pulseResult,pulseRows,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights')
     modules += '\nconst DockBG=(()=>{\n' + body + '\nreturn {' + exposed + '}\n})()\n'
     edit('<main id="app" aria-label="BenchGuide">', '''<div id="designer" class="bdg" hidden></div>
 <div id="backToDesign" class="bdg" hidden><button type="button" class="dg-b">← Back to designer</button><span>Simulation workbench</span></div>
 <main id="app" aria-label="BenchGuide">''')
-    css = '\n'.join((design / name).read_text() for name in ('design.css', 'bench.css', 'home.css', 'sketch.css', 'worktable.css', 'compare.css', 'logic-trace.css', 'decision.css', 'strip.css', 'capture.css', 'parallel.css', 'intake.css', 'arrange.css', 'pulse.css', 'gauge.css', 'orbit.css', 'fault.css'))
+    css = '\n'.join((design / name).read_text() for name in ('design.css', 'bench.css', 'home.css', 'sketch.css', 'worktable.css', 'compare.css', 'logic-trace.css', 'decision.css', 'strip.css', 'capture.css', 'parallel.css', 'intake.css', 'arrange.css', 'pulse.css', 'gauge.css', 'orbit.css', 'fault.css', 'copper.css'))
     if '</style' in css.lower():
         raise ValueError('Unsafe style boundary')
     text = text.replace('</style>', css + '\n</style>', 1)
@@ -273,7 +309,7 @@ def build():
     code, suffix = script.split('</script>', 1)
     if '\\\n' in code or '<script>' in code:
         raise ValueError('Review script or continued-string boundary')
-    return (prefix+'<script>'+bundle(code, keep_comments=True)+'</script>'+suffix).encode()
+    return (prefix+'<script>'+bundle(packed_examples(code))+'</script>'+suffix).encode()
 
 
 def main():

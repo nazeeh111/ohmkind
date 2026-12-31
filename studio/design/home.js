@@ -187,7 +187,7 @@ function studioHome(u){
        <h2 id="dg-title">${esc(title)}<span>${device?'.':''}</span></h2>
        <p>${esc(desc)}</p>
        <div class="hs-enter">${btn(signal?'fx:demo':device?'table:studio':'begin:'+id,build&&u.sideHole?'Continue assembly':cta,'right','hs-go')}
-       ${signal?btn('tone:desk','Read a CSV','graph','hs-more'):device?btn('begin:device','Inspect timing','graph','hs-more'):build?btn('lab:open','Import a circuit','folder','hs-more'):btn('monitor','Station monitor','graph','hs-more')}</div>
+       ${signal?btn('fx:choose','Plan a test','axis','hs-more'):device?btn('begin:device','Inspect timing','graph','hs-more'):build?btn('lab:open','Import a circuit','folder','hs-more'):btn('monitor','Station monitor','graph','hs-more')}</div>
       </div>
       <div class="hs-stage ${id}">
        <div class="hs-pad" aria-hidden="true"></div>
@@ -202,7 +202,7 @@ function studioHome(u){
         <div><h3>Start your own project</h3><p>Describe a device with one or two sensors.</p></div>
         <div class="hs-new"><div class="hs-prompt">${inp('idea','Describe your device',u.idea||'','maxlength="200" placeholder="A fan above 28 °C"')}${btn('table:propose','Preview','right','hs-send')}</div>
         ${u.ideaError?`<div class="hs-try" role="alert"><p>${esc(u.ideaError)}</p>${btn('table:fan','Try a fan','tune')}${btn('table:door','Try a door light','graph')}</div>`:''}
-        <div class="hs-hints">${btn('new','All examples','grid')}${btn('lab:open','Import LTspice or SPICE','folder')}${btn('sketch','Draw','edit','hs-small')}${btn('lab:drawer',circuit?'Open circuits':'Circuit bench','aperture')}</div>
+        <div class="hs-hints">${signal?btn('tone:desk','Read a CSV','graph'):''}${btn('new','All examples','grid')}${btn('lab:open','Import LTspice or SPICE','folder')}${btn('sketch','Draw','edit','hs-small')}${btn('lab:drawer',circuit?'Open circuits':'Circuit bench','aperture')}${btn('cu:example:A','Trace a PCB','patch')}</div>
         </div>
      </div>
      <div class="hs-end"><span>Runs in your browser · No hardware needed</span>${btn('tools','All tools','grid')}</div>

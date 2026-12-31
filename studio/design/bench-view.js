@@ -453,7 +453,8 @@ function stationLayout(u){
  }
  const body=({Plan:planSheet,Assemble:assemblySheet,Inspect:evidenceSheet,Signals:stationSignals,Tester:testerSheet,History:stationHistory})[q.tab](ctx)
  const lamps=q.tab==='Assemble'&&lampState(u).eligible?(u.lightState?btn('light:stop',u.lightState==='linked'?'Stop lights':'Cancel link','x','dg-out'):btn('lights','Hole lights','aperture','dg-out')):''
- const actions=btn('lab:drawer','Circuits','grid','dg-light')+lamps+(!q.demo&&!waiting&&w.surface!=='mini'?btn('lab:attach','Attach survey','attach','dg-light'):'')
+ const back=q.fx?.fromBoard&&fxSession(u)?btn('fx:resume','Back to comparison','left','dg-primary'):''
+ const actions=back+btn('lab:drawer','Circuits','grid','dg-light')+lamps+(!q.demo&&!waiting&&w.surface!=='mini'?btn('lab:attach','Attach survey','attach','dg-light'):'')
  return `<div class="dg-shell lb-shell">${labHeader(u,ctx)}
  <div class="dg-split"><main class="dg-center" aria-label="Circuit bench">
    <div class="lb-title">${actions}<span class="dg-grow"></span><span class="lb-tag">${esc(state)}</span></div>

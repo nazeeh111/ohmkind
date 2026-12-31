@@ -51,6 +51,7 @@ function fxPlot(v){
 }
 function fxAdvice(v){
  const {answer:a,repair:s,rows:r}=v,c=a.choice,g=a.groups
+ if(v.review&&!v.example)return ['Review line '+v.review.line+' · '+v.review.point,v.review.detail]
  if(s&&!s.covered)return ['Check the receiver first.','A repeated reading falls outside the modeled limits for this receiver. A repair is inconclusive.']
  if(s&&!s.demonstrated)return ['No failure to verify.','All original checks already allowed normal behavior. The output alone may never reveal a change on another branch. A separate value can help.']
  if(s)return [s.pass?s.responseFailed?'The signal is back.':'The earlier checks now pass.':'The fault is still here.',
@@ -60,7 +61,7 @@ function fxAdvice(v){
  if(g.length===1){
     if(!g[0].ref)return ['The design still fits.','These readings fit ordinary part variation. They cannot rule out every wiring or contact problem.']
     const p=fxPart(v,g[0].ref)
-    return [p.ref+' is the only match in this model.','The plan calls for '+partValue(p)+'. '+(v.example?'Try that value and repeat every check.':'Confirm its value independently. An extra path can imitate a changed part.')]
+    return [p.ref+' is the only match if one part changed.','The plan calls for '+partValue(p)+'. '+(v.example?'Try that value and repeat every check.':'Confirm its value independently. An extra path can imitate a changed part.')]
  }
  if(!c)return ['No clear split yet.','The available readings overlap. Check for a hidden path or bring back an unavailable point.']
  const names=g.map(t=>t.ref||'ordinary variation')
@@ -175,6 +176,12 @@ function fxPanel(u){
  const v=fxSession(u)
  if(!v)return lead('Readings expired','Open the updated circuit before comparing again.')
  const {bank:b,answer:a,example:e,rows:r,record,repair:s}=v,manual=!record&&!e
+ if(v.review&&!v.edit&&!v.tone&&!v.follow&&!e){
+    return `<div class="fx-advice fr-panel" tabindex="-1">${lead(...fxAdvice(v))}
+    <p>Keep the circuit disconnected. Check the units, receiver and saved signal point before drawing a conclusion. All readings are still here.</p>
+    <div class="dg-actions">${manual?btn('fx:blocked','Review this line','edit','dg-primary'):''}${btn('fx:export','Save for review','save','dg-out')}</div>
+    ${fxSaved(v)}</div>`
+ }
  if(v.duo)return pairPanel(v)
  if(v.tone)return toneShow(v)
  if(v.follow)return followNotes(v)
@@ -197,7 +204,7 @@ function fxPanel(u){
  const scale=`<div class="fx-meta"><span>${label}</span><b>${r.length} ${r.length===1?'reading':'readings'} · ${g.length} ${g.length===1?'possibility':'possibilities'}</b></div>`
  return `${scale}<div class="fx-grid"><div>
  <div class="fx-advice" tabindex="-1"><h2>${esc(title)}</h2>${!s&&g.length&&v.removed.length?`<p class="fx-near">${esc(fxName(r.at(-1))+' rules out '+v.removed.join(', ')+'.')}</p>`:''}<p>${esc(copy)}</p>${s?'':fxNear(v,c)}
- <div class="dg-actions">${primary}${manual?btn('fx:after',v.followDraft?'Continue recheck':'Compare a repair','repair','dg-out'):''}${c?btn('fx:skip',c.part?'No part reading':'Point unavailable','','dg-out'):''}
+ <div class="dg-actions">${primary}${manual?btn('fx:overview','Plan next readings','axis','dg-out'):''}${manual?btn('fx:after',v.followDraft?'Continue recheck':'Compare a repair','repair','dg-out'):''}${c?btn('fx:skip',c.part?'No part reading':'Point unavailable','','dg-out'):''}
  ${v.skip.length?btn('fx:restore','Restore points','reset'):''}</div></div>
  ${record?v.sweeps.length?(r.some(t=>t.part)?btn('fx:signals','Signals only','undo','dg-out fx-turn'):
     btn('fx:reuse',v.sweeps.length===1?'Include '+v.sweeps[0].part+' sweep':'Include saved sweeps','graph','dg-out fx-turn')):

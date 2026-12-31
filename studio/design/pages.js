@@ -30,7 +30,7 @@ function briefPage(u){
     ${d.lanes.length===2?mini('remove:'+i,'x','Remove input '+refLetter(i)):''}</div>`
  }).join('')
  return page(u,bar(lead('Project brief','Describe a different idea in Guide, or edit this rule.'),btn('new','Examples','grid','dg-out'))+
-   `<div class="dg-hero"><div class="dg-photo">${photograph(d,pointNowF(makeWorkF(d)),'brief')}</div>
+   `<div class="dg-hero"><div class="dg-photo wg-draft">${photograph(d,pointNowF(makeWorkF(d)),'brief')}<span>Example state</span></div>
     <div>${labeled('Project name',inp('name','Project name',d.name,'maxlength="36" data-change="name"'))}<p>${esc(sentenceF(d))}</p></div></div>
     <section class="dg-section">
     ${bar(line('Inputs','tune'),d.lanes.length===2?sel('logic','Trigger logic',d.logic,[['all','Both conditions'],['any','Either condition']]):btn('add','Add input','plus','dg-out'))}
@@ -44,13 +44,13 @@ function briefPage(u){
 }
 function partsPage(u){
  const f=product(u),data=stock(f,u.build),n=u.build.count
- const counts=data.rows.map((r,i)=>`<tr><td><button class="dg-ref" data-do="part:${r.p.ref}" type="button">${icon(partIcon(r.p))}<b>${esc(r.p.type==='header'?'Header':r.p.value)}</b></button>
+ const counts=data.rows.map((r,i)=>`<tr><td><button class="dg-ref" style="--item:${[green,violet,orange,'#74b7e9','#bdcf86'][i]||dim}" data-do="part:${r.p.ref}" type="button">${icon(partIcon(r.p))}<b>${esc(r.p.type==='header'?'Header':r.p.value)}</b></button>
    <small>${esc(r.refs.join(' · '))}</small></td><td>${esc(r.p.detail)}</td>
    <td>${r.qty}</td><td>${inp('price:'+i,'Unit USD for '+r.refs.join(', '),(r.price/100).toFixed(2),'inputmode="decimal" data-change="price:'+i+'"')}<small>${Object.hasOwn(u.build.prices,r.key)?'Entered':'Estimate'}</small></td><td>${dollars(r.total)}</td></tr>`).join('')
  const list=`<div class="dg-table"><table><thead><tr><th>Part</th><th>Specification</th><th>Qty</th><th>Each (USD)</th><th>Total</th></tr></thead><tbody>${counts}
  <tr><td>Bare PCB</td><td>${sizeOf(boardForF(f))}</td><td>${n}</td><td>${inp('bare','Bare PCB unit USD',u.build.bare===null?'':(u.build.bare/100).toFixed(2),'data-change="bare" placeholder="Optional" inputmode="decimal"')}</td><td>${data.pcb===null?'—':dollars(data.pcb)}</td></tr></tbody></table></div>`
  return page(u,bar(lead('Parts & cost','Editable estimates for the passive input board.'),btn('download:bom','Save CSV','save','dg-out'))+
-   `<div class="dg-budget"><div><span>${data.pcb===null?'Parts subtotal':'Estimated subtotal'}</span><strong>${dollars(data.total)}</strong><small>${dollars(Math.round(data.total/n))} per board</small></div>
+   `<div class="dg-budget"><div><span>${data.pcb===null?'Parts subtotal':'Estimated subtotal'}</span><strong>${dollars(data.total)}</strong><small>${dollars(Math.round(data.total/n))} per board · ${data.pcb===null?'Bare board excluded':'Includes bare board'}</small></div>
     <div>${num('count','Boards',n,1,1000)}<small>USD · quantity ${n}</small></div></div>
     <div class="dg-stack">${data.rows.map((v,i)=>`<i style="flex:${v.total||0};background:${[green,violet,orange,'#74b7e9','#bdcf86'][i]}"></i>`).join('')}<i style="flex:${data.pcb||0};background:#8f9cb0"></i></div>
     ${list}
@@ -63,7 +63,7 @@ function inputs(u){
    const t=inputsF[l.id],value=q.drive[i]
    return `<div class="dg-slider"><div class="dg-between"><b><em style="color:${color(i)}">${refLetter(i)}</em>${esc(t.title)}</b><em>${esc(unitF(l,value))}</em></div>
     <div class="dg-range">${btn('drive:'+i+':0',t.low,'','dg-out '+on(value<.5))}
-    ${t.binary?'':`<input type="range" min="0" max="1000" step="1" style="accent-color:${color(i)}" aria-label="${quote(t.title)}" aria-valuetext="${esc(unitF(l,value))}" data-range="input:${i}" value="${Math.round(value*1000)}">`}
+    ${t.binary?'':`<input type="range" min="0" max="1000" step="1" style="--range:${color(i)};--amount:${value*100}%;accent-color:${color(i)}" aria-label="${quote(t.title)}" aria-valuetext="${esc(unitF(l,value))}" data-range="input:${i}" value="${Math.round(value*1000)}">`}
     ${btn('drive:'+i+':1',t.high,'','dg-out '+on(value>=.5))}</div></div>`
  }).join('')
 }
@@ -113,9 +113,9 @@ function releasePage(u){
     ${rows}
     <section class="dg-section">${line('Draft files','folder')}
      <p>KiCad, controller source, SPICE, case study, editable project and check results. Only the filter board is laid out. Virtual sensors and the controller stay in the simulator.</p>
-     ${btn('download:packet','Download review ZIP','save','dg-primary',!r||!r.pass||!b.passed)}
+     ${r?.pass?'':'<p class="wg-lock">'+icon('info')+(r?'The draft ZIP unlocks after all required checks pass.':'Review this revision to prepare the draft ZIP.')+'</p>'}
      ${r&&!r.pass?'<small>Resolve failed checks before creating the complete package. You can always save the design.</small>':''}
-     <p>${icon('info')} Simulation only. Hardware, contact sensing, interlocks and physical dimensions still need testing. This draft gives no permission to power a board.</p>
+     <p class="wg-caution"><b>Simulation only.</b> Leave hardware unpowered. Contact sensing, interlocks and physical dimensions still need testing.</p>
      ${links([['Save design','save','save'],['Code','code','code'],['Budget','download:bom'],['SPICE '+refLetter(f.lane),'download:input'],['Signals','download:vcd'],...(!fit.issues.length?[['Tray STL','download:tray'],['Cover STL','download:cover']]:[])],'dg-out')}
     </section>${section('Build and debug',links([['Assembly guide','practice','grid'],['Find a fault','classic:debug','repair'],['Bench & AD2','lab:launch','graph'],['Saved tests','tests','check']],'dg-out'))}`)
 }

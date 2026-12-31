@@ -2,7 +2,7 @@
 
 **Find the next measurement that matters.** A filter can pass a steady voltage check and still respond too slowly. Give BenchGuide a reading, compare the possible causes and see what would tell them apart. Try the repair in simulation before changing your design.
 
-**[Open BenchGuide](https://nazeeh111.github.io/ohmkind/#start)** · [Try the ninth reading](https://nazeeh111.github.io/ohmkind/#dispute) · [User guide](studio/README.md) · [Command line](studio/CLI.md) · [Test results](#what-has-been-tested)
+**[Open BenchGuide](https://nazeeh111.github.io/ohmkind/#start)** · [Trace two pads](https://nazeeh111.github.io/ohmkind/#copper) · [Choose a reading](https://nazeeh111.github.io/ohmkind/#choose) · [User guide](studio/README.md) · [Command line](studio/CLI.md) · [Test results](#what-has-been-tested)
 
 [![BenchGuide opens on a working plant alarm with two sensors, a filter card and a flag display.](studio/preview/start.jpg)](https://nazeeh111.github.io/ohmkind/#start)
 
@@ -20,10 +20,12 @@ The examples run locally in a browser. No login, model subscription or hardware 
 | Check a repair | [Compare two capacitors](https://nazeeh111.github.io/ohmkind/#recheck) or [read two waveforms](https://nazeeh111.github.io/ohmkind/#scope) from a CSV. |
 
 <details>
-<summary>Browse all 19 questions and guided exercises</summary>
+<summary>Browse all 21 questions and guided exercises</summary>
 
 | What do you want to find out? | Try this |
 | --- | --- |
+| Where does this pad go? | [Follow the copper](https://nazeeh111.github.io/ohmkind/#copper) from the soil sensor to the controller. Find the largest voltage difference, reverse the two pads and see the same path in the schematic. |
+| What should I check next? | [Start with one reading](https://nazeeh111.github.io/ohmkind/#choose). Nine explanations fit. Move the marker across the predicted ranges and reveal a saved voltage to reduce the list to four. |
 | Could two faults hide each other? | [Try restoring R1 or C1](https://nazeeh111.github.io/ohmkind/#balance). Both values are wrong and the response still looks right. Replacing either one alone makes it worse. |
 | Which part changed? | [Solve a two-stage mystery](https://nazeeh111.github.io/ohmkind/#diagnose). Three parts can explain the first reading. Reveal one more and see which possibilities disappear. |
 | How much signal gets through? | [Read two waveforms](https://nazeeh111.github.io/ohmkind/#scope). Choose **Try an example**. Compare the two amplitudes on one scale, then align their heights to see the lag. |
@@ -46,11 +48,19 @@ The examples run locally in a browser. No login, model subscription or hardware 
 
 </details>
 
+## Follow the same signal from drawing to diagnosis
+
+[![Planned path from J1.1 through R1 to J2.1. At 2,210 ms the simulated voltage difference reaches 355.5 mV.](studio/preview/pads.svg)](https://nazeeh111.github.io/ohmkind/#copper)
+
+[Trace two pads](https://nazeeh111.github.io/ohmkind/#copper) and choose **Find peak**. The first pad reaches 580 mV while the second is still at 224.5 mV. Follow the path through R1 and the 13.97 mm of copper on either side. Switch to the schematic or 3D board without losing the selected pins. [How to choose another pair](studio/README.md#trace-two-pads).
+
+[Start a separate investigation](https://nazeeh111.github.io/ohmkind/#choose) with one simulated voltage. Nine explanations fit it. The planner compares the predicted ranges across all nine and suggests a reading between the filter stages. **Reveal saved reading** reduces the list to four. **Use all 8 saved signals** leaves two.
+
 ## When a convincing answer is incomplete
 
 [![A two-stage filter and the two separate ranges for C47 that distinguish a change in R17 from a change in both R17 and C47.](studio/preview/reading.svg)](https://nazeeh111.github.io/ohmkind/#dispute)
 
-In [trial 31](https://nazeeh111.github.io/ohmkind/#dispute), eight readings leave R17 as the only suspect if one part changed. The same readings also fit a different R17 together with a changed C47. Select **Try 92 nF for C47**. That extra example observation rules out R17 alone. The first eight readings came from a scored simulation. The ninth was added afterward for teaching.
+In [trial 31](https://nazeeh111.github.io/ohmkind/#dispute), eight readings leave R17 as the only suspect if one part changed. The same readings also fit a different R17 together with a changed C47. Select **Try 92 nF for C47**. That extra observation rules out R17 alone. Choose **Back to 8 readings**, then **Try 220 nF**. R17 alone still fits. The first eight readings came from a scored simulation. The two extra values were added afterward for teaching.
 
 If a pair fits and ordinary tolerances can explain the same notes, the comparison says **No fault is required**. It also shows when an independently measured component can differ from its marking and remain within tolerance.
 
@@ -102,8 +112,9 @@ See [the CLI guide](studio/CLI.md) for structured output, command previews, save
 ## What has been tested
 
 * In the [single-change study](studio/DIAGNOSIS.md#results-and-limits), the app isolated the right part in 39 of 48 simulated faults and kept nine cases open. No unique call was wrong.
+* In a [24-case test on six new designs](studio/DIAGNOSIS.md#how-did-it-do-on-new-designs), a fixed sweep found a unique correct explanation for 3 of 18 faults. Adaptive voltage checks did so for 5. With one independent part reading allowed, the count rose to 9. Both elapsed-time targets were missed.
 * With [two changes at once](studio/DIAGNOSIS.md#two-changed-values), six of 16 cases admitted more than one pair. A good numerical fit still needs independent evidence.
-* The [latest timing run](studio/DIAGNOSIS.md#response-time) missed eight of eleven elapsed-time targets. There have been no human trials.
+* The [latest timing run](studio/DIAGNOSIS.md#response-time) missed eight of thirteen elapsed-time targets. There have been no human trials.
 
 <details>
 <summary>View all software checks, raw results, hardware files and limitations</summary>
@@ -117,6 +128,7 @@ See [the CLI guide](studio/CLI.md) for structured output, command previews, save
 | Two changed values | [40 additional simulations](studio/pair-rows.json) included 16 two-change cases. The search returned each planted pair, plus 11 other examples consistent with the measurements. Six cases had multiple answers. All 27 examples passed a separate ngspice check. No examples were returned for the 24 controls. [Study and limits](studio/DIAGNOSIS.md#two-changed-values). |
 | Fault isolation | In [56 label-separated simulations](studio/diagnosis-rows.json), 39 of 48 faults were uniquely identified, nine stayed ambiguous and all eight controls retained an ordinary explanation. Voltage readings alone isolated 14. There were no false unique calls. The first timing run missed both targets. [Later timings and remaining misses](studio/DIAGNOSIS.md#response-time). |
 | Diagnosis | [Locked synthetic cases](revf/study/README.md) cover 96 primary builds and 18 controls. The [current replay](studio/checks/replay.cjs) checks all 114 stored decisions and 84 complete repair histories. The original synthetic set had 0 misses in 84 faults, 0 false alarms in 12 healthy cases and 96 of 96 primary cases decided. A further 18 damaged follow-up controls were withheld or rejected. These are regressions on known records. |
+| Copper paths | [An independent distance table](studio/checks/copper.cjs) agreed on all 1,184 ordered pairs of different pads across eight designs. Tests included layer crossings, through pads, the signed voltage difference and expiry after edits. This checks drawings only. |
 | 3D assembly | A [separate camera calculation](studio/checks/orbit.cjs) checked all 60 active socket centers in 72 views, 16 close-ups and 12 refused actions. A projection check does not measure touch accuracy or physical placement. |
 | Alternate layouts | [The placement check](studio/checks/arrange.cjs) compared 512 partial layouts with an independent enumeration of reversible parts. It also reversed all nine resistors in a ladder, checked minimum spacing in 24 previews and reopened four saved assemblies before scanning them again. |
 | Pulse duration | The [pulse test](studio/checks/pulse.cjs) compared the threshold search with full sweeps on all 12 sensor inputs in eight examples. A second calculation of filtered voltage and controller state checked 482,800 samples, including tolerance settings. |

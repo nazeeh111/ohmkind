@@ -12,6 +12,8 @@ function showPage(u,name){
  requireBG(pages.includes(name),'Choose a stage.')
  u.page=name;u.running=false;u.modal='';u.drawer=false
  if(name!=='Board')u.lesson=null
+ if(name!=='Board'&&u.panel==='paths')u.panel='inspect'
+ if(!['Board','Schematic'].includes(name))u.cuPins=[]
  u.start='';if(!['Schematic','Board'].includes(name))u.focusNet=''
  u.shift=[0,0]
  if(name!=='Board'&&name!=='Schematic')u.tree=false
@@ -20,6 +22,9 @@ function showPage(u,name){
 function showView(u,id){
  requireBG(views.includes(id),'Choose a board view.')
  showPage(u,'Board');u.view=id;u.recenter=true
+ if(id==='copper'&&!u.trial&&!u.lesson)u.panel='paths'
+ else if(u.panel==='paths')u.panel=u.cuPins.length?'inspect':'guide'
+ if(!['copper','assembled','system'].includes(id))u.cuPins=[]
  if(!['assembled','exploded','copper'].includes(id))u.lesson=null
  if(['wires','breadboard'].includes(id))u.tree=false
  if(['assembled','case','exploded','copper'].includes(id))stateBG(product(u)).scene=id
@@ -161,6 +166,10 @@ function talk(u,text){
     if(/\b(mains|medical|charger|ignition|lithium|battery|inverter|relay|robot|solar|camera|raspberry|arduino|esp32|drone|wifi|wi-fi|wireless|bluetooth|sms|internet|motor|usb|heater|smoke|safety|fire)\b|\b\d+(\.\d+)?\s*volts?\b|\b\d+v\b/.test(s)){
        say(u,'That needs hardware or connectivity beyond this local model. I can simulate one or two inputs, passive filters and a lamp, chime, flag or fan. Nothing here drives a device.',[['See examples','new'],['Import a circuit','open']]);return
     }
+    const ends=s.match(/^(?:trace|compare|probe|show)(?: the path)?(?: from| between)?\s+([rcj]\d+[.][12])\s+(?:to|and|→)\s+([rcj]\d+[.][12])[.?]?$/)
+    if(ends){cuAction(u,'between',ends.slice(1).map(p=>p.toUpperCase()));return}
+    const span=s.match(/^(?:probe|trace|show)(?: across| both pins of| the pins of)?\s+([rcj]\d+)[.?]?$/)
+    if(span&&/^(?:probe|trace|show both|show the pins)/.test(s)){cuAction(u,'component',span[1].toUpperCase());return}
     if(/^(?:show |open )?(?:logic analyzer|logic analyser|logic trace|vcd|digital timing)\??$/.test(s)){
        traceAdjust(u,'project');return
     }
