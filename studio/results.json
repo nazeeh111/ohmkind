@@ -102,9 +102,41 @@
     "source": "GitHub Pages on main, commit 249da22149d7b0c04a6ca3b65d93e2d89a8071bb",
     "files": {
       "timing.jpg": "f76675ef782aa320edcced94980c357fb747603c24441924dc0f0a3f94beab0c",
-      "workbench.jpg": "5dd0d1bc44df29d7f1f6c2b64f69148585721a80e0d9b3abe60a2d4696cf776c"
+      "workbench.jpg": "5dd0d1bc44df29d7f1f6c2b64f69148585721a80e0d9b3abe60a2d4696cf776c",
+      "designer.jpg": "26503cb43cd87bd2563138f1817b966445523b6586b57dcdb06b3b9644bc8c1e",
+      "bench.jpg": "162e197962b103a5856309437629ff7623765caa8ad3ebf03f3e8f327a8a12a8",
+      "start.jpg": "cf8ad75d50bbefe141280a5349e9426515a34f985b405456ffb67ff91350c6e2",
+      "assembly.jpg": "834919505a13beebed753cec1f485391493da3717414e51a55cc26cc022a0006",
+      "limits.jpg": "845a8128c1a5ed1f22bc078abe6173797d312c746cd06d53baa18ae847e3e4fd",
+      "contact.jpg": "bc2dcef10db9e606526a44ccf3e635d61541f368efde49cf64a796360bae942f",
+      "probes.jpg": "f720d77444e2020d5a5f6ceb9420d314a6ecad1161be8ce337b5eade51e9fca1",
+      "parallel.jpg": "69f25b7bc6aec86cb378712273f85bd57c1023c4eea69fde38b44bbacdaa9eda",
+      "capture.jpg": "c07472c21e855fbf31011077d219cb4a9455d3a093b13e53bbeb99d51ad94a84",
+      "pulse.jpg": "a4a9a90755cfbc191ef89bce78d33c0ddf89071dfa1b3f7c7d523c80bc19b46d",
+      "signal.jpg": "6b724cfea0a0dfb4c31ad0da7ec9be85b111644a02a0cc45595beb36d72160c4"
     },
-    "note": "Opening and timing views were inspected on the cited deployment. The later placement fix and chart sizing were retested separately."
+    "note": "Browser captures from published revisions. See sourceByFile for the revision of each image. The older timing, workbench and designer images document earlier interfaces. The images do not constitute a hardware test.",
+    "sourceByFile": {
+      "timing.jpg": "249da22149d7b0c04a6ca3b65d93e2d89a8071bb",
+      "workbench.jpg": "249da22149d7b0c04a6ca3b65d93e2d89a8071bb",
+      "designer.jpg": "8b5bbd3b895895775d9d42746b5cc70ac4213c57",
+      "bench.jpg": "3bfc4dc8ea75c2a69d3457624f47756ee94ed819",
+      "start.jpg": "a5a8406fddd59b8801245f4efb40564fcdcd3bec",
+      "assembly.jpg": "a5a8406fddd59b8801245f4efb40564fcdcd3bec",
+      "limits.jpg": "6e290c1ce780e2e867f359170ec39ee5794788cf",
+      "contact.jpg": "6e290c1ce780e2e867f359170ec39ee5794788cf",
+      "probes.jpg": "1e7da1ea02dd8ba139a99ac320bbc9cbea5c727e",
+      "parallel.jpg": "1e7da1ea02dd8ba139a99ac320bbc9cbea5c727e",
+      "capture.jpg": "2b5af85377f63e0fa0f72146e3b9dc6eaf163538",
+      "pulse.jpg": "3a395967b46c7dca59358f6d03724050fa2694c9",
+      "signal.jpg": "431ce59e9f64a19926acef0082759f1c4256a3f2"
+    },
+    "review": "Earlier public revisions were exercised at desktop and mobile widths, including 320 and 390 CSS pixels. The new checklist, conflict and tolerance views were tested through the compiled controls and data. Their final live rendering could not be checked when browser access was lost. No formal accessibility certification or user study.",
+    "figure": {
+      "file": "reading.svg",
+      "source": "Synthetic trial 31 and a separate illustrative ninth reading",
+      "sha256": "0b0dc5218d1ed60284c03fe19c20d3ae4d9a68036e12a9e70ab9f809480646b4"
+    }
   },
   "design": {
     "groups": 14,

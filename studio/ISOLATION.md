@@ -1,6 +1,6 @@
 # Off-state faults and acquisition timing
 
-**Keep the prototype disconnected and unpowered. Leave J2 open. No mains.** This is a design review and a replay of synthetic data. The proposed alternatives exist only as logic models. No board, relay, sensor, instrument, fixture or safety function was tested. The guide firmware requests no measurement power.
+**Keep the prototype disconnected and unpowered. Leave J2 open. No mains.** This is a design review and a replay of synthetic data. The alternatives in the original comparison are logic models. A [separate review coupon](cutoff/README.md) now also has draft copper and an off-state leakage simulation. Leave JA and JB unpopulated. No board, relay, sensor, instrument, fixture or safety function was tested. The guide firmware requests no measurement power.
 
 [Reproduce the audit](checks/isolation.py) · [Cutoff pin table](../revd/hardware/cutoff/pins.csv) · [Prototype restrictions](../revd/hardware/BUILD.md) · [Review status](README.md#prototype-release-is-blocked)
 
@@ -23,6 +23,10 @@ The [model](checks/isolation.py) binds the first two cases to the issued connect
 A future review must demonstrate independent removal of energy, direct observation of the actual route, controlled discharge, no rebound, a bounded fault current even after a protection fault, and an independent latched stop. It must address switching transients, stored energy, returns through the host, temperature, common faults and protection of the connected instrument. The [AD2 manual, page 7](https://digilent.com/reference/_media/reference/test-and-measurement/analog-discovery-2/ad2_rm.pdf) describes the USB and ground reference. A differential input does not remove common-mode constraints.
 
 The [Panasonic switch listing](https://industry.panasonic.com/ap/en/products/control/relay/photomos/number/aqy212eh) specifies a maximum off-state leakage of 1 µA and maximum turn-on and turn-off times of 4 ms and 1 ms under its specified conditions. It lists no overcurrent protection. The binary model omits leakage. These component specifications cannot guarantee timing for a complete route. See the [manufacturer's safety cautions](https://industry.panasonic.com/global/en/products/control/relay/photomos/cautions_use).
+
+### Two separated input paths
+
+The [coupon archive](cutoff/split-review.zip) preserves both open gaps and separate optical drive returns. It does not change the issued board. In the [240 calculated and simulated samples](cutoff/ngspice.json), the limiting voltage reached at least 10 mV in 42 of 120 modeled settings. The study explores leakage and stored charge. It cannot establish a safe discharge time, independence, isolation or a safe physical test threshold. See the [limits and generator](cutoff/README.md).
 
 ## What the two simulated WaveForms recordings establish
 

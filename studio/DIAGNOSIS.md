@@ -1,0 +1,242 @@
+# Finding a changed value from a few readings
+
+[Open a mystery](https://nazeeh111.github.io/ohmkind/#diagnose) · [Try a recording](https://nazeeh111.github.io/ohmkind/#ad2) · [Run the comparison yourself](CLI.md)
+
+A circuit can pass a steady voltage check and still respond too slowly. A larger resistor and a larger capacitor can cause a similar delay. The hard part is deciding which observation would tell them apart. The first search keeps candidate ranges for a single changed part. You can also ask for concrete examples where two values changed.
+
+## Try a repair before opening a file
+
+[Open the capacitor repair](https://nazeeh111.github.io/ohmkind/#recheck). A filter that should use 100 nF contains 1 µF, ten times as much capacitance. Each of the three simulated capacitor values produces almost exactly 1 V at DC. Try both replacements in either order.
+
+| C1 | Output peak at 100 Hz | What the repeat shows |
+| --- | ---: | --- |
+| 1 µF | 157 mV | Original failure |
+| 220 nF | 586 mV | A larger swing, still late and too small |
+| 100 nF | 847 mV | Back inside the modeled limits |
+
+**Steady only** deliberately omits the new tone. It must stay incomplete. **Why C1?** shows the independent R1 value that helped distinguish two possible causes. The chart reconstructs two cycles from the recorded gains and phases on one scale. The three traces represent separate conditions. No simultaneous acquisition across repairs is implied.
+
+## Make a diagnosis
+
+1. **Reveal reading** adds just the requested observation. The first mystery starts with a two-stage filter. R1, C1 and C2 can all explain the output at 100 Hz. The next point is the connection between the stages, called **mid**. A simulated reading there at 1 kHz leaves two possibilities.
+2. **Reveal C1 value** adds information from a separate simulated test. It leaves R1. The highlighted interval is a range of possible values. A real reading needs its own validation.
+3. Choose **What else could cause this?** to construct a second circuit. A 22 kΩ resistor and a 10 kΩ resistor with an extra 12 kΩ in series can produce the same signal between the accessible terminals. Replace R1 in both models. Only the first repair removes the extra resistance.
+4. Return to the readings. **Try replacing R1** runs a new simulation with the marked value. It repeats every earlier reading, then checks the steady voltage, the step response, gain and phase. Open **Try a replacement first** in any unfinished mystery to see what an unsuccessful guess looks like.
+5. Choose another mystery or open your own file. Try **Point unavailable** or **No part reading** when you cannot get the suggested data. These controls remove a whole point from future suggestions. Existing readings remain part of the calculation. **Restore points** makes skipped points available again.
+
+### When a change is invisible
+
+A resistor directly across an ideal voltage source changes the current drawn from it. It cannot change that voltage. An output-only check may therefore look normal even if the resistor is wrong. **No failure to verify** means the original checks were already in range. The simulation refuses to call a replacement a repair in this situation. Two regression cases cover an extra resistor and an extra capacitor across the source.
+
+## Use an unfamiliar circuit
+
+Open a supported circuit, check its parts and choose the output. On **Plan**, choose **Find the fault**. You can try a hidden change on this design or use saved readings. Start with any known signal point. Choose the point by name and enter amplitude and phase, gain and phase, DC voltage, or an independent component value. When a recommendation is available, the next form starts at that point. The pin icon locates the part on the board.
+
+For multiple readings, use **Paste readings**. Here is a deliberately ambiguous observation of the [example low-pass filter](../examples/passive.asc).
+
+```text
+ac,out,100,-6,-58
+```
+
+The gain is −6 dB relative to the fixed input at 100 Hz. The output lags by 58 degrees. Add `part,R1,10k` on a new line to try the effect of an independent reading. It now points to C1. The data can also fit an extra capacitor in parallel. If you add `part,C1,100nF`, the three observations conflict with a single changed part. Review the indicated lines, instrument setup, model and wiring. Nothing is deleted automatically.
+
+| Row | What it means |
+| --- | --- |
+| `dc,out,0.62` | 0.62 V at the output with respect to the return |
+| `ac,out,100,-6,-58` | 100 Hz, −6 dB gain, −58 degrees |
+| `volts,out,440,0.3,-72` | 440 Hz, 0.3 V amplitude, −72 degrees, using the same amplitude convention as the source |
+| `part,R1,10k` | Independent 10 kΩ indication, modeled with ±5% allowance |
+
+Use one entry per signal point and frequency, or per part. Use up to 32 entries, including up to eight custom frequencies between 1 Hz and 10 kHz. Use the point names and part identifiers displayed in the editor. The plan supports one ideal grounded input above 0 V and up to 2 V, with up to six R, L, C or ideal controlled voltage source elements. The search changes a single passive value. Gain-stage tolerance is included. Nonlinear elements, model substitutions and unknown active behavior need separate analysis.
+
+## Two changed values
+
+[Try a cancellation](https://nazeeh111.github.io/ohmkind/#balance) · [Open an eight-reading case](https://nazeeh111.github.io/ohmkind/#dispute) · [Get the raw cases](pair-rows.json) · [Run it locally](CLI.md#look-for-a-second-changed-value)
+
+If the only suspect is R17 under a one-change assumption, it is tempting to replace R17. A second component can change how much resistance would explain the data. In [trial 31](examples/recheck/ladder.txt), one concrete alternative uses about 914 Ω for R17 and 92.6 nF for C47. The two explanations predict different independent readings for C47.
+
+[![Trial 31. The two-part example predicts about 88 to 98 nF while the single-change explanation predicts about 199 to 243 nF.](preview/reading.svg)](https://nazeeh111.github.io/ohmkind/#dispute)
+
+The candidate ranges include the independent reading allowance. **Try 92 nF for C47** adds an illustrative ninth observation. The reader recomputes both searches and shows what that observation rules out. This extra observation is outside the 40-case evaluation. The pair search can find a different fitting value after the addition.
+
+On another circuit, choose **Could two parts explain it?** after entering measurements. Compare the proposed values and their planned holes. **Previous pair** and **Next pair** cycle through examples when several are available. **Restore marked values in the model** changes only the preview. The signal count describes the predictions for the existing points. A matching signal alone cannot establish that a repair was made.
+
+**Enter a saved reading** prepares the proposed signal point, frequency or part. If the two example predictions overlap or the point is unavailable, no comparison is offered at that point. **No part reading** or **Point unavailable** asks for another comparison. A signal choice considers DC first, then changing signals, then a separate component value. Each accepted separation is between the displayed alternatives. Other values, including other fits of the same pair, might still fit. Open **Why one changed part falls short** when the original set was inconsistent. It highlights a conflicting subset under the one-change exclusion test. More than one subset may be possible.
+
+### What the extra search tests
+
+* For each pair of passive parts, start with the remaining values at their markings. If an independent reading excludes a neighbor’s marking but allows an in-tolerance value, the current search can use that value instead. Try values between 0.1 and 0.8 or between 1.25 and 10 times nominal, outside tolerance. Respect independent readings. A local search tries to minimize the worst normalized discrepancy across all observations. It interpolates the determinants, never the voltage ratio.
+* Recalculate a proposed pair with a separate real-valued linear solver. Check the same set of parts at every point. Require DC error no greater than 20 mV. For a changing signal require both gain error within 0.5 dB and phase error within 5°. Check for weak signals, high impedance or excessive modeled disturbance. Return at most one example for a given pair.
+* When comparing one of those examples to the surviving one-change families, retain the full one-change ranges. The two-part side describes a single concrete example. The projection for a voltage comparison includes uncertainty in the new observation. Separate part readings use ±5% of the indicated value. No comparison implies a physical test is safe or possible.
+
+### What happened in the study
+
+The [predeclared protocol](PAIRS.md), [frozen inputs](pair-freeze.json), [scored code](https://github.com/nazeeh111/ohmkind/commit/f02fa4018c655dc99847442c2ffe33f5e585970a), [reader](checks/pair-reader.cjs), [grader](checks/pairs.py) and [raw rows](pair-rows.json) are available. A separate process provided the intended circuit and notes without the answers. The networks and distributions were known to the developers. The observations came from ngspice. A second ngspice run evaluated each returned example.
+
+| Cases | Included planted pair | Other outcome |
+| --- | ---: | --- |
+| Eight changes to two parts, signals alone | 8 / 8 | One or more examples per circuit |
+| Eight changes to two parts, one separate part value | 8 / 8 | One or more examples per circuit |
+| Sixteen ordinary or single-change controls | — | No examples, all passives independently constrained |
+| Eight contradictory controls | — | No examples, signals only |
+
+All 16 planted pairs appeared. There were no missed pairs and no invalid examples among the 27 returned. Eleven additional examples also matched. Six of 16 two-change cases were ambiguous. In 13 of the 16, one change could not explain the readings. The original search had multiple candidates in two and a single suspect in one. That last case is the one shown above.
+
+These are inclusion results. There is no claim of exact value recovery or unique diagnosis. In particular, a voltage-only measurement on an ordinary board can have valid two-part explanations even when neither part has changed. Other topologies, varying neighbors, sensor errors, active device changes, intervening edits, unknown loads and more than two faults can defeat the search. Only a small fixed set of ideal linear networks was tested.
+
+### When the measured value differs from the marking
+
+The [adaptive protocol](ADAPTIVE.md) used six new fixed circuits and varied the unchanged components within tolerance. The reader only saw the plan and the data delivered up to each decision. It started with 100 Hz and 1 kHz at the output. It could request three more observations, including at most one independent part value. The [complete trace](adaptive-rows.json) includes 109 observations and 49 follow-up requests, of which 40 came from the two-part comparison. The total includes 26 independent part checks. No one operated a physical circuit.
+
+| Result of the initial procedure | Two readings | After follow-up |
+| --- | ---: | ---: |
+| Planted pair included among the 18 pair cases | 18 | 16 |
+| Concrete examples across those cases | 109 | 48 |
+| Pair cases still compatible with at most one change | 14 | 7 |
+| Only the planted pair found and no single-change family retained | 0 | 10 |
+| Single-change cases retaining the true suspect | 6 of 6 | 6 of 6 |
+| Ordinary controls retaining the nominal family | 6 of 6 | 6 of 6 |
+| Ordinary controls with possible two-part explanations | 6 of 6 | 5 of 6 |
+
+All 88 final examples across all 30 cases passed the independent check. The search missed the planted pairs in trials **8** and **11**. Trial 8 still allowed a change in R25 alone. Trial 11 had no remaining example. An absence of additional fits cannot prove that a single part is responsible.
+
+In trial 8, L73 was marked 22 mH and the independent indication was about 20.82 mH. With a 5% reading allowance the indication excludes exactly 22 mH. Its range still overlaps the component’s 5% tolerance between 20.90 and 21.87 mH. Holding L73 at precisely 22 mH discarded a valid pair of resistor changes. In trial 11, an independent C17 reading produced the same problem on the other side of the marking.
+
+The [original search and results](https://github.com/nazeeh111/ohmkind/commit/93361a9206c9bd95f6e29cc9bcc3bd048a946ee9) are preserved. The [revised rule](design/pair-tolerance.js) tests the midpoint and endpoints of an allowed intersection. If several nearby parts have readings, it tries the same relative position in each interval. Every frequency uses the same values. The simulation shows which neighboring value it used. When both a possible pair and an ordinary interpretation remain, the comparison states **No fault is required**.
+
+The [new comparison](TOLERANCE.md) has two parts. Replaying the same final notes recovered both misses, increasing coverage to 18 of 18 and the example count from 88 to 91. Separately, 30 fresh cases put a capacitor or inductor near the edge of tolerance. A reading just beyond nominal deliberately stressed the original assumption. The initial rule missed all 18 planted pairs in this particular stress set. The new rule included all 18. **All six intact controls also admitted alternative pairs.** Their ordinary interpretation was retained. The result is evidence that the new rule handles this particular mismatch. It is not an estimate of how prevalent the mismatch is.
+
+The [raw comparison](tolerance-rows.json) contains 91 replayed examples and 123 fresh examples. All 214 passed independent ngspice checks. The count includes repeated observations and alternatives for the same trials. The fresh cases use the same six circuit families as the adaptive study. Nothing here verifies physical sensing, measured accuracy or time saved by a user.
+
+## Given two waveforms
+
+Open [Read two waveforms](https://nazeeh111.github.io/ohmkind/#scope) or start in **Plan → Find the fault → Read two waveforms**. Choose **Try an example**. At 100 Hz, 800 mV in gives 400 mV out. The second channel lags the first by 58°. The default plot removes the two DC offsets and uses one voltage scale. Drag the slider or use the arrow keys to inspect the same instant on both channels. The cursor reports the centered voltages even when the displayed heights have been matched. The plot includes at most 281 actual pairs from the beginning of the record. The fit uses all accepted samples. **Match heights for timing** changes only the drawing. The phase corresponds to a time difference within one cycle. Phase alone cannot identify how many whole cycles have elapsed.
+
+**Try this on a sample filter** starts a separate example. For your own data, open or drop one saved file with headers or paste the rows. Both paths accept up to 1.8 MB of UTF-8. To replace an active fit, choose **Change samples** first. An input needs a continuous time column in seconds, then two columns in volts. Channel 1 is the reference and channel 2 is the response. An example of the header is `Time (s),Channel 1 (V),Channel 2 (V)`. Tab separators are also accepted. Use decimal points. Lines beginning with `#` are ignored.
+
+* Choose one steady single-frequency block, 48 to 16,384 pairs, at least three cycles, at least eight samples per cycle and a frequency between 1 Hz and 10 kHz. You can supply the frequency or have BenchGuide estimate it. Open **Check the fit** for residual errors and drift.
+* When starting in the standalone reader, choose **Choose a circuit**. A supported text circuit can take the current fit into its own review. If both samples came from the same time block behind the modeled strip receivers, choose the output point and **Use as a buffered pair**. Review the model before adding the ratio. The two strip receivers both affect the result. The calculator corrects the reference side to express the response relative to the ideal source. If the estimated source peak differs from the planned drive by more than 0.5 dB, the action names the level to which it will scale the result. Only use this option when the gain applies at both levels. A ratio cannot establish the original drive amplitude. The ratio is an **unverified note**. Direct oscilloscope inputs have different loading. You can still inspect the file and save its fit independently.
+* A shared time column cannot establish that the two channels were sampled at the same instant. There is no instrument check, power permission or calibration record in a CSV. A neat-looking sine can be aliased, clipped or miscalibrated. Leave prototype hardware disconnected.
+* For the separate, short, calibrated blocks in the simulated SDK recordings, use the [offline recheck command](CLI.md#replay-a-before-and-after-sdk-pair). Do not concatenate acquisitions or relabel a CSV as a survey.
+
+## Compare your repair notes
+
+When manual readings are open, choose **Compare a repair**. Each field is tied to an earlier observation or a functional check. Enter the new values in any order. A blank field means you do not have that reading. The old value is a reminder, never a default.
+
+* For a new two-channel file, clear both fields of the matching AC row and choose **Read CSV**. Open or drop the recording. BenchGuide estimates the reference frequency independently. To compare at the original frequency, their discrepancy must accumulate to at most 0.05° over the record. This conservative rule can decline a noisy or slightly detuned file. Check the point and receiver before applying the ratio.
+* Choose **Paste a list** for an instrument log converted to rows or to add more checks. **Use guided fields** carries the additional readings back into the checklist. It keeps AC amplitudes in volts distinct from gains in dB.
+* If there are several comparable AC points, use **Previous** and **Next** in the chart. A dotted line shows the nominal prediction, a dashed line shows the earlier reading and a solid line shows the later one. Equal traces can overlap. Read the peak values and phase below the chart. The comparison asks for every original observation and includes DC and a changing output. A new value at a different frequency cannot stand in for the earlier failure.
+
+For the filter example above, start with these **before** notes.
+
+```text
+ac,out,100,-6,-58
+part,R1,10k
+```
+
+In the checklist enter **1** for the DC voltage and leave the other fields blank. Choose **Compare readings**. The result is incomplete. Choose **Edit follow-up → Paste a list** and replace the list with this full set.
+
+```text
+part,R1,10k
+dc,out,1
+ac,out,100,-1.445,-32.14
+```
+
+The result allows ordinary tolerance. All entries must be individually consistent with the nominal family and pass the shared-parameter exclusion test. Extra entries also count. If the original notes already allowed normal behavior, the comparison cannot establish that anything was repaired. Unbounded, weak, high-impedance and excessively disturbed readings can withhold a comparison. Leaving out a required point cannot hide a receiver problem from the original test. A compatible answer establishes neither a physical repair nor the actual value of one component.
+
+**Save notes and circuit** includes the normalized circuit and the text of your input. **Save comparison** also includes the second set. Open the JSON in BenchGuide to recalculate it. The reader never trusts the stored verdict or suggested next measurement. This reopens an unpowered plan. Layout history, instrument evidence and probe approvals do not travel with notes. Keep files containing your circuit and observations private unless you choose to share them.
+
+For a complete terminal example with two different input files, [recheck a 67.245 Hz recording](CLI.md#compare-two-waveform-files). The result opens in the same visual checklist.
+
+## Reuse a recording
+
+On the [simulated AD2 recording](https://nazeeh111.github.io/ohmkind/#ad2) open **Signals → Find the fault**. BenchGuide checks current revision, contact, connectivity, identity, receiver, the channel pair and timing before using the DC result and seven complex output samples. The step trace is a separate functional check. The search never substitutes the intended values for missing readings. The two remaining families are R1 and C1. This example has no qualifying impedance sweep. When a different timed record includes one, choose **Include … sweep** to recheck it against the same fixture, sequence, route, standards and adjacent branches. **Signals only** restores the voltage-only view. No label or stored simulation value can stand in for the missing sweep. **See a hidden path** opens the separate shunt comparison for that recording.
+
+A record remains tied to its revision. An edit, changed pin map or expired survey invalidates the comparison. Open the plan separately to explore private notes. Exported analyses describe a simulation and its assumptions. They cannot enter the inspection history as a survey or establish a repair.
+
+## Why another point can help
+
+1. Form one family for ordinary tolerance and one for each possible changed passive. Search both sides of tolerance, between 0.1 and 10 times nominal. Divide each side into twenty logarithmic intervals. These are enclosures of continuous values. They are not forty guessed replacements.
+2. The linear equation matrix changes by a rank-one update in conductance, capacitance, inductance or gain. Its determinant and a replaced-column determinant are therefore affine in each variable separately. Across a box of component values, each is a weighted average of the vertex values with the **same** nonnegative weights. This property does not generally hold for the voltage ratio itself.
+3. Project the denominator onto a direction that is positive at every vertex. Divide each numerator residual magnitude by this positive projection, and take the maximum to enclose the possible complex voltage in a disk. An uncertain projection leaves the box in contention. Extra tests combine residuals across measurements at shared component values. Only a strictly positive separating sum over every vertex rejects an interval by this method. A surviving box can still contain no feasible solution.
+4. Apply 20 mV at DC. The AC allowance is a disk enclosing ±0.5 dB and ±5°, plus 0.1 mV. It may keep values beyond the individual rectangular limits. Enlarge predictions for an unknown future reading as well. The disk boundaries include numerical padding. This floating-point implementation is not a certified interval proof.
+5. Use the transfer impedance from every connected strip to bound the effect of input resistance, series resistance, stray and receiver capacitance. Screen out proposals above 100 kΩ, a weak AC signal below 1 mV, uncertain bounds or excessive disturbance. Use a 20 mV DC budget and the fractional magnitude change corresponding to 0.5 dB for AC. These screens assess modeled loading only. They do not authorize a connection.
+6. Pairs whose enlarged disks do not overlap cannot produce a common response in this model. The largest mutually overlapping set bounds how many explanations one reading could leave. Prefer a small worst case, then pairs separable by two tests, then one. Residual range reduction can help with an otherwise inconclusive result. A separate part reading is a fallback, never obtained from the same response.
+7. For an alternative explanation, look for one concrete fit and check it with a second solver. Add a series or parallel component that gives the same terminal impedance in an ideal model. Compare every original accessible point at all search frequencies. At DC a series capacitor pair is open and parallel ideal inductors are a short. Their internal DC state is undetermined. There is no hidden probe at the extra internal junction. A failed example search cannot exclude another circuit.
+
+## Results and limits
+
+The [protocol](DIAGNOSIS-PLAN.md), [frozen inputs and code hashes](diagnosis-freeze.json), [individual cases](diagnosis-rows.json) and [reader](checks/diagnosis-reader.cjs) accompany the study. The reader never received the actual component values or future observations. A separate process delivered measurements from ngspice 47 with simulated observation errors. Eight circuit types were known during development. Each had six off-grid changed values and one within-tolerance control. The first observation was at the output at 100 Hz. At most four more were allowed, including at most one independent value. The initial program is preserved in [the scored commit](https://github.com/nazeeh111/ohmkind/commit/15482fff9015dda93b8eeb6178ebba608154e3ac).
+
+| Network | Correct unique calls out of six changes |
+| --- | ---: |
+| Divider | 6 |
+| Two-stage filter | 5 |
+| Ideal gain stage | 6 |
+| Bridge | 2 |
+| Coil network | 6 |
+| Parallel capacitors | 2 |
+| High-pass section | 6 |
+| Branched filter | 6 |
+
+* The true part and its value stayed in the surviving set for all 48 faults. The search isolated 39 correctly and abstained on nine. It had 81.25% coverage and 39 correct out of 39 unique calls. All eight controls still allowed normal values and remained ambiguous. There were zero false unique calls, zero false alarms on controls, and no cases with an empty set.
+* The signal-only prefix isolated 14 faults. The 115 observations included 30 independent part checks. The difference is descriptive. Each next test depended on the previous data. This was not a randomized comparison of strategies.
+* The first version missed both wall-time targets. Initial p95 was 5,392 ms against 1,000 ms. Update p95 was 415 ms against 250 ms. The corresponding CPU figures were 348 ms and 18 ms. Timings cover numerical work in the reader only. Original observations and timings remain in the raw file.
+* A [later runtime replay](diagnosis-runtime.json) used contiguous arrays for interval bounds and reused the shared tolerance corners when numerically suitable. It preserved all requested points, groups, ranges, counts and outcomes across two passes, with 112 first readings and 118 updates. First-answer wall p95 was 1,918 ms and update p95 was 635 ms. CPU p95 was 119 ms and 18 ms respectively. Both wall-time goals remained unmet. The timing runs were on a shared host, without a controlled comparison of machine load. These are repeated calculations on the same 56 cases.
+* A unique result is conditional on the model. The study did not establish field coverage, physical limits, instrument accuracy or time saved by people. A wrong connection, contact failure, second changed part, hidden path or omitted parasitic can invalidate the inference. For those issues, start in **Inspect**.
+
+## Response time
+
+All times are milliseconds. The 95th percentile is the observation at or above 95% of the sorted sample count, rounded up to the next whole rank. These are elapsed times on a shared host. CPU time counts only work scheduled on behalf of the process, including its own overhead. Neither includes human reaction time. A fast replay after a slow one is insufficient evidence of reliable performance.
+
+The first single-change study missed both deadlines. Its original samples and the first two-pass [timing replay](diagnosis-runtime.json) remain intact. The [subsequent checklist build](https://github.com/nazeeh111/ohmkind/commit/8af0e32c67ac0d59e9cce211148866cdf4fb494a) replayed those same 115 decisions twice and reached 713.1 ms at first reading and 179.2 ms on updates. The [two-change study](pair-rows.json) timed the additional example search at 681.0 ms elapsed and 40.8 ms CPU at the 95th percentile across 40 cases. It excludes importing, the first search and rendering.
+
+The [adaptive study](adaptive-rows.json) missed both elapsed-time targets. Initial p95 was 4,036.9 ms and update p95 was 1,637.7 ms, with CPU p95 of 204.7 ms and 78.8 ms. This includes constructing the model and both searches for the first decision. The narrower [tolerance check](tolerance-rows.json) excludes the first search. It took 1,054.8 ms on the reused inputs and 894.3 ms on the fresh inputs at p95. Its respective CPU times were 39.3 and 40.7 ms. Its 1,000 ms target applied to the fresh set.
+
+The [action benchmark](checks/action-time.cjs) timed 100 samples per action, including the first call. It exercises the application logic and string rendering under Node. It excludes DOM layout, browser paint, acquisition and startup. The [checklist](action-times.json), [two-part](pair-times.json) and [tolerance](tolerance-times.json) runs retain individual samples. The CPU and result columns cover the tolerance revision. All time columns are 95th percentiles in milliseconds. Host load was uncontrolled.
+
+| Action | Target | Checklist | Two-part | Tolerance | CPU | Latest result |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Change a plant input | 250 | 8.7 | 56.0 | 75.8 | 1.3 | Met |
+| Review a circuit import | 250 | 392.5 | 419.9 | 652.9 | 8.6 | Missed |
+| Place one lead | 250 | 143.8 | 228.0 | 385.6 | 5.0 | Missed |
+| Choose a sample for comparison | 1000 | 525.4 | 698.2 | 852.3 | 14.3 | Met |
+| Move the hidden-path control | 250 | 309.2 | 471.1 | 654.3 | 5.7 | Missed |
+| Locate a lead | 250 | 315.9 | 608.8 | 565.2 | 8.2 | Missed |
+| Prepare the checklist | 250 | 88.3 | 220.4 | 225.5 | 3.8 | Met |
+| Fit a new waveform | 250 | 329.3 | 533.4 | 700.5 | 7.0 | Missed |
+| Compare the repair | 250 | 23.3 | 268.4 | 410.0 | 3.9 | Missed |
+| Open both hypotheses for trial 31 | 1000 | — | 1,295.1 | 1,723.1 | 54.3 | Missed |
+| Add the ninth observation | 250 | — | 744.1 | 862.8 | 18.7 | Missed |
+
+The timing test missed four of nine elapsed-time targets in the first run, seven of eleven in the second and eight of eleven in the third. For example, the latest waveform fit had a median of 6.3 ms and a wall p95 of 700.5 ms. This spread warrants controlled browser and device tests. The six counterbalanced orders in the protocol remain unrun. There were no human participants.
+
+### Reproduce
+
+```sh
+python3 -B studio/checks/diagnosis.py --check
+python3 -B studio/checks/diagnosis.py --check --native
+node studio/checks/fault.cjs
+node studio/checks/challenge.cjs
+node studio/checks/sweep.cjs
+node studio/checks/tone.cjs
+node studio/checks/handover.cjs
+node studio/checks/after.cjs
+python3 -B studio/checks/recheck.py
+node studio/checks/pairs.cjs
+python3 -B studio/checks/adaptive.py --check
+python3 -B studio/checks/adaptive.py --native
+python3 -B studio/checks/tolerance.py --check
+python3 -B studio/checks/tolerance.py --native
+python3 -B studio/checks/pairs.py --check
+python3 -B studio/checks/pairs.py --native
+python3 -B studio/checks/dispute.py --check
+node studio/checks/action-time.cjs --check
+node studio/checks/action-time.cjs --time
+python3 -B studio/checks/diagnosis-time.py --check
+python3 -B studio/checks/diagnosis-time.py --time
+```
+
+The native check regenerates the responses from fixed numeric templates. It never passes an uploaded circuit to ngspice. The first two commands check the stored search decisions. The original times are historical. The last command measures two new replays without replacing the stored figures. The initial freeze and score commands refuse to replace the original evidence.
+
+Keep prototypes disconnected and unpowered. No mains. No physical continuity or impedance test is authorized by these examples.

@@ -19,23 +19,63 @@ from revf.checks.report import report
 def data(name):return json.loads((here/'data'/(name+'.json')).read_text())
 
 
+def studio_updates(parent):
+    """Verify the compact successor without storing the archived hardware twice."""
+    ensure(parent=='edafb22a5e1ff693b73eb0d94233fcb2bc0eed55641e889caf6cceb38fe96d7d',
+           'Review the full historical baseline before changing it.')
+    pointer=here/'reviews/design.txt'
+    current=pointer.read_text().strip()
+    ensure(re.fullmatch('[a-f0-9]{64}',current) and current!=parent,'Invalid design review identifier')
+    wanted={'README.md','revf/verify.py'}
+    for p in (root/'studio').rglob('*'):
+        name=p.relative_to(root).as_posix()
+        if '__pycache__' in p.parts or p.name=='.DS_Store':continue
+        ensure(not p.is_symlink(),'Unexpected link '+name)
+        if p.is_file():wanted.add(name)
+    seen=set()
+    with zipfile.ZipFile(root/'.stackplus-review'/(current+'.zip')) as packet:
+        raw=packet.read('manifest.json')
+        ensure(hashlib.sha256(raw).hexdigest()==current,'Design review manifest changed')
+        manifest=json.loads(raw)
+        ensure(manifest['format']=='stackplus-review-v1' and manifest['parent']==parent,'Wrong design review parent')
+        for i,row in enumerate(manifest['files']):
+            name=row['path']
+            ensure(name in wanted and name not in seen,'Unexpected or repeated review path '+name)
+            source=root/name
+            ensure(source.resolve()==source and digest(source)==row['sha256'],'Design input changed '+name)
+            ensure(hashlib.sha256(packet.read('inputs/'+str(i))).hexdigest()==row['sha256'],'Review copy changed '+name)
+            seen.add(name)
+        ensure(seen==wanted,'Some design sources are absent from the review')
+    ensure(data_digest()==digest(root/'docs/index.html'),'The published application differs from the reviewed program')
+    return seen
+
+
+def data_digest():
+    receipt=json.loads((root/'studio/results.json').read_text())
+    ensure(receipt['sha256']==receipt['replay']['program'],'Different simulation program in replay')
+    return receipt['sha256']
+
+
 def verify_review():
     current=(here/'reviews/product-final.txt').read_text().strip()
     first=(here/'reviews/product-first.txt').read_text().strip()
+    updated=studio_updates(current)
     ids=set()
     last=None
     while current:
         ensure(re.fullmatch('[a-f0-9]{64}',current) and current not in ids,'Review identifier or ancestry changed')
         packet=root/'.stackplus-review'/(current+'.zip')
         with zipfile.ZipFile(packet) as z:
-            directory=json.loads(z.read('manifest.json'))
+            raw=z.read('manifest.json')
+            ensure(hashlib.sha256(raw).hexdigest()==current,'Review manifest changed')
+            directory=json.loads(raw)
             entries=directory['files']
             paths=set()
             for row in entries:
                 name=row['path']
                 p=(root/name).resolve()
                 ensure(root in p.parents and not Path(name).is_absolute() and name not in paths,'Invalid review path '+name)
-                if not ids:ensure(digest(p)==row['sha256'],'Reviewed file changed '+name)
+                if not ids and name not in updated:ensure(digest(p)==row['sha256'],'Reviewed file changed '+name)
                 paths.add(name)
             if last is not None:ensure(paths<=last,'A prior reviewed file was dropped')
             last=paths

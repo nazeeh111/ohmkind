@@ -1,53 +1,145 @@
 # BenchGuide
 
-**Design a circuit, build it one lead at a time, and find out why the signal changed.** BenchGuide connects a virtual device, schematic, 3D PCB, breadboard, controller and scope. Select one component and follow it through the entire project.
+**Find the next measurement that matters.** A filter can pass a steady voltage check and still respond too slowly. Give BenchGuide a reading, compare the possible causes and see what would tell them apart. Try the repair in simulation before changing your design.
 
-**[Open BenchGuide](https://nazeeh111.github.io/ohmkind/)** · [Try a repair](https://nazeeh111.github.io/ohmkind/#try-repair) · [Open a circuit](https://nazeeh111.github.io/ohmkind/#open) · [User guide](studio/README.md) · [Test results](studio/results.json)
+**[Open BenchGuide](https://nazeeh111.github.io/ohmkind/#start)** · [Try the ninth reading](https://nazeeh111.github.io/ohmkind/#dispute) · [User guide](studio/README.md) · [Command line](studio/CLI.md) · [Test results](#what-has-been-tested)
 
-[![BenchGuide with a selectable resistor, board layout, planned holes and shared signal scope](studio/preview/workbench.jpg)](https://nazeeh111.github.io/ohmkind/)
+[![BenchGuide opens on a working plant alarm with two sensors, a filter card and a flag display.](studio/preview/start.jpg)](https://nazeeh111.github.io/ohmkind/#start)
 
-## Try it in two minutes
+The examples run locally in a browser. No login, model subscription or hardware is needed. To keep the app offline, choose **Save → Download offline app** or open [docs/index.html](docs/index.html) from a checkout. Save projects and observations separately.
 
-The example plant monitor should raise its flag when the soil is dry and the room is bright.
+**Simulation only.** Leave the hardware disconnected and unpowered. [Why hardware release is blocked](studio/README.md#prototype-release-is-blocked).
 
-1. Open **Device** and try **Water plant**. Watch the voltage settle. Switch to **Schematic** and select C2. The **Breadboard** view shows the positive and negative holes for that capacitor.
-2. Start the [timing exercise](https://nazeeh111.github.io/ohmkind/#test). The original circuit misses nine of 400 requested samples. Choose **Find a match** to compare two resistor values and a new hold time.
-3. Choose **Vary input timing** before accepting the change. The proposal matches the example but only 271 of 425 separate timing trials match exactly. Select a cell to inspect the discrepancy on the scope.
-4. Choose **Back** and **Apply & retest**. After a pass, download the draft ZIP to inspect the schematic, PCB, drill and Gerber files, parts list, case models, controller code and test traces.
+## Start with a question
 
-**To work offline**, open **Save → Save BenchGuide offline** and keep the HTML file. Save your project separately with **Save workspace**. You can also open [docs/index.html](docs/index.html) from a local checkout. The editor runs locally without an account or API key.
-
-## Use your own circuit
-
-| Goal | Start here |
+| I want to… | Start here |
 | --- | --- |
-| Import a design | Open an [LTspice .asc](examples/passive.asc), [SPICE netlist](examples/multistage.cir), supported KiCad netlist export or simple CircuitJS file. Check the planned nets, models and output before using the result. |
-| Plan the assembly | Select the input, then **Breadboard → Guide me**. Each strip connects five holes. Use another free hole on the same strip and check the updated plan. |
-| Inspect a real record | Use **Bench & AD2** for independent observations. Check occupancy, electrical contact, connectivity, part identity and signal response separately. An edit expires the affected evidence. |
-| Practice a difficult diagnosis | Try the [loose lead](https://nazeeh111.github.io/ohmkind/#try-contact) and [wrong capacitor](https://nazeeh111.github.io/ohmkind/#try-repair) simulations. A full-looking hole can have poor contact. A steady voltage can look right with the wrong capacitance. |
-| Explore beyond the breadboard | Choose **New** for eight virtual devices. Search tools with **Ctrl / Command K** for rules, part matching, signal replay, load comparisons, the logic analyzer and advanced labs. |
+| Make a device | [Design a plant alarm](https://nazeeh111.github.io/ohmkind/#start). Water the soil, block the light or [describe a different device](https://nazeeh111.github.io/ohmkind/#design). |
+| Build a circuit | [Draw a filter](https://nazeeh111.github.io/ohmkind/#draw), [try a socket in 3D](https://nazeeh111.github.io/ohmkind/#mini) or [bring your own netlist](#bring-your-own-circuit). |
+| Find a fault | [Solve a mystery](https://nazeeh111.github.io/ohmkind/#diagnose) or [inspect a loose connection](https://nazeeh111.github.io/ohmkind/#bench). |
+| Check a repair | [Compare two capacitors](https://nazeeh111.github.io/ohmkind/#recheck) or [read two waveforms](https://nazeeh111.github.io/ohmkind/#scope) from a CSV. |
 
-The device composer models one or two passive sensor filters and a virtual controller. Larger supported linear circuits stay in the bench or advanced simulator. Unknown models are flagged. The PCB export is a **passive input card**. A complete product would also need transducers, power, protection, a processor and output hardware.
+<details>
+<summary>Browse all 19 questions and guided exercises</summary>
+
+| What do you want to find out? | Try this |
+| --- | --- |
+| Could two faults hide each other? | [Try restoring R1 or C1](https://nazeeh111.github.io/ohmkind/#balance). Both values are wrong and the response still looks right. Replacing either one alone makes it worse. |
+| Which part changed? | [Solve a two-stage mystery](https://nazeeh111.github.io/ohmkind/#diagnose). Three parts can explain the first reading. Reveal one more and see which possibilities disappear. |
+| How much signal gets through? | [Read two waveforms](https://nazeeh111.github.io/ohmkind/#scope). Choose **Try an example**. Compare the two amplitudes on one scale, then align their heights to see the lag. |
+| Did my change fix it? | [Try two capacitors](https://nazeeh111.github.io/ohmkind/#recheck) or [recheck paired CSV files](studio/CLI.md#compare-two-waveform-files). Compare [two sets of notes](studio/DIAGNOSIS.md#compare-your-repair-notes) or [replay a pair of SDK recordings](studio/CLI.md#replay-a-before-and-after-sdk-pair). DC alone cannot establish a filter repair. |
+| Where do I start? | [Try the plant alarm](https://nazeeh111.github.io/ohmkind/#start). Water the soil or block the light. Watch the alarm change. Choose **Open this design** to keep experimenting. |
+| What if I use a different resistor? | [Compare values](https://nazeeh111.github.io/ohmkind/#compare). Try **Find a clear sample**. The 10 kΩ and 22 kΩ predictions are easiest to tell apart at 1.45 ms in this step response. Set a goal of 0.35 V at 1 ms to search for a value. |
+| Will a brief change set off the alarm? | [Try a pulse](https://nazeeh111.github.io/ohmkind/#pulse). Choose **Just short**. The flag stays down at the design values, but 8 of 16 tolerance combinations raise it. Turn that example into a test. |
+| Why does the flag go up 40 ms early? | [Follow the signal](https://nazeeh111.github.io/ohmkind/#explain). Step back to the instant both sensors become active. See what changing the timer alone would miss, then compare a full fix. |
+| Where can I put a lead? | [Use the 3D view](https://nazeeh111.github.io/ohmkind/#mini). Drag to rotate, choose **Close up**, then select a hole or use the arrow keys. Read the predicted connection before placing the lead. |
+| Can I use an ordinary breadboard? | [Open the mini board](https://nazeeh111.github.io/ohmkind/#mini) for a 170-hole example. Toggle between the full 3D view and the working strips. The mini board has no automatic sensing. |
+| How much room do I need? | [Compare layouts](https://nazeeh111.github.io/ohmkind/#assembly) after choosing **Start assembly**. Set a minimum resistor spacing and see which suggestions change. Installed leads stay where you placed them. |
+| Can I use a different hole? | [Build the LTspice filter](https://nazeeh111.github.io/ohmkind/#assembly). Place the two R1 leads. Choose **Strip 7** and try E7 for C1.1. The next pin cue follows the new position. |
+| Can I follow a digital edge? | [Open the logic analyzer](https://nazeeh111.github.io/ohmkind/#digital). Inspect the first disagreement or import a compatible VCD recording. A short pulse stays visible even when it would fall between controller samples. |
+| How can six seated leads make only five good contacts? | [Inspect E9](https://nazeeh111.github.io/ohmkind/#bench). Replay the repair, then find the second fault that passes a DC check. |
+| Could two different circuits give this trace? | [Split the capacitance](https://nazeeh111.github.io/ohmkind/#parallel) between the recorded part and a hypothetical extra path. Leave the recording alone and see what changes in the model. |
+| Were these readings taken together? | [Open a simulated AD2 record](https://nazeeh111.github.io/ohmkind/#ad2). Choose **Capture map** to see the paired input and output, locate their pins and follow one block back to the response. |
+| Can the board tell what this part is? | [Test C1](https://nazeeh111.github.io/ohmkind/#tester). Compare what appears at the pins with the estimate after accounting for other paths. |
+| What if the probe changes the answer? | [Try Hidden error](https://nazeeh111.github.io/ohmkind/#loading). The indicated phase can look acceptable while the modeled circuit is already outside the limit. |
+| How does the app respond to a board edit? | [Play three station updates](https://nazeeh111.github.io/ohmkind/#monitor). Watch the old evidence disappear, then open the new inspection. |
+
+</details>
+
+## When a convincing answer is incomplete
+
+[![A two-stage filter and the two separate ranges for C47 that distinguish a change in R17 from a change in both R17 and C47.](studio/preview/reading.svg)](https://nazeeh111.github.io/ohmkind/#dispute)
+
+In [trial 31](https://nazeeh111.github.io/ohmkind/#dispute), eight readings leave R17 as the only suspect if one part changed. The same readings also fit a different R17 together with a changed C47. Select **Try 92 nF for C47**. That extra example observation rules out R17 alone. The first eight readings came from a scored simulation. The ninth was added afterward for teaching.
+
+If a pair fits and ordinary tolerances can explain the same notes, the comparison says **No fault is required**. It also shows when an independently measured component can differ from its marking and remain within tolerance.
+
+To check your own design, choose **Plan → Find the fault**, add your observations and choose **Could two parts explain it?**. Compare the indicated ranges, locate the two parts on your plan and try restoring one or both without editing your project. You can also [run the example from the terminal](studio/CLI.md#look-for-a-second-changed-value).
+
+## What if the diagnosis is right and the repair fails?
+
+[![The simulated two-stage filter should deliver 714 mV. The recorded response is 432 mV at 100 Hz.](studio/preview/signal.jpg)](https://nazeeh111.github.io/ohmkind/#diagnose)
+
+A 22 kΩ resistor can look exactly like a 10 kΩ resistor with an extra 12 kΩ in series. In the [guided mystery](https://nazeeh111.github.io/ohmkind/#diagnose), reveal the signal and the independent part value. Choose **What else could cause this?** Replace the same part in both models. Only one signal recovers.
+
+On your own design, open **Plan → Find the fault**. Enter saved readings or try an unknown value in a simulation. Skip inaccessible points, compare competing explanations and see why the next reading could help. [How the search works, its limits and the original trials](studio/DIAGNOSIS.md).
+
+## One change, two different questions
+
+A plant alarm needs dry soil and daylight. Both filtered inputs cross their thresholds at 820 ms. The controller waits 150 ms and asks the flag to rise at 970 ms. The goal is 1,010 ms. Increasing the wait to 190 ms fixes the start time but still stops the alarm too early. **Compare a full fix** finds a proposal that agrees with all 400 samples. **Try different sensor timing** changes when the light appears and disappears. Of 425 simulations, 271 match exactly and 425 are within 10 ms.
+
+Pick a cell. Choose the timing requirement that matters to your project. BenchGuide can save that scenario and test it on future revisions. A failed requirement blocks the draft ZIP. A successful simulation cannot certify hardware.
+
+The **Guide** uses local rules. Try *Run a fan when temperature is above 28 °C for 200 ms* or *Set C1 to 470 nF*. Inspect the proposal, then accept or discard it. The device designer supports one or two sensor inputs. The fabrication output covers the **passive filter card**. The sensors, controller and output are virtual.
+
+## Bring your own circuit
+
+Use **Open** for supported [LTspice drawings](examples/passive.asc), [SPICE decks](examples/multistage.cir), KiCad netlist exports, simple CircuitJS text and saved projects. Review the normalized component values, output and planned connections. The [drawing grid](https://nazeeh111.github.io/ohmkind/#draw) starts with an editable filter. The linear solver supports resistors, capacitors, inductors, voltage sources and ideal voltage-controlled sources. Unsupported models stay visible in the editor. For a unique match, **Select line** highlights the source that needs attention.
+
+After import, pick an output and inspect the plan before opening a bench. Use **3D guide** and **Probe cues** to find three available sockets. The locations follow your layout.
+
+[![Planned input, output and return probe positions on a virtual twelve-strip board.](studio/preview/probes.jpg)](https://nazeeh111.github.io/ohmkind/#assembly)
+
+The bench keeps the plan separate from the observed circuit. It checks occupancy, contact, connectivity and identity independently. A lead can be visible while its electrical contact is poor. **Inspect → As built** shows the reconstructed circuit and lets you trace a measured group back to its pins. Only sufficiently resolved observations yield a netlist. Editing the board expires earlier measurements. The supplied [before](reve/examples/before.json) and [after](reve/examples/after.json) records come from a simulated WaveForms SDK device.
+
+[![A repaired signal inside the expected band, with the earlier failing response in orange.](studio/preview/bench.jpg)](https://nazeeh111.github.io/ohmkind/#bench)
+
+## Reproduce a repair
+
+Run these from the checkout with Node.js 22 or newer. They explain a controller decision, search for a resistor, simulate a component check and verify the supplied repair replay.
+
+```sh
+node studio/cli.cjs explain --at-ms 2220
+node studio/cli.cjs bench --circuit examples/passive.asc --vary R1 --target 0.35
+node studio/cli.cjs bench --circuit examples/passive.asc --practice --meter C1
+node studio/cli.cjs bench --circuit reve/examples/before.json --survey reve/examples/after.json
+```
+
+To regenerate the comparison from both raw SDK simulations, use the [offline recheck command](studio/CLI.md#replay-a-before-and-after-sdk-pair). It can produce a printable inspection sheet and a project that reopens with both observations. The earlier output was 96.2 mV at 1 ms. The later output is 636.8 mV, inside the later 560.5–704.6 mV model range.
+
+See [the CLI guide](studio/CLI.md) for structured output, command previews, saved tests and packaging. A reviewed example ZIP contains 40 files, including editable KiCad drawings, draft manufacturing data, controller source, SPICE, a case study, budget and simulation results.
 
 ## What has been tested
 
+* In the [single-change study](studio/DIAGNOSIS.md#results-and-limits), the app isolated the right part in 39 of 48 simulated faults and kept nine cases open. No unique call was wrong.
+* With [two changes at once](studio/DIAGNOSIS.md#two-changed-values), six of 16 cases admitted more than one pair. A good numerical fit still needs independent evidence.
+* The [latest timing run](studio/DIAGNOSIS.md#response-time) missed eight of eleven elapsed-time targets. There have been no human trials.
+
+<details>
+<summary>View all software checks, raw results, hardware files and limitations</summary>
+
 | Check | Evidence |
 | --- | --- |
-| Current studio | [Run data](studio/results.json) cover the actual bundled script, 510 rendered states across 17 widths, 37 guided steps, saved sessions and the controller compared with 400 exported samples. The [timing exercise](studio/README.md) includes a browser screenshot. |
-| Diagnosis | [Locked synthetic cases](revf/study/README.md) cover 96 primary builds and 18 controls. The [current replay](studio/checks/replay.cjs) checks all 114 stored decisions and 84 complete repair histories. This is a regression on known records. |
+| Current studio | [Run data](studio/results.json) cover 216 designer render cases, 123 bench render states, 40,344 virtual wiring permutations and seven simulated repair exercises. The retained workbench has 510 layout checks at 17 widths and 37 guided steps. The compiled controller agrees with all 400 samples in the example. |
+| Two faults in sequence | The [new 36-build synthetic study](studio/RESEARCH.md#when-a-contact-hides-a-second-fault) localized 24 contact faults, then revealed 12 hidden incorrect capacitors. All 12 wrong replacements were rejected. The [first decisions](studio/chain-first.json) and [48 simulated interventions](studio/chain-results.json) are separate from the older replay. |
+| Waveforms and repairs | [288 synthetic fits](studio/checks/tone.cjs) met the example limits. A [separate calculation](studio/checks/after.cjs) supplied six unfamiliar filters at different source levels. The reader accepted all six corrected examples and rejected all six unchanged faults. The [raw recording recheck](studio/checks/recheck.py) ran 32 channel fits across two simulated SDK recordings, reopened both revisions and rejected a deliberately unchanged response. |
+| Unfamiliar circuits | A [follow-up on six other networks](studio/ADAPTIVE.md) recorded every request for another reading. The first search lost two of 18 planted pairs when a separate part reading excluded the marking. The revised rule [recovered both](studio/DIAGNOSIS.md#when-the-measured-value-differs-from-the-marking). On 30 new stress cases it included 18 of 18 planted pairs, while all six intact controls also had possible two-change explanations. |
+| Two changed values | [40 additional simulations](studio/pair-rows.json) included 16 two-change cases. The search returned each planted pair, plus 11 other examples consistent with the measurements. Six cases had multiple answers. All 27 examples passed a separate ngspice check. No examples were returned for the 24 controls. [Study and limits](studio/DIAGNOSIS.md#two-changed-values). |
+| Fault isolation | In [56 label-separated simulations](studio/diagnosis-rows.json), 39 of 48 faults were uniquely identified, nine stayed ambiguous and all eight controls retained an ordinary explanation. Voltage readings alone isolated 14. There were no false unique calls. The first timing run missed both targets. [Later timings and remaining misses](studio/DIAGNOSIS.md#response-time). |
+| Diagnosis | [Locked synthetic cases](revf/study/README.md) cover 96 primary builds and 18 controls. The [current replay](studio/checks/replay.cjs) checks all 114 stored decisions and 84 complete repair histories. The original synthetic set had 0 misses in 84 faults, 0 false alarms in 12 healthy cases and 96 of 96 primary cases decided. A further 18 damaged follow-up controls were withheld or rejected. These are regressions on known records. |
+| 3D assembly | A [separate camera calculation](studio/checks/orbit.cjs) checked all 60 active socket centers in 72 views, 16 close-ups and 12 refused actions. A projection check does not measure touch accuracy or physical placement. |
+| Alternate layouts | [The placement check](studio/checks/arrange.cjs) compared 512 partial layouts with an independent enumeration of reversible parts. It also reversed all nine resistors in a ladder, checked minimum spacing in 24 previews and reopened four saved assemblies before scanning them again. |
+| Pulse duration | The [pulse test](studio/checks/pulse.cjs) compared the threshold search with full sweeps on all 12 sensor inputs in eight examples. A second calculation of filtered voltage and controller state checked 482,800 samples, including tolerance settings. |
+| Timing explanation | [All 201 timer choices](studio/checks/decision.cjs) were compared with full simulation replays on each of eight designs, totaling 643,200 samples. The report distinguishes the sensor input, filtered voltage, switching threshold, rule, timer and command. |
+| Substitutions | The [comparison check](studio/checks/comparison.cjs) reuses [36 saved ngspice traces](revf/receiver/sequence) from 12 networks. It covers 2,160 step samples and 252 frequency points. This checks agreement between models. |
+| Numerical accuracy | A [fresh 74-circuit comparison](studio/RESEARCH.md#a-coil-exposes-a-numerical-error) found a coil error at 50 µs. After the fix the largest step difference across 4,440 samples was 11.69 µV against the same 100 µV limit. The [initial failure](studio/spice-initial.json) and [reference rows](studio/spice-rows.json) are preserved. |
 | Signals | Inspect [model and loading assumptions](revf/receiver/README.md), [numerical checks](revf/RESULTS.md), [recorded SDK examples](reve/examples) and [raw data](revf/data). The example records are simulated. |
+| Independent cutoff concept | A [disconnected two-path coupon](studio/cutoff/README.md) includes 31 review files, simulated fault cases and 240 discharge comparisons. Common causes and leakage remain important. Leave JA and JB unpopulated. |
+| Switching and calibration | The [read-only replay](studio/checks/electrical.py) reproduced 12 retained results. It checked 528 modeled routes, 2,153 fault injections and 4,224 cutoff logic combinations. The [switching audit](studio/ISOLATION.md) also reproduced the timing of 20 simulated blocks and rejected 258 inconsistent variants. Physical isolation remains unverified. |
+| Firmware and sensing | [Host checks](studio/checks/cues.cjs) compare 60 indicator addresses against the PCB and replay 360 synthetic optical changes. [Indicator link tests](studio/checks/indicators.cjs) use mock serial ports. The [station loop](studio/ISOLATION.md#following-a-station-file) carries 468 synthetic updates through real temporary files, a simulated file picker and a virtual clock. |
 | Proposed hardware | See the [costed BOM](revd/hardware/bom.csv), [fabrication drawings](revd/hardware/BUILD.md), [firmware](revd/firmware), [calibration and acquisition tools](revd/DEVELOPER.md) and [receiver draft](revf/receiver/draft). |
 
-**Hardware remains experimental.** Use simulation and keep prototype hardware unpowered and disconnected from mains. The published website cannot qualify interlocks, authorize power or measure an AD2. Physical safety, sensing, accuracy, timing, actual cost and savings for people remain unverified. The [Rev D estimate](revd/hardware/BUILD.md) is $39.66 for the guide and $316.95 for the broader engineering set before the optional camera. Those estimates assume existing equipment and different sensing coverage from the earlier design.
+</details>
+
+**Keep the physical prototype unpowered. No mains.** The [cutoff review](studio/README.md#prototype-release-is-blocked) identifies a shared driver and a two-switch failure that can leave a conductive path. Keep the documented interlock gap open. Use simulation only. The published website cannot qualify interlocks, authorize power or measure an AD2. Physical safety, sensing, accuracy, timing, actual cost and savings for people remain unverified. No participants have completed the counterbalanced study. The [Rev D estimate](revd/hardware/BUILD.md) is $39.66 for the guide and $316.95 for the broader engineering set before the optional camera. Those estimates assume existing equipment and different sensing coverage from the earlier design.
 
 ## Run and verify
 
-From the repository root, use Python 3, a recent Node.js and a C++17 compiler. Native CAD checks also require KiCad CLI.
+From the repository root, use Python 3, a recent Node.js and a C++17 compiler. The native checks also use ngspice and KiCad CLI. Use `--spice` to rerun ngspice with the archived CAD results. Omit both options for the offline replay. The most recent comparison reused the KiCad 10.0.8 results from [the identical checked files](https://github.com/nazeeh111/ohmkind/commit/15482fff9015dda93b8eeb6178ebba608154e3ac) after the host could no longer start KiCad. The full `--native` command still requires both applications.
 
 ```sh
 python3 -B studio/build.py --check
-python3 -B studio/verify.py --parent
-python3 -B studio/checks/export.py --native
+python3 -B studio/verify.py --spice --parent
 ```
 
 Open `docs/index.html` directly or run `python3 -B app.py 8731` and open `http://127.0.0.1:8731/`. See [rebuild instructions](studio/README.md), [design research](studio/RESEARCH.md) and the [full historical regression suite](revf/DEVELOPER.md).
