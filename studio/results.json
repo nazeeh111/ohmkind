@@ -1,6 +1,6 @@
 {
   "application": "BenchGuide",
-  "sha256": "f45add817b7de7dab5ead9e18dba694fc239131695f5d5a8bab130b5b8d4c190",
+  "sha256": "e7e19d1bf8c9ff3f0415e2cdf6dcfd2d6af98964de489a474861782cb73e09eb",
   "hardware": false,
   "participants": 0,
   "evaluation": "Reuse of locked synthetic observations and simulated examples only.",
@@ -51,7 +51,7 @@
     ]
   },
   "replay": {
-    "program": "f45add817b7de7dab5ead9e18dba694fc239131695f5d5a8bab130b5b8d4c190",
+    "program": "e7e19d1bf8c9ff3f0415e2cdf6dcfd2d6af98964de489a474861782cb73e09eb",
     "source": "fa8db417e97125db2404e3c888cd234eaa51c796ba4522cd51b62894a6fbc272",
     "synthetic": true,
     "participants": 0,
@@ -66,8 +66,8 @@
     "repairHistories": 84,
     "attempts": 96,
     "timing": "All 114 software calls in this replay, including uncertain controls. No acquisition or UI time.",
-    "p50ms": 2.971,
-    "p95ms": 227.044
+    "p50ms": 1.14,
+    "p95ms": 284.84
   },
   "archive": {
     "archiveSHA256": "c2f39cd6d31943c5ca65d5e175b154b63332edbd799b08d0419bf7b4ca8087c0",
@@ -131,7 +131,7 @@
       "pulse.jpg": "3a395967b46c7dca59358f6d03724050fa2694c9",
       "signal.jpg": "431ce59e9f64a19926acef0082759f1c4256a3f2"
     },
-    "review": "Public desktop and mobile inspections include the waveform reader, repair recheck and the earlier two-part exercises. The exact action counts come from automated interaction checks. These are separate from live browser inspection. No formal accessibility certification or user study.",
+    "review": "Inspected the published two-branch case, virtual experiment, repair and alternate records on desktop and at 320 and 390 CSS pixels. Observed stale live text, corrected the announcement order, and tested the updated listener against the rendered panel. No formal accessibility certification, physical testing or user study.",
     "figure": {
       "file": "reading.svg",
       "source": "Synthetic trial 31 and a separate illustrative ninth reading",
@@ -298,8 +298,8 @@
     "physical": false
   },
   "startup": {
-    "coreBytes": 1900841,
-    "offlineBytes": 14700402,
+    "coreBytes": 1901107,
+    "offlineBytes": 14700668,
     "unchangedImages": 181,
     "requestedImages": 2
   },
@@ -336,7 +336,7 @@
   },
   "interaction": {
     "presses": 645,
-    "announcements": 41,
+    "announcements": 62,
     "widths": [
       320,
       390,
@@ -934,7 +934,7 @@
     "original": "25f19b4d98aa0ac6ef783aca51c4906a1b2895d5f34f6ed21ffd6ead0b845359",
     "participants": 0,
     "physical": false,
-    "program": "f45add817b7de7dab5ead9e18dba694fc239131695f5d5a8bab130b5b8d4c190",
+    "program": "e7e19d1bf8c9ff3f0415e2cdf6dcfd2d6af98964de489a474861782cb73e09eb",
     "scores": {
       "active": {
         "accuracy": 1.0,
@@ -1522,8 +1522,8 @@
     "rows": "ae8d4c543c8a9a6b50c12a0a5d24c3fed004a9cae94ababd301434408388e697"
   },
   "actions": {
-    "program": "f45add817b7de7dab5ead9e18dba694fc239131695f5d5a8bab130b5b8d4c190",
-    "runner": "aef1b51ff938d2c9df7662d034aeb610398bead3a81c73f204238af277368f26",
+    "program": "e7e19d1bf8c9ff3f0415e2cdf6dcfd2d6af98964de489a474861782cb73e09eb",
+    "runner": "2d351807f898b8ba9280e47d0471772dd1547398d6f9cd0cc00b2c133fa380b7",
     "input": "54141550a78a108d73ac1a27dcb7e01f32bf803525a25558cad4935869005c3e",
     "scope": "Node actions and markup. No DOM, browser or hardware.",
     "columns": [
@@ -1535,137 +1535,137 @@
     "hardware": false,
     "stats": {
       "home": {
-        "p50": 0.317,
-        "p95": 17.768,
-        "cpu95": 1.526,
+        "p50": 0.29,
+        "p95": 16.368,
+        "cpu95": 0.852,
         "target": 250,
         "met": true
       },
       "import": {
-        "p50": 3.092,
-        "p95": 342.964,
-        "cpu95": 7.77,
+        "p50": 4.079,
+        "p95": 433.24,
+        "cpu95": 13.813,
         "target": 250,
         "met": false
       },
       "place": {
-        "p50": 1.881,
-        "p95": 211.614,
-        "cpu95": 4.581,
+        "p50": 2.106,
+        "p95": 133.802,
+        "cpu95": 4.879,
         "target": 250,
         "met": true
       },
       "suggest": {
-        "p50": 13.914,
-        "p95": 428.608,
-        "cpu95": 16.961,
+        "p50": 9.136,
+        "p95": 521.948,
+        "cpu95": 15.762,
         "target": 1000,
         "met": true
       },
       "move": {
-        "p50": 3.4,
-        "p95": 275.458,
-        "cpu95": 7.828,
+        "p50": 3.751,
+        "p95": 399.148,
+        "cpu95": 6.009,
         "target": 250,
         "met": false
       },
       "locate": {
-        "p50": 4.134,
-        "p95": 333.325,
-        "cpu95": 8.588,
+        "p50": 3.366,
+        "p95": 446.2,
+        "cpu95": 8.123,
         "target": 250,
         "met": false
       },
       "checklist": {
-        "p50": 0.845,
-        "p95": 52.648,
-        "cpu95": 1.785,
+        "p50": 0.888,
+        "p95": 6.857,
+        "cpu95": 1.695,
         "target": 250,
         "met": true
       },
       "fit": {
-        "p50": 3.864,
-        "p95": 309.35,
-        "cpu95": 8.541,
+        "p50": 3.566,
+        "p95": 372.613,
+        "cpu95": 11.759,
         "target": 250,
         "met": false
       },
       "repeat": {
-        "p50": 1.234,
-        "p95": 130.409,
-        "cpu95": 3.029,
+        "p50": 1.226,
+        "p95": 165.059,
+        "cpu95": 2.4,
         "target": 250,
         "met": true
       },
       "compareCases": {
-        "p50": 283.808,
-        "p95": 798.5,
-        "cpu95": 40.564,
+        "p50": 303.776,
+        "p95": 860.52,
+        "cpu95": 34.119,
         "target": 1000,
         "met": true
       },
       "ninthReading": {
-        "p50": 15.508,
-        "p95": 563.571,
-        "cpu95": 20.576,
+        "p50": 24.788,
+        "p95": 598.278,
+        "cpu95": 16.188,
         "target": 250,
         "met": false
       },
       "plan": {
-        "p50": 340.143,
-        "p95": 702.604,
-        "cpu95": 41.065,
+        "p50": 247.801,
+        "p95": 749.298,
+        "cpu95": 40.909,
         "target": 1000,
         "met": true
       },
       "replan": {
-        "p50": 14.092,
-        "p95": 475.4,
-        "cpu95": 21.377,
+        "p50": 16.573,
+        "p95": 520.568,
+        "cpu95": 17.122,
         "target": 250,
         "met": false
       },
       "locatePair": {
-        "p50": 20.356,
-        "p95": 553.107,
-        "cpu95": 26.416,
+        "p50": 16.511,
+        "p95": 532.255,
+        "cpu95": 19.876,
         "target": 1000,
         "met": true
       },
       "secondTone": {
-        "p50": 5.675,
-        "p95": 412.718,
-        "cpu95": 14.872,
+        "p50": 5.883,
+        "p95": 425.991,
+        "cpu95": 14.503,
         "target": 250,
         "met": false
       },
       "alternatives": {
-        "p50": 107.495,
-        "p95": 687.872,
-        "cpu95": 36.988,
+        "p50": 50.492,
+        "p95": 685.419,
+        "cpu95": 28.532,
         "target": 1000,
         "met": true
       },
       "joint": {
-        "p50": 337.456,
-        "p95": 880.329,
-        "cpu95": 43.849,
+        "p50": 357.723,
+        "p95": 815.819,
+        "cpu95": 44.027,
         "target": 1000,
         "met": true
       },
       "simulate": {
-        "p50": 2.144,
-        "p95": 232.621,
-        "cpu95": 4.049,
+        "p50": 1.859,
+        "p95": 170.365,
+        "cpu95": 3.73,
         "target": 250,
         "met": true
       },
       "recheckPart": {
-        "p50": 3.309,
-        "p95": 201.521,
-        "cpu95": 11.263,
+        "p50": 3.284,
+        "p95": 359.809,
+        "cpu95": 5.936,
         "target": 250,
-        "met": true
+        "met": false
       }
     }
   },
@@ -1676,7 +1676,8 @@
     "tolerance-times.json": "f7223621839f1b3866cc185a9599e26b2e5df8a2daa3c04f74f1a7a160ea4e58",
     "pair-times.json": "e60ca963b712c3624f0b40a3e2a92dc8c3857abe08a9e3649692b2df22e64cfe",
     "action-times.json": "9575a85acd88694dfeedd8dca6a9936278172f5b7c066cb57bca65b414074b61",
-    "joint-times.json": "842ed7e6dd981d6ffeadfb38030798f843af5ef639b036bb074a3914977e790e"
+    "joint-times.json": "842ed7e6dd981d6ffeadfb38030798f843af5ef639b036bb074a3914977e790e",
+    "bench-times.json": "4817137ab0f9f2b04bf05d1c06025683e7956f8069bfd984424a900bf17eb819"
   },
   "archiveScope": "The new native runs use ngspice. The two CAD results are earlier KiCad reviews of byte-identical archives. No physical or factory validation.",
   "tolerance": {

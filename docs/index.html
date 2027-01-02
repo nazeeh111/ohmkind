@@ -31836,8 +31836,31 @@ else warn(e)
 }
 if(visible&&id===lastFile){immediate();if(u.issue)$('#im-issue')?.focus()}
 }
+function speakDiagnosis(id){
+const v=fxSession(u)
+if(!v)return
+const content=selector=>$(selector)?.innerText?.trim()
+const heading=$('.fx-dialog .dg-scroll h2')?.textContent
+const t=v.tone
+if(t){
+announce(t.error||(id==='tone:scale'?(t.equal?'Equal heights for timing.':'Shared voltage scale.'):heading))
+}else if(v.duo){
+announce(['.pr-panel h2','.pr-panel>.fx-near','.pr-panel .fr-title','.pr-panel .pr-summary','.rp-main h3','.rp-main .pr-test p','.rs-leads'].map(content).filter(Boolean).join(' '))
+}else if(v.edit)announce(v.error||'Enter your saved reading.')
+else if(v.assumed){
+const result=jointCurrent(v)
+const test=content('.jt-restore')||content('.jt-verdict')
+const gap=content('.jt-gap')
+const point=result.assignment
+const summary=point?portCaption(point):content('.jt-grid h3')
+announce(test||[...jointDecision(result),summary,gap].filter(Boolean).join(' '))
+}else if(id.startsWith('fx:curve:'))announce(content('.fr-title'))
+else if(v.follow||v.theory)announce(v.follow?.error||heading)
+else announce(v.answer?fxAdvice(v).join(' '):heading)
+}
 function send(id,arg){
 if(!visible)return
+let reportAfterPaint=false
 try{
 if(['close','escape','open','lab:open','lab:attach','lab:leave','review-text','confirm-file'].includes(id))lastFile++
 const already=u.running,reply=u.chat.at(-1),proposal=u.trial
@@ -31885,13 +31908,8 @@ else if(id.startsWith('cu:')&&u.view==='copper'){
 const info=cuInfo(u)
 announce(cuDescription(info)+(info.path?' '+info.path.mm+' millimeters of planned copper.':''))
 }
-else if(id.startsWith('tone:')&&u.modal==='diagnosis'){
-const t=fxSession(u)?.tone
-announce(t?.error||(id==='tone:scale'?t?.equal?'Equal heights for timing.':'Shared voltage scale.':$('.fx-dialog .dg-scroll h2')?.textContent))
-}
-else if(id.startsWith('fx:')&&u.modal==='diagnosis'){
-const v=fxSession(u)
-if(v)announce(v.duo?[$('.pr-panel h2')?.textContent,$('.pr-panel>.fx-near')?.textContent,$('.pr-panel .fr-title')?.textContent,$('.pr-panel .pr-summary')?.textContent,$('.rp-main h3')?.textContent,$('.rp-main .pr-test p')?.textContent,$('.rs-leads')?.innerText].filter(Boolean).join(' '):id.startsWith('fx:curve:')?$('.fr-title')?.textContent:v.tone?$('.fx-dialog .dg-scroll h2')?.textContent:v.follow?v.follow.error||$('.fx-advice h2')?.textContent:v.theory?$('.fx-advice h2')?.textContent:v.edit?v.error||'Enter your saved reading.':v.assumed?[$('.jt-panel h2')?.textContent,$('.jt-verdict')?.innerText||$('.jt-gap')?.textContent].filter(Boolean).join(' '):fxAdvice(v).join(' '))
+else if((id.startsWith('tone:')||id.startsWith('fx:'))&&u.modal==='diagnosis'){
+reportAfterPaint=true
 }
 else if(id.startsWith('pulse:')&&u.modal==='pulse'){
 announce(id==='pulse:test'?'Stay-off test saved. '+(u.pulse.v.trips?'This design fails the test.':'This design passes the test.'):pulseSpoken(product(u).d,u.pulse.v))
@@ -31930,6 +31948,7 @@ announce(rows.filter(r=>r.pass).length+' of '+rows.length+' saved tests pass.')
 }
 }catch(err){warn(err)}
 immediate()
+if(reportAfterPaint&&u.modal==='diagnosis')speakDiagnosis(id)
 if(id==='review-text'&&u.issue)$('#im-issue')?.focus()
 }
 const uv=(evt,c)=>{

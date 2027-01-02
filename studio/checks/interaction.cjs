@@ -270,6 +270,16 @@ for(const width of [320,390,1280]){
  reader.press('tone:demo','tone:scale','tone:scale','tone:exercise')
  A.match(reader.app.innerHTML,/Example · Unverified/)
  const twins=session('#lookalike',width)
+ // Read the current markup when the listener asks for a live summary.
+ // Doing it before repaint would expose the previous intervention.
+ twins.app.querySelector=selector=>{
+    const key={'.jt-gap':'jt-gap','.jt-verdict':'jt-verdict','.jt-restore':'jt-restore'}[selector]
+    if(!key)return null
+    const html=twins.app.innerHTML.split('class="'+key+'"')[1]
+    if(!html)return null
+    const text=html.slice(html.indexOf('>')+1).split(key==='jt-gap'?'</p>':'</div>')[0].replace(/<[^>]*>/g,' ')
+    return {innerText:text,textContent:text,scrollIntoView(){},focus(){}}
+ }
  A.match(twins.app.innerHTML,/recording points to gold/)
  A.match(twins.app.innerHTML,/Two connections can look the same/)
  A.match(twins.app.innerHTML,/Compare explanations/)
@@ -277,18 +287,30 @@ for(const width of [320,390,1280]){
  A.equal(JSON.parse(twins.files.at(-1).body).counterexamples.length,2)
  twins.press('tone:checkAll','fx:setCap:100')
  A.match(twins.app.innerHTML,/Ranges overlap/)
- twins.press('fx:setCap:470','fx:simulateCap','fx:repairCap','fx:export')
+ twins.heard(/Ranges overlap/)
+ twins.press('fx:setCap:470')
+ twins.heard(/gap of 6.46 mV/)
+ twins.press('fx:simulateCap')
+ twins.heard(/Only blue.*C1/)
+ twins.press('fx:repairCap')
+ twins.heard(/DC missed the fault/)
+ twins.press('fx:export')
  const bothBranches=JSON.parse(twins.files.at(-1).body)
  A.deepEqual(bothBranches.simulation.repair.map(t=>t.afterFit),['within','within','within'])
  A.equal(bothBranches.status,'ambiguous')
  twins.press('fx:clue:100')
+ twins.heard(/marked parts still fit.*gap of 31.8 mV/)
  A.doesNotMatch(twins.app.innerHTML,/jt-verdict|C1 is the only/)
- twins.press('fx:clue:220','fx:export')
+ twins.press('fx:clue:220')
+ twins.heard(/C1 is the only.*more than one connection/)
+ twins.press('fx:export')
  const partOnly=JSON.parse(twins.files.at(-1).body)
  A.equal(partOnly.jointDiagnosis.assignment,null)
  A.equal(partOnly.jointDiagnosis.cause,'C1')
  A(!partOnly.simulation)
- twins.press('fx:clue:150','fx:undo','fx:unassign','tone:reviewPoint')
+ twins.press('fx:clue:150')
+ twins.heard(/Only CH1 at gold/)
+ twins.press('fx:undo','fx:unassign','tone:reviewPoint')
  A.match(twins.app.innerHTML,/C1 · 100 nF → 220 nF/)
  twins.press('tone:tryPoint:2','tone:revealBranch')
  A.match(twins.app.innerHTML,/We used blue/)

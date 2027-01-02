@@ -338,7 +338,7 @@ Keep prototypes disconnected and unpowered. No mains. No physical continuity or 
 
 ### All assignments and a virtual test
 
-[Latest run](joint-times.json) with 100 samples per action. The joint comparison includes opening all candidate assignments from the two branches. The simulated intervention and independent part recheck reuse that session. All three new actions met their elapsed targets. Across all 19 actions, 7 missed. These are Node action and markup times in milliseconds on a shared host. They exclude browser layout, acquisition, and human response. The row names correspond to the raw file.
+[Initial joint run](joint-times.json) with 100 samples per action. The joint comparison includes opening all candidate assignments from the two branches. The simulated intervention and independent part recheck reuse that session. All three new actions met their elapsed targets. Across all 19 actions, 7 missed. These are Node action and markup times in milliseconds on a shared host. They exclude browser layout, acquisition, and human response. The row names correspond to the raw file.
 
 | Action | Target | Median | 95th percentile | CPU 95th percentile | Result |
 | --- | ---: | ---: | ---: | ---: | --- |
@@ -361,3 +361,9 @@ Keep prototypes disconnected and unpowered. No mains. No physical continuity or 
 | joint | 1000 | 337.5 | 880.3 | 43.8 | Met |
 | simulate | 250 | 2.1 | 232.6 | 4.0 | Met |
 | recheckPart | 250 | 3.3 | 201.5 | 11.3 | Met |
+
+### Accessible results after changing a reading
+
+The result announcement now reads the newly rendered panel. The previous version could repeat the earlier simulated verdict after the student supplied a different part record. The [interaction check](checks/interaction.cjs) exercises the overlap message, separation, result, repair, contradictory reading and remaining uncertainty at three screen widths.
+
+The [release timing run](bench-times.json) again measured 100 samples per action. The joint comparison took 815.8 ms at the 95th percentile and the virtual test 170.4 ms. Both met their targets. The independent part recheck took 359.8 ms and missed its 250 ms target. Across all 19 actions, eight missed their elapsed targets. These measurements cover actions and markup generation. They do not time the browser or a screen reader.

@@ -129,7 +129,7 @@ See [the CLI guide](studio/CLI.md) for structured output, command previews, save
 * In the [single-change study](studio/DIAGNOSIS.md#results-and-limits), the app isolated the right part in 39 of 48 simulated faults and kept nine cases open. No unique call was wrong.
 * In a [24-case test on six new designs](studio/DIAGNOSIS.md#how-did-it-do-on-new-designs), a fixed sweep found a unique correct explanation for 3 of 18 faults. Adaptive voltage checks did so for 5. With one independent part reading allowed, the count rose to 9. Both elapsed-time targets were missed.
 * With [two changes at once](studio/DIAGNOSIS.md#two-changed-values), six of 16 cases admitted more than one pair. A good numerical fit still needs independent evidence.
-* The [latest timing run](studio/DIAGNOSIS.md#response-time) met all three targets for the new joint experiment and missed 7 of 19 elapsed-time targets overall. There have been no human trials.
+* The [latest timing run](studio/DIAGNOSIS.md#response-time) met the targets for opening the joint comparison and running the virtual test. The independent recheck missed its target. Eight of 19 elapsed-time targets were missed overall. There have been no human trials.
 
 <details>
 <summary>View all software checks, raw results, hardware files and limitations</summary>
