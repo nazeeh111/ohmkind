@@ -95,6 +95,9 @@ def verify(native=False, parent=False, spice=False):
             'Two-stage illustration does not match its data')
     pads = json.loads(execute(['node','studio/checks/copper-preview.cjs','--check']))
     require(pads['mm']==13.97 and not pads['physical'], 'Copper preview differs from the current card')
+    branches = json.loads(execute(['node','studio/checks/branch-preview.cjs','--check']))
+    require(branches==dict(holes=['A6','A7'],hz=300,mV=234,physical=False),
+            'Recorded waveform and its alternative assignments changed')
     measured = json.loads(execute(['node','studio/checks/action-time.cjs','--check']))
     require(measured == checks['actions'] and measured['program']==checks['sha256']
             and measured['samples']==100 and measured['hardware'] is False,'Action measurements changed')
@@ -115,6 +118,22 @@ def verify(native=False, parent=False, spice=False):
     require(reading == checks['reading'] and reading['count']==24 and reading['invalid']==0
             and reading['participants']==0 and not reading['hardwarePermit'] and not reading['physical'],
             'Changed observation plans or native checks')
+    locations = json.loads(execute([*PY,'studio/checks/locations.py','--native' if spice else '--check']))
+    require(locations==checks['locations'] and locations['cases']==80 and locations['participants']==0
+            and not locations['physical'] and not locations['hardwarePermit'],
+            'Probe assignments or reference voltages changed')
+    imitations = json.loads(execute([*PY,'studio/checks/lookalikes.py','--native' if spice else '--check']))
+    require(imitations==checks['lookalikes'] and imitations['trials']==32 and imitations['invalid']==0
+            and imitations['faultsCovered']==16 and not imitations['hardwarePermit'] and not imitations['physical'],
+            'Changed-part alternative examples changed')
+    joint = json.loads(execute(['node','studio/checks/joint.cjs',*(['--native'] if spice else [])]))
+    require(joint==checks['joint'] and joint['retained']==54 and joint['additionNF']==470
+            and joint['reopened']==4 and not joint['hardwarePermit'] and not joint['physical'],
+            'Channel assumptions, intervention bounds or repair changed')
+    journeys = json.loads(execute([*PY,'studio/checks/route-replay.py']))
+    require(journeys==checks['probeJourneys'] and journeys['cases']==112 and journeys['retained']==112 and journeys['assumptionTrials']==207
+            and not journeys['hardwarePermit'] and not journeys['physical'],
+            'Waveform imports, ambiguity warnings or undo changed')
     timed = json.loads(execute([*PY,'studio/checks/diagnosis-time.py','--check']))
     timed['data'] = digest(HERE/'diagnosis-runtime.json')
     require(timed == checks['diagnosisTime'] and timed['newDiagnoses'] == 0, 'Timing records changed')

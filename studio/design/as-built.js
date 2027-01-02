@@ -113,9 +113,9 @@ function assemblyPartGuide(ctx){
  const g=new Canvas(288),mat=materialsBG(g)
  const keys=pinsOf(p),sites=keys.map(k=>w.placed[k]||w.plan.map[k])
  const model=p.kind==='E',jumper=p.kind==='W'
- const title=({R:'Resistor',C:p.polar?'Polarized capacitor':'Capacitor',L:'Inductor',W:'Jumper',V:'Virtual source',E:'Ideal amplifier'})[p.kind]||'Part'
+ const title=({R:'Resistor',C:p.polar?'Capacitor · modeled polarity':'Capacitor',L:'Inductor',W:'Jumper',V:'Virtual source',E:'Ideal amplifier'})[p.kind]||'Part'
  const note=({R:'Either way around. The resistor limits current.',
-   C:p.polar?'Match the negative stripe to the minus sign. Check the marking on the actual part.':'This model is nonpolar. Either end can go first.',
+   C:p.polar?'Pin 1 is positive in the plan. The model alone cannot confirm a stripe or polarity on the actual part.':'This model is nonpolar. Either end can go first.',
    L:'This modeled inductor has no polarity. It resists rapid changes in current.',
    W:'The wire joins two strips. Its color does not affect the circuit.',
    E:'This controlled source has model terminals only. No package pinout is assigned.',

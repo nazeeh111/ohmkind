@@ -60,7 +60,7 @@ function fxReport(bank,rows,skip=[],answer=fxAnalyze(bank,rows,skip)){
 }
 function fxStamp(q){
  const w=q.core.w,raw=reportedE(w)
- return JSON.stringify([w.rev,w.waitingE,w.d.normalized,w.evidence?.readings,w.d.parts,w.d.nets,w.d.out,w.plan.map,w.placed,w.conflict,
+ return JSON.stringify([w.rev,w.waitingE,w.d.normalized,w.evidence?.readings,w.d.parts,w.d.nets,w.d.out,w.plan.map,w.placed,w.conflict,w.surface,
     w.report?.graph,w.report?.samples,w.evidence?.capture,raw?.capture,raw?.load,
     raw?.origin,raw?.fixture,raw?.revision,raw?.bodies,raw?.cold,raw?.frames?.at(-1)?.seq,raw?.contacts,raw?.pairs])
 }
@@ -70,6 +70,10 @@ function fxSession(u){
  return v
 }
 function fxRun(v,rows,skip=[],bank=v.bank){
+ if(v.assumed){
+    // A prospective trial belongs to the exact evidence that generated it.
+    for(const k of ['played','plan','cap','repairTrial','memo'])delete v.assumed[k]
+ }
  const answer=rows.length?fxAnalyze(bank,rows,skip):null
  const probing=v.probing
  const prior=v.answer&&v.rows.length+1===rows.length&&v.rows.every((r,i)=>JSON.stringify(r)===JSON.stringify(rows[i]))?v.answer:null
@@ -176,11 +180,25 @@ function fxAction(u,op,z){
  requireBG(u.modal==='diagnosis'&&v,'This circuit has changed. Start a new comparison on this revision.')
  const {bank:b,rows:r,answer:a,example:e,record}=v,c=a?.choice
  const manual=!record&&!e
+ if(v.assumed){
+    if(['clue','setCap','simulateCap','rewindCap','repairCap'].includes(op)&&!v.edit){
+       jointTest(v,op,z);u.fxJump=op==='clue'
+       if(op==='simulateCap'||op==='repairCap')u.jointFocus=op
+       return
+    }
+    requireBG(['edit','add','cancel','export','undo','unassign'].includes(op),'Use the joint comparison for these recordings.')
+    if(op==='undo')requireBG(r.length>Math.max(...v.assumed.positions)+1,'Keep the assigned recordings together.')
+    if(op==='unassign')requireBG(v.assumed.previous&&r.length===Math.max(...v.assumed.positions)+1,'Undo added readings first. The original waveforms are separate from this saved analysis.')
+    if(op==='edit'){v.assumed.played=null;v.assumed.repairTrial=null}
+ }
+ if(op==='unassign'&&manual&&v.assumed&&!v.edit&&!v.follow&&!v.duo&&!v.theory){
+    currentLab(u).fx=v.assumed.previous;u.fxJump=true;return
+ }
  if(op==='blocked'&&v.review&&manual){
     fxFields(v);v.list=true;u.fxLine=v.review.line;u.fxJump=true;return
  }
  if(op==='overview'&&!v.duo&&manual&&r.length&&!v.edit&&!v.tone&&!v.follow&&!v.theory&&!v.review)pairOpen(v)
- if(['overview','onePair','usePoint','switchPoint','exclude','unskip','allSaved','reveal'].includes(op))return readingAct(u,v,op,z)
+ if(['overview','onePair','usePoint','switchPoint','exclude','unskip','allSaved','reveal','spot','pinMap','bands','showMap'].includes(op))return readingAct(u,v,op,z)
  if(['pairs','choosePair','pairPoint','locatePair','restorePart','closePair','passPair','takePair','returnPoints','samplePair','undoPair'].includes(op))return pairActions(u,v,op,z)
  if(op==='trial'&&v.follow?.trial)followTrial(v,z)
  else if(op==='curve'&&v.follow?.result&&!v.follow.trial){
@@ -229,7 +247,13 @@ function fxAction(u,op,z){
     if(record)labAction(u,'follow',pin)
     else {labFocus(q,pin);labAction(u,'tab','Assemble')}
     fxShowBoard(u,v,'fx:locate:'+z);return
- }else if(op==='edit'&&manual)fxFields(v)
+ }else if(op==='edit'&&manual){
+    fxFields(v)
+    if(v.assumed){
+       const p=passives(b.d).find(q=>q.ref==='C1'&&!r.some(t=>t.part===q.ref))||passives(b.d).find(q=>!r.some(t=>t.part===q.ref))
+       if(p)Object.assign(v.form,{mode:'part',id:p.ref})
+    }
+ }
  else if(op==='list'&&manual&&v.edit){v.list=true;v.error=''}
  else if(op==='form'&&manual&&v.edit){v.list=false;v.error=''}
  else if(op==='cancel'&&manual&&r.length){v.edit=false;v.error='';v.notes=v.saved;if(v.probing)v.duo=v.probing.back;v.probing=null}
@@ -241,9 +265,10 @@ function fxAction(u,op,z){
     }catch(err){v.error=err.message}
  }else if(op==='export'&&a&&!v.edit){
     const payload={...fxReport(b,r,v.skip,a),revision:v.board.rev,repair:v.repair,
+       ...(v.assumed?jointExport(v):{}),
        twoParts:v.duo?v.pairResult:undefined,readingPlan:v.duo?.plan?.result,
        alternative:v.theory?{...v.theory,parts:b.d.parts}:undefined,
-       input:manual?{netlist:b.d.normalized,output:b.d.out,notes:v.saved,example:!!v.generated,
+       input:manual?{netlist:b.d.normalized,output:b.d.out,notes:v.saved,example:!!v.generated,probeRows:v.assumed?.positions,
           pairView:v.duo?{...pairSave(v),plan:v.duo.plan?{skip:[...new Set([...v.skip,...v.duo.plan.skip])],index:v.duo.plan.index}:undefined}:undefined,follow:v.follow?.result?v.follow.text:undefined}:undefined,
        comparison:v.follow?.result,
        gainBasis:manual?'Gain notes are relative to the declared source. Buffered pairs are scaled to that drive. Notes do not retain the original sample amplitudes.':undefined,

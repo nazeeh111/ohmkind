@@ -17,6 +17,18 @@ I inspected the public visual interfaces on each row, including the [Cuprio robo
 | [BenchTwin](https://benchtwin.com/) | The interactive workbench connects a virtual build with a visible response. | Show the device, current inputs and output at the same selected time. A physical record retains an independent clock and revision. |
 | [siliXon](https://docs.silixon.io/designing/editor) | The board, schematic and component details share a workspace. | Select a designator and follow it between schematic, board and placement. On small screens keep the next repair above the long list of readings. |
 
+## When the right answer is a partial diagnosis
+
+[Work on testable components](https://oucsace.cs.ohio.edu/~starzyk/network/Research/Papers/Testable%20Components.pdf) asks which parameters can be recovered from the available observations. [Closed-loop input design](https://web.mit.edu/braatzgroup/Raimondo_Automatica_2016.pdf) exploits bounded sets and successive experiments to separate faults. We apply those ideas to an educational failure pattern. Selecting one apparently good explanation in the interface used to discard another viable connection on the next reading. The new search holds every probe assignment open until the observations exclude it. The [paired-branch experiment](JOINT.md) illustrates both a limit on historical inference and a way to separate prospective outcomes in simulation.
+
+## When a scope recording loses its labels
+
+[Digilent's Network Analyzer manual](https://files.digilent.com/manuals/WaveForms/3.25.1/network.html) describes the common input-on-channel-1 convention and a separate acquisition at each frequency. It also describes using a reference at an intermediate point in a multistage circuit. For a saved [oscilloscope](https://files.digilent.com/manuals/WaveForms/3.25.1/scope.html) file, these conventions alone cannot establish where the probes were.
+
+BenchGuide makes the ordinary gain-note convention explicit. The exploratory search tries both channel orders and assumes one receiver at the circuit input. Two arbitrary intermediate points, unknown probe attenuation or sequentially sampled channels fall outside that search. A second file adds a frequency under the same assumed assignment. It cannot turn two independent captures into a shared timebase.
+
+The [probe study](LOCATIONS.md) separates a missed label from a wrong component. A wrong value can produce a compelling but misplaced match to the schematic. In our [paired-branch test](DIAGNOSIS.md#when-the-circuit-is-wrong), checking for such a component became part of the first result after all 16 constructed faults misled the nominal search. Trying a candidate updates the unverified notes. It does not write to the board or upgrade those notes to measured evidence.
+
 ## When the hard part is choosing the next observation
 
 A waveform mismatch is often easy to see. The harder question is which observation would separate multiple plausible causes without disturbing the circuit. Gao and colleagues studied selecting test points using information about groups of faults. [Test point selection for analog circuits](https://onlinelibrary.wiley.com/doi/10.1155/2014/259430). Other work connects test choice with identification of changed values in linear circuits. [Test selection and non-iterative identification](https://www.sciencedirect.com/science/article/pii/S0263224123006255). A real probe can alter the waveform it is meant to observe. [Tektronix on probe loading](https://www.tek.com/en/documents/application-note/how-oscilloscope-probes-affect-your-measurement).

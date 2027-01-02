@@ -299,11 +299,11 @@ function cuNumber(value){return Math.abs(value)<1e-9?'0 V':si(value,'V',4)}
 function cuDescription(info){
  const {b,pins,path}=info
  if(!b.passed)return 'Resolve the layout before tracing a route.'
- if(!pins.length)return 'Pick a gold pad, then another. Follow the planned copper and see what lies between them.'
+ if(!pins.length)return 'Select any two gold pads to see the path and compare their voltages.'
  if(pins.length===1)return 'Now pick another gold pad to trace from '+pins[0].key+'.'
  if(!path)return 'No complete path was found in this layout.'
  if(!path.refs.length)return 'Both pads share '+pins[0].net+'. The model treats the copper as an ideal connection.'
- return 'Through '+path.refs.join(' → ')+'. '+(path.refs.some(k=>k.startsWith('C'))?'A capacitor passes changes and blocks steady current in this model.':'The two pads are on different nets.')
+ return path.refs.join(' → ')+(path.refs.length>1?' connect':' connects')+' the two networks.'+(path.refs.some(k=>k.startsWith('C'))?' A capacitor passes changes and blocks steady current in this model.':'')
 }
 function cuNetList(u,info){
  const {b,path}=info
@@ -317,8 +317,8 @@ function cuNetList(u,info){
 }
 function cuInspector(u){
  const info=cuInfo(u),{b,f,pins,path}=info
- const options=b.pads.map(p=>[p.key,cuPad(p)])
- const pick=(i,label)=>`<label class="cu-pad"><b>${i+1}</b>${sel('cu:'+(i?'to':'from'),label,pins[i]?.key||'',[['',label],...options.filter(q=>!i||q[0]!==pins[0]?.key)])}</label>`
+ const options=b.pads.map(p=>[p.key,p.key])
+ const pick=(i,label)=>`<label class="cu-pad"><b aria-hidden="true">${i+1}</b>${sel('cu:'+(i?'to':'from'),label,pins[i]?.key||'',[['',i?'Pick pad':'First pad'],...options.filter(q=>!i||q[0]!==pins[0]?.key)])}${pins[i]?'<span>'+esc(pins[i].net)+'</span>':''}</label>`
  const selected=u.focusNet&&pins.length===0
  const routes=path?`<div class="cu-steps">${path.path.map(leg=>{
     if(leg.ref){
@@ -340,7 +340,7 @@ function cuInspector(u){
  ${routes}
  ${path?`<div class="cu-total"><span>Planar copper</span><b>${path.mm} mm</b></div>`:''}
  ${cuScope(u,info)}
- ${path||selected?`<div class="dg-actions">${btn('cu:schematic','Schematic','patch','dg-out')}${btn('cu:model','3D board','box','dg-out')}</div>`:''}
+ ${path||selected?`<div class="dg-actions">${btn('cu:schematic','Trace on schematic','patch','dg-out')}${btn('cu:model','3D board','box','dg-out')}</div>`:''}
  </section><section><div class="cu-head"><h3>Connections</h3><span>${b.length} mm total</span></div>${cuNetList(u,info)}</section>
  <section><div class="cu-head"><h3>Display</h3><span>From above</span></div>
  <div class="dg-actions">${btn('cu:grid',u.cuPlain?'Show grid':'Hide grid','grid','dg-out')}${btn('cu:ruler',u.cuNoScale?'Dimensions on':'Dimensions off','fit','dg-out')}</div>

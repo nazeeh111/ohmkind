@@ -56,7 +56,7 @@ function toneFit(t,y,hz,from=0,to=t.length,quick=false){
 function toneFrequency(t,a){
  const hi=Math.max(...a),lo=Math.min(...a),mid=(hi+lo)/2,points=[]
  let armed=false
- requireBG(hi-lo>.01,'Channel 1 is too weak. It must contain the reference tone.')
+ requireBG(hi-lo>.01,'The signal is too weak to estimate the frequency. Enter the frequency in Hz.')
  for(let i=1;i<t.length;i++){
     if(a[i-1]<mid-.15*(hi-lo))armed=true
     if(armed&&a[i-1]<=mid&&a[i]>mid){
@@ -98,7 +98,10 @@ function toneRead(text,hint=''){
  const {t,a,b,count,dt}=toneDecode(text)
  const auto=String(hint).trim()===''
  requireBG(auto||/^\d+(\.\d+)?$/.test(String(hint))&&+hint>=1&&+hint<=10000,'Enter a frequency from 1 to 10,000 Hz or leave it blank.')
- const estimate=auto?toneFrequency(t,a):+hint
+ // The source can be on either channel. Estimate from the larger swing,
+ // then check both traces at the same frequency and retain their order.
+ const detect=Math.max(...a)-Math.min(...a)>=Math.max(...b)-Math.min(...b)?a:b
+ const estimate=auto?toneFrequency(t,detect):+hint
  // Avoid a near-duplicate of a standard tone if the phase change across
  // the record would be less than 0.05 degree. Recheck the rounded fit.
  const hz=auto?(tones.find(h=>Math.abs(h-estimate)*360*t.at(-1)<.05)||+estimate.toPrecision(10)):estimate
@@ -132,14 +135,14 @@ function toneSample(){
  }
  return rows.join('\n')
 }
-function toneMarker(p,at,equal=false){
+function toneMarker(p,at,equal=false,unknown=false){
  const [f,a,b,s]=p.plot[at],x=(12+496*f).toFixed(1)
- const label=[si(s,'s',4),'In '+si(a*p.input.peak,'V',4),'Out '+si(b*p.output.peak,'V',4)]
+ const label=[si(s,'s',4),(unknown?'CH1 ':'In ')+si(a*p.input.peak,'V',4),(unknown?'CH2 ':'Out ')+si(b*p.output.peak,'V',4)]
  const dot=(y,k,color)=>`<circle cx="${x}" cy="${(85-y*64*(equal?1:k/Math.max(p.input.peak,p.output.peak))).toFixed(1)}" r="4" stroke="#101a1e" stroke-width="1.5" fill="${color}"/>`
  return {label:label.join(' · '),line:`<path d="M${x} 4V166" stroke="#c1cfd3" stroke-dasharray="3 3"/>${dot(a,p.input.peak,'#86ecc0')}${dot(b,p.output.peak,'#ffc277')}`}
 }
-function toneGraph(p,equal=false,at=Math.floor(p.plot.length/2)){
- const cursor=toneMarker(p,at,equal)
+function toneGraph(p,equal=false,at=Math.floor(p.plot.length/2),unknown=false){
+ const cursor=toneMarker(p,at,equal,unknown)
  const full=Math.max(p.input.peak,p.output.peak)
  const height=i=>equal?1:(i===1?p.input.peak:p.output.peak)/full
  const points=i=>p.plot.map(v=>[(12+v[0]*496).toFixed(1),(85-v[i]*64*height(i)).toFixed(1)].join(',')).join(' ')
@@ -148,7 +151,7 @@ function toneGraph(p,equal=false,at=Math.floor(p.plot.length/2)){
  <rect width="520" height="170" fill="url(#tn-grid)"/><path d="M12 85H508" stroke="#90aaa4" stroke-width="1"/>
  <polyline points="${points(1)}" fill="none" stroke="#86ecc0" stroke-width="2.5" stroke-linejoin="round"/>
  <polyline points="${points(2)}" fill="none" stroke="#ffc277" stroke-width="2.5" stroke-dasharray="7 4" stroke-linejoin="round"/>
- <g class="tn-cursor">${cursor.line}</g></svg><div><span>1 · Input peak &nbsp; ${si(p.input.peak,'V',4)}</span><span>2 · Output peak &nbsp; ${si(p.output.peak,'V',4)}</span></div>
+ <g class="tn-cursor">${cursor.line}</g></svg><div><span>1 · ${unknown?'Peak':'Input peak'} &nbsp; ${si(p.input.peak,'V',4)}</span><span>2 · ${unknown?'Peak':'Output peak'} &nbsp; ${si(p.output.peak,'V',4)}</span></div>
  <input type="range" min="0" max="${p.plot.length-1}" value="${at}" data-range="tnIndex" aria-label="Inspect plotted samples" aria-valuetext="${quote(cursor.label)}">
  <output class="tn-read">${esc(cursor.label)}</output></div>`
 }
@@ -170,18 +173,25 @@ function toneEvaluate(t){
 }
 function toneShow(v){
  const t=v.tone,p=t.answer
- const back=btn('tone:back',t.repeat?'Back to checklist':t.desk?'Back to start':'Back to readings','left','dg-out')
+ if(t.locator)return portPanel(v)
+ const neutral=!t.sample&&!t.repeat
+ const back=btn('tone:back',t.previous?'Back to locations':t.repeat?'Back to checklist':t.desk?'Back to start':'Back to readings','left','dg-out')
  const flag=t.sample?'Generated example':'Unverified recording'
  if(!p)return `<div class="fx-enter">
- ${lead(t.repeat?'Recheck '+followName(t.repeat.r):'Read two waveforms','Use a saved recording of a steady sine. Channel 1 is the input, channel 2 the output. Both must come from the same time block.')}
+ ${lead(t.previous?'Add another frequency':t.repeat?'Recheck '+followName(t.repeat.r):'Read two waveforms',t.previous?'Use the same two points, channel order and probe settings. Each file needs two simultaneous channels.':t.repeat?'Channel 1 is the input, channel 2 the output. Both must come from the same time block.':'Use a steady sine with both channels in the same time block. After fitting the signal you can check both probe locations against a circuit.')}
  <label for="tn-file">Open or drop a CSV or tab-separated file</label><input id="tn-file" data-tone-file type="file" accept=".csv,.txt,.tsv,text/csv" aria-label="Choose recording">
  <label for="tn-raw">Or paste paired samples</label><textarea id="tn-raw" data-field="tnRaw" rows="4" maxlength="1800001" spellcheck="false" placeholder="Time (s),Channel 1 (V),Channel 2 (V)">${esc(t.text)}</textarea>
- ${t.repeat?'<p>The reference frequency must match the first reading. The original notes stay unchanged.</p>':`<label>Frequency in Hz · optional${inp('tnHz','Tone frequency',t.hz,'maxlength="14" inputmode="decimal" placeholder="Detect from channel 1"')}</label>`}
+ ${t.repeat?'<p>The reference frequency must match the first reading. The original notes stay unchanged.</p>':`<label>Frequency in Hz · optional${inp('tnHz','Tone frequency',t.hz,'maxlength="14" inputmode="decimal" placeholder="Detect from the larger signal"')}</label>`}
  ${t.pending?'<p role="status">Reading the file…</p>':''}${t.error?`<p class="fx-check" role="alert">${esc(t.error)}</p>`:''}
- <div class="dg-actions">${btn('tone:fit','Read signal','graph','dg-primary',t.pending)}${t.repeat?'':btn('tone:demo','Try an example','play','dg-out',t.pending||!!t.text.trim())}${back}</div>
- <p>48 to 16,384 samples · 1 Hz to 10 kHz. Include at least three full cycles and eight samples per cycle. Files stay in this tab.</p></div>`
+ <div class="dg-actions">${btn('tone:fit','Read signal','graph','dg-primary',t.pending)}${t.repeat||t.previous?'':btn('tone:demo','Try an example','play','dg-out',t.pending||!!t.text.trim())}${back}</div>
+ <p>48 to 16,384 samples · 1 Hz to 10 kHz. Include at least three full cycles and eight samples per cycle. Files stay in this tab.</p>${t.desk?btn('tone:probeLesson','Practice finding the probes','pin','dg-out'):''}</div>`
  const lag=Math.abs(p.phase)<.01?'The signals are in phase.':'Channel 2 '+(p.phase<0?'lags':'leads')+' by '+round(Math.abs(p.phase),2)+'° ('+si(Math.abs(p.phase)/(360*p.hz),'s',3)+' in a cycle).'
  const note=t.equal?'Equal heights for timing.':'Both traces use one scale.'
+ if(t.previous)return `<div class="tn-result fx-advice" tabindex="-1">
+ ${lead(si(p.hz,'Hz',5)+' · '+p.count+' sample pairs',lag)}
+ ${toneGraph(p,t.equal,t.at??Math.floor(p.plot.length/2),true)}
+ ${t.error?`<p class="fx-check" role="alert">${esc(t.error)}</p>`:''}
+ <div class="dg-actions">${btn('tone:append','Add this recording','plus','dg-primary')}${btn('tone:edit','Change samples','edit','dg-out')}${back}</div></div>`
  const corrected=toneRatio(p,v.bank.load),target=t.repeat?.r.node||v.form.node
  const where=t.repeat?followName(t.repeat.r):''
  // CH1 is the receiver output. Compare its estimated source peak (V)
@@ -192,16 +202,17 @@ function toneShow(v){
  const action=t.desk&&!t.sample?btn('tone:match','Choose a circuit','folder','dg-primary'):
     btn(t.sample?'tone:exercise':'tone:use',t.sample?'Try this on a sample filter':different?'Scale to '+planned+' and use':'Use as a buffered pair','right','dg-primary')
  const noteText=t.sample?'Start a separate exercise with this signal.':t.desk?'Open a design, then check its signal point and receiver.':
-    'For simultaneous buffered inputs only. Direct scope inputs have different loading. Adds an unverified note.'
+    'The controls below assume channel 1 is the buffered input. Direct scope inputs load the circuit differently.'
  const at=t.at??Math.floor(p.plot.length/2)
  return `<div class="tn-result fx-advice" tabindex="-1">
  <div class="fx-meta"><span>${flag}</span><b>${p.count} pairs · ${si(p.hz,'Hz',5)}</b></div>
- ${lead('Output is '+Number((p.output.peak/p.input.peak).toPrecision(4))+'× the input.',lag+' '+note)}
+ ${lead((neutral?'Channel 2 is ':'Output is ')+Number((p.output.peak/p.input.peak).toPrecision(4))+(neutral?'× channel 1.':'× the input.'),lag+' '+note)}
  <div class="tn-columns"><div>
- ${toneGraph(p,t.equal,at)}
+ ${toneGraph(p,t.equal,at,neutral)}
  <div class="tn-scale">${btn('tone:scale',t.equal?'Show true amplitudes':'Match heights for timing','graph','dg-out')}<span>DC offsets removed</span></div>
  </div><div class="tn-use">
  <h3>${where?'Recheck '+esc(where):t.sample?'Which part changed?':t.desk?'Compare with a circuit':'Compare with this circuit'}</h3>
+ ${neutral&&!t.desk?btn('tone:locate','Check probe locations','pin','dg-out'):''}
  <p>${noteText}</p>
  ${t.sample||t.desk?'':`${t.repeat?'':`<label>Output point ${sel('fx:node','Output point',target,v.bank.nodes.map(n=>[n,n]))}</label>`}
  <p class="tn-drive${different?' fx-check':''}">${different?'Different input level. ':''}Estimated source ${si(corrected.inputPeak,'V',4)} peak. At ${planned}, this ratio gives ${predicted} out in a linear circuit.</p>
@@ -211,11 +222,12 @@ function toneShow(v){
  <div class="tn-summary">${pairs([['Gain',round(p.db,3)+' dB'],['Phase',round(p.phase,2)+'°'],['Sample interval',si(p.dt,'s',4)],['Cycles fitted',round(p.cycles,2)]])}</div>
  </div></div>
  <div class="dg-actions">${btn('tone:edit','Change samples','edit','dg-out')}${btn('tone:save','Save fit','save','dg-out')}${t.sample&&t.desk?btn('fx:recheck','Practice a repair','repair','dg-out'):''}${back}</div>
- <details><summary>Check the fit</summary>${pairs([['Frequency',p.auto?'Estimated from input':t.repeat?'Checked against first reading':'Provided'],...['input','output'].flatMap((k,i)=>[['Channel '+(i+1)+' offset',si(p[k].dc,'V')],['Residual RMS',si(p[k].rms,'V')],['Phase drift',round(p[k].drift,3)+'°']])])}
+ <details><summary>Check the fit</summary>${pairs([['Frequency',p.auto?'Estimated from the larger signal':t.repeat?'Checked against first reading':'Provided'],...['input','output'].flatMap((k,i)=>[['Channel '+(i+1)+' offset',si(p[k].dc,'V')],['Residual RMS',si(p[k].rms,'V')],['Phase drift',round(p[k].drift,3)+'°']])])}
  <p>Each column is fitted to a sine and a constant offset at one frequency. A good fit cannot verify calibration, synchronization, loading or clipping.</p>
  <p>The cursor reports centered voltage at the drawn samples, even with matched heights. The plot shows the first ${si(p.plot.at(-1)[3],'s',4)} with up to 281 samples. All pairs count toward the fit.</p></details></div>`
 }
-function toneAction(u,op){
+function toneAction(u,op,n){
+ if(op==='probeLesson'||op==='twins')return portOpen(u,op==='twins')
  if(op==='desk'){
     const root=contextLab(u),key='stage-reader'
     if(!root.states.has(key)){
@@ -241,6 +253,10 @@ function toneAction(u,op){
     v.tone={text:'',hz:'',seq:0};v.error=''
  }else{
     requireBG(t,'Open the waveform reader first.')
+    if(['locate','append','undoPoint','probeDemo','another','returnFit','showPoint','sampleAt','savePoints','reviewPoint','tryPoint','applyPoint','cancelPoint','revealBranch'].includes(op))return portAction(u,v,op,n)
+    if(t.previous&&op==='back'){v.tone=t.previous;u.fxJump=true;return}
+    if(t.previous)requireBG(['fit','edit'].includes(op),'Finish adding this recording first.')
+    if(t.locator)requireBG(op==='scale','Return to the first recording first.')
     if(op==='back'){v.tone=null;if(t.desk){u.modal='start';contextLab(u).active=false;return}}
     else if(op==='demo'){
        requireBG(!t.pending&&!t.text.trim(),'Clear the field before opening an example.')

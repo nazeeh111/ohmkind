@@ -13,6 +13,7 @@ const help = `BenchGuide · local simulation
   node studio/cli.cjs preview|check|package [options]
   node studio/cli.cjs pulse [--input A|B] [--duration-ms N] [--expect-off] [--preset ID | --project FILE] [--out NEW.csv] [--json]
   node studio/cli.cjs tone --wave FILE|- [--hz N] [--json]
+  node studio/cli.cjs locate --circuit FILE [--node NET] --buffered --wave FILE|- [--also FILE|-]... [--readings FILE] [--json]
   node studio/cli.cjs isolate --circuit FILE [--node NET] [--readings FILE|-] [--after FILE|-] [--wave FILE|- --buffered --point NET] [--after-wave FILE|-] [--two-parts] [--out NOTES.json] [--use-sweeps] [--challenge REF] [--skip net/MID | --skip part/R1] [--json]
   node studio/cli.cjs layout --circuit FILE [--node NET] [--board mini|guide] [--min-mm N] [--pick N --out NEW.json] [--json]
   node studio/cli.cjs explain [--at-ms N] [--preset ID | --project FILE] [--signal FILE] [--json]
@@ -33,6 +34,7 @@ const help = `BenchGuide · local simulation
   --node NET        Select output when importing circuit text
   --survey FILE     Append a converted observation, in chronological order. Repeatable
   --wave FILE       Paired CSV of time in seconds and two voltages
+  --also FILE       Another frequency with both channels unchanged. Up to five with locate.
   --hz N            Specify tone frequency, or omit to estimate
   --buffered        Model a simultaneous pair behind both strip receivers
   --point NET       Name the net at channel 2
@@ -78,7 +80,7 @@ function options(args) {
     parsed = parseArgs({args, allowPositionals: true, tokens: true, options: {
       input: str, 'duration-ms': str, 'expect-off': bool, board: str, 'min-mm': str, pick: str,
       'at-ms': str, capture: str, channel: str, reference: str,
-      wave: str, 'after-wave': str, 'two-parts': bool, hz: str, buffered: bool, point: str,
+      wave: str, also: {...str, multiple: true}, 'after-wave': str, 'two-parts': bool, hz: str, buffered: bool, point: str,
       circuit: str, readings: str, after: str, 'use-sweeps': bool, challenge: str, skip: {...str, multiple: true}, node: str, practice: bool, meter: str, vary: str, value: str, target: str, survey: {...str, multiple: true},
       preset: str, project: str, signal: str, command: {...str, multiple: true},
       stdin: bool, apply: bool, out: str, json: bool, help: {...bool, short: 'h'}
@@ -88,11 +90,19 @@ function options(args) {
   if (v.help) return v
   const seen = new Set()
   for (const t of tokens) if (t.kind === 'option') {
-    if (seen.has(t.name) && t.name !== 'command' && t.name !== 'survey' && t.name !== 'skip') usage('Repeated --' + t.name)
+    if (seen.has(t.name) && t.name !== 'command' && t.name !== 'survey' && t.name !== 'skip' && t.name !== 'also') usage('Repeated --' + t.name)
     if (t.value === '') usage('Empty --' + t.name)
     seen.add(t.name)
   }
   const [mode] = positionals
+  if (mode === 'locate') {
+    if (positionals.length !== 1 || !v.circuit || v.circuit === '-' || !v.wave || !v.buffered ||
+        (v.also||[]).length>5 || [...seen].some(n=>!['node','json','circuit','wave','also','buffered','readings'].includes(n)))
+      usage('Use locate --circuit FILE [--node NET] --buffered --wave FILE|- with up to five --also FILE|- options.')
+    if ([v.readings,v.wave,...v.also||[]].filter(k=>k==='-').length>1) usage('Only one recording can use stdin.')
+    return {...v,mode}
+  }
+  if (v.also) usage('Use --also with locate.')
   if (mode === 'tone') {
     if (positionals.length !== 1 || !v.wave || [...seen].some(n=>!['wave','hz','json'].includes(n)))
       usage('Use tone --wave FILE|- [--hz N] [--json].')
@@ -335,6 +345,40 @@ async function fitTone(v) {
     const {plot,...fit} = dock.toneRead(data,v.hz || '')
     return fit
   } catch (err) { reject(err.message) }
+}
+
+async function locate(u,v) {
+  try {
+    u.outNode=v.node||''
+    await openBenchFile(u,v.circuit,false)
+    dock.action(u,'fx:open')
+    const work=dock.fxSession(u),w=work.board
+    if (work.record || work.example || w.readOnly || w.report || w.evidence || w.observed?.length)
+      reject('Open the circuit alone. Do not combine unassigned channels with a survey.')
+    const fits=[]
+    for (const wave of [v.wave,...v.also||[]]) fits.push(await fitTone({wave}))
+    const r=dock.portStudy(work.bank,fits)
+    const counterexamples=r.status==='limited'?null:dock.portRivals(work.bank,fits,r)
+    const notes=v.readings?await read(v.readings==='-'?null:v.readings,4096):''
+    const independent=v.readings?dock.fxParse(work.bank.d,notes,work.bank.load,work.bank).rows:[]
+    const jointDiagnosis=dock.jointReport(work.bank,r.observations,independent)
+    const virtualTest=dock.branchPlan(work.bank,jointDiagnosis,r.observations)
+    const result={ok:true,mode:'locate',jointDiagnosis,virtualTest,counterexamples,simulation:true,revision:w.rev,netlist:work.bank.d.normalized,...r}
+    const lines=['Within marked tolerances · '+r.status+' · '+fits.length+' paired recording'+(fits.length===1?'':'s')]
+    for (const p of r.possibilities) lines.push('Channel '+p.reference+' at '+r.source+' · channel '+(3-p.reference)+' at '+p.node)
+    for (const p of r.unknown) lines.push('Unchecked · '+p.node+' · '+p.reason)
+    if (r.next) lines.push('Compare a separate recording of the same points at '+r.next.hz+' Hz.')
+    for (const p of counterexamples||[]) lines.push('Another possibility with a changed part · channel '+p.reference+' input · '+p.node+' if '+p.ref+' = '+p.value.toPrecision(5)+' '+({R:'ohm',C:'F',L:'H'})[p.ref[0]])
+    if (r.status==='unexplained') lines.push('No matching locations. Check the model, channel settings and connections.')
+    lines.push('Allowing one changed part · '+jointDiagnosis.status+(jointDiagnosis.cause?' · '+jointDiagnosis.cause:''))
+    for(const p of jointDiagnosis.all)lines.push('CH'+(3-p.reference)+' at '+p.node+' · '+(p.stop?'Unchecked':p.causes.map(c=>c.ref||'As drawn').join(', ')||'Excluded'))
+    if(virtualTest)lines.push('Virtual model only · +'+virtualTest.addedNF+' nF across '+virtualTest.addTo+' at '+virtualTest.hz+' Hz separates the predicted ranges.')
+    lines.push(r.assumption,'Model only. No probe position, contact or repair confirmed.')
+    process.stdout.write((v.json?JSON.stringify(result):lines.join('\n'))+'\n')
+  } catch (e) {
+    if (e instanceof Failure) throw e
+    reject(e.message)
+  }
 }
 
 async function tone(v) {
@@ -663,6 +707,7 @@ async function main(args) {
   const v = options(args)
   if (v.help) return process.stdout.write(help)
   const u = dock.fresh(api.start(v.preset || 'fern'))
+  if (v.mode === 'locate') return locate(u, v)
   if (v.mode === 'tone') return tone(v)
   if (v.mode === 'isolate') return isolate(u, v)
   if (v.mode === 'layout') return layout(u, v)

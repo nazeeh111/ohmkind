@@ -7,8 +7,8 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const home=path.resolve(__dirname,'../..')
 const read=name=>fs.readFileSync(path.join(home,name))
 const hash=name=>crypto.createHash('sha256').update(read(name)).digest('hex')
-const file='studio/interface-times.json',count=100
-const limits={home:250,import:250,place:250,suggest:1000,move:250,locate:250,checklist:250,fit:250,repeat:250,compareCases:1000,ninthReading:250,plan:1000,replan:250}
+const file='studio/joint-times.json',count=100
+const limits={home:250,import:250,place:250,suggest:1000,move:250,locate:250,checklist:250,fit:250,repeat:250,compareCases:1000,ninthReading:250,plan:1000,replan:250,locatePair:1000,secondTone:250,alternatives:1000,joint:1000,simulate:250,recheckPart:250}
 const names=Object.keys(limits)
 function summarize(runs,keys=names){
  assert.deepEqual(Object.keys(runs),keys)
@@ -94,6 +94,35 @@ function benchmark(){
        doAll(map,'fx:choose')
        assert.match(d.render(map),/31 of 36 pairings/)
     })
+    const find=newDesk()
+    find.compact=find.narrow=!!(i%2)
+    time('locatePair',()=>{
+       doAll(find,'tone:probeLesson')
+       assert.match(d.render(find),/2 possible connections remain/)
+    })
+    time('secondTone',()=>{
+       doAll(find,'tone:probeDemo')
+       assert.match(d.render(find),/Channel 2 fits the input/)
+    })
+    time('alternatives',()=>{
+       doAll(find,'tone:twins')
+       assert.match(d.render(find),/Two connections can look the same/)
+       doAll(find,'tone:reviewPoint')
+       assert.match(d.render(find),/100 nF → 220 nF/)
+    })
+    doAll(find,'tone:cancelPoint')
+    time('joint',()=>{
+       doAll(find,'tone:checkAll')
+       assert.match(d.render(find),/Run virtual test/)
+    })
+    time('simulate',()=>{
+       doAll(find,'fx:simulateCap')
+       assert.match(d.render(find),/Only blue/)
+    })
+    time('recheckPart',()=>{
+       doAll(find,'fx:clue:220')
+       assert.match(d.render(find),/C1 is the only remaining part/)
+    })
     time('replan',()=>{
        doAll(map,'fx:reveal')
        assert.match(d.render(map),/R17 appears in all 4/)
@@ -113,6 +142,18 @@ const summary={...identity,stats:summarize(runs)}
 const out={...summary,runs}
 if(saved){
  assert.deepEqual(saved,out)
+ const probe=JSON.parse(read('studio/probe-times.json'))
+ assert.deepEqual(probe,{...identity,program:'651bf3636e69a6059cb636d54845af17b5457b019098918c755f68392e5dbeff',
+   runner:'52a41e5b7ae139c87713e5c87d1c6ff7e970e2899886afa18f48274ef29fff42',
+   stats:summarize(probe.runs,names.slice(0,16)),runs:probe.runs})
+ const early=JSON.parse(read('studio/location-times.json'))
+ assert.deepEqual(early,{...identity,program:'357dce3906aee4128e18cfead2d2a5c73b52d5b93020789807a031ebab903725',
+   runner:'b722d28a511e4efb130aee7a5e7c23f6bdbf1747dc956854c0e8088946a69461',
+   stats:summarize(early.runs,names.slice(0,16)),runs:early.runs})
+ const prior=JSON.parse(read('studio/interface-times.json'))
+ assert.deepEqual(prior,{...identity,program:'c4cbf1afe1cfbc0fb754529992017c985b3c47fc16f7fa131ebc37b3fac1380a',
+   runner:'73c12c28562b21f36ce1717a798cf07d8fd6ded88f0db09235cb520a584b20ed',
+   stats:summarize(prior.runs,names.slice(0,13)),runs:prior.runs})
  const recorded=JSON.parse(read('studio/tolerance-times.json'))
  assert.deepEqual(recorded,{...identity,program:'c7d9664164f21106f5da78d3f810f57a9ce24e3b0d836f121ef1476a8784d40c',
    runner:'befc4730d4c7f6164eaa627ba1b1c5a53786da99c91b78bacf9c7479246aa3d8',

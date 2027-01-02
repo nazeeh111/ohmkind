@@ -181,6 +181,11 @@ function prepareCircuit(u,raw,name,data=null){
     const d=parseBench(source.netlist,'Reopened notes',source.output)
     requireBG(d.normalized===source.netlist&&d.out===source.output,'The normalized plan or output changed.')
     resume={...fxParse(d,source.notes),notes:source.notes,example:source.example===true}
+    if(data.probeAssumption!==undefined||source.probeRows!==undefined){
+       requireBG(data.probeAssumption&&source.pairView===undefined&&source.follow===undefined,'Use the original assignment and its notes.')
+       resume.assumed=restoreJoint(resume.bank,source.notes,data.probeAssumption)
+       if(source.probeRows!==undefined)requireBG(JSON.stringify(source.probeRows)===JSON.stringify(resume.assumed.positions),'Check the saved probe rows.')
+    }
     if(source.pairView&&typeof source.pairView==='object'&&source.follow===undefined)resume.pairView=source.pairView
     if(source.follow!==undefined){
        requireBG(typeof source.follow==='string','Check the after readings.')
@@ -243,7 +248,7 @@ function confirmCircuit(u,offer){
        else{
           const {rows,notes,bank,example}=offer.resume
           v.saved=v.notes=notes;v.generated=example
-          fxRun(v,rows,[],bank);v.follow=offer.resume.follow
+          fxRun(v,rows,[],bank);v.follow=offer.resume.follow;v.assumed=offer.resume.assumed
           if(offer.resume.pairView){
              const info=offer.resume.pairView
              pairResume(v,info)

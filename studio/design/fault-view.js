@@ -71,20 +71,20 @@ function fxAdvice(v){
     (c.part?'':v.example&&!v.custom&&c.node==='mid'?'The point marked mid joins the two filters. In the simulation, check it at '+(c.hz?si(c.hz,'Hz',4):'DC')+'. ':g.length<=3?names.slice(0,-1).join(', ')+' and '+names.at(-1)+' all fit. ':'Several explanations fit. ')+why]
 }
 function fxEntry(v){
- const b=v.bank,t=v.form,c=v.probing?.choice||v.answer?.choice,hz=t.mode==='ac'||t.mode==='volts',part=t.mode==='part'
+ const b=v.bank,t=v.form,c=v.assumed?null:v.probing?.choice||v.answer?.choice,hz=t.mode==='ac'||t.mode==='volts',part=t.mode==='part'
  const edit=(k,title,example,decimal=true)=>`<label>${esc(title)}${inp('fx-'+k,title,t[k]||'','placeholder="'+quote(example)+'" maxlength="36"'+(decimal?' inputmode="decimal"':''))}</label>`
  const unit=part?fxUnit(fxPart(v,t.id)):null
  const points=part?passives(b.d).map(p=>[p.ref,p.ref+' · '+partValue(p)]):b.nodes.map(n=>[n,n])
  return `<div class="fx-enter">
- ${lead('What did you record?',c?'The suggested point is filled in. You can choose another if you have a different reading.':'Use saved readings from the same circuit and receiver. You can also try a simulated fault on this design.')}
+ ${lead('What did you record?',v.assumed?'Use an independent record. This reading will be checked against every possible connection.':c?'The suggested point is filled in. You can choose another if you have a different reading.':'Use saved readings from the same circuit and receiver. You can also try a simulated fault on this design.')}
  <div class="fx-fields"><label>Type of reading${sel('fx:mode','Reading type',t.mode,[['ac','AC gain and phase'],['volts','AC amplitude and phase'],['dc','DC voltage'],['part','Independent part value']])}</label>
  <label>${part?'Part':'Signal point'}${sel(part?'fx:id':'fx:node',part?'Part':'Signal point',part?t.id:t.node,points)}</label>
- ${hz?edit('hz','Frequency (Hz)','100'):''}
- ${edit('level',part?'Value ('+unit+')':t.mode==='ac'?'Gain (dB)':hz?'Amplitude (V)':'Voltage (V)',part?'Include the prefix':t.mode==='ac'?'−6':'0.5',false)}
+ ${hz?edit('hz','Frequency (Hz)','100 or 3 kHz',false):''}
+ ${edit('level',part?'Value ('+unit+')':t.mode==='ac'?'Gain (dB)':hz?'Peak voltage (V)':'Voltage (V)',part?'Include the prefix':t.mode==='ac'?'−6 dB':'0.5 or 500 mV',false)}
  ${hz?edit('phase','Phase (°)','−58',false):''}</div>
- <p>${part?'Only use an independent value. Examples include 10kΩ, 100nF and 10mH. Do not measure impedance on a connected board.':hz?'Compare with the '+si(b.src.value,'V')+' input. Use a minus sign when the output lags.':'Use the steady voltage relative to the return.'}</p>
+ <p>${part?'Only use an independent value. Examples include 10kΩ, 100nF and 10mH. Do not measure impedance on a connected board.':hz?'Compare with the '+si(b.src.value,'V')+' input. Use a minus sign when the output lags.'+(t.mode==='volts'?' Enter the peak, such as 0.5 V or 500 mV.':''):'Use the steady voltage relative to the return.'}</p>
  ${v.error?`<p class="fx-check" role="alert">${esc(v.error)}</p>`:''}
- <div class="dg-actions">${btn('fx:add','Add reading','right','dg-primary')}${btn('fx:list',v.rows.length?'Edit list':'Paste readings','edit','dg-out')}${btn('tone:open','Read two waveforms','graph','dg-out')}
+ <div class="dg-actions">${btn('fx:add','Add reading','right','dg-primary')}${v.assumed?'':btn('fx:list',v.rows.length?'Edit list':'Paste readings','edit','dg-out')+btn('tone:open','Read two waveforms','graph','dg-out')}
  ${v.rows.length?btn('fx:cancel','Cancel','','dg-out'):btn('fx:practice','Try a mystery here','aperture','dg-out')}</div>
  ${v.rows.length?fxSaved(v):''}</div>`
 }
@@ -93,12 +93,33 @@ function fxFields(v){
  v.list=false;v.edit=true;v.error=''
  v.form={mode:c?.part?'part':c?.hz===0?'dc':'ac',hz:c?.hz||100,node:c?.node||v.bank.d.out,id:c?.part||passives(v.bank.d)[0].ref}
 }
+// Keep the saved format numeric. Only normalize unambiguous suffixes
+// on individual form fields, never raw CSV columns or a component value.
+function fxScalar(text,mode){
+ const plain=String(text??'').trim().replaceAll('−','-')
+ const match=plain.match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)\s*([^\d\s]*)$/i)
+ const units={hz:{Hz:1,kHz:1000},ac:{dB:1},volts:{V:1,mV:.001,uV:1e-6,'µV':1e-6,'μV':1e-6},phase:{'°':1,deg:1}}
+ const scales=units[mode]
+ if(!match||match[2]&&!Object.hasOwn(scales,match[2]))throw Error('Use '+Object.keys(scales).join(', ')+' or a number in the labeled units.')
+ if(!match[2])return plain
+ const n=Number(match[1])*scales[match[2]]
+ requireBG(finite(n)&&!(n===0&&Number(match[1])!==0),'Value out of range.')
+ return String(n)
+}
 function fxAdd(v){
  const t=v.form,level=(t.level||'').trim()
  const data=t.mode==='part'?['part',t.id,level]:t.mode==='dc'?['dc',t.node,level]:
     [t.mode,t.node,t.hz,level,t.phase||'']
- const line=data.join(',').replace(/−/g,'-')
  if(!level||/[\r\n,]/.test(level)||data.some(d=>/[\r\n,]/.test(d))){v.error='Enter a single value. Use a dot for decimals.';return false}
+ if(t.mode!=='part'){
+    if(t.mode==='dc')data[2]=fxScalar(level,'volts')
+    else{
+       data[2]=fxScalar(t.hz,'hz')
+       data[3]=fxScalar(level,t.mode)
+       data[4]=fxScalar(t.phase,'phase')
+    }
+ }
+ const line=data.join(',').replace(/−/g,'-')
  v.notes=[v.saved||'',line].filter(Boolean).join('\n')
  return true
 }
@@ -176,6 +197,7 @@ function fxPanel(u){
  const v=fxSession(u)
  if(!v)return lead('Readings expired','Open the updated circuit before comparing again.')
  const {bank:b,answer:a,example:e,rows:r,record,repair:s}=v,manual=!record&&!e
+ if(v.assumed)return v.edit?fxEntry(v):jointPanel(v)
  if(v.review&&!v.edit&&!v.tone&&!v.follow&&!e){
     return `<div class="fx-advice fr-panel" tabindex="-1">${lead(...fxAdvice(v))}
     <p>Keep the circuit disconnected. Check the units, receiver and saved signal point before drawing a conclusion. All readings are still here.</p>

@@ -23,6 +23,26 @@ The included data are two simulated acquisitions at revisions 7 and 8. The first
 
 The command requires a matched fixture and instrument, the same design and output, a later revision, separate correctly ordered blocks and a usable converted survey on each side. It refuses a contact, identity or polarity conflict as a basis for comparing signals. Investigate those faults in the circuit bench first. A successful recheck is a statement about the supplied records only. The recheck exits 0 on acceptance, 1 when the inputs are usable but the repair is unconfirmed, 2 for invalid arguments and 3 on failed validation or file errors.
 
+## Recover the channel order
+
+Use `locate` when one channel is the buffered circuit input but the channel number or the other signal point is unknown. Each file has a shared time column and simultaneous channels. The files need different frequencies and unchanged channel positions. Use a text circuit without a survey. The command requires `--buffered` to acknowledge the receiver model. It does not open hardware.
+
+```sh
+d=studio/examples/recheck
+node studio/cli.cjs locate --circuit "$d/ladder.cir" --node ear --buffered \
+  --wave "$d/probes-10.csv"
+node studio/cli.cjs locate --circuit "$d/ladder.cir" --node ear --buffered \
+  --wave "$d/probes-10.csv" --also "$d/probes-3000.csv" --json
+```
+
+The first command leaves two locations. The second puts channel 2 at `tap` and channel 1 at `ear` under the modeled assumptions. Use up to five `--also` options. A single waveform file can come from stdin with `-`. The command estimates the tone from the larger swing, then checks both channels at the same frequency. The order of the columns is always preserved.
+
+Add `--readings FILE` to test independent notes across **every** connection, for example `part,C47,220n` on the ladder. Use only one stdin stream. The `jointDiagnosis` object includes a list of compatible part families per channel assignment, and separate `cause` and `assignment` decisions. A null cause can mean nominal, ambiguous, limited or unexplained. Read its own `status`. The `virtualTest` field contains a prospective model experiment only for supported branches. See [the complete example](JOINT.md).
+
+The JSON result contains `possibilities` within nominal tolerances, `unknown` points that failed the receiver or level checks, and `outside` assignments ruled out under the nominal model. `next` suggests another frequency when one separates predicted ratios. `counterexamples` lists concrete changes to a single part that can revive an otherwise excluded assignment. A null value means this additional check was unavailable. An empty list cannot rule out every other explanation.
+
+A successful command means the comparison ran. The top-level `status` applies to the original nominal-only comparison, even when supplied with independent notes. Use `jointDiagnosis.status` when evaluating a possible changed part. `conditional` means a single nominal assignment survives, `ambiguous` means several remain, `limited` means points could not be checked and `unexplained` means no nominal assignment fits. Even a conditional match can point at the wrong branch if the circuit differs from the plan. [See the stress test](DIAGNOSIS.md#when-the-circuit-is-wrong). Recordings never become a wiring observation or verified repair.
+
 ## Fit a paired waveform
 
 Use `tone` to report the fundamental ratio of two channels in a [sample file](DIAGNOSIS.md#given-two-waveforms). Omit `--hz` to estimate the frequency. Use `-` in place of the file for stdin. The second command is for simultaneous recordings behind the modeled receivers only.

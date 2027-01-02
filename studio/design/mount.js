@@ -2,7 +2,7 @@ function attach(s,el,bridge,classic,callbacks){
  const u=fresh(s)
  const hash=(window.location?.hash||'').slice(1)
  const ids=new Map(presetsF.map(p=>['project-'+p[0],p[0]]))
- let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital','explain','pulse','parallel','mini','diagnose','scope','recheck','balance','dispute','choose','copper'].includes(hash)
+ let visible=!hash||hash==='start'||hash==='draw'||hash==='design'||ids.has(hash)||['bench','repair-lab','assembly','ad2','tester','monitor','loading','compare','digital','explain','pulse','parallel','mini','diagnose','scope','recheck','balance','dispute','choose','copper','locate','lookalike'].includes(hash)
  let showing='',gesture=null,sceneFrame=0,clock=null,runningFrame=0,initial=null
  let returnFocus=null,lastFile=0,noticeTimer,painted=null,pointerClick=false,afterClick=0
  const lamps=bindLights(u,()=>visible,()=>immediate())
@@ -127,6 +127,16 @@ function attach(s,el,bridge,classic,callbacks){
        const target=buttons[arrow]?.disabled?buttons[1-arrow]:buttons[arrow]
        target?.focus({preventScroll:true})
        target?.closest('.fr-plot')?.scrollIntoView({block:'nearest'})
+    }else if(u.modal==='diagnosis'&&u.jointFocus){
+       const target=$(u.jointFocus==='repairCap'?'.jt-restore':'.jt-verdict')
+       u.jointFocus=null
+       target?.focus({preventScroll:true})
+       target?.scrollIntoView({block:'nearest'})
+    }else if(u.modal==='diagnosis'&&u.fxMapJump){
+       const target=$('[data-do="fx:pinMap"]')
+       u.fxMapJump=false
+       target?.focus({preventScroll:true})
+       $('.rs-pane')?.scrollIntoView({block:'nearest'})
     }else if(u.modal==='diagnosis'&&u.fxJump){
        const follow=currentLab(u)?.fx?.follow
        const index=follow?.returnRow
@@ -254,7 +264,7 @@ function attach(s,el,bridge,classic,callbacks){
        const t=fxSession(u)?.tone
        if(!t){announce('Open the waveform reader before dropping a recording.');return}
        if(t.answer||t.pending||t.text.trim()){
-          t.error=t.pending?'A file is still loading.':t.answer?'Choose Change samples before dropping another recording.':'Clear the pasted samples before dropping another recording.'
+          t.error=t.pending?'A file is still loading.':t.locator?'Choose Add another CSV first or return to the waveform reader.':t.answer?'Choose Change samples before dropping another recording.':'Clear the pasted samples before dropping another recording.'
           immediate();announce(t.error);return
        }
        return readPair(file)
@@ -332,7 +342,7 @@ function attach(s,el,bridge,classic,callbacks){
        }
        else if(id.startsWith('fx:')&&u.modal==='diagnosis'){
           const v=fxSession(u)
-          if(v)announce(v.duo?[$('.pr-panel h2')?.textContent,$('.pr-panel>.fx-near')?.textContent,$('.pr-panel .fr-title')?.textContent,$('.pr-panel .pr-summary')?.textContent,$('.rp-main h3')?.textContent,$('.rp-main .pr-test p')?.textContent].filter(Boolean).join(' '):id.startsWith('fx:curve:')?$('.fr-title')?.textContent:v.tone?$('.fx-dialog .dg-scroll h2')?.textContent:v.follow?v.follow.error||$('.fx-advice h2')?.textContent:v.theory?$('.fx-advice h2')?.textContent:v.edit?v.error||'Enter your saved reading.':fxAdvice(v).join(' '))
+          if(v)announce(v.duo?[$('.pr-panel h2')?.textContent,$('.pr-panel>.fx-near')?.textContent,$('.pr-panel .fr-title')?.textContent,$('.pr-panel .pr-summary')?.textContent,$('.rp-main h3')?.textContent,$('.rp-main .pr-test p')?.textContent,$('.rs-leads')?.innerText].filter(Boolean).join(' '):id.startsWith('fx:curve:')?$('.fr-title')?.textContent:v.tone?$('.fx-dialog .dg-scroll h2')?.textContent:v.follow?v.follow.error||$('.fx-advice h2')?.textContent:v.theory?$('.fx-advice h2')?.textContent:v.edit?v.error||'Enter your saved reading.':v.assumed?[$('.jt-panel h2')?.textContent,$('.jt-verdict')?.innerText||$('.jt-gap')?.textContent].filter(Boolean).join(' '):fxAdvice(v).join(' '))
        }
        else if(id.startsWith('pulse:')&&u.modal==='pulse'){
           announce(id==='pulse:test'?'Stay-off test saved. '+(u.pulse.v.trips?'This design fails the test.':'This design passes the test.'):pulseSpoken(product(u).d,u.pulse.v))
@@ -547,7 +557,7 @@ function attach(s,el,bridge,classic,callbacks){
              const tone=fxSession(u)?.tone
              if(!tone?.answer?.plot[+t.value])return
              tone.at=+t.value
-             const mark=toneMarker(tone.answer,tone.at,tone.equal)
+             const mark=toneMarker(tone.answer,tone.at,tone.equal,!tone.sample&&!tone.repeat)
              $('.tn-cursor').innerHTML=mark.line
              $('.tn-read').textContent=mark.label
              t.setAttribute('aria-valuetext',mark.label)
@@ -632,7 +642,7 @@ function attach(s,el,bridge,classic,callbacks){
           const why=$('.ds-explain span')
           if(why)why.textContent='Why at '+pointNowF(f).ms+' ms?'
           t.setAttribute('aria-valuetext',r==='sample'?spokenScope(f):unitF(f.d.lanes[f.lane],Number(t.value)/1000))
-          if(r==='sample'&&u.view==='copper'&&u.page==='Board'&&u.cuPins.length)scene()
+          if(r==='sample'&&(u.page==='Schematic'||u.page==='Board'&&['system','assembled','copper'].includes(u.view)))scene()
           if(r==='sample'&&$('.cu-signal')){
              const next=document.createElement('div')
              next.innerHTML=cuScope(u,cuInfo(u))
@@ -823,7 +833,7 @@ function attach(s,el,bridge,classic,callbacks){
  }
  bridge.querySelector('button').onclick=resume
  function route(name,first=false){
-    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital','explain','pulse','parallel','mini','diagnose','scope','recheck','balance','dispute','choose','copper'].includes(name)&&!ids.has(name))return
+    if(!['','start','design','draw','loading','monitor','tester','bench','repair-lab','assembly','ad2','compare','digital','explain','pulse','parallel','mini','diagnose','scope','recheck','balance','dispute','choose','copper','locate','lookalike'].includes(name)&&!ids.has(name))return
     // Never take an action specified by arbitrary URL text. Changing tabs
     // cannot load a file, authorize a guide, or discard a physical record.
     if(!first){
@@ -844,6 +854,7 @@ function attach(s,el,bridge,classic,callbacks){
     if(name==='digital')traceAdjust(u,'project')
     if(name==='diagnose')fxAction(u,'demo')
     if(name==='recheck')fxAction(u,'recheck')
+    if(name==='locate'||name==='lookalike')portOpen(u,name==='lookalike')
     if(name==='copper')cuAction(u,'example','A')
     if(name==='balance')fxAction(u,'balance')
     if(name==='dispute'||name==='choose')fxAction(u,name)

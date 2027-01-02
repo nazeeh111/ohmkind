@@ -60,6 +60,6 @@ function pinReading(u){
  return `<div class="cu-inspect" data-scroll="path-readback"><section>
  <h3>${esc(pins.map(p=>p.key).join(' → '))}</h3><p>${esc(cuDescription(info))}</p>
  ${path?cuScope(u,info):''}
- <div class="dg-actions">${btn('view:copper','Back to copper','left','dg-out')}${btn('unnet','Clear','x','dg-light')}</div></section>
+ <div class="dg-actions">${btn('unnet','Clear path','x','dg-light')}</div></section>
  <section><h3>Follow the pins</h3><div class="cu-steps">${pins.map(p=>btn('part:'+p.ref,cuPad(p),'pin','dg-out')).join('')}</div></section></div>`
 }

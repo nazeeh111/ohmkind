@@ -6,6 +6,14 @@ const read=name=>fs.readFileSync(path.join(__dirname,'../..',name),'utf8')
 const html=read('docs/index.html'),body=html.split('<script>')[1].split('</script>')[0]
 const bank=html.split('<script type="application/json" id="benchguide-illustrations">')[1].split('</script>')[0]
 const payload=JSON.parse(bank),parent=JSON.parse(read('Ohmkind.html').match(/^const photosF=(.*)$/m)[1])
+// Compare the packed data to the unmodified numeric and string values.
+const sourceKit=JSON.parse(read('Ohmkind.html').match(/^const KIT=([^\n]+);$/m)[1])
+const packedKit=new Function('return '+body.match(/^const KIT=([^\n]+);$/m)[1])()
+A.deepEqual(packedKit,sourceKit)
+for(const key of ['recordingsE','draftReceiverF','caseStartF']){
+ const data=src=>src.split('\n').find(l=>l.startsWith('const '+key+'=')).split('=').slice(1).join('=').replace(/;$/,'')
+ A.deepEqual(new Function('return '+data(body))(),JSON.parse(data(read('Ohmkind.html'))))
+}
 const coreBytes=Buffer.byteLength(html.slice(0,html.indexOf('</script>')+'</script>'.length))
 A(coreBytes<2_000_000)
 A(html.indexOf('id="bg-boot"')<html.indexOf('<script>'))

@@ -218,7 +218,7 @@ function action(u,id,arg){
  if(u.modal==='parallel'&&(op==='close'||op==='escape'))u.split=null
  if(op==='capture')return captureAction(u,x,id.split(':').slice(2).join(':'))
  if(op==='events')return traceAdjust(u,x,y)
- if(op==='tone')return toneAction(u,x)
+ if(op==='tone')return toneAction(u,x,y)
  if(op==='fx')return fxAction(u,x,y)
  if(op==='cu')return cuAction(u,x,y)
  if(op==='pulse')return pulseAction(u,x,y)

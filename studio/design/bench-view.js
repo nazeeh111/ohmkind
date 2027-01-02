@@ -33,7 +33,7 @@ function labMap(ctx){
  g.rect(12,14,710,295,'url(#lb-resin)',18,'#ffffff',1)
  for(let j=0;j<5;j++)for(const x of [39,694])g.mid(x,81+j*46,'ABCDE'[j],15,'#536776',620,true)
  for(let i=1;i<=12;i++){
-   const x=86+(i-1)*51,active=loc&&column(loc)===i,illum=probes.some(h=>column(h)===i)
+   const x=86+(i-1)*51,active=!ctx.cueOnly&&loc&&column(loc)===i,illum=probes.some(h=>column(h)===i)
    const group=observed&&facts.full&&facts.netlist&&graph.nodes[lead]
    const inNet=observed?group!=null&&group!==false&&Object.keys(actual).some(k=>graph.nodes[k]===group&&column(actual[k])===i):
       net&&w.plan.keys.some(k=>netAtE(w,k)===net&&column(w.plan.map[k])===i)
@@ -47,7 +47,7 @@ function labMap(ctx){
     const [x,y]=at(h),id=map.get(h),sense=id&&observed?graph.status[id]:null
     const seen=observed?!!decoded.occupied[h]:!!id
     const weakPin=decoded?.uncertain?.includes(h)||sense&&sense.state!=='good'&&sense.state!=='poor'
-    const next=h===loc,other=!observed&&showPins.some(k=>h===(actual[k]||w.plan.map[k]))
+    const next=!ctx.cueOnly&&h===loc,other=!ctx.cueOnly&&!observed&&showPins.some(k=>h===(actual[k]||w.plan.map[k]))
     const probe=probes.indexOf(h),fault=sense?.state==='poor'||w.conflict?.site===h
     g.rect(x-12.7,y-13,25.4,27,'#fafbf8',5)
     g.rect(x-12.7,y-13.5,25.4,26,'#85969d',5)
@@ -68,7 +68,7 @@ function labMap(ctx){
        g.circle(x,y,15,'#102338',[orange,green,'#9cb6ee'][probe],3)
        g.mid(x,y,['IN','OUT','0'][probe],10.5,[orange,green,'#9cb6ee'][probe],650,true)
     }
-    if(!probes.length&&((!observed&&!w.readOnly)||id)){
+    if(!ctx.cueOnly&&!probes.length&&((!observed&&!w.readOnly)||id)){
        const action=observed||w.readOnly?'lab:select:'+id:'lab:socket:'+h
        const text=h+(id?' · '+id+(sense?' · '+sense.state:' inserted'):', place '+lead)
        if(!observed||w.plan.keys.includes(id))controls+=`<button type="button" data-do="${quote(action)}" data-grid="${h}" aria-label="${quote(text)}" title="${quote(text)}" tabindex="${next?0:-1}" style="left:${(x-24)/W*100}%;top:${(y-22)/H*100}%;width:${48/W*100}%;height:${44/H*100}%"></button>`
@@ -130,7 +130,7 @@ function labMap(ctx){
        g.mid(edge,y,loc[0],16,'#fff',690,true)
     }
  }
- if(loc&&!observed&&!actual[lead]&&!w.conflict&&!probes.length){
+ if(!ctx.cueOnly&&loc&&!observed&&!actual[lead]&&!w.conflict&&!probes.length){
     // A hollow outline represents a suggestion. It is never part of the
     // observation map, and it never occupies a hole in the electrical model.
     const [x,y]=at(loc)
@@ -139,10 +139,16 @@ function labMap(ctx){
     g.mid(x,39,label,15,'#f3fff5',670,true)
     g.add('<path d="M'+(x-5)+' 52h10l-5 7Z" fill="#074938"/>')
  }
- if(loc&&!observed&&!actual[lead]&&part.polar){
+ if(!ctx.cueOnly&&loc&&!observed&&!actual[lead]&&part.polar){
     const [x,y]=at(loc)
     g.circle(x,y,10,'#073e36')
     g.mid(x,y,cue%2?'−':'+',15,'#ffffff',750)
+ }
+ if(ctx.cueOnly)for(const [i,hole] of ctx.cueOnly.entries()){
+    const [x,y]=at(hole),ink=i?'#9a5211':'#075746'
+    g.circle(x,y,19,'#fff',ink,2.6)
+    g.circle(x,y,15,ink)
+    g.mid(x,y,hole,13,'#fff',700,true)
  }
  g.mid(367,298,w.surface==='mini'?'MINI   /   A – E   ·   1 – 12':'B E N C H G U I D E    /    1 2   S T R I P S',9,'#718083',640,true)
  return `<div class="dg-plan lb-map">${stage(g,W,H,'lab')}${controls}</div>`

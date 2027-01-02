@@ -288,6 +288,43 @@ A.equal(full.steps[0].apart.length,22)
 A.equal(full.steps[0].worst,4)
 A.deepEqual([full.separated,full.total],[31,36])
 A.deepEqual(full,w.duo.plan.result)
+// Maps are projections. Neither inspecting a pin nor changing a hole
+// may write into the build, notes, evidence, or exported reading plan.
+const beforeMap=JSON.stringify(w.board),firstPlan=act(walk,'fx:export').file.body
+const link=x.readingSites(w,full.steps[0]),ear=x.readingSites(w,{node:'ear'})
+A.deepEqual(link.rows[0].available,['C5','E5'])
+A.deepEqual(ear.rows[0].available,['C7','E7'])
+A(ear.rows[0].blocked.includes('A7'))
+A.deepEqual(link.rows.map(r=>r.available[0]),['C5','A3','C9'])
+A.deepEqual(x.readingSites(w,{part:'C47'}).rows.map(r=>r.available[0]),['A5','A9'])
+for(const board of [{conflict:true},{report:{}},{evidence:{}},{observed:[{}]},{readOnly:true},{d:{...w.board.d,modelOnly:true}}]){
+   for(const p of [full.steps[0],{part:'C47'}])A.equal(x.readingSites({...w,board:{...w.board,...board}},p),null)
+}
+A.throws(()=>act(walk,'fx:spot:C5'))
+act(walk,'fx:showMap','fx:spot:E5')
+for(const hole of ['A5','A7','C7','A3','B5','A9'])A.throws(()=>act(walk,'fx:spot:'+hole))
+A.equal(firstPlan,act(walk,'fx:export').file.body)
+A.equal(JSON.stringify(w.board),beforeMap)
+act(walk,'fx:bands')
+{
+ const manual=fresh()
+ act(manual,'fx:choose','fx:usePoint')
+ const z=x.fxSession(manual),draft=z.saved
+ for(const [hz,level,phase] of [['3 kHz','0.5058 dB','−54.66°'],['3 kHz','505 m','−54.66°'],
+                               ['3 MHz','505 mV','−54.66°'],['3 kHz','505 mV','−54.66ms']]){
+    Object.assign(z.form,{hz,level,phase})
+    act(manual,'fx:add')
+    A(z.edit&&z.error&&z.form.level===level)
+    A.equal(z.rows.length,1)
+    A.equal(z.saved,draft)
+    A.equal(z.notes,draft)
+ }
+ Object.assign(z.form,{hz:'3 kHz',level:'505879.102369 µV',phase:'−54.6588054475°'})
+ act(manual,'fx:add')
+ A(!z.edit&&z.rows.length===2)
+ A(Math.abs(z.rows[1].volts-.505879102369)<1e-12)
+ A.deepEqual(z.duo.plan.result.common,['R17'])
+}
 const skipped=auditPlan(w,['net/link'])
 const both=auditPlan(w,['net/link','net/ear'])
 A(both.steps.length&&both.steps.every(t=>t.part))

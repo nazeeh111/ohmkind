@@ -28,37 +28,59 @@ def tuner():
 
 
 def packed_examples(code):
-    """Store repeated arrays once in the offline file, with a fresh copy at each use."""
-    import collections
-    match = re.search(r'^const KIT=([^\n]+);$', code, re.M)
-    if not match:
-        raise ValueError('Expected embedded example data')
-    raw = match[1]
-    if not raw.isascii() or any(t in raw for t in ('`', '${', '~', '</script')):
-        raise ValueError('Review literal boundaries before packing examples')
-    json.loads(raw)
-    stack, items = [], collections.Counter()
-    # Count complete JSON values, ignoring braces and brackets inside strings.
-    for token in re.finditer(r'"(?:[^"\\]|\\.)*"|[\[\]{}]', raw):
-        if token[0] in ('[','{'):
-            stack.append(token.start())
-        elif token[0] in (']','}'):
-            start = stack.pop()
-            if token.end()-start >= 96:
-                items[raw[start:token.end()]] += 1
-    blocks = []
-    body = raw
-    for value in sorted((v for v in items if items[v] > 1), key=len, reverse=True):
-        if body.count(value) > 1:
-            body = body.replace(value, '~'+str(len(blocks))+'~')
-            blocks.append(value)
-    if re.sub(r'~([0-9]+)~', lambda m:blocks[int(m[1])], body) != raw:
-        raise ValueError('Example data changed during packing')
-    table = ','.join('String.raw`'+v+'`' for v in blocks)
-    # Expand before parsing. Identical measurements never share mutable objects.
-    expr = ('const KIT=(()=>{const a=['+table+'];return JSON.parse(String.raw`'+body+
-            '`.replace(/~([0-9]+)~/g,(_,i)=>a[i]))})();')
-    return code[:match.start()]+expr+code[match.end():]
+    """Factor repeated sequences within four immutable JSON literals.
+
+    A marker encodes an offset and a length in the previous 262143 bytes.
+    Emit only nonoverlapping copies so String.slice needs one call per run.
+    The offline script expands data only. No eval or external dependency.
+    """
+    marks = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-'
+    def encode(n):
+        return marks[n//4096]+marks[n//64%64]+marks[n%64]
+
+    def pack(m):
+        name, raw = m.groups()
+        if not raw.isascii() or any(t in raw for t in ('~','`','${','</script')):
+            raise ValueError('Check fixture boundary '+name)
+        json.loads(raw)
+        index, out = {}, []
+        i = 0
+        while i < len(raw):
+            best, offset = 0, 0
+            for p in reversed(index.get(raw[i:i+8], [])):
+                if i-p >= 262144:
+                    break
+                size = min(len(raw)-i, i-p, 262143)
+                length = 0
+                while length < size and raw[i+length] == raw[p+length]:
+                    length += 1
+                if length > best:
+                    best, offset = length, i-p
+            if best > 7:
+                out.append('~'+encode(offset)+encode(best))
+            else:
+                out.append(raw[i])
+                best = 1
+            for j in range(i,i+best):
+                key = raw[j:j+8]
+                history = index.setdefault(key,[])
+                history.append(j)
+                if len(history)>12:
+                    del history[0]
+            i += best
+        data = ''.join(out)
+        if any(k in data.lower() for k in ('`','${','</script')) or data.endswith('\\'):
+            raise ValueError('Unsafe literal compressed boundary')
+        return ('const '+name+'=(()=>{const s=String.raw`'+data+
+                '`,n=i=>"'+marks+'".indexOf(s[i]),read=i=>n(i)*4096+n(i+1)*64+n(i+2);'
+                'let a="",i=0;for(;;){const j=s.indexOf("~",i);'
+                'if(j<0)return JSON.parse(a+s.slice(i));a+=s.slice(i,j);'
+                'const p=a.length-read(j+1);a+=a.slice(p,p+read(j+4));i=j+7}})();')
+
+    data, count = re.subn(r'^const (KIT|recordingsE|draftReceiverF|caseStartF)=(.+?);?$', pack, code, flags=re.M)
+    if count != 4:
+        raise ValueError('Missing example data')
+    return data
 
 
 def build():
@@ -187,7 +209,7 @@ def build():
     modules = '\n'.join((HERE / (name + '.js')).read_text() for name in sources)
     # Add the project workspace on top of the same state and instrument tools.
     design = HERE / 'design'
-    units = ['model', 'guide', 'render', 'drawing', 'copper', 'ui', 'companion', 'panels', 'pages', 'menus', 'practice', 'experiments', 'small', 'sketch', 'home', 'regression', 'response-analysis', 'station', 'lights', 'probe', 'compare', 'separation', 'compare-view', 'monitor', 'meter', 'logic-trace', 'decision', 'pulse', 'strip', 'capture', 'parallel', 'arrange', 'gauge', 'orbit', 'tone', 'follow-notes', 'pairs', 'pair-tolerance', 'pairs-view', 'pair-panel', 'reading-plan', 'reading-view', 'fault-study', 'fault-packed', 'fault-proof', 'fault-actions', 'fault-view', 'as-built', 'bench-view', 'intake', 'actions', 'mount']
+    units = ['model', 'guide', 'render', 'drawing', 'copper', 'ui', 'companion', 'panels', 'pages', 'menus', 'practice', 'experiments', 'small', 'sketch', 'home', 'regression', 'response-analysis', 'station', 'lights', 'probe', 'compare', 'separation', 'compare-view', 'monitor', 'meter', 'logic-trace', 'decision', 'pulse', 'strip', 'capture', 'parallel', 'arrange', 'gauge', 'orbit', 'tone', 'probe-location', 'location-view', 'joint-probes', 'follow-notes', 'pairs', 'pair-tolerance', 'pairs-view', 'pair-panel', 'reading-plan', 'reading-view', 'reading-sites', 'fault-study', 'fault-packed', 'fault-proof', 'fault-actions', 'fault-view', 'as-built', 'bench-view', 'intake', 'actions', 'mount']
     sources_by_unit = {name: (design / (name+'.js')).read_text() for name in units}
     # The offline bundle shares a closure. A duplicate top-level function
     # would silently replace the first definition, even across distant views.
@@ -195,6 +217,18 @@ def build():
     # The scored search stays byte-for-byte replayable at its pinned path.
     # Give its object routines explicit names and supply the packed versions
     # for the interval calls. Joint feasibility still consumes raw vertices.
+    # Both channel studies pin the original reader file. Apply only the
+    # two UI dispatch hooks here. The waveform fit must remain identical.
+    reader = sources_by_unit['tone']
+    for old, new in [
+            ("'reviewPoint','tryPoint'", "'reviewPoint','checkAll','tryPoint'"),
+            (" const t=v.tone\n if(op==='open')", " const t=v.tone\n"
+             " requireBG(!v.assumed,'Add a saved reading or return to the original waveform first.')\n"
+             " if(op==='open')")]:
+        if reader.count(old) != 1:
+            raise ValueError('Unexpected tone action boundary')
+        reader = reader.replace(old, new)
+    sources_by_unit['tone'] = reader
     replay = sources_by_unit['fault-study']
     for old,new in [('function fxRows(', 'function fxReferenceRows('),
                     ('function fxBand(', 'function fxReferenceBand('),
@@ -261,7 +295,7 @@ def build():
                'file,asUSD,practiceState,scenarioData,activeTarget:target,caseView:caseBG,valid:validDeviceF,'
                'diagnosticMetrics,launchStation,currentLab,assessedLab,labAction,prepareSignals,confirmImport,'
                'edgeNear,scoreTest,proofSummary,testResults,retain,validateTests,measureEdges,meterResult,currentMeter,meterTarget,readMeter,'
-               'pairStudy,pairTolerance,pairNext,pairPreview,readingPlan,readingOffers,followCompare,toneRead,toneLine,toneSample,toneRatio,fxBank,fxAnalyze,fxParse,fxReport,fxSession,fxBand,fxRows,fxGet,fxScreen,fxJoint,fxDiscs,fxScore,'
+               'pairStudy,pairTolerance,pairNext,pairPreview,readingSites,readingPlan,readingOffers,followCompare,toneRead,toneLine,toneSample,toneRatio,portStudy,portRivals,jointReport,jointCurrent,branchPlan,branchTrial,portRatio,portShape,portExample,fxBank,fxAnalyze,fxParse,fxReport,fxSession,fxBand,fxRows,fxGet,fxScreen,fxJoint,fxDiscs,fxScore,'
                'fxChallenge,fxAlias,fxReferenceBand,fxReferenceRows,fxRegions,'
                'projectedSocket,sceneStep,scenePoint,turnBoard,sizingData,sizingEdit,arrangeValid,outlinePlan,layoutCandidate,anchoredLayoutBG,rangeGap,compareChecks,currentSeparation,splitResponse,splitView,captureMap,timingCounts,stripContext,pulseEdge,pulseResult,pulseRows,decisionAt,decisionReport,delayStudy,openEvents,traceReport,logicGoal,traceAdjust,measuredCircuit,plainIdea,componentSearch,studyResponse,studyModel,comparisonData,unwrapChain,drawingStatus,checkDrawing,ink,readSketch,gridScene,monitorOp,streamView,checkStream,bindMonitor,probeRows,probeValues,lampState,bindLights')
     modules += '\nconst DockBG=(()=>{\n' + body + '\nreturn {' + exposed + '}\n})()\n'

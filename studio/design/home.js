@@ -202,7 +202,7 @@ function studioHome(u){
         <div><h3>Start your own project</h3><p>Describe a device with one or two sensors.</p></div>
         <div class="hs-new"><div class="hs-prompt">${inp('idea','Describe your device',u.idea||'','maxlength="200" placeholder="A fan above 28 °C"')}${btn('table:propose','Preview','right','hs-send')}</div>
         ${u.ideaError?`<div class="hs-try" role="alert"><p>${esc(u.ideaError)}</p>${btn('table:fan','Try a fan','tune')}${btn('table:door','Try a door light','graph')}</div>`:''}
-        <div class="hs-hints">${signal?btn('tone:desk','Read a CSV','graph'):''}${btn('new','All examples','grid')}${btn('lab:open','Import LTspice or SPICE','folder')}${btn('sketch','Draw','edit','hs-small')}${btn('lab:drawer',circuit?'Open circuits':'Circuit bench','aperture')}${btn('cu:example:A','Trace a PCB','patch')}</div>
+        <div class="hs-hints">${signal?btn('tone:desk','Read a CSV','graph'):''}${btn('new','All examples','grid')}${btn('lab:open','Import LTspice or SPICE','folder')}${btn('sketch','Draw','edit','hs-small')}${btn('lab:drawer',circuit?'Open circuits':'Circuit bench','aperture')}${signal?btn('tone:probeLesson','Find the probes','pin'):btn('cu:example:A','Trace a PCB','patch')}</div>
         </div>
      </div>
      <div class="hs-end"><span>Runs in your browser · No hardware needed</span>${btn('tools','All tools','grid')}</div>

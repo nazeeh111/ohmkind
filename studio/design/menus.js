@@ -33,6 +33,8 @@ function catalog(u){
  ['Choose the next reading','fx:choose','axis','Narrow nine explanations with saved signals and a part value'],
  ['Two wrong parts','fx:balance','graph','See how a resistor and capacitor can hide each other'],
  ['Compare a repair','fx:recheck','repair','Try two capacitors that both pass a steady voltage check'],
+ ['Which branch is wrong?','tone:twins','tree','Separate a missing probe label from a changed capacitor in simulation'],
+ ['Find the probes','tone:probeLesson','pin','Work out which channel is the input and where the other signal was recorded'],
  ['Read two waveforms','tone:desk','graph','Fit gain and phase from a saved two-channel waveform CSV'],
  ['Solve a mystery','fx:demo','aperture','Use readings to find a wrong part and test a repair'],
  ['One trace, two circuits','split:example','patch','Try two explanations for a slow signal'],

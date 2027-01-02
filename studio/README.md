@@ -7,7 +7,7 @@
 | Your first project | [Try an example](#try-something-before-you-start) · [Design a device](#make-your-first-design) · [Draw a circuit](#draw-a-circuit-and-find-its-pins) |
 | A circuit file or breadboard | [Import](#bring-a-circuit-to-the-bench) · [Compare layouts](#compare-two-ways-to-build-the-same-circuit) · [Check what is connected](#see-what-is-actually-connected) |
 | A surprising result | [Choose a measurement](#which-measurement-will-help) · [Look for two wrong values](DIAGNOSIS.md#two-changed-values) · [Trace a poor contact](#trace-two-failures-on-one-board) |
-| Saved recordings | [Two channels](DIAGNOSIS.md#given-two-waveforms) · [WaveForms replay](CLI.md#replay-a-before-and-after-sdk-pair) · [Logic analyzer](#follow-a-digital-recording) |
+| Saved recordings | [Recover missing labels](#recover-a-recording-with-missing-labels) · [Two channels](DIAGNOSIS.md#given-two-waveforms) · [WaveForms replay](CLI.md#replay-a-before-and-after-sdk-pair) · [Logic analyzer](#follow-a-digital-recording) |
 | A change to verify | [Recheck readings](DIAGNOSIS.md#compare-your-repair-notes) · [Compare substitutions](#what-if-you-changed-one-part) · [Save and reopen](#keep-your-work) |
 
 Use the simulated bench for these exercises. [Leave the prototype unpowered](#prototype-release-is-blocked).
@@ -31,9 +31,30 @@ For your own device, try “A fan when the room gets above 28 °C”. Review the
 
 The local Guide accepts commands such as `trace J1.1 to J2.1` or `probe across C1`. They change the simulated view only. The display chooses a path with the fewest passive components and then the shortest drawn copper. Its voltage comes from the two simulated nodes. It cannot establish current flow, real continuity, contact or a safe probing setup.
 
+## Recover a recording with missing labels
+
+[Find the probes](https://nazeeh111.github.io/ohmkind/#locate). A two-stage filter has an input, a midpoint called **link** and an output called **ear**. Both possible outputs follow the input closely at 10 Hz. Choose a connection to highlight its signal hole on the virtual board. Open **Why this frequency?** to compare the predictions for a second recording. Then reveal the 3 kHz recording.
+
+The model puts channel 2 on the input and channel 1 at **ear**. Review the corrected values and choose **Compare all connections**. These are unverified notes. The search keeps other assignments and checks them after each new reading. Use **Undo last reading** to remove added notes, then **Back to recordings** to restore the original waveform view. The saved search file contains the assumed connection, fitted ratios and notes. Keep the original CSV files separately.
+
+[Try a misleading signal](https://nazeeh111.github.io/ohmkind/#lookalike). A second circuit has branches called **blue** and **gold**. The marked parts point to gold. See why a change on blue fits too. Choose **Test both branches**. **Reveal C1** identifies a changed part but leaves the old probe location unknown. For a different question, choose **No record** and then **Run virtual test**. In a fresh simulation with the probes fixed, a known change on blue distinguishes three predictions. **Simulate the repair** removes that extra capacitor and restores the marked value. [Follow the evidence](JOINT.md).
+
+### Use your own two channels
+
+1. Open the [waveform reader](https://nazeeh111.github.io/ohmkind/#scope). Drop a paired CSV or paste samples and choose **Read signal**. To practice with a file, use [10 Hz](examples/recheck/probes-10.csv).
+2. Select **Choose a circuit**, import the [two-stage filter](examples/recheck/ladder.cir) or your own supported text circuit, and confirm the plan. If asked, the sample output is `ear`.
+3. Choose **Check probe locations**. BenchGuide tries both channel orders. Open **Add another CSV** to use [3 kHz](examples/recheck/probes-3000.csv). Review the fit, then choose **Add this recording**. Each frequency gets a separate file. Keep the channel positions and receiver settings identical throughout.
+4. If the model has competing explanations, select one to see its planned holes. **Save report** keeps the nominal assignments and ratios. For a reopenable search, use **Check all connections** or **Review this assignment → Compare all connections**, then **Save comparison**. Reopening checks the saved ratios again. The original waveform samples stay in the CSV files. Virtual changes and repairs are illustrations and are never resumed as new evidence. Changing the plan invalidates this analysis. **Undo last recording** removes only the most recently added frequency.
+
+Each file must contain simultaneous sine samples, with one channel on the buffered source. This exercise assumes identical modeled receivers. A direct scope connection, different attenuations or moving a probe can completely change the answer. See [waveform limits](DIAGNOSIS.md#given-two-waveforms), [the tests](DIAGNOSIS.md#how-reliable-is-the-probe-map) and [the command line](CLI.md#recover-the-channel-order).
+
 ## Which measurement will help?
 
 [Open the planner](https://nazeeh111.github.io/ohmkind/#choose) or choose **Signal mystery → Plan a test**. Explore possible values with the slider. **Reveal saved reading** uses the actual sample from this simulated case. Choose **Use all 8 saved signals** to compare the remaining two explanations. [See why the second suggestion can change](DIAGNOSIS.md#choosing-across-many-explanations).
+
+Choose **Hole map** to see where a suggested reading belongs. In the example, C5 and E5 share the signal strip. Choosing either only moves the marker. Occupied holes and sockets under a mapped body are excluded. On a suggested part check, the marks locate its two leads instead. The preview cannot verify contact, visibility or access on a physical board. Switch back to **Ranges** to compare predictions.
+
+The individual reading form accepts values such as `3 kHz`, `505.9 mV`, `−6 dB` and `−54.66°` in the corresponding fields. Pasted lists and CSV files keep their specified column units.
 
 On the start screen choose **Signal mystery** and then **100 Hz wave**. The simulated output drops from the expected 714 mV to 432 mV. Choose **Solve the mystery** or [open it here](https://nazeeh111.github.io/ohmkind/#diagnose). One part in a two-stage filter has changed. Is it R1, C1 or C2? Try a replacement before looking at the next clue. The result will tell you which tests still fail. Choose **Reveal reading** to see what happens in the middle of the filter.
 

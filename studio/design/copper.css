@@ -15,6 +15,8 @@
 .bdg .cu-work .dg-layers .dg-b[data-do="layer:both"]:before,.cu-net .cu-both{background:linear-gradient(140deg,#ff9b70 49%,#80b9ff 51%)}
 .cu-bar,.cu-return{display:flex;align-items:center;gap:12px;min-height:48px;border-top:1px solid var(--edge);padding:6px 13px;background:#182026}
 .cu-return{justify-content:center}
+.bdg .cu-inspect .cu-pair{align-items:center}
+.bdg .cu-inspect .cu-pair .dg-mini{min-width:35px;min-height:40px}
 .cu-bar b,.cu-return b,.cu-board-size{font:500 13px/1.35 ui-monospace,monospace;color:#b8cbcc}
 .cu-bar b{color:var(--mint)}
 .cu-bar .dg-actions{gap:4px}
@@ -31,7 +33,13 @@
 .cu-inspect .dg-actions{gap:6px;margin-top:10px}
 .cu-inspect .dg-actions .dg-b{flex:auto;font-size:13px;min-height:37px}
 .cu-pair{margin:10px 0;flex-wrap:wrap}
-.cu-pad{position:relative;flex:1 0 32%;display:block}
+.cu-pad{position:relative;flex:1 0 33%;display:block}
+.cu-pad span{display:block;position:absolute;bottom:5px;left:34px;pointer-events:none;font:500 11px/1.2 ui-monospace,monospace;color:#a9c6be}
+.bdg .cu-pad:has(span) select{height:52px;padding-bottom:21px}
+.cu-pad:has(span) b{top:15px}
+.cu-pair:has(span) .cu-pad:not(:has(span)) select{height:52px}
+.cu-pair:has(span) .cu-pad:not(:has(span)) b{top:15px}
+@media(max-width:370px){.bdg .cu-inspect .cu-pad select{padding-right:3px;padding-left:29px}.cu-pad b{left:5px}.cu-pad span{left:29px}}
 .cu-pad b{position:absolute;display:grid;place-items:center;left:9px;top:10px;width:19px;height:19px;background:#a1ffcf;color:#0c2921;border-radius:50%;font-size:12px;pointer-events:none}
 .cu-pad:nth-child(2) b{background:#ffd080}
 .bdg .cu-pad select{display:block;font:550 13px/1.3 ui-monospace,monospace;padding:9px 16px 9px 34px;width:100%;max-width:100%;height:39px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;background-color:#11191d;color:#e3ecea}

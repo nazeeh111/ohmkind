@@ -139,11 +139,45 @@ The [new comparison](TOLERANCE.md) has two parts. Replaying the same final notes
 
 The [raw comparison](tolerance-rows.json) contains 91 replayed examples and 123 fresh examples. All 214 passed independent ngspice checks. The count includes repeated observations and alternatives for the same trials. The fresh cases use the same six circuit families as the adaptive study. Nothing here verifies physical sensing, measured accuracy or time saved by a user.
 
+## How reliable is the probe map?
+
+**[Try the joint diagnosis](JOINT.md)** when a component could be wrong as well as the channel label. The nominal map below answers a narrower question. A single surviving connection can become several once component faults are allowed.
+
+A measurement contains both gain and phase. The search compares the voltage ratio of the two channels with every modeled signal point, trying both choices of reference. It assumes that one channel saw the input through the same type of receiver as the signal. For each assignment it corrects the reference receiver, checks the signal against the bounds of the circuit and tries to rule out a single common set of component values across all frequencies. A surviving assignment is a possibility. Excluding every other choice still depends on the model.
+
+The prediction plot uses the ratio of channel 2 to channel 1. Each circle includes the range of both magnitude and timing errors allowed by the model, in addition to part tolerance. When channel 2 saw the source, the plotted ratio is the reciprocal of the corrected signal ratio expressed at the receivers. A complex disk with center `c` and radius `r` that excludes zero maps to a disk with center `conjugate(c) / (abs(c)² − r²)` and radius `r / (abs(c)² − r²)`. A disk touching zero cannot support a bounded reciprocal. The planner rejects such a prediction. It prefers frequencies with the most separated pairs and breaks ties on the smallest relative gap. Overlap does not prove equivalence.
+
+### Eight simulated designs
+
+We selected every signal point other than source and return in two realizations of each of eight circuits. We reversed the channel order on each set and provided the reader only the nominal circuit and selected recordings. All components were within tolerance in this study. The reader starts at 100 Hz and can use up to two more frequencies. See the [protocol](LOCATIONS.md), [frozen inputs](location-freeze.json), [raw voltages and decision traces](location-rows.json) and [reader](checks/location-reader.cjs).
+
+| Method | Correct single assignment | Wrong single assignment | Left open | Files used |
+| --- | ---: | ---: | ---: | ---: |
+| First recording | 41 / 80 | 0 | 39 | 80 |
+| Add 300 Hz and 30 Hz if needed | 68 / 80 | 0 | 12 | 131 |
+| Choose the next frequency | 72 / 80 | 0 | 8 | 111 |
+
+The true connection remained possible in every case. The adaptive search resolved four more cases on the series network using 20 fewer files overall. All eight unresolved cases involved matched branches. The controlled repetitions share circuit designs, so these are dependent cases. File counts measure observations requested, with no evidence of time saved by a person.
+
+The reader missed both elapsed targets. The 95th percentile was 2,207.0 ms for the first recording and 2,242.3 ms on updates, against 1,000 and 250 ms. Process CPU times at the same percentiles were 65.7 and 74.0 ms. The reader rebuilds the model for each distinct request. Shared requests are counted once in these timings. They exclude screen layout, instrument delays and file transfer.
+
+### When the circuit is wrong
+
+In a [separate challenge](checks/lookalikes.py), we deliberately designed four paired branches where a changed resistor, capacitor or inductor could mimic a different point. We held the channel positions fixed within a pair of recordings at 300 Hz and 1 kHz. The nominal model alone pointed to **the wrong branch in all 16 faulty cases**. It kept the true assignment in all 16 controls.
+
+BenchGuide checks for these alternatives automatically before presenting a single assignment. It searches other positions and orders while varying one passive part between one tenth and ten times the marked value. Every other part stays nominal for the concrete example. The true location and changed component were among the alternatives in all 16 faulty cases. All 16 healthy controls also had alternatives. A warning means the signal admits another explanation. Treating every warning as a diagnosis would wrongly flag every control.
+
+We re-solved all 64 returned examples in ngspice. All reproduced the observed ratios within the error allowance. See the [fixed targets](lookalike-freeze.json), [cases, fits and independent residuals](lookalike-rows.json) and [interactive example](https://nazeeh111.github.io/ohmkind/#lookalike). These cases test a known failure mode. They cannot estimate how common a fault is, prove the right branch or establish that all alternatives were found. The studies use simulated voltages, idealized receivers and no human participants.
+
+### From waveform to repair search
+
+The [interface replay](checks/route-replay.py) regenerated the selected CSV files for all 112 scenarios from the saved reference voltages. It used the app's actions for fitting, circuit import, comparing locations, trying an assignment and undoing. It tried and undid 207 assignments. In each trial it required the same joint decision regardless of the chosen display row. All 112 cases retained the true combination. Every one left more than one possible component explanation from the waveforms alone. Across all 112 cases, the projected board and earlier recordings stayed intact and a revision change invalidated the old analysis. The script exercises the logic and markup. It cannot verify browser paint, physical probes or the effort a person needs.
+
 ## Given two waveforms
 
 Open [Read two waveforms](https://nazeeh111.github.io/ohmkind/#scope) or start in **Plan → Find the fault → Read two waveforms**. Choose **Try an example**. At 100 Hz, 800 mV in gives 400 mV out. The second channel lags the first by 58°. The default plot removes the two DC offsets and uses one voltage scale. Drag the slider or use the arrow keys to inspect the same instant on both channels. The cursor reports the centered voltages even when the displayed heights have been matched. The plot includes at most 281 actual pairs from the beginning of the record. The fit uses all accepted samples. **Match heights for timing** changes only the drawing. The phase corresponds to a time difference within one cycle. Phase alone cannot identify how many whole cycles have elapsed.
 
-**Try this on a sample filter** starts a separate example. For your own data, open or drop one saved file with headers or paste the rows. Both paths accept up to 1.8 MB of UTF-8. To replace an active fit, choose **Change samples** first. An input needs a continuous time column in seconds, then two columns in volts. Channel 1 is the reference and channel 2 is the response. An example of the header is `Time (s),Channel 1 (V),Channel 2 (V)`. Tab separators are also accepted. Use decimal points. Lines beginning with `#` are ignored.
+**Try this on a sample filter** starts a separate example. For your own data, open or drop one saved file with headers or paste the rows. Both paths accept up to 1.8 MB of UTF-8. To replace an active fit, choose **Change samples** first. An input needs a continuous time column in seconds, then two columns in volts. A standard gain note takes channel 1 as the reference and channel 2 as the response. If you are unsure, use [Check probe locations](README.md#recover-a-recording-with-missing-labels) before adding notes. An example of the header is `Time (s),Channel 1 (V),Channel 2 (V)`. Tab separators are also accepted. Use decimal points. Lines beginning with `#` are ignored.
 
 * Choose one steady single-frequency block, 48 to 16,384 pairs, at least three cycles, at least eight samples per cycle and a frequency between 1 Hz and 10 kHz. You can supply the frequency or have BenchGuide estimate it. Open **Check the fit** for residual errors and drift.
 * When starting in the standalone reader, choose **Choose a circuit**. A supported text circuit can take the current fit into its own review. If both samples came from the same time block behind the modeled strip receivers, choose the output point and **Use as a buffered pair**. Review the model before adding the ratio. The two strip receivers both affect the result. The calculator corrects the reference side to express the response relative to the ideal source. If the estimated source peak differs from the planned drive by more than 0.5 dB, the action names the level to which it will scale the result. Only use this option when the gain applies at both levels. A ratio cannot establish the original drive amplitude. The ratio is an **unverified note**. Direct oscilloscope inputs have different loading. You can still inspect the file and save its fit independently.
@@ -224,9 +258,9 @@ The first single-change study missed both deadlines. Its original samples and th
 
 The [adaptive study](adaptive-rows.json) missed both elapsed-time targets. Initial p95 was 4,036.9 ms and update p95 was 1,637.7 ms, with CPU p95 of 204.7 ms and 78.8 ms. This includes constructing the model and both searches for the first decision. The narrower [tolerance check](tolerance-rows.json) excludes the first search. It took 1,054.8 ms on the reused inputs and 894.3 ms on the fresh inputs at p95. Its respective CPU times were 39.3 and 40.7 ms. Its 1,000 ms target applied to the fresh set.
 
-The [action benchmark](checks/action-time.cjs) timed 100 samples per action, including the first call. It exercises the application logic and string rendering under Node. It excludes DOM layout, browser paint, acquisition and startup. The [checklist](action-times.json), [two-part](pair-times.json), [tolerance](tolerance-times.json) and [planner](interface-times.json) runs retain individual samples. All time columns are 95th percentiles in milliseconds. The CPU and result columns refer to the planner revision. Host load was uncontrolled.
+The [action benchmark](checks/action-time.cjs) timed 100 samples per action, including the first call. It exercises the application logic and string rendering under Node. It excludes DOM layout, browser paint, acquisition and startup. The [checklist](action-times.json), [two-part](pair-times.json), [tolerance](tolerance-times.json) and [planner](interface-times.json) runs retain individual samples. All time columns are 95th percentiles in milliseconds. The CPU and result columns in the first table refer to the planner revision. Host load was uncontrolled.
 
-| Action | Target | Checklist | Two-part | Tolerance | Planner | CPU | Latest result |
+| Action | Target | Checklist | Two-part | Tolerance | Planner | CPU | Planner result |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | Change a plant input | 250 | 8.7 | 56.0 | 75.8 | 65.5 | 0.5 | Met |
 | Review a circuit import | 250 | 392.5 | 419.9 | 652.9 | 239.4 | 8.5 | Met |
@@ -242,7 +276,32 @@ The [action benchmark](checks/action-time.cjs) timed 100 samples per action, inc
 | Plan up to two checks | 1000 | — | — | — | 1,338.7 | 37.4 | Missed |
 | Add the saved 3 kHz reading | 250 | — | — | — | 782.7 | 18.2 | Missed |
 
-The benchmark missed four of nine elapsed targets in the first run, seven of eleven in the second, eight of eleven in the third and eight of thirteen in the latest run. The new planner example had a median of 303.2 ms elapsed. Its follow-up had a median of 40.8 ms. Both missed their p95 targets. This fixed example uses the existing session on the second click. The [separate 24-case test](#how-did-it-do-on-new-designs) starts a fresh computation on every query and covers more complex circuits. Neither study included browser layout or people. The six counterbalanced orders in the human protocol remain unrun.
+The first four runs missed four of nine, seven of eleven, eight of eleven and eight of thirteen elapsed targets respectively. The planner row uses the same model on the second click. The [separate 24-case test](#how-did-it-do-on-new-designs) rebuilds the model for each query and includes more complex circuits.
+
+### Probe assignment builds
+
+[Before automatic warnings](location-times.json), the screen looked for misleading parts only on request. The [first automatic warning run](probe-times.json) checks for an alternative automatically when one nominal connection remains or none fits. It missed **8 of 16** elapsed targets, compared with 9 of 16 on the earlier run. These are separate runs on a shared host. The last exercise now includes opening the two branches, checking for changed parts and showing their comparison. The earlier run timed the comparison after the branches were open.
+
+| App action | Target | Earlier p95 | Current median | Current p95 | Current CPU p95 | Current result |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Change a plant input | 250 | 106.0 | 0.1 | 51.8 | 0.3 | Met |
+| Review a circuit import | 250 | 272.5 | 22.6 | 438.4 | 10.3 | Missed |
+| Place one lead | 250 | 315.8 | 3.8 | 263.2 | 3.8 | Missed |
+| Choose a comparison | 1000 | 522.3 | 57.7 | 410.8 | 12.6 | Met |
+| Move the hidden-path control | 250 | 363.8 | 4.8 | 317.9 | 7.0 | Missed |
+| Locate a lead | 250 | 252.1 | 3.8 | 363.9 | 6.5 | Missed |
+| Prepare a checklist | 250 | 206.9 | 0.7 | 124.3 | 1.6 | Met |
+| Fit a waveform | 250 | 388.9 | 27.6 | 324.7 | 6.7 | Missed |
+| Compare a repair | 250 | 229.4 | 1.0 | 212.3 | 2.4 | Met |
+| Compare trial 31 | 1000 | 807.9 | 458.7 | 911.6 | 29.2 | Met |
+| Add the ninth reading | 250 | 543.8 | 201.3 | 577.1 | 13.7 | Missed |
+| Plan up to two checks | 1000 | 1070.2 | 488.4 | 865.9 | 32.3 | Met |
+| Add the saved 3 kHz reading | 250 | 587.0 | 236.8 | 603.0 | 15.8 | Missed |
+| Open the probe exercise | 1000 | 600.6 | 260.6 | 576.4 | 19.8 | Met |
+| Add the second frequency | 250 | 413.6 | 29.2 | 417.4 | 13.9 | Missed |
+| Check the competing branch | 1000 | 394.9 | 430.4 | 857.7 | 30.0 | Met |
+
+All figures are milliseconds. The median is the middle of 100 observations for that action, using the lower rank. The 95th percentile takes the 95th sorted observation. Scheduling can delay completion even when process CPU time is short. The code does not identify the reason for any one delay. These tests cannot measure animation smoothness or time saved by people. The six counterbalanced orders in the human protocol remain unrun.
 
 ### Reproduce
 
@@ -276,3 +335,29 @@ python3 -B studio/checks/diagnosis-time.py --time
 The native check regenerates the responses from fixed numeric templates. It never passes an uploaded circuit to ngspice. The first two commands check the stored search decisions. The original times are historical. The last command measures two new replays without replacing the stored figures. The initial freeze and score commands refuse to replace the original evidence.
 
 Keep prototypes disconnected and unpowered. No mains. No physical continuity or impedance test is authorized by these examples.
+
+### All assignments and a virtual test
+
+[Latest run](joint-times.json) with 100 samples per action. The joint comparison includes opening all candidate assignments from the two branches. The simulated intervention and independent part recheck reuse that session. All three new actions met their elapsed targets. Across all 19 actions, 7 missed. These are Node action and markup times in milliseconds on a shared host. They exclude browser layout, acquisition, and human response. The row names correspond to the raw file.
+
+| Action | Target | Median | 95th percentile | CPU 95th percentile | Result |
+| --- | ---: | ---: | ---: | ---: | --- |
+| home | 250 | 0.3 | 17.8 | 1.5 | Met |
+| import | 250 | 3.1 | 343.0 | 7.8 | Missed |
+| place | 250 | 1.9 | 211.6 | 4.6 | Met |
+| suggest | 1000 | 13.9 | 428.6 | 17.0 | Met |
+| move | 250 | 3.4 | 275.5 | 7.8 | Missed |
+| locate | 250 | 4.1 | 333.3 | 8.6 | Missed |
+| checklist | 250 | 0.8 | 52.6 | 1.8 | Met |
+| fit | 250 | 3.9 | 309.4 | 8.5 | Missed |
+| repeat | 250 | 1.2 | 130.4 | 3.0 | Met |
+| compareCases | 1000 | 283.8 | 798.5 | 40.6 | Met |
+| ninthReading | 250 | 15.5 | 563.6 | 20.6 | Missed |
+| plan | 1000 | 340.1 | 702.6 | 41.1 | Met |
+| replan | 250 | 14.1 | 475.4 | 21.4 | Missed |
+| locatePair | 1000 | 20.4 | 553.1 | 26.4 | Met |
+| secondTone | 250 | 5.7 | 412.7 | 14.9 | Missed |
+| alternatives | 1000 | 107.5 | 687.9 | 37.0 | Met |
+| joint | 1000 | 337.5 | 880.3 | 43.8 | Met |
+| simulate | 250 | 2.1 | 232.6 | 4.0 | Met |
+| recheckPart | 250 | 3.3 | 201.5 | 11.3 | Met |

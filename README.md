@@ -2,7 +2,7 @@
 
 **Find the next measurement that matters.** A filter can pass a steady voltage check and still respond too slowly. Give BenchGuide a reading, compare the possible causes and see what would tell them apart. Try the repair in simulation before changing your design.
 
-**[Open BenchGuide](https://nazeeh111.github.io/ohmkind/#start)** · [Trace two pads](https://nazeeh111.github.io/ohmkind/#copper) · [Choose a reading](https://nazeeh111.github.io/ohmkind/#choose) · [User guide](studio/README.md) · [Command line](studio/CLI.md) · [Test results](#what-has-been-tested)
+**[Open BenchGuide](https://nazeeh111.github.io/ohmkind/#start)** · [Try the two-branch experiment](https://nazeeh111.github.io/ohmkind/#lookalike) · [Trace two pads](https://nazeeh111.github.io/ohmkind/#copper) · [Choose a reading](https://nazeeh111.github.io/ohmkind/#choose) · [Find the probes](https://nazeeh111.github.io/ohmkind/#locate) · [User guide](studio/README.md) · [Command line](studio/CLI.md) · [Test results](#what-has-been-tested)
 
 [![BenchGuide opens on a working plant alarm with two sensors, a filter card and a flag display.](studio/preview/start.jpg)](https://nazeeh111.github.io/ohmkind/#start)
 
@@ -20,10 +20,12 @@ The examples run locally in a browser. No login, model subscription or hardware 
 | Check a repair | [Compare two capacitors](https://nazeeh111.github.io/ohmkind/#recheck) or [read two waveforms](https://nazeeh111.github.io/ohmkind/#scope) from a CSV. |
 
 <details>
-<summary>Browse all 21 questions and guided exercises</summary>
+<summary>Browse all 23 questions and guided exercises</summary>
 
 | What do you want to find out? | Try this |
 | --- | --- |
+| Which channel was the input? | [Find the probes](https://nazeeh111.github.io/ohmkind/#locate) using a second recording and the circuit diagram. |
+| How can the wrong branch look right? | [Check a misleading signal](https://nazeeh111.github.io/ohmkind/#lookalike) and see which component makes two branches indistinguishable. |
 | Where does this pad go? | [Follow the copper](https://nazeeh111.github.io/ohmkind/#copper) from the soil sensor to the controller. Find the largest voltage difference, reverse the two pads and see the same path in the schematic. |
 | What should I check next? | [Start with one reading](https://nazeeh111.github.io/ohmkind/#choose). Nine explanations fit. Move the marker across the predicted ranges and reveal a saved voltage to reduce the list to four. |
 | Could two faults hide each other? | [Try restoring R1 or C1](https://nazeeh111.github.io/ohmkind/#balance). Both values are wrong and the response still looks right. Replacing either one alone makes it worse. |
@@ -47,6 +49,16 @@ The examples run locally in a browser. No login, model subscription or hardware 
 | How does the app respond to a board edit? | [Play three station updates](https://nazeeh111.github.io/ohmkind/#monitor). Watch the old evidence disappear, then open the new inspection. |
 
 </details>
+
+## Which branch produced the trace?
+
+[![A 300 Hz recording at 234 mV can come from gold at A6 with the marked values or blue at A7 with a 220 nF capacitor in place of 100 nF.](studio/preview/branches.svg)](https://nazeeh111.github.io/ohmkind/#lookalike)
+
+[Compare the two explanations](https://nazeeh111.github.io/ohmkind/#lookalike). With the marked parts the signal points to **gold**. A wrong capacitor on **blue** makes the responses identical. Choose **Test both branches → Run virtual test → Simulate the repair**. The extra capacitor separates three predictions. The output lands at 76.66 mV, in just one range. Removing the test capacitor and fixing C1 restores both changing signals. DC passes the whole time.
+
+Try **Reveal C1** separately. The part record rules out the 100 nF drawing, yet either branch could have supplied the original signals. [Why no sweep can guarantee the old probe label](studio/JOINT.md) · [One-command regression](studio/checks/joint.cjs)
+
+[Recover missing probe labels](https://nazeeh111.github.io/ohmkind/#locate) from two simultaneous channels. Explore which holes could have supplied them and why a second frequency helps. [Use your own CSV files](studio/README.md#recover-a-recording-with-missing-labels) or run the [command-line example](studio/CLI.md#recover-the-channel-order).
 
 ## Follow the same signal from drawing to diagnosis
 
@@ -111,10 +123,13 @@ See [the CLI guide](studio/CLI.md) for structured output, command previews, save
 
 ## What has been tested
 
+* The [joint replay](studio/JOINT.md#what-generalizes) checked 112 scenarios allowing a changed part **and** an uncertain connection. All 112 retained the actual combination. Every case left multiple part explanations open without another observation.
+* In [80 simulated cases](studio/DIAGNOSIS.md#how-reliable-is-the-probe-map) with components in tolerance, the adaptive search found the correct probe assignment in 72 and left eight open. The fixed sequence resolved 68. Neither made a wrong single call. Both elapsed targets for the reader were missed.
+* In [16 deliberately misleading builds](studio/DIAGNOSIS.md#when-the-circuit-is-wrong), the nominal model pointed to the wrong branch every time. The alternative search included the actual location and changed part in every case. **All 16 healthy controls also admitted alternatives.** A lookalike is a reason to check independently.
 * In the [single-change study](studio/DIAGNOSIS.md#results-and-limits), the app isolated the right part in 39 of 48 simulated faults and kept nine cases open. No unique call was wrong.
 * In a [24-case test on six new designs](studio/DIAGNOSIS.md#how-did-it-do-on-new-designs), a fixed sweep found a unique correct explanation for 3 of 18 faults. Adaptive voltage checks did so for 5. With one independent part reading allowed, the count rose to 9. Both elapsed-time targets were missed.
 * With [two changes at once](studio/DIAGNOSIS.md#two-changed-values), six of 16 cases admitted more than one pair. A good numerical fit still needs independent evidence.
-* The [latest timing run](studio/DIAGNOSIS.md#response-time) missed eight of thirteen elapsed-time targets. There have been no human trials.
+* The [latest timing run](studio/DIAGNOSIS.md#response-time) met all three targets for the new joint experiment and missed 7 of 19 elapsed-time targets overall. There have been no human trials.
 
 <details>
 <summary>View all software checks, raw results, hardware files and limitations</summary>
@@ -126,6 +141,7 @@ See [the CLI guide](studio/CLI.md) for structured output, command previews, save
 | Waveforms and repairs | [288 synthetic fits](studio/checks/tone.cjs) met the example limits. A [separate calculation](studio/checks/after.cjs) supplied six unfamiliar filters at different source levels. The reader accepted all six corrected examples and rejected all six unchanged faults. The [raw recording recheck](studio/checks/recheck.py) ran 32 channel fits across two simulated SDK recordings, reopened both revisions and rejected a deliberately unchanged response. |
 | Unfamiliar circuits | A [follow-up on six other networks](studio/ADAPTIVE.md) recorded every request for another reading. The first search lost two of 18 planted pairs when a separate part reading excluded the marking. The revised rule [recovered both](studio/DIAGNOSIS.md#when-the-measured-value-differs-from-the-marking). On 30 new stress cases it included 18 of 18 planted pairs, while all six intact controls also had possible two-change explanations. |
 | Two changed values | [40 additional simulations](studio/pair-rows.json) included 16 two-change cases. The search returned each planted pair, plus 11 other examples consistent with the measurements. Six cases had multiple answers. All 27 examples passed a separate ngspice check. No examples were returned for the 24 controls. [Study and limits](studio/DIAGNOSIS.md#two-changed-values). |
+| Probe locations | [Reference voltages and assignments](studio/location-rows.json) · [Changed parts and 64 independent numerical checks](studio/lookalike-rows.json) · [Import, review and undo replay](studio/checks/route-replay.py) |
 | Fault isolation | In [56 label-separated simulations](studio/diagnosis-rows.json), 39 of 48 faults were uniquely identified, nine stayed ambiguous and all eight controls retained an ordinary explanation. Voltage readings alone isolated 14. There were no false unique calls. The first timing run missed both targets. [Later timings and remaining misses](studio/DIAGNOSIS.md#response-time). |
 | Diagnosis | [Locked synthetic cases](revf/study/README.md) cover 96 primary builds and 18 controls. The [current replay](studio/checks/replay.cjs) checks all 114 stored decisions and 84 complete repair histories. The original synthetic set had 0 misses in 84 faults, 0 false alarms in 12 healthy cases and 96 of 96 primary cases decided. A further 18 damaged follow-up controls were withheld or rejected. These are regressions on known records. |
 | Copper paths | [An independent distance table](studio/checks/copper.cjs) agreed on all 1,184 ordered pairs of different pads across eight designs. Tests included layer crossings, through pads, the signed voltage difference and expiry after edits. This checks drawings only. |
@@ -150,6 +166,7 @@ See [the CLI guide](studio/CLI.md) for structured output, command previews, save
 From the repository root, use Python 3, a recent Node.js and a C++17 compiler. The native checks also use ngspice and KiCad CLI. Use `--spice` to rerun ngspice with the archived CAD results. Omit both options for the offline replay. The most recent comparison reused the KiCad 10.0.8 results from [the identical checked files](https://github.com/nazeeh111/ohmkind/commit/15482fff9015dda93b8eeb6178ebba608154e3ac) after the host could no longer start KiCad. The full `--native` command still requires both applications.
 
 ```sh
+node studio/checks/joint.cjs
 python3 -B studio/build.py --check
 python3 -B studio/verify.py --spice --parent
 ```
